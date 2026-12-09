@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推し活相性占い｜2人の好みで相性％をチェック</title>
+<meta name="description" content="2人の推し活スタイル（ライブ参戦型・グッズ収集型・配信視聴型・創作型・ゆる応援型など）から相性％を占う無料の相性占い。推し活デートや布教のしやすさもコメント！">
+<meta property="og:title" content="推し活相性占い">
+<meta property="og:description" content="2人の推し活スタイル（ライブ参戦型・グッズ収集型・配信視聴型・創作型・ゆる応援型など）から相性％を占う無料の相性占い。推し活デートや布教のしやすさもコメント！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/oshikatsu-aisho/">
+<link rel="canonical" href="https://mexastarted.github.io/oshikatsu-aisho/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#fff5f8;color:#4a2436;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{text-align:center;padding:28px 12px 8px}h1{font-size:1.55em;margin:.2em 0;background:linear-gradient(90deg,#ff5e8a,#a55eea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-size:3em}.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+label{display:block;font-weight:bold;margin:10px 0 4px}select{width:100%;padding:12px;font-size:1em;border:2px solid #ff5e8a;border-radius:10px;background:#fff}
+button{width:100%;padding:14px;margin-top:16px;font-size:1.1em;font-weight:bold;color:#fff;border:none;border-radius:999px;background:linear-gradient(90deg,#ff5e8a,#a55eea);cursor:pointer}
+#result{display:none;text-align:center}#score{font-size:2.6em;font-weight:bold;color:#ff5e8a}
+.ad-slot{border:2px dashed #a55eea;border-radius:12px;padding:18px;margin:14px 0;text-align:center;color:#4a2436;background:#fff;font-weight:bold;letter-spacing:.1em}
+.rec a{color:#ff5e8a}footer{text-align:center;padding:20px;font-size:.85em;opacity:.8}.note{font-size:.85em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="big">💖</div><h1>推し活相性占い</h1><p>推し活のスタイルは人それぞれ。2人がそれぞれ自分の推し活スタイルに一番近いものを選んでください。相性％と一緒に、推し活デートや布教のしやすさの傾向も表示します。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<main class="card">
+<h2>💖 2人の好みを選んでください</h2>
+<label for="p1">1人目：自分の推し活スタイルは？</label>
+<select id="p1"><option value="0">🎤 ライブ参戦型（現場が命！）</option><option value="1">🧸 グッズ収集型（コレクション命）</option><option value="2">📱 配信視聴型（画面越しに応援）</option><option value="3">✏️ 創作型（描く・書く・作る）</option><option value="4">🌱 ゆる応援型（無理なくマイペース）</option><option value="5">📣 布教型（みんなに広めたい）</option></select>
+<label for="p2">2人目：自分の推し活スタイルは？</label>
+<select id="p2"><option value="0">🎤 ライブ参戦型（現場が命！）</option><option value="1">🧸 グッズ収集型（コレクション命）</option><option value="2">📱 配信視聴型（画面越しに応援）</option><option value="3">✏️ 創作型（描く・書く・作る）</option><option value="4">🌱 ゆる応援型（無理なくマイペース）</option><option value="5">📣 布教型（みんなに広めたい）</option></select>
+<button type="button" onclick="uranai()">相性を占う 💫</button>
+<div id="result"><div id="score"></div><p id="pair"></p><p id="comment"></p></div>
+</main>
+<section class="card"><h2>この占いについて</h2><p class="note">選択の組み合わせごとに結果が決まる仕組みなので、同じ選択ではいつ占っても同じ結果になります。入力はブラウザの中だけで処理され、外部に送信されることはありません。</p><p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p></section>
+<nav class="card rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../aisho-food-pair/">食べ物の好み相性占い</a></li>
+<li><a href="../aisho-season-pair/">季節タイプ相性占い</a></li>
+<li><a href="../aisho-music-pair/">音楽の好み相性占い</a></li>
+<li><a href="../aisho-travel-pair/">旅行スタイル相性占い</a></li>
+<li><a href="../aisho-work-pair/">仕事観相性占い</a></li>
+</ul></nav>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+var M=[[97, 88, 47, 54, 78, 83], [88, 93, 65, 65, 61, 44], [47, 65, 99, 53, 84, 63], [54, 65, 53, 91, 64, 65], [78, 61, 84, 64, 94, 61], [83, 44, 63, 65, 61, 93]];
+var BANDS=["推し活スタイルがぴったり重なる2人です。推し活デートは現場参戦もグッズ巡りも計画がスムーズで、布教し合えば推しの輪がどんどん広がりそう。熱量が同じ同士、語り出したら止まらない相性です。", "推し活の傾向がよく合い、相性は上々です。一緒に配信を観たりイベントに行ったりする推し活デートが自然に楽しめ、お互いの布教にも素直に乗れる組み合わせです。", "スタイルが程よく重なるバランス型です。共通の楽しみ方で盛り上がりつつ、違うスタイルの推し活も見せ合えるので、布教が成功して新しい推しが増えるかもしれません。", "推し活スタイルは少し違いますが、その分楽しみ方のレパートリーが広がります。相手のスタイルを一度体験してみると、推し活デートの選択肢が増える組み合わせです。", "スタイルは個性派同士ですが、推しを大切にする気持ちは共通のはず。お互いの推し活を尊重し合えれば、それぞれの推しを布教し合う楽しい関係になれる2人です。"];
+var NAMES=["ライブ参戦型（現場が命！）", "グッズ収集型（コレクション命）", "配信視聴型（画面越しに応援）", "創作型（描く・書く・作る）", "ゆる応援型（無理なくマイペース）", "布教型（みんなに広めたい）"];
+function uranai(){
+ var a=parseInt(document.getElementById('p1').value,10), b=parseInt(document.getElementById('p2').value,10);
+ var s=M[a][b];
+ var band=s>=90?0:s>=75?1:s>=60?2:s>=45?3:4;
+ document.getElementById('score').textContent='相性 '+s+'％';
+ document.getElementById('pair').textContent=NAMES[a]+' × '+NAMES[b];
+ document.getElementById('comment').textContent=BANDS[band];
+ document.getElementById('result').style.display='block';
+}
+</script>
+</body>
+</html>

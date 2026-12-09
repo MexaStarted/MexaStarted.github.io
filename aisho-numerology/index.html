@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数秘相性占い｜MexaStarted</title>
+<meta name="description" content="生年月日から運命数（ライフパスナンバー）を計算し、二人の相性を占う数秘相性占い。">
+<meta property="og:title" content="数秘相性占い">
+<meta property="og:description" content="生年月日から運命数（ライフパスナンバー）を計算し、二人の相性を占う数秘相性占い。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/aisho-numerology/">
+<link rel="canonical" href="https://mexastarted.github.io/aisho-numerology/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f3eafd;color:#37214a;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;padding:28px 12px 8px}header .emo{font-size:52px}h1{font-size:26px;margin:6px 0}h2{font-size:19px;border-left:5px solid #7d3fc4;padding-left:8px}
+.lead{text-align:center;opacity:.9}
+.panel{background:#ffffff;border-radius:16px;padding:20px 16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+label{display:block;font-weight:700;margin:12px 0 4px}select,input{width:100%;padding:12px;font-size:17px;border:2px solid #7d3fc4;border-radius:10px;background:#fff;color:#222}
+button.go{width:100%;margin-top:18px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:999px;background:#7d3fc4;color:#fff;cursor:pointer}button.go:active{opacity:.8}
+#result{display:none;text-align:center}#score{font-size:52px;font-weight:800;color:#7d3fc4}#comment{text-align:left}
+.ad-slot{border:2px dashed #b98fe0;border-radius:12px;padding:18px;margin:20px 0;text-align:center;color:#b98fe0;background:rgba(255,255,255,.55);font-weight:700;min-height:64px}
+.note{font-size:13px;opacity:.85}.rec ul{list-style:none;padding:0}.rec li{margin:8px 0}.rec a{display:block;background:#ffffff;border:1px solid #b98fe0;border-radius:10px;padding:12px;text-decoration:none;color:#7d3fc4;font-weight:700}
+footer{text-align:center;font-size:13px;opacity:.8;margin-top:28px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="emo">🔢🌙</div><h1>数秘相性占い</h1><p class="lead">生年月日に宿る運命数同士の共鳴を読み解く数秘占いです。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<main class="panel">
+<label for="a">あなたの生年月日</label><input id="a" type="date"><label for="b">お相手の生年月日</label><input id="b" type="date"><p class="note">入力した生年月日はブラウザの中だけで計算し、外部へ送信・保存はしません。</p><button class="go" onclick="calc()">運命数で相性を占う 🔢</button>
+<div id="result" class="panel" style="box-shadow:none"><div id="score"></div><p id="pairname" style="font-weight:700"></p><p id="comment"></p><p id="advice"></p></div>
+</main>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
+<section class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../aisho-initial/">イニシャル相性占い</a></li>
+<li><a href="../aisho-fortune/">今日の二人の相性占い</a></li>
+<li><a href="../aisho-tarot-pair/">ペアタロット相性占い</a></li>
+<li><a href="../aisho-color-pair/">カラー相性占い</a></li>
+</ul></section>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+
+function show(score,pair,detail){
+ var bands=["運命数同士が強く共鳴するペア。人生のテーマが重なり、深い理解で結ばれそうです。", "運命数の流れが穏やかに調和する組み合わせ。支え合える場面が多い相性です。", "異なる運命数が刺激を与え合うペア。互いの世界を広げ合えます。", "歩調を合わせる工夫が実を結ぶ相性。価値観のすり合わせを大切に。", "ゆっくりと響き合う運命数の組み合わせ。長く付き合うほど良さが見えてきます。"], adv="運命数は目安。日々の選択こそが二人の物語を作っていきます。";
+ var i=score>=85?0:score>=70?1:score>=55?2:score>=40?3:4;
+ document.getElementById('result').style.display='block';
+ document.getElementById('score').textContent=score+'%';
+ document.getElementById('pairname').textContent=pair;
+ document.getElementById('comment').textContent=(detail?detail+' ':'')+bands[i];
+ document.getElementById('advice').textContent=adv;
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+
+function destiny(v){var s=v.replace(/-/g,'');var n=0;for(var i=0;i<s.length;i++)n+=+s[i];while(n>9&&n!==11&&n!==22){var m=0;var t=''+n;for(var j=0;j<t.length;j++)m+=+t[j];n=m}return n}
+function calc(){
+ var x=document.getElementById('a').value,y=document.getElementById('b').value;
+ if(!x||!y){alert('二人の生年月日を入力してください');return}
+ var d1=destiny(x),d2=destiny(y);
+ var score=d1===d2?90:55+((d1*d2*7+d1+d2)%36);
+ show(Math.min(97,score),"運命数 "+d1+" × 運命数 "+d2,"数秘術で生年月日から導く運命数同士の相性です。");
+}
+
+</script>
+</body>
+</html>

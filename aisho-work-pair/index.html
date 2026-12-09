@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仕事観相性占い｜2人の好みで相性％をチェック</title>
+<meta name="description" content="2人が仕事で大事にしたいもの（安定・挑戦・自由・仲間など）から相性％を占う無料の相性占い。仕事観で2人の価値観の相性を楽しくチェック！">
+<meta property="og:title" content="仕事観相性占い">
+<meta property="og:description" content="2人が仕事で大事にしたいもの（安定・挑戦・自由・仲間など）から相性％を占う無料の相性占い。仕事観で2人の価値観の相性を楽しくチェック！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/aisho-work-pair/">
+<link rel="canonical" href="https://mexastarted.github.io/aisho-work-pair/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#fdfaf2;color:#33302a;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{text-align:center;padding:28px 12px 8px}h1{font-size:1.55em;margin:.2em 0;background:linear-gradient(90deg,#2d3436,#fdcb6e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-size:3em}.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+label{display:block;font-weight:bold;margin:10px 0 4px}select{width:100%;padding:12px;font-size:1em;border:2px solid #2d3436;border-radius:10px;background:#fff}
+button{width:100%;padding:14px;margin-top:16px;font-size:1.1em;font-weight:bold;color:#fff;border:none;border-radius:999px;background:linear-gradient(90deg,#2d3436,#fdcb6e);cursor:pointer}
+#result{display:none;text-align:center}#score{font-size:2.6em;font-weight:bold;color:#2d3436}
+.ad-slot{border:2px dashed #fdcb6e;border-radius:12px;padding:18px;margin:14px 0;text-align:center;color:#33302a;background:#fff;font-weight:bold;letter-spacing:.1em}
+.rec a{color:#2d3436}footer{text-align:center;padding:20px;font-size:.85em;opacity:.8}.note{font-size:.85em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="big">💼</div><h1>仕事観相性占い</h1><p>仕事で何を大事にするかには、その人の価値観が表れます。2人がそれぞれ『仕事で一番大事にしたいもの』を選んでください。働く仲間としても、パートナーとしても参考になる占いです。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<main class="card">
+<h2>💼 2人の好みを選んでください</h2>
+<label for="p1">1人目：仕事で一番大事にしたいものは？</label>
+<select id="p1"><option value="0">🛡️ 安定・安心</option><option value="1">🔥 挑戦・成長</option><option value="2">🕊️ 自由・裁量</option><option value="3">🤝 仲間・チームワーク</option><option value="4">🏆 成果・評価</option><option value="5">⚖️ プライベートとの両立</option></select>
+<label for="p2">2人目：仕事で一番大事にしたいものは？</label>
+<select id="p2"><option value="0">🛡️ 安定・安心</option><option value="1">🔥 挑戦・成長</option><option value="2">🕊️ 自由・裁量</option><option value="3">🤝 仲間・チームワーク</option><option value="4">🏆 成果・評価</option><option value="5">⚖️ プライベートとの両立</option></select>
+<button type="button" onclick="uranai()">相性を占う 💫</button>
+<div id="result"><div id="score"></div><p id="pair"></p><p id="comment"></p></div>
+</main>
+<section class="card"><h2>この占いについて</h2><p class="note">選択の組み合わせごとに結果が決まる仕組みなので、同じ選択ではいつ占っても同じ結果になります。入力はブラウザの中だけで処理され、外部に送信されることはありません。</p><p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p></section>
+<nav class="card rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../aisho-money-pair/">金銭感覚相性占い</a></li>
+<li><a href="../aisho-sleep-pair/">生活リズム相性占い</a></li>
+<li><a href="../aisho-hobby-pair/">趣味相性占い</a></li>
+<li><a href="../mbti-aisho/">MBTI相性占い</a></li>
+<li><a href="../oshikatsu-aisho/">推し活相性占い</a></li>
+</ul></nav>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+var M=[[90, 80, 59, 77, 86, 88], [80, 95, 50, 61, 48, 71], [59, 50, 91, 65, 69, 41], [77, 61, 65, 99, 38, 82], [86, 48, 69, 38, 94, 54], [88, 71, 41, 82, 54, 97]];
+var BANDS=["仕事観がぴったり重なる、価値観の相性がとても良い2人です。目標の立て方や頑張り方の方向が似ているため、励まし合う言葉が自然と相手に届きます。", "大事にしたいものがよく合い、相性は上々です。仕事の愚痴や喜びを共有したとき、『わかる！』と共感し合える場面が多そうな組み合わせです。", "価値観が程よく重なるバランス型です。違う視点を持ち寄ることで、仕事の悩みに対して新しい見方をプレゼントし合えます。", "仕事観は少し違いますが、それは補い合えるということでもあります。相手の大事にしているものを知っておくと、応援の仕方がぐっと的確になります。", "仕事観は個性派同士ですが、価値観の違いは優劣ではありません。お互いの『大事』を尊重できれば、むしろ視野の広い関係を築ける2人です。"];
+var NAMES=["安定・安心", "挑戦・成長", "自由・裁量", "仲間・チームワーク", "成果・評価", "プライベートとの両立"];
+function uranai(){
+ var a=parseInt(document.getElementById('p1').value,10), b=parseInt(document.getElementById('p2').value,10);
+ var s=M[a][b];
+ var band=s>=90?0:s>=75?1:s>=60?2:s>=45?3:4;
+ document.getElementById('score').textContent='相性 '+s+'％';
+ document.getElementById('pair').textContent=NAMES[a]+' × '+NAMES[b];
+ document.getElementById('comment').textContent=BANDS[band];
+ document.getElementById('result').style.display='block';
+}
+</script>
+</body>
+</html>

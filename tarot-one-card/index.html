@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ワンカードタロット｜無料でタップ占い</title>
+<meta name="description" content="1枚引きで今の恋へのメッセージを受け取るシンプルな無料タロット占い。迷ったときのヒントに、タップひとつで占えます。">
+<meta property="og:title" content="ワンカードタロット">
+<meta property="og:description" content="1枚引きで今の恋へのメッセージを受け取るシンプルな無料タロット占い。迷ったときのヒントに、タップひとつで占えます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/tarot-one-card/">
+<link rel="canonical" href="https://mexastarted.github.io/tarot-one-card/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:linear-gradient(160deg,#0f2a43,#1d5f7a);color:#fff;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.7rem;text-align:center;margin:.4em 0} .sub{text-align:center;opacity:.92;font-size:.95rem}
+.card-area{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.pos{flex:1 1 150px;max-width:170px;text-align:center} .pos h3{font-size:.85rem;margin:.4em 0;color:#bfe9ff}
+.tcard{background:#f2fbff;color:#33262e;border-radius:14px;padding:18px 10px;min-height:170px;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:flip .5s ease}
+@keyframes flip{from{transform:rotateY(70deg);opacity:.3}to{transform:rotateY(0);opacity:1}}
+.tcard .icon{font-size:2.6rem} .tcard .name{font-weight:bold;font-size:1.05rem;margin:.3em 0}
+.tcard p{font-size:.82rem;margin:.3em 0;text-align:left} .tip{color:#1d5f7a;font-weight:bold}
+button.main{display:block;margin:18px auto;background:#bfe9ff;color:#33262e;border:0;border-radius:999px;padding:14px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;width:100%;max-width:340px}
+button.main:active{transform:scale(.97)}
+input[type=text]{width:100%;padding:10px;border-radius:8px;border:0;margin:4px 0 10px;font-size:1rem}
+.moods{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.moods button{border:2px solid #bfe9ff;background:transparent;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.moods button.sel{background:#bfe9ff;color:#33262e;font-weight:bold}
+.ad-slot{border:2px dashed #bfe9ff;border-radius:10px;padding:14px;text-align:center;margin:22px 0;background:rgba(255,255,255,.08);font-size:.85rem}
+.note{font-size:.8rem;opacity:.9;background:rgba(0,0,0,.22);border-radius:10px;padding:10px 12px}
+.rec{background:rgba(255,255,255,.1);border-radius:12px;padding:14px 18px;margin-top:22px} .rec h2{font-size:1.05rem;margin:.2em 0 .5em}
+.rec ul{list-style:none;padding:0;margin:0} .rec li{margin:.45em 0} .rec a{color:#bfe9ff}
+footer{text-align:center;font-size:.8rem;opacity:.85;margin-top:26px}
+.compare{background:#f2fbff;color:#33262e;border-radius:12px;padding:12px 16px;font-size:.9rem;margin-top:8px}
+</style></head><body><div class="wrap">
+<header><h1>ワンカードタロット</h1><p class="sub">質問はひとつだけ。いまの恋について心の中で唱えてから、カードを1枚引いてください。短いメッセージで、今日からできるヒントをお届けします。</p></header>
+
+<button class="main" id="drawBtn">カードを1枚引く</button>
+<div class="card-area" id="area"></div>
+<div id="extraOut"></div>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt=""></section>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
+<nav class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../love-tarot-uranai/">恋愛タロット占い</a></li>
+<li><a href="../tarot-yes-no/">YES/NOタロット</a></li>
+<li><a href="../tarot-today/">今日のタロット</a></li>
+<li><a href="../tarot-crush/">片思いタロット</a></li>
+</ul></nav>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+const CARDS=[{"name": "愚者", "icon": "🕊️", "meaning": "肩の力を抜いて。恋の正解探しより、まず楽しむ気持ちが運を開きます。", "tip": "今の恋へ：軽やかな誘いが意外な好反応を呼びます。"}, {"name": "女帝", "icon": "🌹", "meaning": "受け取る愛情に敏感になれる時期。甘えることも恋の技術です。", "tip": "今の恋へ：お礼と笑顔を多めに返してみて。"}, {"name": "戦車", "icon": "🏇", "meaning": "気持ちが決まったら一直線。行動の速さがこの恋の味方です。", "tip": "今の恋へ：連絡は今日中に返すのが吉。"}, {"name": "力", "icon": "🦁", "meaning": "強がりより優しい強さ。相手の弱さを受け止める余裕が光ります。", "tip": "今の恋へ：励ましの一言が相手の心に残ります。"}, {"name": "吊るされた男", "icon": "🌿", "meaning": "今は動かないことが答えになる場面。待つ時間も恋の一部です。", "tip": "今の恋へ：返信を急かさない落ち着きが信頼に。"}, {"name": "死神", "icon": "🦋", "meaning": "終わりは始まりの合図。古いパターンを手放すと新しい風が入ります。", "tip": "今の恋へ：過去の恋と比べる癖をそっと卒業。"}, {"name": "節制", "icon": "🍵", "meaning": "ペース配分が大切なとき。近づきすぎず離れすぎず、心地よい距離を。", "tip": "今の恋へ：会う頻度のバランスを見直してみて。"}, {"name": "悪魔", "icon": "🍷", "meaning": "魅力に飲まれやすい暗示。ときめきと冷静さ、両方を持って。", "tip": "今の恋へ：夜の勢いで送る長文は一晩寝かせて。"}, {"name": "審判", "icon": "🔔", "meaning": "止まっていた話が再び動き出すサイン。懐かしい連絡にも注目。", "tip": "今の恋へ：素直な返事が再スタートの鍵です。"}, {"name": "教皇", "icon": "⛪", "meaning": "誠実な関係を求める心が高まっています。真面目な話ができる相手が吉。", "tip": "今の恋へ：将来の話を少しだけ共有してみて。"}, {"name": "車輪の天使（運命の輪）", "icon": "🎠", "meaning": "タイミングの波が来ています。流れに身を任せる勇気を。", "tip": "今の恋へ：誘われたらまず乗ってみるのがおすすめ。"}, {"name": "月の女神（月）", "icon": "🌜", "meaning": "気持ちが揺れるのは本気の証拠。揺れながら進んで大丈夫。", "tip": "今の恋へ：不安は相手への質問に変えて伝えてみて。"}];
+const POSITIONS=["あなたへのメッセージ"];
+
+let mood='';
+function pick(n){const a=[...CARDS];const r=[];for(let i=0;i<n;i++){r.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);}return r;}
+function render(list){document.getElementById('area').innerHTML=list.map((c,i)=>`<div class="pos"><h3>${POSITIONS[i]}</h3><div class="tcard"><div class="icon">${c.icon}</div><div class="name">${c.name}</div><p>${c.meaning}</p><p class="tip">${c.tip}</p></div></div>`).join('');document.getElementById('extraOut').innerHTML='';}
+document.getElementById('drawBtn').addEventListener('click',()=>render(pick(POSITIONS.length)));
+
+</script></body></html>

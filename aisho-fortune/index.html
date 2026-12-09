@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日の二人の相性占い｜MexaStarted</title>
+<meta name="description" content="二人の星座と今日の日付から、その日限定の相性を占う今日の二人の相性占い。毎日変わるスコアをチェック。">
+<meta property="og:title" content="今日の二人の相性占い">
+<meta property="og:description" content="二人の星座と今日の日付から、その日限定の相性を占う今日の二人の相性占い。毎日変わるスコアをチェック。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/aisho-fortune/">
+<link rel="canonical" href="https://mexastarted.github.io/aisho-fortune/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fff7e0;color:#4a3d21;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;padding:28px 12px 8px}header .emo{font-size:52px}h1{font-size:26px;margin:6px 0}h2{font-size:19px;border-left:5px solid #d19a1f;padding-left:8px}
+.lead{text-align:center;opacity:.9}
+.panel{background:#ffffff;border-radius:16px;padding:20px 16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+label{display:block;font-weight:700;margin:12px 0 4px}select,input{width:100%;padding:12px;font-size:17px;border:2px solid #d19a1f;border-radius:10px;background:#fff;color:#222}
+button.go{width:100%;margin-top:18px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:999px;background:#d19a1f;color:#fff;cursor:pointer}button.go:active{opacity:.8}
+#result{display:none;text-align:center}#score{font-size:52px;font-weight:800;color:#d19a1f}#comment{text-align:left}
+.ad-slot{border:2px dashed #e8cd77;border-radius:12px;padding:18px;margin:20px 0;text-align:center;color:#e8cd77;background:rgba(255,255,255,.55);font-weight:700;min-height:64px}
+.note{font-size:13px;opacity:.85}.rec ul{list-style:none;padding:0}.rec li{margin:8px 0}.rec a{display:block;background:#ffffff;border:1px solid #e8cd77;border-radius:10px;padding:12px;text-decoration:none;color:#d19a1f;font-weight:700}
+footer{text-align:center;font-size:13px;opacity:.8;margin-top:28px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="emo">🌅💫</div><h1>今日の二人の相性占い</h1><p class="lead">今日という日と二人の星座が出会う、その日だけの相性占い。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<main class="panel">
+<label for="a">あなたの星座</label><select id="a"><option value="0">牡羊座</option><option value="1">牡牛座</option><option value="2">双子座</option><option value="3">蟹座</option><option value="4">獅子座</option><option value="5">乙女座</option><option value="6">天秤座</option><option value="7">蠍座</option><option value="8">射手座</option><option value="9">山羊座</option><option value="10">水瓶座</option><option value="11">魚座</option></select><label for="b">お相手の星座</label><select id="b"><option value="0">牡羊座</option><option value="1">牡牛座</option><option value="2">双子座</option><option value="3">蟹座</option><option value="4">獅子座</option><option value="5">乙女座</option><option value="6">天秤座</option><option value="7">蠍座</option><option value="8">射手座</option><option value="9">山羊座</option><option value="10">水瓶座</option><option value="11">魚座</option></select><p class="note">今日の日付をもとに計算するので、結果は日ごとに変わります。日付は端末の時計から取得し、外部へ送信しません。</p><button class="go" onclick="calc()">今日の相性を占う 🌅</button>
+<div id="result" class="panel" style="box-shadow:none"><div id="score"></div><p id="pairname" style="font-weight:700"></p><p id="comment"></p><p id="advice"></p></div>
+</main>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
+<section class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../aisho-tarot-pair/">ペアタロット相性占い</a></li>
+<li><a href="../aisho-color-pair/">カラー相性占い</a></li>
+<li><a href="../aisho-animal-pair/">動物占い相性</a></li>
+<li><a href="../aisho-seiza/">星座ペア相性占い</a></li>
+</ul></section>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+
+function show(score,pair,detail){
+ var bands=["今日は二人の星回りがぴたりと重なる日。思い切った誘いが実りやすい流れです。", "今日の二人は穏やかに好調。いつもの会話に少しだけ優しさを足してみて。", "今日は小さなサプライズが効く日。相手の好きなものを思い出してみてください。", "今日はペース調整の日。急がず、相手の話を最後まで聞くことが鍵になります。", "今日は充電の日。無理に盛り上げず、穏やかな時間を共有するのがおすすめです。"], adv="占いはその日の目安。明日の二人はまた違う輝きを見せてくれます。";
+ var i=score>=85?0:score>=70?1:score>=55?2:score>=40?3:4;
+ document.getElementById('result').style.display='block';
+ document.getElementById('score').textContent=score+'%';
+ document.getElementById('pairname').textContent=pair;
+ document.getElementById('comment').textContent=(detail?detail+' ':'')+bands[i];
+ document.getElementById('advice').textContent=adv;
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+
+var signs=["牡羊座","牡牛座","双子座","蟹座","獅子座","乙女座","天秤座","蠍座","射手座","山羊座","水瓶座","魚座"];
+function calc(){
+ var x=+document.getElementById('a').value,y=+document.getElementById('b').value;
+ var d=new Date();var seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+ var score=35+(hashStr(signs[x]+signs[y]+seed)%64);
+ show(score,signs[x]+" × "+signs[y]+"（"+(d.getMonth()+1)+"月"+d.getDate()+"日）","今日の日付と星座の組み合わせから出した、その日限定のスコアです。");
+}
+
+</script>
+</body>
+</html>

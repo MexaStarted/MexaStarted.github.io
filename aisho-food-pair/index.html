@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食べ物の好み相性占い｜2人の好みで相性％をチェック</title>
+<meta name="description" content="2人の好きな食べ物ジャンルから相性％を占う無料の相性占い。お寿司、ラーメン、スイーツなど食の好みで2人の相性を楽しくチェック！">
+<meta property="og:title" content="食べ物の好み相性占い">
+<meta property="og:description" content="2人の好きな食べ物ジャンルから相性％を占う無料の相性占い。お寿司、ラーメン、スイーツなど食の好みで2人の相性を楽しくチェック！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/aisho-food-pair/">
+<link rel="canonical" href="https://mexastarted.github.io/aisho-food-pair/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#fff7f0;color:#4a2c1a;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{text-align:center;padding:28px 12px 8px}h1{font-size:1.55em;margin:.2em 0;background:linear-gradient(90deg,#ff7a59,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-size:3em}.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+label{display:block;font-weight:bold;margin:10px 0 4px}select{width:100%;padding:12px;font-size:1em;border:2px solid #ff7a59;border-radius:10px;background:#fff}
+button{width:100%;padding:14px;margin-top:16px;font-size:1.1em;font-weight:bold;color:#fff;border:none;border-radius:999px;background:linear-gradient(90deg,#ff7a59,#ffb347);cursor:pointer}
+#result{display:none;text-align:center}#score{font-size:2.6em;font-weight:bold;color:#ff7a59}
+.ad-slot{border:2px dashed #ffb347;border-radius:12px;padding:18px;margin:14px 0;text-align:center;color:#4a2c1a;background:#fff;font-weight:bold;letter-spacing:.1em}
+.rec a{color:#ff7a59}footer{text-align:center;padding:20px;font-size:.85em;opacity:.8}.note{font-size:.85em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="big">🍜</div><h1>食べ物の好み相性占い</h1><p>「食の好みが合うかどうか」は一緒に過ごす時間の楽しさに直結します。2人がそれぞれ好きな食べ物ジャンルを選んでください。デートのごはん選びのヒントにもどうぞ。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<main class="card">
+<h2>🍜 2人の好みを選んでください</h2>
+<label for="p1">1人目：好きな食べ物ジャンルは？</label>
+<select id="p1"><option value="0">🍣 お寿司・海鮮</option><option value="1">🍜 ラーメン・麺類</option><option value="2">🍖 焼肉・お肉料理</option><option value="3">🍝 パスタ・イタリアン</option><option value="4">🍰 スイーツ・カフェ</option><option value="5">🍛 カレー・エスニック</option></select>
+<label for="p2">2人目：好きな食べ物ジャンルは？</label>
+<select id="p2"><option value="0">🍣 お寿司・海鮮</option><option value="1">🍜 ラーメン・麺類</option><option value="2">🍖 焼肉・お肉料理</option><option value="3">🍝 パスタ・イタリアン</option><option value="4">🍰 スイーツ・カフェ</option><option value="5">🍛 カレー・エスニック</option></select>
+<button type="button" onclick="uranai()">相性を占う 💫</button>
+<div id="result"><div id="score"></div><p id="pair"></p><p id="comment"></p></div>
+</main>
+<section class="card"><h2>この占いについて</h2><p class="note">選択の組み合わせごとに結果が決まる仕組みなので、同じ選択ではいつ占っても同じ結果になります。入力はブラウザの中だけで処理され、外部に送信されることはありません。</p><p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p></section>
+<nav class="card rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../aisho-season-pair/">季節タイプ相性占い</a></li>
+<li><a href="../aisho-music-pair/">音楽の好み相性占い</a></li>
+<li><a href="../aisho-travel-pair/">旅行スタイル相性占い</a></li>
+<li><a href="../aisho-work-pair/">仕事観相性占い</a></li>
+<li><a href="../aisho-money-pair/">金銭感覚相性占い</a></li>
+</ul></nav>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+var M=[[95, 61, 52, 63, 62, 69], [61, 93, 96, 84, 41, 93], [52, 96, 90, 43, 85, 54], [63, 84, 43, 94, 57, 52], [62, 41, 85, 57, 92, 55], [69, 93, 54, 52, 55, 94]];
+var BANDS=["まるでフルコースのように息ぴったり！食の好みがここまで合う2人は、ごはんデートの店選びで迷うことがなさそうです。新しいお店の開拓も一緒に楽しめそう。", "食の好みがよく合い、相性は上々です。お互いの『今日これ食べたい！』が重なる日が多く、一緒の食事が自然と笑顔になる組み合わせです。", "好みが程よく重なり、程よく違うバランス型の2人です。相手のおすすめを試してみると、新しい『好き』が増えるかもしれません。", "食の好みは少し違いますが、それは『交換して味見する楽しみ』があるということ。シェアできるメニューを選ぶと、違いが会話のスパイスになります。", "好みはかなり個性派同士ですが、否定し合わなければ大丈夫。フードコートのように『別々のものを同じテーブルで』というスタイルも、この2人なら楽しく成立します。"];
+var NAMES=["お寿司・海鮮", "ラーメン・麺類", "焼肉・お肉料理", "パスタ・イタリアン", "スイーツ・カフェ", "カレー・エスニック"];
+function uranai(){
+ var a=parseInt(document.getElementById('p1').value,10), b=parseInt(document.getElementById('p2').value,10);
+ var s=M[a][b];
+ var band=s>=90?0:s>=75?1:s>=60?2:s>=45?3:4;
+ document.getElementById('score').textContent='相性 '+s+'％';
+ document.getElementById('pair').textContent=NAMES[a]+' × '+NAMES[b];
+ document.getElementById('comment').textContent=BANDS[band];
+ document.getElementById('result').style.display='block';
+}
+</script>
+</body>
+</html>

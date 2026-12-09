@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日のタロット｜無料でタップ占い</title>
+<meta name="description" content="1枚引きで今日一日の恋愛運とラッキーアクションが分かる無料タロット占い。朝のチェックにもおすすめです。">
+<meta property="og:title" content="今日のタロット">
+<meta property="og:description" content="1枚引きで今日一日の恋愛運とラッキーアクションが分かる無料タロット占い。朝のチェックにもおすすめです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/tarot-today/">
+<link rel="canonical" href="https://mexastarted.github.io/tarot-today/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:linear-gradient(160deg,#4a2405,#b96a12);color:#fff;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.7rem;text-align:center;margin:.4em 0} .sub{text-align:center;opacity:.92;font-size:.95rem}
+.card-area{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.pos{flex:1 1 150px;max-width:170px;text-align:center} .pos h3{font-size:.85rem;margin:.4em 0;color:#ffe3ae}
+.tcard{background:#fffaf0;color:#33262e;border-radius:14px;padding:18px 10px;min-height:170px;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:flip .5s ease}
+@keyframes flip{from{transform:rotateY(70deg);opacity:.3}to{transform:rotateY(0);opacity:1}}
+.tcard .icon{font-size:2.6rem} .tcard .name{font-weight:bold;font-size:1.05rem;margin:.3em 0}
+.tcard p{font-size:.82rem;margin:.3em 0;text-align:left} .tip{color:#b96a12;font-weight:bold}
+button.main{display:block;margin:18px auto;background:#ffe3ae;color:#33262e;border:0;border-radius:999px;padding:14px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;width:100%;max-width:340px}
+button.main:active{transform:scale(.97)}
+input[type=text]{width:100%;padding:10px;border-radius:8px;border:0;margin:4px 0 10px;font-size:1rem}
+.moods{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.moods button{border:2px solid #ffe3ae;background:transparent;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.moods button.sel{background:#ffe3ae;color:#33262e;font-weight:bold}
+.ad-slot{border:2px dashed #ffe3ae;border-radius:10px;padding:14px;text-align:center;margin:22px 0;background:rgba(255,255,255,.08);font-size:.85rem}
+.note{font-size:.8rem;opacity:.9;background:rgba(0,0,0,.22);border-radius:10px;padding:10px 12px}
+.rec{background:rgba(255,255,255,.1);border-radius:12px;padding:14px 18px;margin-top:22px} .rec h2{font-size:1.05rem;margin:.2em 0 .5em}
+.rec ul{list-style:none;padding:0;margin:0} .rec li{margin:.45em 0} .rec a{color:#ffe3ae}
+footer{text-align:center;font-size:.8rem;opacity:.85;margin-top:26px}
+.compare{background:#fffaf0;color:#33262e;border-radius:12px;padding:12px 16px;font-size:.9rem;margin-top:8px}
+</style></head><body><div class="wrap">
+<header><h1>今日のタロット</h1><p class="sub">今日の恋の天気予報です。カードを1枚引くと、今日の恋愛運のテーマと、運を味方にするラッキーアクションをお伝えします。</p></header>
+
+<button class="main" id="drawBtn">今日のカードを引く</button>
+<div class="card-area" id="area"></div>
+<div id="extraOut"></div>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt=""></section>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
+<nav class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../love-tarot-uranai/">恋愛タロット占い</a></li>
+<li><a href="../tarot-one-card/">ワンカードタロット</a></li>
+<li><a href="../tarot-yes-no/">YES/NOタロット</a></li>
+<li><a href="../tarot-crush/">片思いタロット</a></li>
+</ul></nav>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+const CARDS=[{"name": "太陽", "icon": "🌞", "meaning": "笑顔が最強の武器になる一日。明るい挨拶が恋の火種に。", "tip": "ラッキーアクション：相手の良いところを口に出して褒める"}, {"name": "女帝", "icon": "🌻", "meaning": "ゆったりした魅力が増す日。受け身でも好印象が残ります。", "tip": "ラッキーアクション：お気に入りの香りをまとう"}, {"name": "魔術師", "icon": "✨", "meaning": "小さな工夫が効く日。話題の準備が会話を弾ませます。", "tip": "ラッキーアクション：相手の好きなものの話題をひとつ用意する"}, {"name": "恋人", "icon": "💌", "meaning": "選択の場面がありそう。直感で選んだ方が後悔しない日。", "tip": "ラッキーアクション：迷ったら先に連絡した方を優先する"}, {"name": "運命の輪", "icon": "🍀", "meaning": "偶然の出来事に恋のヒント。予定外の寄り道が吉。", "tip": "ラッキーアクション：いつもと違う道・店を選んでみる"}, {"name": "正義", "icon": "📏", "meaning": "公平なやり取りが信頼を深める日。お礼はきちんと形に。", "tip": "ラッキーアクション：借りていた物を感謝と一緒に返す"}, {"name": "隠者", "icon": "☕", "meaning": "静かな時間が恋を育てる日。一人の充実が魅力に直結。", "tip": "ラッキーアクション：カフェで好きな本を30分読む"}, {"name": "星", "icon": "💫", "meaning": "願いを言葉にすると動き出す日。未来の話が吉。", "tip": "ラッキーアクション：行きたい場所をひとつ相手に伝える"}, {"name": "月", "icon": "🌙", "meaning": "感受性が高まる日。相手の小さな変化に気づけそう。", "tip": "ラッキーアクション：相手の体調を気づかう一言を送る"}, {"name": "塔", "icon": "🌦️", "meaning": "予定変更がありそうな日。でも代替案が意外と楽しい展開に。", "tip": "ラッキーアクション：プランBを先に考えておく"}, {"name": "節制", "icon": "🍰", "meaning": "穏やかなペースが心地よい日。甘いもののシェアが距離を縮めます。", "tip": "ラッキーアクション：小さなお菓子を分け合う"}, {"name": "世界", "icon": "🎈", "meaning": "物事が一区切りつく日。感謝を伝えると次の扉が開きます。", "tip": "ラッキーアクション：ありがとうのメッセージを送る"}];
+const POSITIONS=["今日の恋愛運"];
+
+let mood='';
+function pick(n){const a=[...CARDS];const r=[];for(let i=0;i<n;i++){r.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);}return r;}
+function render(list){document.getElementById('area').innerHTML=list.map((c,i)=>`<div class="pos"><h3>${POSITIONS[i]}</h3><div class="tcard"><div class="icon">${c.icon}</div><div class="name">${c.name}</div><p>${c.meaning}</p><p class="tip">${c.tip}</p></div></div>`).join('');document.getElementById('extraOut').innerHTML='';}
+document.getElementById('drawBtn').addEventListener('click',()=>render(pick(POSITIONS.length)));
+
+</script></body></html>

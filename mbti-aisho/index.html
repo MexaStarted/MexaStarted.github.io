@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBTI相性占い｜2人の好みで相性％をチェック</title>
+<meta name="description" content="2人のMBTIタイプ（16タイプ）を選んで相性％を占う無料の相性占い。タイプの組み合わせから決定的に計算する、傾向を楽しむエンターテインメント占いです。">
+<meta property="og:title" content="MBTI相性占い">
+<meta property="og:description" content="2人のMBTIタイプ（16タイプ）を選んで相性％を占う無料の相性占い。タイプの組み合わせから決定的に計算する、傾向を楽しむエンターテインメント占いです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/mbti-aisho/">
+<link rel="canonical" href="https://mexastarted.github.io/mbti-aisho/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#f8f5fc;color:#352d4a;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{text-align:center;padding:28px 12px 8px}h1{font-size:1.55em;margin:.2em 0;background:linear-gradient(90deg,#7d5ba6,#f2a65a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-size:3em}.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+label{display:block;font-weight:bold;margin:10px 0 4px}select{width:100%;padding:12px;font-size:1em;border:2px solid #7d5ba6;border-radius:10px;background:#fff}
+button{width:100%;padding:14px;margin-top:16px;font-size:1.1em;font-weight:bold;color:#fff;border:none;border-radius:999px;background:linear-gradient(90deg,#7d5ba6,#f2a65a);cursor:pointer}
+#result{display:none;text-align:center}#score{font-size:2.6em;font-weight:bold;color:#7d5ba6}
+.ad-slot{border:2px dashed #f2a65a;border-radius:12px;padding:18px;margin:14px 0;text-align:center;color:#352d4a;background:#fff;font-weight:bold;letter-spacing:.1em}
+.rec a{color:#7d5ba6}footer{text-align:center;padding:20px;font-size:.85em;opacity:.8}.note{font-size:.85em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="big">🧩</div><h1>MBTI相性占い</h1><p>16タイプから2人のタイプをそれぞれ選んでください。タイプの組み合わせごとに決まった相性％と、相性のポイントを表示します。友達同士やパートナーとの話題作りにどうぞ。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3K07UA+515E+5YRHE" rel="nofollow">マッチングアプリの写真なら【オトフィー】</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIND4+3K07UA+515E+5YRHE" alt=""></section>
+<main class="card">
+<h2>🧩 2人の好みを選んでください</h2>
+<label for="p1">1人目：MBTIタイプは？</label>
+<select id="p1"><option value="0">🦉 INTJ（建築家）</option><option value="1">🔬 INTP（論理学者）</option><option value="2">👑 ENTJ（指揮官）</option><option value="3">💡 ENTP（討論者）</option><option value="4">🌌 INFJ（提唱者）</option><option value="5">📖 INFP（仲介者）</option><option value="6">🎓 ENFJ（主人公）</option><option value="7">🎉 ENFP（広報運動家）</option><option value="8">📋 ISTJ（管理者）</option><option value="9">🛡️ ISFJ（擁護者）</option><option value="10">📣 ESTJ（幹部）</option><option value="11">🤗 ESFJ（領事）</option><option value="12">🧗 ISTP（巨匠）</option><option value="13">🎨 ISFP（冒険家）</option><option value="14">🚀 ESTP（起業家）</option><option value="15">🎤 ESFP（エンターテイナー）</option></select>
+<label for="p2">2人目：MBTIタイプは？</label>
+<select id="p2"><option value="0">🦉 INTJ（建築家）</option><option value="1">🔬 INTP（論理学者）</option><option value="2">👑 ENTJ（指揮官）</option><option value="3">💡 ENTP（討論者）</option><option value="4">🌌 INFJ（提唱者）</option><option value="5">📖 INFP（仲介者）</option><option value="6">🎓 ENFJ（主人公）</option><option value="7">🎉 ENFP（広報運動家）</option><option value="8">📋 ISTJ（管理者）</option><option value="9">🛡️ ISFJ（擁護者）</option><option value="10">📣 ESTJ（幹部）</option><option value="11">🤗 ESFJ（領事）</option><option value="12">🧗 ISTP（巨匠）</option><option value="13">🎨 ISFP（冒険家）</option><option value="14">🚀 ESTP（起業家）</option><option value="15">🎤 ESFP（エンターテイナー）</option></select>
+<button type="button" onclick="uranai()">相性を占う 💫</button>
+<div id="result"><div id="score"></div><p id="pair"></p><p id="comment"></p></div>
+</main>
+<section class="card"><h2>この占いについて</h2><p class="note">選択の組み合わせごとに結果が決まる仕組みなので、同じ選択ではいつ占っても同じ結果になります。入力はブラウザの中だけで処理され、外部に送信されることはありません。</p><p style="font-size:.85em">※この占いは公式のMBTI診断ではなく、タイプの傾向を楽しむエンターテインメントです。タイプは目安としてお楽しみください。</p><p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p></section>
+<nav class="card rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../oshikatsu-aisho/">推し活相性占い</a></li>
+<li><a href="../aisho-food-pair/">食べ物の好み相性占い</a></li>
+<li><a href="../aisho-season-pair/">季節タイプ相性占い</a></li>
+<li><a href="../aisho-music-pair/">音楽の好み相性占い</a></li>
+<li><a href="../aisho-travel-pair/">旅行スタイル相性占い</a></li>
+</ul></nav>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+var M=[[99, 39, 46, 46, 54, 94, 38, 57, 94, 79, 51, 94, 60, 86, 52, 85], [39, 90, 78, 91, 82, 95, 87, 82, 54, 94, 38, 85, 62, 91, 83, 80], [46, 78, 91, 90, 64, 66, 91, 45, 49, 38, 95, 61, 90, 82, 94, 85], [46, 91, 90, 97, 90, 76, 91, 68, 85, 45, 53, 68, 75, 76, 68, 61], [54, 82, 64, 90, 93, 41, 83, 51, 52, 59, 72, 85, 53, 48, 78, 86], [94, 95, 66, 76, 41, 90, 59, 54, 55, 53, 61, 49, 51, 78, 75, 87], [38, 87, 91, 91, 83, 59, 92, 73, 63, 47, 91, 74, 46, 55, 71, 96], [57, 82, 45, 68, 51, 54, 73, 96, 40, 67, 68, 40, 57, 51, 70, 42], [94, 54, 49, 85, 52, 55, 63, 40, 94, 51, 79, 45, 50, 86, 73, 52], [79, 94, 38, 45, 59, 53, 47, 67, 51, 93, 78, 93, 52, 68, 84, 79], [51, 38, 95, 53, 72, 61, 91, 68, 79, 78, 95, 81, 77, 67, 67, 64], [94, 85, 61, 68, 85, 49, 74, 40, 45, 93, 81, 92, 55, 74, 79, 52], [60, 62, 90, 75, 53, 51, 46, 57, 50, 52, 77, 55, 94, 83, 92, 92], [86, 91, 82, 76, 48, 78, 55, 51, 86, 68, 67, 74, 83, 95, 50, 53], [52, 83, 94, 68, 78, 75, 71, 70, 73, 84, 67, 79, 92, 50, 93, 53], [85, 80, 85, 61, 86, 87, 96, 42, 52, 79, 64, 52, 92, 53, 53, 92]];
+var BANDS=["タイプの組み合わせとして非常に相性が良いとされるペアです。考え方のクセやエネルギーの向け方がかみ合い、会話のリズムが自然と合う傾向があります。お互いの強みを引き出し合える組み合わせです。", "相性は上々です。価値観やコミュニケーションの取り方に共通点が多く、一緒にいて居心地の良さを感じやすい組み合わせといわれます。", "バランスの取れた組み合わせです。似ている部分が安心感を、違う部分が刺激を与えてくれます。相手の視点を知るほど関係が深まるタイプのペアです。", "タイプの傾向は少し違いますが、その違いが補い合いになることも多い組み合わせです。相手の考え方を『面白い』と捉えられると、関係はぐっと楽しくなります。", "個性が際立つ同士の組み合わせです。考え方の違いは優劣ではなく個性。お互いの世界を尊重し合えれば、他にはないユニークな関係を築ける2人です。"];
+var NAMES=["INTJ（建築家）", "INTP（論理学者）", "ENTJ（指揮官）", "ENTP（討論者）", "INFJ（提唱者）", "INFP（仲介者）", "ENFJ（主人公）", "ENFP（広報運動家）", "ISTJ（管理者）", "ISFJ（擁護者）", "ESTJ（幹部）", "ESFJ（領事）", "ISTP（巨匠）", "ISFP（冒険家）", "ESTP（起業家）", "ESFP（エンターテイナー）"];
+function uranai(){
+ var a=parseInt(document.getElementById('p1').value,10), b=parseInt(document.getElementById('p2').value,10);
+ var s=M[a][b];
+ var band=s>=90?0:s>=75?1:s>=60?2:s>=45?3:4;
+ document.getElementById('score').textContent='相性 '+s+'％';
+ document.getElementById('pair').textContent=NAMES[a]+' × '+NAMES[b];
+ document.getElementById('comment').textContent=BANDS[band];
+ document.getElementById('result').style.display='block';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅行スタイル相性占い｜2人の好みで相性％をチェック</title>
+<meta name="description" content="2人の行きたい旅行タイプ（海・山・街・温泉など）から相性％を占う無料の相性占い。旅行スタイルで2人の相性を楽しくチェック！">
+<meta property="og:title" content="旅行スタイル相性占い">
+<meta property="og:description" content="2人の行きたい旅行タイプ（海・山・街・温泉など）から相性％を占う無料の相性占い。旅行スタイルで2人の相性を楽しくチェック！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/aisho-travel-pair/">
+<link rel="canonical" href="https://mexastarted.github.io/aisho-travel-pair/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#effaf7;color:#1e3a3a;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{text-align:center;padding:28px 12px 8px}h1{font-size:1.55em;margin:.2em 0;background:linear-gradient(90deg,#0984e3,#00b894);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-size:3em}.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+label{display:block;font-weight:bold;margin:10px 0 4px}select{width:100%;padding:12px;font-size:1em;border:2px solid #0984e3;border-radius:10px;background:#fff}
+button{width:100%;padding:14px;margin-top:16px;font-size:1.1em;font-weight:bold;color:#fff;border:none;border-radius:999px;background:linear-gradient(90deg,#0984e3,#00b894);cursor:pointer}
+#result{display:none;text-align:center}#score{font-size:2.6em;font-weight:bold;color:#0984e3}
+.ad-slot{border:2px dashed #00b894;border-radius:12px;padding:18px;margin:14px 0;text-align:center;color:#1e3a3a;background:#fff;font-weight:bold;letter-spacing:.1em}
+.rec a{color:#0984e3}footer{text-align:center;padding:20px;font-size:.85em;opacity:.8}.note{font-size:.85em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="big">✈️</div><h1>旅行スタイル相性占い</h1><p>旅行の好みは、一緒に過ごす時間の設計図のようなもの。2人がそれぞれ『今行きたい！』と思う旅行タイプを選んでください。次の旅の計画のヒントになるかもしれません。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<main class="card">
+<h2>✈️ 2人の好みを選んでください</h2>
+<label for="p1">1人目：行きたい旅行タイプは？</label>
+<select id="p1"><option value="0">🏖️ 海・リゾート</option><option value="1">⛰️ 山・自然・アウトドア</option><option value="2">🏙️ 街歩き・観光名所</option><option value="3">♨️ 温泉・のんびり癒やし</option><option value="4">🍽️ グルメ旅・食べ歩き</option><option value="5">🏯 歴史・文化めぐり</option></select>
+<label for="p2">2人目：行きたい旅行タイプは？</label>
+<select id="p2"><option value="0">🏖️ 海・リゾート</option><option value="1">⛰️ 山・自然・アウトドア</option><option value="2">🏙️ 街歩き・観光名所</option><option value="3">♨️ 温泉・のんびり癒やし</option><option value="4">🍽️ グルメ旅・食べ歩き</option><option value="5">🏯 歴史・文化めぐり</option></select>
+<button type="button" onclick="uranai()">相性を占う 💫</button>
+<div id="result"><div id="score"></div><p id="pair"></p><p id="comment"></p></div>
+</main>
+<section class="card"><h2>この占いについて</h2><p class="note">選択の組み合わせごとに結果が決まる仕組みなので、同じ選択ではいつ占っても同じ結果になります。入力はブラウザの中だけで処理され、外部に送信されることはありません。</p><p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p></section>
+<nav class="card rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../aisho-work-pair/">仕事観相性占い</a></li>
+<li><a href="../aisho-money-pair/">金銭感覚相性占い</a></li>
+<li><a href="../aisho-sleep-pair/">生活リズム相性占い</a></li>
+<li><a href="../aisho-hobby-pair/">趣味相性占い</a></li>
+<li><a href="../mbti-aisho/">MBTI相性占い</a></li>
+</ul></nav>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+var M=[[90, 41, 57, 70, 74, 50], [41, 99, 56, 90, 76, 76], [57, 56, 97, 67, 89, 50], [70, 90, 67, 95, 77, 61], [74, 76, 89, 77, 92, 63], [50, 76, 50, 61, 63, 93]];
+var BANDS=["旅の行き先で意見がぴったり合う、最高の旅パートナー同士です。計画を立てる段階からワクワクを共有でき、現地でも足並みがそろう相性です。", "旅行スタイルがよく合い、相性は上々です。お互いの『行きたい』が重なりやすく、一緒の旅が思い出深いものになりやすい組み合わせです。", "好みが程よく重なるバランス型です。1回の旅に両方の希望を半分ずつ入れると、満足度の高いオリジナルプランが作れそう。", "行きたい場所は少し違いますが、旅程を工夫すれば両方楽しめます。午前は相手の希望、午後は自分の希望、という分け方もおすすめの組み合わせです。", "旅の好みは個性派同士ですが、違う行き先を提案し合えるのは旅の幅が広がるということ。交互に行き先を決めるルールにすれば、毎回新しい世界に出会える2人です。"];
+var NAMES=["海・リゾート", "山・自然・アウトドア", "街歩き・観光名所", "温泉・のんびり癒やし", "グルメ旅・食べ歩き", "歴史・文化めぐり"];
+function uranai(){
+ var a=parseInt(document.getElementById('p1').value,10), b=parseInt(document.getElementById('p2').value,10);
+ var s=M[a][b];
+ var band=s>=90?0:s>=75?1:s>=60?2:s>=45?3:4;
+ document.getElementById('score').textContent='相性 '+s+'％';
+ document.getElementById('pair').textContent=NAMES[a]+' × '+NAMES[b];
+ document.getElementById('comment').textContent=BANDS[band];
+ document.getElementById('result').style.display='block';
+}
+</script>
+</body>
+</html>

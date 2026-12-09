@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カラー相性占い｜MexaStarted</title>
+<meta name="description" content="二人の好きな色の組み合わせで相性を占うカラー相性占い。色の調和とコントラストからスコアを表示。">
+<meta property="og:title" content="カラー相性占い">
+<meta property="og:description" content="二人の好きな色の組み合わせで相性を占うカラー相性占い。色の調和とコントラストからスコアを表示。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/aisho-color-pair/">
+<link rel="canonical" href="https://mexastarted.github.io/aisho-color-pair/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fdf2f8;color:#4a2138;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;padding:28px 12px 8px}header .emo{font-size:52px}h1{font-size:26px;margin:6px 0}h2{font-size:19px;border-left:5px solid #c2187a;padding-left:8px}
+.lead{text-align:center;opacity:.9}
+.panel{background:#ffffff;border-radius:16px;padding:20px 16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+label{display:block;font-weight:700;margin:12px 0 4px}select,input{width:100%;padding:12px;font-size:17px;border:2px solid #c2187a;border-radius:10px;background:#fff;color:#222}
+button.go{width:100%;margin-top:18px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:999px;background:#c2187a;color:#fff;cursor:pointer}button.go:active{opacity:.8}
+#result{display:none;text-align:center}#score{font-size:52px;font-weight:800;color:#c2187a}#comment{text-align:left}
+.ad-slot{border:2px dashed #e87fb3;border-radius:12px;padding:18px;margin:20px 0;text-align:center;color:#e87fb3;background:rgba(255,255,255,.55);font-weight:700;min-height:64px}
+.note{font-size:13px;opacity:.85}.rec ul{list-style:none;padding:0}.rec li{margin:8px 0}.rec a{display:block;background:#ffffff;border:1px solid #e87fb3;border-radius:10px;padding:12px;text-decoration:none;color:#c2187a;font-weight:700}
+footer{text-align:center;font-size:13px;opacity:.8;margin-top:28px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="emo">🎨🌈</div><h1>カラー相性占い</h1><p class="lead">好きな色同士の調和から、二人の雰囲気をパレットのように占います。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<main class="panel">
+<label for="a">あなたの好きな色</label><select id="a"><option value="0">あか</option><option value="1">オレンジ</option><option value="2">きいろ</option><option value="3">みどり</option><option value="4">あお</option><option value="5">むらさき</option><option value="6">ピンク</option><option value="7">しろ・くろ系</option></select><label for="b">お相手の好きな色</label><select id="b"><option value="0">あか</option><option value="1">オレンジ</option><option value="2">きいろ</option><option value="3">みどり</option><option value="4">あお</option><option value="5">むらさき</option><option value="6">ピンク</option><option value="7">しろ・くろ系</option></select><button class="go" onclick="calc()">色の相性を占う 🎨</button>
+<div id="result" class="panel" style="box-shadow:none"><div id="score"></div><p id="pairname" style="font-weight:700"></p><p id="comment"></p><p id="advice"></p></div>
+</main>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
+<section class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../aisho-animal-pair/">動物占い相性</a></li>
+<li><a href="../aisho-seiza/">星座ペア相性占い</a></li>
+<li><a href="../aisho-ketsueki/">血液型相性占い</a></li>
+<li><a href="../aisho-name/">名前相性占い</a></li>
+</ul></section>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+
+function show(score,pair,detail){
+ var bands=["二色が混ざり合って新しい色が生まれるようなペア。並ぶと互いが引き立ちます。", "色のトーンが穏やかに調和する組み合わせ。一緒にいて居心地の良い相性です。", "コントラストが楽しい二色。互いの個性が際立つ、華やかなペアです。", "色合わせに工夫がいる組み合わせ。間に白やグレーを挟むように、休息を大切に。", "ゆっくり馴染む色同士。グラデーションのように少しずつ近づいていけます。"], adv="デートやプレゼントに、二人の色をさりげなく取り入れてみるのも素敵です。";
+ var i=score>=85?0:score>=70?1:score>=55?2:score>=40?3:4;
+ document.getElementById('result').style.display='block';
+ document.getElementById('score').textContent=score+'%';
+ document.getElementById('pairname').textContent=pair;
+ document.getElementById('comment').textContent=(detail?detail+' ':'')+bands[i];
+ document.getElementById('advice').textContent=adv;
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+
+var COL=["あか", "オレンジ", "きいろ", "みどり", "あお", "むらさき", "ピンク", "しろ・くろ系"];
+function calc(){
+ var x=+document.getElementById('a').value,y=+document.getElementById('b').value;
+ var warm=[1,1,1,0,0,0,1,0];var base=(x===y)?84:(warm[x]===warm[y]?74:64);
+ var score=Math.max(36,Math.min(97,base+(hashStr(COL[x]+COL[y])%15)-5));
+ show(score,COL[x]+" × "+COL[y],"色の温度感と補色・同系色のバランスから読み解きました。");
+}
+
+</script>
+</body>
+</html>

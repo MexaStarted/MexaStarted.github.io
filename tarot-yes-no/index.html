@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YES/NOタロット｜無料でタップ占い</title>
+<meta name="description" content="質問を心に思い浮かべて1枚引くだけ。カードの向きからYES・NOの傾向をやさしく示す無料タロット占いです（断定ではなく傾向として表示）。">
+<meta property="og:title" content="YES/NOタロット">
+<meta property="og:description" content="質問を心に思い浮かべて1枚引くだけ。カードの向きからYES・NOの傾向をやさしく示す無料タロット占いです（断定ではなく傾向として表示）。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/tarot-yes-no/">
+<link rel="canonical" href="https://mexastarted.github.io/tarot-yes-no/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:linear-gradient(160deg,#10231a,#2e7d4f);color:#fff;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.7rem;text-align:center;margin:.4em 0} .sub{text-align:center;opacity:.92;font-size:.95rem}
+.card-area{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.pos{flex:1 1 150px;max-width:170px;text-align:center} .pos h3{font-size:.85rem;margin:.4em 0;color:#c9f2d8}
+.tcard{background:#f3fff7;color:#33262e;border-radius:14px;padding:18px 10px;min-height:170px;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:flip .5s ease}
+@keyframes flip{from{transform:rotateY(70deg);opacity:.3}to{transform:rotateY(0);opacity:1}}
+.tcard .icon{font-size:2.6rem} .tcard .name{font-weight:bold;font-size:1.05rem;margin:.3em 0}
+.tcard p{font-size:.82rem;margin:.3em 0;text-align:left} .tip{color:#2e7d4f;font-weight:bold}
+button.main{display:block;margin:18px auto;background:#c9f2d8;color:#33262e;border:0;border-radius:999px;padding:14px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;width:100%;max-width:340px}
+button.main:active{transform:scale(.97)}
+input[type=text]{width:100%;padding:10px;border-radius:8px;border:0;margin:4px 0 10px;font-size:1rem}
+.moods{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.moods button{border:2px solid #c9f2d8;background:transparent;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.moods button.sel{background:#c9f2d8;color:#33262e;font-weight:bold}
+.ad-slot{border:2px dashed #c9f2d8;border-radius:10px;padding:14px;text-align:center;margin:22px 0;background:rgba(255,255,255,.08);font-size:.85rem}
+.note{font-size:.8rem;opacity:.9;background:rgba(0,0,0,.22);border-radius:10px;padding:10px 12px}
+.rec{background:rgba(255,255,255,.1);border-radius:12px;padding:14px 18px;margin-top:22px} .rec h2{font-size:1.05rem;margin:.2em 0 .5em}
+.rec ul{list-style:none;padding:0;margin:0} .rec li{margin:.45em 0} .rec a{color:#c9f2d8}
+footer{text-align:center;font-size:.8rem;opacity:.85;margin-top:26px}
+.compare{background:#f3fff7;color:#33262e;border-radius:12px;padding:12px 16px;font-size:.9rem;margin-top:8px}
+</style></head><body><div class="wrap">
+<header><h1>YES/NOタロット</h1><p class="sub">「告白すべき？」「連絡してもいい？」など、答えがYESかNOで考えられる質問をひとつ心に決めてください。カードの正位置・逆位置から、今の流れの傾向をお伝えします。</p></header>
+
+<button class="main" id="drawBtn">質問を思い浮かべて引く</button>
+<div class="card-area" id="area"></div>
+<div id="extraOut"></div>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt=""></section>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
+<nav class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../love-tarot-uranai/">恋愛タロット占い</a></li>
+<li><a href="../tarot-one-card/">ワンカードタロット</a></li>
+<li><a href="../tarot-today/">今日のタロット</a></li>
+<li><a href="../tarot-crush/">片思いタロット</a></li>
+</ul></nav>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+const CARDS=[{"name": "太陽", "icon": "☀️", "yn": 1, "meaning": "明るい展開を示すカード。前向きな行動と相性の良い流れです。", "rev": "逆位置では「少し待つとより良いタイミング」という傾向。無理に進めず整えてから。"}, {"name": "世界", "icon": "🌍", "yn": 1, "meaning": "物事がまとまりやすいカード。締めくくりや区切りの行動に向く流れ。", "rev": "逆位置では「あと一歩の調整が必要」という傾向。条件を整えると好転しそう。"}, {"name": "魔術師", "icon": "🎩", "yn": 1, "meaning": "始める力が高まるカード。自分から動くことに追い風です。", "rev": "逆位置では「準備不足に注意」という傾向。下調べをしてから動くと安心。"}, {"name": "戦車", "icon": "🏎️", "yn": 1, "meaning": "勢いのあるカード。決断して進む流れを後押しします。", "rev": "逆位置では「急ぎすぎ注意」という傾向。スピードを落とすと結果が安定しそう。"}, {"name": "星", "icon": "🌟", "yn": 1, "meaning": "希望が持てるカード。願いに向けた小さな一歩が実りやすい流れ。", "rev": "逆位置では「期待しすぎず肩の力を抜いて」という傾向。気長さが味方です。"}, {"name": "恋人", "icon": "💞", "yn": 0, "meaning": "心が揺れる選択を示すカード。どちらにも魅力があり、気持ちの確認が先という傾向。", "rev": "逆位置では「今は決めきらない方が無難」という傾向。情報集めを優先して。"}, {"name": "女教皇", "icon": "📘", "yn": 0, "meaning": "静観を示すカード。答えはもう少し様子を見てからという傾向。", "rev": "逆位置では「考えすぎのサイン」。小さく試す行動が突破口になりそう。"}, {"name": "節制", "icon": "🧘", "yn": 0, "meaning": "バランス重視のカード。極端な決断より中間の道が合う傾向。", "rev": "逆位置では「ペースの乱れに注意」という傾向。生活リズムを整えると判断が冴えます。"}, {"name": "月", "icon": "🌙", "yn": -1, "meaning": "情報がまだ霧の中というカード。今すぐの断定は避けたい傾向。", "rev": "逆位置では「霧が晴れ始める」サイン。確かめ直すと答えが見えてきそう。"}, {"name": "塔", "icon": "⚡", "yn": -1, "meaning": "変化が大きいカード。今のやり方のまま進むのは慎重にという傾向。", "rev": "逆位置では「混乱が収まりつつある」傾向。立て直しの計画が効きそう。"}, {"name": "悪魔", "icon": "😈", "yn": -1, "meaning": "誘惑や依存に注意のカード。目先の魅力だけで決めない方がよい傾向。", "rev": "逆位置では「縛りから抜け出す」流れ。距離を取る選択が心を軽くしそう。"}, {"name": "隠者", "icon": "🔦", "yn": -1, "meaning": "外より内を見るカード。人に聞くより自分の本音確認が先という傾向。", "rev": "逆位置では「そろそろ外へ出る時期」という傾向。相談が答えを早めそう。"}];
+const POSITIONS=["答えの傾向"];
+
+function render(c){const rev=Math.random()<0.5;const tend=!rev?(c.yn>0?'YES寄りの傾向':c.yn<0?'NO寄りの傾向':'様子見の傾向'):(c.yn>0?'今は様子見〜慎重寄りの傾向':c.yn<0?'流れが好転しYES寄りに近づく傾向':'決め手待ちの傾向');
+document.getElementById('area').innerHTML=`<div class="pos"><h3>${POSITIONS[0]}（${rev?'逆位置':'正位置'}）</h3><div class="tcard" ${rev?'style="transform:rotate(180deg)"':''}><div class="icon">${c.icon}</div><div class="name">${c.name}</div></div></div>`;
+document.getElementById('extraOut').innerHTML=`<div class="compare"><strong>傾向：${tend}</strong><p>${rev?c.rev:c.meaning}</p><p>※これは断定ではなく、今の流れから見た傾向です。最終判断はあなたの気持ちを大切に。</p></div>`;}
+document.getElementById('drawBtn').addEventListener('click',()=>render(CARDS[Math.floor(Math.random()*CARDS.length)]));
+
+</script></body></html>

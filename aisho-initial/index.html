@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>イニシャル相性占い｜MexaStarted</title>
+<meta name="description" content="二人のイニシャル（英字）の組み合わせで相性を占うイニシャル相性占い。頭文字の響きからスコアを表示。">
+<meta property="og:title" content="イニシャル相性占い">
+<meta property="og:description" content="二人のイニシャル（英字）の組み合わせで相性を占うイニシャル相性占い。頭文字の響きからスコアを表示。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/aisho-initial/">
+<link rel="canonical" href="https://mexastarted.github.io/aisho-initial/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#e8f4fd;color:#21344a;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;padding:28px 12px 8px}header .emo{font-size:52px}h1{font-size:26px;margin:6px 0}h2{font-size:19px;border-left:5px solid #1f6fc4;padding-left:8px}
+.lead{text-align:center;opacity:.9}
+.panel{background:#ffffff;border-radius:16px;padding:20px 16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+label{display:block;font-weight:700;margin:12px 0 4px}select,input{width:100%;padding:12px;font-size:17px;border:2px solid #1f6fc4;border-radius:10px;background:#fff;color:#222}
+button.go{width:100%;margin-top:18px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:999px;background:#1f6fc4;color:#fff;cursor:pointer}button.go:active{opacity:.8}
+#result{display:none;text-align:center}#score{font-size:52px;font-weight:800;color:#1f6fc4}#comment{text-align:left}
+.ad-slot{border:2px dashed #7fb3e8;border-radius:12px;padding:18px;margin:20px 0;text-align:center;color:#7fb3e8;background:rgba(255,255,255,.55);font-weight:700;min-height:64px}
+.note{font-size:13px;opacity:.85}.rec ul{list-style:none;padding:0}.rec li{margin:8px 0}.rec a{display:block;background:#ffffff;border:1px solid #7fb3e8;border-radius:10px;padding:12px;text-decoration:none;color:#1f6fc4;font-weight:700}
+footer{text-align:center;font-size:13px;opacity:.8;margin-top:28px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="emo">🔤💌</div><h1>イニシャル相性占い</h1><p class="lead">名前の頭文字同士の響き合いを、アルファベットで占います。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<main class="panel">
+<label>あなたのイニシャル</label><div style="display:flex;gap:8px"><select id="a1"></select><select id="a2"></select></div><label>お相手のイニシャル</label><div style="display:flex;gap:8px"><select id="b1"></select><select id="b2"></select></div><button class="go" onclick="calc()">イニシャルの相性を占う 🔤</button>
+<div id="result" class="panel" style="box-shadow:none"><div id="score"></div><p id="pairname" style="font-weight:700"></p><p id="comment"></p><p id="advice"></p></div>
+</main>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
+<section class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../aisho-fortune/">今日の二人の相性占い</a></li>
+<li><a href="../aisho-tarot-pair/">ペアタロット相性占い</a></li>
+<li><a href="../aisho-color-pair/">カラー相性占い</a></li>
+<li><a href="../aisho-animal-pair/">動物占い相性</a></li>
+</ul></section>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+
+function fillL(id){var e=document.getElementById(id);for(var i=0;i<26;i++){var o=document.createElement('option');o.value=i;o.textContent=String.fromCharCode(65+i);e.appendChild(o)}}
+['a1','a2','b1','b2'].forEach(fillL);
+
+function show(score,pair,detail){
+ var bands=["イニシャルの並びが軽やかに響き合うペア。ロゴみたいにしっくりくる組み合わせです。", "アルファベットの流れが穏やかに調和する相性。並んで書くと絵になる二人です。", "個性的な頭文字同士。互いのセンスを認め合える関係になれそうです。", "リズムの違いがアクセントになるペア。呼び名やサインを工夫すると楽しくなります。", "ゆっくり馴染んでいくイニシャルの組み合わせ。時間をかけて距離を縮めて。"], adv="イニシャル入りの小物をさりげなくお揃いにするのも楽しいアイデアです。";
+ var i=score>=85?0:score>=70?1:score>=55?2:score>=40?3:4;
+ document.getElementById('result').style.display='block';
+ document.getElementById('score').textContent=score+'%';
+ document.getElementById('pairname').textContent=pair;
+ document.getElementById('comment').textContent=(detail?detail+' ':'')+bands[i];
+ document.getElementById('advice').textContent=adv;
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+
+function calc(){
+ var v=['a1','a2','b1','b2'].map(function(id){return +document.getElementById(id).value});
+ var pair=String.fromCharCode(65+v[0])+'.'+String.fromCharCode(65+v[1])+' × '+String.fromCharCode(65+v[2])+'.'+String.fromCharCode(65+v[3])+'.';
+ var score=40+(hashStr(pair)%57);
+ show(score,pair,"頭文字の並びと響きから読み解きました。");
+}
+
+</script>
+</body>
+</html>

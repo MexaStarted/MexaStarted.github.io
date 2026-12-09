@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ペアタロット相性占い｜MexaStarted</title>
+<meta name="description" content="2枚のタロットカードの組み合わせで二人の相性を占うペアタロット相性占い。その日限定のカードで判定。">
+<meta property="og:title" content="ペアタロット相性占い">
+<meta property="og:description" content="2枚のタロットカードの組み合わせで二人の相性を占うペアタロット相性占い。その日限定のカードで判定。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/aisho-tarot-pair/">
+<link rel="canonical" href="https://mexastarted.github.io/aisho-tarot-pair/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#efe6f7;color:#3a214a;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;padding:28px 12px 8px}header .emo{font-size:52px}h1{font-size:26px;margin:6px 0}h2{font-size:19px;border-left:5px solid #7b2d8b;padding-left:8px}
+.lead{text-align:center;opacity:.9}
+.panel{background:#ffffff;border-radius:16px;padding:20px 16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+label{display:block;font-weight:700;margin:12px 0 4px}select,input{width:100%;padding:12px;font-size:17px;border:2px solid #7b2d8b;border-radius:10px;background:#fff;color:#222}
+button.go{width:100%;margin-top:18px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:999px;background:#7b2d8b;color:#fff;cursor:pointer}button.go:active{opacity:.8}
+#result{display:none;text-align:center}#score{font-size:52px;font-weight:800;color:#7b2d8b}#comment{text-align:left}
+.ad-slot{border:2px dashed #b57edc;border-radius:12px;padding:18px;margin:20px 0;text-align:center;color:#b57edc;background:rgba(255,255,255,.55);font-weight:700;min-height:64px}
+.note{font-size:13px;opacity:.85}.rec ul{list-style:none;padding:0}.rec li{margin:8px 0}.rec a{display:block;background:#ffffff;border:1px solid #b57edc;border-radius:10px;padding:12px;text-decoration:none;color:#7b2d8b;font-weight:700}
+footer{text-align:center;font-size:13px;opacity:.8;margin-top:28px}
+.tcard{width:110px;height:150px;border:3px solid #8a2be2;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;text-align:center;background:#fff;padding:6px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="emo">🃏🔮</div><h1>ペアタロット相性占い</h1><p class="lead">めくれた2枚のカードが、二人の今の関係を映し出します。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<main class="panel">
+<p>心の中で二人のことを思い浮かべながら、ボタンを押してカードを2枚めくってください。カードは今日の日付から決まるので、その日に何度引いても同じ2枚が出ます。</p><div style="display:flex;gap:10px;justify-content:center;margin:14px 0"><div class="tcard" id="c1">🂠</div><div class="tcard" id="c2">🂠</div></div><button class="go" onclick="calc()">カードをめくる 🃏</button>
+<div id="result" class="panel" style="box-shadow:none"><div id="score"></div><p id="pairname" style="font-weight:700"></p><p id="comment"></p><p id="advice"></p></div>
+</main>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
+<section class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../aisho-color-pair/">カラー相性占い</a></li>
+<li><a href="../aisho-animal-pair/">動物占い相性</a></li>
+<li><a href="../aisho-seiza/">星座ペア相性占い</a></li>
+<li><a href="../aisho-ketsueki/">血液型相性占い</a></li>
+</ul></section>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+
+function show(score,pair,detail){
+ var bands=["二枚のカードが明るい未来を指し示す組み合わせ。自信を持って一歩踏み出せそうです。", "カード同士が穏やかに支え合う配置。安定した関係を育てる流れが出ています。", "対照的なカードが並び、互いを補う関係性が示されています。", "ゆっくり進展を示すカードの組み合わせ。焦らず対話を重ねる時期です。", "変化の兆しを示すカード同士。新しい共通体験が二人を近づけてくれます。"], adv="カードはきっかけ作りに。実際の行動は、二人の気持ちを確かめながら進めてください。";
+ var i=score>=85?0:score>=70?1:score>=55?2:score>=40?3:4;
+ document.getElementById('result').style.display='block';
+ document.getElementById('score').textContent=score+'%';
+ document.getElementById('pairname').textContent=pair;
+ document.getElementById('comment').textContent=(detail?detail+' ':'')+bands[i];
+ document.getElementById('advice').textContent=adv;
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+
+var CARDS=["太陽", "月", "星", "世界", "恋人", "力", "運命の輪", "女帝", "皇帝", "塔", "節制", "審判", "愚者", "魔術師", "女教皇", "正義", "吊るされた男", "死神", "悪魔", "隠者", "戦車", "教皇"];
+function calc(){
+ var d=new Date();var seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+ var i=hashStr('t'+seed)%CARDS.length;var j=hashStr('u'+seed)%CARDS.length;if(j===i)j=(j+5)%CARDS.length;
+ document.getElementById('c1').textContent='🃏 '+CARDS[i];
+ document.getElementById('c2').textContent='🃏 '+CARDS[j];
+ var score=40+(hashStr(CARDS[i]+CARDS[j]+seed)%57);
+ show(score,CARDS[i]+" × "+CARDS[j],"今日めくれた二枚のカードの組み合わせから読み解きました。");
+}
+
+</script>
+</body>
+</html>

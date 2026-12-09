@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>花占い｜花びらをめくって占う「好き・嫌い」</title><meta name="description" content="花びらを1枚ずつめくる懐かしい花占い。「好き・嫌い」のドキドキをスマホで楽しめます。">
+<meta property="og:title" content="花占い｜花びらをめくって占う「好き・嫌い」"><meta property="og:description" content="花びらを1枚ずつめくる懐かしい花占い。「好き・嫌い」のドキドキをスマホで楽しめます。"><meta property="og:type" content="website"><meta property="og:url" content="https://mexastarted.github.io/hana-uranai/">
+<link rel="canonical" href="https://mexastarted.github.io/hana-uranai/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;background:#fff8e1;color:#333;line-height:1.7}
+header{background:linear-gradient(135deg,#c2185b,#f9a825);color:#fff;text-align:center;padding:28px 16px}
+header h1{font-size:1.45rem;margin:0 0 8px}header p{margin:0;opacity:.95;font-size:.92rem}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:20px 16px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:16px}
+button,.choice{cursor:pointer;border:2px solid #c2185b;background:#fff;color:#c2185b;border-radius:999px;padding:10px 18px;font-size:1rem;margin:4px;transition:.15s}
+button:hover,.choice:hover,button.main{background:#c2185b;color:#fff}
+button.main{display:block;width:100%;padding:14px;font-weight:bold}
+.result{display:none;background:#fff8fb;border:2px dashed #c2185b;border-radius:14px;padding:16px;margin-top:14px}
+.result.show{display:block}.result h3{margin-top:0;color:#c2185b}
+.stars{font-size:1.3rem;color:#f5a623;letter-spacing:2px}
+.ad-slot{border:2px dashed #999;background:#f7f7f7;color:#777;text-align:center;padding:18px 12px;border-radius:12px;margin:16px 0;font-size:.85rem}
+.ad-slot .ad-dummy{display:block;font-size:1rem;margin-top:6px;color:#aaa}
+.reco{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.reco h2{font-size:1.05rem;color:#c2185b}.reco ul{padding-left:18px}.reco a{color:#c2185b}
+.note{font-size:.82rem;color:#666}footer{text-align:center;padding:20px;color:#888;font-size:.85rem}
+.big{font-size:3rem;text-align:center}
+</style></head><body>
+<header><div style="font-size:2.4rem">🌼</div><h1>花占い</h1><p>花びらを1枚ずつめくる懐かしい花占い。「好き・嫌い」のドキドキをスマホで楽しめます。</p></header>
+<main>
+<div class="card"><p>花びらを1枚ずつタップしてめくりながら、「好き」「嫌い」を交互に唱える花占いです。最後の1枚で結果が決まります。</p><div class="big" id="flower">🌼</div><p style="text-align:center" id="petalInfo">花びら：まだ咲いています</p><p style="text-align:center;font-size:1.3rem" id="word"></p><button class="main" id="btn" onclick="pluck()">花びらを1枚めくる</button><button class="main" style="background:#fff;color:#c2185b" onclick="resetFlower()">新しい花で占う</button><div class="result" id="r"></div></div>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<section class="reco"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../sos/">SOS緊急支援アプリ</a></li><li><a href="../resuba-s3/">レスバ Season 3</a></li><li><a href="../coin-uranai/">コイン占い</a></li><li><a href="../dice-uranai/">サイコロ占い</a></li><li><a href="../janken-uranai/">じゃんけん占い</a></li><li><a href="../soulmate-shindan/">ソウルメイト診断</a></li><li><a href="../yume-uranai-place/">夢占い（場所編）</a></li></ul></section>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
+</main><footer>© MexaStarted</footer>
+<script>var LIKE=["「好き」で終わりました！相手への気持ちを大切に育てていく時期かもしれません。素直な笑顔がご縁をつないでくれそうです。", "「好き」でフィニッシュ！小さな勇気の一歩が、恋を前に進めてくれる予感です。", "「好き」で締めくくり！気になる人との会話を増やすと、良い流れが生まれそうです。", "「好き」で終わる花占い。あなたの気持ちは本物。焦らず丁寧に伝えてみてください。", "「好き」でフィナーレ！今日の笑顔が、相手の心に残る一日になりそうです。"],DIS=["「嫌い」で終わりましたが、心配しないで。今は気持ちを整える時期というサインかもしれません。自分を大切にする時間も恋の準備です。", "「嫌い」でフィニッシュ。でも花占いは気分占い。友達としての距離感から、ゆっくり育てる恋もあります。", "「嫌い」で締めくくり。今は焦らず、自分磨きに集中すると素敵な出会いが近づいてきます。", "「嫌い」で終わる結果に。けれど気持ちは移ろうもの。新しい花でまた占ってみてくださいね。", "「嫌い」でフィナーレ。今日は自分の好きなことに没頭すると、心が軽くなりそうです。"];
+var total=0,left=0,turn=0;
+function resetFlower(){total=8+Math.floor(Math.random()*7);left=total;turn=0;document.getElementById('word').textContent='';document.getElementById('r').classList.remove('show');document.getElementById('flower').textContent='🌼';document.getElementById('petalInfo').textContent='花びらは '+left+' 枚です';document.getElementById('btn').disabled=false}
+function pluck(){if(left<=0)return;left--;turn++;var w=turn%2==1?'好き 💗':'嫌い 🍂';document.getElementById('word').textContent=w;document.getElementById('petalInfo').textContent='残りの花びら：'+left+' 枚';document.getElementById('flower').textContent=left==0?'🌿':'🌸';if(left==0){var arr=turn%2==1?LIKE:DIS;var msg=arr[total%arr.length];var r=document.getElementById('r');r.innerHTML='<h3>🌼 花占いの結果</h3><p>'+msg+'</p>';r.classList.add('show');document.getElementById('btn').disabled=true}}
+resetFlower();</script></body></html>

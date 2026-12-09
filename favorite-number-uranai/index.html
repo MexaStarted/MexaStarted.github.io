@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>好きな数字占い｜無料で楽しむ占い</title><meta name="description" content="好きな数字（1〜99）から数字の意味と恋愛メッセージを表示します。">
+<meta property="og:title" content="好きな数字占い"><meta property="og:description" content="好きな数字（1〜99）から数字の意味と恋愛メッセージを表示します。"><meta property="og:type" content="website"><meta property="og:url" content="https://mexastarted.github.io/favorite-number-uranai/">
+<link rel="canonical" href="https://mexastarted.github.io/favorite-number-uranai/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;background:#f0fdf4;color:#2b2430;line-height:1.7}
+header{padding:36px 18px 22px;text-align:center;background:linear-gradient(135deg,#16a34a,#4ade80);color:#fff}header h1{margin:.2em 0;font-size:1.9rem}header p{margin:.4em auto;max-width:640px}
+main{max-width:720px;margin:0 auto;padding:18px} .card{background:#fff;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+label{font-weight:700;display:block;margin-bottom:8px}input,select,button{width:100%;font-size:1.05rem;padding:13px;border-radius:12px;border:2px solid #16a34a;margin-bottom:12px}button{background:#16a34a;color:#fff;border:none;font-weight:800;cursor:pointer}
+#result{display:none;border:2px dashed #16a34a;background:#fff} #result h2{color:#16a34a;margin-top:0} .big{font-size:2.2rem;text-align:center}
+.ad-slot{border:2px dashed #999;background:#fffbe6;color:#777;text-align:center;padding:18px;margin:18px 0;border-radius:12px;min-height:90px}
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:10px} .rec a{background:#fff;border:1px solid #16a34a;border-radius:12px;padding:12px;text-decoration:none;color:#333;font-weight:700}
+.note{font-size:.85rem;color:#666} footer{text-align:center;padding:24px;color:#777}
+@media(max-width:480px){.rec{grid-template-columns:1fr}}
+</style></head><body>
+<header><div style="font-size:2.6rem">🍀</div><h1>好きな数字占い</h1><p>好きな数字に込められたメッセージをチェック。</p></header>
+<main>
+<section class="card"><label for="fn">好きな数字（1〜99）</label><input type="number" id="fn" min="1" max="99" placeholder="例：7"><button id="btn">数字の意味を見る 🍀</button></section>
+<section id="result" class="card" aria-live="polite"></section>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""></section>
+<section class="card"><h2>こちらのサイトもオススメ</h2><div class="rec"><a href="../sos/">SOS緊急支援アプリ</a>
+<a href="../resuba-s3/">レスバ Season 3</a>
+<a href="../numerology-life-path/">運命数占い</a>
+<a href="../numerology-love/">数秘恋愛占い</a>
+<a href="../numerology-today/">今日の数秘占い</a>
+<a href="../name-uranai-kakusu/">名前占い（文字数タイプ）</a>
+<a href="../name-love-uranai/">名前で見る恋愛傾向</a>
+<a href="../name-sound-uranai/">名前の響き占い</a></div></section>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。<br>※入力した内容はあなたのブラウザ内でのみ処理され、外部へ送信・保存されることは一切ありません。個人情報を集めるフォームはありません。</p>
+</main><footer>© MexaStarted</footer>
+<script>const D=["1：始まりの数字", "2：寄り添いの数字", "3：楽しさの数字", "4：安定の数字", "5：冒険の数字", "6：愛情の数字", "7：探究の数字", "8：実りの数字", "9：包容の数字", "0を含む特別な数字"];document.getElementById('btn').onclick=()=>{let n=+document.getElementById('fn').value;if(!n||n<1||n>99){alert('1〜99の数字を入力してください');return}let idx;if(String(n).includes('0'))idx=9;else{let s=n;while(s>9)s=String(s).split('').reduce((a,c)=>a+ +c,0);idx=s-1}const el=document.getElementById('result');el.style.display='block';el.innerHTML='<div class=big>🍀 '+n+'</div><p>'+D[idx]+'</p>';};</script></body></html>

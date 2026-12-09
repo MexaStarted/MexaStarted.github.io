@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名前相性占い｜MexaStarted</title>
+<meta name="description" content="二人の名前の響きから相性を占う名前相性占い。入力はブラウザ内処理のみで送信・保存はしません。">
+<meta property="og:title" content="名前相性占い">
+<meta property="og:description" content="二人の名前の響きから相性を占う名前相性占い。入力はブラウザ内処理のみで送信・保存はしません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/aisho-name/">
+<link rel="canonical" href="https://mexastarted.github.io/aisho-name/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fdf3e7;color:#4a3421;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;padding:28px 12px 8px}header .emo{font-size:52px}h1{font-size:26px;margin:6px 0}h2{font-size:19px;border-left:5px solid #d17d1f;padding-left:8px}
+.lead{text-align:center;opacity:.9}
+.panel{background:#ffffff;border-radius:16px;padding:20px 16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+label{display:block;font-weight:700;margin:12px 0 4px}select,input{width:100%;padding:12px;font-size:17px;border:2px solid #d17d1f;border-radius:10px;background:#fff;color:#222}
+button.go{width:100%;margin-top:18px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:999px;background:#d17d1f;color:#fff;cursor:pointer}button.go:active{opacity:.8}
+#result{display:none;text-align:center}#score{font-size:52px;font-weight:800;color:#d17d1f}#comment{text-align:left}
+.ad-slot{border:2px dashed #e8b877;border-radius:12px;padding:18px;margin:20px 0;text-align:center;color:#e8b877;background:rgba(255,255,255,.55);font-weight:700;min-height:64px}
+.note{font-size:13px;opacity:.85}.rec ul{list-style:none;padding:0}.rec li{margin:8px 0}.rec a{display:block;background:#ffffff;border:1px solid #e8b877;border-radius:10px;padding:12px;text-decoration:none;color:#d17d1f;font-weight:700}
+footer{text-align:center;font-size:13px;opacity:.8;margin-top:28px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="emo">✍️💗</div><h1>名前相性占い</h1><p class="lead">名前の音の響き合いから、二人の相性をそっと読み解きます。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<main class="panel">
+<label for="a">あなたの名前（ひらがな推奨）</label><input id="a" type="text" placeholder="例：たろう" autocomplete="off"><label for="b">お相手の名前（ひらがな推奨）</label><input id="b" type="text" placeholder="例：はなこ" autocomplete="off"><p class="note">入力した名前はブラウザの中だけで処理され、外部へ送信されることも、保存されることもありません。</p><button class="go" onclick="calc()">名前の相性を占う ✍️</button>
+<div id="result" class="panel" style="box-shadow:none"><div id="score"></div><p id="pairname" style="font-weight:700"></p><p id="comment"></p><p id="advice"></p></div>
+</main>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
+<section class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../aisho-birthday/">誕生日相性占い</a></li>
+<li><a href="../aisho-numerology/">数秘相性占い</a></li>
+<li><a href="../aisho-initial/">イニシャル相性占い</a></li>
+<li><a href="../aisho-fortune/">今日の二人の相性占い</a></li>
+</ul></section>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+
+function show(score,pair,detail){
+ var bands=["名前の響きが美しく重なり合うペア。呼び合うたびに距離が縮まりそうです。", "音の流れが穏やかに調和する名前同士。穏やかで長続きしやすい相性です。", "個性的な響きの組み合わせ。互いの名前のエピソードを話すと盛り上がりそう。", "リズムの違いが刺激になるペア。新しいニックネームで呼び合うのも楽しいかも。", "ゆっくり響き合うタイプの名前同士。時間をかけるほど味わいが深まります。"], adv="結果は響きの遊びとして楽しんで、実際は声のトーンや笑顔で距離を縮めてみてください。";
+ var i=score>=85?0:score>=70?1:score>=55?2:score>=40?3:4;
+ document.getElementById('result').style.display='block';
+ document.getElementById('score').textContent=score+'%';
+ document.getElementById('pairname').textContent=pair;
+ document.getElementById('comment').textContent=(detail?detail+' ':'')+bands[i];
+ document.getElementById('advice').textContent=adv;
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+
+function calc(){
+ var x=document.getElementById('a').value.trim(),y=document.getElementById('b').value.trim();
+ if(!x||!y){alert('二人の名前を入力してください');return}
+ var s=0;var t=x+y;for(var i=0;i<t.length;i++)s+=t.charCodeAt(i)*(i+3);
+ var score=38+(s%61);
+ show(score,x+" さん × "+y+" さん","文字の響きと画数のような流れから読み解きました。");
+}
+
+</script>
+</body>
+</html>

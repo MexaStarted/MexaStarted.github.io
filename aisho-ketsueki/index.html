@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>血液型相性占い｜MexaStarted</title>
+<meta name="description" content="A・B・O・AB型の全16通りの組み合わせで二人の相性を占う血液型相性占い。組み合わせごとの解説付き。">
+<meta property="og:title" content="血液型相性占い">
+<meta property="og:description" content="A・B・O・AB型の全16通りの組み合わせで二人の相性を占う血液型相性占い。組み合わせごとの解説付き。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/aisho-ketsueki/">
+<link rel="canonical" href="https://mexastarted.github.io/aisho-ketsueki/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fff0f0;color:#4a2222;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;padding:28px 12px 8px}header .emo{font-size:52px}h1{font-size:26px;margin:6px 0}h2{font-size:19px;border-left:5px solid #c0392b;padding-left:8px}
+.lead{text-align:center;opacity:.9}
+.panel{background:#ffffff;border-radius:16px;padding:20px 16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+label{display:block;font-weight:700;margin:12px 0 4px}select,input{width:100%;padding:12px;font-size:17px;border:2px solid #c0392b;border-radius:10px;background:#fff;color:#222}
+button.go{width:100%;margin-top:18px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:999px;background:#c0392b;color:#fff;cursor:pointer}button.go:active{opacity:.8}
+#result{display:none;text-align:center}#score{font-size:52px;font-weight:800;color:#c0392b}#comment{text-align:left}
+.ad-slot{border:2px dashed #e08a80;border-radius:12px;padding:18px;margin:20px 0;text-align:center;color:#e08a80;background:rgba(255,255,255,.55);font-weight:700;min-height:64px}
+.note{font-size:13px;opacity:.85}.rec ul{list-style:none;padding:0}.rec li{margin:8px 0}.rec a{display:block;background:#ffffff;border:1px solid #e08a80;border-radius:10px;padding:12px;text-decoration:none;color:#c0392b;font-weight:700}
+footer{text-align:center;font-size:13px;opacity:.8;margin-top:28px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="emo">🩸💞</div><h1>血液型相性占い</h1><p class="lead">16通りすべての組み合わせに専用の解説を用意しました。</p></header>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<main class="panel">
+<label for="a">あなたの血液型</label><select id="a"><option value="A">A型</option><option value="B">B型</option><option value="O">O型</option><option value="AB">AB型</option></select><label for="b">お相手の血液型</label><select id="b"><option value="A">A型</option><option value="B">B型</option><option value="O">O型</option><option value="AB">AB型</option></select><button class="go" onclick="calc()">相性を占う 🩸</button>
+<div id="result" class="panel" style="box-shadow:none"><div id="score"></div><p id="pairname" style="font-weight:700"></p><p id="comment"></p><p id="advice"></p></div>
+</main>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
+<section class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+<li><a href="../aisho-name/">名前相性占い</a></li>
+<li><a href="../aisho-birthday/">誕生日相性占い</a></li>
+<li><a href="../aisho-numerology/">数秘相性占い</a></li>
+<li><a href="../aisho-initial/">イニシャル相性占い</a></li>
+</ul></section>
+<footer>© MexaStarted</footer>
+</div>
+<script>
+
+function show(score,pair,detail){
+ var bands=["スコアも高めで、息の合う場面が多い組み合わせです。", "穏やかにフィットする相性。日常の小さな気遣いが効いてきます。", "工夫次第で心地よくなる相性。違いを楽しむ余裕を持ちましょう。", "テンポ合わせがテーマの相性。相手のペースを尊重すると好転します。", "ゆっくり育てるタイプの相性。焦らないことが一番の近道です。"], adv="血液型はあくまで傾向の目安。実際の関係は日々の言葉と行動で育っていきます。";
+ var i=score>=85?0:score>=70?1:score>=55?2:score>=40?3:4;
+ document.getElementById('result').style.display='block';
+ document.getElementById('score').textContent=score+'%';
+ document.getElementById('pairname').textContent=pair;
+ document.getElementById('comment').textContent=(detail?detail+' ':'')+bands[i];
+ document.getElementById('advice').textContent=adv;
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+
+var M={"AA": [84, "几帳面同士、気配りのツボが似ていて安心感のあるペア。"], "AB": [66, "慎重なA型と自由なB型。ペースの違いを笑いに変えられると好相性。"], "AO": [78, "細やかなA型と大らかなO型。頼り頼られるバランスが魅力です。"], "AAB": [74, "A型の丁寧さにAB型の発想力が加わり、知的で穏やかな関係に。"], "BA": [66, "自由なB型と慎重なA型。干渉しすぎない距離感が心地よさの鍵。"], "BB": [86, "マイペース同士、趣味の話で盛り上がれる楽しいペアです。"], "BO": [80, "B型の個性をO型が温かく受け止める、のびのびした組み合わせ。"], "BAB": [82, "B型とAB型、独特の感性が共鳴するクリエイティブなペア。"], "OA": [78, "O型のリードにA型の細やかさが寄り添う、安定感のある関係。"], "OB": [80, "大らかなO型と自由なB型。笑いの多い明るいペアです。"], "OO": [88, "おおらか同士、裏表のない付き合いができる最強タッグ候補。"], "OAB": [72, "O型の包容力とAB型のミステリアスさが引き合う組み合わせ。"], "ABA": [74, "AB型のクールさとA型の誠実さが程よく調和するペア。"], "ABB": [82, "AB型とB型は感性の波長が近く、一緒にいて飽きません。"], "ABO": [72, "AB型の二面性をO型が大らかに包む、穏やかな関係です。"], "ABAB": [90, "AB型同士、言葉にしなくても通じ合える不思議な共鳴ペア。"]};
+function calc(){
+ var x=document.getElementById('a').value,y=document.getElementById('b').value;
+ var d=M[x+y]; show(d[0],x+"型 × "+y+"型",d[1]);
+}
+
+</script>
+</body>
+</html>
