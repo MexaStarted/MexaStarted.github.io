@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>レスバ Season 3 ― 第1話「アース1の開発者」</title>
+<title>レスバ Season 3 ― 第1話「強すぎて、寂しい」</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -213,7 +213,7 @@
   .bf-shake { animation: bfShake .38s ease both; }
   @keyframes bfShake { 0%,100% { transform: translate(0,0); } 18% { transform: translate(-9px,3px); } 36% { transform: translate(8px,-3px); } 54% { transform: translate(-6px,-2px); } 72% { transform: translate(5px,2px); } 88% { transform: translate(-2px,0); } }
 
-  #bf-enemy { position: absolute; left: 50%; top: 9%; transform: translateX(-50%); text-align: center; z-index: 3; will-change: transform; }
+  #bf-enemy { position: absolute; left: 50%; top: 17%; transform: translateX(-50%); text-align: center; z-index: 3; will-change: transform; }
   #bf-enemy .face { font-size: 118px; line-height: 1.05; display: block; filter: drop-shadow(0 14px 22px rgba(0,0,0,.6)); animation: bob 2.6s ease-in-out infinite; }
   #bf-enemy.form2 .face { font-size: 128px; }
   #bf-enemy-name { position: relative; z-index: 2; }
@@ -327,6 +327,85 @@
   #bf-result .rt { font-size: 40px; font-weight: 900; letter-spacing: .12em; margin-bottom: 10px; }
   #bf-result .rs { font-size: 13.5px; color: #c9d2e4; line-height: 1.8; margin-bottom: 22px; }
 
+  /* ===== ENEMY NAME PLATE (キャラと重ならない固定表示) ===== */
+  #bf-enemy-plate { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 25;
+    background: rgba(8,8,16,.88); border: 1px solid rgba(255,179,192,.55); border-radius: 999px;
+    padding: 7px 18px 8px; text-align: center; pointer-events: none; white-space: nowrap;
+    box-shadow: 0 4px 18px rgba(0,0,0,.55); max-width: 92%; }
+  #bf-enemy-plate-name { display: block; font-size: 15px; font-weight: 900; color: #ffb3c0; letter-spacing: .06em; line-height: 1.25; }
+  #bf-enemy-plate-sub { display: block; font-family: "DM Mono", monospace; font-size: 8.5px; letter-spacing: .3em; color: #98a2ba; margin-top: 1px; }
+
+  /* ===== SKILL FX (通常技アニメーション) ===== */
+  .fx-proj { position: absolute; font-size: 30px; line-height: 1; opacity: 0; z-index: 7; pointer-events: none; }
+  .fx-proj.go { animation: projFly .48s ease-in both; }
+  @keyframes projFly { 0% { opacity: 0; transform: translate(0,0) rotate(0deg) scale(.8); } 15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(.55); } }
+  .fx-stamp { position: absolute; z-index: 8; transform: translate(-50%,-50%); background: var(--danger); color: #fff;
+    font-size: 40px; font-weight: 900; letter-spacing: .08em; padding: 6px 20px 9px; border-radius: 10px;
+    border: 3px solid #fff; box-shadow: 0 0 30px rgba(255,84,112,.85); opacity: 0; pointer-events: none; white-space: nowrap; }
+  .fx-stamp.go { animation: stampIn .62s cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes stampIn { 0% { opacity: 0; transform: translate(-50%,-50%) scale(2.8) rotate(-16deg); }
+    35% { opacity: 1; transform: translate(-50%,-50%) scale(1) rotate(-8deg); }
+    70% { opacity: 1; transform: translate(-50%,-50%) scale(1.06) rotate(-8deg); }
+    100% { opacity: 0; transform: translate(-50%,-50%) scale(1.1) rotate(-8deg); } }
+  .fx-clone { position: absolute; font-size: 46px; line-height: 1; opacity: 0; z-index: 7; pointer-events: none;
+    filter: drop-shadow(0 0 12px rgba(200,240,96,.8)); }
+  .fx-clone.go { animation: cloneRush .5s ease-in both; }
+  @keyframes cloneRush { 0% { opacity: 0; transform: translate(0,26px) scale(.65); } 25% { opacity: .95; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.05); } }
+  .fx-moon { position: absolute; font-size: 72px; line-height: 1; opacity: 0; z-index: 6; pointer-events: none;
+    filter: drop-shadow(0 0 22px rgba(255,233,160,.9)); }
+  .fx-moon.go { animation: moonArc .8s ease-out both; }
+  @keyframes moonArc { 0% { opacity: 0; transform: translateY(46px) scale(.6) rotate(-24deg); }
+    35% { opacity: 1; transform: translateY(-14px) scale(1.15) rotate(6deg); }
+    100% { opacity: 0; transform: translateY(-64px) scale(1.3) rotate(20deg); } }
+  .fx-word { position: absolute; z-index: 8; transform: translate(-50%,-50%); font-size: 30px; font-weight: 900;
+    color: var(--gold); text-shadow: 0 0 18px rgba(255,217,77,.8), 0 2px 0 rgba(0,0,0,.6); opacity: 0; pointer-events: none; white-space: nowrap; }
+  .fx-word.go { animation: wordPop .7s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes wordPop { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.4); } 30% { opacity: 1; transform: translate(-50%,-50%) scale(1.25); }
+    60% { transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-64%) scale(1); } }
+
+  /* ===== ULT MOVIE (必殺技 6秒ムービー) ===== */
+  #bf-ultmovie { position: absolute; inset: 0; z-index: 30; display: none; overflow: hidden; background: #05030d; }
+  #bf-ultmovie.on { display: block; }
+  #bf-ultmovie .um-bg { position: absolute; inset: 0;
+    background: radial-gradient(ellipse 90% 60% at 50% 38%, rgba(120,90,255,.5), transparent 62%),
+    linear-gradient(180deg, #060313, #170b38 55%, #05030d); animation: umBg 6s linear both; }
+  @keyframes umBg { 0% { filter: hue-rotate(0deg) brightness(.8); } 55% { filter: hue-rotate(50deg) brightness(1.15); }
+    85% { filter: hue-rotate(-30deg) brightness(1.35); } 100% { filter: hue-rotate(0deg) brightness(1.6); } }
+  #bf-ultmovie .um-rays { position: absolute; inset: -45%;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(200,240,96,.13) 0deg 9deg, transparent 9deg 22deg);
+    animation: umRays 6s linear both; }
+  @keyframes umRays { from { transform: rotate(0deg) scale(1); } to { transform: rotate(140deg) scale(1.25); } }
+  #bf-ultmovie .um-face { position: absolute; left: 50%; top: 29%; font-size: 118px; line-height: 1;
+    transform: translate(-50%,-50%); filter: drop-shadow(0 0 36px rgba(200,240,96,.85)); animation: umFace 6s ease both; }
+  @keyframes umFace { 0% { transform: translate(-50%,-50%) scale(.45); opacity: 0; }
+    14% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+    62% { transform: translate(-50%,-50%) scale(1.06); }
+    82% { transform: translate(-50%,-50%) scale(1.35); }
+    94% { transform: translate(-50%,-50%) scale(1.9); opacity: 1; }
+    100% { transform: translate(-50%,-50%) scale(2.3); opacity: 0; } }
+  #bf-ultmovie .um-word { position: absolute; left: 0; right: 0; top: 55%; text-align: center; padding: 0 26px;
+    font-size: 21px; font-weight: 900; color: #fff; line-height: 1.6;
+    text-shadow: 0 0 16px rgba(160,130,255,.9), 0 2px 0 rgba(0,0,0,.65); }
+  #bf-ultmovie .um-word.pop { animation: umWord .45s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes umWord { from { transform: translateY(16px) scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+  #bf-ultmovie .um-title { position: absolute; left: 0; right: 0; top: 70%; text-align: center; padding: 0 16px;
+    font-size: 34px; font-weight: 900; letter-spacing: .1em; color: var(--gold);
+    text-shadow: 0 0 26px rgba(255,200,46,.9), 0 3px 0 rgba(0,0,0,.6); opacity: 0; }
+  #bf-ultmovie .um-title.show { animation: umTitle .5s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes umTitle { from { transform: scale(2.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  #bf-ultmovie .um-barwrap { position: absolute; left: 26px; right: 26px;
+    bottom: calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    height: 6px; border-radius: 3px; background: rgba(255,255,255,.16); overflow: hidden; }
+  #um-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--dev), var(--gold)); border-radius: 3px; }
+  #bf-ultmovie .um-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #bf-ultmovie .um-flash.go { animation: flashGo .55s ease both; }
+  @media (prefers-reduced-motion: reduce) {
+    #bf-ultmovie .um-rays { animation: none; }
+    #bf-ultmovie .um-bg { animation: none; }
+  }
+
   /* ===== ENDING ===== */
   #scr-end { align-items: center; justify-content: center; padding: 26px 22px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); text-align: center;
     background: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(96,64,190,.35), transparent 60%), linear-gradient(180deg, #07060f, #0d0a24); overflow-y: auto; }
@@ -351,7 +430,7 @@
 <div id="game">
   <header id="topbar">
     <span class="kari">仮・第1話</span>
-    <span class="ttl">レスバ Season 3「アース1の開発者」</span>
+    <span class="ttl">レスバ Season 3「強すぎて、寂しい」</span>
     <span class="sp"></span>
     <button class="icon-btn" id="btn-sound" aria-label="サウンド切替">🔊</button>
   </header>
@@ -363,17 +442,17 @@
     <div class="title-content">
       <div class="title-season">SEASON 3</div>
       <h1 class="title-logo"><span>レ</span><span>ス</span><span>バ</span><span>！</span></h1>
-      <div class="title-sub">第1話「アース1の開発者」</div>
-      <p class="title-catch">ここは最古のアース、アース1。<br />貧乏開発者？　――違う。こちらの開発者は、"最強"だ。</p>
-      <div class="title-chars"><span>🧑‍💻</span><span>🐱</span><span>🐸</span><span>👽</span></div>
+      <div class="title-sub">第1話「強すぎて、寂しい」</div>
+      <p class="title-catch">田村くんを倒した日の夕方。<br />勝っても、勝っても、満たされない――<br />最強の男の、小さな寂しさの物語。</p>
+      <div class="title-chars"><span>🧑‍💻</span><span>🐱</span><span>🐸</span><span>🥋</span></div>
       <div class="title-btns">
         <button class="btn-main" id="btn-start">▶ 第1話をはじめる</button>
         <button class="btn-sub" id="btn-synopsis">前シーズンのあらすじ</button>
       </div>
       <div id="synopsis">
-        無料アプリ「ShiftMemo」の作者・<b>開発者</b>は、ねこ（元ヤクザのヒーラー）、かえる（臆病で敬語のタンク）、UFO乗組員と組み、ジョークを技にした言い合いバトル「レスバ」で数々の脅威と戦ってきた。<br />
-        かえるは一度命を落とし、死後の世界で闇の魂と融合して「真！カエル」となり、消えた世界アース1995を創り直した。開発者は開発者GXへ覚醒し、ウォッチャーと共に最後の1%の宇宙を目指している。<br />
-        ――そして今、物語は原点のアース「<b>アース1</b>」へ。そこに住む、もう一人の開発者の物語が始まる。
+        舞台は、いつもの町。言い合いバトル「レスバ」で町の平和を守る<b>開発者</b>は、この町で一番強い男。相棒は、元気な<b>ねこ</b>と、敬語の<b>かえる</b>。<br />
+        今日も開発者は、町の自称・最強――<b>田村くん</b>を、わずか3手で倒してしまった。通算40戦、全勝。勝つのは嬉しい。でも、心のどこかが、ぽっかりと寂しい。<br />
+        「本気でぶつかり合える相手が、どこかにいないものか」――これは、最強の男の小さな願いから始まる物語。
       </div>
       <div class="title-foot">RESUBA SEASON 3 ― EPISODE 1 (PROVISIONAL)</div>
     </div>
@@ -414,8 +493,9 @@
   <!-- BATTLE -->
   <section id="scr-battle" class="screen">
     <div id="bf-viewport">
+      <div id="bf-enemy-plate"><span id="bf-enemy-plate-name">田村くん（再戦）</span><span id="bf-enemy-plate-sub">CHALLENGER</span></div>
       <div id="bf-field">
-        <div id="bf-enemy"><span class="face" id="bf-enemy-face">👾</span><div id="bf-enemy-name">バグの化身</div></div>
+        <div id="bf-enemy"><span class="face" id="bf-enemy-face">🥋</span></div>
         <div id="bf-party"></div>
         <div id="bf-fx"></div>
         <div id="bf-dmg"></div>
@@ -428,13 +508,21 @@
         <div id="bf-cutin">
           <div class="stripes"></div>
           <div class="face">🧑‍💻</div>
-          <div class="skill"><div class="name">真・神ジョーク<br />「この宇宙、レビューしたら<br />星5つけといたぞ」</div><div class="by">― EARTH-1 DEVELOPER ―</div></div>
+          <div class="skill"><div class="name">真・神ジョーク<br />「本気で来い。<br />俺も本気で返す」</div><div class="by">― EARTH-1 DEVELOPER ―</div></div>
         </div>
         <div id="bf-result">
           <div class="rt" id="bf-result-title">VICTORY</div>
           <div class="rs" id="bf-result-sub"></div>
           <button class="btn-main" id="bf-result-btn" style="width:min(280px,84%)">次へ進む</button>
         </div>
+      </div>
+      <div id="bf-ultmovie" aria-hidden="true">
+        <div class="um-bg"></div><div class="um-rays"></div>
+        <div class="um-face">🧑‍💻</div>
+        <div class="um-word" id="um-word"></div>
+        <div class="um-title" id="um-title">真・神ジョーク</div>
+        <div class="um-flash" id="um-flash"></div>
+        <div class="um-barwrap"><div id="um-bar"></div></div>
       </div>
     </div>
     <div id="bf-hud">
@@ -454,12 +542,12 @@
   <!-- ENDING -->
   <section id="scr-end" class="screen">
     <div class="end-fin">EPISODE 1 ― FIN</div>
-    <div class="end-title">第1話「アース1の開発者」</div>
+    <div class="end-title">第1話「強すぎて、寂しい」</div>
     <div class="end-stars">★★★★★</div>
     <div class="next-box">
       <span class="tag">次回予告</span>
-      <h3>第2話「観測者、来たる」（仮）</h3>
-      <p>アース1の空に、無数の「眼」が開く。最強の開発者の輝きは、マルチバースの評議会に届いてしまった。「面白すぎる存在は、刈り取らねばならない」――観測者ウォッチャーがアース1に降り立つ時、最強のレスバ使いに初めての"格上"が立ちはだかる。次回、乞うご期待。</p>
+      <h3>第2話「田村くんのお兄さん」（仮）</h3>
+      <p>「来週こそ一発当てる」と宣言した田村くん。しかし、その前に立ちはだかるのは――帰省してくる田村くんのお兄さん。かつて町のレスバ大会を三連覇したという伝説の男が、弟の敵討ちに名乗りを上げる。開発者の胸が、久しぶりに高鳴る。次回、乞うご期待。</p>
     </div>
     <div class="end-btns">
       <button class="btn-main" id="btn-replay">↻ 第1話をもう一度</button>
@@ -475,166 +563,154 @@
    後から正式なあらすじに差し替える場合は、この EPISODE の
    pre / post 配列と battle 設定を書き換えるだけでよい。
    行フォーマット:
-     { w:'dev', e:'joy', t:'セリフ', sub:'字幕(UFO用)',
+     { w:'dev', e:'joy', t:'セリフ', sub:'字幕',
        bg:'city', stage:['dev','cat'], fx:'glitch' }
    w … 話者 / e … 感情 normal joy angry sad surprise shout think smug
    ============================================================ */
 const CHARS = {
-  dev:     { name: "開発者",     sub: "アース1", emoji: "🧑‍💻", color: "#c8f060" },
-  cat:     { name: "ねこ",       sub: "アース1", emoji: "🐱",   color: "#ffd97a" },
-  frog:    { name: "かえる",     sub: "アース1", emoji: "🐸",   color: "#7ad5ff" },
-  ufo:     { name: "UFO乗組員",  sub: "アース1", emoji: "👽",   color: "#5dca8a" },
-  bug:     { name: "バグの化身",  sub: "",        emoji: "👾",   color: "#ff6b81" },
-  glitch:  { name: "小バグ",     sub: "",        emoji: "🦠",   color: "#b8e986" },
-  watcher: { name: "？？？",     sub: "声のみ",  emoji: "👁️",   color: "#b18cff" },
-  narr:    { name: "",           sub: "",        emoji: "",     color: "#9aa3b2" }
+  dev:    { name: "開発者",   sub: "アース1", emoji: "🧑‍💻", color: "#c8f060" },
+  cat:    { name: "ねこ",     sub: "アース1", emoji: "🐱",   color: "#ffd97a" },
+  frog:   { name: "かえる",   sub: "アース1", emoji: "🐸",   color: "#7ad5ff" },
+  tamura: { name: "田村くん", sub: "アース1", emoji: "🥋",   color: "#ffb066" },
+  narr:   { name: "",         sub: "",        emoji: "",     color: "#9aa3b2" }
 };
 
 const EPISODE = {
   id: "S3E1",
-  title: "アース1の開発者",
+  title: "強すぎて、寂しい",
 
-  /* ---------- 戦闘前 会話劇 ---------- */
+  /* ---------- 戦闘前 会話劇（田村くん戦の直後） ---------- */
   pre: [
-    { w: "narr", bg: "space", stage: [], t: "無数の並行世界――マルチバース。その果てしない広がりの中に、すべての原型とされる世界がある。" },
-    { w: "narr", t: "アース1。最も古く、最も中心に近い地球。あらゆる並行世界の「開発者」の物語は、ここから枝分かれしたと言われている。" },
-    { w: "narr", t: "他の世界では、開発者といえば家賃に追われる貧乏な個人開発者として知られている。" },
-    { w: "narr", t: "だが、アース1の開発者は違う。――桁が、違う。" },
-    { w: "narr", t: "彼はこの世界で、「最強のレスバ使い」として名を馳せていた。" },
-    { w: "narr", bg: "city", t: "アース1、昼下がり。高度に発達した街は、今日も穏やかな平和に包まれていた。" },
-    { w: "cat", e: "joy", stage: ["dev", "cat", "frog"], t: "おう開発者、今日も平和だな。平和すぎて、逆に暇なくらいだ。" },
-    { w: "frog", e: "normal", t: "平和が一番ですよ、ねこさん。お茶でも飲みながら、ShiftMemoのアップデート作業でもしましょう。" },
-    { w: "dev", e: "normal", t: "そうだな。今日はアース1版ShiftMemo、待望のバージョン2.0のリリース日だ。平和な初日になるといいが。" },
-    { w: "cat", e: "think", t: "……おい、フラグ立てるなよ。お前がそういうこと言うと、大体なんか来るんだよ。" },
-    { w: "dev", e: "smug", t: "大丈夫だ。来たら、返すだけだ。" },
-    { w: "frog", e: "joy", t: "その「返す」が、毎回ちょっとした災害規模なんですよね……。" },
-    { w: "cat", e: "normal", t: "先週なんか、街の決済システムに巣食ったウイルスを、ジョーク三発で消滅させたもんな。" },
-    { w: "frog", e: "normal", t: "ええ。おかげで銀行のシステム管理者さん、失神なさってました。「言葉でウイルスが消えるなんて」と。" },
-    { w: "dev", e: "normal", t: "ジョークは出力調整が大事なんだ。弱すぎれば効かないし、強すぎれば周りが吹き飛ぶ。" },
-    { w: "cat", e: "think", t: "そういやお前、家賃の心配とか無縁だよな。羨ましいぜ。" },
-    { w: "dev", e: "normal", t: "アース1ではShiftMemoがちゃんと売れるからな。……他の世界の俺は、大変らしいが。" },
-    { w: "frog", e: "joy", t: "噂では、家賃の取り立てとレスバで決着をつける世界線もあるとか。" },
-    { w: "dev", e: "joy", t: "そっちの俺も、頑張ってるんだな。" },
-    { w: "cat", e: "joy", t: "ほら出た、最強の悩み。贅沢な悩みだぜ、まったく。" },
-    { w: "narr", t: "その時だった。街の広告モニターが、一斉にノイズに包まれた。", fx: "glitch" },
-    { w: "cat", e: "surprise", t: "なんだぁ！？　モニターが全部バグってやがる！" },
-    { w: "glitch", e: "angry", stage: ["dev", "cat", "frog", "glitch"], t: "エラー……エラー……デー、タ、ヲ、クワセロ……" },
-    { w: "frog", e: "normal", t: "あら、小バグですね。街のシステムに紛れ込んだようです。開発者さん、お願いできますか？" },
-    { w: "dev", e: "normal", t: "ああ。――おい、小バグ。" },
-    { w: "dev", e: "smug", t: "お前のその動き、カクつきすぎだろ。フレームレート、低すぎやしないか。" },
-    { w: "glitch", e: "sad", t: "グ……グギギギ……！", fx: "flash" },
-    { w: "narr", stage: ["dev", "cat", "frog"], t: "たった一言。ジョーク一発で、小バグは跡形もなく消滅した。" },
-    { w: "cat", e: "joy", t: "相変わらず化け物だな、おい。言葉だけで消しやがった。" },
-    { w: "frog", e: "joy", t: "アース1の開発者さんのジョークは、出力が物理法則に干渉するレベルですからね。" },
-    { w: "dev", e: "normal", t: "大げさだな。ただのバグ退治だ。" },
-    { w: "narr", t: "その時、強風に煽られた街の看板が傾き、人混みへと倒れかけた。" },
-    { w: "frog", e: "normal", t: "おっと。……よいしょ、と。" },
-    { w: "narr", t: "かえるは片手で看板を受け止め、何事もなかったように立て直した。" },
-    { w: "cat", e: "joy", t: "お前も大概だな。敬語なのに腕力お化けかよ。" },
-    { w: "frog", e: "joy", t: "いえいえ、私は非力な方ですよ。この世界では、ですが。" },
-    { w: "ufo", e: "surprise", stage: ["dev", "cat", "frog", "ufo"], t: "あうー！　あうあうー！！", sub: "（大変です！　大変なことになってます！）" },
-    { w: "cat", e: "surprise", t: "UFO乗組員！？　どうした、そんな慌てて。" },
-    { w: "ufo", e: "normal", t: "あうー、あうあう。……あうー。", sub: "（上空に、巨大な『穴』が開いています。データの、墓場みたいな……）" },
-    { w: "frog", e: "think", t: "データの墓場……？　嫌な表現ですね。" },
-    { w: "dev", e: "think", t: "……穴だと？" },
-    { w: "narr", bg: "space", fx: "sepia", t: "――別の世界、アース1995では。" },
-    { w: "narr", t: "「バグの化身」と呼ばれる存在が現れた時、そちらの開発者たちは、仲間と共に何日も苦戦したという。" },
-    { w: "narr", t: "傷つき、倒れ、それでも言葉を紡ぎ続けて、ようやく退けた強敵だった。" },
-    { w: "narr", t: "だが、ここはアース1。同じ敵でも、相手をする者が違う。", fx: "sepiaoff" },
-    { w: "cat", e: "angry", bg: "dusk", stage: ["dev", "cat", "frog", "ufo"], t: "見ろ、空だ！　空にヒビが入ってやがる！！", fx: "crack" },
-    { w: "frog", e: "surprise", t: "空が……割れるなんて、物理的にあり得ないはずでは……！？" },
-    { w: "dev", e: "normal", t: "ああ、あり得ない。だからこそ、「アレ」の仕業だ。" },
-    { w: "bug", e: "normal", stage: ["dev", "cat", "frog", "bug"], big: true, t: "ククク……見つけたぞ、アース1。" },
-    { w: "bug", e: "normal", t: "我はバグの化身。全アースのバグが集いし、終わらぬエラーそのもの。" },
-    { w: "cat", e: "angry", t: "バグの化身だぁ！？　アース1995の連中が死にかけで倒した、あの化け物かよ！！" },
-    { w: "frog", e: "think", t: "まずいですね……。あの戦いの記録は、マルチバースの観測データで読みました。相当な強敵のはずです。" },
-    { w: "bug", e: "shout", t: "1995の開発者どもには手こずらされたが……貴様らはどうかな！" },
-    { w: "bug", e: "angry", t: "この世界ごと、エラーログの底に沈めてやろう！！" },
-    { w: "ufo", e: "surprise", stage: ["dev", "cat", "frog", "ufo", "bug"], t: "あうー……あう……", sub: "（で、でかい……数値化できないくらい、でかいです……）" },
-    { w: "dev", e: "normal", stage: ["dev", "cat", "frog", "bug"], t: "……ねこ、かえる。" },
-    { w: "cat", e: "normal", t: "ああ？" },
-    { w: "frog", e: "normal", t: "はい、なんでしょう。" },
-    { w: "dev", e: "smug", t: "少し下がっていてくれ。――3分で終わらせる。" },
-    { w: "cat", e: "joy", t: "へっ、言うじゃねえか。……まあ、お前ならマジでやりかねんけどな。" },
-    { w: "frog", e: "joy", t: "では私たちは、回復と守りに回ります。ご武運を、開発者さん。" },
-    { w: "dev", e: "shout", t: "行くぞ、バグの化身。アース1のレスバ、受けてみろ！！" }
+    { w: "narr", bg: "city", stage: [], t: "夕方。いつもの町の、いつもの広場。今日ここで、ちょっとした『事件』があった。" },
+    { w: "narr", stage: ["tamura"], t: "町の自称・最強、田村くん。開発者への挑戦は――わずか3手で終わった。" },
+    { w: "tamura", e: "sad", stage: ["dev", "tamura"], t: "うう……完敗だ。俺の必殺パンチ、一発も当たらなかった……" },
+    { w: "dev", e: "normal", t: "怪我はないか、田村くん。ほら、手を貸すよ。" },
+    { w: "tamura", e: "surprise", t: "……なんで、そんなに余裕なんだよ。俺、3ヶ月も特訓したのに。" },
+    { w: "dev", e: "normal", t: "特訓は伝わったよ。最初の一歩、前より速くなっていた。" },
+    { w: "tamura", e: "sad", t: "慰めかよ……。でも、ありがとう。立たせてくれて。" },
+    { w: "cat", e: "joy", stage: ["dev", "cat", "frog", "tamura"], t: "お疲れさん、田村。まあ、相手が悪かったな。" },
+    { w: "frog", e: "normal", t: "開発者さんとの試合、今日で通算40戦目ですね。田村さんも、よく挑み続けますね。" },
+    { w: "tamura", e: "angry", t: "40戦全敗だけどな！　……くそ、悔しい。" },
+    { w: "dev", e: "smug", t: "でも、毎回少しずつ強くなっている。それは本当だよ。" },
+    { w: "tamura", e: "normal", t: "……じゃあ聞くけどよ。お前は、楽しいのか？　俺に勝って。" },
+    { w: "dev", e: "surprise", t: "え？" },
+    { w: "tamura", e: "normal", t: "だってお前、勝った瞬間も、ちっとも嬉しそうじゃなかった。……ずっと、どこか退屈そうな顔をしている。" },
+    { w: "narr", t: "田村くんの言葉に、開発者は少しだけ目を伏せた。" },
+    { w: "tamura", e: "normal", stage: ["tamura"], t: "……じゃあな、開発者。来週もまた挑むから。覚悟しとけよ。" },
+    { w: "narr", stage: ["dev", "cat", "frog"], t: "田村くんは夕日の中へ帰っていった。三人だけが、広場に残る。" },
+    { w: "dev", e: "sad", t: "……ばれたか。田村くんにまで、心配されるなんて。" },
+    { w: "cat", e: "think", t: "お前、さっきの顔……本当に、つまらなそうだったもんな。" },
+    { w: "dev", e: "normal", t: "誤解しないでくれ。田村くんが弱いと言いたいわけじゃないんだ。" },
+    { w: "dev", e: "normal", t: "ただ――本気でぶつかっても、まだ余裕が残ってしまう。心臓がドキドキするような勝負を、もう何年もしていない。" },
+    { w: "frog", e: "think", t: "強いことは、幸せなことだと思っていました。でも、違うんですね。" },
+    { w: "dev", e: "normal", t: "勝つのは嬉しい。みんなが喜んでくれるのも嬉しい。でも、夜になると考えるんだ。俺の力は、この先どこへ向かえばいいんだろう、って。" },
+    { w: "cat", e: "normal", t: "贅沢な悩みだ、って笑う奴もいるだろうけどな。……儂は笑わねえよ。" },
+    { w: "frog", e: "joy", t: "開発者さんの強さは、町の皆さんの安心です。先週だって、倒れた看板を片手で止めてくれました。" },
+    { w: "dev", e: "joy", t: "あれは、たまたま近くにいただけだよ。" },
+    { w: "cat", e: "joy", t: "その『たまたま』で、何人助かってると思ってんだ。お前の強さは、ちゃんと役に立ってる。" },
+    { w: "dev", e: "sad", t: "ありがとう、二人とも。……でも、正直に言うと。たまに、怖くなるんだ。" },
+    { w: "dev", e: "sad", t: "相手がいないまま、俺だけ年を取って、力の使い方も分からなくなっていくんじゃないかって。" },
+    { w: "frog", e: "normal", t: "開発者さん……。" },
+    { w: "dev", e: "normal", t: "ごめん、暗い話になったな。忘れてくれ。" },
+    { w: "cat", e: "normal", t: "忘れねえよ。……飯、食いに行こうぜ。腹が減ると、余計なことを考えるんだ。" },
+    { w: "frog", e: "joy", t: "賛成です。今日は私が奢ります。たまには、ね。" },
+    { w: "dev", e: "joy", t: "じゃあ、遠慮なく。……ありがとうな、二人とも。" },
+    { w: "narr", bg: "dusk", t: "夕日が広場を染める。三人は、並んで帰り道を歩き出した。" },
+    { w: "cat", e: "think", t: "……なあ。儂でよければ、相手になるぜ？　全力は出せねえだろうけど。" },
+    { w: "dev", e: "joy", t: "ねこが相手してくれるのか？　嬉しいけど、君は回復役だろ。無茶はさせられないよ。" },
+    { w: "cat", e: "angry", t: "うるせえ、見くびるな！　……まあ、確かに儂のパンチじゃ、お前の腹筋も揺れねえだろうな。" },
+    { w: "frog", e: "joy", t: "では私が盾になります。開発者さんの本気を、一度受けてみたい気持ちもあります。" },
+    { w: "dev", e: "surprise", t: "かえるまで……。ありがとう。でも、二人は大切な仲間だ。本気で殴り合う相手じゃない。" },
+    { w: "narr", t: "その時、広場の向こうから、聞き覚えのある足音が響いた。" },
+    { w: "tamura", e: "shout", stage: ["dev", "cat", "frog", "tamura"], t: "待てえええい、開発者ぁぁぁ！！" },
+    { w: "cat", e: "surprise", t: "田村！？　さっき帰ったんじゃねえのか！" },
+    { w: "tamura", e: "angry", t: "帰る途中で思いついたんだ！　俺にはまだ、奥の手がある！！" },
+    { w: "frog", e: "surprise", t: "奥の手……？　田村さん、さっきので全部じゃなかったんですか？" },
+    { w: "tamura", e: "smug", t: "見せてやる。俺が仕事終わりにコツコツ作った『対・開発者スーツ』をな！" },
+    { w: "narr", t: "田村くんが袋から取り出したのは、手作り感あふれるプロテクターと、やたら光るヘルメットだった。" },
+    { w: "cat", e: "joy", t: "お、おう……。なんか、すげえ手作り感だな。" },
+    { w: "tamura", e: "angry", t: "笑うな！　クッション材は三重だ！　これでお前のジョークの衝撃も、少しは耐えられるはずだ！" },
+    { w: "dev", e: "think", t: "（……正直、勝ち目は薄いだろう。でも――）" },
+    { w: "dev", e: "joy", t: "（あいつ、負けた直後なのに、もう次の一手を考えてきた。目が、ちっとも死んでいない）" },
+    { w: "dev", e: "normal", t: "いいよ、田村くん。もう一戦、受けて立つ。" },
+    { w: "tamura", e: "surprise", t: "ほ、本当か！？" },
+    { w: "dev", e: "smug", t: "ああ。ただし、手加減はしない。今度も本気で来てくれ。" },
+    { w: "tamura", e: "joy", t: "望むところだ！　今度こそ一発、当ててやる！" },
+    { w: "frog", e: "normal", t: "開発者さん、目が輝いています。……少しだけ、楽しそうですね。" },
+    { w: "cat", e: "joy", t: "へっ。なんだかんだ、こういう熱い奴が、お前には必要なのかもな。" },
+    { w: "dev", e: "shout", t: "行くぞ、田村くん。再戦だ！" }
   ],
 
   /* ---------- 戦闘後 会話劇 ---------- */
   post: [
-    { w: "narr", bg: "dusk", stage: ["dev", "cat", "frog", "ufo"], t: "戦いは終わった。アース1の空に、再び静寂が戻る。" },
-    { w: "bug", e: "sad", stage: ["dev", "cat", "frog", "bug"], t: "バカな……我は、全アースのバグの集合体……なぜ、こんなにも呆気なく……" },
-    { w: "dev", e: "smug", t: "言ったろ。こっちは「最強」なんだ。" },
-    { w: "bug", e: "sad", t: "グ……覚えて、ろ……バグは……どこにでも、生まれる……もの、だ……" },
-    { w: "narr", stage: ["dev", "cat", "frog", "ufo"], t: "バグの化身は、光の粒子となって空へ溶けていった。", fx: "flash" },
-    { w: "frog", e: "surprise", t: "……終わりましたね。本当に、3分かかっていないのでは？" },
-    { w: "cat", e: "normal", t: "時計見てたが、2分41秒だ。お前、宣言より速えじゃねえか。" },
-    { w: "dev", e: "smug", t: "余裕を持った見積もりだからな。" },
-    { w: "cat", e: "joy", t: "終わったな。……いやしかし、お前ホントに化け物だな。" },
-    { w: "cat", e: "normal", t: "1995の連中が死に物狂いで倒した相手を、ほぼ一人で、しかも大して傷も負わず仕留めやがった。" },
-    { w: "dev", e: "normal", t: "仲間のおかげだ。ねこの回復と、かえるの守りがなければ、もっと時間がかかっていた。" },
-    { w: "frog", e: "joy", t: "謙遜を……。でも、そう言っていただけると嬉しいです。" },
-    { w: "ufo", e: "joy", t: "あうー♪　あうあうー♪", sub: "（勝ちました！　やっぱりアース1は最強です！）" },
-    { w: "cat", e: "joy", t: "よし、祝杯だ！　今夜は儂の奢りで、焼き鳥屋に行くぞ！" },
-    { w: "ufo", e: "joy", t: "あうー！　あうあう♪", sub: "（焼き鳥！　タレ多めでお願いします！）" },
-    { w: "dev", e: "joy", t: "UFO乗組員は食い意地がすごいな……。" },
-    { w: "frog", e: "joy", t: "おお、珍しい。ねこさんが奢るなんて、明日は槍が降りますね。" },
-    { w: "cat", e: "angry", t: "うるせえ！　たまには、な！　たまには奢るんだよ！" },
-    { w: "dev", e: "joy", t: "はは、楽しみにしてる。……その前に、リリースの最終確認だけ済ませよう。" },
-    { w: "frog", e: "normal", t: "その前に、街のシステム復旧も確認しましょう。小バグの残党がいるかもしれません。" },
-    { w: "dev", e: "normal", t: "ああ、頼む。……平和な街を守るのも、開発者の仕事のうちだ。" },
-    { w: "narr", t: "その頃、ShiftMemo ver.2.0には早くもレビューが届いていた。" },
-    { w: "cat", e: "surprise", t: "おっ、もうレビュー来てるぞ。どれどれ……" },
-    { w: "cat", e: "joy", t: "「神アプリ。人生が変わった」……星5だ！　やったな開発者！" },
-    { w: "dev", e: "normal", t: "ああ。……星5のレビューは、いつ見ても嬉しいものだ。" },
-    { w: "frog", e: "normal", stage: ["dev", "frog"], t: "開発者さん。一つ、聞いてもいいですか。" },
-    { w: "dev", e: "normal", t: "なんだ、改まって。" },
-    { w: "frog", e: "think", t: "他の世界の私――アース1995のかえるは、戦いで命を落とした、と記録にありました。" },
-    { w: "dev", e: "surprise", t: "……ああ。そちらの世界の話だが、本当だ。" },
-    { w: "frog", e: "sad", t: "怖く、なかったんでしょうか。……私なら、きっと足がすくんでしまいます。" },
-    { w: "dev", e: "normal", t: "いや。1995のかえるも、怖かったはずだ。" },
-    { w: "dev", e: "normal", t: "でも彼は、仲間のために一歩も引かなかった。臆病でも、逃げなかったんだ。" },
-    { w: "frog", e: "normal", t: "……そうですか。" },
-    { w: "frog", e: "joy", t: "では私も、この世界の皆さんを守れるように。臆病なりに、精進いたします。" },
-    { w: "dev", e: "joy", t: "ああ。頼りにしてるぞ、かえる。" },
-    { w: "frog", e: "think", t: "（1995の私へ。……あなたの分まで、私はこの世界を守ります）" },
-    { w: "cat", e: "think", stage: ["dev", "cat", "frog"], t: "……おい開発者。" },
-    { w: "cat", e: "think", t: "お前さっきから、1995の奴らのこと、やけに詳しいな。観測データだけじゃ、そこまで分からんだろ。" },
-    { w: "dev", e: "think", t: "……気のせいだ。たぶん、な。" },
-    { w: "ufo", e: "surprise", stage: ["dev", "cat", "frog", "ufo"], t: "あうー。あう、あうー。", sub: "（……今の戦い、どこかから『見られて』いました）" },
-    { w: "cat", e: "surprise", t: "なんだと？" },
-    { w: "ufo", e: "normal", t: "あうーー……。", sub: "（視線の数が、ひとつじゃありません。数え切れないほど、たくさん……）" },
-    { w: "narr", bg: "void", stage: [], t: "その頃、世界の外側。観測者たちの評議会では――。" },
-    { w: "watcher", e: "normal", stage: ["watcher"], t: "……確認した。アース1の開発者、想定を遥かに超える「面白さ」だ。" },
-    { w: "watcher", e: "normal", t: "評議会に報告せよ。観測対象No.1――いや。" },
-    { w: "watcher", e: "shout", t: "「最優先の刈り取り候補」として、登録する。" },
-    { w: "narr", t: "無数の眼が、静かにアース1へと向き直した。" },
-    { w: "narr", bg: "city", stage: ["dev", "cat", "frog", "ufo"], t: "開発者は、まだ知らない。" },
-    { w: "narr", t: "評議会の視線は、もうアース1から離れることはないだろう。" },
-    { w: "narr", t: "自らの強さが、マルチバースの闇に、眩しすぎる光を放ってしまったことを。" },
-    { w: "dev", e: "normal", t: "さて、帰ってアップデートの続きだ。……ん？" },
-    { w: "dev", e: "surprise", t: "今、空が――光ったような。" },
-    { w: "cat", e: "normal", t: "気のせいだろ。……たぶん、な。" },
-    { w: "dev", e: "smug", t: "まあいい。何が来ても、返り討ちにするだけだ。" },
-    { w: "cat", e: "joy", t: "へっ、その意気だ。……ま、儂らも付き合うぜ。" },
-    { w: "frog", e: "joy", t: "ええ。アース1の平和は、私たちが守ります。" },
-    { w: "narr", t: "こうしてアース1の物語は幕を開けた。――最強の開発者の戦いは、まだ始まったばかりである。" }
+    { w: "narr", bg: "dusk", stage: ["dev", "cat", "frog", "tamura"], t: "再戦は、終わった。夕日の広場に、田村くんが大の字で倒れている。" },
+    { w: "tamura", e: "sad", t: "はあ……はあ……また、負けた……。" },
+    { w: "dev", e: "normal", t: "田村くん、今のは惜しかった。最後の一発、俺の頬をかすったよ。" },
+    { w: "tamura", e: "surprise", t: "ほ、本当か！？　かすった！？　俺、ついに、かすったのか！？" },
+    { w: "cat", e: "joy", t: "おお、マジだ。開発者の頬、うっすら赤くなってるぞ。" },
+    { w: "frog", e: "joy", t: "41戦目にして、初めての手応えですね。田村さん、すごいです。" },
+    { w: "tamura", e: "joy", t: "やった……やったぞおおお！　かすった！　俺は、かすったんだ！！" },
+    { w: "dev", e: "joy", t: "ああ。その一歩は、大きいよ。スーツも、悪くなかった。" },
+    { w: "tamura", e: "normal", t: "だろ？　次はクッション四重にして、もっと速く動けるように改良する。……来週も、挑んでいいか？" },
+    { w: "dev", e: "smug", t: "もちろん。待っているよ。" },
+    { w: "cat", e: "think", stage: ["dev", "cat", "frog"], t: "（あいつ、さっきまでの寂しそうな顔が、嘘みてえだ）" },
+    { w: "frog", e: "normal", t: "開発者さん。……なんだか、顔が明るいです。" },
+    { w: "dev", e: "surprise", t: "そうかな。" },
+    { w: "frog", e: "joy", t: "ええ。田村さんが戻ってきてから、ずっとです。" },
+    { w: "dev", e: "think", t: "……そうかもな。俺は『強い相手』が欲しいんだと思っていた。" },
+    { w: "dev", e: "normal", t: "でも、本当は――何度負けても立ち上がって、また向かってきてくれる相手が、欲しかったのかもしれない。" },
+    { w: "cat", e: "joy", t: "はっ、いいこと言うじゃねえか。" },
+    { w: "dev", e: "normal", t: "田村くんのあの目を見たら、こっちも本気で応えたくなった。……久しぶりに、胸が熱くなったよ。" },
+    { w: "tamura", e: "normal", stage: ["dev", "cat", "frog", "tamura"], t: "おい開発者。……俺さ、お前に勝つまでは、絶対に諦めねえからな。" },
+    { w: "tamura", e: "angry", t: "来週も、来月も、来年もだ！　お前の『退屈』は、俺がぶっ壊してやる！" },
+    { w: "dev", e: "joy", t: "頼もしいな。――その言葉、忘れるなよ。" },
+    { w: "tamura", e: "joy", t: "おう！　……あ、やべ、腹減った。飯、行かねえ？" },
+    { w: "cat", e: "joy", t: "はは、切り替え早えな。よし、今夜は四人で飯だ。儂の奢り……は、来週な。今日は割り勘だ！" },
+    { w: "frog", e: "joy", t: "では、近くの定食屋さんへ。田村さん、立てますか？" },
+    { w: "tamura", e: "normal", t: "なんとか……。開発者、手、貸してくれ。" },
+    { w: "dev", e: "normal", t: "ああ。ほら、つかまれ。" },
+    { w: "narr", t: "開発者は田村くんの手を取った。さっきまで敵だった手は、少しだけ震えていたけれど、確かに温かかった。" },
+    { w: "narr", bg: "room", t: "定食屋。テーブルには、山盛りの唐揚げと、田村くんの特大ご飯。" },
+    { w: "tamura", e: "joy", t: "うめえ！　負けた後の飯は、なんでこんなにうめえんだ！" },
+    { w: "cat", e: "joy", t: "お前、食いながら泣くなよ。" },
+    { w: "frog", e: "normal", t: "開発者さんも、たくさん食べてください。今日は二戦もしたんですから。" },
+    { w: "dev", e: "joy", t: "ああ、いただくよ。……うん、美味い。" },
+    { w: "tamura", e: "think", t: "……なあ開発者。お前、なんでそんなに強いんだ？" },
+    { w: "dev", e: "normal", t: "特別なことはしていないよ。毎日、少しずつ。やめなかっただけだ。" },
+    { w: "tamura", e: "normal", t: "じゃあ俺も、やめなきゃいいんだな。……よし、決めた。毎日特訓する。" },
+    { w: "cat", e: "joy", t: "お、良い心がけだ。儂も付き合ってやるよ、週一でな。" },
+    { w: "frog", e: "joy", t: "私は回復と見守りを担当します。皆さん、無茶はほどほどに。" },
+    { w: "cat", e: "normal", stage: ["dev", "cat", "frog", "tamura"], t: "……なあ開発者。お前の寂しさ、少しはマシになったか？" },
+    { w: "dev", e: "think", t: "完全には、消えていないよ。いつか本気で戦える相手に会いたい気持ちは、まだある。" },
+    { w: "dev", e: "joy", t: "でも、今は思うんだ。俺の周りには、こんなに面白い奴らがいる。それだけで、明日が楽しみだって。" },
+    { w: "frog", e: "joy", t: "私たちも、開発者さんがいてくれるから安心なんですよ。" },
+    { w: "cat", e: "joy", t: "おう。お前は一人じゃねえ。……ま、儂らじゃ『相手』には物足りねえだろうけどよ。" },
+    { w: "dev", e: "joy", t: "そんなことない。二人と田村くんがいるから、俺は強くいられるんだと思う。" },
+    { w: "tamura", e: "surprise", t: "おい、なんか良い話してる？　俺、置いてかれてる？" },
+    { w: "cat", e: "angry", t: "うるせえ、飯だ飯！　食え、田村！" },
+    { w: "tamura", e: "joy", t: "へへ。……開発者、来週こそ、もう一発当てるからな！" },
+    { w: "dev", e: "smug", t: "楽しみにしている。その日まで、俺も鍛えておくよ。" },
+    { w: "narr", bg: "city", t: "夜。いつもの町の、いつもの帰り道。四人の影が、笑い声と一緒に伸びていった。" },
+    { w: "dev", e: "think", t: "（いつか、どこかに、俺と本気で戦える相手がいるかもしれない）" },
+    { w: "dev", e: "joy", t: "（でも今日は――この町で、この仲間たちと過ごす夜で、十分だ）" },
+    { w: "narr", t: "最強の男の寂しさは、まだ少し残っている。けれど、その横顔は、もう退屈そうではなかった。" },
+    { w: "narr", t: "第1話、おわり。" }
   ],
 
   /* ---------- 戦闘設定 ---------- */
   battle: {
-    enemy: { name: "バグの化身", emoji: "👾", hp: 4200,
-             form2: { name: "真・バグの化身", emoji: "👹", at: 0.5 } },
+    enemy: { name: "田村くん（再戦）", emoji: "🥋", hp: 3400,
+             form2: { name: "田村くん（本気スーツ）", emoji: "🦸", at: 0.5 } },
     party: [
       { id: "dev",  hp: 999 },
       { id: "cat",  hp: 620 },
       { id: "frog", hp: 880 }
     ],
     moves: [
-      { id: "report", name: "バグ報告",       desc: "3ヒット／ブレイク小", hits: 3, pow: 92,  brk: 9,  weak: false },
-      { id: "spec",   name: "仕様です",       desc: "メタ属性／弱点特効",   hits: 1, pow: 265, brk: 24, weak: true, tag: "弱点" },
-      { id: "test",   name: "テストプレイの悲劇", desc: "5ヒット／ブレイク特化", hits: 5, pow: 56, brk: 7, weak: false },
-      { id: "deadline", name: "納期前夜",     desc: "大威力／ヒットストップ", hits: 1, pow: 395, brk: 32, weak: false, heavy: true }
+      { id: "report",   name: "バグ報告",         desc: "書類3連射／ブレイク小",   hits: 3, pow: 92,  brk: 9,  weak: false },
+      { id: "spec",     name: "仕様です",         desc: "言い切り／弱点特効",     hits: 1, pow: 265, brk: 24, weak: true, tag: "弱点" },
+      { id: "test",     name: "テストプレイの悲劇", desc: "分身5連撃／ブレイク特化", hits: 5, pow: 56, brk: 7, weak: false },
+      { id: "deadline", name: "納期前夜",         desc: "大威力／ヒットストップ", hits: 1, pow: 395, brk: 32, weak: false, heavy: true }
     ],
     ult: { name: "真・神ジョーク", pow: 1500 }
   }
@@ -679,9 +755,74 @@ const sfx = {
   win() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.28, "square", 0.045), i * 120)); },
   lose() { [392, 330, 262, 196].forEach((f, i) => setTimeout(() => tone(f, 0.3, "triangle", 0.05), i * 150)); }
 };
+
+/* ================= BGM（Web Audio 軽量ループ） ================= */
+const BGM = {
+  on: false, mode: "story", step: 0, nextTime: 0, timer: null, gain: null,
+  start(mode) {
+    const c = ac(); if (!c) return;
+    if (mode) this.mode = mode;
+    if (!this.gain) {
+      this.gain = c.createGain(); this.gain.gain.value = muted ? 0 : 0.9;
+      this.gain.connect(c.destination);
+    }
+    if (this.on) return;
+    this.on = true; this.step = 0; this.nextTime = c.currentTime + 0.06;
+    this.timer = setInterval(() => this.pump(), 160);
+  },
+  stop() { this.on = false; if (this.timer) clearInterval(this.timer); this.timer = null; },
+  setMode(mode) { this.mode = mode; if (!this.on) this.start(mode); },
+  note(f, t, d, type, v, slide) {
+    if (!f) return;
+    const c = AC; if (!c || !this.gain) return;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(this.gain); o.start(t); o.stop(t + d + 0.05);
+  },
+  pump() {
+    if (!this.on || !AC) return;
+    const ahead = this.mode === "battle" ? 0.30 : 0.55;
+    while (this.nextTime < AC.currentTime + ahead) {
+      this.schedule(this.step, this.nextTime);
+      this.nextTime += this.mode === "battle" ? 0.235 : 0.46;
+      this.step++;
+    }
+  },
+  schedule(s, t) {
+    const roots = [110.00, 87.31, 130.81, 98.00]; /* Am F C G */
+    const bar = Math.floor(s / 8) % 4, st = s % 8, root = roots[bar];
+    if (this.mode === "battle") {
+      /* 疾走感のあるベース＋刻み */
+      this.note(st % 2 === 0 ? root : root * 1.0, t, 0.16, "square", 0.030);
+      if (st % 4 === 0) this.note(64, t, 0.22, "sine", 0.085, 38);
+      if (st === 2 || st === 6) this.note(root * 4, t, 0.10, "square", 0.016);
+      const stab = [0, -1, -1, 3, -1, -1, 2, -1][st];
+      if (stab >= 0) this.note(root * 2 * Math.pow(1.0594631, [0, 3, 7, 12][stab]), t, 0.14, "sawtooth", 0.014);
+    } else {
+      /* 穏やかなコード＋まばらなメロディ */
+      if (st === 0) {
+        this.note(root, t, 1.5, "triangle", 0.045);
+        this.note(root * 1.5, t, 1.5, "sine", 0.026);
+        this.note(root * 2, t, 1.5, "sine", 0.020);
+      }
+      const mel = [440, 0, 523.25, 0, 659.25, 0, 587.33, 0,
+                   349.23, 0, 440, 0, 523.25, 0, 0, 0,
+                   523.25, 0, 659.25, 0, 783.99, 0, 659.25, 0,
+                   392, 0, 493.88, 0, 587.33, 0, 440, 0];
+      const m = mel[s % 32];
+      if (m) this.note(m, t, 0.5, "triangle", 0.030);
+    }
+  }
+};
+
 $("#btn-sound").addEventListener("click", () => {
   muted = !muted;
   $("#btn-sound").textContent = muted ? "🔇" : "🔊";
+  if (BGM.gain && AC) BGM.gain.gain.setTargetAtTime(muted ? 0 : 0.9, AC.currentTime, 0.05);
   if (!muted) sfx.select();
 });
 
@@ -829,6 +970,7 @@ const B = {};
 const MOVES = EPISODE.battle.moves;
 
 function initBattle() {
+  BGM.setMode("battle");
   const cfg = EPISODE.battle;
   B.turn = 1; B.ehp = cfg.enemy.hp; B.emax = cfg.enemy.hp;
   B.brk = 0; B.down = 0; B.ult = 30; B.form = 1; B.busy = true;
@@ -838,7 +980,7 @@ function initBattle() {
   field.classList.remove("form2");
   const en = $("#bf-enemy"); en.classList.remove("form2", "down");
   $("#bf-enemy-face").textContent = cfg.enemy.emoji;
-  $("#bf-enemy-name").textContent = cfg.enemy.name;
+  $("#bf-enemy-plate-name").textContent = cfg.enemy.name;
   $("#bf-result").classList.remove("on");
   const pw = $("#bf-party"); pw.innerHTML = "";
   B.party.forEach(p => {
@@ -849,9 +991,9 @@ function initBattle() {
   });
   buildCmds();
   renderBattle();
-  blog("バグの化身が現れた！　アース1のレスバで迎え撃て！");
+  blog("田村くんが再戦を挑んできた！　本気で応えよう！");
   showScreen("scr-battle");
-  banner("BATTLE START", "アース1の開発者 vs バグの化身");
+  banner("BATTLE START", "開発者 vs 田村くん（再戦）");
   setTimeout(() => { B.busy = false; renderCmds(); }, RM ? 200 : 1300);
 }
 
@@ -981,6 +1123,39 @@ function dmgNum(val, opts) {
   layer.appendChild(d);
   setTimeout(() => d.remove(), 900);
 }
+
+function spawnSkillFx(m) {
+  const layer = $("#bf-fx"); if (!layer) return;
+  const fl = $("#bf-field").getBoundingClientRect();
+  const en = $("#bf-enemy").getBoundingClientRect();
+  const dv = $("#bfc-dev") ? $("#bfc-dev").getBoundingClientRect() : en;
+  const ex = en.left - fl.left + en.width / 2, ey = en.top - fl.top + en.height / 2;
+  const dx = dv.left - fl.left + dv.width / 2, dy = dv.top - fl.top;
+  const mk = (cls, txt) => { const d = document.createElement("div"); d.className = cls; if (txt) d.textContent = txt; layer.appendChild(d); return d; };
+  if (m.id === "report") {
+    const p = mk("fx-proj", "📄");
+    p.style.left = dx + "px"; p.style.top = dy + "px";
+    p.style.setProperty("--dx", (ex - dx) + "px"); p.style.setProperty("--dy", (ey - dy) + "px");
+    requestAnimationFrame(() => p.classList.add("go")); setTimeout(() => p.remove(), 560);
+  } else if (m.id === "spec") {
+    const s = mk("fx-stamp", "仕様！");
+    s.style.left = ex + "px"; s.style.top = ey + "px";
+    requestAnimationFrame(() => s.classList.add("go")); setTimeout(() => s.remove(), 700);
+  } else if (m.id === "test") {
+    const cl = mk("fx-clone", "🧑‍💻");
+    cl.style.left = dx + "px"; cl.style.top = dy + "px";
+    cl.style.setProperty("--dx", (ex - dx + rnd(-16, 16)) + "px"); cl.style.setProperty("--dy", (ey - dy) + "px");
+    requestAnimationFrame(() => cl.classList.add("go")); setTimeout(() => cl.remove(), 580);
+  } else if (m.id === "deadline") {
+    const mo = mk("fx-moon", "🌙");
+    mo.style.left = (ex - 36) + "px"; mo.style.top = (ey - 90) + "px";
+    requestAnimationFrame(() => mo.classList.add("go")); setTimeout(() => mo.remove(), 880);
+    const w = mk("fx-word", "納期前夜！");
+    w.style.left = ex + "px"; w.style.top = (ey - 64) + "px";
+    requestAnimationFrame(() => w.classList.add("go")); setTimeout(() => w.remove(), 780);
+  }
+}
+
 function lunge(id) {
   const el = $("#bfc-" + id); if (!el) return;
   el.classList.remove("lunge"); void el.offsetWidth; el.classList.add("lunge");
@@ -1005,6 +1180,7 @@ async function playerMove(m) {
     let dmg = m.pow * rnd(0.88, 1.14) * (crit ? 1.6 : 1) * mult;
     dmg = Math.round(dmg);
     B.ehp -= dmg;
+    spawnSkillFx(m);
     slashFx(1, crit || m.heavy);
     enemyHitAnim();
     dmgNum(dmg, { crit: crit, weak: m.weak });
@@ -1030,15 +1206,15 @@ async function doBreak() {
   $("#bf-enemy").classList.add("down");
   banner("BREAK!!", "敵が大ダウン！ 与ダメージ2倍");
   sfx.brk(); fieldShake(); fieldFlash(false);
-  blog("ブレイク！ <b>バグの化身</b>が大ダウンした！");
+  blog("ブレイク！ <b>田村くん</b>が大ダウンした！");
   renderBattle();
   await sleep(RM ? 200 : 1100);
 }
 
 async function allySupport() {
-  const order = ["cat", "frog", "ufo"];
+  const order = ["cat", "frog"];
   const id = order[B.supportIdx % 3]; B.supportIdx++;
-  const el = $("#bfc-" + (id === "ufo" ? "dev" : id));
+  const el = $("#bfc-" + id);
   await sleep(RM ? 60 : 260);
   if (id === "cat") {
     const alive = B.party.filter(p => p.hp > 0);
@@ -1055,8 +1231,8 @@ async function allySupport() {
     sfx.guard(); lunge("frog");
   } else {
     B.dmgBuff = 1.4; B.ult = Math.min(100, B.ult + 10);
-    blog("<b>UFO乗組員</b>の声援「あうー！」 次のジョークが強化された！");
-    sfx.guard();
+    blog("<b>ねこ</b>の声援！ 次のジョークが強化された！");
+    sfx.guard(); lunge("cat");
   }
   renderBattle();
   await sleep(RM ? 60 : 480);
@@ -1069,8 +1245,8 @@ async function afterPlayerPhase() {
   }
   if (B.down > 0) {
     B.down--;
-    if (B.down === 0) { $("#bf-enemy").classList.remove("down"); blog("バグの化身が体勢を立て直した！"); }
-    else blog("バグの化身はダウン中…動けない！");
+    if (B.down === 0) { $("#bf-enemy").classList.remove("down"); blog("田村くんが体勢を立て直した！"); }
+    else blog("田村くんはダウン中…動けない！");
     renderBattle();
     await sleep(RM ? 100 : 650);
     endTurn();
@@ -1087,9 +1263,9 @@ async function formChange() {
   $("#bf-field").classList.add("form2");
   const en = $("#bf-enemy"); en.classList.add("form2");
   $("#bf-enemy-face").textContent = cfg.emoji;
-  $("#bf-enemy-name").textContent = cfg.name;
-  banner("WARNING", "バグの化身が本気モードに形態変化！");
-  blog("<b>真・バグの化身</b>「これより先は、エラーでは済まさん…！」");
+  $("#bf-enemy-plate-name").textContent = cfg.name;
+  banner("WARNING", "田村くんが本気スーツを起動！");
+  blog("<b>田村くん</b>「まだだ…まだ終わらねえ…！ これが俺の本気だ！」");
   sfx.brk();
   await sleep(RM ? 200 : 1400);
 }
@@ -1099,8 +1275,8 @@ async function enemyTurn() {
   if (!alive.length) return;
   const target = alive[irnd(0, alive.length - 1)];
   const heavy = B.form === 2 && Math.random() < 0.45;
-  const atkName = B.form === 2 ? (heavy ? "ブルースクリーン" : "エラースパム") : (heavy ? "強制終了" : "エラースパム");
-  blog("<b>" + (B.form === 2 ? "真・バグの化身" : "バグの化身") + "</b>の「" + atkName + "」！ " + CHARS[target.id].name + "が狙われている！");
+  const atkName = B.form === 2 ? (heavy ? "渾身の右ストレート" : "怒りの連打") : (heavy ? "捨て身タックル" : "直球パンチ");
+  blog("<b>" + (B.form === 2 ? "田村くん（本気）" : "田村くん") + "</b>の「" + atkName + "」！ " + CHARS[target.id].name + "が狙われている！");
   enemyHitAnim();
   /* テレグラフ → ガード判定 */
   const guarded = await telegraph(heavy ? 950 : 1150);
@@ -1112,7 +1288,7 @@ async function enemyTurn() {
   const tel = $("#bfc-" + target.id);
   if (tel) { tel.classList.remove("hurt"); void tel.offsetWidth; tel.classList.add("hurt"); if (target.hp <= 0) tel.classList.add("down"); }
   dmgNum(dmg, { taken: true, atEl: tel });
-  if (heavy && atkName === "ブルースクリーン") fieldFlash(true); else fieldShake();
+  if (heavy && B.form === 2) fieldFlash(true); else fieldShake();
   sfx.hit(false);
   blog(guarded
     ? "ジャストガード！ " + CHARS[target.id].name + "へのダメージを大幅に軽減した！"
@@ -1169,15 +1345,15 @@ async function checkEnemyDown() {
   en.style.transition = "opacity .9s ease, transform .9s ease";
   en.style.opacity = "0"; en.style.transform = "translateX(-50%) scale(1.5)";
   sfx.win();
-  banner("VICTORY", "バグの化身を撃破！");
+  banner("VICTORY", "田村くんとの再戦に勝利！");
   await sleep(RM ? 300 : 1600);
   const r = $("#bf-result");
   $("#bf-result-title").textContent = "VICTORY";
   $("#bf-result-title").style.color = "var(--gold)";
-  $("#bf-result-sub").innerHTML = "アース1995では何日も苦戦した強敵を、<br />アース1の開発者は見事に退けた。<br />だが、戦いの「視線」は消えていない――。";
+  $("#bf-result-sub").innerHTML = "田村くんの再戦は終わった。<br />だが開発者の胸には、久しぶりの熱が残っていた――。";
   const btn = $("#bf-result-btn");
   btn.textContent = "戦闘後の物語へ ▶";
-  btn.onclick = () => { en.style.opacity = ""; en.style.transform = ""; en.style.transition = ""; playStory(EPISODE.post, "POST ― 戦闘後", () => showScreen("scr-end")); };
+  btn.onclick = () => { en.style.opacity = ""; en.style.transform = ""; en.style.transition = ""; BGM.setMode("story"); playStory(EPISODE.post, "POST ― 戦闘後", () => { BGM.setMode("story"); showScreen("scr-end"); }); };
   r.classList.add("on");
   return true;
 }
@@ -1188,11 +1364,42 @@ async function defeat() {
   const r = $("#bf-result");
   $("#bf-result-title").textContent = "DEFEAT…";
   $("#bf-result-title").style.color = "var(--danger)";
-  $("#bf-result-sub").innerHTML = "開発者が倒れてしまった……。<br />だがアース1の物語は、ここでは終わらない。";
+  $("#bf-result-sub").innerHTML = "開発者が倒れてしまった……。<br />だが、物語はここでは終わらない。";
   const btn = $("#bf-result-btn");
   btn.textContent = "↻ リトライする";
   btn.onclick = () => { initBattle(); };
   r.classList.add("on");
+}
+
+
+/* 必殺技ムービー：専用演出を6秒間フル再生する */
+function playUltMovie() {
+  return new Promise(resolve => {
+    const mv = $("#bf-ultmovie"), word = $("#um-word"), title = $("#um-title"),
+          bar = $("#um-bar"), fl = $("#um-flash");
+    const words = [
+      "言葉が、集まっていく――",
+      "広場のざわめきが、遠くなっていく。",
+      "開発者「とっておきを、見せてやる」",
+      "これが、最強のジョークだ。"
+    ];
+    mv.classList.add("on");
+    title.classList.remove("show"); fl.classList.remove("go");
+    bar.style.transition = "none"; bar.style.width = "0%";
+    const timers = [];
+    words.forEach((w, i) => {
+      timers.push(setTimeout(() => {
+        word.textContent = w;
+        word.classList.remove("pop"); void word.offsetWidth; word.classList.add("pop");
+      }, i * 1350));
+    });
+    timers.push(setTimeout(() => title.classList.add("show"), 4450));
+    timers.push(setTimeout(() => { fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go"); }, 5450));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      bar.style.transition = "width 6s linear"; bar.style.width = "100%";
+    }));
+    timers.push(setTimeout(() => { mv.classList.remove("on"); timers.forEach(clearTimeout); resolve(); }, 6000));
+  });
 }
 
 $("#bf-ult").addEventListener("click", async () => {
@@ -1200,11 +1407,8 @@ $("#bf-ult").addEventListener("click", async () => {
   B.busy = true; renderCmds();
   B.ult = 0;
   sfx.ult();
-  const cut = $("#bf-cutin");
-  cut.classList.add("on");
   blog("<b>開発者</b>の必殺技――！");
-  await sleep(RM ? 250 : 1750);
-  cut.classList.remove("on");
+  await playUltMovie();
   fieldFlash(false);
   cameraZoom(1.3, 0, -18, 900);
   lunge("dev");
@@ -1230,7 +1434,7 @@ $("#bf-ult").addEventListener("click", async () => {
 
 /* ================= 画面遷移 ================= */
 $("#btn-start").addEventListener("click", () => {
-  ac(); sfx.select();
+  ac(); sfx.select(); BGM.start("story");
   $("#st-crack").classList.remove("on");
   $("#st-stage").classList.remove("sepia");
   playStory(EPISODE.pre, "PRE ― 戦闘前", () => initBattle());
@@ -1240,12 +1444,12 @@ $("#btn-synopsis").addEventListener("click", () => {
   $("#synopsis").classList.toggle("open");
 });
 $("#btn-replay").addEventListener("click", () => {
-  sfx.select();
+  sfx.select(); BGM.start("story");
   $("#st-crack").classList.remove("on");
   $("#st-stage").classList.remove("sepia");
   playStory(EPISODE.pre, "PRE ― 戦闘前", () => initBattle());
 });
-$("#btn-totitle").addEventListener("click", () => { sfx.select(); showScreen("scr-title"); });
+$("#btn-totitle").addEventListener("click", () => { sfx.select(); BGM.setMode("story"); showScreen("scr-title"); });
 </script>
 </body>
 </html>
