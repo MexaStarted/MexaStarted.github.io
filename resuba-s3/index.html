@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>レスバ Season 3 ― 第1話「強すぎて、寂しい」</title>
+<title>レスバ Season 3 ― 第1話＆第2話</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -424,13 +424,22 @@
     .bf-shake, .st-char.emo-angry .face, .st-char.emo-shout .face { animation: none !important; }
     .title-chars span, .st-char .face, .bf-char .face, #bf-enemy .face { animation-duration: 4s; }
   }
+  /* ===== EP2: TIME STOP / REALITY REWRITE ===== */
+  #st-stage.timestop { filter: grayscale(.88) brightness(.78) contrast(1.12); }
+  #st-stage.timestop .st-char .face { animation-play-state: paused; }
+  #bf-field.p2stop { filter: grayscale(.55) brightness(.85) contrast(1.08); }
+  #bf-field.glitching2 { animation: glitchShift .28s steps(2) 3; }
+  #bf-enemy.charge .face { animation: chargePulse .45s ease-in-out infinite alternate; filter: drop-shadow(0 0 44px rgba(255,255,255,.95)) brightness(1.8); }
+  @keyframes chargePulse { from { transform: scale(1); } to { transform: scale(1.14); } }
+  .title-chars span:nth-child(5) { animation-delay: 1.2s; }
+  .title-chars span:nth-child(6) { animation-delay: 1.5s; }
 </style>
 </head>
 <body>
 <div id="game">
   <header id="topbar">
-    <span class="kari">仮・第1話</span>
-    <span class="ttl">レスバ Season 3「強すぎて、寂しい」</span>
+    <span class="kari">Season 3</span>
+    <span class="ttl">レスバ Season 3</span>
     <span class="sp"></span>
     <button class="icon-btn" id="btn-sound" aria-label="サウンド切替">🔊</button>
   </header>
@@ -442,11 +451,13 @@
     <div class="title-content">
       <div class="title-season">SEASON 3</div>
       <h1 class="title-logo"><span>レ</span><span>ス</span><span>バ</span><span>！</span></h1>
-      <div class="title-sub">第1話「強すぎて、寂しい」</div>
+      <div class="title-sub">第1話「強すぎて、寂しい」<br />第2話「止まった世界」</div>
       <p class="title-catch">田村くんを倒した日の夕方。<br />勝っても、勝っても、満たされない――<br />最強の男の、小さな寂しさの物語。</p>
-      <div class="title-chars"><span>🧑‍💻</span><span>🐱</span><span>🐸</span><span>🥋</span></div>
+      <div class="title-chars"><span>🧑‍💻</span><span>🐱</span><span>🐸</span><span>🥋</span><span>👨‍💻</span><span>👁️</span></div>
       <div class="title-btns">
         <button class="btn-main" id="btn-start">▶ 第1話をはじめる</button>
+        <button class="btn-main" id="btn-start2" style="background:linear-gradient(180deg,#d9c8ff,var(--watcher) 60%,#7a4fd0);color:#170b33;box-shadow:0 6px 24px rgba(177,140,255,.4), inset 0 1px 0 rgba(255,255,255,.7)">▶ 第2話をはじめる</button>
+        <p class="title-catch" style="margin-top:0">第2話 ― 時が止まる。理が書き換わる。<br />最後の世界に、終わりが来る。</p>
         <button class="btn-sub" id="btn-synopsis">前シーズンのあらすじ</button>
       </div>
       <div id="synopsis">
@@ -454,7 +465,7 @@
         今日も開発者は、町の自称・最強――<b>田村くん</b>を、わずか3手で倒してしまった。通算40戦、全勝。勝つのは嬉しい。でも、心のどこかが、ぽっかりと寂しい。<br />
         「本気でぶつかり合える相手が、どこかにいないものか」――これは、最強の男の小さな願いから始まる物語。
       </div>
-      <div class="title-foot">RESUBA SEASON 3 ― EPISODE 1 (PROVISIONAL)</div>
+      <div class="title-foot">RESUBA SEASON 3 ― EPISODES 1 &amp; 2</div>
     </div>
   </section>
 
@@ -541,16 +552,17 @@
 
   <!-- ENDING -->
   <section id="scr-end" class="screen">
-    <div class="end-fin">EPISODE 1 ― FIN</div>
-    <div class="end-title">第1話「強すぎて、寂しい」</div>
+    <div class="end-fin" id="end-fin">EPISODE 1 ― FIN</div>
+    <div class="end-title" id="end-title">第1話「強すぎて、寂しい」</div>
     <div class="end-stars">★★★★★</div>
     <div class="next-box">
       <span class="tag">次回予告</span>
-      <h3>第2話「田村くんのお兄さん」（仮）</h3>
-      <p>「来週こそ一発当てる」と宣言した田村くん。しかし、その前に立ちはだかるのは――帰省してくる田村くんのお兄さん。かつて町のレスバ大会を三連覇したという伝説の男が、弟の敵討ちに名乗りを上げる。開発者の胸が、久しぶりに高鳴る。次回、乞うご期待。</p>
+      <h3 id="end-next-title">第2話「止まった世界」</h3>
+      <p id="end-next-text">地響きと共に空が割れ、時間が止まる。現れたのは、滅びた世界から来た開発者GXとウォッチャー。そして――この世の理の外側にいる存在、ピエンターズ。最強の開発者の前に、初めて「勝てない敵」が立ちはだかる。</p>
     </div>
     <div class="end-btns">
-      <button class="btn-main" id="btn-replay">↻ 第1話をもう一度</button>
+      <button class="btn-main" id="btn-next-ep">▶ 第2話へ進む</button>
+      <button class="btn-main" id="btn-replay">↻ この話をもう一度</button>
       <button class="btn-sub" id="btn-totitle">タイトルへ戻る</button>
     </div>
   </section>
@@ -572,6 +584,11 @@ const CHARS = {
   cat:    { name: "ねこ",     sub: "アース1", emoji: "🐱",   color: "#ffd97a" },
   frog:   { name: "かえる",   sub: "アース1", emoji: "🐸",   color: "#7ad5ff" },
   tamura: { name: "田村くん", sub: "アース1", emoji: "🥋",   color: "#ffb066" },
+  gx:     { name: "開発者GX", sub: "アース1995", emoji: "👨‍💻", color: "#5ee7ff" },
+  watcher:{ name: "ウォッチャー", sub: "観測者", emoji: "👁️",   color: "#b18cff" },
+  pien:   { name: "ピエンターズ", sub: "理の外側", emoji: "🌀", color: "#ff5470" },
+  voice:  { name: "？？？",   sub: "",        emoji: "",     color: "#ff5470" },
+  bird:   { name: "",         sub: "",        emoji: "🐦",   color: "#ffffff" },
   narr:   { name: "",         sub: "",        emoji: "",     color: "#9aa3b2" }
 };
 
@@ -719,6 +736,187 @@ const EPISODE = {
 
 <script>
 "use strict";
+/* ============================================================
+   第1話 エンディング情報 / 第2話「止まった世界」
+   ============================================================ */
+EPISODE.ending = {
+  fin: "EPISODE 1 ― FIN",
+  titleText: "第1話「強すぎて、寂しい」",
+  nextTitle: "第2話「止まった世界」",
+  nextText: "地響きと共に空が割れ、時間が止まる。現れたのは、滅びた世界から来た開発者GXとウォッチャー。そして――この世の理の外側にいる存在、ピエンターズ。最強の開発者の前に、初めて「勝てない敵」が立ちはだかる。",
+  nextEp: true, nextLabel: "▶ 第2話へ進む"
+};
+
+const EPISODE2 = {
+  id: "S3E2",
+  title: "止まった世界",
+
+  /* ---------- 戦闘前 会話劇 ---------- */
+  pre: [
+    { w: "narr", bg: "city", stage: [], t: "第1話から、数日が過ぎた。町は、いつも通りの穏やかな午後を迎えていた。" },
+    { w: "dev", e: "joy", stage: ["dev", "cat", "frog"], t: "平和だなあ……。田村くんとの再戦以来、なんだか体の調子もいいんだ。" },
+    { w: "cat", e: "joy", t: "へへ、やっぱりお前には『張り合い』が必要だったんだな。" },
+    { w: "frog", e: "normal", t: "今日はこの後、皆でお茶でも――" },
+    { w: "narr", fx: "quake", t: "――その時。地の底から、鈍い音が響いた。" },
+    { w: "cat", e: "surprise", t: "うおっ！？　な、なんだ、今の地響きは！？" },
+    { w: "frog", e: "surprise", t: "じ、地震でしょうか……？　いえ、これは――" },
+    { w: "narr", fx: "quake", t: "地響きは止まらない。むしろ、強くなっていく。地面が、波打つように揺れ始めた。" },
+    { w: "dev", e: "shout", t: "二人とも、俺のそばを離れるな！" },
+    { w: "narr", t: "町のあちこちで悲鳴が上がる。アース1の開発者たちも慌てて外へ飛び出し、空を見上げた。「何が起こってるんだ！？」" },
+    { w: "narr", fx: "crack", t: "次の瞬間。空に、ヒビが入った。" },
+    { w: "cat", e: "shout", t: "空が……割れてやがる！！　なんだよ、あれは！！" },
+    { w: "frog", e: "sad", t: "大地が……崩れていきます……。建物も地面も、まるで砂のように……！" },
+    { w: "dev", e: "think", t: "（なんだ、この感覚……。体中の毛が逆立つ。『強い相手』なんかじゃない――これは、災いそのものだ）" },
+    { w: "narr", fx: "glitch", t: "その時、割れた空の裂け目から、眩い光が漏れた。次元そのものが、切り裂かれていく。" },
+    { w: "narr", fx: "flash", stage: ["dev", "cat", "frog", "gx", "watcher"], t: "光の中から、二つの人影が現れた。" },
+    { w: "gx", e: "shout", t: "君たち！！　まずいことになってるんだ！　今すぐここから逃げるか――一緒に、戦ってくれ！！" },
+    { w: "cat", e: "surprise", t: "な、なんだ！？　お前ら、誰だ！？" },
+    { w: "dev", e: "surprise", t: "……俺と、似た顔……？　いや、違う。まとう空気が、まるで――" },
+    { w: "gx", e: "normal", t: "説明は後だ！　俺は開発者GX。こっちはウォッチャー。別の世界から来た！" },
+    { w: "watcher", e: "normal", t: "初めまして、と言いたいところだが……時間がない。文字通りに、な。" },
+    { w: "frog", e: "surprise", t: "別の、世界……？　どういうことですか……！" },
+    { w: "gx", e: "angry", t: "来るぞ――！　奴が、この世界に目をつけた！" },
+    { w: "narr", t: "GXが裂け目を指さした、その刹那だった。" },
+    { w: "narr", fx: "timestop", stage: ["dev", "cat", "frog", "gx", "bird"], t: "世界が、静まり返った。" },
+    { w: "narr", t: "地響きが止んだ。悲鳴も、風も、音という音が消えた。飛んでいる鳥が、空の途中で――止まっている。" },
+    { w: "dev", e: "surprise", t: "……時間が、止まった……？　ねこ！？　かえる！？" },
+    { w: "narr", t: "ねこも、かえるも、瞬きひとつしない。人形のように、動きを止めていた。" },
+    { w: "gx", e: "normal", stage: ["dev", "gx", "bird"], t: "落ち着け。動けるのは、俺と君だけだ。……『現実改変』が通用しない者だけが、止まった時間の中で動ける。" },
+    { w: "dev", e: "think", t: "現実、改変……？" },
+    { w: "voice", e: "normal", t: "……やはり、貴様らには現実改変は通用しないか。" },
+    { w: "narr", t: "声は、どこからともなく響いた。空からか、地からか――いや、世界の『裏側』から。" },
+    { w: "gx", e: "shout", t: "ピエンターズ！！　姿を現せ！！" },
+    { w: "dev", e: "surprise", t: "ピエン……ターズ……？" },
+    { w: "watcher", e: "normal", stage: ["dev", "gx", "watcher"], t: "来たか。……開発者（アース1）よ、よく聞け。今から話すことは、この世界の命運そのものだ。" },
+    { w: "gx", e: "normal", t: "あいつらは『ピエンターズ』。想いが届かなくなった世界を、消し去る存在だ。" },
+    { w: "gx", e: "normal", t: "世界は、誰かに想われている限り存在できる。逆に、想われなくなった世界は――奴らに『処理』される。" },
+    { w: "watcher", e: "normal", t: "想われなくなった世界は、存在する理由を失う。奴らは、その『掃除屋』だと思えばいい。" },
+    { w: "dev", e: "sad", t: "処理……。そんな、馬鹿な話が……" },
+    { w: "gx", e: "sad", t: "俺の世界、アース1995も……消された。マルチバースの99%が、もう無い。" },
+    { w: "narr", t: "GXの声が、わずかに震えた。その一言の裏に、どれほどの喪失があるのか――開発者には、想像することしかできなかった。" },
+    { w: "gx", e: "angry", t: "仲間も、町も、全部だ。残ったのは、俺とウォッチャー……そして、最後の世界――このアース1だけだ！" },
+    { w: "dev", e: "surprise", t: "最後の……世界……" },
+    { w: "watcher", e: "normal", t: "奴らは今、この世界の『終わり』を執行しに来た。止まった時間は、その挨拶のようなものだ。" },
+    { w: "dev", e: "think", t: "（空を割る、地を崩す、時間を止める……。そんなことが、できる存在がいるのか）" },
+    { w: "gx", e: "normal", t: "奴の力は『現実改変』。物理法則も、因果も、時間も、全部書き換えられる。この世の理（ことわり）の、外側にいる存在だ。" },
+    { w: "dev", e: "normal", t: "……勝てるのか、そんな相手に。" },
+    { w: "gx", e: "sad", t: "正直に言う。俺は一度戦って、負けた。何をしても、届かなかった。" },
+    { w: "gx", e: "shout", t: "だが！　君がいる！　現実改変の効かない者が、もう一人いる！　二人なら――！" },
+    { w: "watcher", e: "think", t: "逃げる道も、まだ残されている。この世界を見捨てて、次元を渡る方法がな。" },
+    { w: "dev", e: "normal", stage: ["dev", "gx"], t: "…………" },
+    { w: "narr", t: "開発者は、止まったままのねこと、かえるを見た。いつも通り笑いかけようとして、止められた顔。守ってきた町の、静止した姿。" },
+    { w: "dev", e: "normal", t: "……逃げない。" },
+    { w: "dev", e: "shout", t: "ここには、俺の仲間がいる！　俺の町がある！　見捨てて生き延びても、そんな命に何の意味がある！！" },
+    { w: "gx", e: "joy", t: "……ははっ！　いい目だ。アース1995の俺たちと、同じ目だ！" },
+    { w: "watcher", e: "smug", t: "ふん……やはり、そう来るか。だからこそ、奴も『処理』を急ぐのだろうな。" },
+    { w: "gx", e: "shout", t: "一緒に戦ってくれるな、開発者！" },
+    { w: "dev", e: "shout", t: "もちろんだ！　――来い、ピエンターズ！　この世界は、渡さない！" },
+    { w: "narr", fx: "glitch", stage: ["dev", "gx", "pien"], t: "裂け目の奥から、渦巻く闇がゆっくりと姿を現した。形らしい形は、ない。ただ『終わり』だけが、そこにあった。" },
+    { w: "pien", e: "normal", big: true, stage: ["dev", "gx", "pien"], t: "……最後の世界。最後の、抵抗。" },
+    { w: "pien", e: "normal", t: "よかろう。では――消えていただこう。" },
+    { w: "narr", t: "二人の開発者は、剣を握った。止まった世界で、理の外側の存在との戦いが、始まる――！" }
+  ],
+
+  /* ---------- 戦闘後 会話劇 ---------- */
+  post: [
+    { w: "narr", bg: "void", stage: ["dev", "gx"], t: "戦いは、終わった。――いや、終わらされて、しまった。" },
+    { w: "dev", e: "sad", t: "だめだ、、強過ぎる……" },
+    { w: "dev", e: "sad", t: "斬っても、殴っても、ジョークを放っても……全部、届く前に『なかったこと』になる。" },
+    { w: "gx", e: "sad", t: "俺の時と、同じだ。技は当たらない。ダメージは書き換わる。時間は、巻き戻る。" },
+    { w: "gx", e: "angry", t: "次元が、違いすぎるんだ……！　同じ土俵にすら、立っていない！" },
+    { w: "narr", t: "ピエンターズは、傷ひとつ負っていない。いや――『傷ついた』という現実そのものが、許されなかった。" },
+    { w: "pien", e: "normal", stage: ["dev", "gx", "pien"], t: "抵抗、終了。――最後の世界も、静かになる。" },
+    { w: "dev", e: "angry", t: "……っ！　まだだ！　まだ、終わっていない！" },
+    { w: "pien", e: "normal", t: "無駄だ。貴様らの力は、この世の理の内側のもの。私は、その理を書く側だ。" },
+    { w: "gx", e: "think", t: "（どうする……何か、何か手は……！）" },
+    { w: "pien", e: "normal", t: "告げておこう。数日後――数億の我々が、此処に来る。" },
+    { w: "dev", e: "surprise", t: "数……億……！？" },
+    { w: "pien", e: "normal", t: "この世界は、丁寧に、跡形もなく処理される。一人では、荷が重くてな。" },
+    { w: "gx", e: "angry", t: "……っ、貴様……！" },
+    { w: "pien", e: "shout", t: "開発者GX。お前の仲間たちの亡骸と共に――この世界も、眠るがいい‼️" },
+    { w: "gx", e: "sad", t: "仲間たちの……亡骸……" },
+    { w: "narr", t: "GXの脳裏に、アース1995の仲間たちの笑顔がよぎった。守れなかった者たち。還らない者たち。" },
+    { w: "gx", e: "shout", t: "……っ！！　これ以上、誰も奪わせない！！　たとえ、この身が砕けても！！" },
+    { w: "narr", fx: "flash", t: "その時、ピエンターズの体が、大きく光り始めた。" },
+    { w: "watcher", e: "surprise", stage: ["dev", "gx", "watcher"], t: "……まずい！　あれはエネルギーの膨満だ！　自らを爆弾に変える気だぞ！！" },
+    { w: "gx", e: "surprise", t: "なんだと！？　あの規模のエネルギーが弾ければ――" },
+    { w: "watcher", e: "angry", t: "この世界どころか、宇宙そのものが吹き飛ぶ！　止められるものではない！" },
+    { w: "dev", e: "think", t: "（宇宙が、消える。町も、ねこも、かえるも、全部……）" },
+    { w: "narr", t: "ピエンターズの輝きは、太陽のように膨れ上がっていく。止まった世界の空が、悲鳴を上げるように軋んだ。" },
+    { w: "dev", e: "normal", t: "……待て。" },
+    { w: "dev", e: "shout", t: "俺の能力は、エネルギーを吸収することだ！！　任せてくれ！！" },
+    { w: "gx", e: "surprise", t: "なっ……！？　あのエネルギーを、吸収するだと！？" },
+    { w: "watcher", e: "surprise", t: "馬鹿な……！　あれは宇宙を壊す量だぞ！　一人の人間に、受け止められるはずが――！" },
+    { w: "narr", t: "だが、二人は知らなかった。アース1の開発者こそが――全マルチバースで唯一、あらゆるエネルギーを吸収し、自らの力に変える能力の持ち主だったのだ。" },
+    { w: "dev", e: "shout", t: "二人は下がっていろ！　ねこたちを、頼んだぞ！！" },
+    { w: "gx", e: "shout", t: "開発者！！　やめろ、死ぬぞ！！" },
+    { w: "dev", e: "smug", t: "……大丈夫だ。俺は、負けても、死んでも――この町だけは、守り切る！" },
+    { w: "narr", fx: "flash", t: "ピエンターズが、弾けた。" },
+    { w: "narr", fx: "glitch", t: "宇宙を壊すはずだった光が、渦を巻いて、開発者の中へと流れ込んでいく。世界が、白く染まった。" },
+    { w: "pien", e: "surprise", stage: ["dev", "gx", "pien"], t: "……なぜだ。なぜ、消えない……。なぜ、貴様は……受け止める……！" },
+    { w: "narr", t: "ピエンターズの姿が、光の中に溶けて、消えた。膨大なエネルギーを残して。" },
+    { w: "narr", t: "静寂が、戻った。アース1は、無事だった。" },
+    { w: "gx", e: "sad", stage: ["dev", "gx"], t: "開発者……！　おい、しっかりしろ！！" },
+    { w: "narr", t: "だが、開発者は立っていなかった。莫大なエネルギーを吸収した体は、深い眠りについて――動かない。" },
+    { w: "watcher", e: "sad", stage: ["dev", "gx", "watcher"], t: "眠っている……。生きてはいる。だが、エネルギーが大きすぎた。体が、処理しきれていないのだろう。" },
+    { w: "gx", e: "sad", t: "そんな……！　おい、目を覚ませ！　勝ったんだぞ、私たちは……！" },
+    { w: "narr", fx: "timego", bg: "dusk", stage: ["dev", "cat", "frog", "gx"], t: "その時だった。世界の時間が、再び動き始めた。" },
+    { w: "cat", e: "surprise", t: "――はっ！？　な、なんだ！？　今、時間が止まってなかったか！？" },
+    { w: "frog", e: "surprise", t: "そ、空が……！　町が……！　いったい、何が起こったんですか！？" },
+    { w: "cat", e: "angry", t: "開発者！？　おい、開発者が倒れてる！　誰か、誰か来てくれ！！" },
+    { w: "frog", e: "sad", t: "開発者さん、開発者さん！　目を開けてください……！" },
+    { w: "gx", e: "normal", t: "……彼は、世界を救った。あの化け物の爆発を、一人で受け止めてな。" },
+    { w: "cat", e: "surprise", t: "あ、あんたは……？　さっきの、空から来た……！" },
+    { w: "gx", e: "sad", t: "開発者GX。……すまない。君たちの仲間は、眠ってしまった。俺たちを、世界を守るために。" },
+    { w: "frog", e: "think", t: "ピエンターズ……。あの存在は、いったい……" },
+    { w: "watcher", e: "normal", stage: ["dev", "cat", "frog", "gx", "watcher"], t: "想われなくなった世界を消す者どもだ。そして数日後、数億の奴らが、この世界に押し寄せる。" },
+    { w: "cat", e: "shout", t: "数億！？　今の化け物が、数億体も来るのか！？" },
+    { w: "watcher", e: "normal", t: "ああ。今のは、斥候のようなものだ。本隊は、これからだ。" },
+    { w: "frog", e: "sad", t: "そんな……。開発者さんがいないのに、私たちだけで……" },
+    { w: "cat", e: "normal", t: "……くそっ。でも、開発者は死んじゃいねえ。眠ってるだけだ。" },
+    { w: "cat", e: "shout", t: "だったら、目覚めるまで――儂らが、この町を守るんだ！　開発者が命がけで守った世界だ、簡単にくれてやるか！" },
+    { w: "frog", e: "normal", t: "……はい！　私も、戦います。開発者さんが目覚めるその日まで！" },
+    { w: "gx", e: "joy", t: "……ありがとう。君たちの仲間は、いい仲間に恵まれたな。" },
+    { w: "watcher", e: "normal", t: "――さて。時間がない。眠る彼を救う鍵も、来るべき戦いの備えも、まずは情報だ。" },
+    { w: "watcher", e: "shout", t: "この世界のエターニティに、会いに行くぞ。" },
+    { w: "gx", e: "surprise", t: "エターニティ……！　この世界にも、存在するのか！" },
+    { w: "watcher", e: "normal", t: "ああ。世界の理に最も近い場所にいる者だ。奴なら、ピエンターズのことも、彼を目覚めさせる方法も、何か知っているはずだ。" },
+    { w: "cat", e: "normal", t: "エターニティ……。分かった、案内は儂らがする。開発者は、儂の背に――いや、重すぎるな。かえる、力を貸してくれ。" },
+    { w: "frog", e: "joy", t: "はい！　二人で運びましょう。開発者さん、必ず、目を覚ましてくださいね。" },
+    { w: "narr", bg: "dusk", t: "夕日の町。眠り続ける開発者を背に、一行は歩き出した。数日後に迫る、数億の終わりの影。その前に立つ鍵は――エターニティ。" },
+    { w: "narr", t: "第2話、おわり。" }
+  ],
+
+  /* ---------- 戦闘設定（ピエンターズ戦・負けイベント） ---------- */
+  battle: {
+    event: "pienterz",
+    enemy: { name: "ピエンターズ", emoji: "🌀", hp: 999999 },
+    party: [
+      { id: "dev", hp: 999 },
+      { id: "gx",  hp: 999 }
+    ],
+    moves: [
+      { id: "p2a", name: "次元斬",           desc: "剣の一閃／現実ごと斬る",     hits: 1, pow: 0, brk: 40 },
+      { id: "p2b", name: "連携・双開発者斬", desc: "GXとの連携攻撃",           hits: 2, pow: 0, brk: 23 },
+      { id: "p2c", name: "真・神ジョーク",   desc: "最強のジョーク／届くはず",   hits: 1, pow: 0, brk: 55 },
+      { id: "p2d", name: "全力の一撃",       desc: "全エネルギーを込めた一撃",   hits: 1, pow: 0, brk: 50 }
+    ],
+    ult: { name: "真・神ジョーク ―双―", pow: 0 }
+  },
+
+  ending: {
+    fin: "EPISODE 2 ― FIN",
+    titleText: "第2話「止まった世界」",
+    nextTitle: "第3話「エターニティに会いに行く」（仮）",
+    nextText: "眠り続ける開発者。数日後に迫る、数億のピエンターズ。鍵を握るのは、この世界のエターニティ。目覚めの方法と、来るべき戦いへの備えを求めて、一行は世界の深部へ向かう。次回、乞うご期待。",
+    nextEp: false
+  }
+};
+</script>
+
+
+<script>
+"use strict";
 /* ================= 共通 ================= */
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -844,7 +1042,7 @@ const ST = {
 function playStory(lines, phaseLabel, after) {
   ST.lines = lines; ST.idx = 0; ST.after = after; ST.stage = []; ST.bg = "";
   $("#st-crack").classList.remove("on");
-  $("#st-stage").classList.remove("sepia");
+  $("#st-stage").classList.remove("sepia", "timestop");
   $("#st-phase").textContent = phaseLabel;
   showScreen("scr-story");
   renderLine();
@@ -885,6 +1083,9 @@ function lineFx(L) {
   if (L.fx === "crack") { $("#st-crack").classList.add("on"); stage.classList.remove("bf-shake"); void stage.offsetWidth; stage.classList.add("bf-shake"); }
   if (L.fx === "sepia") stage.classList.add("sepia");
   if (L.fx === "sepiaoff") stage.classList.remove("sepia");
+  if (L.fx === "quake") { stage.classList.remove("bf-shake"); void stage.offsetWidth; stage.classList.add("bf-shake"); }
+  if (L.fx === "timestop") stage.classList.add("timestop");
+  if (L.fx === "timego") stage.classList.remove("timestop");
   if (L.fx === "flash") { const f = $("#st-flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
 }
 
@@ -967,20 +1168,26 @@ $("#btn-auto").addEventListener("click", ev => {
 
 /* ================= 戦闘エンジン ================= */
 const B = {};
-const MOVES = EPISODE.battle.moves;
+let MOVES = EPISODE.battle.moves;
+let CUR = EPISODE;
+let END_EP = EPISODE;
 
 function initBattle() {
   BGM.setMode("battle");
-  const cfg = EPISODE.battle;
+  const cfg = CUR.battle;
+  MOVES = cfg.moves;
+  B.mode = "ep1"; B.unknownHp = false;
   B.turn = 1; B.ehp = cfg.enemy.hp; B.emax = cfg.enemy.hp;
   B.brk = 0; B.down = 0; B.ult = 30; B.form = 1; B.busy = true;
   B.guardBuff = false; B.dmgBuff = 1; B.supportIdx = 0; B.over = false;
   B.party = cfg.party.map(p => ({ id: p.id, hp: p.hp, max: p.hp }));
   const field = $("#bf-field");
-  field.classList.remove("form2");
-  const en = $("#bf-enemy"); en.classList.remove("form2", "down");
+  field.classList.remove("form2", "p2stop");
+  const en = $("#bf-enemy"); en.classList.remove("form2", "down", "charge");
+  en.style.opacity = ""; en.style.transform = ""; en.style.transition = "";
   $("#bf-enemy-face").textContent = cfg.enemy.emoji;
   $("#bf-enemy-plate-name").textContent = cfg.enemy.name;
+  $("#bf-enemy-plate-sub").textContent = "CHALLENGER";
   $("#bf-result").classList.remove("on");
   const pw = $("#bf-party"); pw.innerHTML = "";
   B.party.forEach(p => {
@@ -1001,7 +1208,7 @@ function blog(html) { $("#bf-log").innerHTML = html; }
 
 function renderBattle() {
   $("#bf-ehp").style.width = Math.max(0, B.ehp / B.emax * 100) + "%";
-  $("#bf-ehp-val").textContent = Math.max(0, Math.ceil(B.ehp)) + " / " + B.emax;
+  $("#bf-ehp-val").textContent = B.unknownHp ? "測定不能" : Math.max(0, Math.ceil(B.ehp)) + " / " + B.emax;
   $("#bf-brk").style.width = Math.min(100, B.brk) + "%";
   $("#bf-brk-val").textContent = B.down > 0 ? "DOWN " + B.down : Math.floor(B.brk) + " / 100";
   $("#bf-brk-wrap").classList.toggle("full", B.brk >= 80 && B.down === 0);
@@ -1021,7 +1228,8 @@ function renderBattle() {
   const ready = B.ult >= 100 && !B.busy && !B.over;
   ultBtn.classList.toggle("ready", B.ult >= 100);
   ultBtn.disabled = !ready;
-  ultBtn.textContent = B.ult >= 100 ? "★ 必殺技 ― 真・神ジョーク ★" : "必殺技 ― 真・神ジョーク（ゲージ " + Math.floor(B.ult) + "%）";
+  const ultName = (CUR.battle.ult && CUR.battle.ult.name) || "真・神ジョーク";
+  ultBtn.textContent = B.ult >= 100 ? "★ 必殺技 ― " + ultName + " ★" : "必殺技 ― " + ultName + "（ゲージ " + Math.floor(B.ult) + "%）";
 }
 
 function buildCmds() {
@@ -1030,7 +1238,7 @@ function buildCmds() {
     const b = document.createElement("button");
     b.className = "cmd-btn"; b.dataset.move = m.id;
     b.innerHTML = '<span class="nm">' + m.name + '</span><span class="ds">' + m.desc + "</span>" + (m.tag ? '<span class="tag">' + m.tag + "</span>" : "");
-    b.addEventListener("click", () => playerMove(m));
+    b.addEventListener("click", () => { if (B.mode === "p2") p2Move(m); else playerMove(m); });
     g.appendChild(b);
   });
 }
@@ -1240,7 +1448,7 @@ async function allySupport() {
 
 async function afterPlayerPhase() {
   /* 形態変化チェック */
-  if (B.form === 1 && B.ehp <= B.emax * EPISODE.battle.enemy.form2.at && B.ehp > 0) {
+  if (B.form === 1 && B.ehp <= B.emax * CUR.battle.enemy.form2.at && B.ehp > 0) {
     await formChange();
   }
   if (B.down > 0) {
@@ -1258,7 +1466,7 @@ async function afterPlayerPhase() {
 
 async function formChange() {
   B.form = 2;
-  const cfg = EPISODE.battle.enemy.form2;
+  const cfg = CUR.battle.enemy.form2;
   fieldFlash(false); fieldShake();
   $("#bf-field").classList.add("form2");
   const en = $("#bf-enemy"); en.classList.add("form2");
@@ -1353,7 +1561,7 @@ async function checkEnemyDown() {
   $("#bf-result-sub").innerHTML = "田村くんの再戦は終わった。<br />だが開発者の胸には、久しぶりの熱が残っていた――。";
   const btn = $("#bf-result-btn");
   btn.textContent = "戦闘後の物語へ ▶";
-  btn.onclick = () => { en.style.opacity = ""; en.style.transform = ""; en.style.transition = ""; BGM.setMode("story"); playStory(EPISODE.post, "POST ― 戦闘後", () => { BGM.setMode("story"); showScreen("scr-end"); }); };
+  btn.onclick = () => { en.style.opacity = ""; en.style.transform = ""; en.style.transition = ""; BGM.setMode("story"); playStory(CUR.post, "POST ― 戦闘後", () => { BGM.setMode("story"); showEnding(CUR); }); };
   r.classList.add("on");
   return true;
 }
@@ -1373,16 +1581,19 @@ async function defeat() {
 
 
 /* 必殺技ムービー：専用演出を6秒間フル再生する */
-function playUltMovie() {
+function playUltMovie(opts) {
+  opts = opts || {};
   return new Promise(resolve => {
     const mv = $("#bf-ultmovie"), word = $("#um-word"), title = $("#um-title"),
           bar = $("#um-bar"), fl = $("#um-flash");
-    const words = [
+    const words = opts.words || [
       "言葉が、集まっていく――",
       "広場のざわめきが、遠くなっていく。",
       "開発者「とっておきを、見せてやる」",
       "これが、最強のジョークだ。"
     ];
+    title.textContent = opts.title || "真・神ジョーク";
+    mv.querySelector(".um-face").textContent = opts.face || "🧑‍💻";
     mv.classList.add("on");
     title.classList.remove("show"); fl.classList.remove("go");
     bar.style.transition = "none"; bar.style.width = "0%";
@@ -1403,6 +1614,7 @@ function playUltMovie() {
 }
 
 $("#bf-ult").addEventListener("click", async () => {
+  if (B.mode === "p2") { p2Ult(); return; }
   if (B.busy || B.over || B.ult < 100) return;
   B.busy = true; renderCmds();
   B.ult = 0;
@@ -1413,7 +1625,7 @@ $("#bf-ult").addEventListener("click", async () => {
   cameraZoom(1.3, 0, -18, 900);
   lunge("dev");
   const mult = B.down > 0 ? 2 : 1;
-  const dmg = Math.round(EPISODE.battle.ult.pow * rnd(0.95, 1.08) * mult);
+  const dmg = Math.round(CUR.battle.ult.pow * rnd(0.95, 1.08) * mult);
   B.ehp -= dmg;
   slashFx(3, true);
   enemyHitAnim();
@@ -1432,23 +1644,271 @@ $("#bf-ult").addEventListener("click", async () => {
   await afterPlayerPhase();
 });
 
-/* ================= 画面遷移 ================= */
-$("#btn-start").addEventListener("click", () => {
+/* ================= 第2話専用：ピエンターズ戦（負けイベント） =================
+   理の外側の存在との戦い。プレイヤーの攻撃は全て現実改変で無効化され、
+   数ターンの演出シーケンスの後に自爆イベントへ自動移行する。
+   通常の敗北画面（リトライ）には絶対に遷移しない。 */
+function initBattle2() {
+  CUR = EPISODE2; MOVES = CUR.battle.moves;
+  BGM.setMode("battle");
+  const cfg = CUR.battle;
+  B.mode = "p2"; B.unknownHp = true;
+  B.turn = 1; B.ehp = cfg.enemy.hp; B.emax = cfg.enemy.hp;
+  B.brk = 0; B.down = 0; B.ult = 40; B.form = 1; B.busy = true;
+  B.guardBuff = false; B.dmgBuff = 1; B.supportIdx = 0; B.over = false;
+  B.p2turns = 0; B.ultUsed = false; B.rw = 0;
+  B.party = cfg.party.map(p => ({ id: p.id, hp: p.hp, max: p.hp }));
+  const field = $("#bf-field");
+  field.classList.remove("form2"); field.classList.add("p2stop");
+  const en = $("#bf-enemy"); en.classList.remove("form2", "down", "charge");
+  en.style.opacity = ""; en.style.transform = ""; en.style.transition = "";
+  $("#bf-enemy-face").textContent = cfg.enemy.emoji;
+  $("#bf-enemy-plate-name").textContent = cfg.enemy.name;
+  $("#bf-enemy-plate-sub").textContent = "REALITY REWRITER";
+  $("#bf-result").classList.remove("on");
+  const pw = $("#bf-party"); pw.innerHTML = "";
+  B.party.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "bf-char"; d.id = "bfc-" + p.id;
+    d.innerHTML = '<span class="face">' + CHARS[p.id].emoji + '</span><div class="who">' + CHARS[p.id].name + '</div>';
+    pw.appendChild(d);
+  });
+  buildCmds();
+  renderBattle();
+  blog("止まった世界。ピエンターズが、静かにこちらを見ている。");
+  showScreen("scr-battle");
+  banner("WARNING", "ピエンターズ ― 理の外側の存在");
+  setTimeout(() => { B.busy = false; renderCmds(); }, RM ? 200 : 1400);
+}
+
+/* 現実改変ギミック：攻撃のたびにローテーションで発動 */
+async function p2RewriteFx() {
+  B.rw++;
+  const pat = (B.rw - 1) % 4;
+  const fake = irnd(7200, 9999);
+  dmgNum(fake, { crit: true });
+  await sleep(RM ? 60 : 340);
+  const field = $("#bf-field");
+  if (pat === 0) {
+    /* ダメージ数字の書き換え */
+    field.classList.remove("glitching2"); void field.offsetWidth; field.classList.add("glitching2");
+    dmgNum(0, {});
+    blog("ダメージが<b>書き換えられた</b>…！ 「当たった」という現実が、消された！");
+  } else if (pat === 1) {
+    /* 時間の巻き戻し */
+    fieldFlash(true);
+    blog("<b>時間が巻き戻った</b>…！ 斬撃の軌跡ごと、数秒前に戻されている！");
+  } else if (pat === 2) {
+    /* 重力反転 */
+    if (!RM) {
+      const a = field.animate([
+        { transform: "rotate(0deg)" },
+        { transform: "rotate(180deg)", offset: 0.45 },
+        { transform: "rotate(0deg)" }
+      ], { duration: 720, easing: "ease-in-out" });
+      await a.finished.catch(() => { });
+    }
+    blog("<b>重力が反転した</b>…！ 一撃の威力ごと、虚空へ流された！");
+  } else {
+    /* UIテキスト（ボス名プレート）の書き換え */
+    const plate = $("#bf-enemy-plate-name");
+    const orig = plate.textContent;
+    plate.textContent = "ピエンターズ（届かない）";
+    setTimeout(() => { plate.textContent = orig; }, 1300);
+    dmgNum(0, {});
+    blog("技の名前まで<b>書き換えられた</b>…！ 「命中」の二文字が、世界から消えた！");
+  }
+  sfx.brk();
+  await sleep(RM ? 40 : 280);
+}
+
+async function p2RewriteBreak() {
+  B.brk = 0;
+  banner("現実改変", "ブレイクが書き換えられた");
+  blog("ブレイク寸前――その現実すら、<b>書き換えられた</b>！");
+  sfx.brk(); fieldShake();
+  renderBattle();
+  await sleep(RM ? 100 : 850);
+}
+
+async function p2Move(m) {
+  if (B.busy || B.over) return;
+  B.busy = true; renderCmds();
+  sfx.select();
+  const gxMove = m.id === "p2b";
+  lunge("dev");
+  if (gxMove) lunge("gx");
+  blog("<b>" + (gxMove ? "開発者GX＆開発者" : "開発者") + "</b>の「" + m.name + "」！");
+  cameraZoom(1.18, 0, -14, 640);
+  await sleep(RM ? 60 : 240);
+  for (let h = 0; h < m.hits; h++) {
+    slashFx(2, true);
+    enemyHitAnim();
+    sfx.hit(true);
+    await p2RewriteFx();
+    if (h < m.hits - 1) await sleep(RM ? 40 : 200);
+  }
+  B.p2turns++;
+  B.ult = Math.min(100, B.ult + 34);
+  B.brk += m.brk || 0;
+  renderBattle();
+  if (B.brk >= 100) await p2RewriteBreak();
+  await sleep(RM ? 60 : 300);
+  if (await p2CheckEnd()) return;
+  await p2EnemyTurn();
+  if (B.over) return;
+  B.turn++;
+  B.busy = false;
+  blog("コマンドを選んでください");
+  renderCmds();
+}
+
+async function p2EnemyTurn() {
+  const atkNames = ["現実改変 ― 重力圧殺", "現実改変 ― 因果逆転", "現実改変 ― 空間圧縮", "現実改変 ― 時間断絶"];
+  const lines = [
+    "ピエンターズ「抵抗は、記録済みだ」",
+    "ピエンターズ「この世界の理は、脆い」",
+    "ピエンターズ「時間すら、私のものだ」",
+    "ピエンターズ「終わりを、始めよう」"
+  ];
+  const li = (B.turn - 1) % 4;
+  const alive = B.party.filter(p => p.hp > 0);
+  if (!alive.length) return;
+  const target = alive[irnd(0, alive.length - 1)];
+  blog("<b>ピエンターズ</b>の「" + atkNames[li] + "」！ " + CHARS[target.id].name + "が狙われている！");
+  enemyHitAnim();
+  const guarded = await telegraph(1050);
+  let dmg = irnd(170, 250);
+  if (guarded) { dmg = Math.round(dmg * 0.3); B.ult = Math.min(100, B.ult + 10); }
+  target.hp -= dmg;
+  let clamped = false;
+  if (target.hp < 1) { target.hp = 1; clamped = true; }
+  const tel = $("#bfc-" + target.id);
+  if (tel) { tel.classList.remove("hurt"); void tel.offsetWidth; tel.classList.add("hurt"); }
+  dmgNum(dmg, { taken: true, atEl: tel });
+  fieldShake();
+  if (li === 3) fieldFlash(true);
+  sfx.hit(false);
+  blog(guarded
+    ? "ジャストガード！ しかし衝撃は完全には消せない…！ " + lines[li]
+    : CHARS[target.id].name + "に " + dmg + " のダメージ！ " + lines[li]);
+  renderBattle();
+  await sleep(RM ? 80 : 620);
+  if (clamped) {
+    blog("開発者GX「まだだ…まだ、終わらん…！」");
+    await sleep(RM ? 80 : 700);
+  }
+}
+
+async function p2Ult() {
+  if (B.busy || B.over || B.ult < 100) return;
+  B.busy = true; renderCmds();
+  B.ult = 0; B.ultUsed = true;
+  sfx.ult();
+  blog("<b>開発者＆開発者GX</b>の必殺――二人の真・神ジョーク！");
+  await playUltMovie({
+    words: [
+      "二つの世界の、言葉が重なっていく――",
+      "止まった時間の中、静寂が遠くなっていく。",
+      "開発者GX「合わせろ！ 俺たちの、全力だ！」",
+      "これが、二人の最強のジョークだ。"
+    ],
+    title: "真・神ジョーク ―双―",
+    face: "👨‍💻"
+  });
+  fieldFlash(false);
+  cameraZoom(1.3, 0, -18, 900);
+  lunge("dev"); lunge("gx");
+  dmgNum(999999, { crit: true });
+  slashFx(3, true);
+  enemyHitAnim();
+  sfx.hit(true);
+  fieldShake();
+  await hitStop(300);
+  await sleep(RM ? 60 : 520);
+  const field = $("#bf-field");
+  field.classList.remove("glitching2"); void field.offsetWidth; field.classList.add("glitching2");
+  dmgNum(0, {});
+  banner("無効化", "現実改変 ― ダメージは「なかったこと」になった");
+  blog("最大の必殺技すら、<b>書き換えられた</b>…！ ピエンターズ「それが、貴様らの限界だ」");
+  sfx.brk();
+  B.p2turns++;
+  renderBattle();
+  await sleep(RM ? 100 : 950);
+  if (await p2CheckEnd()) return;
+  await p2EnemyTurn();
+  if (B.over) return;
+  B.turn++;
+  B.busy = false;
+  blog("コマンドを選んでください");
+  renderCmds();
+}
+
+async function p2CheckEnd() {
+  const limit = B.ultUsed ? 3 : 4;
+  if (B.p2turns >= limit && !B.over) { await p2EventEnd(); return true; }
+  return false;
+}
+
+/* 自爆チャージ → 戦闘後会話へ自動移行（敗北画面にはしない） */
+async function p2EventEnd() {
+  B.over = true; B.busy = true; renderCmds();
+  banner("WARNING", "ピエンターズが、光り始めた――");
+  blog("ピエンターズ「抵抗、終了。――では、終わりを始めよう」");
+  sfx.brk();
+  await sleep(RM ? 200 : 1250);
+  const en = $("#bf-enemy");
+  en.classList.add("charge");
+  blog("ピエンターズの体が膨れ上がる…！ 宇宙そのものを壊すエネルギーが、満ちていく！");
+  fieldShake();
+  await sleep(RM ? 200 : 1450);
+  fieldFlash(false);
+  blog("開発者GX「まずい…！ あれは――自爆する気だ！！」");
+  await sleep(RM ? 200 : 1250);
+  const f = $("#bf-flash");
+  f.style.transition = "opacity 1.1s ease"; f.style.opacity = "1";
+  await sleep(RM ? 200 : 1150);
+  en.classList.remove("charge");
+  $("#bf-field").classList.remove("p2stop");
+  f.style.opacity = "0";
+  setTimeout(() => { f.style.transition = ""; f.style.opacity = ""; }, 1200);
+  BGM.setMode("story");
+  playStory(CUR.post, "POST ― 戦闘後", () => showEnding(CUR));
+}
+
+/* ================= 話の開始 / エンディング ================= */
+function startEpisode(ep) {
   ac(); sfx.select(); BGM.start("story");
+  CUR = ep;
   $("#st-crack").classList.remove("on");
-  $("#st-stage").classList.remove("sepia");
-  playStory(EPISODE.pre, "PRE ― 戦闘前", () => initBattle());
-});
+  $("#st-stage").classList.remove("sepia", "timestop");
+  playStory(ep.pre, "PRE ― 戦闘前", () => { if (ep.battle.event) initBattle2(); else initBattle(); });
+}
+
+function showEnding(ep) {
+  END_EP = ep;
+  const e = ep.ending;
+  if (e) {
+    $("#end-fin").textContent = e.fin;
+    $("#end-title").textContent = e.titleText;
+    $("#end-next-title").textContent = e.nextTitle;
+    $("#end-next-text").textContent = e.nextText;
+    const nb = $("#btn-next-ep");
+    nb.style.display = e.nextEp ? "" : "none";
+    if (e.nextLabel) nb.textContent = e.nextLabel;
+  }
+  showScreen("scr-end");
+}
+
+/* ================= 画面遷移 ================= */
+$("#btn-start").addEventListener("click", () => startEpisode(EPISODE));
+$("#btn-start2").addEventListener("click", () => startEpisode(EPISODE2));
+$("#btn-next-ep").addEventListener("click", () => startEpisode(EPISODE2));
 $("#btn-synopsis").addEventListener("click", () => {
   sfx.select();
   $("#synopsis").classList.toggle("open");
 });
-$("#btn-replay").addEventListener("click", () => {
-  sfx.select(); BGM.start("story");
-  $("#st-crack").classList.remove("on");
-  $("#st-stage").classList.remove("sepia");
-  playStory(EPISODE.pre, "PRE ― 戦闘前", () => initBattle());
-});
+$("#btn-replay").addEventListener("click", () => startEpisode(END_EP));
 $("#btn-totitle").addEventListener("click", () => { sfx.select(); BGM.setMode("story"); showScreen("scr-title"); });
 </script>
 </body>
