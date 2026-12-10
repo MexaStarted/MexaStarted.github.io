@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前世の職業診断｜あなたの前世は侍？巫女？陰陽師？10タイプ無料診断</title>
+<meta name="description" content="8つの質問に直感で答えるだけ。侍・巫女・薬師・陰陽師など10タイプから前世の職業と、今世に受け継いだ才能を診断する無料エンタメ診断です。">
+<meta property="og:title" content="前世の職業診断｜あなたの前世は侍？巫女？陰陽師？10タイプ無料診断">
+<meta property="og:description" content="8つの質問に直感で答えるだけ。侍・巫女・薬師・陰陽師など10タイプから前世の職業と、今世に受け継いだ才能を診断する無料エンタメ診断です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/zense-shokugyo/">
+<link rel="canonical" href="https://mexastarted.github.io/zense-shokugyo/">
+<style>:root{--accent:#7e22ce;--soft:#f3e8ff;--bg:#faf7ff;--ink:#26232a;--muted:#6b6570;--line:#ece7ea}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 120px}header{text-align:center;margin:10px 0 18px}
+.kicker{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:bold;letter-spacing:.12em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.8rem;line-height:1.35;margin:.45em 0 .3em}h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:.95rem;margin:0 auto;max-width:560px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.card h2{font-size:1.02rem;margin:0 0 10px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;margin:10px 0 4px}input[type=number],input[type=text],select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:11px;font-size:1rem;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento .wide{grid-column:1/-1}
+button.main{display:block;width:100%;max-width:380px;margin:18px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:15px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+button.main:active{transform:scale(.97)}.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent)}.num{font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#eee;border-radius:999px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.92rem;gap:8px}.note{background:#f7f5f6;border-radius:10px;padding:11px 13px;font-size:.82rem;color:var(--muted)}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}.circ h2{font-size:1.02rem;margin:0 0 8px}
+.circ ul{margin:0;padding-left:20px}.circ a{color:var(--accent);font-weight:bold}.pick{font-size:1.05rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.sticky .sum{font-size:.86rem;color:var(--muted)}.sticky .sum b{color:var(--accent);font-size:1.02rem}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:24px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+tr.hl td{background:var(--soft);font-weight:bold}
+.q{margin:16px 0}.q p{font-weight:bold;margin:0 0 8px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{padding:12px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:.93rem;cursor:pointer;text-align:left;color:var(--ink)}
+.opts button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+.adbox{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;text-align:center}
+.adbox .pr{display:inline-block;background:#eee;color:#666;font-size:.66rem;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.adbox a{color:var(--accent);font-weight:bold;font-size:1.02rem}
+@media(max-width:520px){.grid,.bento,.opts{grid-template-columns:1fr}h1{font-size:1.5rem}}</style>
+</head><body><div class="wrap">
+
+<header><span class="kicker">前世の職業診断</span>
+<h1>あなたの前世は、<em>どんな職業</em>だった？</h1>
+<p class="sub">直感で8つの質問に答えるだけ。侍・巫女・陰陽師など10タイプから、前世の職業と今世に受け継いだ才能を診断します。</p></header>
+<section class="card"><h2>質問に答える<span class="tag">全8問・約1分</span></h2><div class="q"><p>Q1. 直感で惹かれる場所は？</p><div class="opts"><button type="button" data-q="0" data-t="samurai">城下町の道場</button><button type="button" data-q="0" data-t="miko">静かな神社の境内</button><button type="button" data-q="0" data-t="kusushi">薬草の香る山里</button><button type="button" data-q="0" data-t="shonin">港町の市場</button></div></div><div class="q"><p>Q2. 休日の過ごし方は？</p><div class="opts"><button type="button" data-q="1" data-t="samurai">体を動かして鍛える</button><button type="button" data-q="1" data-t="kokaishi">海や川の近くでぼーっと</button><button type="button" data-q="1" data-t="shokunin">ものづくりに没頭する</button><button type="button" data-q="1" data-t="gakusha">本や資料を読み漁る</button></div></div><div class="q"><p>Q3. 友達からよく言われるのは？</p><div class="opts"><button type="button" data-q="2" data-t="kusushi">面倒見がいい</button><button type="button" data-q="2" data-t="gakushi">ムードメーカー</button><button type="button" data-q="2" data-t="noka">コツコツ真面目</button><button type="button" data-q="2" data-t="onmyoji">不思議な勘が鋭い</button></div></div><div class="q"><p>Q4. ピンチのとき、まずすることは？</p><div class="opts"><button type="button" data-q="3" data-t="samurai">正面から立ち向かう</button><button type="button" data-q="3" data-t="shonin">人を集めて交渉する</button><button type="button" data-q="3" data-t="onmyoji">静かに策を練る</button><button type="button" data-q="3" data-t="shokunin">道具を工夫して乗り切る</button></div></div><div class="q"><p>Q5. 生まれ変わっても手放したくない能力は？</p><div class="opts"><button type="button" data-q="4" data-t="miko">人を癒す力</button><button type="button" data-q="4" data-t="gakusha">知識と記憶力</button><button type="button" data-q="4" data-t="kokaishi">自由に旅する足</button><button type="button" data-q="4" data-t="gakushi">人を笑顔にする表現力</button></div></div><div class="q"><p>Q6. 惹かれる季節・景色は？</p><div class="opts"><button type="button" data-q="5" data-t="noka">実りの秋の田園</button><button type="button" data-q="5" data-t="onmyoji">星空と月明かり</button><button type="button" data-q="5" data-t="gakushi">祭りの夜の賑わい</button><button type="button" data-q="5" data-t="kokaishi">朝霧の港</button></div></div><div class="q"><p>Q7. 大切にしている価値観は？</p><div class="opts"><button type="button" data-q="6" data-t="samurai">約束と義理</button><button type="button" data-q="6" data-t="kusushi">健康と命</button><button type="button" data-q="6" data-t="shonin">信用と商い</button><button type="button" data-q="6" data-t="miko">祈りと感謝</button></div></div><div class="q"><p>Q8. 理想の仕事スタイルは？</p><div class="opts"><button type="button" data-q="7" data-t="shokunin">自分の手で形にする</button><button type="button" data-q="7" data-t="gakusha">研究・探求を深める</button><button type="button" data-q="7" data-t="noka">自然のリズムで働く</button><button type="button" data-q="7" data-t="shonin">人と人を繋ぐ</button></div></div>
+<p class="hint" id="progress">0 / 8 回答済み</p></section>
+<button class="main" id="mainBtn">前世を診断する</button>
+<section class="card" id="result" aria-live="polite"></section>
+<div class="adbox"><span class="pr">PR</span><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="sponsored nofollow">カラー心理診断で、今のあなたの心の色もチェック</a><p class="small">オーラソーマのカラー心理診断（外部サイト）</p></div>
+<section class="card"><h2>この診断について</h2>
+<p>この診断はエンターテインメントです。あなたの性格傾向から「前世はこんな存在だったかも」を楽しく表すもので、実在の前世や運命を証明するものではありません。結果は友達と比べて楽しんでみてください。</p></section>
+
+<section class="circ next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../kare-honne-tarot/">彼の本音タロット</a></li><li><a href="../seiza-ranking-maker/">星座ランキング・メーカー</a></li><li><a href="../love-type-aisho/">らぶタイプ相性チェッカー</a></li><li><a href="../coin-uranai/">コイン占い</a></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../kare-honne-tarot/">彼の本音タロット</a></p><p class="small">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../kare-honne-tarot/">彼の本音タロット</a></li><li><a href="../seiza-ranking-maker/">星座ランキング・メーカー</a></li><li><a href="../love-type-aisho/">らぶタイプ相性チェッカー</a></li><li><a href="../coin-uranai/">コイン占い</a></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<script>(function(){var pool=[["kare-honne-tarot", "彼の本音タロット"], ["seiza-ranking-maker", "星座ランキング・メーカー"], ["love-type-aisho", "らぶタイプ相性チェッカー"], ["coin-uranai", "コイン占い"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<script>
+var TYPES={"samurai": ["侍", "義を貫く一途な侍", "主君への忠誠と約束を何より大切にし、鍛錬を怠らなかったあなた。真っ直ぐな正義感と、決めたらやり抜く強さが今世にも受け継がれています。", "やり抜く集中力", "巫女・薬師"], "miko": ["巫女", "祈りで人を支えた巫女", "神社の境内で人々の願いに寄り添い、場の空気を清らかに整えていたあなた。人の気持ちを感じ取る感受性と、そっと支える力が今世の魅力です。", "共感力と癒しの空気感", "侍・陰陽師"], "kusushi": ["薬師", "命を預かる薬師", "薬草の知識で村の人々を救い続けたあなた。観察力と面倒見の良さ、困っている人を放っておけない優しさが受け継がれています。", "観察力とケアの才能", "農家・巫女"], "gakushi": ["楽師", "祭りを彩る楽師", "音楽と踊りで人々を笑顔にし、場を盛り上げていたあなた。表現力とムードメーカー気質は今世でも周りを明るくします。", "表現力と場を温める力", "商人・航海士"], "shonin": ["商人", "信用で道を切り開く商人", "各地を巡り、人と人・品と品を繋いできたあなた。交渉力と人を見る目、チャンスを掴む嗅覚が今世の武器です。", "交渉力と人脈づくり", "楽師・職人"], "kokaishi": ["航海士", "海を渡る航海士", "星と風を読んで大海原を進んだあなた。自由を愛し、未知の場所へ踏み出す勇気と切り替えの早さが受け継がれています。", "冒険心と適応力", "楽師・商人"], "shokunin": ["職人", "技を極める職人", "一つの技を磨き続け、手仕事で人々の暮らしを支えたあなた。こだわりと完成度への執念が今世の強みです。", "ものづくりの集中力", "商人・農家"], "gakusha": ["学者", "真理を追う学者", "書物に埋もれ、一つの問いを何年でも追いかけたあなた。調べ始めると止まらない探究心が今世にも息づいています。", "探究心と分析力", "陰陽師・薬師"], "noka": ["農家", "大地と生きた農家", "季節のリズムに合わせて作物を育て、実りを分かち合ったあなた。コツコツ続ける力と誠実さが今世の土台です。", "継続力と誠実さ", "薬師・職人"], "onmyoji": ["陰陽師", "星を読む陰陽師", "天文と暦を読み、人々の不安に寄り添ったあなた。直感の鋭さと、物事の裏側を見通す力が受け継がれています。", "直感力と洞察力", "学者・巫女"]};
+var answers={};
+document.querySelectorAll(".opts button").forEach(function(b){b.addEventListener("click",function(){
+ answers[b.dataset.q]=b.dataset.t;
+ document.querySelectorAll('button[data-q="'+b.dataset.q+'"]').forEach(function(x){x.classList.remove("sel");});
+ b.classList.add("sel");
+ document.getElementById("progress").textContent=Object.keys(answers).length+" / 8 回答済み";
+});});
+function calc(){
+ if(Object.keys(answers).length<8){document.getElementById("result").innerHTML='<p>まだ答えていない質問があります（'+Object.keys(answers).length+' / 8）。直感で選んでみてください。</p>';document.getElementById("result").scrollIntoView({behavior:"smooth"});return;}
+ var score={};Object.values(answers).forEach(function(t){score[t]=(score[t]||0)+1;});
+ var best=Object.keys(score).sort(function(a,b){return score[b]-score[a];})[0];
+ var t=TYPES[best];
+ document.getElementById("result").innerHTML='<h2>診断結果</h2><p>あなたの前世は…</p><p class="big">'+t[0]+'</p><p><b>'+t[1]+'</b></p><p>'+t[2]+'</p>'
+  +'<div class="row"><span>今世に受け継いだ才能</span><b>'+t[3]+'</b></div>'
+  +'<div class="row"><span>相性のいい前世タイプ</span><b>'+t[4]+'</b></div>'
+  +'<p class="small">※エンターテインメント診断です。結果をシェアして友達の前世も聞いてみましょう。</p>';
+ document.getElementById("stickySum").innerHTML='前世は <b>'+t[0]+'</b>';
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("mainBtn").addEventListener("click",calc);
+</script>
+<footer>© MexaStarted</footer>
+</div>
+<div class="sticky"><span class="sum" id="stickySum"></span><button type="button" onclick="document.getElementById('mainBtn').click()">前世を診断</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='zense-shokugyo';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

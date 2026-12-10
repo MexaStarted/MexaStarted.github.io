@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サブスク棚卸しチェッカー｜使っていない分の年間コストが見える化</title>
+<meta name="description" content="動画・音楽・ジムなどサブスクの月額と利用頻度を入れるだけで、合計額と使っていない分の年間コストが分かる無料チェッカーです。払いっぱなしの見直しに。">
+<meta property="og:title" content="サブスク棚卸しチェッカー｜使っていない分の年間コストが見える化">
+<meta property="og:description" content="動画・音楽・ジムなどサブスクの月額と利用頻度を入れるだけで、合計額と使っていない分の年間コストが分かる無料チェッカーです。払いっぱなしの見直しに。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/subsc-tanaoroshi/">
+<link rel="canonical" href="https://mexastarted.github.io/subsc-tanaoroshi/">
+<style>:root{--accent:#4f46e5;--soft:#eceaff;--bg:#f8f8ff;--ink:#26232a;--muted:#6b6570;--line:#ece7ea}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 120px}header{text-align:center;margin:10px 0 18px}
+.kicker{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:bold;letter-spacing:.12em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.8rem;line-height:1.35;margin:.45em 0 .3em}h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:.95rem;margin:0 auto;max-width:560px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.card h2{font-size:1.02rem;margin:0 0 10px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;margin:10px 0 4px}input[type=number],input[type=text],select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:11px;font-size:1rem;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento .wide{grid-column:1/-1}
+button.main{display:block;width:100%;max-width:380px;margin:18px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:15px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+button.main:active{transform:scale(.97)}.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent)}.num{font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#eee;border-radius:999px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.92rem;gap:8px}.note{background:#f7f5f6;border-radius:10px;padding:11px 13px;font-size:.82rem;color:var(--muted)}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}.circ h2{font-size:1.02rem;margin:0 0 8px}
+.circ ul{margin:0;padding-left:20px}.circ a{color:var(--accent);font-weight:bold}.pick{font-size:1.05rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.sticky .sum{font-size:.86rem;color:var(--muted)}.sticky .sum b{color:var(--accent);font-size:1.02rem}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:24px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+tr.hl td{background:var(--soft);font-weight:bold}
+.q{margin:16px 0}.q p{font-weight:bold;margin:0 0 8px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{padding:12px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:.93rem;cursor:pointer;text-align:left;color:var(--ink)}
+.opts button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+.adbox{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;text-align:center}
+.adbox .pr{display:inline-block;background:#eee;color:#666;font-size:.66rem;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.adbox a{color:var(--accent);font-weight:bold;font-size:1.02rem}
+@media(max-width:520px){.grid,.bento,.opts{grid-template-columns:1fr}h1{font-size:1.5rem}}</style>
+</head><body><div class="wrap">
+
+<header><span class="kicker">サブスク棚卸しチェッカー</span>
+<h1>そのサブスク、<em>払いっぱなし</em>になってない？</h1>
+<p class="sub">契約中のサブスクの月額と利用頻度を入れるだけ。合計額と「使っていない分」の年間コストが見える化できます。</p></header>
+<section class="card"><h2>① サブスクを入力<span class="tag">STEP 1</span></h2><div class="grid"><label>動画配信（月額）<input type="number" id="videoPrice" value="1200" min="0"></label><label>利用頻度<select id="videoUse"><option value="2">よく使う</option><option value="1">たまに使う</option><option value="0">ほぼ使わない</option></select></label></div><div class="grid"><label>音楽配信（月額）<input type="number" id="musicPrice" value="1080" min="0"></label><label>利用頻度<select id="musicUse"><option value="2">よく使う</option><option value="1">たまに使う</option><option value="0">ほぼ使わない</option></select></label></div><div class="grid"><label>電子書籍・雑誌（月額）<input type="number" id="bookPrice" value="980" min="0"></label><label>利用頻度<select id="bookUse"><option value="2">よく使う</option><option value="1">たまに使う</option><option value="0">ほぼ使わない</option></select></label></div><div class="grid"><label>ゲーム・アプリ課金（月額）<input type="number" id="gamePrice" value="1500" min="0"></label><label>利用頻度<select id="gameUse"><option value="2">よく使う</option><option value="1">たまに使う</option><option value="0">ほぼ使わない</option></select></label></div><div class="grid"><label>クラウド・ソフト（月額）<input type="number" id="cloudPrice" value="800" min="0"></label><label>利用頻度<select id="cloudUse"><option value="2">よく使う</option><option value="1">たまに使う</option><option value="0">ほぼ使わない</option></select></label></div><div class="grid"><label>ジム・習い事（月額）<input type="number" id="gymPrice" value="8000" min="0"></label><label>利用頻度<select id="gymUse"><option value="2">よく使う</option><option value="1">たまに使う</option><option value="0">ほぼ使わない</option></select></label></div><div class="grid"><label>定期便・宅配（月額）<input type="number" id="foodPrice" value="3000" min="0"></label><label>利用頻度<select id="foodUse"><option value="2">よく使う</option><option value="1">たまに使う</option><option value="0">ほぼ使わない</option></select></label></div><div class="grid"><label>その他（月額）<input type="number" id="otherPrice" value="1000" min="0"></label><label>利用頻度<select id="otherUse"><option value="2">よく使う</option><option value="1">たまに使う</option><option value="0">ほぼ使わない</option></select></label></div>
+<p class="hint">契約していないものは0円にしてください。スマホの設定（サブスクリプション）とカード明細の両方を確認するのがおすすめです。</p></section>
+<button class="main" id="mainBtn">棚卸しする</button>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>棚卸しのコツ</h2><ul class="tips">
+<li><b>洗い出しは3方向から</b>iPhone/Androidのサブスクリプション設定と、クレジットカード明細の「毎月同じ金額」を確認しましょう。</li>
+<li><b>全部やめる必要はない</b>「先月1回も使わなかったもの」を1つ止めるだけでも十分な効果があります。</li>
+<li><b>無料期間の終了日に注意</b>登録したまま課金が始まっているものがないか確認を。</li>
+<li><b>同ジャンルの重複をチェック</b>動画2つ・音楽2つなど、片方しか使っていない組み合わせは見直し候補です。</li></ul></section>
+<p class="note">※表示は入力値からの目安計算です。</p>
+
+<section class="circ next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../koteihi-minaoshi/">固定費見直し診断</a></li><li><a href="../chokin-tassei/">貯金達成シミュレーター</a></li><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a></li><li><a href="../threads-gai-checker/">Threads買いチェッカー</a></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../koteihi-minaoshi/">固定費見直し診断</a></p><p class="small">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../koteihi-minaoshi/">固定費見直し診断</a></li><li><a href="../chokin-tassei/">貯金達成シミュレーター</a></li><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a></li><li><a href="../threads-gai-checker/">Threads買いチェッカー</a></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<script>(function(){var pool=[["koteihi-minaoshi", "固定費見直し診断"], ["chokin-tassei", "貯金達成シミュレーター"], ["oshikatsu-yosan", "推し活予算プランナー"], ["threads-gai-checker", "Threads買いチェッカー"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<script>var fmt=function(n){return Math.round(n).toLocaleString("ja-JP");};function v(id){return Math.max(0,+document.getElementById(id).value||0);}
+var SUBS=[["video", "動画配信"], ["music", "音楽配信"], ["book", "電子書籍・雑誌"], ["game", "ゲーム・アプリ課金"], ["cloud", "クラウド・ソフト"], ["gym", "ジム・習い事"], ["food", "定期便・宅配"], ["other", "その他"]];
+function calc(scroll){
+ var rows=SUBS.map(function(s){return{name:s[1],price:v(s[0]+"Price"),use:+document.getElementById(s[0]+"Use").value};}).filter(function(r){return r.price>0;});
+ var total=rows.reduce(function(s,r){return s+r.price;},0);
+ var waste=rows.filter(function(r){return r.use===0;}).reduce(function(s,r){return s+r.price;},0);
+ var half=rows.filter(function(r){return r.use===1;}).reduce(function(s,r){return s+r.price;},0);
+ var judge=rows.length===0?'サブスクが入力されていません。':waste>0?'「ほぼ使わない」が月 '+fmt(waste)+'円分あります。まず1つ止めるだけでも年間 '+fmt(waste*12)+'円の節約になります。':half>total*0.4?'「たまに使う」が多めです。同ジャンルの重複がないか確認してみましょう。':'よく使うもの中心で、無駄は少なそうです。';
+ var list=rows.map(function(r){return '<div class="row"><span>'+r.name+'（'+["ほぼ使わない","たまに使う","よく使う"][r.use]+'）</span><b class="num">'+fmt(r.price)+'円/月</b></div>';}).join("");
+ document.getElementById("result").innerHTML='<h2>棚卸しの結果</h2><p>サブスク合計 <span class="big num">'+fmt(total)+'円/月</span>（年間 '+fmt(total*12)+'円・'+rows.length+'件）</p>'+list
+  +'<p style="background:var(--soft);border-radius:12px;padding:12px">'+judge+'</p>'
+  +'<p class="small">使っていない分を止めた場合の年間節約目安：<b class="num">'+fmt(waste*12)+'円</b></p>';
+ document.getElementById("stickySum").innerHTML='合計 <b class="num">'+fmt(total)+'円/月</b>';
+ if(scroll)document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("mainBtn").addEventListener("click",function(){calc(true);});
+document.querySelectorAll("input,select").forEach(function(e){e.addEventListener("input",function(){calc(false);});e.addEventListener("change",function(){calc(false);});});
+calc(false);</script>
+<footer>© MexaStarted</footer>
+</div>
+<div class="sticky"><span class="sum" id="stickySum"></span><button type="button" onclick="document.getElementById('mainBtn').click()">棚卸しする</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='subsc-tanaoroshi';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

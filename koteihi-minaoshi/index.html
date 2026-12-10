@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>固定費見直し診断｜年間いくら浮く？6大固定費の節約シミュレーター</title>
+<meta name="description" content="スマホ・ネット回線・保険・電気ガス・サブスクなど固定費の現在額と目標額を入れるだけで、月間・年間の節約額と最優先の見直し項目が分かる無料シミュレーターです。">
+<meta property="og:title" content="固定費見直し診断｜年間いくら浮く？6大固定費の節約シミュレーター">
+<meta property="og:description" content="スマホ・ネット回線・保険・電気ガス・サブスクなど固定費の現在額と目標額を入れるだけで、月間・年間の節約額と最優先の見直し項目が分かる無料シミュレーターです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/koteihi-minaoshi/">
+<link rel="canonical" href="https://mexastarted.github.io/koteihi-minaoshi/">
+<style>:root{--accent:#0f766e;--soft:#e6f4f1;--bg:#f7fbfa;--ink:#26232a;--muted:#6b6570;--line:#ece7ea}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 120px}header{text-align:center;margin:10px 0 18px}
+.kicker{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:bold;letter-spacing:.12em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.8rem;line-height:1.35;margin:.45em 0 .3em}h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:.95rem;margin:0 auto;max-width:560px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.card h2{font-size:1.02rem;margin:0 0 10px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;margin:10px 0 4px}input[type=number],input[type=text],select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:11px;font-size:1rem;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento .wide{grid-column:1/-1}
+button.main{display:block;width:100%;max-width:380px;margin:18px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:15px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+button.main:active{transform:scale(.97)}.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent)}.num{font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#eee;border-radius:999px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.92rem;gap:8px}.note{background:#f7f5f6;border-radius:10px;padding:11px 13px;font-size:.82rem;color:var(--muted)}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}.circ h2{font-size:1.02rem;margin:0 0 8px}
+.circ ul{margin:0;padding-left:20px}.circ a{color:var(--accent);font-weight:bold}.pick{font-size:1.05rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.sticky .sum{font-size:.86rem;color:var(--muted)}.sticky .sum b{color:var(--accent);font-size:1.02rem}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:24px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+tr.hl td{background:var(--soft);font-weight:bold}
+.q{margin:16px 0}.q p{font-weight:bold;margin:0 0 8px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{padding:12px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:.93rem;cursor:pointer;text-align:left;color:var(--ink)}
+.opts button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+.adbox{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;text-align:center}
+.adbox .pr{display:inline-block;background:#eee;color:#666;font-size:.66rem;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.adbox a{color:var(--accent);font-weight:bold;font-size:1.02rem}
+@media(max-width:520px){.grid,.bento,.opts{grid-template-columns:1fr}h1{font-size:1.5rem}}</style>
+</head><body><div class="wrap">
+
+<header><span class="kicker">家計の固定費シミュレーター</span>
+<h1>固定費、見直すと<em>年間いくら</em>浮く？</h1>
+<p class="sub">スマホ・保険・サブスクなど6大固定費の「今」と「目標」を入れるだけ。月間・年間の節約額と、最初に手をつけるべき項目が分かります。</p></header>
+<section class="card"><h2>① 固定費を入力（月額）<span class="tag">STEP 1</span></h2><div class="grid"><label>スマホ通信費（家族合計）・現在<input type="number" id="phoneNow" value="9800" min="0"></label><label>見直し後の目標<input type="number" id="phoneGoal" value="4000" min="0"></label></div><div class="grid"><label>自宅ネット回線・現在<input type="number" id="netNow" value="5500" min="0"></label><label>見直し後の目標<input type="number" id="netGoal" value="4500" min="0"></label></div><div class="grid"><label>保険料（生命・医療・車）・現在<input type="number" id="insNow" value="18000" min="0"></label><label>見直し後の目標<input type="number" id="insGoal" value="9000" min="0"></label></div><div class="grid"><label>電気・ガス代（月平均）・現在<input type="number" id="utilNow" value="14000" min="0"></label><label>見直し後の目標<input type="number" id="utilGoal" value="12000" min="0"></label></div><div class="grid"><label>サブスク（動画・音楽・ジム等）・現在<input type="number" id="subNow" value="6500" min="0"></label><label>見直し後の目標<input type="number" id="subGoal" value="3000" min="0"></label></div><div class="grid"><label>その他（ローン・年会費等）・現在<input type="number" id="otherNow" value="8000" min="0"></label><label>見直し後の目標<input type="number" id="otherGoal" value="6000" min="0"></label></div>
+<p class="hint">初期値は一般的な見直し例です。ご自宅の金額に書き換えてください。</p></section>
+<button class="main" id="mainBtn">節約額を計算する</button>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>固定費見直しの優先順位</h2><ul class="tips">
+<li><b>スマホ・ネット回線は効果が大きい</b>格安SIMやプラン変更で月数千円単位で下がることがあります。家族まとめて見直すのがコツです。</li>
+<li><b>保険は「入りすぎ」チェックから</b>保障内容が今の生活に合っているか、重複していないかを確認しましょう。解約前に代替の備えも検討を。</li>
+<li><b>サブスクは使っていないものから</b>先月1回も開かなかったサービスは見直し候補です。</li>
+<li><b>浮いた分は先取りで貯蓄へ</b>節約分をそのまま使うと消えてしまいます。自動振替などで先に分けるのがおすすめです。</li></ul></section>
+<p class="note">※表示は入力値からの目安計算です。実際の節約額は契約内容や乗り換え条件で変わります。</p>
+
+<section class="circ next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../subsc-tanaoroshi/">サブスク棚卸しチェッカー</a></li><li><a href="../chokin-tassei/">貯金達成シミュレーター</a></li><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a></li><li><a href="../denkidai-keisan/">電気代計算</a></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../subsc-tanaoroshi/">サブスク棚卸しチェッカー</a></p><p class="small">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../subsc-tanaoroshi/">サブスク棚卸しチェッカー</a></li><li><a href="../chokin-tassei/">貯金達成シミュレーター</a></li><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a></li><li><a href="../denkidai-keisan/">電気代計算</a></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<script>(function(){var pool=[["subsc-tanaoroshi", "サブスク棚卸しチェッカー"], ["chokin-tassei", "貯金達成シミュレーター"], ["oshikatsu-yosan", "推し活予算プランナー"], ["denkidai-keisan", "電気代計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<script>var fmt=function(n){return Math.round(n).toLocaleString("ja-JP");};function v(id){return Math.max(0,+document.getElementById(id).value||0);}
+var CATS=[["phone", "スマホ通信費（家族合計）"], ["net", "自宅ネット回線"], ["ins", "保険料（生命・医療・車）"], ["util", "電気・ガス代（月平均）"], ["sub", "サブスク（動画・音楽・ジム等）"], ["other", "その他（ローン・年会費等）"]];
+function calc(scroll){
+ var rows=CATS.map(function(c){var now=v(c[0]+"Now"),goal=v(c[0]+"Goal");return{name:c[1],now:now,goal:goal,save:Math.max(0,now-goal)};});
+ var nowT=rows.reduce(function(s,r){return s+r.now;},0),save=rows.reduce(function(s,r){return s+r.save;},0);
+ var top=rows.slice().sort(function(a,b){return b.save-a.save;})[0];
+ var bars=rows.map(function(r){var p=save?Math.round(r.save/save*100):0;return '<div class="row"><span>'+r.name+'</span><b class="num">月 '+fmt(r.save)+'円 削減</b></div><div class="bar"><i style="width:'+p+'%"></i></div>';}).join("");
+ document.getElementById("result").innerHTML='<h2>見直しの効果（目安）</h2><p>年間で <span class="big num">'+fmt(save*12)+'円</span> 浮く計算です</p>'
+  +'<p>月間節約額：<b class="num">'+fmt(save)+'円</b>／ 現在の固定費合計：<b class="num">'+fmt(nowT)+'円/月</b>（年間 '+fmt(nowT*12)+'円）</p>'+bars
+  +(save>0?'<p style="background:var(--soft);border-radius:12px;padding:12px">最初に手をつけるなら <b>'+top.name+'</b>（月 '+fmt(top.save)+'円削減）からが効果的です。浮いた分を毎月そのまま貯めると、5年で約 <b class="num">'+fmt(save*60)+'円</b>、10年で約 <b class="num">'+fmt(save*120)+'円</b> になります。</p>':'<p>目標額が現在額を上回っている項目があります。目標を見直してみましょう。</p>');
+ document.getElementById("stickySum").innerHTML='年間節約 <b class="num">'+fmt(save*12)+'円</b>';
+ if(scroll)document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("mainBtn").addEventListener("click",function(){calc(true);});
+document.querySelectorAll("input").forEach(function(e){e.addEventListener("input",function(){calc(false);});});
+calc(false);</script>
+<footer>© MexaStarted</footer>
+</div>
+<div class="sticky"><span class="sum" id="stickySum"></span><button type="button" onclick="document.getElementById('mainBtn').click()">節約額を計算</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='koteihi-minaoshi';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

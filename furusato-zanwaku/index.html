@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ふるさと納税 残枠チェッカー｜あといくら寄付できる？上限の目安計算</title>
+<meta name="description" content="年収と家族構成からふるさと納税の上限目安を出し、今年寄付した分を引いた残り枠を計算。安全マージン込みの目安も分かる無料チェッカーです。">
+<meta property="og:title" content="ふるさと納税 残枠チェッカー｜あといくら寄付できる？上限の目安計算">
+<meta property="og:description" content="年収と家族構成からふるさと納税の上限目安を出し、今年寄付した分を引いた残り枠を計算。安全マージン込みの目安も分かる無料チェッカーです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/furusato-zanwaku/">
+<link rel="canonical" href="https://mexastarted.github.io/furusato-zanwaku/">
+<style>:root{--accent:#dc2626;--soft:#fdecec;--bg:#fff8f8;--ink:#26232a;--muted:#6b6570;--line:#ece7ea}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 120px}header{text-align:center;margin:10px 0 18px}
+.kicker{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:bold;letter-spacing:.12em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.8rem;line-height:1.35;margin:.45em 0 .3em}h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:.95rem;margin:0 auto;max-width:560px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.card h2{font-size:1.02rem;margin:0 0 10px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;margin:10px 0 4px}input[type=number],input[type=text],select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:11px;font-size:1rem;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento .wide{grid-column:1/-1}
+button.main{display:block;width:100%;max-width:380px;margin:18px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:15px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+button.main:active{transform:scale(.97)}.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent)}.num{font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#eee;border-radius:999px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.92rem;gap:8px}.note{background:#f7f5f6;border-radius:10px;padding:11px 13px;font-size:.82rem;color:var(--muted)}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}.circ h2{font-size:1.02rem;margin:0 0 8px}
+.circ ul{margin:0;padding-left:20px}.circ a{color:var(--accent);font-weight:bold}.pick{font-size:1.05rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.sticky .sum{font-size:.86rem;color:var(--muted)}.sticky .sum b{color:var(--accent);font-size:1.02rem}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:24px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+tr.hl td{background:var(--soft);font-weight:bold}
+.q{margin:16px 0}.q p{font-weight:bold;margin:0 0 8px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{padding:12px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:.93rem;cursor:pointer;text-align:left;color:var(--ink)}
+.opts button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+.adbox{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;text-align:center}
+.adbox .pr{display:inline-block;background:#eee;color:#666;font-size:.66rem;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.adbox a{color:var(--accent);font-weight:bold;font-size:1.02rem}
+@media(max-width:520px){.grid,.bento,.opts{grid-template-columns:1fr}h1{font-size:1.5rem}}</style>
+</head><body><div class="wrap">
+
+<header><span class="kicker">ふるさと納税 残枠チェッカー</span>
+<h1>ふるさと納税、<em>あといくら</em>できる？</h1>
+<p class="sub">年収と家族構成から上限の目安を出し、今年すでに寄付した分を引いた「残り枠」を計算します。年末の駆け込み前に確認を。</p></header>
+<div class="bento">
+<section class="card"><h2>① 年収と家族構成<span class="tag">STEP 1</span></h2>
+<label>年収（万円・額面）<input type="number" id="income" value="500" min="0" max="3000"></label>
+<label>家族構成<select id="family"><option value="single">独身、または共働き</option><option value="couple">夫婦（配偶者に収入なし）</option><option value="kid1">夫婦＋子1人（高校生）</option><option value="kid2">夫婦＋子1人（大学生）</option></select></label></section>
+<section class="card"><h2>② 今年の寄付状況<span class="tag">STEP 2</span></h2>
+<label>今年すでに寄付した合計（円）<input type="number" id="done" value="30000" min="0"></label>
+<label>安全マージン<select id="margin"><option value="0.85">余裕を持って上限の85%まで</option><option value="0.9">上限の90%まで</option><option value="1">上限ぴったりまで</option></select></label></section>
+</div>
+<button class="main" id="mainBtn">残り枠を計算する</button>
+<p class="hint">上限は総務省の「全額控除されるふるさと納税額（年間上限）の目安」（給与収入のみの場合）を基にした概算です。</p>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>失敗しないためのポイント</h2><ul class="tips">
+<li><b>上限ぴったりは避ける</b>年収の見込みがずれると上限も動きます。1〜2割の余裕を残すのが安心です。</li>
+<li><b>寄付は12月31日決済分まで</b>年末はサイトが混み合うため、12月20日ごろまでに済ませると安全です。</li>
+<li><b>複数サイトの寄付は合計で管理</b>残り枠は全サイト分を足して計算しましょう。</li>
+<li><b>ワンストップ特例は5団体以内</b>確定申告が不要な給与所得者で、寄付先が5団体以内の場合に使えます。申請期限は翌年1月10日です。</li></ul></section>
+<p class="note">※住宅ローン控除・医療費控除・iDeCoなどがある場合、実際の上限は変わります。正確な額はふるさと納税サイトの詳細シミュレーションや市区町村で確認してください。本ページの計算は目安であり、控除額を保証するものではありません。</p>
+
+<section class="circ next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../koteihi-minaoshi/">固定費見直し診断</a></li><li><a href="../furusato-jogen/">ふるさと納税 上限目安</a></li><li><a href="../chokin-tassei/">貯金達成シミュレーター</a></li><li><a href="../subsc-tanaoroshi/">サブスク棚卸しチェッカー</a></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../koteihi-minaoshi/">固定費見直し診断</a></p><p class="small">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../koteihi-minaoshi/">固定費見直し診断</a></li><li><a href="../furusato-jogen/">ふるさと納税 上限目安</a></li><li><a href="../chokin-tassei/">貯金達成シミュレーター</a></li><li><a href="../subsc-tanaoroshi/">サブスク棚卸しチェッカー</a></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<script>(function(){var pool=[["koteihi-minaoshi", "固定費見直し診断"], ["furusato-jogen", "ふるさと納税 上限目安"], ["chokin-tassei", "貯金達成シミュレーター"], ["subsc-tanaoroshi", "サブスク棚卸しチェッカー"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<script>var fmt=function(n){return Math.round(n).toLocaleString("ja-JP");};function v(id){return Math.max(0,+document.getElementById(id).value||0);}
+var TABLE={single:[[300,28000],[400,42000],[500,61000],[600,77000],[700,108000],[800,129000],[900,152000],[1000,180000]],
+couple:[[300,19000],[400,33000],[500,49000],[600,69000],[700,86000],[800,110000],[900,135000],[1000,171000]],
+kid1:[[300,12000],[400,25000],[500,38000],[600,60000],[700,78000],[800,101000],[900,126000],[1000,163000]],
+kid2:[[300,7000],[400,19000],[500,33000],[600,54000],[700,72000],[800,95000],[900,120000],[1000,156000]]};
+function limit(fam,inc){var t=TABLE[fam];if(inc<=t[0][0])return t[0][1]*inc/t[0][0];for(var i=1;i<t.length;i++){if(inc<=t[i][0]){var a=t[i-1],b=t[i];return a[1]+(b[1]-a[1])*(inc-a[0])/(b[0]-a[0]);}}var l=t[t.length-1];return l[1]+(inc-l[0])*280;}
+function calc(scroll){
+ var inc=v("income"),fam=document.getElementById("family").value,done=v("done"),margin=+document.getElementById("margin").value;
+ var lim=limit(fam,inc),safe=lim*margin,rest=safe-done,restFull=lim-done;
+ var judge=rest>0?'あと約 <b class="num">'+fmt(rest)+'円</b> まで寄付できる計算です（安全マージン込み）。上限ぴったりなら約 '+fmt(Math.max(0,restFull))+'円です。'
+  :'安全マージン込みの枠は使い切っている計算です。上限ぴったりでも残りは約 '+fmt(Math.max(0,restFull))+'円のため、追加寄付は慎重に検討しましょう。';
+ document.getElementById("result").innerHTML='<h2>残り枠の目安</h2><p>残り枠 <span class="big num">'+fmt(Math.max(0,rest))+'円</span></p>'
+  +'<div class="row"><span>上限の目安（年収'+fmt(inc)+'万円）</span><b class="num">'+fmt(lim)+'円</b></div>'
+  +'<div class="row"><span>安全マージン込みの枠</span><b class="num">'+fmt(safe)+'円</b></div>'
+  +'<div class="row"><span>今年すでに寄付した分</span><b class="num">'+fmt(done)+'円</b></div>'
+  +'<div class="bar"><i style="width:'+(safe?Math.min(100,done/safe*100):0)+'%"></i></div>'
+  +'<p style="background:var(--soft);border-radius:12px;padding:12px">'+judge+'</p>'
+  +'<p class="small">自己負担は原則2,000円です（上限内の場合）。上限を超えた分は控除されず、自己負担が増えます。</p>';
+ document.getElementById("stickySum").innerHTML='残り枠 <b class="num">'+fmt(Math.max(0,rest))+'円</b>';
+ if(scroll)document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("mainBtn").addEventListener("click",function(){calc(true);});
+document.querySelectorAll("input,select").forEach(function(e){e.addEventListener("input",function(){calc(false);});e.addEventListener("change",function(){calc(false);});});
+calc(false);</script>
+<footer>© MexaStarted</footer>
+</div>
+<div class="sticky"><span class="sum" id="stickySum"></span><button type="button" onclick="document.getElementById('mainBtn').click()">残り枠を計算</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='furusato-zanwaku';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

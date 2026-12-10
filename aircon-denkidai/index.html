@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エアコン設定温度別 電気代シミュレーター｜1℃でいくら変わる？</title>
+<meta name="description" content="冷房・暖房の設定温度ごとにエアコンの電気代を比較。1時間・1ヶ月・シーズンの目安と、1℃緩めた場合の節約額が分かる無料シミュレーターです。">
+<meta property="og:title" content="エアコン設定温度別 電気代シミュレーター｜1℃でいくら変わる？">
+<meta property="og:description" content="冷房・暖房の設定温度ごとにエアコンの電気代を比較。1時間・1ヶ月・シーズンの目安と、1℃緩めた場合の節約額が分かる無料シミュレーターです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/aircon-denkidai/">
+<link rel="canonical" href="https://mexastarted.github.io/aircon-denkidai/">
+<style>:root{--accent:#0284c7;--soft:#e0f2fe;--bg:#f5fbff;--ink:#26232a;--muted:#6b6570;--line:#ece7ea}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 120px}header{text-align:center;margin:10px 0 18px}
+.kicker{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:bold;letter-spacing:.12em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.8rem;line-height:1.35;margin:.45em 0 .3em}h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:.95rem;margin:0 auto;max-width:560px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.card h2{font-size:1.02rem;margin:0 0 10px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;margin:10px 0 4px}input[type=number],input[type=text],select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:11px;font-size:1rem;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento .wide{grid-column:1/-1}
+button.main{display:block;width:100%;max-width:380px;margin:18px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:15px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+button.main:active{transform:scale(.97)}.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent)}.num{font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#eee;border-radius:999px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.92rem;gap:8px}.note{background:#f7f5f6;border-radius:10px;padding:11px 13px;font-size:.82rem;color:var(--muted)}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}.circ h2{font-size:1.02rem;margin:0 0 8px}
+.circ ul{margin:0;padding-left:20px}.circ a{color:var(--accent);font-weight:bold}.pick{font-size:1.05rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.sticky .sum{font-size:.86rem;color:var(--muted)}.sticky .sum b{color:var(--accent);font-size:1.02rem}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:24px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+tr.hl td{background:var(--soft);font-weight:bold}
+.q{margin:16px 0}.q p{font-weight:bold;margin:0 0 8px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{padding:12px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:.93rem;cursor:pointer;text-align:left;color:var(--ink)}
+.opts button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+.adbox{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;text-align:center}
+.adbox .pr{display:inline-block;background:#eee;color:#666;font-size:.66rem;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.adbox a{color:var(--accent);font-weight:bold;font-size:1.02rem}
+@media(max-width:520px){.grid,.bento,.opts{grid-template-columns:1fr}h1{font-size:1.5rem}}</style>
+</head><body><div class="wrap">
+
+<header><span class="kicker">エアコン電気代シミュレーター</span>
+<h1>設定温度<em>1℃</em>で、電気代はいくら変わる？</h1>
+<p class="sub">冷房・暖房の設定温度別に、1時間・1ヶ月・シーズンの電気代目安を比較できます。我慢しすぎない節電の目安に。</p></header>
+<div class="bento">
+<section class="card"><h2>① 運転モード<span class="tag">STEP 1</span></h2>
+<label>モード<select id="mode"><option value="cool">冷房</option><option value="heat">暖房</option></select></label>
+<label>今の設定温度 <b id="tempLabel">27℃</b><input type="range" id="temp" min="18" max="30" step="1" value="27"></label></section>
+<section class="card"><h2>② 使用条件<span class="tag">STEP 2</span></h2>
+<label>1日の使用時間<input type="number" id="hours" value="8" min="0" max="24"></label>
+<label>1ヶ月の使用日数<input type="number" id="days" value="30" min="0" max="31"></label>
+<div class="grid"><label>台数<input type="number" id="units" value="1" min="1" max="10"></label>
+<label>電気単価（円/kWh）<input type="number" id="price" value="31" min="0"></label></div></section>
+</div>
+<button class="main" id="mainBtn">電気代を計算する</button>
+<p class="hint">消費電力は一般的な家庭用エアコンの目安モデルです（冷房27℃・暖房20℃を基準に1℃ごとに約10%増減）。</p>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>無理のない節電のコツ</h2><ul class="tips">
+<li><b>1℃緩めるだけで約10%の差</b>冷房は1℃高く、暖房は1℃低くするだけで消費電力が約10%変わると言われています。</li>
+<li><b>扇風機・サーキュレーター併用</b>体感温度が下がり、設定温度を緩めやすくなります。</li>
+<li><b>フィルター掃除は定期的に</b>目詰まりは効率を落とします。2週間に1回程度の掃除が目安です。</li>
+<li><b>体調優先で</b>暑さ・寒さを我慢しすぎると体調を崩すことがあります。快適な範囲で調整しましょう。</li></ul></section>
+<p class="note">※表示は目安モデルによる計算です。実際の消費電力は機種・部屋の広さ・外気温・断熱性能で変わります。</p>
+
+<section class="circ next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../denkidai-keisan/">電気代計算</a></li><li><a href="../koteihi-minaoshi/">固定費見直し診断</a></li><li><a href="../aircon-tekisei/">エアコン適正畳数チェック</a></li><li><a href="../subsc-tanaoroshi/">サブスク棚卸しチェッカー</a></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../denkidai-keisan/">電気代計算</a></p><p class="small">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../denkidai-keisan/">電気代計算</a></li><li><a href="../koteihi-minaoshi/">固定費見直し診断</a></li><li><a href="../aircon-tekisei/">エアコン適正畳数チェック</a></li><li><a href="../subsc-tanaoroshi/">サブスク棚卸しチェッカー</a></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<script>(function(){var pool=[["denkidai-keisan", "電気代計算"], ["koteihi-minaoshi", "固定費見直し診断"], ["aircon-tekisei", "エアコン適正畳数チェック"], ["subsc-tanaoroshi", "サブスク棚卸しチェッカー"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<script>var fmt=function(n){return Math.round(n).toLocaleString("ja-JP");};function v(id){return Math.max(0,+document.getElementById(id).value||0);}
+function watt(mode,t){return mode==="cool"?550*Math.pow(1.10,27-t):700*Math.pow(1.10,t-20);}
+function calc(scroll){
+ var mode=document.getElementById("mode").value,temp=+document.getElementById("temp").value;
+ document.getElementById("tempLabel").textContent=temp+"℃";
+ var hours=v("hours"),days=v("days"),units=Math.max(1,v("units")),price=v("price");
+ function monthly(t){return watt(mode,t)/1000*hours*days*units*price;}
+ var cur=monthly(temp);
+ var temps=mode==="cool"?[24,25,26,27,28,29]:[18,19,20,21,22,23,24];
+ var rows=temps.map(function(t){var m=monthly(t),d=m-cur;return '<tr'+(t===temp?' class="hl"':'')+'><td>'+t+'℃'+(t===temp?'（今）':'')+'</td><td class="num">'+fmt(watt(mode,t))+'W</td><td class="num">'+fmt(m)+'円</td><td class="num">'+(t===temp?'—':(d>0?'+':'')+fmt(d)+'円')+'</td></tr>';}).join("");
+ var relax=mode==="cool"?temp+1:temp-1;
+ document.getElementById("result").innerHTML='<h2>'+(mode==="cool"?"冷房":"暖房")+' '+temp+'℃の電気代（目安）</h2><p>1ヶ月 <span class="big num">'+fmt(cur)+'円</span></p>'
+  +'<p>1時間あたり約 <b class="num">'+fmt(watt(mode,temp)/1000*price*units)+'円</b>／ 3ヶ月シーズンで約 <b class="num">'+fmt(cur*3)+'円</b></p>'
+  +'<table><tr><th>設定温度</th><th>消費電力</th><th>1ヶ月</th><th>今との差</th></tr>'+rows+'</table>'
+  +'<p style="background:var(--soft);border-radius:12px;padding:12px">設定を1℃緩めて '+relax+'℃ にすると、月約 <b class="num">'+fmt(Math.abs(cur-monthly(relax)))+'円</b>、シーズン（3ヶ月）で約 <b class="num">'+fmt(Math.abs(cur-monthly(relax))*3)+'円</b> の差になる計算です。</p>';
+ document.getElementById("stickySum").innerHTML='月 <b class="num">'+fmt(cur)+'円</b>';
+ if(scroll)document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("mainBtn").addEventListener("click",function(){calc(true);});
+document.querySelectorAll("input,select").forEach(function(e){e.addEventListener("input",function(){calc(false);});e.addEventListener("change",function(){calc(false);});});
+calc(false);</script>
+<footer>© MexaStarted</footer>
+</div>
+<div class="sticky"><span class="sum" id="stickySum"></span><button type="button" onclick="document.getElementById('mainBtn').click()">電気代を計算</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='aircon-denkidai';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>
