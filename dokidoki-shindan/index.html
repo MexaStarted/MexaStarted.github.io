@@ -10,4 +10,57 @@
 <section class="card" id="result" style="display:none"></section><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../renai-season-shindan/">恋の季節診断</a></li><li><a href="../renai-seikaku-shindan/">恋愛性格診断</a></li><li><a href="../renai-start-shindan/">恋の始め方診断</a></li></ul></section>
 <section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../renai-taido-shindan/">恋愛態度診断</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="card"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../sos/">SOS緊急支援アプリ</a></li><li><a href="../resuba-s3/">レスバ Season 3</a></li><li><a href="../renai-izon-shindan/">恋愛依存度チェック</a></li><li><a href="../mbti-16-shindan/">MBTI風16タイプ恋愛診断</a></li><li><a href="../love-type-shindan/">恋愛タイプ診断</a></li><li><a href="../koibito-muki-shindan/">恋人向き度診断</a></li></ul></section>
 </main><footer>© MexaStarted</footer><script>const Q=[["好きな人と目が合うと？", [["強くドキドキする", 2], ["少し意識する", 1], ["特に何も感じない", 0]]], ["偶然の接近では？", [["心臓が跳ねる", 2], ["少し緊張する", 1], ["平気", 0]]], ["恋愛ソングを聴くと？", [["自分に重ねてしまう", 2], ["気分が上がる", 1], ["BGMとして流す", 0]]], ["手を触れた瞬間は？", [["一日思い出す", 2], ["ドキッとする", 1], ["すぐ忘れる", 0]]], ["褒められたら？", [["顔が熱くなる", 2], ["うれしい", 1], ["お世辞かなと思う", 0]]], ["デート前日は？", [["眠れないほど楽しみ", 2], ["少しそわそわ", 1], ["いつも通り眠れる", 0]]], ["サプライズには？", [["感動で胸がいっぱい", 2], ["うれしい", 1], ["冷静に対応する", 0]]], ["映画の恋愛シーンでは？", [["自分もドキドキする", 2], ["楽しく見られる", 1], ["あまり入り込まない", 0]]]],T=[["ドキドキ感度 MAX級 💓", "小さな出来事にも胸が高鳴る感受性豊かなタイプ。恋の楽しさを満喫できます。", "高鳴りに疲れたら深呼吸でクールダウンも大切に。"], ["ドキドキ感度 高め 💗", "ときめきを感じやすいタイプ。恋の始まりを楽しむ力があります。", "相手の行動を深読みしすぎないことも意識してみて。"], ["ドキドキ感度 中くらい 💞", "ほどよくときめくバランス型。日常と恋の両方を楽しめます。", "新しい体験が感度をさらに上げてくれます。"], ["ドキドキ感度 穏やか 🌿", "大きな出来事でないと高鳴らない落ち着いたタイプ。安定した恋向きです。", "小さなサプライズを取り入れると新鮮さが出ます。"], ["ドキドキ感度 クール ❄️", "心が動きにくいクールなタイプ。恋では冷静な判断ができます。", "感情を言葉にする練習が相手との距離を縮めます。"]];let cur=0;let score=0;const max=16;
-function show(){const pct=Math.round(score/max*100);const lv=score/max;let ti; if("level"==='percent'){ti=5===5?(pct>=80?0:pct>=60?1:pct>=40?2:pct>=20?3:4):(pct>=70?0:pct>=45?1:pct>=20?2:3);}else{ti=lv>=0.85?0:lv>=0.65?1:lv>=0.45?2:lv>=0.25?3:4; if(5===4)ti=lv>=0.7?0:lv>=0.45?1:lv>=0.2?2:3;} const t=T[ti];document.getElementById('quiz').style.display='none';const r=document.getElementById('result');r.style.display='block';r.innerHTML='<div class="score">'+("level"==='percent'?pct+'%':'レベル '+(5-ti)+' / '+5)+'</div><h2>'+t[0]+'</h2><p>'+t[1]+'</p><p><strong>ひとこと：</strong>'+t[2]+'</p><button onclick="location.reload()">もう一度診断する</button>';}function render(){if(cur>=Q.length){show();return;}const q=Q[cur];document.getElementById('prog').textContent=(cur+1)+' / '+Q.length+'問目';document.getElementById('qtext').textContent=q[0];document.getElementById('opts').innerHTML=q[1].map(o=>'<button class="opt" onclick="ans('+o[1]+')">'+o[0]+'</button>').join('');}function ans(p){score+=p;cur++;render();}render();</script><script>(function(){var pool=[["renai-taido-shindan", "恋愛態度診断"], ["renai-timing-shindan", "恋愛タイミング診断"], ["renai-weather-shindan", "恋の天気予報診断"], ["renai-yokkyu-shindan", "恋愛欲求レベル診断"], ["soulmate-shindan", "ソウルメイト診断"], ["suki-signal-shindan", "好きサイン感度診断"], ["suki-type-shindan", "好きな人のタイプ診断"], ["amour-style-shindan", "恋愛スタイル診断"], ["sentaku-meyasu", "洗濯物の量と洗剤の目安計算"], ["shohi-calorie", "運動の消費カロリー計算"], ["taiju-kanri", "ダイエット期間計算"], ["yosan-haibun", "家計の予算配分チェック"], ["gakuhi-meyasu", "教育費シミュレーション"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+673)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>
+function show(){const pct=Math.round(score/max*100);const lv=score/max;let ti; if("level"==='percent'){ti=5===5?(pct>=80?0:pct>=60?1:pct>=40?2:pct>=20?3:4):(pct>=70?0:pct>=45?1:pct>=20?2:3);}else{ti=lv>=0.85?0:lv>=0.65?1:lv>=0.45?2:lv>=0.25?3:4; if(5===4)ti=lv>=0.7?0:lv>=0.45?1:lv>=0.2?2:3;} const t=T[ti];document.getElementById('quiz').style.display='none';const r=document.getElementById('result');r.style.display='block';r.innerHTML='<div class="score">'+("level"==='percent'?pct+'%':'レベル '+(5-ti)+' / '+5)+'</div><h2>'+t[0]+'</h2><p>'+t[1]+'</p><p><strong>ひとこと：</strong>'+t[2]+'</p><button onclick="location.reload()">もう一度診断する</button>';}function render(){if(cur>=Q.length){show();return;}const q=Q[cur];document.getElementById('prog').textContent=(cur+1)+' / '+Q.length+'問目';document.getElementById('qtext').textContent=q[0];document.getElementById('opts').innerHTML=q[1].map(o=>'<button class="opt" onclick="ans('+o[1]+')">'+o[0]+'</button>').join('');}function ans(p){score+=p;cur++;render();}render();</script><script>(function(){var pool=[["renai-taido-shindan", "恋愛態度診断"], ["renai-timing-shindan", "恋愛タイミング診断"], ["renai-weather-shindan", "恋の天気予報診断"], ["renai-yokkyu-shindan", "恋愛欲求レベル診断"], ["soulmate-shindan", "ソウルメイト診断"], ["suki-signal-shindan", "好きサイン感度診断"], ["suki-type-shindan", "好きな人のタイプ診断"], ["amour-style-shindan", "恋愛スタイル診断"], ["sentaku-meyasu", "洗濯物の量と洗剤の目安計算"], ["shohi-calorie", "運動の消費カロリー計算"], ["taiju-kanri", "ダイエット期間計算"], ["yosan-haibun", "家計の予算配分チェック"], ["gakuhi-meyasu", "教育費シミュレーション"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+673)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='dokidoki-shindan';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

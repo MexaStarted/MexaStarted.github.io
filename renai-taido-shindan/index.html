@@ -9,4 +9,57 @@
 <section class="card" id="quiz"><p id="prog"></p><h2 id="qtext"></h2><div id="opts"></div></section>
 <section class="card" id="result" style="display:none"></section><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../ikinari-love-shindan/">一目惚れ体質診断</a></li><li><a href="../koi-aji-shindan/">恋の味診断</a></li><li><a href="../koibito-muki-shindan/">恋人向き度診断</a></li></ul></section>
 <section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../kokuhaku-style-shindan/">告白スタイル診断</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="card"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../sos/">SOS緊急支援アプリ</a></li><li><a href="../resuba-s3/">レスバ Season 3</a></li><li><a href="../suki-type-shindan/">好きな人のタイプ診断</a></li><li><a href="../renai-yokkyu-shindan/">恋愛欲求レベル診断</a></li><li><a href="../ikinari-love-shindan/">一目惚れ体質診断</a></li><li><a href="../renai-seikaku-shindan/">恋愛性格診断</a></li></ul></section>
-</main><footer>© MexaStarted</footer><script>const Q=[["気になる人ができたら？", [["自分から話しかける", 0], ["しばらく様子を見る", 1], ["相手から来るのを待つ", 2]]], ["連絡先を交換する場面では？", [["自分から聞く", 0], ["共通の友達経由で知る", 1], ["聞かれたら教える", 2]]], ["デートに誘うのは？", [["自分から誘う", 0], ["相手の予定を探ってから", 1], ["自分のペースが整ったら考える", 3]]], ["好意を伝えるときは？", [["ストレートに言う", 0], ["相手の気持ちを確認してから", 1], ["伝えるより態度で待つ", 2]]], ["恋愛と仕事・学業の両立は？", [["恋愛も全力で進める", 0], ["状況を見て配分する", 1], ["自分のリズムを崩さない", 3]]], ["相手の返信が遅いときは？", [["自分からもう一通送る", 0], ["様子を見て待つ", 1], ["気長に自分の時間を過ごす", 3]]], ["グループ交際では？", [["積極的に隣の席を取る", 0], ["流れを見て動く", 1], ["自然に任せる", 2]]], ["告白の理想は？", [["自分からきっぱり伝える", 0], ["確信が持てたら伝える", 1], ["相手から言われたい", 2]]]],T=[["積極派 🚀", "気になる人ができたら自分から動けるタイプ。チャンスを逃しにくい行動力が魅力です。", "相手の反応を見ながら進めると勢いが好印象に変わります。"], ["様子見派 🔍", "相手の様子をよく観察してから動く慎重なタイプ。失敗が少ない進め方です。", "見すぎて機会を逃す前に小さな一歩を試してみて。"], ["受け身派 🌸", "相手からのアプローチを待つことが多いタイプ。奥ゆかしさが魅力になることもあります。", "好意のサインだけでも出すと相手は動きやすくなります。"], ["マイペース派 🐢", "恋愛のペースを自分のリズムで保つタイプ。焦らない安定感があります。", "時には相手のペースに合わせる場面も作ってみましょう。"]];let cur=0;let votes=new Array(T.length).fill(0);function show(){let ti=votes.indexOf(Math.max(...votes));const t=T[ti];document.getElementById('quiz').style.display='none';const r=document.getElementById('result');r.style.display='block';r.innerHTML='<h2>'+t[0]+'</h2><p>'+t[1]+'</p><p><strong>ひとこと：</strong>'+t[2]+'</p><button onclick="location.reload()">もう一度診断する</button>';}function render(){if(cur>=Q.length){show();return;}const q=Q[cur];document.getElementById('prog').textContent=(cur+1)+' / '+Q.length+'問目';document.getElementById('qtext').textContent=q[0];document.getElementById('opts').innerHTML=q[1].map(o=>'<button class="opt" onclick="ans('+o[1]+')">'+o[0]+'</button>').join('');}function ans(t){votes[t]++;cur++;render();}render();</script><script>(function(){var pool=[["kokuhaku-style-shindan", "告白スタイル診断"], ["love-type-shindan", "恋愛タイプ診断"], ["moteru-do-shindan", "モテ度診断"], ["renai-animal-shindan", "恋愛動物診断"], ["renai-brake-shindan", "恋愛ブレーキ診断"], ["renai-color-shindan", "恋愛カラー診断"], ["renai-izon-shindan", "恋愛依存度チェック"], ["renai-power-shindan", "恋愛パワー診断"], ["yosan-haibun", "家計の予算配分チェック"], ["gakuhi-meyasu", "教育費シミュレーション"], ["sentaku-meyasu", "洗濯物の量と洗剤の目安計算"], ["shohi-calorie", "運動の消費カロリー計算"], ["taiju-kanri", "ダイエット期間計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+723)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>
+</main><footer>© MexaStarted</footer><script>const Q=[["気になる人ができたら？", [["自分から話しかける", 0], ["しばらく様子を見る", 1], ["相手から来るのを待つ", 2]]], ["連絡先を交換する場面では？", [["自分から聞く", 0], ["共通の友達経由で知る", 1], ["聞かれたら教える", 2]]], ["デートに誘うのは？", [["自分から誘う", 0], ["相手の予定を探ってから", 1], ["自分のペースが整ったら考える", 3]]], ["好意を伝えるときは？", [["ストレートに言う", 0], ["相手の気持ちを確認してから", 1], ["伝えるより態度で待つ", 2]]], ["恋愛と仕事・学業の両立は？", [["恋愛も全力で進める", 0], ["状況を見て配分する", 1], ["自分のリズムを崩さない", 3]]], ["相手の返信が遅いときは？", [["自分からもう一通送る", 0], ["様子を見て待つ", 1], ["気長に自分の時間を過ごす", 3]]], ["グループ交際では？", [["積極的に隣の席を取る", 0], ["流れを見て動く", 1], ["自然に任せる", 2]]], ["告白の理想は？", [["自分からきっぱり伝える", 0], ["確信が持てたら伝える", 1], ["相手から言われたい", 2]]]],T=[["積極派 🚀", "気になる人ができたら自分から動けるタイプ。チャンスを逃しにくい行動力が魅力です。", "相手の反応を見ながら進めると勢いが好印象に変わります。"], ["様子見派 🔍", "相手の様子をよく観察してから動く慎重なタイプ。失敗が少ない進め方です。", "見すぎて機会を逃す前に小さな一歩を試してみて。"], ["受け身派 🌸", "相手からのアプローチを待つことが多いタイプ。奥ゆかしさが魅力になることもあります。", "好意のサインだけでも出すと相手は動きやすくなります。"], ["マイペース派 🐢", "恋愛のペースを自分のリズムで保つタイプ。焦らない安定感があります。", "時には相手のペースに合わせる場面も作ってみましょう。"]];let cur=0;let votes=new Array(T.length).fill(0);function show(){let ti=votes.indexOf(Math.max(...votes));const t=T[ti];document.getElementById('quiz').style.display='none';const r=document.getElementById('result');r.style.display='block';r.innerHTML='<h2>'+t[0]+'</h2><p>'+t[1]+'</p><p><strong>ひとこと：</strong>'+t[2]+'</p><button onclick="location.reload()">もう一度診断する</button>';}function render(){if(cur>=Q.length){show();return;}const q=Q[cur];document.getElementById('prog').textContent=(cur+1)+' / '+Q.length+'問目';document.getElementById('qtext').textContent=q[0];document.getElementById('opts').innerHTML=q[1].map(o=>'<button class="opt" onclick="ans('+o[1]+')">'+o[0]+'</button>').join('');}function ans(t){votes[t]++;cur++;render();}render();</script><script>(function(){var pool=[["kokuhaku-style-shindan", "告白スタイル診断"], ["love-type-shindan", "恋愛タイプ診断"], ["moteru-do-shindan", "モテ度診断"], ["renai-animal-shindan", "恋愛動物診断"], ["renai-brake-shindan", "恋愛ブレーキ診断"], ["renai-color-shindan", "恋愛カラー診断"], ["renai-izon-shindan", "恋愛依存度チェック"], ["renai-power-shindan", "恋愛パワー診断"], ["yosan-haibun", "家計の予算配分チェック"], ["gakuhi-meyasu", "教育費シミュレーション"], ["sentaku-meyasu", "洗濯物の量と洗剤の目安計算"], ["shohi-calorie", "運動の消費カロリー計算"], ["taiju-kanri", "ダイエット期間計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+723)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='renai-taido-shindan';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

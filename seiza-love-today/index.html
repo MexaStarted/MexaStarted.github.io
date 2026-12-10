@@ -14,4 +14,57 @@
 <li><a href="../seiza-lucky-color/">星座ラッキーカラー占い</a></li>
 <li><a href="../seiza-personality/">星座性格占い</a></li>
 <li><a href="../playing-card-uranai/">トランプ占い</a></li>
-<li><a href="../angel-card-uranai/">エンジェルカード占い</a></li></ul></nav></main><footer>© MexaStarted</footer><script>const D=[["牡羊座", "3/21-4/19", "積極的な挨拶が好印象。短い会話でも笑顔を添えてみましょう。"], ["牡牛座", "4/20-5/20", "ゆっくり距離を縮めるのが合う日。相手の話をよく聞いてみて。"], ["双子座", "5/21-6/21", "軽やかなやり取りが弾みます。ユーモアが距離を縮めます。"], ["蟹座", "6/22-7/22", "思いやりの言葉が響く日。感謝を素直に伝えてみましょう。"], ["獅子座", "7/23-8/22", "明るい表現が魅力になる日。褒め言葉を惜しまずに。"], ["乙女座", "8/23-9/22", "丁寧な気遣いが伝わる日。小さなサポートが好印象です。"], ["天秤座", "9/23-10/23", "おしゃれや雰囲気作りが功を奏しそうです。誘いは爽やかに。"], ["蠍座", "10/24-11/22", "深い共感が心をつなぐ日。相手の気持ちに寄り添ってみて。"], ["射手座", "11/23-12/21", "一緒に新しい体験をすると盛り上がりそうです。"], ["山羊座", "12/22-1/19", "誠実な態度が信頼を深める日。約束は丁寧に。"], ["水瓶座", "1/20-2/18", "意外性のある話題が相手の興味を引きそうです。"], ["魚座", "2/19-3/20", "優しい雰囲気が魅力になる日。穏やかな時間を大切に。"]];function show(){const v=+document.getElementById('sign').value;const d=new Date();const seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()+v*37;const r=(seed*9301+49297)%233280/233280;const star=3+Math.floor(r*3);const row=D[v];let html='<div class=flip><h2>'+row[0]+'（'+row[1]+'）</h2>';if('love'=='today'){html+='<p>🌟 今日のテーマ：'+row[2]+'</p><p>💗 恋愛運：'+row[3]+'（目安 ★'+'★'.repeat(star)+'☆'.repeat(5-star)+'）</p><p>🍀 ラッキーアイテム：'+row[4]+'</p>'}else if('love'=='love'){html+='<p>💗 今日の恋愛運：'+'★'.repeat(star)+'☆'.repeat(5-star)+'</p><p>'+row[2]+'</p>'}else if('love'=='monthly'){html+='<p>💗 今月の恋愛テーマ：'+row[2]+'</p><p>📅 ラッキーデー：今月'+((seed%27)+1)+'日頃が目安です</p><p>'+row[3]+'</p>'}else if('love'=='color'){html+='<p>🎨 ラッキーカラー：'+row[2]+'</p><p>取り入れ方：'+row[3]+'</p>'}else{html+='<p><strong>性格：</strong>'+row[2]+'</p><p><strong>恋愛傾向：</strong>'+row[3]+'</p>'}html+='</div>';document.getElementById('result').innerHTML=html}</script><script>(function(){var pool=[["ketsueki-date", "血液型デート占い"], ["ketsueki-love", "血液型恋愛占い"], ["ketsueki-personality", "血液型性格占い"], ["ketsueki-today", "今日の血液型占い"], ["seiza-element", "星座エレメント占い"], ["seiza-item", "星座ラッキーアイテム占い"], ["seiza-ketsueki-mix", "星座×血液型占い"], ["seiza-lucky-color", "星座ラッキーカラー占い"], ["youbi-keisan", "曜日計算"], ["baby-getsurei", "赤ちゃんの月齢計算"], ["kijitsu-keisan", "期日計算"], ["kinenbi-countdown", "記念日カウントダウン"], ["kinmu-jikan", "勤務時間計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+356)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>
+<li><a href="../angel-card-uranai/">エンジェルカード占い</a></li></ul></nav></main><footer>© MexaStarted</footer><script>const D=[["牡羊座", "3/21-4/19", "積極的な挨拶が好印象。短い会話でも笑顔を添えてみましょう。"], ["牡牛座", "4/20-5/20", "ゆっくり距離を縮めるのが合う日。相手の話をよく聞いてみて。"], ["双子座", "5/21-6/21", "軽やかなやり取りが弾みます。ユーモアが距離を縮めます。"], ["蟹座", "6/22-7/22", "思いやりの言葉が響く日。感謝を素直に伝えてみましょう。"], ["獅子座", "7/23-8/22", "明るい表現が魅力になる日。褒め言葉を惜しまずに。"], ["乙女座", "8/23-9/22", "丁寧な気遣いが伝わる日。小さなサポートが好印象です。"], ["天秤座", "9/23-10/23", "おしゃれや雰囲気作りが功を奏しそうです。誘いは爽やかに。"], ["蠍座", "10/24-11/22", "深い共感が心をつなぐ日。相手の気持ちに寄り添ってみて。"], ["射手座", "11/23-12/21", "一緒に新しい体験をすると盛り上がりそうです。"], ["山羊座", "12/22-1/19", "誠実な態度が信頼を深める日。約束は丁寧に。"], ["水瓶座", "1/20-2/18", "意外性のある話題が相手の興味を引きそうです。"], ["魚座", "2/19-3/20", "優しい雰囲気が魅力になる日。穏やかな時間を大切に。"]];function show(){const v=+document.getElementById('sign').value;const d=new Date();const seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()+v*37;const r=(seed*9301+49297)%233280/233280;const star=3+Math.floor(r*3);const row=D[v];let html='<div class=flip><h2>'+row[0]+'（'+row[1]+'）</h2>';if('love'=='today'){html+='<p>🌟 今日のテーマ：'+row[2]+'</p><p>💗 恋愛運：'+row[3]+'（目安 ★'+'★'.repeat(star)+'☆'.repeat(5-star)+'）</p><p>🍀 ラッキーアイテム：'+row[4]+'</p>'}else if('love'=='love'){html+='<p>💗 今日の恋愛運：'+'★'.repeat(star)+'☆'.repeat(5-star)+'</p><p>'+row[2]+'</p>'}else if('love'=='monthly'){html+='<p>💗 今月の恋愛テーマ：'+row[2]+'</p><p>📅 ラッキーデー：今月'+((seed%27)+1)+'日頃が目安です</p><p>'+row[3]+'</p>'}else if('love'=='color'){html+='<p>🎨 ラッキーカラー：'+row[2]+'</p><p>取り入れ方：'+row[3]+'</p>'}else{html+='<p><strong>性格：</strong>'+row[2]+'</p><p><strong>恋愛傾向：</strong>'+row[3]+'</p>'}html+='</div>';document.getElementById('result').innerHTML=html}</script><script>(function(){var pool=[["ketsueki-date", "血液型デート占い"], ["ketsueki-love", "血液型恋愛占い"], ["ketsueki-personality", "血液型性格占い"], ["ketsueki-today", "今日の血液型占い"], ["seiza-element", "星座エレメント占い"], ["seiza-item", "星座ラッキーアイテム占い"], ["seiza-ketsueki-mix", "星座×血液型占い"], ["seiza-lucky-color", "星座ラッキーカラー占い"], ["youbi-keisan", "曜日計算"], ["baby-getsurei", "赤ちゃんの月齢計算"], ["kijitsu-keisan", "期日計算"], ["kinenbi-countdown", "記念日カウントダウン"], ["kinmu-jikan", "勤務時間計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+356)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='seiza-love-today';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

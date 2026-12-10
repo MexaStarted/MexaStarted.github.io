@@ -31,4 +31,57 @@ button.main{display:block;width:100%;padding:14px;font-weight:bold}
 </main><footer>© MexaStarted</footer>
 <script>var TYPES=[{"n": "穏やかヒーラータイプ", "v": "価値観：穏やかさと誠実さを大切にする傾向", "a": "雰囲気：一緒にいるとほっとする、柔らかな空気感の人かもしれません。", "d": "出会い方：共通の趣味や落ち着いた場所での出会いが多い傾向です。"}, {"n": "情熱チャレンジャータイプ", "v": "価値観：挑戦と成長を楽しむ傾向", "a": "雰囲気：明るく行動的で、一緒にいると背中を押してくれるタイプかもしれません。", "d": "出会い方：イベントや新しい挑戦の場で縁が生まれやすい傾向です。"}, {"n": "知性派クリエイタータイプ", "v": "価値観：知的好奇心と独自の世界観を大切にする傾向", "a": "雰囲気：会話が尽きない、刺激的なタイプかもしれません。", "d": "出会い方：本やアート、学びの場での出会いが多い傾向です。"}, {"n": "包容力リーダータイプ", "v": "価値観：頼りがいと面倒見の良さを大切にする傾向", "a": "雰囲気：落ち着いていて、安心感のあるタイプかもしれません。", "d": "出会い方：仕事や活動の場で、自然と目立つ存在と出会う傾向です。"}, {"n": "自由な冒険家タイプ", "v": "価値観：自由と新しい経験を大切にする傾向", "a": "雰囲気：風のように軽やかで、一緒に旅をしたくなるタイプかもしれません。", "d": "出会い方：旅行先や屋外のアクティビティで縁が生まれやすい傾向です。"}, {"n": "共感カウンセラータイプ", "v": "価値観：人の気持ちに寄り添うことを大切にする傾向", "a": "雰囲気：話をじっくり聞いてくれる、温かなタイプかもしれません。", "d": "出会い方：相談や助け合いをきっかけに距離が縮まる傾向です。"}, {"n": "堅実パートナータイプ", "v": "価値観：安定と将来設計を大切にする傾向", "a": "雰囲気：真面目で誠実、長く付き合えるタイプかもしれません。", "d": "出会い方：紹介や身近なコミュニティで縁が深まる傾向です。"}, {"n": "ムードメーカータイプ", "v": "価値観：笑いと楽しさを大切にする傾向", "a": "雰囲気：一緒にいると自然と笑顔になれるタイプかもしれません。", "d": "出会い方：飲み会や集まりの場で、ひときわ明るい人と出会う傾向です。"}];var sel={};
 document.querySelectorAll('.ans').forEach(function(b){b.addEventListener('click',function(){sel[b.dataset.q]=parseInt(b.dataset.o);document.querySelectorAll('.ans[data-q="'+b.dataset.q+'"]').forEach(function(x){x.style.background='';x.style.color=''});b.style.background='#7b1fa2';b.style.color='#fff'})});
-function diagnose(){if(Object.keys(sel).length<8){document.getElementById('warn').textContent='全ての質問に答えてから診断してください（あと '+(8-Object.keys(sel).length)+' 問です）。';return}document.getElementById('warn').textContent='';var score=[0,0,0,0,0,0,0,0];for(var q=0;q<8;q++){var o=sel[q];score[(q+o*2)%8]++;score[(o+q*3+1)%8]++}var best=0;for(var i=1;i<8;i++)if(score[i]>score[best])best=i;var d=TYPES[best];var r=document.getElementById('r');r.innerHTML='<h3>💞 '+d.n+'</h3><p>'+d.v+'があるようです。</p><p>🌸 雰囲気：'+d.a+'</p><p>📍 出会い方：'+d.d+'</p><p>これはあくまで傾向です。実際の出会いは、あなたの一歩から生まれます。</p>';r.classList.add('show')}</script><script>(function(){var pool=[["renai-seikaku-shindan", "恋愛性格診断"], ["renai-start-shindan", "恋の始め方診断"], ["renai-taido-shindan", "恋愛態度診断"], ["renai-timing-shindan", "恋愛タイミング診断"], ["renai-weather-shindan", "恋の天気予報診断"], ["renai-yokkyu-shindan", "恋愛欲求レベル診断"], ["suki-signal-shindan", "好きサイン感度診断"], ["suki-type-shindan", "好きな人のタイプ診断"], ["gakuhi-meyasu", "教育費シミュレーション"], ["sentaku-meyasu", "洗濯物の量と洗剤の目安計算"], ["shohi-calorie", "運動の消費カロリー計算"], ["taiju-kanri", "ダイエット期間計算"], ["yosan-haibun", "家計の予算配分チェック"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+203)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("r");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>
+function diagnose(){if(Object.keys(sel).length<8){document.getElementById('warn').textContent='全ての質問に答えてから診断してください（あと '+(8-Object.keys(sel).length)+' 問です）。';return}document.getElementById('warn').textContent='';var score=[0,0,0,0,0,0,0,0];for(var q=0;q<8;q++){var o=sel[q];score[(q+o*2)%8]++;score[(o+q*3+1)%8]++}var best=0;for(var i=1;i<8;i++)if(score[i]>score[best])best=i;var d=TYPES[best];var r=document.getElementById('r');r.innerHTML='<h3>💞 '+d.n+'</h3><p>'+d.v+'があるようです。</p><p>🌸 雰囲気：'+d.a+'</p><p>📍 出会い方：'+d.d+'</p><p>これはあくまで傾向です。実際の出会いは、あなたの一歩から生まれます。</p>';r.classList.add('show')}</script><script>(function(){var pool=[["renai-seikaku-shindan", "恋愛性格診断"], ["renai-start-shindan", "恋の始め方診断"], ["renai-taido-shindan", "恋愛態度診断"], ["renai-timing-shindan", "恋愛タイミング診断"], ["renai-weather-shindan", "恋の天気予報診断"], ["renai-yokkyu-shindan", "恋愛欲求レベル診断"], ["suki-signal-shindan", "好きサイン感度診断"], ["suki-type-shindan", "好きな人のタイプ診断"], ["gakuhi-meyasu", "教育費シミュレーション"], ["sentaku-meyasu", "洗濯物の量と洗剤の目安計算"], ["shohi-calorie", "運動の消費カロリー計算"], ["taiju-kanri", "ダイエット期間計算"], ["yosan-haibun", "家計の予算配分チェック"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+203)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("r");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='soulmate-shindan';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

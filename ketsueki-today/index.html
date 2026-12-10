@@ -19,4 +19,57 @@
 </ul></nav></section>
 <p><small>※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。血液型については、性格の傾向を楽しむものとして作られています。血液型で人を決めつけるものではありません。</small></p>
 </main><footer>© MexaStarted</footer>
-<script>const F=["小さな幸運が重なりそうな一日。丁寧な挨拶が良い流れを呼びそうです。","落ち着いて進めると実力を発揮しやすい一日。焦らず一歩ずつどうぞ。","新しい発見がありそうな一日。気になる情報をチェックしてみましょう。","人との会話からヒントが得られそうな一日。聞き役に回るのもおすすめです。","気分転換が鍵になる一日。好きな飲み物でほっと一息つきましょう。"];const A=["机の上を5分だけ片づける","友人に感謝のメッセージを送る","いつもと違う道を少し歩く","好きな曲を1曲ゆっくり聴く","深呼吸して温かい飲み物を飲む","読みかけの本を1ページ開く"];function showResult(){const k=document.getElementById('b').value;const t=new Date();const seed=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate()+k.charCodeAt(0)*7;const r=document.getElementById('result');r.style.display='block';r.innerHTML='<h2>'+k+'の今日の運勢</h2><p>'+F[seed%F.length]+'</p><p><strong>ラッキーアクション：</strong>'+A[(seed*3)%A.length]+'</p><p>総合運の目安：'+'★'.repeat(3+seed%3)+'☆'.repeat(2-seed%3)+'</p>';r.scrollIntoView({behavior:'smooth'})}</script><script>(function(){var pool=[["ketsueki-personality", "血液型性格占い"], ["seiza-element", "星座エレメント占い"], ["seiza-item", "星座ラッキーアイテム占い"], ["seiza-ketsueki-mix", "星座×血液型占い"], ["seiza-love-today", "今日の恋愛星座占い"], ["seiza-lucky-color", "星座ラッキーカラー占い"], ["seiza-monthly", "今月の星座占い"], ["seiza-personality", "星座性格占い"], ["nenrei-keisan", "年齢計算"], ["ninshin-shusu", "妊娠週数・出産予定日計算"], ["nissu-sabun", "日数計算"], ["pet-nenrei", "ペット年齢換算"], ["suimin-cycle", "睡眠サイクル計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+996)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>
+<script>const F=["小さな幸運が重なりそうな一日。丁寧な挨拶が良い流れを呼びそうです。","落ち着いて進めると実力を発揮しやすい一日。焦らず一歩ずつどうぞ。","新しい発見がありそうな一日。気になる情報をチェックしてみましょう。","人との会話からヒントが得られそうな一日。聞き役に回るのもおすすめです。","気分転換が鍵になる一日。好きな飲み物でほっと一息つきましょう。"];const A=["机の上を5分だけ片づける","友人に感謝のメッセージを送る","いつもと違う道を少し歩く","好きな曲を1曲ゆっくり聴く","深呼吸して温かい飲み物を飲む","読みかけの本を1ページ開く"];function showResult(){const k=document.getElementById('b').value;const t=new Date();const seed=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate()+k.charCodeAt(0)*7;const r=document.getElementById('result');r.style.display='block';r.innerHTML='<h2>'+k+'の今日の運勢</h2><p>'+F[seed%F.length]+'</p><p><strong>ラッキーアクション：</strong>'+A[(seed*3)%A.length]+'</p><p>総合運の目安：'+'★'.repeat(3+seed%3)+'☆'.repeat(2-seed%3)+'</p>';r.scrollIntoView({behavior:'smooth'})}</script><script>(function(){var pool=[["ketsueki-personality", "血液型性格占い"], ["seiza-element", "星座エレメント占い"], ["seiza-item", "星座ラッキーアイテム占い"], ["seiza-ketsueki-mix", "星座×血液型占い"], ["seiza-love-today", "今日の恋愛星座占い"], ["seiza-lucky-color", "星座ラッキーカラー占い"], ["seiza-monthly", "今月の星座占い"], ["seiza-personality", "星座性格占い"], ["nenrei-keisan", "年齢計算"], ["ninshin-shusu", "妊娠週数・出産予定日計算"], ["nissu-sabun", "日数計算"], ["pet-nenrei", "ペット年齢換算"], ["suimin-cycle", "睡眠サイクル計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+996)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='ketsueki-today';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

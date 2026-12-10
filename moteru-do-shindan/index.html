@@ -9,4 +9,57 @@
 <section class="card" id="quiz"><p id="prog"></p><h2 id="qtext"></h2><div id="opts"></div></section>
 <section class="card" id="result" style="display:none"></section><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../date-plan-shindan/">理想のデート診断</a></li><li><a href="../dokidoki-shindan/">ドキドキ感度診断</a></li><li><a href="../ikinari-love-shindan/">一目惚れ体質診断</a></li></ul></section>
 <section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../koi-aji-shindan/">恋の味診断</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="card"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../sos/">SOS緊急支援アプリ</a></li><li><a href="../resuba-s3/">レスバ Season 3</a></li><li><a href="../renai-taido-shindan/">恋愛態度診断</a></li><li><a href="../suki-type-shindan/">好きな人のタイプ診断</a></li><li><a href="../renai-yokkyu-shindan/">恋愛欲求レベル診断</a></li><li><a href="../ikinari-love-shindan/">一目惚れ体質診断</a></li></ul></section>
-</main><footer>© MexaStarted</footer><script>const Q=[["初対面の人とは？", [["自分から笑顔で話しかける", 0], ["相手の話をよく聞く", 1], ["服装や髪型には気を配る", 2]]], ["友達からの印象は？", [["意外な一面があると言われる", 3], ["明るいと言われる", 0], ["まだ自分の魅力が分からない", 4]]], ["会話で意識することは？", [["相手の話に大きくうなずく", 1], ["清潔感のある見た目で臨む", 2], ["普段見せない趣味の話をする", 3]]], ["身だしなみは？", [["鏡でチェックして出かける", 2], ["笑顔の練習をしたことがある", 0], ["あまり気にしない", 4]]], ["グループでの立ち位置は？", [["場を盛り上げる中心", 0], ["相談役になることが多い", 1], ["静かだが頼れる場面がある", 3]]], ["褒められたときは？", [["素直に笑顔でお礼を言う", 0], ["相手を褒め返す", 1], ["照れて話題を変える", 3]]], ["休日の過ごし方は？", [["外に出て人に会う", 0], ["カフェでゆっくり話すのが好き", 1], ["身の回りを整える日にする", 2]]], ["自分の強みだと思うのは？", [["意外性のある趣味", 3], ["聞き上手なところ", 1], ["まだ見つけていない", 4]]], ["写真を撮るときは？", [["とびきりの笑顔", 0], ["自然な表情を心がける", 2], ["変顔で場を和ませる", 3]]], ["モテるためにしたいことは？", [["まず笑顔を増やす", 0], ["話し方を磨く", 1], ["自分磨きから始める", 4]]]],T=[["笑顔モテ 😄", "明るい笑顔とリアクションが武器のタイプ。初対面でも距離を縮めるのが上手です。", "笑顔に加えて名前を呼ぶと印象がさらに残ります。"], ["聞き上手モテ 👂", "相手の話を引き出す力が高いタイプ。安心感が恋愛の入り口になります。", "自分の話も少し開くと対等な距離感になります。"], ["清潔感モテ 🫧", "身だしなみや所作の丁寧さが光るタイプ。好印象が積み重なる堅実なモテ方です。", "香りや姿勢など細部を磨くとさらに伸びます。"], ["ギャップモテ 🎭", "普段と違う一面を見せたときに刺さるタイプ。意外性がドキドキを生みます。", "ギャップは時々が効果的。見せどころを選んでみて。"], ["これからモテ 🌱", "魅力の原石タイプ。まだ自分の強みの見せ方を知らないだけかもしれません。", "まずは笑顔と清潔感、この2つから始めてみましょう。"]];let cur=0;let votes=new Array(T.length).fill(0);function show(){let ti=votes.indexOf(Math.max(...votes));const t=T[ti];document.getElementById('quiz').style.display='none';const r=document.getElementById('result');r.style.display='block';r.innerHTML='<h2>'+t[0]+'</h2><p>'+t[1]+'</p><p><strong>ひとこと：</strong>'+t[2]+'</p><button onclick="location.reload()">もう一度診断する</button>';}function render(){if(cur>=Q.length){show();return;}const q=Q[cur];document.getElementById('prog').textContent=(cur+1)+' / '+Q.length+'問目';document.getElementById('qtext').textContent=q[0];document.getElementById('opts').innerHTML=q[1].map(o=>'<button class="opt" onclick="ans('+o[1]+')">'+o[0]+'</button>').join('');}function ans(t){votes[t]++;cur++;render();}render();</script><script>(function(){var pool=[["koi-aji-shindan", "恋の味診断"], ["koibito-muki-shindan", "恋人向き度診断"], ["kokuhaku-style-shindan", "告白スタイル診断"], ["love-type-shindan", "恋愛タイプ診断"], ["renai-animal-shindan", "恋愛動物診断"], ["renai-brake-shindan", "恋愛ブレーキ診断"], ["renai-color-shindan", "恋愛カラー診断"], ["renai-izon-shindan", "恋愛依存度チェック"], ["shohi-calorie", "運動の消費カロリー計算"], ["taiju-kanri", "ダイエット期間計算"], ["yosan-haibun", "家計の予算配分チェック"], ["gakuhi-meyasu", "教育費シミュレーション"], ["sentaku-meyasu", "洗濯物の量と洗剤の目安計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+704)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>
+</main><footer>© MexaStarted</footer><script>const Q=[["初対面の人とは？", [["自分から笑顔で話しかける", 0], ["相手の話をよく聞く", 1], ["服装や髪型には気を配る", 2]]], ["友達からの印象は？", [["意外な一面があると言われる", 3], ["明るいと言われる", 0], ["まだ自分の魅力が分からない", 4]]], ["会話で意識することは？", [["相手の話に大きくうなずく", 1], ["清潔感のある見た目で臨む", 2], ["普段見せない趣味の話をする", 3]]], ["身だしなみは？", [["鏡でチェックして出かける", 2], ["笑顔の練習をしたことがある", 0], ["あまり気にしない", 4]]], ["グループでの立ち位置は？", [["場を盛り上げる中心", 0], ["相談役になることが多い", 1], ["静かだが頼れる場面がある", 3]]], ["褒められたときは？", [["素直に笑顔でお礼を言う", 0], ["相手を褒め返す", 1], ["照れて話題を変える", 3]]], ["休日の過ごし方は？", [["外に出て人に会う", 0], ["カフェでゆっくり話すのが好き", 1], ["身の回りを整える日にする", 2]]], ["自分の強みだと思うのは？", [["意外性のある趣味", 3], ["聞き上手なところ", 1], ["まだ見つけていない", 4]]], ["写真を撮るときは？", [["とびきりの笑顔", 0], ["自然な表情を心がける", 2], ["変顔で場を和ませる", 3]]], ["モテるためにしたいことは？", [["まず笑顔を増やす", 0], ["話し方を磨く", 1], ["自分磨きから始める", 4]]]],T=[["笑顔モテ 😄", "明るい笑顔とリアクションが武器のタイプ。初対面でも距離を縮めるのが上手です。", "笑顔に加えて名前を呼ぶと印象がさらに残ります。"], ["聞き上手モテ 👂", "相手の話を引き出す力が高いタイプ。安心感が恋愛の入り口になります。", "自分の話も少し開くと対等な距離感になります。"], ["清潔感モテ 🫧", "身だしなみや所作の丁寧さが光るタイプ。好印象が積み重なる堅実なモテ方です。", "香りや姿勢など細部を磨くとさらに伸びます。"], ["ギャップモテ 🎭", "普段と違う一面を見せたときに刺さるタイプ。意外性がドキドキを生みます。", "ギャップは時々が効果的。見せどころを選んでみて。"], ["これからモテ 🌱", "魅力の原石タイプ。まだ自分の強みの見せ方を知らないだけかもしれません。", "まずは笑顔と清潔感、この2つから始めてみましょう。"]];let cur=0;let votes=new Array(T.length).fill(0);function show(){let ti=votes.indexOf(Math.max(...votes));const t=T[ti];document.getElementById('quiz').style.display='none';const r=document.getElementById('result');r.style.display='block';r.innerHTML='<h2>'+t[0]+'</h2><p>'+t[1]+'</p><p><strong>ひとこと：</strong>'+t[2]+'</p><button onclick="location.reload()">もう一度診断する</button>';}function render(){if(cur>=Q.length){show();return;}const q=Q[cur];document.getElementById('prog').textContent=(cur+1)+' / '+Q.length+'問目';document.getElementById('qtext').textContent=q[0];document.getElementById('opts').innerHTML=q[1].map(o=>'<button class="opt" onclick="ans('+o[1]+')">'+o[0]+'</button>').join('');}function ans(t){votes[t]++;cur++;render();}render();</script><script>(function(){var pool=[["koi-aji-shindan", "恋の味診断"], ["koibito-muki-shindan", "恋人向き度診断"], ["kokuhaku-style-shindan", "告白スタイル診断"], ["love-type-shindan", "恋愛タイプ診断"], ["renai-animal-shindan", "恋愛動物診断"], ["renai-brake-shindan", "恋愛ブレーキ診断"], ["renai-color-shindan", "恋愛カラー診断"], ["renai-izon-shindan", "恋愛依存度チェック"], ["shohi-calorie", "運動の消費カロリー計算"], ["taiju-kanri", "ダイエット期間計算"], ["yosan-haibun", "家計の予算配分チェック"], ["gakuhi-meyasu", "教育費シミュレーション"], ["sentaku-meyasu", "洗濯物の量と洗剤の目安計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+704)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='moteru-do-shindan';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

@@ -29,4 +29,57 @@ button.main{display:block;width:100%;padding:14px;font-weight:bold}
 <section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../yume-uranai-place/">夢占い（場所編）</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="reco"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../sos/">SOS緊急支援アプリ</a></li><li><a href="../resuba-s3/">レスバ Season 3</a></li><li><a href="../hana-uranai/">花占い</a></li><li><a href="../coin-uranai/">コイン占い</a></li><li><a href="../dice-uranai/">サイコロ占い</a></li><li><a href="../janken-uranai/">じゃんけん占い</a></li><li><a href="../soulmate-shindan/">ソウルメイト診断</a></li></ul></section>
 <p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
 </main><footer>© MexaStarted</footer>
-<script>var D=[{"n": "大吉", "m": "最高の笑顔で過ごせそうな一日。", "love": "思い切った誘いが良い返事につながるかも。", "one": "笑顔は最強のお守り。"}, {"n": "中吉", "m": "良い流れが続いています。丁寧な行動が吉。", "love": "丁寧なメッセージが相手の心に響きそうです。", "one": "丁寧さは信頼の近道。"}, {"n": "小吉", "m": "小さな幸運があちこちに隠れています。", "love": "何気ない優しさが恋の種になります。", "one": "小さな幸せを数えてみよう。"}, {"n": "吉", "m": "穏やかで安定した一日になりそうです。", "love": "穏やかな会話が距離を縮めてくれます。", "one": "穏やかさは強さ。"}, {"n": "末吉", "m": "後半にかけて運気が上向くタイプの日。", "love": "夕方以降の連絡が良い流れを作りそうです。", "one": "焦らず、夕方に期待。"}, {"n": "中吉", "m": "人との協力がうまくいく一日です。", "love": "共通の知人を介した縁に注目です。", "one": "協力は幸運の鍵。"}, {"n": "小吉", "m": "身近なところに喜びが見つかりそうです。", "love": "身近な人の新しい一面に気づけるかも。", "one": "足元に幸せあり。"}, {"n": "吉", "m": "コツコツ努力が認められる日です。", "love": "真面目な姿勢が好印象を与えそうです。", "one": "努力は裏切らない。"}, {"n": "末吉", "m": "ゆっくり進むことで見える景色があります。", "love": "急がず、相手のペースに合わせてみて。", "one": "ゆっくりでも前進。"}, {"n": "平", "m": "平穏な一日。心を整えるのに最適です。", "love": "自分の気持ちと向き合う時間が、次の一歩をくれます。", "one": "平穏も立派な幸運。"}];function seed(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}function pick(a){var x=seed();x=(x*9301+49297)%233280;return a[Math.floor(x/233280*a.length)]}function show(){var d=pick(D);var r=document.getElementById('r');r.innerHTML='<h3 style="text-align:center;font-size:1.6rem">'+d.n+'</h3><p>'+d.m+'</p><p>💗 恋愛：'+d.love+'</p><p>✍️ 一言：'+d.one+'</p>';r.classList.add('show')}</script><script>(function(){var pool=[["yume-uranai-place", "夢占い（場所編）"], ["coin-uranai", "コイン占い"], ["dice-uranai", "サイコロ占い"], ["hana-uranai", "花占い"], ["janken-uranai", "じゃんけん占い"], ["koi-un-today", "今日の恋愛運"], ["kyou-no-unsei", "今日の運勢占い"], ["lucky-color-today", "今日のラッキーカラー"], ["kijitsu-keisan", "期日計算"], ["kinenbi-countdown", "記念日カウントダウン"], ["kinmu-jikan", "勤務時間計算"], ["nenrei-keisan", "年齢計算"], ["ninshin-shusu", "妊娠週数・出産予定日計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+975)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("r");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>
+<script>var D=[{"n": "大吉", "m": "最高の笑顔で過ごせそうな一日。", "love": "思い切った誘いが良い返事につながるかも。", "one": "笑顔は最強のお守り。"}, {"n": "中吉", "m": "良い流れが続いています。丁寧な行動が吉。", "love": "丁寧なメッセージが相手の心に響きそうです。", "one": "丁寧さは信頼の近道。"}, {"n": "小吉", "m": "小さな幸運があちこちに隠れています。", "love": "何気ない優しさが恋の種になります。", "one": "小さな幸せを数えてみよう。"}, {"n": "吉", "m": "穏やかで安定した一日になりそうです。", "love": "穏やかな会話が距離を縮めてくれます。", "one": "穏やかさは強さ。"}, {"n": "末吉", "m": "後半にかけて運気が上向くタイプの日。", "love": "夕方以降の連絡が良い流れを作りそうです。", "one": "焦らず、夕方に期待。"}, {"n": "中吉", "m": "人との協力がうまくいく一日です。", "love": "共通の知人を介した縁に注目です。", "one": "協力は幸運の鍵。"}, {"n": "小吉", "m": "身近なところに喜びが見つかりそうです。", "love": "身近な人の新しい一面に気づけるかも。", "one": "足元に幸せあり。"}, {"n": "吉", "m": "コツコツ努力が認められる日です。", "love": "真面目な姿勢が好印象を与えそうです。", "one": "努力は裏切らない。"}, {"n": "末吉", "m": "ゆっくり進むことで見える景色があります。", "love": "急がず、相手のペースに合わせてみて。", "one": "ゆっくりでも前進。"}, {"n": "平", "m": "平穏な一日。心を整えるのに最適です。", "love": "自分の気持ちと向き合う時間が、次の一歩をくれます。", "one": "平穏も立派な幸運。"}];function seed(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}function pick(a){var x=seed();x=(x*9301+49297)%233280;return a[Math.floor(x/233280*a.length)]}function show(){var d=pick(D);var r=document.getElementById('r');r.innerHTML='<h3 style="text-align:center;font-size:1.6rem">'+d.n+'</h3><p>'+d.m+'</p><p>💗 恋愛：'+d.love+'</p><p>✍️ 一言：'+d.one+'</p>';r.classList.add('show')}</script><script>(function(){var pool=[["yume-uranai-place", "夢占い（場所編）"], ["coin-uranai", "コイン占い"], ["dice-uranai", "サイコロ占い"], ["hana-uranai", "花占い"], ["janken-uranai", "じゃんけん占い"], ["koi-un-today", "今日の恋愛運"], ["kyou-no-unsei", "今日の運勢占い"], ["lucky-color-today", "今日のラッキーカラー"], ["kijitsu-keisan", "期日計算"], ["kinenbi-countdown", "記念日カウントダウン"], ["kinmu-jikan", "勤務時間計算"], ["nenrei-keisan", "年齢計算"], ["ninshin-shusu", "妊娠週数・出産予定日計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+975)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("r");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='omikuji-today';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

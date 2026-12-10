@@ -19,4 +19,57 @@
 </ul></nav></section>
 <p><small>※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</small></p>
 </main><footer>© MexaStarted</footer>
-<script>const SE={"春": "新しい始まりの季節に生まれたあなたは、物事のスタートで力を発揮しやすいと言われることがあります。恋でも、初対面の明るさが印象に残りやすい傾向が楽しめます。", "夏": "太陽の季節に生まれたあなたは、エネルギッシュで場を明るくする力があると言われることがあります。恋でも、楽しいイベントがきっかけになりやすい傾向が楽しめます。", "秋": "実りの季節に生まれたあなたは、落ち着いて物事を深めるのが得意と言われることがあります。恋でも、じっくり会話を重ねることで距離が縮まりやすい傾向が楽しめます。", "冬": "静けさの季節に生まれたあなたは、芯の強さと忍耐力があると言われることがあります。恋でも、誠実な態度が長い信頼につながりやすい傾向が楽しめます。"},SD=["行動力", "安定感", "好奇心", "優しさ", "表現力", "丁寧さ", "調和感覚", "集中力", "冒険心", "責任感", "独創性", "感受性"];function showResult(){const si=document.getElementById('s').selectedIndex,t=document.getElementById('t').value,r=document.getElementById('result');r.style.display='block';r.innerHTML='<h2>'+document.getElementById('s').value+' × '+t+'生まれ</h2><p>'+SE[t]+'</p><p>あなたの星座が持つ「'+SD[si]+'」と季節の雰囲気が合わさると、自分らしい魅力として周囲に伝わりやすくなるかもしれません。無理に背伸びせず、自然体でいることがヒントになりそうです。</p>';r.scrollIntoView({behavior:'smooth'})}</script><script>(function(){var pool=[["seiza-today", "今日の星座占い"], ["ketsueki-date", "血液型デート占い"], ["ketsueki-love", "血液型恋愛占い"], ["ketsueki-personality", "血液型性格占い"], ["ketsueki-today", "今日の血液型占い"], ["seiza-element", "星座エレメント占い"], ["seiza-item", "星座ラッキーアイテム占い"], ["seiza-ketsueki-mix", "星座×血液型占い"], ["nissu-sabun", "日数計算"], ["pet-nenrei", "ペット年齢換算"], ["suimin-cycle", "睡眠サイクル計算"], ["wareki-henkan", "和暦・西暦変換"], ["youbi-keisan", "曜日計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+51)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>
+<script>const SE={"春": "新しい始まりの季節に生まれたあなたは、物事のスタートで力を発揮しやすいと言われることがあります。恋でも、初対面の明るさが印象に残りやすい傾向が楽しめます。", "夏": "太陽の季節に生まれたあなたは、エネルギッシュで場を明るくする力があると言われることがあります。恋でも、楽しいイベントがきっかけになりやすい傾向が楽しめます。", "秋": "実りの季節に生まれたあなたは、落ち着いて物事を深めるのが得意と言われることがあります。恋でも、じっくり会話を重ねることで距離が縮まりやすい傾向が楽しめます。", "冬": "静けさの季節に生まれたあなたは、芯の強さと忍耐力があると言われることがあります。恋でも、誠実な態度が長い信頼につながりやすい傾向が楽しめます。"},SD=["行動力", "安定感", "好奇心", "優しさ", "表現力", "丁寧さ", "調和感覚", "集中力", "冒険心", "責任感", "独創性", "感受性"];function showResult(){const si=document.getElementById('s').selectedIndex,t=document.getElementById('t').value,r=document.getElementById('result');r.style.display='block';r.innerHTML='<h2>'+document.getElementById('s').value+' × '+t+'生まれ</h2><p>'+SE[t]+'</p><p>あなたの星座が持つ「'+SD[si]+'」と季節の雰囲気が合わさると、自分らしい魅力として周囲に伝わりやすくなるかもしれません。無理に背伸びせず、自然体でいることがヒントになりそうです。</p>';r.scrollIntoView({behavior:'smooth'})}</script><script>(function(){var pool=[["seiza-today", "今日の星座占い"], ["ketsueki-date", "血液型デート占い"], ["ketsueki-love", "血液型恋愛占い"], ["ketsueki-personality", "血液型性格占い"], ["ketsueki-today", "今日の血液型占い"], ["seiza-element", "星座エレメント占い"], ["seiza-item", "星座ラッキーアイテム占い"], ["seiza-ketsueki-mix", "星座×血液型占い"], ["nissu-sabun", "日数計算"], ["pet-nenrei", "ペット年齢換算"], ["suimin-cycle", "睡眠サイクル計算"], ["wareki-henkan", "和暦・西暦変換"], ["youbi-keisan", "曜日計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+51)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='seiza-season-born';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

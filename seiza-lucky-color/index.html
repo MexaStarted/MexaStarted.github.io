@@ -14,4 +14,57 @@
 <li><a href="../playing-card-uranai/">トランプ占い</a></li>
 <li><a href="../angel-card-uranai/">エンジェルカード占い</a></li>
 <li><a href="../oracle-flower-card/">花オラクルカード</a></li>
-<li><a href="../oracle-moon-card/">月オラクルカード</a></li></ul></nav></main><footer>© MexaStarted</footer><script>const D=[["牡羊座", "3/21-4/19", "情熱レッド", "赤いリップや小物で元気をプラス。"], ["牡牛座", "4/20-5/20", "アースベージュ", "ベージュの服で柔らかい印象に。"], ["双子座", "5/21-6/21", "スカイブルー", "青い小物で爽やかさを演出。"], ["蟹座", "6/22-7/22", "パールホワイト", "白い小物で清潔感を大切に。"], ["獅子座", "7/23-8/22", "シャンパンゴールド", "金色のアクセサリーで華やかさを。"], ["乙女座", "8/23-9/22", "ミントグリーン", "緑を取り入れて落ち着いた雰囲気に。"], ["天秤座", "9/23-10/23", "ローズピンク", "ピンクで優しい印象を演出。"], ["蠍座", "10/24-11/22", "ボルドー", "深い赤で大人っぽい魅力を。"], ["射手座", "11/23-12/21", "ターコイズ", "青緑の小物で自由な雰囲気に。"], ["山羊座", "12/22-1/19", "チャコールグレー", "グレーの服で凛とした印象に。"], ["水瓶座", "1/20-2/18", "エレクトリックブルー", "鮮やかな青で個性を表現。"], ["魚座", "2/19-3/20", "ラベンダー", "紫の小物で穏やかな神秘さを。"]];function show(){const v=+document.getElementById('sign').value;const d=new Date();const seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()+v*37;const r=(seed*9301+49297)%233280/233280;const star=3+Math.floor(r*3);const row=D[v];let html='<div class=flip><h2>'+row[0]+'（'+row[1]+'）</h2>';if('color'=='today'){html+='<p>🌟 今日のテーマ：'+row[2]+'</p><p>💗 恋愛運：'+row[3]+'（目安 ★'+'★'.repeat(star)+'☆'.repeat(5-star)+'）</p><p>🍀 ラッキーアイテム：'+row[4]+'</p>'}else if('color'=='love'){html+='<p>💗 今日の恋愛運：'+'★'.repeat(star)+'☆'.repeat(5-star)+'</p><p>'+row[2]+'</p>'}else if('color'=='monthly'){html+='<p>💗 今月の恋愛テーマ：'+row[2]+'</p><p>📅 ラッキーデー：今月'+((seed%27)+1)+'日頃が目安です</p><p>'+row[3]+'</p>'}else if('color'=='color'){html+='<p>🎨 ラッキーカラー：'+row[2]+'</p><p>取り入れ方：'+row[3]+'</p>'}else{html+='<p><strong>性格：</strong>'+row[2]+'</p><p><strong>恋愛傾向：</strong>'+row[3]+'</p>'}html+='</div>';document.getElementById('result').innerHTML=html}</script><script>(function(){var pool=[["ketsueki-today", "今日の血液型占い"], ["seiza-element", "星座エレメント占い"], ["seiza-item", "星座ラッキーアイテム占い"], ["seiza-ketsueki-mix", "星座×血液型占い"], ["seiza-love-today", "今日の恋愛星座占い"], ["seiza-monthly", "今月の星座占い"], ["seiza-personality", "星座性格占い"], ["seiza-planet", "守護惑星占い"], ["kinenbi-countdown", "記念日カウントダウン"], ["kinmu-jikan", "勤務時間計算"], ["nenrei-keisan", "年齢計算"], ["ninshin-shusu", "妊娠週数・出産予定日計算"], ["nissu-sabun", "日数計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+76)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>
+<li><a href="../oracle-moon-card/">月オラクルカード</a></li></ul></nav></main><footer>© MexaStarted</footer><script>const D=[["牡羊座", "3/21-4/19", "情熱レッド", "赤いリップや小物で元気をプラス。"], ["牡牛座", "4/20-5/20", "アースベージュ", "ベージュの服で柔らかい印象に。"], ["双子座", "5/21-6/21", "スカイブルー", "青い小物で爽やかさを演出。"], ["蟹座", "6/22-7/22", "パールホワイト", "白い小物で清潔感を大切に。"], ["獅子座", "7/23-8/22", "シャンパンゴールド", "金色のアクセサリーで華やかさを。"], ["乙女座", "8/23-9/22", "ミントグリーン", "緑を取り入れて落ち着いた雰囲気に。"], ["天秤座", "9/23-10/23", "ローズピンク", "ピンクで優しい印象を演出。"], ["蠍座", "10/24-11/22", "ボルドー", "深い赤で大人っぽい魅力を。"], ["射手座", "11/23-12/21", "ターコイズ", "青緑の小物で自由な雰囲気に。"], ["山羊座", "12/22-1/19", "チャコールグレー", "グレーの服で凛とした印象に。"], ["水瓶座", "1/20-2/18", "エレクトリックブルー", "鮮やかな青で個性を表現。"], ["魚座", "2/19-3/20", "ラベンダー", "紫の小物で穏やかな神秘さを。"]];function show(){const v=+document.getElementById('sign').value;const d=new Date();const seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()+v*37;const r=(seed*9301+49297)%233280/233280;const star=3+Math.floor(r*3);const row=D[v];let html='<div class=flip><h2>'+row[0]+'（'+row[1]+'）</h2>';if('color'=='today'){html+='<p>🌟 今日のテーマ：'+row[2]+'</p><p>💗 恋愛運：'+row[3]+'（目安 ★'+'★'.repeat(star)+'☆'.repeat(5-star)+'）</p><p>🍀 ラッキーアイテム：'+row[4]+'</p>'}else if('color'=='love'){html+='<p>💗 今日の恋愛運：'+'★'.repeat(star)+'☆'.repeat(5-star)+'</p><p>'+row[2]+'</p>'}else if('color'=='monthly'){html+='<p>💗 今月の恋愛テーマ：'+row[2]+'</p><p>📅 ラッキーデー：今月'+((seed%27)+1)+'日頃が目安です</p><p>'+row[3]+'</p>'}else if('color'=='color'){html+='<p>🎨 ラッキーカラー：'+row[2]+'</p><p>取り入れ方：'+row[3]+'</p>'}else{html+='<p><strong>性格：</strong>'+row[2]+'</p><p><strong>恋愛傾向：</strong>'+row[3]+'</p>'}html+='</div>';document.getElementById('result').innerHTML=html}</script><script>(function(){var pool=[["ketsueki-today", "今日の血液型占い"], ["seiza-element", "星座エレメント占い"], ["seiza-item", "星座ラッキーアイテム占い"], ["seiza-ketsueki-mix", "星座×血液型占い"], ["seiza-love-today", "今日の恋愛星座占い"], ["seiza-monthly", "今月の星座占い"], ["seiza-personality", "星座性格占い"], ["seiza-planet", "守護惑星占い"], ["kinenbi-countdown", "記念日カウントダウン"], ["kinmu-jikan", "勤務時間計算"], ["nenrei-keisan", "年齢計算"], ["ninshin-shusu", "妊娠週数・出産予定日計算"], ["nissu-sabun", "日数計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+76)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='seiza-lucky-color';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

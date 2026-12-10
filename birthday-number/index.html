@@ -29,4 +29,57 @@ label{font-weight:700;display:block;margin-bottom:8px}input,select,button{width:
 <a href="../name-sound-uranai/">名前の響き占い</a></div></section>
 <p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。<br>※入力した内容はあなたのブラウザ内でのみ処理され、外部へ送信・保存されることは一切ありません。個人情報を集めるフォームはありません。</p>
 </main><footer>© MexaStarted</footer>
-<script>const D={"1": ["始まりの誕生数", "新しいことに挑戦するエネルギーを感じさせる日生まれです。恋愛では素直な気持ちが鍵。"], "2": ["調和の誕生数", "人とのバランスを大切にするタイプ。恋愛では穏やかな会話が魅力です。"], "3": ["楽しさの誕生数", "明るさが魅力。恋愛では笑顔の時間が関係を育てます。"], "4": ["安定の誕生数", "誠実で頼りがいがあります。恋愛ではじっくり信頼を築くタイプ。"], "5": ["好奇心の誕生数", "新しい体験が好き。恋愛でも一緒に楽しめる相手と輝きます。"], "6": ["愛情の誕生数", "身近な人を大切にする温かさがあります。恋愛では思いやりが伝わります。"], "7": ["思索の誕生数", "深く考える力があります。恋愛では価値観の共有が心地よいでしょう。"], "8": ["達成の誕生数", "目標に向かう力があります。恋愛では誠実な姿勢が魅力です。"], "9": ["共感の誕生数", "人の気持ちに寄り添えます。恋愛では応援し合える関係が向いています."]};function reduce(n){while(n>9){n=String(n).split('').reduce((a,c)=>a+ +c,0)}return n}function show(){const day=+document.getElementById('bd').value;const n=reduce(day);const r=D[n];const el=document.getElementById('result');el.style.display='block';el.innerHTML='<p>'+day+'日生まれ → 誕生数 '+n+'</p><h2>'+r[0]+'</h2><p>'+r[1]+'</p>';}document.getElementById('btn').addEventListener('click',show);</script><script>(function(){var pool=[["numerology-love", "数秘恋愛占い"], ["numerology-personality", "数秘性格占い"], ["numerology-today", "今日の数秘占い"], ["favorite-number-uranai", "好きな数字占い"], ["name-initial-uranai", "イニシャル占い"], ["name-love-uranai", "名前で見る恋愛傾向"], ["name-sound-uranai", "名前の響き占い"], ["name-uranai-kakusu", "名前占い（文字数タイプ）"], ["ransuu-gen", "乱数生成"], ["renban-gen", "連番生成ツール"], ["roma-suuji", "ローマ数字変換"], ["shinsuu-henkan", "進数変換"], ["sosuu-check", "素数判定"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+785)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>
+<script>const D={"1": ["始まりの誕生数", "新しいことに挑戦するエネルギーを感じさせる日生まれです。恋愛では素直な気持ちが鍵。"], "2": ["調和の誕生数", "人とのバランスを大切にするタイプ。恋愛では穏やかな会話が魅力です。"], "3": ["楽しさの誕生数", "明るさが魅力。恋愛では笑顔の時間が関係を育てます。"], "4": ["安定の誕生数", "誠実で頼りがいがあります。恋愛ではじっくり信頼を築くタイプ。"], "5": ["好奇心の誕生数", "新しい体験が好き。恋愛でも一緒に楽しめる相手と輝きます。"], "6": ["愛情の誕生数", "身近な人を大切にする温かさがあります。恋愛では思いやりが伝わります。"], "7": ["思索の誕生数", "深く考える力があります。恋愛では価値観の共有が心地よいでしょう。"], "8": ["達成の誕生数", "目標に向かう力があります。恋愛では誠実な姿勢が魅力です。"], "9": ["共感の誕生数", "人の気持ちに寄り添えます。恋愛では応援し合える関係が向いています."]};function reduce(n){while(n>9){n=String(n).split('').reduce((a,c)=>a+ +c,0)}return n}function show(){const day=+document.getElementById('bd').value;const n=reduce(day);const r=D[n];const el=document.getElementById('result');el.style.display='block';el.innerHTML='<p>'+day+'日生まれ → 誕生数 '+n+'</p><h2>'+r[0]+'</h2><p>'+r[1]+'</p>';}document.getElementById('btn').addEventListener('click',show);</script><script>(function(){var pool=[["numerology-love", "数秘恋愛占い"], ["numerology-personality", "数秘性格占い"], ["numerology-today", "今日の数秘占い"], ["favorite-number-uranai", "好きな数字占い"], ["name-initial-uranai", "イニシャル占い"], ["name-love-uranai", "名前で見る恋愛傾向"], ["name-sound-uranai", "名前の響き占い"], ["name-uranai-kakusu", "名前占い（文字数タイプ）"], ["ransuu-gen", "乱数生成"], ["renban-gen", "連番生成ツール"], ["roma-suuji", "ローマ数字変換"], ["shinsuu-henkan", "進数変換"], ["sosuu-check", "素数判定"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+785)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='birthday-number';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

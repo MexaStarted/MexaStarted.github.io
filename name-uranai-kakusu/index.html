@@ -29,4 +29,57 @@ label{font-weight:700;display:block;margin-bottom:8px}input,select,button{width:
 <a href="../birthday-number/">誕生数占い</a></div></section>
 <p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。<br>※入力した内容はあなたのブラウザ内でのみ処理され、外部へ送信・保存されることは一切ありません。個人情報を集めるフォームはありません。</p>
 </main><footer>© MexaStarted</footer>
-<script>const D=[["ほんわか癒し系", "短めの響きに温かさを感じる名前。親しみやすい雰囲気です。"], ["きらきら個性派", "印象に残りやすい名前。会話のきっかけになりそうです。"], ["しっかり信頼系", "落ち着いた印象で、誠実さが伝わりやすい名前です。"], ["ふんわり優しさ系", "柔らかい雰囲気が魅力。人を和ませる名前です。"], ["爽やかアクティブ系", "軽やかな印象で、元気なイメージにつながります。"], ["知的なクール系", "すっきりした印象で、知的な雰囲気を感じさせる名前です。"], ["親しみバランス系", "バランスの良い名前で、幅広い人に馴染みやすいでしょう。"], ["華やか存在感系", "存在感のある名前。第一印象に残りやすいタイプです。"], ["穏やかマイペース系", "自分のペースを大切にする穏やかな雰囲気の名前です."]];document.getElementById('btn').onclick=()=>{const v=document.getElementById('nm').value.trim();if(!v){alert('名前を入力してください');return}let h=0;for(const c of v)h+=c.codePointAt(0);const idx=(h+v.length*7)%9;const r=D[idx];const el=document.getElementById('result');el.style.display='block';el.innerHTML='<p>文字数：'+v.length+'文字</p><h2>'+r[0]+'</h2><p>'+r[1]+'</p><p>どの名前にも、その人らしい素敵な響きがあります。前向きに楽しんでくださいね。</p>';};</script><script>(function(){var pool=[["numerology-today", "今日の数秘占い"], ["birthday-number", "誕生数占い"], ["favorite-number-uranai", "好きな数字占い"], ["name-initial-uranai", "イニシャル占い"], ["name-love-uranai", "名前で見る恋愛傾向"], ["name-sound-uranai", "名前の響き占い"], ["numerology-life-path", "運命数占い"], ["numerology-love", "数秘恋愛占い"], ["sosuu-check", "素数判定"], ["text-shuffle", "行シャッフル・逆順ツール"], ["timestamp-henkan", "UNIXタイムスタンプ変換"], ["waribiki-keisan", "割引計算"], ["zenkaku-henkan", "全角・半角変換"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+507)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>
+<script>const D=[["ほんわか癒し系", "短めの響きに温かさを感じる名前。親しみやすい雰囲気です。"], ["きらきら個性派", "印象に残りやすい名前。会話のきっかけになりそうです。"], ["しっかり信頼系", "落ち着いた印象で、誠実さが伝わりやすい名前です。"], ["ふんわり優しさ系", "柔らかい雰囲気が魅力。人を和ませる名前です。"], ["爽やかアクティブ系", "軽やかな印象で、元気なイメージにつながります。"], ["知的なクール系", "すっきりした印象で、知的な雰囲気を感じさせる名前です。"], ["親しみバランス系", "バランスの良い名前で、幅広い人に馴染みやすいでしょう。"], ["華やか存在感系", "存在感のある名前。第一印象に残りやすいタイプです。"], ["穏やかマイペース系", "自分のペースを大切にする穏やかな雰囲気の名前です."]];document.getElementById('btn').onclick=()=>{const v=document.getElementById('nm').value.trim();if(!v){alert('名前を入力してください');return}let h=0;for(const c of v)h+=c.codePointAt(0);const idx=(h+v.length*7)%9;const r=D[idx];const el=document.getElementById('result');el.style.display='block';el.innerHTML='<p>文字数：'+v.length+'文字</p><h2>'+r[0]+'</h2><p>'+r[1]+'</p><p>どの名前にも、その人らしい素敵な響きがあります。前向きに楽しんでくださいね。</p>';};</script><script>(function(){var pool=[["numerology-today", "今日の数秘占い"], ["birthday-number", "誕生数占い"], ["favorite-number-uranai", "好きな数字占い"], ["name-initial-uranai", "イニシャル占い"], ["name-love-uranai", "名前で見る恋愛傾向"], ["name-sound-uranai", "名前の響き占い"], ["numerology-life-path", "運命数占い"], ["numerology-love", "数秘恋愛占い"], ["sosuu-check", "素数判定"], ["text-shuffle", "行シャッフル・逆順ツール"], ["timestamp-henkan", "UNIXタイムスタンプ変換"], ["waribiki-keisan", "割引計算"], ["zenkaku-henkan", "全角・半角変換"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+507)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='name-uranai-kakusu';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>
