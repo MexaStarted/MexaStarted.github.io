@@ -448,46 +448,46 @@
   .cdx-chip.on { color:#10131f; box-shadow:0 0 14px var(--cc,#ffd94d); border-color:var(--cc,#ffd94d); background:linear-gradient(180deg,var(--cc,#ffd94d),color-mix(in srgb,var(--cc,#ffd94d) 55%,#000)); }
   .cdx-scroll { position:relative; z-index:2; flex:1; overflow-y:auto; padding:2px 14px calc(26px + env(safe-area-inset-bottom,0px)); -webkit-overflow-scrolling:touch; }
   .cdx-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; perspective:700px; }
-  @keyframes cdxPop { 0%{transform:scale(0) rotate(-10deg);opacity:0} 70%{transform:scale(1.08) rotate(1deg)} 100%{transform:scale(1) rotate(0);opacity:1} }
-  @keyframes cdxFloat { 0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,-7px)} }
+  @keyframes cdxPop { 0%{transform:scale(0) rotate(-12deg);opacity:0} 70%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
+  @keyframes cdxFloat { 0%,100%{transform:translate(-50%,-50%)} 50%{transform:translate(-50%,calc(-50% - 6px))} }
+  @keyframes cdxFloatD { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
   @keyframes cdxSpin { to{transform:rotate(360deg)} }
   @keyframes cdxSpinR { to{transform:rotate(-360deg)} }
-  @keyframes cdxSweep { 0%{transform:translateX(-170%) skewX(-20deg)} 100%{transform:translateX(270%) skewX(-20deg)} }
+  @keyframes cdxSweep { 0%{transform:translateX(-160%) skewX(-20deg)} 100%{transform:translateX(260%) skewX(-20deg)} }
   @keyframes cdxGlow { 0%,100%{box-shadow:0 0 8px var(--c)} 50%{box-shadow:0 0 24px var(--c),0 0 46px color-mix(in srgb,var(--c) 55%,transparent)} }
-  @keyframes cdxTw { 0%,100%{opacity:.12;transform:scale(.7) rotate(0deg)} 50%{opacity:1;transform:scale(1.25) rotate(40deg)} }
+  @keyframes cdxTw { 0%,100%{opacity:.15;transform:scale(.8)} 50%{opacity:1;transform:scale(1.2)} }
   @keyframes cdxBar { from{width:0} }
-  @keyframes cdxBurst { 0%{transform:translate(0,0) scale(1);opacity:1} 100%{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0} }
+  @keyframes cdxBurst { 0%{transform:translate(-50%,-50%) scale(0);opacity:1} 100%{transform:translate(calc(-50% + var(--bx)),calc(-50% + var(--by))) scale(1);opacity:0} }
+  @keyframes cdxFlash { 0%{opacity:0} 35%{opacity:var(--fa,.25)} 100%{opacity:0} }
   @keyframes cdxModalIn { 0%{transform:scale(.8) translateY(26px);opacity:0} 70%{transform:scale(1.02)} 100%{transform:scale(1);opacity:1} }
-  .cdx-card { aspect-ratio:.66; border-radius:13px; border:2px solid var(--c,#555); position:relative; overflow:hidden; cursor:pointer; animation:cdxPop .45s both; display:flex; flex-direction:column; justify-content:flex-end; transition:transform .18s ease; transform-style:preserve-3d; will-change:transform; }
-  .cdx-card:hover { transform:translateY(-5px) scale(1.04); }
-  .cdx-card:active { transform:scale(.96); }
-  .cdx-card.r-UR,.cdx-card.r-SSR { animation:cdxPop .45s both, cdxGlow 2.4s 0.5s infinite; }
-  .cdx-card .emo { position:absolute; top:40%; left:50%; transform:translate(-50%,-50%); font-size:44px; z-index:3; animation:cdxFloat 3.4s ease-in-out infinite; filter:drop-shadow(0 6px 14px rgba(0,0,0,.65)); }
-  .cdx-card.r-UR .emo { font-size:50px; filter:drop-shadow(0 0 18px rgba(255,215,0,.75)); }
-  .cdx-card .top { position:absolute; top:5px; left:7px; font-size:11px; font-weight:900; z-index:4; letter-spacing:.06em; text-shadow:0 1px 4px #000; }
+  .cdx-card { aspect-ratio:.66; border-radius:11px; border:2px solid var(--c,#555); position:relative; overflow:hidden; cursor:pointer; animation:cdxPop .3s both; display:flex; flex-direction:column; justify-content:flex-end; }
+  .cdx-card.r-LR { border-color:#ff2020; box-shadow:0 0 14px rgba(255,0,0,.75), inset 0 0 22px rgba(0,0,0,.9); }
+  .cdx-card.r-LR .top { background:#000; padding:1px 5px; border:1px solid #ff2020; border-radius:4px; text-shadow:0 0 8px #ff2020; }
+  .cdx-card .emo { position:absolute; top:40%; left:50%; width:56px; height:56px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1; transform:translate(-50%,-50%); font-size:36px; z-index:3; animation:cdxFloat 3.4s ease-in-out infinite; }
+  .cdx-card.r-LR .emo { filter:drop-shadow(0 0 14px rgba(255,32,32,.9)) drop-shadow(0 2px 2px #000); }
+  .cdx-card .top { position:absolute; top:3px; left:4px; font-size:8px; font-weight:900; z-index:4; letter-spacing:.06em; text-shadow:0 1px 4px #000; }
   .cdx-card .role { position:absolute; top:5px; right:7px; font-size:13px; z-index:4; filter:drop-shadow(0 1px 3px #000); }
-  .cdx-card .foot { z-index:3; padding:16px 4px 7px; text-align:center; background:linear-gradient(transparent,#000d 42%); }
-  .cdx-card .nm { font-size:10.5px; font-weight:800; line-height:1.35; text-shadow:0 1px 4px #000; }
+  .cdx-card .foot { z-index:3; padding:4px 3px; text-align:center; background:linear-gradient(transparent,#000d 42%); }
+  .cdx-card .nm { font-size:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:800; line-height:1.35; text-shadow:0 1px 4px #000; }
   .cdx-card .fm { font-size:8px; color:#c9d2e4; margin-top:1px; }
   .cdx-card .pw { font-size:9.5px; color:#FFD700; font-family:"DM Mono",monospace; margin-top:2px; }
-  .cdx-card::after { content:""; position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0; transition:opacity .2s; background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.34), transparent 55%); }
-  .cdx-card:hover::after { opacity:1; }
   .cdxfx { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
-  .cdxfx .sa { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); width:170%; aspect-ratio:1; border-radius:50%; }
-  .cdxfx .pl { position:absolute; left:50%; top:0; transform:translateX(-50%); width:62%; height:58%; }
-  .cdxfx .sw { position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent); animation:cdxSweep 3s infinite; }
-  .cdxfx .tw { position:absolute; font-size:11px; animation:cdxTw 1.8s infinite; }
-  .cdxfx .gridfx { position:absolute; inset:0; background-size:15px 15px; }
+  .cdxfx .sa { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); width:160%; aspect-ratio:1; border-radius:50%; }
+  .cdxfx .pl { position:absolute; left:50%; top:0; transform:translateX(-50%); width:60%; height:55%; }
+  .cdxfx .sw { position:absolute; inset:0; background:linear-gradient(90deg,transparent,#ffffff55,transparent); animation:cdxSweep 3s infinite; }
+  .cdxfx .tw { position:absolute; font-size:9px; animation:cdxTw 1.8s infinite; }
+  .cdxfx .gridfx { position:absolute; inset:0; background-size:14px 14px; }
   .cdxfx .topbar-fx { position:absolute; left:0; right:0; top:0; height:3px; }
   /* detail modal */
   #cdx-modal { position:absolute; inset:0; z-index:60; background:rgba(3,3,10,.93); display:none; overflow-y:auto; padding:18px 14px calc(26px + env(safe-area-inset-bottom,0px)); }
   #cdx-modal.on { display:block; }
-  #cdx-burst { position:absolute; left:50%; top:150px; width:0; height:0; z-index:61; pointer-events:none; }
-  #cdx-burst i { position:absolute; width:7px; height:7px; border-radius:50%; animation:cdxBurst .9s ease-out both; }
+  #cdx-burst { position:absolute; left:50%; top:96px; width:0; height:0; z-index:61; pointer-events:none; }
+  #cdx-burst i { position:absolute; left:0; top:0; font-style:normal; line-height:1; transform:translate(-50%,-50%); animation:cdxBurst .8s ease-out both; }
+  #cdx-flash { position:absolute; inset:0; z-index:60; pointer-events:none; opacity:0; }
   .cdx-detail { max-width:430px; margin:0 auto; border-radius:18px; border:2px solid var(--c); background:#0a0a14; padding:18px 16px 20px; position:relative; overflow:hidden; animation:cdxModalIn .4s cubic-bezier(.3,1.35,.5,1) both; }
   .cdx-detail .close { position:absolute; top:8px; right:12px; font-size:20px; color:#aab; z-index:6; cursor:pointer; background:none; border:none; }
-  .cdx-d-emo { font-size:78px; text-align:center; position:relative; z-index:3; animation:cdxFloat 3.2s ease-in-out infinite; transform:translateX(0); left:auto; }
-  .cdx-d-emo span { display:inline-block; filter:drop-shadow(0 0 22px var(--c)); }
+  .cdx-d-emo { font-size:60px; line-height:1; height:64px; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; z-index:3; animation:cdxFloatD 3.2s ease-in-out infinite; }
+  .cdx-d-emo span { display:inline-block; line-height:1; filter:drop-shadow(0 0 16px var(--c)); }
   .cdx-d-name { text-align:center; font-size:21px; font-weight:900; z-index:3; position:relative; line-height:1.35; }
   .cdx-d-form { text-align:center; font-size:12px; color:#c9d2e4; z-index:3; position:relative; margin-top:2px; }
   .cdx-d-badges { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin:10px 0 4px; z-index:3; position:relative; }
@@ -513,7 +513,7 @@
   .cdx-reason { font-size:11px; color:#9aa3b2; line-height:1.85; }
   @media (prefers-reduced-motion: reduce) {
     .cdx-card,.cdx-card .emo,.cdxfx .sa,.cdxfx .sw,.cdxfx .tw,.cdx-title,.cdx-d-emo { animation:none !important; }
-    .cdx-card:hover { transform:none; }
+    #cdx-burst i,#cdx-flash { animation:none !important; opacity:0 !important; }
   }
 </style>
 </head>
@@ -657,10 +657,11 @@
       <div class="cdx-title">📖 キャラ図鑑</div>
       <div class="cdx-count" id="cdx-count"></div>
     </div>
-    <div class="cdx-sub">カード帳 ― レアリティは Season 2 のカード方式（N／R／SR／SSR／UR）を踏襲。覚醒しているキャラは覚醒形態で収録。カードをタップで詳細。</div>
+    <div class="cdx-sub">カード帳 ― レアリティは Season 2 のカード方式（N／R／SR／SSR／UR）に最高ランク LR（赤黒）を追加。覚醒しているキャラは覚醒形態で収録。カードをタップで詳細。</div>
     <div class="cdx-filters" id="cdx-filters"></div>
     <div class="cdx-scroll"><div class="cdx-grid" id="cdx-grid"></div></div>
     <div id="cdx-modal" role="dialog" aria-label="キャラクター詳細">
+      <div id="cdx-flash" aria-hidden="true"></div>
       <div id="cdx-burst" aria-hidden="true"></div>
       <div id="cdx-detail-wrap"></div>
     </div>
@@ -2013,12 +2014,12 @@ $("#btn-totitle").addEventListener("click", () => { sfx.select(); BGM.setMode("s
 /* ================= CODEX（キャラ図鑑） =================
 レアリティ体系・カード演出は Season 2（マルチバース英雄召喚）の
 カード方式を踏襲：N #9aa0b0 / R #5dca8a / SR #5d9eff /
-SSR #c8a0ff / UR #FFD700。覚醒キャラは覚醒形態で収録。 */
-const CDX_RC = { N:"#9aa0b0", R:"#5dca8a", SR:"#5d9eff", SSR:"#c8a0ff", UR:"#FFD700"};
-const CDX_ORDER = { UR:0, SSR:1, SR:2, R:3, N:4};
+SSR #c8a0ff / UR #FFD700。最高ランク LR（赤黒 #ff2020）を追加。覚醒キャラは覚醒形態で収録。 */
+const CDX_RC = { N:"#9aa0b0", R:"#5dca8a", SR:"#5d9eff", SSR:"#c8a0ff", UR:"#FFD700", LR:"#ff2020"};
+const CDX_ORDER = { LR:0, UR:1, SSR:2, SR:3, R:4, N:5};
 const CDX_ROLE = { attacker:"⚔️ アタッカー", tank:"🛡️ タンク", healer:"💚 ヒーラー", buffer:"✨ バッファー", debuffer:"⭐ デバッファー", god:"👁️ 神格", threat:"🌀 脅威"};
 const CODEX = [
-{ id:"the-dev", name:"THE 開発者", form:"創造の神『開発者』", emoji:"👨‍💻", rarity:"UR", role:"god", affil:"現実世界の外側", bp:9999999,
+{ id:"the-dev", name:"THE 開発者", form:"創造の神『開発者』", emoji:"👨‍💻", rarity:"LR", role:"god", affil:"現実世界の外側", bp:9999999,
 stats:{hp:100,atk:100,def:100,spd:100,sup:100},
 bio:["現実世界のさらに外側に、たった一人で鎮座する絶対の頂点。現実世界すら、その創造物に過ぎない。Season 1 の真の隠しボスとして、現実の生みの親「THE 開発者」本人が登場し、開発者たちと対峙した。倒せば TRUE END。",
 "主人公「開発者」と同名である理由は、シリーズ最大の未解決の謎。分身か、同一存在か、神に至る種かは不明。かえるに宿っていた闇の魂は、この創造の神の影・悪しき片割れだった。"],
@@ -2027,8 +2028,8 @@ skills:[
 {n:"全消去",i:"🕳️",pow:"威力 ∞",cls:"",d:"書いたものを消す。存在・歴史・概念ごと無かったことにできる、創造と対になる権能。"}],
 passive:"あらゆるデバフ・即死・無効化が効かない。理の外側ではなく、理そのものの作者。",
 quote:"「面白いとは、誰かの生活がちょっと楽になるのを見て自分がうれしい、その繰り返しの全部」",
-reason:"UR ― 現実世界すら創造物とする絶対の頂点。全キャラ中、格が別次元。"},
-{ id:"pien", name:"ピエンターズ", form:"評議会／世界の終わり", emoji:"🌀", rarity:"UR", role:"threat", affil:"評議会", bp:9999998,
+reason:"LR（最高ランク）― 現実世界すら創造物とする絶対の頂点。全キャラ中、格が別次元のため赤黒の最高位に置く。"},
+{ id:"pien", name:"ピエンターズ", form:"評議会／世界の終わり", emoji:"🌀", rarity:"LR", role:"threat", affil:"評議会", bp:9999998,
 stats:{hp:100,atk:100,def:100,spd:100,sup:0},
 bio:["シリーズ最大の脅威。笑顔の姿をした、世界の「終わり」そのもの。Season 2 では「あらゆる可能性が固まって生まれたエントロピー（秩序の崩壊の流れ）」、RESUBA では「現実世界とデバイスの狭間に存在する、全生命の想い・思想・願いの具現化」とされる。",
 "評議会を組織し、現実世界で想われなくなった世界を刈り取るのが掟。王はぴえん王。個々の戦闘力すら規格外で、宇宙そのものとなった田村くん（マルチバーサルエターニティ）を手を振るだけで消した。倒せば現実世界の土台（エントロピー）が崩れて全てが消えるため、正面からは倒せない「詰み」の存在。Season 3 第2話ではアース1にも現れ、現実改変で攻撃を無効化した。"],
@@ -2038,8 +2039,8 @@ skills:[
 {n:"自爆チャージ",i:"💥",pow:"威力 ×99.9",cls:"",d:"世界ごと吹き飛ばす自爆。アース1の開発者はエネルギー吸収で受け止めたが、深い眠りについた。"}],
 passive:"倒せば現実世界の土台が崩壊し全てが消える。無限に湧く数も含め、正面突破は不可能。",
 quote:"「創作物の消滅を開始する」",
-reason:"UR ― 倒せば世界ごと終わる、シリーズ最大の脅威。個の力も数も規格外。"},
-{ id:"frog-true", name:"真！カエル", form:"無から有を生む者／最後の砦", emoji:"🐸", rarity:"UR", role:"tank", affil:"アース1995", bp:9876543,
+reason:"LR（最高ランク）― 倒せば世界ごと終わる、シリーズ最大の脅威。個の力も数も規格外のため赤黒の最高位に置く。"},
+{ id:"frog-true", name:"真！カエル", form:"無から有を生む者／最後の砦", emoji:"🐸", rarity:"LR", role:"tank", affil:"アース1995", bp:9876543,
 stats:{hp:100,atk:92,def:100,spd:60,sup:98},
 bio:["臆病で敬語のタンク。その敬語は、過去の後悔から身につけた「鎧」だった。彼の体にはもう一つの魂「闇のかえる」が宿っていた。闇の魂は創造の神『開発者』の影・悪しき片割れで、かつて世界最悪の凶悪事件を起こした極悪人。しかし壊し続ける自分に耐えられなくなり、弱く優しい「今のかえる」の魂を創って自ら消えた存在だった。",
 "ウイルスに感染し、「自分でいるうちに殺してほしい」と願うも叶わず怪物化して倒された。死後、天国で闇の魂と対峙し、殺さず「受け止める」ことを選んで融合し、真！カエルとして覚醒。創造の神と対をなす根源の格を持ち、消えたアース1995を創り直し、死んだ仲間たちを現世へ呼び戻した。個の力ではピエンターズを遥かに凌ぐが無限の数には抗えないため、無限に宇宙を創造し続けてピエンターズの目を引きつけ、時間を稼ぐ「最後の砦」の役割を引き受けている。"],
@@ -2049,7 +2050,7 @@ skills:[
 {n:"絶対防衛・全身全霊",i:"🛡️",pow:"回復 100%",cls:"heal",d:"盾の王の真髄。味方全員のHPを全回復し、全員に致死ダメージ無効を1回付与する。"}],
 passive:"味方全体への致死ダメージを常にHP1で防ぐ。闇を殺さず抱きしめた者だけが持つ、創造の神と対をなす根源の格。",
 quote:"「ぼくがぼくでいるうちに、殺して」――その願いを越えて、彼は全てを受け止めた。",
-reason:"UR ― 創造の神と対をなす根源の格。ピエンターズ一体を凌ぐ個の力と、無限宇宙創造の権能。"},
+reason:"LR（最高ランク）― 創造の神と対をなす根源の格。ピエンターズ一体を凌ぐ個の力と、無限宇宙創造の権能を持つため赤黒の最高位に置く。"},
 { id:"dev-gx", name:"開発者GX", form:"無限のパワーソース／永遠の成長", emoji:"👨‍💻", rarity:"UR", role:"attacker", affil:"アース1995", bp:9765432,
 stats:{hp:95,atk:100,def:90,spd:95,sup:70},
 bio:["無料アプリ「ShiftMemo」の作者で、本シリーズの主人公。家賃も払えない貧乏さだが、「面白い」への情熱と仲間思いが武器。Season 1 では覚醒して真・開発者となり、神ジョーク「この宇宙、レビューしたら星5つけといたぞ」を得た。",
@@ -2061,7 +2062,7 @@ skills:[
 passive:"敵全ての強化とパッシブを無効化。毎ターン必殺ゲージが満タンになる。戦うほど、生きるほど強くなる。上限は存在しない。",
 quote:"「面白いとは、誰かの生活がちょっと楽になるのを見て自分がうれしい、その繰り返しの全部」",
 reason:"UR ― 無限パワーソースで永遠に成長し続ける究極形態。エターニティ撃破の実績。"},
-{ id:"cat-eden", name:"ねこ", form:"THE EDEN融合／玉座のねこ", emoji:"🐱", rarity:"UR", role:"healer", affil:"天国（創り直された）", bp:9654321,
+{ id:"cat-eden", name:"ねこ", form:"THE EDEN融合／玉座のねこ", emoji:"🐱", rarity:"LR", role:"healer", affil:"天国（創り直された）", bp:9654321,
 stats:{hp:100,atk:0,def:100,spd:80,sup:100},
 bio:["元ヤクザのヒーラー。親分に拾われ、親分が足を洗う際に突き放されて堅気の道を行かされた過去を持つ。荒い口調だが情に厚く、パーティを「家族」と認める。かえるも博士も、どうしても斬れなかった男。既存作で単独の覚醒イベントが無かったのは、ねこだけだった。",
 "Season 3 第3話（構想）：クソバカがピエンターズに完全消滅させられ、怒りが頂点に達した瞬間、波長が合って精神だけが天界の大天使ミカエルの屋敷へワープする。天国はインカージョンで消えたが、構成エネルギー「THE EDEN」の核だけが残り、行き場を失った死者の魂を吸って肥大化していた。ねこの波長はエデンと深く繋がっており、ミカエルと融合してエデンのパワーを全て自由に使えるようになる。出来ることは癒すことだけに特化した究極進化。戦いの後、ねこは天国を創り直し、その玉座に永遠に座り続ける。ねこが天国に居ないと天国は機能を失うため、仲間とは永遠の別れになる。"],
@@ -2071,7 +2072,7 @@ skills:[
 {n:"九生連撃・親分の極意",i:"🐱⚔️",pow:"威力 ×1.5×9連",cls:"",d:"精神世界で思い出した親分の極意。9連撃で敵を切り裂き、最後の一撃の後、次のターン自分が無敵になる。覚醒前のねこの最大火力。"}],
 passive:"攻撃手段を持たない代わり、回復速度が消滅を上回る。玉座に座る限り、全ての死者の魂は還る場所を持つ。",
 quote:"「来い。ここがお前らの、帰る場所じゃ」",
-reason:"UR ― 天国そのものを維持する存在。攻撃ゼロ・回復無限という、SS格の中でも異質な到達点。"},
+reason:"LR（最高ランク）― 天国そのものを維持する存在。攻撃ゼロ・回復無限という異質な到達点で、真！カエルの「生む」と対になる「受け止める」頂点のため赤黒の最高位に置く。"},
 { id:"tamura-eternity", name:"田村くん", form:"マルチバーサルエターニティ", emoji:"🕴️", rarity:"UR", role:"threat", affil:"地球の核", bp:9543210,
 stats:{hp:100,atk:98,def:95,spd:70,sup:40},
 bio:["全シリーズを通じた元凶にして、人類の祖。神々がエターニティの水晶と神々全員の力で創った最初の有機生命体で、RESUBA では10億歳とされる。ハデスが密かに闇のエネルギーを注入していた。神々におもちゃにされ憎悪を抱き、神々を皆殺しにしようとして地球の核に封印された。",
@@ -2226,10 +2227,11 @@ quote:"「おい開発者ァ！今月の家賃、まだもらっとらんぞ！�
 reason:"N ― 最初のボスにして普通の人間。レア度は最低でも、物語の原点としての価値は別格。"}
 ];
 
-function cdxBG(r){if(r==="UR")return"radial-gradient(ellipse at 50% 30%,#2a2008,#0a0802 70%,#040301)";if(r==="SSR")return"radial-gradient(ellipse at 50% 30%,#1f1430,#0c0818 75%)";if(r==="SR")return"radial-gradient(ellipse at 50% 30%,#0a1830,#060e1a 75%)";if(r==="R")return"radial-gradient(ellipse at 50% 30%,#0a2018,#060f0a 75%)";return"linear-gradient(160deg,#15151c,#0c0c12)";}
+function cdxBG(r){if(r==="LR")return"radial-gradient(ellipse at 50% 30%,#2b0208,#120005 55%,#000000 78%)";if(r==="UR")return"radial-gradient(ellipse at 50% 30%,#2a2008,#0a0802 70%,#040301)";if(r==="SSR")return"radial-gradient(ellipse at 50% 30%,#1f1430,#0c0818 75%)";if(r==="SR")return"radial-gradient(ellipse at 50% 30%,#0a1830,#060e1a 75%)";if(r==="R")return"radial-gradient(ellipse at 50% 30%,#0a2018,#060f0a 75%)";return"linear-gradient(160deg,#15151c,#0c0c12)";}
 function cdxFX(r){var col=CDX_RC[r];var h='<div class="cdxfx">';
-  if(r==="UR"){h+='<div class="sa" style="background:conic-gradient(from 0deg,transparent,'+col+'33,transparent,rgba(255,255,255,.13),transparent,'+col+'33,transparent);animation:cdxSpin 14s linear infinite"></div><div class="sa" style="width:125%;border-radius:50%;border:1px solid '+col+'66;animation:cdxSpinR 9s linear infinite"></div><div class="pl" style="background:linear-gradient('+col+'55,transparent)"></div><div class="tw" style="left:20%;top:20%;color:'+col+'">✦</div><div class="tw" style="right:18%;top:32%;color:#fff;animation-delay:.6s">✦</div><div class="tw" style="left:26%;top:58%;color:'+col+';animation-delay:1.1s">✦</div><div class="sw"></div>';}
-  else if(r==="SSR"){h+='<div class="sa" style="background:conic-gradient(from 0deg,transparent,'+col+'33,transparent,'+col+'22,transparent);animation:cdxSpin 18s linear infinite"></div><div class="tw" style="left:22%;top:24%;color:'+col+'">✦</div><div class="tw" style="right:22%;top:52%;color:#fff;animation-delay:.8s">✦</div><div class="sw" style="animation-duration:4s"></div>';}
+  if(r==="LR"){h+='<div class="sa" style="background:conic-gradient(from 0deg,transparent,'+col+'55,transparent,#000000cc,transparent,'+col+'55,transparent);animation:cdxSpin 10s linear infinite"></div><div class="sa" style="width:120%;border-radius:50%;border:1px solid '+col+'88;animation:cdxSpinR 7s linear infinite"></div><div class="sa" style="width:88%;border-radius:50%;border:1px dashed #000000;box-shadow:0 0 18px '+col+'88 inset;animation:cdxSpin 16s linear infinite"></div><div class="pl" style="background:linear-gradient('+col+'66,transparent)"></div><div class="tw" style="left:22%;top:22%;color:'+col+'">✦</div><div class="tw" style="right:20%;top:34%;color:#fff;animation-delay:.6s">✦</div><div class="tw" style="left:28%;top:56%;color:'+col+';animation-delay:1.1s">✦</div><div class="sw" style="background:linear-gradient(90deg,transparent,'+col+'55,transparent)"></div>';}
+  else if(r==="UR"){h+='<div class="sa" style="background:conic-gradient(from 0deg,transparent,'+col+'33,transparent,#fff2,transparent,'+col+'33,transparent);animation:cdxSpin 14s linear infinite"></div><div class="sa" style="width:120%;border-radius:50%;border:1px solid '+col+'66;animation:cdxSpinR 9s linear infinite"></div><div class="pl" style="background:linear-gradient('+col+'55,transparent)"></div><div class="tw" style="left:22%;top:22%;color:'+col+'">✦</div><div class="tw" style="right:20%;top:34%;color:#fff;animation-delay:.6s">✦</div><div class="sw"></div>';}
+  else if(r==="SSR"){h+='<div class="sa" style="background:conic-gradient(from 0deg,transparent,'+col+'33,transparent,'+col+'22,transparent);animation:cdxSpin 18s linear infinite"></div><div class="tw" style="left:24%;top:26%;color:'+col+'">✦</div><div class="sw" style="animation-duration:4s"></div>';}
   else if(r==="SR"){h+='<div class="gridfx" style="background-image:linear-gradient(transparent 92%,'+col+'22 92%),linear-gradient(90deg,transparent 92%,'+col+'22 92%)"></div><div class="sw" style="animation-duration:5s;background:linear-gradient(90deg,transparent,'+col+'44,transparent)"></div>';}
   else if(r==="R"){h+='<div class="topbar-fx" style="background:'+col+';box-shadow:0 0 8px '+col+'"></div>';}
   h+="</div>";return h;}
@@ -2241,7 +2243,7 @@ function renderCodex(){
   $("#cdx-count").textContent="収録 "+CODEX.length+" 体";
   $("#cdx-grid").innerHTML=list.map((c,i)=>{
     const col=CDX_RC[c.rarity];
-    return '<div class="cdx-card r-'+c.rarity+'" data-id="'+c.id+'" style="--c:'+col+';background:'+cdxBG(c.rarity)+';animation-delay:'+(i*0.045)+'s" role="button" aria-label="'+c.name+'">'
+    return '<div class="cdx-card r-'+c.rarity+'" data-id="'+c.id+'" style="--c:'+col+';background:'+cdxBG(c.rarity)+';animation-delay:'+(i*0.02)+'s'+((c.rarity==='LR'||c.rarity==='UR'||c.rarity==='SSR')?';box-shadow:0 0 10px '+col+'66':'')+'" role="button" aria-label="'+c.name+'">'
       +cdxFX(c.rarity)
       +'<div class="top" style="color:'+col+'">'+c.rarity+'</div>'
       +'<div class="role">'+CDX_ROLE[c.role].split(" ")[0]+'</div>'
@@ -2250,19 +2252,12 @@ function renderCodex(){
   }).join("");
   document.querySelectorAll(".cdx-card").forEach(el=>{
     el.addEventListener("click",()=>openCodexDetail(el.dataset.id));
-    el.addEventListener("pointermove",ev=>{
-      const r=el.getBoundingClientRect();
-      const x=(ev.clientX-r.left)/r.width, y=(ev.clientY-r.top)/r.height;
-      el.style.setProperty("--mx",(x*100)+"%"); el.style.setProperty("--my",(y*100)+"%");
-      if(!RM) el.style.transform="perspective(600px) rotateY("+((x-.5)*14)+"deg) rotateX("+((.5-y)*12)+"deg) translateY(-4px) scale(1.04)";
-    });
-    el.addEventListener("pointerleave",()=>{ el.style.transform=""; });
   });
 }
 function renderCodexFilters(){
   const counts={ALL:CODEX.length};
   CODEX.forEach(c=>counts[c.rarity]=(counts[c.rarity]||0)+1);
-  $("#cdx-filters").innerHTML=["ALL","UR","SSR","SR","R","N"].map(r=>{
+  $("#cdx-filters").innerHTML=["ALL","LR","UR","SSR","SR","R","N"].map(r=>{
     const col=r==="ALL"?"#ffd94d":CDX_RC[r];
     return '<button class="cdx-chip'+(cdxFilter===r?" on":"")+'" data-r="'+r+'" style="--cc:'+col+'">'+r+' '+(counts[r]||0)+'</button>';
   }).join("");
@@ -2304,18 +2299,22 @@ function openCodexDetail(id){
   $("#cdx-close").addEventListener("click",closeCodexDetail);
   if(!RM){
     const burst=$("#cdx-burst"); burst.innerHTML="";
-    const n=c.rarity==="UR"?42:c.rarity==="SSR"?30:c.rarity==="SR"?20:12;
+    const n=c.rarity==="LR"?56:c.rarity==="UR"?40:c.rarity==="SSR"?26:c.rarity==="SR"?16:9;
     for(let i=0;i<n;i++){
       const p=document.createElement("i");
-      const ang=Math.random()*Math.PI*2, dist=60+Math.random()*150;
-      p.style.setProperty("--bx",Math.cos(ang)*dist+"px");
-      p.style.setProperty("--by",Math.sin(ang)*dist+"px");
-      p.style.background=i%3?col:"#ffffff";
-      p.style.boxShadow="0 0 8px "+col;
-      p.style.animationDelay=(Math.random()*0.12)+"s";
+      const ang=Math.random()*360, dist=60+Math.random()*120;
+      p.textContent=(c.rarity==="LR"||c.rarity==="UR"||c.rarity==="SSR")?"✦":"・";
+      p.style.color=col;
+      p.style.fontSize=(10+Math.random()*14)+"px";
+      p.style.setProperty("--bx",Math.cos(ang*Math.PI/180)*dist+"px");
+      p.style.setProperty("--by",Math.sin(ang*Math.PI/180)*dist+"px");
       burst.appendChild(p);
     }
-    setTimeout(()=>{burst.innerHTML="";},1400);
+    const fl=$("#cdx-flash");
+    fl.style.background=col;
+    fl.style.setProperty("--fa",c.rarity==="LR"?.95:c.rarity==="UR"?.9:c.rarity==="SSR"?.7:c.rarity==="SR"?.5:.25);
+    fl.style.animation="none"; void fl.offsetWidth; fl.style.animation="cdxFlash .6s ease-out both";
+    setTimeout(()=>{burst.innerHTML="";},800);
   }
 }
 function closeCodexDetail(){ $("#cdx-modal").classList.remove("on"); sfx.select(); }
@@ -2357,7 +2356,7 @@ function cdxParticlesStart(){
 function cdxParticlesStop(){ CDX_P.on=false; cancelAnimationFrame(CDX_P.raf); }
 
 $("#btn-codex").addEventListener("click",()=>{
-  sfx.select(); renderCodexFilters(); renderCodex(); showScreen("scr-codex"); cdxParticlesStart();
+  sfx.select(); renderCodexFilters(); renderCodex(); showScreen("scr-codex");
 });
 $("#cdx-back").addEventListener("click",()=>{
   sfx.select(); closeCodexDetailSilent(); cdxParticlesStop(); showScreen("scr-title");
