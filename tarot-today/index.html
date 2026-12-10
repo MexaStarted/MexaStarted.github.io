@@ -35,10 +35,10 @@ footer{text-align:center;font-size:.8rem;opacity:.85;margin-top:26px}
 
 <button class="main" id="drawBtn">今日のカードを引く</button>
 <div class="card-area" id="area"></div>
-<div id="extraOut"></div>
+<div id="extraOut"></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../playing-card-uranai/">トランプ占い</a></li><li><a href="../rune-uranai/">ルーン占い</a></li><li><a href="../tarot-choice/">二者択一タロット</a></li></ul></section>
 <section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt=""></section>
 <p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
-<nav class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../tarot-crush/">片思いタロット</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><nav class="rec"><h2>こちらのサイトもオススメ</h2><ul>
 <li><a href="../sos/">SOS緊急支援アプリ</a></li>
 <li><a href="../resuba-s3/">レスバ Season 3</a></li>
 <li><a href="../love-tarot-uranai/">恋愛タロット占い</a></li>
@@ -57,4 +57,4 @@ function pick(n){const a=[...CARDS];const r=[];for(let i=0;i<n;i++){r.push(a.spl
 function render(list){document.getElementById('area').innerHTML=list.map((c,i)=>`<div class="pos"><h3>${POSITIONS[i]}</h3><div class="tcard"><div class="icon">${c.icon}</div><div class="name">${c.name}</div><p>${c.meaning}</p><p class="tip">${c.tip}</p></div></div>`).join('');document.getElementById('extraOut').innerHTML='';}
 document.getElementById('drawBtn').addEventListener('click',()=>render(pick(POSITIONS.length)));
 
-</script></body></html>
+</script><script>(function(){var pool=[["tarot-crush", "片思いタロット"], ["tarot-future", "近い未来タロット"], ["tarot-mood", "気分タロット"], ["tarot-one-card", "ワンカードタロット"], ["tarot-yes-no", "YES/NOタロット"], ["angel-card-uranai", "エンジェルカード占い"], ["love-tarot-uranai", "恋愛タロット占い"], ["omikuji-love", "恋みくじ"], ["bunsuu-keisan", "分数計算"], ["chusen-tool", "抽選ツール"], ["gacha-kakuritsu", "ガチャ確率計算"], ["gcd-lcm", "最大公約数・最小公倍数計算"], ["heikin-keisan", "平均・中央値・標準偏差計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+279)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("area");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body></html>

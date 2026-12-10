@@ -31,10 +31,10 @@ footer{text-align:center;font-size:13px;opacity:.8;margin-top:28px}
 <section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
 <main class="panel">
 <label for="a">あなたの血液型</label><select id="a"><option value="A">A型</option><option value="B">B型</option><option value="O">O型</option><option value="AB">AB型</option></select><label for="b">お相手の血液型</label><select id="b"><option value="A">A型</option><option value="B">B型</option><option value="O">O型</option><option value="AB">AB型</option></select><button class="go" onclick="calc()">相性を占う 🩸</button>
-<div id="result" class="panel" style="box-shadow:none"><div id="score"></div><p id="pairname" style="font-weight:700"></p><p id="comment"></p><p id="advice"></p></div>
+<div id="result" class="panel" style="box-shadow:none"><div id="score"></div><p id="pairname" style="font-weight:700"></p><p id="comment"></p><p id="advice"></p></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../aisho-numerology/">数秘相性占い</a></li><li><a href="../aisho-season-pair/">季節タイプ相性占い</a></li><li><a href="../aisho-seiza/">星座ペア相性占い</a></li></ul></section>
 </main>
 <p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p>
-<section class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../aisho-sleep-pair/">生活リズム相性占い</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="rec"><h2>こちらのサイトもオススメ</h2><ul>
 <li><a href="../sos/">SOS緊急支援アプリ</a></li>
 <li><a href="../resuba-s3/">レスバ Season 3</a></li>
 <li><a href="../aisho-name/">名前相性占い</a></li>
@@ -65,5 +65,5 @@ function calc(){
 }
 
 </script>
-</body>
+<script>(function(){var pool=[["aisho-sleep-pair", "生活リズム相性占い"], ["aisho-tarot-pair", "ペアタロット相性占い"], ["aisho-travel-pair", "旅行スタイル相性占い"], ["aisho-work-pair", "仕事観相性占い"], ["oshikatsu-aisho", "推し活相性占い"], ["aisho-animal-pair", "動物占い相性"], ["aisho-birthday", "誕生日相性占い"], ["aisho-color-pair", "カラー相性占い"], ["suimin-cycle", "睡眠サイクル計算"], ["wareki-henkan", "和暦・西暦変換"], ["youbi-keisan", "曜日計算"], ["baby-getsurei", "赤ちゃんの月齢計算"], ["kijitsu-keisan", "期日計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+133)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body>
 </html>

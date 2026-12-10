@@ -42,7 +42,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <label class="fld"><span>給与年収</span><span class="inwrap"><input type="number" id="nenshu" value="500" step="any" inputmode="decimal"><em>万円</em></span></label>
 <label class="fld"><span>家族構成</span><span class="inwrap"><select id="kazoku"><option value="0" selected>独身・共働き（扶養なし）</option><option value="1">配偶者を扶養（専業主婦・主夫）</option><option value="2">配偶者＋高校生1人</option><option value="3">配偶者＋大学生1人</option></select><em></em></span></label>
 <button type="button" class="calcbtn" onclick="calc()">計算する</button>
-<div id="result" class="result" style="display:none"></div>
+<div id="result" class="result" style="display:none"></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../keigen-zeiritsu/">消費税計算（軽減税率対応）</a></li><li><a href="../keisha-warikan/">傾斜割り勘計算</a></li><li><a href="../koyo-hokenryo/">雇用保険料計算</a></li></ul></section>
 </div>
 <section><h2>使い方と計算の考え方</h2>
 <p>ふるさと納税の控除上限額は、年収や家族構成、他の控除の有無で変わります。このツールは総務省が公表している目安表の数値を年収で按分して概算します。</p>
@@ -52,7 +52,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt="">
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt="">
 </section>
-<section class="rec"><h2>こちらのサイトもオススメ</h2>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../loan-hensai/">ローン返済額計算</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="rec"><h2>こちらのサイトもオススメ</h2>
 <ul>
 <li><a href="../invoice-zeigaku/">インボイス消費税計算</a></li>
 <li><a href="../keigen-zeiritsu/">消費税計算（軽減税率対応）</a></li>
@@ -84,5 +84,5 @@ var t={0:[[300,28000],[400,42000],[500,61000],[600,77000],[700,108000],[800,1180
 }
 
 </script>
-</body>
+<script>(function(){var pool=[["loan-hensai", "ローン返済額計算"], ["loan-kuriage", "繰上返済シミュレーション"], ["nenshu-jikyu", "年収から時給換算"], ["rogo-shikin", "老後資金シミュレーション"], ["shakai-hokenryo", "社会保険料の目安計算"], ["shotokuzei-kani", "所得税の簡易計算"], ["tsumitate-sim", "積立シミュレーション"], ["tukin-hikazei", "通勤手当の非課税限度額チェック"], ["koi-un-today", "今日の恋愛運"], ["kyou-no-unsei", "今日の運勢占い"], ["lucky-color-today", "今日のラッキーカラー"], ["lucky-food-today", "今日のラッキーフード"], ["lucky-item-today", "今日のラッキーアイテム"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+432)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body>
 </html>

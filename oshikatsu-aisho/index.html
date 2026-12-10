@@ -33,10 +33,10 @@ button{width:100%;padding:14px;margin-top:16px;font-size:1.1em;font-weight:bold;
 <label for="p2">2人目：自分の推し活スタイルは？</label>
 <select id="p2"><option value="0">🎤 ライブ参戦型（現場が命！）</option><option value="1">🧸 グッズ収集型（コレクション命）</option><option value="2">📱 配信視聴型（画面越しに応援）</option><option value="3">✏️ 創作型（描く・書く・作る）</option><option value="4">🌱 ゆる応援型（無理なくマイペース）</option><option value="5">📣 布教型（みんなに広めたい）</option></select>
 <button type="button" onclick="uranai()">相性を占う 💫</button>
-<div id="result"><div id="score"></div><p id="pair"></p><p id="comment"></p></div>
+<div id="result"><div id="score"></div><p id="pair"></p><p id="comment"></p></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../aisho-initial/">イニシャル相性占い</a></li><li><a href="../aisho-ketsueki/">血液型相性占い</a></li><li><a href="../aisho-money-pair/">金銭感覚相性占い</a></li></ul></section>
 </main>
 <section class="card"><h2>この占いについて</h2><p class="note">選択の組み合わせごとに結果が決まる仕組みなので、同じ選択ではいつ占っても同じ結果になります。入力はブラウザの中だけで処理され、外部に送信されることはありません。</p><p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p></section>
-<nav class="card rec"><h2>こちらのサイトもオススメ</h2><ul>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../aisho-music-pair/">音楽の好み相性占い</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><nav class="card rec"><h2>こちらのサイトもオススメ</h2><ul>
 <li><a href="../sos/">SOS緊急支援アプリ</a></li>
 <li><a href="../resuba-s3/">レスバ Season 3</a></li>
 <li><a href="../aisho-food-pair/">食べ物の好み相性占い</a></li>
@@ -61,5 +61,5 @@ function uranai(){
  document.getElementById('result').style.display='block';
 }
 </script>
-</body>
+<script>(function(){var pool=[["aisho-music-pair", "音楽の好み相性占い"], ["aisho-name", "名前相性占い"], ["aisho-numerology", "数秘相性占い"], ["aisho-season-pair", "季節タイプ相性占い"], ["aisho-seiza", "星座ペア相性占い"], ["aisho-sleep-pair", "生活リズム相性占い"], ["aisho-tarot-pair", "ペアタロット相性占い"], ["aisho-travel-pair", "旅行スタイル相性占い"], ["nenrei-keisan", "年齢計算"], ["ninshin-shusu", "妊娠週数・出産予定日計算"], ["nissu-sabun", "日数計算"], ["pet-nenrei", "ペット年齢換算"], ["suimin-cycle", "睡眠サイクル計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+276)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body>
 </html>

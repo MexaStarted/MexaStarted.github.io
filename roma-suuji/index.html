@@ -42,7 +42,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <label class="fld"><span>変換方向</span><span class="inwrap"><select id="mode"><option value="toRoman" selected>数字 → ローマ数字</option><option value="toNum">ローマ数字 → 数字</option></select><em></em></span></label>
 <label class="fld"><span>変換したい値</span><span class="inwrap"><input type="text" id="val" value="2026" placeholder="数字 または ローマ数字"><em></em></span></label>
 <button type="button" class="calcbtn" onclick="calc()">計算する</button>
-<div id="result" class="result" style="display:none"></div>
+<div id="result" class="result" style="display:none"></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../waribiki-keisan/">割引計算</a></li><li><a href="../zenkaku-henkan/">全角・半角変換</a></li><li><a href="../bunsuu-keisan/">分数計算</a></li></ul></section>
 </div>
 <section><h2>使い方と計算の考え方</h2>
 <p>ローマ数字は I=1、V=5、X=10、L=50、C=100、D=500、M=1000 を組み合わせて表します。小さい数が左に来ると引き算（IV=4）になります。</p>
@@ -52,7 +52,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt="">
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt="">
 </section>
-<section class="rec"><h2>こちらのサイトもオススメ</h2>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../chusen-tool/">抽選ツール</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="rec"><h2>こちらのサイトもオススメ</h2>
 <ul>
 <li><a href="../heikin-keisan/">平均・中央値・標準偏差計算</a></li>
 <li><a href="../gacha-kakuritsu/">ガチャ確率計算</a></li>
@@ -84,5 +84,5 @@ if(vs('mode')=='toRoman'){var n=parseInt(vs('val'));if(isNaN(n)||n<1||n>3999){R(
 }
 
 </script>
-</body>
+<script>(function(){var pool=[["chusen-tool", "抽選ツール"], ["gacha-kakuritsu", "ガチャ確率計算"], ["gcd-lcm", "最大公約数・最小公倍数計算"], ["heikin-keisan", "平均・中央値・標準偏差計算"], ["hira-kata-henkan", "ひらがな・カタカナ変換"], ["mojisu-count", "文字数カウント"], ["password-check", "パスワード強度チェック"], ["password-gen", "パスワード生成"], ["numerology-today", "今日の数秘占い"], ["birthday-number", "誕生数占い"], ["favorite-number-uranai", "好きな数字占い"], ["name-initial-uranai", "イニシャル占い"], ["name-love-uranai", "名前で見る恋愛傾向"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+291)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body>
 </html>

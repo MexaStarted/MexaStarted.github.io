@@ -33,10 +33,10 @@ button{width:100%;padding:14px;margin-top:16px;font-size:1.1em;font-weight:bold;
 <label for="p2">2人目：MBTIタイプは？</label>
 <select id="p2"><option value="0">🦉 INTJ（建築家）</option><option value="1">🔬 INTP（論理学者）</option><option value="2">👑 ENTJ（指揮官）</option><option value="3">💡 ENTP（討論者）</option><option value="4">🌌 INFJ（提唱者）</option><option value="5">📖 INFP（仲介者）</option><option value="6">🎓 ENFJ（主人公）</option><option value="7">🎉 ENFP（広報運動家）</option><option value="8">📋 ISTJ（管理者）</option><option value="9">🛡️ ISFJ（擁護者）</option><option value="10">📣 ESTJ（幹部）</option><option value="11">🤗 ESFJ（領事）</option><option value="12">🧗 ISTP（巨匠）</option><option value="13">🎨 ISFP（冒険家）</option><option value="14">🚀 ESTP（起業家）</option><option value="15">🎤 ESFP（エンターテイナー）</option></select>
 <button type="button" onclick="uranai()">相性を占う 💫</button>
-<div id="result"><div id="score"></div><p id="pair"></p><p id="comment"></p></div>
+<div id="result"><div id="score"></div><p id="pair"></p><p id="comment"></p></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../mbti-16-shindan/">MBTI風16タイプ恋愛診断</a></li><li><a href="../mbti-love-uranai/">MBTI恋愛占い</a></li><li><a href="../mbti-seiza/">MBTI×星座占い</a></li></ul></section>
 </main>
 <section class="card"><h2>この占いについて</h2><p class="note">選択の組み合わせごとに結果が決まる仕組みなので、同じ選択ではいつ占っても同じ結果になります。入力はブラウザの中だけで処理され、外部に送信されることはありません。</p><p style="font-size:.85em">※この占いは公式のMBTI診断ではなく、タイプの傾向を楽しむエンターテインメントです。タイプは目安としてお楽しみください。</p><p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。</p></section>
-<nav class="card rec"><h2>こちらのサイトもオススメ</h2><ul>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../mbti-16-shindan/">MBTI風16タイプ恋愛診断</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><nav class="card rec"><h2>こちらのサイトもオススメ</h2><ul>
 <li><a href="../sos/">SOS緊急支援アプリ</a></li>
 <li><a href="../resuba-s3/">レスバ Season 3</a></li>
 <li><a href="../oshikatsu-aisho/">推し活相性占い</a></li>
@@ -61,5 +61,5 @@ function uranai(){
  document.getElementById('result').style.display='block';
 }
 </script>
-</body>
+<script>(function(){var pool=[["mbti-16-shindan", "MBTI風16タイプ恋愛診断"], ["mbti-love-uranai", "MBTI恋愛占い"], ["mbti-seiza", "MBTI×星座占い"], ["gcd-lcm", "最大公約数・最小公倍数計算"], ["heikin-keisan", "平均・中央値・標準偏差計算"], ["hira-kata-henkan", "ひらがな・カタカナ変換"], ["mojisu-count", "文字数カウント"], ["password-check", "パスワード強度チェック"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+718)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body>
 </html>

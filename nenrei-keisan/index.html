@@ -41,7 +41,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <div class="tool">
 <label class="fld"><span>生年月日</span><span class="inwrap"><input type="date" id="birth" value="1995-06-15"><em></em></span></label>
 <button type="button" class="calcbtn" onclick="calc()">計算する</button>
-<div id="result" class="result" style="display:none"></div>
+<div id="result" class="result" style="display:none"></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../suimin-cycle/">睡眠サイクル計算</a></li><li><a href="../wareki-henkan/">和暦・西暦変換</a></li><li><a href="../youbi-keisan/">曜日計算</a></li></ul></section>
 </div>
 <section><h2>使い方と計算の考え方</h2>
 <p>満年齢は誕生日を迎えるごとに1歳増える数え方で、法律上の年齢はこちらです。数え年は生まれた年を1歳とし、正月ごとに増える昔ながらの数え方です。</p>
@@ -51,7 +51,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt="">
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt="">
 </section>
-<section class="rec"><h2>こちらのサイトもオススメ</h2>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../baby-getsurei/">赤ちゃんの月齢計算</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="rec"><h2>こちらのサイトもオススメ</h2>
 <ul>
 <li><a href="../kijitsu-keisan/">期日計算</a></li>
 <li><a href="../nissu-sabun/">日数計算</a></li>
@@ -83,5 +83,5 @@ var b=vd('birth');if(!b){R('<p>生年月日を入力してください。</p>')}
 }
 
 </script>
-</body>
+<script>(function(){var pool=[["baby-getsurei", "赤ちゃんの月齢計算"], ["kijitsu-keisan", "期日計算"], ["kinenbi-countdown", "記念日カウントダウン"], ["kinmu-jikan", "勤務時間計算"], ["ninshin-shusu", "妊娠週数・出産予定日計算"], ["nissu-sabun", "日数計算"], ["pet-nenrei", "ペット年齢換算"], ["suimin-cycle", "睡眠サイクル計算"], ["seiza-ketsueki-mix", "星座×血液型占い"], ["seiza-love-today", "今日の恋愛星座占い"], ["seiza-lucky-color", "星座ラッキーカラー占い"], ["seiza-monthly", "今月の星座占い"], ["seiza-personality", "星座性格占い"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+262)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body>
 </html>

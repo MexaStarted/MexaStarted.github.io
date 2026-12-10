@@ -43,7 +43,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <label class="fld"><span>消費税率</span><span class="inwrap"><select id="ritsu"><option value="10" selected>10%（標準税率）</option><option value="8">8%（軽減税率）</option></select><em></em></span></label>
 <label class="fld"><span>税額の端数処理</span><span class="inwrap"><select id="hasu"><option value="floor" selected>切り捨て</option><option value="ceil">切り上げ</option><option value="round">四捨五入</option></select><em></em></span></label>
 <button type="button" class="calcbtn" onclick="calc()">計算する</button>
-<div id="result" class="result" style="display:none"></div>
+<div id="result" class="result" style="display:none"></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../keisha-warikan/">傾斜割り勘計算</a></li><li><a href="../koyo-hokenryo/">雇用保険料計算</a></li><li><a href="../loan-hensai/">ローン返済額計算</a></li></ul></section>
 </div>
 <section><h2>使い方と計算の考え方</h2>
 <p>インボイス（適格請求書）では、税率ごとに区分した消費税額の記載が必要です。税込金額から税額を出す場合は「税込金額×税率÷（100＋税率）」で計算します。</p>
@@ -53,7 +53,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt="">
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt="">
 </section>
-<section class="rec"><h2>こちらのサイトもオススメ</h2>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../loan-kuriage/">繰上返済シミュレーション</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="rec"><h2>こちらのサイトもオススメ</h2>
 <ul>
 <li><a href="../keigen-zeiritsu/">消費税計算（軽減税率対応）</a></li>
 <li><a href="../jikyu-nenshu/">時給から年収・月収換算</a></li>
@@ -85,5 +85,5 @@ var k=v('kingaku'),r=parseFloat(vs('ritsu'));var zei=k*r/(100+r);var h=vs('hasu'
 }
 
 </script>
-</body>
+<script>(function(){var pool=[["loan-kuriage", "繰上返済シミュレーション"], ["nenshu-jikyu", "年収から時給換算"], ["rogo-shikin", "老後資金シミュレーション"], ["shakai-hokenryo", "社会保険料の目安計算"], ["shotokuzei-kani", "所得税の簡易計算"], ["tsumitate-sim", "積立シミュレーション"], ["tukin-hikazei", "通勤手当の非課税限度額チェック"], ["warikan-keisan", "割り勘計算"], ["lucky-number-today", "今日のラッキーナンバー"], ["omikuji-today", "今日のおみくじ"], ["yume-uranai-animal", "夢占い（動物編）"], ["yume-uranai-love", "夢占い（恋愛編）"], ["yume-uranai-place", "夢占い（場所編）"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+667)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body>
 </html>

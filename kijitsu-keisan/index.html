@@ -43,7 +43,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <label class="fld"><span>日数</span><span class="inwrap"><input type="number" id="days" value="30" step="any" inputmode="decimal"><em>日</em></span></label>
 <label class="fld"><span>方向</span><span class="inwrap"><select id="dir"><option value="after" selected>日後</option><option value="before">日前</option></select><em></em></span></label>
 <button type="button" class="calcbtn" onclick="calc()">計算する</button>
-<div id="result" class="result" style="display:none"></div>
+<div id="result" class="result" style="display:none"></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../kinenbi-countdown/">記念日カウントダウン</a></li><li><a href="../kinmu-jikan/">勤務時間計算</a></li><li><a href="../nenrei-keisan/">年齢計算</a></li></ul></section>
 </div>
 <section><h2>使い方と計算の考え方</h2>
 <p>「30日後の提出期限」「発送から7日後の到着予定」など、日数を数える場面は意外と多いものです。このツールは基準日に日数を足し引きして曜日まで表示します。</p>
@@ -53,7 +53,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt="">
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt="">
 </section>
-<section class="rec"><h2>こちらのサイトもオススメ</h2>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../ninshin-shusu/">妊娠週数・出産予定日計算</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="rec"><h2>こちらのサイトもオススメ</h2>
 <ul>
 <li><a href="../nissu-sabun/">日数計算</a></li>
 <li><a href="../baby-getsurei/">赤ちゃんの月齢計算</a></li>
@@ -85,5 +85,5 @@ var b=vd('base');if(!b){R('<p>基準日を入力してください。</p>')}else
 }
 
 </script>
-</body>
+<script>(function(){var pool=[["ninshin-shusu", "妊娠週数・出産予定日計算"], ["nissu-sabun", "日数計算"], ["pet-nenrei", "ペット年齢換算"], ["suimin-cycle", "睡眠サイクル計算"], ["wareki-henkan", "和暦・西暦変換"], ["youbi-keisan", "曜日計算"], ["baby-getsurei", "赤ちゃんの月齢計算"], ["kinenbi-countdown", "記念日カウントダウン"], ["seiza-element", "星座エレメント占い"], ["seiza-item", "星座ラッキーアイテム占い"], ["seiza-ketsueki-mix", "星座×血液型占い"], ["seiza-love-today", "今日の恋愛星座占い"], ["seiza-lucky-color", "星座ラッキーカラー占い"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+912)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body>
 </html>

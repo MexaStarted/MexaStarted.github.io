@@ -43,7 +43,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <label class="fld"><span>拍子</span><span class="inwrap"><select id="beat"><option value="0">なし（全て同じ音）</option><option value="3">3拍子</option><option value="4" selected>4拍子</option><option value="6">6拍子</option></select></span></label>
 <div class="disp" id="disp">♪</div>
 <p style="text-align:center"><button type="button" class="btn2" onclick="startM()">スタート</button><button type="button" class="btn2" onclick="stopM()">ストップ</button></p>
-</div>
+</div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../recipe-henkan/">レシピ分量換算</a></li><li><a href="../shomei-shashin/">証明写真の印刷枚数計算</a></li><li><a href="../shomi-kigen/">賞味期限チェック</a></li></ul></section>
 <section><h2>使い方と計算の考え方</h2>
 <p>メトロノームは一定のテンポで拍を刻む道具です。拍子を設定すると、1拍目に高い音（アクセント）が鳴ります。</p>
 <p>BPMは1分間の拍数です。ゆっくりしたテンポから始めて、少しずつ上げるのが練習の基本です。</p>
@@ -52,7 +52,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt="">
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt="">
 </section>
-<section class="rec"><h2>こちらのサイトもオススメ</h2>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../stopwatch/">ストップウォッチ</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="rec"><h2>こちらのサイトもオススメ</h2>
 <ul>
 <li><a href="../countdown-timer/">カウントダウンタイマー</a></li>
 <li><a href="../kitchen-timer/">キッチンタイマー</a></li>
@@ -74,5 +74,5 @@ function click(accent){try{ctx=ctx||new (window.AudioContext||window.webkitAudio
 function startM(){stopM();var bpm=parseInt(document.getElementById('bpm').value)||100;bpm=Math.min(240,Math.max(30,bpm));var beat=parseInt(document.getElementById('beat').value);count=0;click(true);iv=setInterval(function(){count++;click(beat>0&&count%beat==0)},60000/bpm)}
 function stopM(){if(iv)clearInterval(iv);iv=null}
 </script>
-</body>
+<script>(function(){var pool=[["stopwatch", "ストップウォッチ"], ["countdown-timer", "カウントダウンタイマー"], ["hokosu-keisan", "歩数換算"], ["kitchen-timer", "キッチンタイマー"], ["point-kangen", "ポイント還元計算"], ["pomodoro-timer", "ポモドーロタイマー"], ["recipe-henkan", "レシピ分量換算"], ["shomei-shashin", "証明写真の印刷枚数計算"], ["lucky-food-today", "今日のラッキーフード"], ["lucky-item-today", "今日のラッキーアイテム"], ["lucky-number-today", "今日のラッキーナンバー"], ["omikuji-today", "今日のおみくじ"], ["yume-uranai-animal", "夢占い（動物編）"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+519)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("disp");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body>
 </html>

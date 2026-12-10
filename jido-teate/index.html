@@ -43,7 +43,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <label class="fld"><span>3歳〜高校生の子どもの人数</span><span class="inwrap"><input type="number" id="n2" value="1" step="any" inputmode="decimal"><em>人</em></span></label>
 <label class="fld"><span>そのうち第3子以降の人数</span><span class="inwrap"><input type="number" id="n3" value="0" step="any" inputmode="decimal"><em>人</em></span></label>
 <button type="button" class="calcbtn" onclick="calc()">計算する</button>
-<div id="result" class="result" style="display:none"></div>
+<div id="result" class="result" style="display:none"></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../hikkoshi-hiyou/">引っ越し費用の目安チェック</a></li><li><a href="../invoice-zeigaku/">インボイス消費税計算</a></li><li><a href="../jikyu-nenshu/">時給から年収・月収換算</a></li></ul></section>
 </div>
 <section><h2>使い方と計算の考え方</h2>
 <p>児童手当は、3歳未満が月15,000円、3歳から高校生年代までが月10,000円、第3子以降は年齢を問わず月30,000円が目安です。</p>
@@ -53,7 +53,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt="">
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt="">
 </section>
-<section class="rec"><h2>こちらのサイトもオススメ</h2>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../keigen-zeiritsu/">消費税計算（軽減税率対応）</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="rec"><h2>こちらのサイトもオススメ</h2>
 <ul>
 <li><a href="../yachin-tekisei/">家賃の適正価格チェック</a></li>
 <li><a href="../hikkoshi-hiyou/">引っ越し費用の目安チェック</a></li>
@@ -85,5 +85,5 @@ var base=v('n1')*15000+(v('n2')-v('n3'))*10000;var third=v('n3')*30000;var total
 }
 
 </script>
-</body>
+<script>(function(){var pool=[["keigen-zeiritsu", "消費税計算（軽減税率対応）"], ["keisha-warikan", "傾斜割り勘計算"], ["koyo-hokenryo", "雇用保険料計算"], ["loan-hensai", "ローン返済額計算"], ["loan-kuriage", "繰上返済シミュレーション"], ["nenshu-jikyu", "年収から時給換算"], ["rogo-shikin", "老後資金シミュレーション"], ["shakai-hokenryo", "社会保険料の目安計算"], ["yume-uranai-place", "夢占い（場所編）"], ["coin-uranai", "コイン占い"], ["dice-uranai", "サイコロ占い"], ["hana-uranai", "花占い"], ["janken-uranai", "じゃんけん占い"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+366)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body>
 </html>

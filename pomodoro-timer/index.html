@@ -45,7 +45,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <p style="text-align:center" id="phase">作業タイム</p>
 <p style="text-align:center"><button type="button" class="btn2" onclick="startT()">スタート</button><button type="button" class="btn2" onclick="pauseT()">一時停止</button><button type="button" class="btn2" onclick="resetT()">リセット</button></p>
 <p style="text-align:center;font-size:13px;color:#666">完了したポモドーロ： <span id="count">0</span> 回</p>
-</div>
+</div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../recipe-henkan/">レシピ分量換算</a></li><li><a href="../shomei-shashin/">証明写真の印刷枚数計算</a></li><li><a href="../shomi-kigen/">賞味期限チェック</a></li></ul></section>
 <section><h2>使い方と計算の考え方</h2>
 <p>ポモドーロテクニックは「25分集中＋5分休憩」を繰り返す時間管理法です。短い集中を積み重ねることで、長時間の作業でも集中力を保ちやすくなります。</p>
 <p>終了時には音が鳴ります。ブラウザのタブを開いたままにしてお使いください（画面を閉じるとタイマーは止まります）。</p>
@@ -54,7 +54,7 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt="">
 <a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt="">
 </section>
-<section class="rec"><h2>こちらのサイトもオススメ</h2>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../stopwatch/">ストップウォッチ</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section class="rec"><h2>こちらのサイトもオススメ</h2>
 <ul>
 <li><a href="../stopwatch/">ストップウォッチ</a></li>
 <li><a href="../metronome/">オンラインメトロノーム</a></li>
@@ -80,5 +80,5 @@ function pauseT(){clearInterval(timer);timer=null}
 function resetT(){pauseT();isWork=true;remain=(parseInt(document.getElementById('work').value)||25)*60;show()}
 show();
 </script>
-</body>
+<script>(function(){var pool=[["stopwatch", "ストップウォッチ"], ["countdown-timer", "カウントダウンタイマー"], ["hokosu-keisan", "歩数換算"], ["kitchen-timer", "キッチンタイマー"], ["metronome", "オンラインメトロノーム"], ["point-kangen", "ポイント還元計算"], ["recipe-henkan", "レシピ分量換算"], ["shomei-shashin", "証明写真の印刷枚数計算"], ["coin-uranai", "コイン占い"], ["dice-uranai", "サイコロ占い"], ["hana-uranai", "花占い"], ["janken-uranai", "じゃんけん占い"], ["koi-un-today", "今日の恋愛運"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+596)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("disp");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script></body>
 </html>
