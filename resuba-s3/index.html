@@ -433,6 +433,88 @@
   @keyframes chargePulse { from { transform: scale(1); } to { transform: scale(1.14); } }
   .title-chars span:nth-child(5) { animation-delay: 1.2s; }
   .title-chars span:nth-child(6) { animation-delay: 1.5s; }
+  /* ===== CODEX（キャラ図鑑）S2カード方式を踏襲 ===== */
+  #scr-codex { overflow: hidden; background: radial-gradient(ellipse 90% 50% at 50% 0%, rgba(64,48,140,.35), transparent 60%), linear-gradient(180deg,#07060f,#0a0b16); }
+  #cdx-particles { position:absolute; inset:0; z-index:0; pointer-events:none; }
+  .cdx-head { position:relative; z-index:2; display:flex; align-items:center; gap:10px; padding:12px 14px 4px; }
+  .cdx-back { min-width:40px; min-height:40px; border-radius:10px; border:1px solid var(--border); background:var(--panel2); color:#dfe5f0; font-size:17px; }
+  .cdx-title { font-size:19px; font-weight:900; letter-spacing:.14em; background:linear-gradient(90deg,#fff,#ffd94d,#fff); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:cdxTitleShine 3.2s linear infinite; }
+  @keyframes cdxTitleShine { to { background-position:200% 0; } }
+  .cdx-count { margin-left:auto; font-family:"DM Mono",monospace; font-size:11px; color:#9aa3b2; }
+  .cdx-sub { position:relative; z-index:2; padding:2px 14px 8px; font-size:10.5px; color:#8d97b5; line-height:1.7; }
+  .cdx-filters { position:relative; z-index:2; display:flex; gap:6px; padding:0 14px 10px; flex-wrap:wrap; }
+  .cdx-chip { flex:1; min-width:52px; padding:8px 2px; border-radius:9px; border:1px solid #2a3a55; background:#12182a; color:#9ab; font-size:11px; font-weight:800; cursor:pointer; transition:transform .15s, box-shadow .15s; }
+  .cdx-chip:active { transform:scale(.94); }
+  .cdx-chip.on { color:#10131f; box-shadow:0 0 14px var(--cc,#ffd94d); border-color:var(--cc,#ffd94d); background:linear-gradient(180deg,var(--cc,#ffd94d),color-mix(in srgb,var(--cc,#ffd94d) 55%,#000)); }
+  .cdx-scroll { position:relative; z-index:2; flex:1; overflow-y:auto; padding:2px 14px calc(26px + env(safe-area-inset-bottom,0px)); -webkit-overflow-scrolling:touch; }
+  .cdx-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; perspective:700px; }
+  @keyframes cdxPop { 0%{transform:scale(0) rotate(-10deg);opacity:0} 70%{transform:scale(1.08) rotate(1deg)} 100%{transform:scale(1) rotate(0);opacity:1} }
+  @keyframes cdxFloat { 0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,-7px)} }
+  @keyframes cdxSpin { to{transform:rotate(360deg)} }
+  @keyframes cdxSpinR { to{transform:rotate(-360deg)} }
+  @keyframes cdxSweep { 0%{transform:translateX(-170%) skewX(-20deg)} 100%{transform:translateX(270%) skewX(-20deg)} }
+  @keyframes cdxGlow { 0%,100%{box-shadow:0 0 8px var(--c)} 50%{box-shadow:0 0 24px var(--c),0 0 46px color-mix(in srgb,var(--c) 55%,transparent)} }
+  @keyframes cdxTw { 0%,100%{opacity:.12;transform:scale(.7) rotate(0deg)} 50%{opacity:1;transform:scale(1.25) rotate(40deg)} }
+  @keyframes cdxBar { from{width:0} }
+  @keyframes cdxBurst { 0%{transform:translate(0,0) scale(1);opacity:1} 100%{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0} }
+  @keyframes cdxModalIn { 0%{transform:scale(.8) translateY(26px);opacity:0} 70%{transform:scale(1.02)} 100%{transform:scale(1);opacity:1} }
+  .cdx-card { aspect-ratio:.66; border-radius:13px; border:2px solid var(--c,#555); position:relative; overflow:hidden; cursor:pointer; animation:cdxPop .45s both; display:flex; flex-direction:column; justify-content:flex-end; transition:transform .18s ease; transform-style:preserve-3d; will-change:transform; }
+  .cdx-card:hover { transform:translateY(-5px) scale(1.04); }
+  .cdx-card:active { transform:scale(.96); }
+  .cdx-card.r-UR,.cdx-card.r-SSR { animation:cdxPop .45s both, cdxGlow 2.4s 0.5s infinite; }
+  .cdx-card .emo { position:absolute; top:40%; left:50%; transform:translate(-50%,-50%); font-size:44px; z-index:3; animation:cdxFloat 3.4s ease-in-out infinite; filter:drop-shadow(0 6px 14px rgba(0,0,0,.65)); }
+  .cdx-card.r-UR .emo { font-size:50px; filter:drop-shadow(0 0 18px rgba(255,215,0,.75)); }
+  .cdx-card .top { position:absolute; top:5px; left:7px; font-size:11px; font-weight:900; z-index:4; letter-spacing:.06em; text-shadow:0 1px 4px #000; }
+  .cdx-card .role { position:absolute; top:5px; right:7px; font-size:13px; z-index:4; filter:drop-shadow(0 1px 3px #000); }
+  .cdx-card .foot { z-index:3; padding:16px 4px 7px; text-align:center; background:linear-gradient(transparent,#000d 42%); }
+  .cdx-card .nm { font-size:10.5px; font-weight:800; line-height:1.35; text-shadow:0 1px 4px #000; }
+  .cdx-card .fm { font-size:8px; color:#c9d2e4; margin-top:1px; }
+  .cdx-card .pw { font-size:9.5px; color:#FFD700; font-family:"DM Mono",monospace; margin-top:2px; }
+  .cdx-card::after { content:""; position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0; transition:opacity .2s; background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.34), transparent 55%); }
+  .cdx-card:hover::after { opacity:1; }
+  .cdxfx { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+  .cdxfx .sa { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); width:170%; aspect-ratio:1; border-radius:50%; }
+  .cdxfx .pl { position:absolute; left:50%; top:0; transform:translateX(-50%); width:62%; height:58%; }
+  .cdxfx .sw { position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent); animation:cdxSweep 3s infinite; }
+  .cdxfx .tw { position:absolute; font-size:11px; animation:cdxTw 1.8s infinite; }
+  .cdxfx .gridfx { position:absolute; inset:0; background-size:15px 15px; }
+  .cdxfx .topbar-fx { position:absolute; left:0; right:0; top:0; height:3px; }
+  /* detail modal */
+  #cdx-modal { position:absolute; inset:0; z-index:60; background:rgba(3,3,10,.93); display:none; overflow-y:auto; padding:18px 14px calc(26px + env(safe-area-inset-bottom,0px)); }
+  #cdx-modal.on { display:block; }
+  #cdx-burst { position:absolute; left:50%; top:150px; width:0; height:0; z-index:61; pointer-events:none; }
+  #cdx-burst i { position:absolute; width:7px; height:7px; border-radius:50%; animation:cdxBurst .9s ease-out both; }
+  .cdx-detail { max-width:430px; margin:0 auto; border-radius:18px; border:2px solid var(--c); background:#0a0a14; padding:18px 16px 20px; position:relative; overflow:hidden; animation:cdxModalIn .4s cubic-bezier(.3,1.35,.5,1) both; }
+  .cdx-detail .close { position:absolute; top:8px; right:12px; font-size:20px; color:#aab; z-index:6; cursor:pointer; background:none; border:none; }
+  .cdx-d-emo { font-size:78px; text-align:center; position:relative; z-index:3; animation:cdxFloat 3.2s ease-in-out infinite; transform:translateX(0); left:auto; }
+  .cdx-d-emo span { display:inline-block; filter:drop-shadow(0 0 22px var(--c)); }
+  .cdx-d-name { text-align:center; font-size:21px; font-weight:900; z-index:3; position:relative; line-height:1.35; }
+  .cdx-d-form { text-align:center; font-size:12px; color:#c9d2e4; z-index:3; position:relative; margin-top:2px; }
+  .cdx-d-badges { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin:10px 0 4px; z-index:3; position:relative; }
+  .cdx-badge { font-size:10px; font-weight:900; padding:3px 10px; border-radius:99px; border:1px solid var(--c); color:var(--c); background:color-mix(in srgb,var(--c) 14%,transparent); letter-spacing:.08em; }
+  .cdx-badge.plain { border-color:#3a4058; color:#aeb8cc; background:#14161f; }
+  .cdx-d-bp { text-align:center; font-size:15px; color:#FFD700; font-weight:900; font-family:"DM Mono",monospace; z-index:3; position:relative; margin:6px 0 12px; text-shadow:0 0 14px rgba(255,215,0,.5); }
+  .cdx-sec { position:relative; z-index:3; margin-top:16px; }
+  .cdx-sec h4 { margin:0 0 8px; font-size:12px; letter-spacing:.22em; color:var(--c); border-bottom:1px solid color-mix(in srgb,var(--c) 45%,transparent); padding-bottom:5px; }
+  .cdx-sec p { margin:0 0 8px; font-size:12.5px; line-height:1.95; color:#d5dbe8; }
+  .cdx-stat { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .cdx-stat .lab { font-size:10px; width:34px; font-weight:800; }
+  .cdx-stat .track { flex:1; height:9px; border-radius:5px; background:#1a1a2a; overflow:hidden; }
+  .cdx-stat .fillb { height:100%; border-radius:5px; animation:cdxBar .9s ease-out both; }
+  .cdx-stat .num { font-size:10px; width:44px; text-align:right; font-family:"DM Mono",monospace; color:#c9d2e4; }
+  .cdx-skill { background:#12121f; border:1px solid #2a2a44; border-left:3px solid var(--c); border-radius:10px; padding:10px 12px; margin-bottom:8px; }
+  .cdx-skill .sh { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .cdx-skill .sn { font-size:13px; font-weight:900; }
+  .cdx-skill .pow { margin-left:auto; font-size:10px; font-weight:900; color:#10131f; background:linear-gradient(180deg,#ffe97a,#e8b90f); padding:2px 8px; border-radius:99px; font-family:"DM Mono",monospace; }
+  .cdx-skill .pow.heal { background:linear-gradient(180deg,#9dffc4,#2fbf71); }
+  .cdx-skill .pow.util { background:linear-gradient(180deg,#bcd8ff,#5d9eff); color:#0a1830; }
+  .cdx-skill .sd { font-size:11.5px; line-height:1.85; color:#c3cbdd; margin-top:5px; }
+  .cdx-quote { text-align:center; font-size:13px; font-weight:700; color:#fff; background:linear-gradient(180deg,color-mix(in srgb,var(--c) 20%,transparent),transparent); border-radius:12px; padding:14px 12px; line-height:1.9; }
+  .cdx-reason { font-size:11px; color:#9aa3b2; line-height:1.85; }
+  @media (prefers-reduced-motion: reduce) {
+    .cdx-card,.cdx-card .emo,.cdxfx .sa,.cdxfx .sw,.cdxfx .tw,.cdx-title,.cdx-d-emo { animation:none !important; }
+    .cdx-card:hover { transform:none; }
+  }
 </style>
 </head>
 <body>
@@ -459,6 +541,7 @@
         <button class="btn-main" id="btn-start2" style="background:linear-gradient(180deg,#d9c8ff,var(--watcher) 60%,#7a4fd0);color:#170b33;box-shadow:0 6px 24px rgba(177,140,255,.4), inset 0 1px 0 rgba(255,255,255,.7)">▶ 第2話をはじめる</button>
         <p class="title-catch" style="margin-top:0">第2話 ― 時が止まる。理が書き換わる。<br />最後の世界に、終わりが来る。</p>
         <button class="btn-sub" id="btn-synopsis">前シーズンのあらすじ</button>
+        <button class="btn-sub" id="btn-codex" style="border-color:#8a6d1f;color:#ffd94d;background:linear-gradient(180deg,#2a2008,#171106)">📖 キャラ図鑑（カード帳）</button>
       </div>
       <div id="synopsis">
         舞台は、いつもの町。言い合いバトル「レスバ」で町の平和を守る<b>開発者</b>は、この町で一番強い男。相棒は、元気な<b>ねこ</b>と、敬語の<b>かえる</b>。<br />
@@ -564,6 +647,22 @@
       <button class="btn-main" id="btn-next-ep">▶ 第2話へ進む</button>
       <button class="btn-main" id="btn-replay">↻ この話をもう一度</button>
       <button class="btn-sub" id="btn-totitle">タイトルへ戻る</button>
+    </div>
+  </section>
+  <!-- CODEX（キャラ図鑑） -->
+  <section id="scr-codex" class="screen">
+    <canvas id="cdx-particles" aria-hidden="true"></canvas>
+    <div class="cdx-head">
+      <button class="cdx-back" id="cdx-back" aria-label="タイトルへ戻る">←</button>
+      <div class="cdx-title">📖 キャラ図鑑</div>
+      <div class="cdx-count" id="cdx-count"></div>
+    </div>
+    <div class="cdx-sub">カード帳 ― レアリティは Season 2 のカード方式（N／R／SR／SSR／UR）を踏襲。覚醒しているキャラは覚醒形態で収録。カードをタップで詳細。</div>
+    <div class="cdx-filters" id="cdx-filters"></div>
+    <div class="cdx-scroll"><div class="cdx-grid" id="cdx-grid"></div></div>
+    <div id="cdx-modal" role="dialog" aria-label="キャラクター詳細">
+      <div id="cdx-burst" aria-hidden="true"></div>
+      <div id="cdx-detail-wrap"></div>
     </div>
   </section>
 </div>
@@ -1910,6 +2009,360 @@ $("#btn-synopsis").addEventListener("click", () => {
 });
 $("#btn-replay").addEventListener("click", () => startEpisode(END_EP));
 $("#btn-totitle").addEventListener("click", () => { sfx.select(); BGM.setMode("story"); showScreen("scr-title"); });
+
+/* ================= CODEX（キャラ図鑑） =================
+レアリティ体系・カード演出は Season 2（マルチバース英雄召喚）の
+カード方式を踏襲：N #9aa0b0 / R #5dca8a / SR #5d9eff /
+SSR #c8a0ff / UR #FFD700。覚醒キャラは覚醒形態で収録。 */
+const CDX_RC = { N:"#9aa0b0", R:"#5dca8a", SR:"#5d9eff", SSR:"#c8a0ff", UR:"#FFD700"};
+const CDX_ORDER = { UR:0, SSR:1, SR:2, R:3, N:4};
+const CDX_ROLE = { attacker:"⚔️ アタッカー", tank:"🛡️ タンク", healer:"💚 ヒーラー", buffer:"✨ バッファー", debuffer:"⭐ デバッファー", god:"👁️ 神格", threat:"🌀 脅威"};
+const CODEX = [
+{ id:"the-dev", name:"THE 開発者", form:"創造の神『開発者』", emoji:"👨‍💻", rarity:"UR", role:"god", affil:"現実世界の外側", bp:9999999,
+stats:{hp:100,atk:100,def:100,spd:100,sup:100},
+bio:["現実世界のさらに外側に、たった一人で鎮座する絶対の頂点。現実世界すら、その創造物に過ぎない。Season 1 の真の隠しボスとして、現実の生みの親「THE 開発者」本人が登場し、開発者たちと対峙した。倒せば TRUE END。",
+"主人公「開発者」と同名である理由は、シリーズ最大の未解決の謎。分身か、同一存在か、神に至る種かは不明。かえるに宿っていた闇の魂は、この創造の神の影・悪しき片割れだった。"],
+skills:[
+{n:"天地創造",i:"🌌",pow:"威力 ∞",cls:"util",d:"無から現実世界そのものを生み出す。攻撃ではなく「世界を書く」行為であり、作中のあらゆる存在はその記述の内側にいる。"},
+{n:"全消去",i:"🕳️",pow:"威力 ∞",cls:"",d:"書いたものを消す。存在・歴史・概念ごと無かったことにできる、創造と対になる権能。"}],
+passive:"あらゆるデバフ・即死・無効化が効かない。理の外側ではなく、理そのものの作者。",
+quote:"「面白いとは、誰かの生活がちょっと楽になるのを見て自分がうれしい、その繰り返しの全部」",
+reason:"UR ― 現実世界すら創造物とする絶対の頂点。全キャラ中、格が別次元。"},
+{ id:"pien", name:"ピエンターズ", form:"評議会／世界の終わり", emoji:"🌀", rarity:"UR", role:"threat", affil:"評議会", bp:9999998,
+stats:{hp:100,atk:100,def:100,spd:100,sup:0},
+bio:["シリーズ最大の脅威。笑顔の姿をした、世界の「終わり」そのもの。Season 2 では「あらゆる可能性が固まって生まれたエントロピー（秩序の崩壊の流れ）」、RESUBA では「現実世界とデバイスの狭間に存在する、全生命の想い・思想・願いの具現化」とされる。",
+"評議会を組織し、現実世界で想われなくなった世界を刈り取るのが掟。王はぴえん王。個々の戦闘力すら規格外で、宇宙そのものとなった田村くん（マルチバーサルエターニティ）を手を振るだけで消した。倒せば現実世界の土台（エントロピー）が崩れて全てが消えるため、正面からは倒せない「詰み」の存在。Season 3 第2話ではアース1にも現れ、現実改変で攻撃を無効化した。"],
+skills:[
+{n:"存在抹消",i:"🌀",pow:"威力 ∞",cls:"",d:"対象を創作物ごと消し去る。魂の欠片すら残らず、天国が無い今は行き場すら存在しない完全消滅になる。"},
+{n:"現実改変",i:"🎭",pow:"防御 ∞",cls:"util",d:"攻撃そのものを「無かったこと」にする。第2話では開発者たちのあらゆる攻撃が無効化された。"},
+{n:"自爆チャージ",i:"💥",pow:"威力 ×99.9",cls:"",d:"世界ごと吹き飛ばす自爆。アース1の開発者はエネルギー吸収で受け止めたが、深い眠りについた。"}],
+passive:"倒せば現実世界の土台が崩壊し全てが消える。無限に湧く数も含め、正面突破は不可能。",
+quote:"「創作物の消滅を開始する」",
+reason:"UR ― 倒せば世界ごと終わる、シリーズ最大の脅威。個の力も数も規格外。"},
+{ id:"frog-true", name:"真！カエル", form:"無から有を生む者／最後の砦", emoji:"🐸", rarity:"UR", role:"tank", affil:"アース1995", bp:9876543,
+stats:{hp:100,atk:92,def:100,spd:60,sup:98},
+bio:["臆病で敬語のタンク。その敬語は、過去の後悔から身につけた「鎧」だった。彼の体にはもう一つの魂「闇のかえる」が宿っていた。闇の魂は創造の神『開発者』の影・悪しき片割れで、かつて世界最悪の凶悪事件を起こした極悪人。しかし壊し続ける自分に耐えられなくなり、弱く優しい「今のかえる」の魂を創って自ら消えた存在だった。",
+"ウイルスに感染し、「自分でいるうちに殺してほしい」と願うも叶わず怪物化して倒された。死後、天国で闇の魂と対峙し、殺さず「受け止める」ことを選んで融合し、真！カエルとして覚醒。創造の神と対をなす根源の格を持ち、消えたアース1995を創り直し、死んだ仲間たちを現世へ呼び戻した。個の力ではピエンターズを遥かに凌ぐが無限の数には抗えないため、無限に宇宙を創造し続けてピエンターズの目を引きつけ、時間を稼ぐ「最後の砦」の役割を引き受けている。"],
+skills:[
+{n:"無限宇宙創造",i:"🌠",pow:"生成 ∞",cls:"util",d:"無から宇宙を生み続ける。ピエンターズの目を引きつけ、仲間がケリをつけるまでの時間を稼ぐ、最後の砦の権能。"},
+{n:"現実書き換え",i:"🐸✨",pow:"回復 全快",cls:"heal",d:"消滅したアース1995を創り直し、死んだ博士・ねこ・UFO乗組員・サーモン・クソバカを呼び戻した。味方全員全回復＋致死無効に相当。"},
+{n:"絶対防衛・全身全霊",i:"🛡️",pow:"回復 100%",cls:"heal",d:"盾の王の真髄。味方全員のHPを全回復し、全員に致死ダメージ無効を1回付与する。"}],
+passive:"味方全体への致死ダメージを常にHP1で防ぐ。闇を殺さず抱きしめた者だけが持つ、創造の神と対をなす根源の格。",
+quote:"「ぼくがぼくでいるうちに、殺して」――その願いを越えて、彼は全てを受け止めた。",
+reason:"UR ― 創造の神と対をなす根源の格。ピエンターズ一体を凌ぐ個の力と、無限宇宙創造の権能。"},
+{ id:"dev-gx", name:"開発者GX", form:"無限のパワーソース／永遠の成長", emoji:"👨‍💻", rarity:"UR", role:"attacker", affil:"アース1995", bp:9765432,
+stats:{hp:95,atk:100,def:90,spd:95,sup:70},
+bio:["無料アプリ「ShiftMemo」の作者で、本シリーズの主人公。家賃も払えない貧乏さだが、「面白い」への情熱と仲間思いが武器。Season 1 では覚醒して真・開発者となり、神ジョーク「この宇宙、レビューしたら星5つけといたぞ」を得た。",
+"RESUBA では仲間を全て失い、マルチバーサルインフィニティに負の感情を浄化されて開発者GXへ覚醒。無限のパワーソースを宿し、永遠に成長し続ける究極形態。マルチバーサルエターニティを倒し、ウォッチャーに救われ、最後の1%の宇宙を目指して立ち上がった。彼の名が創造の神『開発者』と同一である理由は、作中最大の謎のまま残されている。"],
+skills:[
+{n:"観測完了の一撃",i:"🧑‍💻💥",pow:"威力 ×5.0",cls:"",d:"全てを観測し、終わらせる。敵全体に防御無視・確定クリティカルの特大ダメージ。成長し続けるため威力は上限なし。"},
+{n:"神ジョーク「この宇宙、レビューしたら星5つけといたぞ」",i:"⭐",pow:"威力 ×4.5",cls:"",d:"真・開発者覚醒時に得た禁断の神ジョーク。言葉のバトル「レスバ」の到達点。"},
+{n:"エネルギー吸収",i:"🌀",pow:"吸収 ∞",cls:"util",d:"ピエンターズ級の自爆エネルギーすら受け止めて消滅させる（Season 3 第2話のアース1の開発者も同系統の力を見せた）。"}],
+passive:"敵全ての強化とパッシブを無効化。毎ターン必殺ゲージが満タンになる。戦うほど、生きるほど強くなる。上限は存在しない。",
+quote:"「面白いとは、誰かの生活がちょっと楽になるのを見て自分がうれしい、その繰り返しの全部」",
+reason:"UR ― 無限パワーソースで永遠に成長し続ける究極形態。エターニティ撃破の実績。"},
+{ id:"cat-eden", name:"ねこ", form:"THE EDEN融合／玉座のねこ", emoji:"🐱", rarity:"UR", role:"healer", affil:"天国（創り直された）", bp:9654321,
+stats:{hp:100,atk:0,def:100,spd:80,sup:100},
+bio:["元ヤクザのヒーラー。親分に拾われ、親分が足を洗う際に突き放されて堅気の道を行かされた過去を持つ。荒い口調だが情に厚く、パーティを「家族」と認める。かえるも博士も、どうしても斬れなかった男。既存作で単独の覚醒イベントが無かったのは、ねこだけだった。",
+"Season 3 第3話（構想）：クソバカがピエンターズに完全消滅させられ、怒りが頂点に達した瞬間、波長が合って精神だけが天界の大天使ミカエルの屋敷へワープする。天国はインカージョンで消えたが、構成エネルギー「THE EDEN」の核だけが残り、行き場を失った死者の魂を吸って肥大化していた。ねこの波長はエデンと深く繋がっており、ミカエルと融合してエデンのパワーを全て自由に使えるようになる。出来ることは癒すことだけに特化した究極進化。戦いの後、ねこは天国を創り直し、その玉座に永遠に座り続ける。ねこが天国に居ないと天国は機能を失うため、仲間とは永遠の別れになる。"],
+skills:[
+{n:"THE EDEN ― 無限の癒し",i:"✨",pow:"回復 ∞",cls:"heal",d:"消滅すら上回る速度で味方を癒し続ける。何度消されかけても即座に全快する、殺すことが不可能になる回復。攻撃力はゼロ。"},
+{n:"天国創出",i:"👑",pow:"生成 ∞",cls:"util",d:"全マルチバース・全創作物・全現実世界の死者の行き場である天国を創り直す。土地は死者の数に合わせて無限に増大する。維持には玉座に座り続けることが必須。"},
+{n:"九生連撃・親分の極意",i:"🐱⚔️",pow:"威力 ×1.5×9連",cls:"",d:"精神世界で思い出した親分の極意。9連撃で敵を切り裂き、最後の一撃の後、次のターン自分が無敵になる。覚醒前のねこの最大火力。"}],
+passive:"攻撃手段を持たない代わり、回復速度が消滅を上回る。玉座に座る限り、全ての死者の魂は還る場所を持つ。",
+quote:"「来い。ここがお前らの、帰る場所じゃ」",
+reason:"UR ― 天国そのものを維持する存在。攻撃ゼロ・回復無限という、SS格の中でも異質な到達点。"},
+{ id:"tamura-eternity", name:"田村くん", form:"マルチバーサルエターニティ", emoji:"🕴️", rarity:"UR", role:"threat", affil:"地球の核", bp:9543210,
+stats:{hp:100,atk:98,def:95,spd:70,sup:40},
+bio:["全シリーズを通じた元凶にして、人類の祖。神々がエターニティの水晶と神々全員の力で創った最初の有機生命体で、RESUBA では10億歳とされる。ハデスが密かに闇のエネルギーを注入していた。神々におもちゃにされ憎悪を抱き、神々を皆殺しにしようとして地球の核に封印された。",
+"ウイルスは彼が博士に自分の細胞を培養させて作らせたもの。人類は核から滲み出た彼のエネルギー（遺伝子）から生まれた「副産物」で、全人類は彼の子孫。さらに RESUBA では「エターニティの正体は田村くん自身」という二重の真相が明かされる。ハデスを欺いて「田村くん」として生まれ、核で10億年かけて神々から奪ったエネルギーを精製・増大させ、宇宙そのものになろうとする「組織者」だった。地球と融合して紅き星となり、最終的には宇宙の概念そのものマルチバーサルエターニティへ進化したが、ピエンターズに一瞥で消された／開発者GXに敗れた後ピエンターズに消し炭にされた。"],
+skills:[
+{n:"存在抹消",i:"🌌",pow:"威力 ×9.9",cls:"",d:"宇宙の概念そのものとしての消去。仲間たちを一人ずつ消していった、現実書き換えの力。"},
+{n:"地球融合 ― 紅き星",i:"🔴",pow:"威力 ×8.0",cls:"",d:"地球と融合し、紅き星と化して戦う。地表は150度を突破し、80億の生命が30分で絶滅した。"},
+{n:"ウイルス散布",i:"🦠",pow:"継続 ×3.0",cls:"",d:"自分の細胞を培養させたウイルスで世界をゾンビ化させる。Season 2／RESUBA の悲劇の元凶。"}],
+passive:"全人類の体に彼のエネルギーが宿る。その力を増大させられると、絶！形態の覚醒材料にもなる。",
+quote:"「君たちのおかげで、僕は出られる。…ありがとう。」",
+reason:"UR ― 宇宙そのものへ進化した存在。ピエンターズと開発者GX以外に止める術が無かった。"},
+{ id:"michael", name:"ミカエル", form:"最強の大天使／THE EDENの番人", emoji:"👼", rarity:"UR", role:"god", affil:"天界", bp:9432109,
+stats:{hp:98,atk:95,def:98,spd:85,sup:100},
+bio:["天国に居た最強の大天使。Season 3 第3話（構想）で、ねこと邂逅する。天国と地獄はインカージョンで衝突・消滅したが、天国を構成していた無限のパワーソース「THE EDEN」の核だけは消滅を免れ、ミカエルは虚無に浮かぶ屋敷でそれを守り続けていた。行き場を失った死者の魂を吸い続け、エデンは際限なく肥大化している。",
+"ねこの波長がエデンと深く繋がっていることを語り、ねこと融合する。DCのミカエルとルシファーのような関係性で、エデンのパワーを全て自由に使えるようになるのは、癒すことだけに特化したねこだった。"],
+skills:[
+{n:"THE EDEN 授与",i:"👼✨",pow:"付与 ∞",cls:"util",d:"天界を構成する無限のパワーソースを、波長の合う者へ融合させる。受け手の性質により、力は癒しだけに特化した。"},
+{n:"天界の守護",i:"🛡️",pow:"防御 ×9.0",cls:"util",d:"天国が消えた後も、エデンの核と屋敷を虚無の中で守り続けた最強の大天使の守り。"}],
+passive:"天国が消滅しても消えなかった存在。死者の魂の行き場が無い時代を、一人で見届けてきた。",
+quote:"「エデンの力は、癒すことしかできない。それでも、受けるか」",
+reason:"UR ― 最強の大天使にして、無限のパワーソースTHE EDENの番人。ねこ覚醒の鍵。"},
+{ id:"watcher", name:"ウォッチャー", form:"真観測者", emoji:"👁️", rarity:"SSR", role:"buffer", affil:"マルチバース", bp:8765432,
+stats:{hp:85,atk:70,def:90,spd:90,sup:98},
+bio:["マルチバースの観測者。Season 1 のラスボスであり、永遠の孤独から「面白い」を求めて世界を消してきた存在。Season 1 の結末では死なず、Season 2 では世界が歪むのを見て逃げていたことが判明する。",
+"RESUBA では「各宇宙ごとに一体ずつ存在し、宇宙が消えると共に消滅する」が、開発者GXを救った個体は唯一ハードウェアとプログラムの間を移動できる特殊なウォッチャーだと明かされる。アース1995のウォッチャーは Season 1 の戦いの過程で一行が気づかぬうちに殺してしまっており、そのバグこそがピエンターズ襲来の原因だった。Season 3 第2話では「エターニティに会いに行くぞ」と言い残して去った。"],
+skills:[
+{n:"次元観測",i:"👁️‍🗨️",pow:"味方火力 ×2.0",cls:"util",d:"敵全員の弱点を看破し、味方全員の与ダメージを3ターン2倍にする。観測者の特権。"},
+{n:"次元干渉",i:"🌐",pow:"強化 永続",cls:"util",d:"毎ターン味方全体を強化し続ける（解除不能）。味方全員の必殺クールダウンも無くす。"}],
+passive:"敵全ての弱点を看破する。死なない。勝てないが、勝ちもしない枠。",
+quote:"「エターニティに会いに行くぞ」",
+reason:"SSR ― 世界を消してきた観測者。個の火力より、理を書き換える支援の格で判定。"},
+{ id:"ufo-king", name:"UFOきんぐ", form:"絶！UFOきんぐ", emoji:"🛸", rarity:"SSR", role:"buffer", affil:"アース1995", bp:8543210,
+stats:{hp:88,atk:85,def:88,spd:92,sup:95},
+bio:["「あうー」としか話せない宇宙人。Season 1 では観光で来ていたことが判明し、故郷の星は滅びて地球が新しい故郷になる。RESUBA 第11話で明かされる出自はマカロニ星出身で、他の星を侵略するための兵器として生まれた瞬間から体を切り裂かれ改造され、言葉を発する能力を奪われた存在。彼の言葉が通じるのは、心が繋がり本当の仲間になれた相手だけという特殊能力ゆえだった。",
+"Season 2 では巨人の王と融合して ver.2（英語を話す）になり、RESUBA では王 UFO THE KING の力を継承して UFOきんぐ（本体がUFOそのものになる）へ、さらに絶！UFOきんぐへと覚醒する。死者の国編では単身で鬼の王と無数の鬼を超技術で塵にした。かえるの結晶を拾い、博士のゾンビにトドメを刺すなど、静かな決断の役どころが多い。"],
+skills:[
+{n:"マルチバース干渉",i:"🛸✨",pow:"全能力 +50%",cls:"util",d:"並行世界の力を引き寄せる。味方全員の全能力を3ターン大幅アップ。"},
+{n:"光線銃ZAP",i:"👽💫",pow:"威力 ×3.5",cls:"",d:"マルチバース由来の光線。敵単体に大ダメージ。"},
+{n:"超技術 ― 塵化",i:"🌠",pow:"威力 ×6.0",cls:"",d:"死者の国で鬼の王と無数の鬼を単身で塵にした、王の力を継承した者の超技術。"}],
+passive:"味方全体の全能力を底上げする。本当の仲間にだけ言葉が通じる。",
+quote:"「あうー！（訳：任せろ）」",
+reason:"SSR ― 王の力の継承者で絶！覚醒済み。鬼の王を単身で塵にした実績。"},
+{ id:"salmon", name:"サーモン握り", form:"マルチバース召喚／不沈の握り", emoji:"🍣", rarity:"SSR", role:"tank", affil:"アース1995", bp:8432109,
+stats:{hp:95,atk:65,def:95,spd:45,sup:80},
+bio:["17歳の少女で、博士の孫。事故死した後、博士が宇宙誕生（核の存在）のエネルギーで「サーモン握りの形で復活させた」存在。本人は記憶を上書きされ気づいていなかった。スピンオフでは、彼女が生前「自分は重荷だ」と思い詰めて17歳で自ら命を絶っていた過去が明かされる。",
+"米の一粒から別世界の英雄を召喚する「マルチバース召喚」の力を持ち、その源は博士の執念が礎になったとされる。動機は「復讐」から「博士が愛した世界を守りたい」へ変わっていく。真！カエルによって現世に呼び戻され、Season 3 第3話（構想）ではねこの永遠の別れを見届ける側になる。"],
+skills:[
+{n:"マルチバース召喚",i:"🍚✨",pow:"召喚 ∞",cls:"util",d:"米の一粒から別宇宙の英雄を呼び出す。召喚先の格次第で戦況が一変する、規格外の切り札。"},
+{n:"無限の握り",i:"🍣✨",pow:"回復 100%",cls:"heal",d:"味方全員HP全回復＋全状態異常解除＋次の被弾無効。不沈の握りの真髄。"},
+{n:"サーモンの握り",i:"🍣",pow:"回復 80%",cls:"heal",d:"米の力を解き放つ。味方全員80%回復＋自分にバリア。"}],
+passive:"パーティ全員がHP1未満でも1ターン耐える。自分が場にいる限り味方は即死しない。",
+quote:"「おじいちゃんが愛した世界を、守りたい」",
+reason:"SSR ― マルチバース召喚という規格外の切り札と、不沈のタンク性能。"},
+{ id:"infinity", name:"マルチバーサルインフィニティ", form:"可能性の具現化", emoji:"♾️", rarity:"SSR", role:"god", affil:"マルチバース", bp:8321098,
+stats:{hp:90,atk:60,def:90,spd:80,sup:100},
+bio:["「可能性」の具現化で、エターニティの対となる者。仲間を全て失った開発者の負の感情を浄化し、開発者GX 誕生のきっかけを作った存在。",
+"直接戦う姿は描かれていないが、絶望の底にいた開発者を「永遠に成長し続ける究極形態」へ押し上げた功績は、物語の転換点そのもの。可能性が尽きない限り消えない、という性質を持つとされる。"],
+skills:[
+{n:"負の感情の浄化",i:"♾️✨",pow:"覚醒付与",cls:"util",d:"対象の憎しみと悲しみを浄化し、無限のパワーソースを宿す器へ変える。開発者GX誕生の引き金。"}],
+passive:"可能性が残る限り消滅しない。エターニティ（終わり）の対概念。",
+quote:"「可能性は、まだ尽きていない」",
+reason:"SSR ― 開発者GXを生んだ可能性の具現化。戦闘描写が無いためURには置かない。"},
+{ id:"aphrodite", name:"アフロディーテ", form:"コズミックエンティティ", emoji:"🗽", rarity:"SSR", role:"god", affil:"神々", bp:8210987,
+stats:{hp:88,atk:80,def:85,spd:75,sup:95},
+bio:["全100柱のコズミックエンティティの一柱で、地球を見守る神。田村くんを核に封印した戦の生き残りで、堕落した神々の中でまだ意志を残す数少ない存在。",
+"地球が紅き星と化した絶望の場面で現れ、「人類の体には田村くんのエネルギーが宿っている。それを増大させ、彼の力で彼に対抗させる」という最後の賭けを提案。彼女の力で開発者たちの内なる田村くんのエネルギーが解放され、絶！開発者・絶！ねこ・絶！サーモン握り・絶！UFOきんぐの覚醒が生まれた。RESUBA 第10話では神々と共に加勢し、息絶える。"],
+skills:[
+{n:"絶！覚醒の解放",i:"✨",pow:"全能力 ×3.0",cls:"util",d:"内なる田村くんのエネルギーを解放し、仲間全員を絶！形態へ覚醒させる。神の最後の賭け。"},
+{n:"地球の守護",i:"🌍",pow:"防御 ×5.0",cls:"util",d:"コズミックエンティティとして地球を見守り続けてきた神の守り。"}],
+passive:"堕落した神々の中で、最後まで人類の側に立った。",
+quote:"「人類の体には、田村くんのエネルギーが宿っている」",
+reason:"SSR ― 全100柱のコズミックエンティティの一柱。絶！覚醒を生んだ神格。"},
+{ id:"kusobaka", name:"クソバカ", form:"緋焔の剣士", emoji:"⚔️", rarity:"SR", role:"attacker", affil:"死者の国", bp:7654321,
+stats:{hp:70,atk:88,def:60,spd:85,sup:30},
+bio:["鬼狩りの末裔の17歳の剣士。生き別れた妹タケシを探して死者の国を往く。高潔なのに「クソバカ」と自称するのは、昔未熟さゆえに守れなかったものへの戒め。死者の国編では人を喰らう吸血鬼天使と戦うかえるたちに助太刀し、仲間に加わった。",
+"真！カエルによって現世に呼び戻されたが、Season 3 第3話（構想）ではピエンターズからサーモンを庇い、創作物として完全消滅する。妹タケシの魂の救済は未回収のまま――ただし、ねこが創り直す天国にタケシの魂は還れるようになる。覚醒イベントは無いまま散る、物語で最も残酷な退場の一つ。"],
+skills:[
+{n:"緋焔剣 ― 鬼狩りの一閃",i:"🔥⚔️",pow:"威力 ×4.0",cls:"",d:"鬼狩りの末裔に伝わる緋焔の剣技。吸血鬼天使（堕天使）と渡り合った一閃。"},
+{n:"庇い身",i:"🛡️",pow:"肩代わり 100%",cls:"util",d:"味方への致死攻撃を全て引き受ける。守れなかった戒めを背負う者の、最後の選択。"}],
+passive:"守れなかったものへの戒めとして自らをクソバカと呼ぶ。妹タケシを探し続ける執念。",
+quote:"「タケシ。すまない、兄は、また守れなかった」",
+reason:"SR ― 吸血鬼天使と渡り合う剣の腕前。覚醒は無いが、物語上の重さは格上級。"},
+{ id:"reviewer", name:"☆1レビュアー", form:"星0の宣告者", emoji:"🧑‍🎨", rarity:"SR", role:"debuffer", affil:"アース1995", bp:7543210,
+stats:{hp:60,atk:82,def:55,spd:90,sup:75},
+bio:["Season 1 第2話のボス。夢を折られた元・創作者で、酷評の嵐の中で心が壊れた。ボスストーリーでは再び創る側へ還る。Season 2 では感染したかえるを一閃で斬るという最も重い役目を負い、仲間に加わった。",
+"RESUBA では死後も未練で化けて出るが、かえるとサーモンの共闘で成仏する。Season 3 第3話（構想）では再登場し、ピエンターズを一閃で切り裂く。創作物を消す存在であるピエンターズに刃が届くのは、酷評という言葉で創作物を殺してきた「同類」だから――という理屈が立つ。天国が無いため、成仏しても魂の行き場が無く彷徨っていた可能性がある。"],
+skills:[
+{n:"星0の宣告",i:"⭐0",pow:"威力 ×1.2＋弱体",cls:"",d:"誠実なる星0レビュー。敵全体に小ダメージ＋全能力3ターン大ダウン。攻撃時、相手の全能力を大きく下げる。"},
+{n:"一閃 ― かえるを斬った剣",i:"⚔️",pow:"威力 ×4.5",cls:"",d:"誰にも斬れなかったかえるを、一閃で斬った剣。Season 3 第3話（構想）ではピエンターズをも切り裂く。"}],
+passive:"創作物を言葉で殺してきた者ゆえ、創作物を消す存在にも刃が届く。",
+quote:"「星、0だ」",
+reason:"SR ― かえるを斬った剣と星0の弱体。ピエンターズを斬れる理屈を持つ数少ない存在。"},
+{ id:"doctor", name:"博士", form:"タムラ研究所の研究者", emoji:"👴", rarity:"SR", role:"buffer", affil:"タムラ研究所", bp:7432109,
+stats:{hp:50,atk:30,def:50,spd:40,sup:95},
+bio:["サーモンの祖父で、タムラ研究所の研究者。孫を事故で失い、核の存在のエネルギーで蘇らせることに全てを賭けた。ウイルス研究の第一人者でもある。田村くんに自分の細胞を培養させられ、ウイルスの元凶の一端を担わされた。",
+"死因は作品ごとに異なる（Season 2 では見えない力に握り潰され、RESUBA では変異したペットの三つ首チワワに首をもぎ取られる）。死後は天国でかえると出会い、かえるの二つの魂の謎を解き明かすキーパーソンになる。サーモンとの再会では「生きているうちに苦しみに気づいてやれなかった」と謝罪した。真！カエルによって現世に呼び戻される。"],
+skills:[
+{n:"核エネルギー蘇生",i:"🧬",pow:"蘇生 1回",cls:"heal",d:"宇宙誕生のエネルギーで死者を蘇らせる禁忌の研究。サーモン握りを生んだ技術。"},
+{n:"魂の計測",i:"🔬",pow:"看破",cls:"util",d:"計測器で魂の状態を解析する。かえるの中に魂が二つあることを突き止めた。"}],
+passive:"孫を蘇らせる執念が、サーモンのマルチバース召喚の礎になった。",
+quote:"「生きているうちに苦しみに気づいてやれなかった。蘇らせることばかりに必死で」",
+reason:"SR ― 戦闘力は低いが、蘇生技術と魂の解析は物語の根幹を動かした。"},
+{ id:"dev-earth1", name:"開発者", form:"アース1／最強の男", emoji:"🧑‍💻", rarity:"SR", role:"attacker", affil:"アース1", bp:7321098,
+stats:{hp:75,atk:90,def:70,spd:80,sup:40},
+bio:["Season 3 の主人公。アース1の開発者で、言い合いバトル「レスバ」で町の平和を守る、この町で一番強い男。相棒は元気なねこと敬語のかえる。町の自称・最強、田村くんをわずか3手で倒し、通算40戦全勝。",
+"勝っても勝っても満たされず、「敵が弱すぎて相手がいない寂しさ」を抱えている。第2話ではピエンターズの現実改変で攻撃が無効化される負けイベントを経験し、自爆チャージをエネルギー吸収で受け止めて深い眠りについた。マルチバースのことは知らない。"],
+skills:[
+{n:"真・神ジョーク「本気で来い。俺も本気で返す」",i:"🧑‍💻💥",pow:"威力 ×5.0",cls:"",d:"必殺技専用のド派手な6秒ムービーと共に放たれる、アース1最強の一撃。"},
+{n:"エネルギー吸収",i:"🌀",pow:"吸収 特大",cls:"util",d:"ピエンターズの自爆チャージを受け止めて消滅させた。代償として深い眠りにつく。"},
+{n:"デバッグの一撃",i:"🧑‍💻",pow:"威力 ×3.0",cls:"",d:"バグを正確に潰す。敵単体に大ダメージ。"}],
+passive:"アース1では敵なし。ただし理の外側の存在には通用しない。",
+quote:"「本気でぶつかり合える相手が、どこかにいないものか」",
+reason:"SR ― アース1最強でピエンターズの自爆すら受け止めたが、覚醒形態の格には届かない。"},
+{ id:"cat-earth1", name:"ねこ", form:"アース1", emoji:"🐱", rarity:"R", role:"healer", affil:"アース1", bp:6543210,
+stats:{hp:65,atk:45,def:60,spd:75,sup:85},
+bio:["Season 3 のアース1のねこ。開発者の相棒で、元気なヒーラー。マルチバースのことも、別世界で自分が天国の玉座に座る運命も知らない。",
+"第1話では田村くん戦の後も変わらず開発者を支え、第2話では止まった世界の中でピエンターズと対峙した。アース1995のねことは別人だが、家族思いな気質は同じ。"],
+skills:[
+{n:"肉球マッサージ",i:"🐱",pow:"回復 50%",cls:"heal",d:"やわらかい肉球で癒す。味方全員のHPを50%回復。"},
+{n:"九生の祝福",i:"🐱✨",pow:"再生 5ターン",cls:"heal",d:"九つの命を分け与える。味方全員に5ターン再生を付与する。"}],
+passive:"毎ターン味方全体を大きく回復する。",
+quote:"「儂が一番よく知っとる」",
+reason:"R ― アース1の相棒ヒーラー。覚醒形態（THE EDEN融合）とは別カードとして収録。"},
+{ id:"frog-earth1", name:"かえる", form:"アース1", emoji:"🐸", rarity:"R", role:"tank", affil:"アース1", bp:6432109,
+stats:{hp:80,atk:35,def:85,spd:40,sup:55},
+bio:["Season 3 のアース1のかえる。敬語のタンクで、開発者とねこの相棒。マルチバースのことも、別世界の自分が真！カエルとして無限に宇宙を創造し続けていることも知らない。",
+"第2話では止まった世界の中で、ピエンターズの現実改変を前にしても開発者の側を離れなかった。臆病だが、守ることに関しては誰より頑固。"],
+skills:[
+{n:"思い出の盾",i:"🐸",pow:"致死無効 ×1",cls:"util",d:"皆の記憶で守る。味方全員に1回の致死無効を付与する。"},
+{n:"かばう",i:"🛡️",pow:"肩代わり",cls:"util",d:"味方が倒れそうな時、必ずかばう。タンクの本分。"}],
+passive:"味方が倒れそうな時必ずかばう。",
+quote:"「落ち着いてください、開発者どの。まず深呼吸を」",
+reason:"R ― アース1の盾役。覚醒形態（真！カエル）とは別カードとして収録。"},
+{ id:"tamura-earth1", name:"田村くん", form:"アース1／自称・最強", emoji:"🥋", rarity:"R", role:"attacker", affil:"アース1", bp:6321098,
+stats:{hp:70,atk:72,def:65,spd:60,sup:20},
+bio:["アース1の田村くん。町の自称・最強を名乗り、開発者に挑み続ける男。第1話ではわずか3手で倒された。通算40戦全敗（開発者視点では全勝）。",
+"アース1995の田村くん（人類の祖・マルチバーサルエターニティ）とは別人。ただし名前が同じであること自体が、この世界の不穏な符号になっている。"],
+skills:[
+{n:"自称・最強の拳",i:"🥋",pow:"威力 ×2.0",cls:"",d:"町の自称・最強の拳。開発者には3手で返り討ちにされたが、一般人相手なら十分に強い。"}],
+passive:"40回負けても挑み続ける。その執念だけは本物。",
+quote:"「今度こそ、勝つ！」",
+reason:"R ― アース1の自称・最強。覚醒形態（エターニティ）とは別カードとして収録。"},
+{ id:"oni-ooya", name:"鬼大家", form:"伝説の鬼の末裔", emoji:"👹", rarity:"N", role:"attacker", affil:"アース1995", bp:5432109,
+stats:{hp:60,atk:55,def:50,spd:35,sup:15},
+bio:["記念すべき最初のボス。家賃滞納で開発者を追い出しにかかり、ねこの提案で「レスバで勝負」することになった。伝説の鬼の末裔を名乗る。",
+"後日談では自分を許し、ゾンビ化・死後も含めて何度も物語に絡む、数少ない「普通の人間」の敵。死者の国編では闇カエルに「仲間」という言葉を投げかけ、一瞬その瞳を揺らした。好きなものは家賃の振込通知、嫌いなものは言い訳。「来月まで」は3回まで。"],
+skills:[
+{n:"滞納者死刑執行",i:"📜",pow:"威力 ×2.5",cls:"",d:"大家の必殺技。滞納者への容赦ない宣告。"},
+{n:"家賃督促",i:"👹",pow:"威力 ×1.5",cls:"",d:"「おい開発者ァ！今月の家賃、まだもらっとらんぞ！」"}],
+passive:"神も宇宙も関係ない、生活の理不尽そのもの。だからこそ物語の原点。",
+quote:"「おい開発者ァ！今月の家賃、まだもらっとらんぞ！」",
+reason:"N ― 最初のボスにして普通の人間。レア度は最低でも、物語の原点としての価値は別格。"}
+];
+
+function cdxBG(r){if(r==="UR")return"radial-gradient(ellipse at 50% 30%,#2a2008,#0a0802 70%,#040301)";if(r==="SSR")return"radial-gradient(ellipse at 50% 30%,#1f1430,#0c0818 75%)";if(r==="SR")return"radial-gradient(ellipse at 50% 30%,#0a1830,#060e1a 75%)";if(r==="R")return"radial-gradient(ellipse at 50% 30%,#0a2018,#060f0a 75%)";return"linear-gradient(160deg,#15151c,#0c0c12)";}
+function cdxFX(r){var col=CDX_RC[r];var h='<div class="cdxfx">';
+  if(r==="UR"){h+='<div class="sa" style="background:conic-gradient(from 0deg,transparent,'+col+'33,transparent,rgba(255,255,255,.13),transparent,'+col+'33,transparent);animation:cdxSpin 14s linear infinite"></div><div class="sa" style="width:125%;border-radius:50%;border:1px solid '+col+'66;animation:cdxSpinR 9s linear infinite"></div><div class="pl" style="background:linear-gradient('+col+'55,transparent)"></div><div class="tw" style="left:20%;top:20%;color:'+col+'">✦</div><div class="tw" style="right:18%;top:32%;color:#fff;animation-delay:.6s">✦</div><div class="tw" style="left:26%;top:58%;color:'+col+';animation-delay:1.1s">✦</div><div class="sw"></div>';}
+  else if(r==="SSR"){h+='<div class="sa" style="background:conic-gradient(from 0deg,transparent,'+col+'33,transparent,'+col+'22,transparent);animation:cdxSpin 18s linear infinite"></div><div class="tw" style="left:22%;top:24%;color:'+col+'">✦</div><div class="tw" style="right:22%;top:52%;color:#fff;animation-delay:.8s">✦</div><div class="sw" style="animation-duration:4s"></div>';}
+  else if(r==="SR"){h+='<div class="gridfx" style="background-image:linear-gradient(transparent 92%,'+col+'22 92%),linear-gradient(90deg,transparent 92%,'+col+'22 92%)"></div><div class="sw" style="animation-duration:5s;background:linear-gradient(90deg,transparent,'+col+'44,transparent)"></div>';}
+  else if(r==="R"){h+='<div class="topbar-fx" style="background:'+col+';box-shadow:0 0 8px '+col+'"></div>';}
+  h+="</div>";return h;}
+let cdxFilter="ALL";
+function cdxFmt(n){return n.toLocaleString("ja-JP");}
+function renderCodex(){
+  const list=CODEX.filter(c=>cdxFilter==="ALL"||c.rarity===cdxFilter)
+    .slice().sort((a,b)=>CDX_ORDER[a.rarity]-CDX_ORDER[b.rarity]||b.bp-a.bp);
+  $("#cdx-count").textContent="収録 "+CODEX.length+" 体";
+  $("#cdx-grid").innerHTML=list.map((c,i)=>{
+    const col=CDX_RC[c.rarity];
+    return '<div class="cdx-card r-'+c.rarity+'" data-id="'+c.id+'" style="--c:'+col+';background:'+cdxBG(c.rarity)+';animation-delay:'+(i*0.045)+'s" role="button" aria-label="'+c.name+'">'
+      +cdxFX(c.rarity)
+      +'<div class="top" style="color:'+col+'">'+c.rarity+'</div>'
+      +'<div class="role">'+CDX_ROLE[c.role].split(" ")[0]+'</div>'
+      +'<div class="emo">'+c.emoji+'</div>'
+      +'<div class="foot"><div class="nm">'+c.name+'</div><div class="fm">'+c.form+'</div><div class="pw">⚔ '+cdxFmt(c.bp)+' BP</div></div></div>';
+  }).join("");
+  document.querySelectorAll(".cdx-card").forEach(el=>{
+    el.addEventListener("click",()=>openCodexDetail(el.dataset.id));
+    el.addEventListener("pointermove",ev=>{
+      const r=el.getBoundingClientRect();
+      const x=(ev.clientX-r.left)/r.width, y=(ev.clientY-r.top)/r.height;
+      el.style.setProperty("--mx",(x*100)+"%"); el.style.setProperty("--my",(y*100)+"%");
+      if(!RM) el.style.transform="perspective(600px) rotateY("+((x-.5)*14)+"deg) rotateX("+((.5-y)*12)+"deg) translateY(-4px) scale(1.04)";
+    });
+    el.addEventListener("pointerleave",()=>{ el.style.transform=""; });
+  });
+}
+function renderCodexFilters(){
+  const counts={ALL:CODEX.length};
+  CODEX.forEach(c=>counts[c.rarity]=(counts[c.rarity]||0)+1);
+  $("#cdx-filters").innerHTML=["ALL","UR","SSR","SR","R","N"].map(r=>{
+    const col=r==="ALL"?"#ffd94d":CDX_RC[r];
+    return '<button class="cdx-chip'+(cdxFilter===r?" on":"")+'" data-r="'+r+'" style="--cc:'+col+'">'+r+' '+(counts[r]||0)+'</button>';
+  }).join("");
+  document.querySelectorAll(".cdx-chip").forEach(b=>b.addEventListener("click",()=>{
+    cdxFilter=b.dataset.r; sfx.select(); renderCodexFilters(); renderCodex();
+  }));
+}
+const CDX_STAT=[["hp","HP","#5dca8a"],["atk","ATK","#ff6b6b"],["def","DEF","#5d9eff"],["spd","SPD","#FFD700"],["sup","SUP","#c8a0ff"]];
+function openCodexDetail(id){
+  const c=CODEX.find(x=>x.id===id); if(!c)return;
+  const col=CDX_RC[c.rarity];
+  sfx.select();
+  const stats=CDX_STAT.map(([k,lab,sc])=>{
+    const v=c.stats[k];
+    const disp=v>=100?"∞":v;
+    const bg=v>=100?"linear-gradient(90deg,#ff6b6b,#FFD700,#5dca8a,#5d9eff,#c8a0ff)":sc;
+    return '<div class="cdx-stat"><span class="lab" style="color:'+sc+'">'+lab+'</span><div class="track"><div class="fillb" style="width:'+Math.min(v,100)+'%;background:'+bg+'"></div></div><span class="num">'+disp+'</span></div>';
+  }).join("");
+  const skills=c.skills.map(s=>
+    '<div class="cdx-skill"><div class="sh"><span>'+s.i+'</span><span class="sn">'+s.n+'</span><span class="pow '+s.cls+'">'+s.pow+'</span></div><div class="sd">'+s.d+'</div></div>'
+  ).join("");
+  $("#cdx-detail-wrap").innerHTML=
+    '<div class="cdx-detail" style="--c:'+col+';background:'+cdxBG(c.rarity)+'">'
+    +cdxFX(c.rarity)
+    +'<button class="close" id="cdx-close" aria-label="閉じる">✕</button>'
+    +'<div class="cdx-d-emo"><span>'+c.emoji+'</span></div>'
+    +'<div class="cdx-d-name">'+c.name+'</div>'
+    +'<div class="cdx-d-form">'+c.form+'</div>'
+    +'<div class="cdx-d-badges"><span class="cdx-badge">'+c.rarity+'</span><span class="cdx-badge plain">'+CDX_ROLE[c.role]+'</span><span class="cdx-badge plain">'+c.affil+'</span></div>'
+    +'<div class="cdx-d-bp">⚔ '+cdxFmt(c.bp)+' BP</div>'
+    +'<div class="cdx-sec"><h4>ステータス</h4>'+stats+'</div>'
+    +'<div class="cdx-sec"><h4>生い立ち・設定</h4>'+c.bio.map(p=>"<p>"+p+"</p>").join("")+'</div>'
+    +'<div class="cdx-sec"><h4>技・必殺技</h4>'+skills+'</div>'
+    +'<div class="cdx-sec"><h4>パッシブ</h4><p>'+c.passive+'</p></div>'
+    +'<div class="cdx-sec"><div class="cdx-quote">'+c.quote+'</div></div>'
+    +'<div class="cdx-sec"><h4>レア度判定</h4><div class="cdx-reason">'+c.reason+'</div></div>'
+    +'</div>';
+  const modal=$("#cdx-modal"); modal.classList.add("on"); modal.scrollTop=0;
+  $("#cdx-close").addEventListener("click",closeCodexDetail);
+  if(!RM){
+    const burst=$("#cdx-burst"); burst.innerHTML="";
+    const n=c.rarity==="UR"?42:c.rarity==="SSR"?30:c.rarity==="SR"?20:12;
+    for(let i=0;i<n;i++){
+      const p=document.createElement("i");
+      const ang=Math.random()*Math.PI*2, dist=60+Math.random()*150;
+      p.style.setProperty("--bx",Math.cos(ang)*dist+"px");
+      p.style.setProperty("--by",Math.sin(ang)*dist+"px");
+      p.style.background=i%3?col:"#ffffff";
+      p.style.boxShadow="0 0 8px "+col;
+      p.style.animationDelay=(Math.random()*0.12)+"s";
+      burst.appendChild(p);
+    }
+    setTimeout(()=>{burst.innerHTML="";},1400);
+  }
+}
+function closeCodexDetail(){ $("#cdx-modal").classList.remove("on"); sfx.select(); }
+$("#cdx-modal").addEventListener("click",ev=>{ if(ev.target.id==="cdx-modal") closeCodexDetail(); });
+
+/* codex background particles */
+const CDX_P={cv:null,ctx:null,ps:[],raf:0,on:false};
+function cdxParticlesStart(){
+  if(RM)return;
+  const cv=$("#cdx-particles"); if(!cv)return;
+  CDX_P.cv=cv; CDX_P.ctx=cv.getContext("2d");
+  const resize=()=>{ cv.width=cv.clientWidth*devicePixelRatio; cv.height=cv.clientHeight*devicePixelRatio; };
+  resize();
+  const cols=["#FFD700","#c8a0ff","#5d9eff","#5dca8a","#ffffff"];
+  CDX_P.ps=Array.from({length:70},()=>({
+    x:Math.random(), y:Math.random(), r:0.8+Math.random()*2.2,
+    vy:-(0.0004+Math.random()*0.0012), vx:(Math.random()-.5)*0.0004,
+    c:cols[Math.floor(Math.random()*cols.length)], ph:Math.random()*Math.PI*2
+  }));
+  CDX_P.on=true;
+  const tick=t=>{
+    if(!CDX_P.on)return;
+    const {ctx}=CDX_P, W=cv.width, H=cv.height;
+    ctx.clearRect(0,0,W,H);
+    CDX_P.ps.forEach(p=>{
+      p.y+=p.vy; p.x+=p.vx+Math.sin(t/900+p.ph)*0.0002;
+      if(p.y<-0.02){p.y=1.02;p.x=Math.random();}
+      if(p.x<-0.02)p.x=1.02; if(p.x>1.02)p.x=-0.02;
+      const tw=0.35+0.65*Math.abs(Math.sin(t/700+p.ph));
+      ctx.globalAlpha=tw*0.85; ctx.fillStyle=p.c;
+      ctx.shadowColor=p.c; ctx.shadowBlur=8*devicePixelRatio;
+      ctx.beginPath(); ctx.arc(p.x*W,p.y*H,p.r*devicePixelRatio,0,Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha=1; ctx.shadowBlur=0;
+    CDX_P.raf=requestAnimationFrame(tick);
+  };
+  CDX_P.raf=requestAnimationFrame(tick);
+}
+function cdxParticlesStop(){ CDX_P.on=false; cancelAnimationFrame(CDX_P.raf); }
+
+$("#btn-codex").addEventListener("click",()=>{
+  sfx.select(); renderCodexFilters(); renderCodex(); showScreen("scr-codex"); cdxParticlesStart();
+});
+$("#cdx-back").addEventListener("click",()=>{
+  sfx.select(); closeCodexDetailSilent(); cdxParticlesStop(); showScreen("scr-title");
+});
+function closeCodexDetailSilent(){ $("#cdx-modal").classList.remove("on"); }
 </script>
 <!-- site-analytics -->
 <script>
