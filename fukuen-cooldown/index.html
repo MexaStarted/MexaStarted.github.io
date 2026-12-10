@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>復縁冷却期間カウンター｜連絡してもいい日がわかる無料診断</title>
+<meta name="description" content="別れた日と別れ方を入れるだけ。冷却期間の目安日数と「連絡を考えていい日」「落ち着いて判断できる日」を日付で計算します。今日が何日目かもプログレスバーで確認できます。">
+<meta property="og:title" content="復縁冷却期間カウンター">
+<meta property="og:description" content="別れた日と別れ方を入れるだけ。冷却期間の目安と「連絡を考えていい日」を日付で計算する無料診断です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/fukuen-cooldown/">
+<link rel="canonical" href="https://mexastarted.github.io/fukuen-cooldown/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:linear-gradient(160deg,#fff1f5,#e8fbf8);color:#3a2b33;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:1.75rem;text-align:center;margin:.4em 0;line-height:1.4;color:#d6336c}
+h1 .accent{color:#0f9b8e}
+.sub{text-align:center;font-size:.98rem;margin:.2em 0 0}
+.sub b{color:#d6336c}
+.hero-badge{display:inline-block;background:#d6336c;color:#fff;border-radius:999px;padding:4px 14px;font-size:.8rem;font-weight:bold}
+.hero{text-align:center;margin:8px 0 4px}
+button.main{display:block;margin:18px auto;background:linear-gradient(135deg,#ff5d8f,#ff8fb3);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.1rem;font-weight:bold;cursor:pointer;width:100%;max-width:360px;box-shadow:0 6px 0 #d6336c,0 10px 20px rgba(214,51,108,.35)}
+button.main:active{transform:translateY(4px);box-shadow:0 2px 0 #d6336c}
+button.main.teal{background:linear-gradient(135deg,#17b8a6,#4ecdc4);box-shadow:0 6px 0 #0f9b8e,0 10px 20px rgba(15,155,142,.3)}
+button.main.teal:active{box-shadow:0 2px 0 #0f9b8e}
+.form-card{background:#fff;border-radius:18px;padding:20px 18px;margin:20px 0;box-shadow:0 8px 24px rgba(214,51,108,.12);border:2px solid #ffd6e3}
+.form-card label{display:block;font-weight:bold;font-size:.92rem;margin:14px 0 4px;color:#d6336c}
+.form-card label:first-child{margin-top:0}
+input[type=date],select{width:100%;padding:12px;border-radius:10px;border:2px solid #ffd6e3;font-size:1rem;background:#fffdfd;color:#3a2b33}
+.hint{font-size:.8rem;color:#888;margin:2px 0 0}
+.result-card{background:#fff;border-radius:18px;padding:22px 18px;margin:20px 0;box-shadow:0 10px 28px rgba(214,51,108,.15);border:3px solid #ff5d8f}
+.result-card h2{font-size:1.2rem;margin:.1em 0 .6em;color:#d6336c;text-align:center}
+.big-days{text-align:center;font-size:2.6rem;font-weight:bold;color:#d6336c;line-height:1.1}
+.big-days small{font-size:1rem;color:#3a2b33}
+.date-row{display:flex;gap:10px;margin:14px 0}
+.date-box{flex:1;background:#fff1f5;border-radius:12px;padding:12px 8px;text-align:center}
+.date-box.teal{background:#e8fbf8}
+.date-box .lbl{font-size:.8rem;font-weight:bold;color:#d6336c}
+.date-box.teal .lbl{color:#0f9b8e}
+.date-box .val{font-size:1.15rem;font-weight:bold;margin-top:2px}
+.progress-wrap{margin:16px 0 4px}
+.progress-label{display:flex;justify-content:space-between;font-size:.85rem;font-weight:bold}
+.progress{height:16px;background:#ffe3ec;border-radius:999px;overflow:hidden;margin-top:4px}
+.progress .bar{height:100%;background:linear-gradient(90deg,#ff5d8f,#4ecdc4);border-radius:999px;width:0%}
+.progress-msg{text-align:center;font-size:.9rem;font-weight:bold;color:#d6336c;margin-top:8px}
+.todo{background:#fff;border-radius:12px;padding:14px 16px;margin-top:16px;border:2px solid #ffd6e3}
+.todo h3{font-size:1rem;margin:.1em 0 .5em;color:#d6336c}
+.todo ul{list-style:none;padding:0;margin:0}
+.todo li{margin:.5em 0;font-size:.93rem}
+.todo li input{margin-right:8px;transform:scale(1.2)}
+.dont{background:#f7f7f7;border-radius:12px;padding:14px 16px;margin-top:12px}
+.dont h3{font-size:1rem;margin:.1em 0 .5em;color:#666}
+.dont ul{margin:0;padding-left:20px;font-size:.93rem}
+.dont li{margin:.4em 0}
+.note{font-size:.8rem;opacity:.9;background:rgba(214,51,108,.08);border-radius:10px;padding:10px 12px}
+.ad-slot{border:2px dashed #d6336c;border-radius:10px;padding:14px;text-align:center;margin:22px 0;background:#fff;font-size:.85rem}
+.rec{background:#fff;border-radius:12px;padding:14px 18px;margin-top:22px;box-shadow:0 4px 14px rgba(0,0,0,.06)} .rec h2{font-size:1.05rem;margin:.2em 0 .5em;color:#d6336c}
+.rec ul{list-style:none;padding:0;margin:0} .rec li{margin:.45em 0} .rec a{color:#0f9b8e}
+footer{text-align:center;font-size:.8rem;opacity:.85;margin-top:26px}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:2px solid #ffd6e3;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.sticky-bar span{font-size:.85rem;font-weight:bold;color:#d6336c}
+.sticky-bar button{background:linear-gradient(135deg,#ff5d8f,#ff8fb3);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:1rem;font-weight:bold;cursor:pointer;box-shadow:0 4px 0 #d6336c;white-space:nowrap}
+.sticky-bar button:active{transform:translateY(3px);box-shadow:0 1px 0 #d6336c}
+</style></head><body><div class="wrap">
+<header>
+<div class="hero"><span class="hero-badge">無料・登録不要</span></div>
+<h1>復縁冷却期間<br><span class="accent">カウンター</span></h1>
+<p class="sub">別れた日と別れ方を入れるだけ。<br><b>「連絡してもいい日」が日付でわかる</b>、冷却期間の目安診断です。</p>
+</header>
+
+<button class="main" id="ctaTop" onclick="document.getElementById('formCard').scrollIntoView({behavior:'smooth'})">冷却期間を計算する</button>
+
+<section class="form-card" id="formCard">
+<label for="breakupDate">別れた日</label>
+<input type="date" id="breakupDate">
+<p class="hint">わからない場合は、おおよその日でOKです。</p>
+
+<label for="how">別れ方</label>
+<select id="how">
+<option value="dumped">相手から別れを告げられた</option>
+<option value="dumper">自分から別れを告げた</option>
+<option value="fight">喧嘩のあと</option>
+<option value="fade">自然消滅・連絡が途切れた</option>
+<option value="notHate">「嫌いになったわけじゃない」と言われた</option>
+<option value="distance">遠距離・環境の変化</option>
+<option value="trust">信頼を失う出来事があった</option>
+</select>
+
+<label for="length">付き合った期間</label>
+<select id="length">
+<option value="short">3か月未満</option>
+<option value="mid" selected>3か月〜1年</option>
+<option value="long">1〜3年</option>
+<option value="verylong">3年以上</option>
+</select>
+
+<label for="lastContact">最後に連絡した日</label>
+<input type="date" id="lastContact">
+<p class="hint">連絡を取っていない場合は、別れた日と同じ日でOKです。</p>
+
+<button class="main teal" id="calcBtn">冷却期間を計算する</button>
+</section>
+
+<div id="resultArea"></div>
+<div id="extraOut"></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily .pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../tarot-crush/">片思いタロット</a></li><li><a href="../aisho-seiza/">星座相性占い</a></li><li><a href="../kidoku-moyamoya/">既読スルー・モヤモヤ診断</a></li></ul></section>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow sponsored">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow sponsored">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt=""></section>
+<p class="note">※この診断はエンターテインメントです。結果はあくまで目安としてお楽しみください。人の気持ちや関係は人それぞれで、診断結果がそのまま当てはまるとは限りません。</p>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../tarot-future/">近い未来タロット</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><nav class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../tarot-crush/">片思いタロット</a></li>
+<li><a href="../tarot-future/">近い未来タロット</a></li>
+<li><a href="../tarot-one-card/">ワンカードタロット</a></li>
+<li><a href="../aisho-seiza/">星座相性占い</a></li>
+<li><a href="../kidoku-moyamoya/">既読スルー・モヤモヤ診断</a></li>
+<li><a href="../spiritual-uranai/">スピリチュアル占い</a></li>
+<li><a href="../">サイト集トップ（ハブ）</a></li>
+</ul></nav>
+<footer>© MexaStarted</footer>
+</div>
+<div class="sticky-bar"><span>連絡する日、決まってますか？</span><button onclick="document.getElementById('formCard').scrollIntoView({behavior:'smooth'})">冷却期間を計算</button></div>
+<script>
+var BASE={
+  dumped:{min:90,typ:120,max:180,label:'相手から別れを告げられた'},
+  dumper:{min:30,typ:60,max:90,label:'自分から別れを告げた'},
+  fight:{min:14,typ:30,max:45,label:'喧嘩のあと'},
+  fade:{min:45,typ:60,max:90,label:'自然消滅・連絡が途切れた'},
+  notHate:{min:60,typ:90,max:120,label:'「嫌いになったわけじゃない」と言われた'},
+  distance:{min:30,typ:60,max:90,label:'遠距離・環境の変化'},
+  trust:{min:120,typ:150,max:180,label:'信頼を失う出来事があった'}
+};
+var MULT={short:0.7,mid:1,long:1.2,verylong:1.4};
+var LEN_LABEL={short:'3か月未満',mid:'3か月〜1年',long:'1〜3年',verylong:'3年以上'};
+function fmt(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';}
+function addDays(d,n){var r=new Date(d);r.setDate(r.getDate()+n);return r;}
+function parseDate(v){if(!v)return null;var p=v.split('-');if(p.length!==3)return null;var d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d)?null:d;}
+function calc(){
+  var b=parseDate(document.getElementById('breakupDate').value);
+  var how=document.getElementById('how').value;
+  var len=document.getElementById('length').value;
+  var lc=parseDate(document.getElementById('lastContact').value);
+  if(!b){alert('別れた日を入力してください。');document.getElementById('breakupDate').focus();return;}
+  var today=new Date();today.setHours(0,0,0,0);
+  if(b>today){alert('別れた日が未来の日付になっています。');return;}
+  var start=b;
+  var restarted=false;
+  if(lc&&lc>b){start=lc;restarted=true;}
+  var base=BASE[how];
+  var days=Math.round(base.typ*MULT[len]);
+  var minD=Math.round(base.min*MULT[len]);
+  var maxD=Math.round(base.max*MULT[len]);
+  var contactDate=addDays(start,days);
+  var judgeDate=addDays(contactDate,14);
+  var elapsed=Math.floor((today-start)/86400000);
+  if(elapsed<0)elapsed=0;
+  var pct=days>0?Math.min(100,Math.round(elapsed/days*100)):100;
+  var remain=days-elapsed;
+  var msg;
+  if(remain<=0){msg='冷却期間の目安を過ぎました。焦らず、自分の気持ちが落ち着いているか確かめてから連絡を考えてみてください。';}
+  else if(pct<25){msg='まだ序盤です。今は自分の時間を取り戻す時期の目安です。';}
+  else if(pct<60){msg='折り返し地点が見えてきました。焦らず過ごす時期の目安です。';}
+  else if(pct<100){msg='あと少しです。連絡するなら、どんな言葉を送るかゆっくり考えておく時期の目安です。';}
+  else{msg='冷却期間の目安を過ぎました。';}
+  var startNote=restarted?'冷却期間の起点は、最後に連絡した日（'+fmt(start)+'）を目安にしています。':'冷却期間の起点は、別れた日（'+fmt(start)+'）を目安にしています。';
+  var todos=[
+    '今日は自分の好きなことを1つだけする',
+    '相手のSNSを1日見ないで過ごす',
+    '友だちと1回、恋以外の話で盛り上がる',
+    '別れた理由を紙に書き出して整理する',
+    '連絡したくなった気持ちをメモに残す（送らない）',
+    '部屋の片付けや模様替えで気分を変える',
+    '来週の楽しみを1つだけ予定に入れる'
+  ];
+  var html='<section class="result-card"><h2>あなたの冷却期間の目安</h2>'
+    +'<p style="text-align:center;font-size:.9rem;margin:.2em 0">別れ方：'+base.label+' ／ 付き合った期間：'+LEN_LABEL[len]+'</p>'
+    +'<div class="big-days">'+days+'<small> 日</small></div>'
+    +'<p style="text-align:center;font-size:.9rem;margin:.2em 0">目安の範囲：約'+minD+'日〜'+maxD+'日</p>'
+    +'<div class="date-row"><div class="date-box"><div class="lbl">連絡を考えていい日</div><div class="val">'+fmt(contactDate)+'</div></div>'
+    +'<div class="date-box teal"><div class="lbl">落ち着いて判断できる日</div><div class="val">'+fmt(judgeDate)+'</div></div></div>'
+    +'<p style="font-size:.85rem;text-align:center;margin:.2em 0">'+startNote+'</p>'
+    +'<div class="progress-wrap"><div class="progress-label"><span>今日は冷却 '+elapsed+'日目</span><span>'+pct+'%</span></div>'
+    +'<div class="progress"><div class="bar" style="width:'+pct+'%"></div></div>'
+    +'<p class="progress-msg">'+msg+'</p></div>'
+    +'<div class="todo"><h3>今週やることチェックリスト</h3><ul>'
+    +todos.map(function(t,i){return '<li><label><input type="checkbox" id="todo'+i+'"> '+t+'</label></li>';}).join('')
+    +'</ul></div>'
+    +'<div class="dont"><h3>やらないことリスト</h3><ul>'
+    +'<li>深夜の勢いで長文の連絡を送る</li>'
+    +'<li>相手のSNSを何度もチェックする</li>'
+    +'<li>共通の友だちに相手の近況を聞き回る</li>'
+    +'<li>「もう連絡していい？」と何度も確認する</li>'
+    +'<li>相手の気持ちを決めつけて責めるような連絡をする</li>'
+    +'</ul></div>'
+    +'<p style="font-size:.8rem;color:#888;margin-top:12px">※日数は一般的な目安です。状況によって前後します。連絡するかどうかは、自分の気持ちが落ち着いてから判断するのがおすすめです。</p>'
+    +'</section>';
+  document.getElementById('resultArea').innerHTML=html;
+  document.getElementById('resultArea').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('calcBtn').addEventListener('click',calc);
+</script><script>(function(){var pool=[["tarot-crush", "片思いタロット"], ["tarot-future", "近い未来タロット"], ["tarot-one-card", "ワンカードタロット"], ["aisho-seiza", "星座相性占い"], ["kidoku-moyamoya", "既読スルー・モヤモヤ診断"], ["spiritual-uranai", "スピリチュアル占い"], ["tarot-today", "今日のタロット"], ["tarot-yes-no", "YES/NOタロット"], ["love-tarot-uranai", "恋愛タロット占い"], ["oracle-moon-card", "月オラクルカード"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+176)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("resultArea");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='fukuen-cooldown';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

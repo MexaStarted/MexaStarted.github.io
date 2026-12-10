@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星座ランキング・メーカー｜今日の12星座TOP5を無料でチェック</title>
+<meta name="description" content="日替わりテーマの12星座ランキングを毎日自動生成。「連絡が来る星座」「恋が進む星座」など、その日のTOP5とあなたの星座の順位・メッセージ、ラッキーカラーを無料でチェックできます。">
+<meta property="og:title" content="星座ランキング・メーカー｜今日の12星座TOP5">
+<meta property="og:description" content="日替わりテーマで12星座をランキング！あなたの星座は何位？順位とメッセージ、ラッキーカラーを無料でチェック。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/seiza-ranking-maker/">
+<link rel="canonical" href="https://mexastarted.github.io/seiza-ranking-maker/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#fdf2f8 0%,#ede9fe 55%,#e0f2fe 100%);color:#3b2d4d;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+header{text-align:center;padding:14px 0 6px}
+.badge{display:inline-block;background:#7c3aed;color:#fff;border-radius:999px;padding:4px 14px;font-size:.8rem;font-weight:bold;letter-spacing:.05em}
+h1{font-size:1.85rem;line-height:1.3;margin:.5em 0.2em;color:#5b21b6}
+h1.pop{color:#db2777}
+.sub{font-size:.98rem;color:#5b4a6e;margin:.2em 0 0}
+.theme-pill{display:inline-block;margin-top:14px;background:#fff;border:2px solid #db2777;color:#db2777;border-radius:999px;padding:6px 16px;font-weight:bold;font-size:.95rem;box-shadow:0 4px 0 #fbcfe8}
+.date-line{font-size:.85rem;color:#7a6a90;margin-top:10px}
+button.main{display:block;margin:20px auto 6px;background:linear-gradient(135deg,#db2777,#7c3aed);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.1rem;font-weight:bold;cursor:pointer;width:100%;max-width:360px;box-shadow:0 8px 0 rgba(124,58,237,.35),0 12px 24px rgba(219,39,119,.25)}
+button.main:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(124,58,237,.35)}
+.cta-note{text-align:center;font-size:.8rem;color:#7a6a90}
+h2{font-size:1.15rem;color:#5b21b6;margin:1.6em 0.5em;text-align:center}
+h2.star{color:#db2777}
+.sign-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.sign-grid button{border:2px solid #e9d5ff;background:#fff;border-radius:16px;padding:12px 4px;cursor:pointer;font-size:.9rem;font-weight:bold;color:#4c1d95;box-shadow:0 4px 0 #e9d5ff}
+.sign-grid button.ic{font-size:1.7rem;display:block}
+.sign-grid button.sel{background:#7c3aed;color:#fff;border-color:#7c3aed;box-shadow:0 4px 0 #4c1d95}
+.sign-grid button:active{transform:scale(.97)}
+#resultArea{min-height:10px}
+.result-card{background:linear-gradient(170deg,#7c3aed,#db2777 70%,#f472b6);color:#fff;border-radius:24px;padding:26px 20px 22px;text-align:center;box-shadow:0 14px 30px rgba(124,58,237,.35);animation:fadein.45s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.result-card.rank-label{font-size:.85rem;letter-spacing:.15em;opacity:.9}
+.result-card.rank-num{font-size:3.4rem;font-weight:bold;line-height:1.1}
+.result-card.rank-num small{font-size:1.4rem}
+.result-card.sign-name{font-size:1.5rem;font-weight:bold;margin:.2em 0}
+.result-card.sign-dates{font-size:.8rem;opacity:.85}
+.result-card.msg{background:rgba(255,255,255,.94);color:#3b2d4d;border-radius:16px;padding:14px 16px;margin:16px 0 10px;font-size:.95rem;text-align:left}
+.lucky{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.lucky span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:5px 12px;font-size:.85rem}
+.rank-list{list-style:none;padding:0;margin:0}
+.rank-list li{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0;display:flex;align-items:center;gap:10px;box-shadow:0 3px 10px rgba(124,58,237,.08)}
+.rank-list li.top{background:linear-gradient(90deg,#fdf2f8,#ede9fe);border:2px solid #f9a8d4}
+.rank-list.rnum{font-weight:bold;font-size:1.15rem;color:#db2777;min-width:2.2em;text-align:center}
+.rank-list.rsign{font-weight:bold}
+.rank-list.rmsg{font-size:.82rem;color:#5b4a6e}
+.copy-box{text-align:center;margin:18px 0}
+button.copy{background:#fff;color:#7c3aed;border:2px solid #7c3aed;border-radius:999px;padding:12px 22px;font-size:.95rem;font-weight:bold;cursor:pointer;box-shadow:0 4px 0 #e9d5ff;width:100%;max-width:360px}
+button.copy:active{transform:translateY(3px);box-shadow:0 1px 0 #e9d5ff}
+.copy-done{color:#16a34a;font-weight:bold;font-size:.9rem;margin-top:8px;min-height:1.4em}
+.ad-slot{border:2px dashed #db2777;border-radius:10px;padding:14px;text-align:center;margin:22px 0;background:rgba(255,255,255,.7);font-size:.85rem;color:#5b4a6e}
+.note{font-size:.8rem;color:#5b4a6e;background:rgba(255,255,255,.75);border-radius:10px;padding:10px 12px}
+.rec{background:#fff;border-radius:12px;padding:14px 18px;margin-top:22px;box-shadow:0 3px 10px rgba(124,58,237,.08)}.rec h2{font-size:1.05rem;margin:.2em 0.5em}
+.rec ul{list-style:none;padding:0;margin:0}.rec li{margin:.45em 0}.rec a{color:#7c3aed;font-weight:bold}
+footer{text-align:center;font-size:.8rem;color:#7a6a90;margin-top:26px}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:2px solid #f9a8d4;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50;box-shadow:0 -4px 16px rgba(124,58,237,.15)}
+.sticky-bar span{font-size:.85rem;font-weight:bold;color:#5b21b6}
+.sticky-bar button{background:linear-gradient(135deg,#db2777,#7c3aed);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:.95rem;font-weight:bold;cursor:pointer;box-shadow:0 4px 0 rgba(124,58,237,.3)}
+</style></head><body><div class="wrap">
+<header>
+<span class="badge">毎日更新・無料</span>
+<h1>今日の星座<br><span class="pop">ランキング</span>・メーカー</h1>
+<p class="sub">日替わりテーマで12星座をランキング！<br>あなたの星座は何位？順位とメッセージを今すぐチェック。</p>
+<p><span class="theme-pill" id="themePill">今日のテーマ</span></p>
+<p class="date-line" id="dateLine"></p>
+</header>
+
+<button class="main" id="topBtn">あなたの星座を選んで順位を見る</button>
+<p class="cta-note">タップするだけ・登録不要・無料</p>
+
+<h2><span class="star">★</span> あなたの星座を選んでください</h2>
+<div class="sign-grid" id="signGrid"></div>
+
+<div id="resultArea"></div>
+
+<section id="top5Sec" style="display:none">
+<h2><span class="star">★</span> 今日のTOP5</h2>
+<ol class="rank-list" id="top5List"></ol>
+<h2><span class="star">★</span> 12星座すべての順位</h2>
+<ol class="rank-list" id="fullList"></ol>
+<div class="copy-box">
+<button class="copy" id="copyBtn">Threads投稿用テキストをコピーする</button>
+<p class="copy-done" id="copyDone"></p>
+</div>
+</section>
+<div id="extraOut"></div><style>.circ-box{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:16px 18px;margin:16px 0;color:#222;text-align:left}.circ-box h2{font-size:17px;margin:0 0 8px}.circ-box ul{margin:0;padding-left:20px}.circ-box li{margin:4px 0}.circ-box p{margin:4px 0}.circ-daily.pick{font-size:18px;font-weight:bold}</style><section class="circ-box circ-next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../aisho-seiza/">相性占い・星座</a></li><li><a href="../tarot-today/">今日のタロット</a></li><li><a href="../tarot-one-card/">ワンカードタロット</a></li></ul></section>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt=""></section>
+<p class="note">※この占い・診断はエンターテインメントです。結果は目安としてお楽しみください。占いの結果は未来を保証するものではありません。</p>
+<section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../tarot-crush/">片思いタロット</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><nav class="rec"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../aisho-seiza/">相性占い・星座</a></li>
+<li><a href="../tarot-today/">今日のタロット</a></li>
+<li><a href="../tarot-one-card/">ワンカードタロット</a></li>
+<li><a href="../spiritual-uranai/">スピリチュアル占い</a></li>
+<li><a href="../yume-uranai-love/">夢占い・恋愛</a></li>
+<li><a href="../tarot-crush/">片思いタロット</a></li>
+<li><a href="https://mexastarted.github.io/">サイト集トップへ</a></li>
+</ul></nav>
+<footer>© MexaStarted</footer>
+</div>
+<div class="sticky-bar"><span>今日の順位をチェック</span><button id="stickyBtn">星座を選ぶ</button></div>
+<script>
+var SIGNS=[
+{name:"牡羊座",icon:"🐏",dates:"3/21〜4/19",color:"レッド",item:"赤いペン"},
+{name:"牡牛座",icon:"🐂",dates:"4/20〜5/20",color:"グリーン",item:"ハーブティー"},
+{name:"双子座",icon:"👯",dates:"5/21〜6/21",color:"イエロー",item:"新しい本"},
+{name:"蟹座",icon:"🦀",dates:"6/22〜7/22",color:"シルバー",item:"ハンカチ"},
+{name:"獅子座",icon:"🦁",dates:"7/23〜8/22",color:"ゴールド",item:"サングラス"},
+{name:"乙女座",icon:"🌸",dates:"8/23〜9/22",color:"ネイビー",item:"手帳"},
+{name:"天秤座",icon:"⚖️",dates:"9/23〜10/23",color:"ピンク",item:"リップ"},
+{name:"蠍座",icon:"🦂",dates:"10/24〜11/22",color:"パープル",item:"キャンドル"},
+{name:"射手座",icon:"🏹",dates:"11/23〜12/21",color:"オレンジ",item:"スニーカー"},
+{name:"山羊座",icon:"🐐",dates:"12/22〜1/19",color:"ブラウン",item:"腕時計"},
+{name:"水瓶座",icon:"🏺",dates:"1/20〜2/18",color:"ターコイズ",item:"イヤホン"},
+{name:"魚座",icon:"🐟",dates:"2/19〜3/20",color:"ラベンダー",item:"アロマオイル"}];
+var THEMES=[
+{title:"連絡が来る星座",msgs:[
+"今日はあの人からの連絡が届きやすい日。スマホを手元に置いて、通知を楽しみに待ってみて。",
+"気になる人からの返信が早まりそう。あなたから軽く声をかけるのもおすすめ。",
+"懐かしい人からの連絡があるかも。久しぶりのやりとりが心をほぐしてくれそう。",
+"連絡のタイミングが合いやすい日。短いメッセージでも気持ちはしっかり伝わりそう。",
+"友達からの誘いや情報が届きそう。返信は早めが吉。",
+"連絡は来るけれど、少し時間がかかるかも。焦らず待つのがおすすめ。",
+"自分から連絡する方が流れがいい日。気になる人には軽い一言から。",
+"連絡の行き違いに注意。送る前に一度読み返すと安心。",
+"今日は連絡よりも直接会う方が伝わりやすいかも。会えるチャンスを探してみて。",
+"既読スルーにやきもきしそう。相手にも都合があると割り切って。",
+"連絡は控えめな日。無理に追わず、自分の時間を楽しんで。",
+"今日は連絡運がお休み気味。焦って連投するより、明日を待つのがおすすめ。"]},
+{title:"運命が動く星座",msgs:[
+"今日は運命が大きく動き出す日。偶然の出会いや出来事に注目してみて。",
+"小さな選択が未来を変えるかも。直感で選んだ道が吉と出そう。",
+"停滞していたことが動き出す気配。新しい一歩を踏み出すのにいい日。",
+"思いがけない人とのつながりが生まれそう。誘いには乗ってみて。",
+"運命の歯車がゆっくり回り始める日。焦らず流れに身を任せて。",
+"変化の兆しはあるけれど、まだ準備期間。心の整理をしておくとよさそう。",
+"運命は静かに動いている途中。今日の何気ない出来事が後で意味を持ちそう。",
+"動くのは少し先かも。今日は情報収集や下準備の日と割り切って。",
+"運命の流れは穏やか。無理に動かそうとせず、自然体で過ごして。",
+"大きな動きはまだ先。身近な幸せに目を向けると心が軽くなりそう。",
+"運命は充電中。今日はゆっくり休んで、エネルギーをためておいて。",
+"今日は運命がお休みの日。無理せず、いつも通りのペースで過ごすのがおすすめ。"]},
+{title:"恋が進む星座",msgs:[
+"恋が一気に進みそうな日。デートの誘いや告白にも追い風が吹いていそう。",
+"相手の気持ちが伝わりやすい日。素直な言葉が恋を前進させそう。",
+"距離がぐっと縮まる予感。共通の話題で盛り上がれそう。",
+"恋の進展はゆるやかでも確実。今日の優しさが後で実を結びそう。",
+"気になる人との会話が弾みやすい日。笑顔を忘れずに。",
+"恋は少し足踏み気味。でも相手を思いやる気持ちは伝わっていそう。",
+"進展にはもう一押しが必要かも。軽い誘いから始めてみて。",
+"相手のペースを尊重するのが吉。急がず見守る姿勢が好印象に。",
+"今日は恋よりも自分磨きの日。魅力アップが次の進展を呼びそう。",
+"恋の動きは控えめ。焦らず、友達としての時間を楽しんで。",
+"気持ちがすれ違いやすい日。誤解を招く言い方は避けて、丁寧に。",
+"今日は恋がお休み気味。無理に進めず、自分の心を整える時間に。"]},
+{title:"金運が上がる星座",msgs:[
+"金運が絶好調の日。お得な情報や臨時収入のチャンスがありそう。",
+"お金の流れがよくなりそう。家計の見直しにもいいタイミング。",
+"思わぬところで節約のヒントが見つかりそう。セール情報もチェックしてみて。",
+"金運は上向き。無駄遣いを控えれば、貯まる実感が得られそう。",
+"小さなラッキーがお金まわりに。ポイントやクーポンの活用がおすすめ。",
+"金運はまずまず。衝動買いにだけ気をつければ安定しそう。",
+"お金の動きは穏やか。今日は大きな買い物は見送るのが無難。",
+"出費が増えやすい日。必要なものと欲しいものを分けて考えて。",
+"金運は横ばい。家計簿をつけると意外なムダが見つかりそう。",
+"お金のことは慎重に。契約やローンの話は即決せず持ち帰って。",
+"金運は控えめ。今日は財布の整理をして、気持ちもすっきり。",
+"金運がお休み気味。ギャンブルや高額な買い物は避けて、節約デーを。"]},
+{title:"癒される星座",msgs:[
+"心がふっと軽くなる日。好きな香りや音楽に癒やされそう。",
+"ほっとする出来事がありそう。温かい飲み物でひと息ついて。",
+"自然に触れると元気が回復しそう。短い散歩でも気分転換に。",
+"優しい言葉に救われる日。周りの人の温かさを感じられそう。",
+"自分へのご褒美が心を満たしそう。好きなものを少しだけ楽しんで。",
+"癒やしは身近に。お風呂や睡眠を大切にすると調子が上がりそう。",
+"忙しさの中で深呼吸を。短い休憩が意外なほど効きそう。",
+"心が少し疲れ気味。無理せず、今日は早めに休むのがおすすめ。",
+"癒やしは人との会話の中に。気の置けない人と話すと楽になりそう。",
+"自分のペースを守るのが大切。断る勇気も癒やしにつながりそう。",
+"心がざわつきやすい日。スマホから離れる時間を作ってみて。",
+"今日は心の充電日。何もしない時間をあえて作るのがおすすめ。"]},
+{title:"モテる星座",msgs:[
+"今日はモテ度が最高潮。あなたの魅力がいつも以上に輝きそう。",
+"第一印象が抜群の日。新しい出会いでは笑顔が武器になりそう。",
+"自然体のあなたが魅力的に映る日。無理せず自分らしく。",
+"さりげない気配りが好印象に。モテ運はじわじわ上昇中。",
+"会話のセンスが光る日。ユーモアが相手の心をつかみそう。",
+"モテ運はまずまず。清潔感を意識するとさらにアップしそう。",
+"魅力はあるのに伝わりにくい日。目を見て話すと印象が変わりそう。",
+"モテ運は控えめ。でも誠実さがじわじわ評価されそう。",
+"今日は内面磨きの日。読書や趣味の時間が魅力を深めそう。",
+"モテ運はお休み気味。自分を好きになることから始めてみて。",
+"人の目を気にしすぎないで。自分らしさが一番の魅力。",
+"今日はモテ運が充電中。焦らず、自分の時間を楽しんで。"]}];
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var now=new Date();
+var jst=new Date(now.getTime()+(9*60+now.getTimezoneOffset())*60000);
+var y=jst.getFullYear(),m=jst.getMonth()+1,dd=jst.getDate();
+var dayNum=Math.floor(Date.UTC(y,m-1,dd)/86400000);
+var theme=THEMES[dayNum%THEMES.length];
+document.getElementById("themePill").textContent="今日のテーマ："+theme.title;
+document.getElementById("dateLine").textContent=y+"年"+m+"月"+dd+"日・毎日更新";
+var rnd=mulberry32(dayNum*2654435761>>>0);
+var order=SIGNS.map(function(s,i){return i;});
+for(var i=order.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+var rankOf={};order.forEach(function(si,r){rankOf[si]=r+1;});
+var grid=document.getElementById("signGrid");
+SIGNS.forEach(function(s,i){
+var b=document.createElement("button");
+b.innerHTML='<span class="ic">'+s.icon+'</span>'+s.name;
+b.addEventListener("click",function(){showResult(i,b);});
+grid.appendChild(b);
+});
+function medal(r){return r===1?"🥇":r===2?"🥈":r===3?"🥉":r+"位";}
+function showResult(si,btn){
+var btns=grid.querySelectorAll("button");
+btns.forEach(function(x){x.classList.remove("sel");});
+if(btn)btn.classList.add("sel");
+var s=SIGNS[si],r=rankOf[si];
+document.getElementById("resultArea").innerHTML=
+'<div class="result-card"><div class="rank-label">今日の「'+theme.title+'」</div>'+
+'<div class="rank-num">'+(r<=3?medal(r):r+"<small>位</small>")+'</div>'+
+'<div class="sign-name">'+s.icon+' '+s.name+'</div>'+
+'<div class="sign-dates">'+s.dates+'</div>'+
+'<div class="msg">'+theme.msgs[r-1]+'</div>'+
+'<div class="lucky"><span>ラッキーカラー：'+s.color+'</span><span>ラッキーアイテム：'+s.item+'</span></div></div>';
+var top5=order.slice(0,5).map(function(si2,idx){
+var s2=SIGNS[si2];
+return '<li class="top"><span class="rnum">'+medal(idx+1)+'</span><span class="rsign">'+s2.icon+' '+s2.name+'</span><span class="rmsg">'+theme.msgs[idx]+'</span></li>';
+}).join("");
+document.getElementById("top5List").innerHTML=top5;
+document.getElementById("fullList").innerHTML=order.map(function(si2,idx){
+var s2=SIGNS[si2];
+return '<li'+(idx<5?' class="top"':'')+'><span class="rnum">'+(idx+1)+'位</span><span class="rsign">'+s2.icon+' '+s2.name+'</span><span class="rmsg">'+theme.msgs[idx]+'</span></li>';
+}).join("");
+document.getElementById("top5Sec").style.display="";
+document.getElementById("resultArea").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function threadsText(){
+var lines=[""+theme.title];
+order.slice(0,5).forEach(function(si,idx){
+lines.push(medal(idx+1)+" "+SIGNS[si].name);
+});
+lines.push("");
+lines.push("あなたの星座ありましたか？コメントで教えてください✨");
+lines.push("詳しい順位とメッセージはこちら↓");
+lines.push("https://mexastarted.github.io/seiza-ranking-maker/");
+return lines.join("\n");
+}
+document.getElementById("copyBtn").addEventListener("click",function(){
+var txt=threadsText();
+function done(){document.getElementById("copyDone").textContent="コピーしました！Threadsに貼って投稿できます。";}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback();});}
+else{fallback();}
+function fallback(){
+var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+try{document.execCommand("copy");done();}catch(e){}
+document.body.removeChild(ta);
+}
+});
+function scrollToGrid(){document.getElementById("signGrid").scrollIntoView({behavior:"smooth",block:"start"});}
+document.getElementById("topBtn").addEventListener("click",scrollToGrid);
+document.getElementById("stickyBtn").addEventListener("click",scrollToGrid);
+</script><script>(function(){var pool=[["aisho-seiza", "相性占い・星座"], ["tarot-today", "今日のタロット"], ["tarot-crush", "片思いタロット"], ["spiritual-uranai", "スピリチュアル占い"], ["yume-uranai-love", "夢占い・恋愛"], ["tarot-one-card", "ワンカードタロット"], ["omikuji-love", "恋みくじ"], ["oracle-color-card", "カラーオラクルカード"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+176)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("resultArea");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='seiza-ranking-maker';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+vid=localStorage.getItem('sa_vid')||'';
+if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+if(fails>=3)return;
+var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+var body=JSON.stringify(p),ok=false;
+try{
+if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+}catch(e){}
+if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+try{
+if(ev.length>=30)return;
+var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+if(!a)return;
+var href=a.href||'';
+if(!href||href.indexOf('http')!==0)return;
+var h=host(href);
+var rel=a.getAttribute('rel')||'';
+if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+if(h==='mexastarted.github.io'){
+var seg=href.split('/')[3]||'';
+if(seg&&seg!==SITE)ev.push(['circ',seg]);
+return;
+}
+if(h&&h!==location.hostname)ev.push(['out',h]);
+}catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>
