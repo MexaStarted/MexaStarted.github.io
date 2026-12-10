@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ガチャ確率計算｜○連で当たる確率と期待値を計算</title>
+<meta name="description" content="ゲームのガチャで当たりが出る確率を計算します。排出率と回数から「少なくとも1回当たる確率」と、当たりまでの期待回数がわかります。">
+<meta property="og:title" content="ガチャ確率計算｜○連で当たる確率と期待値を計算">
+<meta property="og:description" content="ゲームのガチャで当たりが出る確率を計算します。排出率と回数から「少なくとも1回当たる確率」と、当たりまでの期待回数がわかります。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/gacha-kakuritsu/">
+<link rel="canonical" href="https://mexastarted.github.io/gacha-kakuritsu/">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f5ecfd;color:#222;line-height:1.7}
+header{background:#6b21a8;color:#fff;padding:28px 16px 20px;text-align:center}
+header h1{font-size:21px;margin:0 0 6px}header p{margin:0;font-size:13px;opacity:.92}
+main{max-width:560px;margin:0 auto;padding:16px}
+.tool{background:#fff;border-radius:14px;padding:18px 16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.fld{display:block;margin:0 0 14px}.fld>span{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.inwrap{display:flex;align-items:center;gap:6px}.inwrap em{font-style:normal;font-size:13px;color:#555}
+input,select,textarea{font-size:16px;padding:10px;border:1px solid #ccc;border-radius:8px;width:100%;background:#fff}
+textarea{width:100%}
+.calcbtn{display:block;width:100%;background:#6b21a8;color:#fff;border:0;border-radius:10px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px}
+.result{margin-top:16px;background:#f5ecfd;border:1px solid #6b21a8;border-radius:10px;padding:14px}
+.rrow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #bbb;font-size:14px}
+.rrow:last-child{border-bottom:0}.rrow strong{font-size:15px}
+.big{font-size:22px;font-weight:800;color:#6b21a8;text-align:center;padding:8px 0}
+section{background:#fff;border-radius:14px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+section h2{font-size:16px;margin:0 0 8px;color:#6b21a8}section p{font-size:14px;margin:0 0 8px}
+.ad{text-align:center}.ad .pr{font-size:11px;color:#888;letter-spacing:.1em}
+.ad a{font-size:14px}
+.rec ul{margin:0;padding-left:18px}.rec li{margin:4px 0;font-size:14px}
+footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
+.btn2{background:#fff;color:#6b21a8;border:2px solid #6b21a8;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:4px}
+.disp{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:#6b21a8;padding:10px 0}
+</style>
+</head>
+<body>
+<header><h1>ガチャ確率計算</h1><p>ゲームのガチャで当たりが出る確率を計算します。排出率と回数から「少なくとも1回当たる確率」と、当たりまでの期待回数がわかります。</p></header>
+<main>
+<div class="tool">
+<label class="fld"><span>排出率</span><span class="inwrap"><input type="number" id="rate" value="3" step="any" inputmode="decimal"><em>%</em></span></label>
+<label class="fld"><span>回す回数</span><span class="inwrap"><input type="number" id="pulls" value="50" step="any" inputmode="decimal"><em>回</em></span></label>
+<button type="button" class="calcbtn" onclick="calc()">計算する</button>
+<div id="result" class="result" style="display:none"></div>
+</div>
+<section><h2>使い方と計算の考え方</h2>
+<p>「排出率3%を50回」は、感覚ほど当たらず約78%です。確率は 1−（1−排出率）^回数 で計算します。</p>
+<p>課金の計画を立てる際の冷静な判断材料にしてください。天井システムの有無も必ず確認しましょう。</p>
+</section>
+<section class="ad"><p class="pr">PR／広告</p>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt="">
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt="">
+</section>
+<section class="rec"><h2>こちらのサイトもオススメ</h2>
+<ul>
+<li><a href="../pomodoro-timer/">ポモドーロタイマー</a></li>
+<li><a href="../stopwatch/">ストップウォッチ</a></li>
+<li><a href="../metronome/">オンラインメトロノーム</a></li>
+<li><a href="../countdown-timer/">カウントダウンタイマー</a></li>
+<li><a href="../kitchen-timer/">キッチンタイマー</a></li>
+<li><a href="../favorite-number-uranai/">好きな数字占い</a></li>
+<li><a href="../numerology-today/">今日の数秘占い</a></li>
+<li><a href="../soulmate-shindan/">ソウルメイト診断</a></li>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+</ul>
+</section>
+</main>
+<footer>※本ツールの計算結果は目安・簡易計算です。正確な金額や日数は、公式情報・契約書・専門家にご確認ください。<br>入力した内容は外部に送信されません（ブラウザ内でのみ計算しています）。</footer>
+<script>
+
+function v(i){var e=document.getElementById(i);return e?(parseFloat(e.value)||0):0}
+function vs(i){var e=document.getElementById(i);return e?e.value:""}
+function vd(i){var e=document.getElementById(i);if(!e||!e.value)return null;var d=new Date(e.value+'T00:00:00');return isNaN(d)?null:d}
+function fmt(n){return Math.round(n).toLocaleString('ja-JP')}
+function fmt1(n){return (Math.round(n*10)/10).toLocaleString('ja-JP')}
+function fmt2(n){return (Math.round(n*100)/100).toLocaleString('ja-JP')}
+function R(h){document.getElementById('result').innerHTML=h;document.getElementById('result').style.display='block'}
+function row(k,val){return '<div class="rrow"><span>'+k+'</span><strong>'+val+'</strong></div>'}
+
+function calc(){
+var p=v('rate')/100,n=v('pulls');var prob=(1-Math.pow(1-p,n))*100;var exp=p>0?1/p:0;R('<div class="big">'+fmt(n)+' 回で当たる確率 約 '+fmt1(prob)+' %</div>'+row('当たるまでの期待回数','約 '+fmt1(exp)+' 回')+row('外れ続ける確率','約 '+fmt1(100-prob)+' %')+'<p>※各回が独立した抽選と仮定した計算です。天井（○回で確定）があるガチャでは実際の確率はもっと高くなります。</p>')
+}
+
+</script>
+</body>
+</html>

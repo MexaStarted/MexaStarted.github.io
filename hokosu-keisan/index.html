@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歩数換算｜歩いた距離と消費カロリーを計算</title>
+<meta name="description" content="歩数から歩行距離と消費カロリーの目安を計算します。身長から歩幅を推定する方式で、ウォーキングの記録に便利です。">
+<meta property="og:title" content="歩数換算｜歩いた距離と消費カロリーを計算">
+<meta property="og:description" content="歩数から歩行距離と消費カロリーの目安を計算します。身長から歩幅を推定する方式で、ウォーキングの記録に便利です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/hokosu-keisan/">
+<link rel="canonical" href="https://mexastarted.github.io/hokosu-keisan/">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#fdf0e9;color:#222;line-height:1.7}
+header{background:#7c2d12;color:#fff;padding:28px 16px 20px;text-align:center}
+header h1{font-size:21px;margin:0 0 6px}header p{margin:0;font-size:13px;opacity:.92}
+main{max-width:560px;margin:0 auto;padding:16px}
+.tool{background:#fff;border-radius:14px;padding:18px 16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.fld{display:block;margin:0 0 14px}.fld>span{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.inwrap{display:flex;align-items:center;gap:6px}.inwrap em{font-style:normal;font-size:13px;color:#555}
+input,select,textarea{font-size:16px;padding:10px;border:1px solid #ccc;border-radius:8px;width:100%;background:#fff}
+textarea{width:100%}
+.calcbtn{display:block;width:100%;background:#7c2d12;color:#fff;border:0;border-radius:10px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px}
+.result{margin-top:16px;background:#fdf0e9;border:1px solid #7c2d12;border-radius:10px;padding:14px}
+.rrow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #bbb;font-size:14px}
+.rrow:last-child{border-bottom:0}.rrow strong{font-size:15px}
+.big{font-size:22px;font-weight:800;color:#7c2d12;text-align:center;padding:8px 0}
+section{background:#fff;border-radius:14px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+section h2{font-size:16px;margin:0 0 8px;color:#7c2d12}section p{font-size:14px;margin:0 0 8px}
+.ad{text-align:center}.ad .pr{font-size:11px;color:#888;letter-spacing:.1em}
+.ad a{font-size:14px}
+.rec ul{margin:0;padding-left:18px}.rec li{margin:4px 0;font-size:14px}
+footer{text-align:center;font-size:12px;color:#777;padding:20px 12px 32px}
+.btn2{background:#fff;color:#7c2d12;border:2px solid #7c2d12;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:4px}
+.disp{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:#7c2d12;padding:10px 0}
+</style>
+</head>
+<body>
+<header><h1>歩数換算</h1><p>歩数から歩行距離と消費カロリーの目安を計算します。身長から歩幅を推定する方式で、ウォーキングの記録に便利です。</p></header>
+<main>
+<div class="tool">
+<label class="fld"><span>歩数</span><span class="inwrap"><input type="number" id="steps" value="8000" step="any" inputmode="decimal"><em>歩</em></span></label>
+<label class="fld"><span>身長</span><span class="inwrap"><input type="number" id="height" value="165" step="any" inputmode="decimal"><em>cm</em></span></label>
+<label class="fld"><span>体重</span><span class="inwrap"><input type="number" id="weight" value="60" step="any" inputmode="decimal"><em>kg</em></span></label>
+<button type="button" class="calcbtn" onclick="calc()">計算する</button>
+<div id="result" class="result" style="display:none"></div>
+</div>
+<section><h2>使い方と計算の考え方</h2>
+<p>歩幅は身長×0.45が目安です。距離は歩数×歩幅、消費カロリーは運動強度（METs）から推定します。</p>
+<p>健康づくりの目安は1日8,000歩前後と言われます。無理のない範囲で続けることが大切です。</p>
+</section>
+<section class="ad"><p class="pr">PR／広告</p>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt="">
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3WIBJM+GE+NX736" rel="nofollow">「金運」「健康」「恋愛」「美容」でビックリ現象、続出!!</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIND4+3WIBJM+GE+NX736" alt=""><br><A HREF="https://px.a8.net/svt/ejp?a8mat=4BIND4+3YAMCY+GE+614CY" rel="nofollow">選んだ色で本当の自分がわかるオーラソーマの無料カラー診断。<BR>他にも気になる不思議グッズがいっぱい!!　いますぐクリック！</A><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND4+3YAMCY+GE+614CY" alt="">
+</section>
+<section class="rec"><h2>こちらのサイトもオススメ</h2>
+<ul>
+<li><a href="../paint-ryou/">ペンキ必要量計算</a></li>
+<li><a href="../kabegami-mai/">壁紙の必要枚数計算</a></li>
+<li><a href="../yuka-zai/">床材の必要数計算</a></li>
+<li><a href="../suiso-youryou/">水槽の水量計算</a></li>
+<li><a href="../hiyou-kishaku/">希釈計算</a></li>
+<li><a href="../tarot-today/">今日のタロット</a></li>
+<li><a href="../hana-uranai/">花占い</a></li>
+<li><a href="../omikuji-love/">恋みくじ</a></li>
+<li><a href="../sos/">SOS緊急支援アプリ</a></li>
+<li><a href="../resuba-s3/">レスバ Season 3</a></li>
+</ul>
+</section>
+</main>
+<footer>※本ツールの計算結果は目安・簡易計算です。正確な金額や日数は、公式情報・契約書・専門家にご確認ください。<br>入力した内容は外部に送信されません（ブラウザ内でのみ計算しています）。</footer>
+<script>
+
+function v(i){var e=document.getElementById(i);return e?(parseFloat(e.value)||0):0}
+function vs(i){var e=document.getElementById(i);return e?e.value:""}
+function vd(i){var e=document.getElementById(i);if(!e||!e.value)return null;var d=new Date(e.value+'T00:00:00');return isNaN(d)?null:d}
+function fmt(n){return Math.round(n).toLocaleString('ja-JP')}
+function fmt1(n){return (Math.round(n*10)/10).toLocaleString('ja-JP')}
+function fmt2(n){return (Math.round(n*100)/100).toLocaleString('ja-JP')}
+function R(h){document.getElementById('result').innerHTML=h;document.getElementById('result').style.display='block'}
+function row(k,val){return '<div class="rrow"><span>'+k+'</span><strong>'+val+'</strong></div>'}
+
+function calc(){
+var stride=v('height')*0.45/100;var km=v('steps')*stride/1000;var kcal=3.5*v('weight')*(km/4.0);R(row('歩幅の目安','約 '+fmt(stride*100)+' cm')+row('歩行距離','約 '+fmt2(km)+' km')+'<div class="big">消費カロリー目安 約 '+fmt(kcal)+' kcal</div><p>※時速4kmの通常歩行（3.5METs）で計算しています。速歩きでは消費量が増えます。</p>')
+}
+
+</script>
+</body>
+</html>
