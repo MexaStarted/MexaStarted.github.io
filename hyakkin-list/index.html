@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100均で揃うリスト生成｜推し活・収納・旅行・防災の買い物リストを自動作成</title>
+<meta name="description" content="目的を選ぶだけで100円ショップで揃う買い物リストを自動生成。推し活・収納・掃除・旅行・防災に対応し、合計金額の目安とコピー機能付き。">
+<meta property="og:title" content="100均で揃うリスト生成｜推し活・収納・旅行・防災の買い物リストを自動作成">
+<meta property="og:description" content="目的を選ぶだけで100円ショップで揃う買い物リストを自動生成。推し活・収納・掃除・旅行・防災に対応し、合計金額の目安とコピー機能付き。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/hyakkin-list/">
+<link rel="canonical" href="https://mexastarted.github.io/hyakkin-list/">
+<style>:root{--accent:#d97706;--soft:#fdf3e3;--bg:#fdfaf4;--ink:#26232a;--muted:#6b6570;--line:#ece7ea}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 120px}header{text-align:center;margin:10px 0 18px}
+.kicker{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:bold;letter-spacing:.12em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.8rem;line-height:1.35;margin:.45em 0 .3em}h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:.95rem;margin:0 auto;max-width:560px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.card h2{font-size:1.02rem;margin:0 0 10px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;margin:10px 0 4px}input[type=number],input[type=text],select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:11px;font-size:1rem;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento .wide{grid-column:1/-1}
+button.main{display:block;width:100%;max-width:380px;margin:18px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:15px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+button.main:active{transform:scale(.97)}.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent)}.num{font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#eee;border-radius:999px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.92rem;gap:8px}.note{background:#f7f5f6;border-radius:10px;padding:11px 13px;font-size:.82rem;color:var(--muted)}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}.circ h2{font-size:1.02rem;margin:0 0 8px}
+.circ ul{margin:0;padding-left:20px}.circ a{color:var(--accent);font-weight:bold}.pick{font-size:1.05rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.sticky .sum{font-size:.86rem;color:var(--muted)}.sticky .sum b{color:var(--accent);font-size:1.02rem}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:24px}
+.rank{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
+.rank .no{flex:0 0 38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:11px 13px;margin:8px 0;font-size:.93rem}
+.check input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:0 0 auto}
+@media(max-width:520px){.grid,.bento{grid-template-columns:1fr}h1{font-size:1.5rem}}
+</style>
+</head><body><div class="wrap">
+
+<header><span class="kicker">100均・マガジンリスト</span>
+<h1>100均で揃う、<em>買い物リスト</em>を自動生成</h1>
+<p class="sub">目的を選ぶだけ。お店で迷わないチェックリストと、合計金額の目安がすぐ出ます。</p></header>
+<section class="card"><h2>目的を選ぶ <span class="tag">STEP 1</span></h2>
+<label>カテゴリ<select id="cat">
+<option value="oshi">推し活グッズまわり</option><option value="shuno">収納・整理</option>
+<option value="soji">掃除・キッチン</option><option value="ryoko">旅行・遠征</option>
+<option value="bosai">防災ストック</option></select></label>
+<label>予算の目安（円）<input type="number" id="budget" value="2000" min="0" step="100"></label></section>
+<button class="main" id="mainBtn">リストを作る</button>
+<p class="hint">価格は1点110円（税込）換算の目安です。300円・500円商品は店舗でご確認ください。</p>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>100均で失敗しない買い方</h2><ul class="tips">
+<li><b>サイズを測ってから行く</b>収納ケースやカバー類は、入れるものの寸法メモがあると失敗が減ります。</li>
+<li><b>消耗品から買う</b>スリーブ・カバー・ジッパーバッグなど使い切るものは100均の得意分野です。</li>
+<li><b>リスト外は1点まで</b>ついで買いを防ぐマイルール。気になったものは次回のリストへ。</li></ul></section>
+<p class="note">※取扱商品は店舗・時期により異なります。在庫を保証するものではありません。</p>
+
+<section class="circ next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../ita-bag-sim/">痛バッグ・祭壇シミュレーター</a></li><li><a href="../threads-gai-checker/">Threads買いチェッカー</a></li><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a></li><li><a href="../yosan-haibun/">予算配分シミュレーター</a></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../ita-bag-sim/">痛バッグ・祭壇シミュレーター</a></p><p class="small">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../ita-bag-sim/">痛バッグ・祭壇シミュレーター</a></li><li><a href="../threads-gai-checker/">Threads買いチェッカー</a></li><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a></li><li><a href="../yosan-haibun/">予算配分シミュレーター</a></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<script>(function(){var pool=[["ita-bag-sim", "痛バッグ・祭壇シミュレーター"], ["threads-gai-checker", "Threads買いチェッカー"], ["oshikatsu-yosan", "推し活予算プランナー"], ["yosan-haibun", "予算配分シミュレーター"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted</footer>
+</div>
+<div class="sticky"><span class="sum" id="stickySum"></span><button type="button" onclick="document.getElementById('mainBtn').click()">リストを作る</button></div>
+<script>
+var LISTS={
+ oshi:[["缶バッジカバー","擦れ傷防止の必需品"],["トレカスリーブ","サイズ確認を忘れずに"],["硬質カードケース","落下物・チケット保護に"],["銀テープ保存キーホルダー","遠征の思い出保存に"],["アクスタ用ポーチ","持ち歩き保護に"],["デコ用シール・リボン","トレカデコの土台に"],["マスキングテープ","配置ガイドや仮止めに"],["ジッパーバッグ（小）","小物仕分けに"]],
+ shuno:[["収納ボックス","測ってから買うのがコツ"],["ファイルボックス","書類・グッズ整理に"],["ケーブルバンド","配線すっきり"],["フック・粘着フック","壁面活用に"],["仕切りケース","小物の定位置づくりに"],["ラベルシール","中身が見えると片付く"],["圧縮袋","衣類・ぬいぐるみに"],["ジッパーバッグ（大）","まとめ収納に"]],
+ soji:[["マイクロファイバークロス","水回り・鏡に"],["使い捨て手袋","掃除・料理に"],["重曹・クエン酸","ナチュラル掃除に"],["排水口ネット","詰まり予防に"],["スポンジ（まとめ買い）","こまめな交換に"],["キッチンペーパー","油汚れに"],["ゴミ袋（小）","各部屋に常備"],["粘着クリーナー替え","ほこり・髪の毛に"]],
+ ryoko:[["圧縮袋（衣類用）","荷物を小さく"],["ポーチ（小分け）","充電器・小物整理に"],["モバイルバッテリー用ケーブル","予備を1本"],["耳栓・アイマスク","移動・宿泊の快適に"],["ウェットティッシュ","必携"],["ジッパーバッグ（防水用）","濡れ物対策に"],["折りたたみバッグ","お土産・グッズ用に"],["絆創膏・常備薬ポーチ","いざという時に"]],
+ bosai:[["懐中電灯・ランタン","電池も一緒に"],["モバイルバッテリー用ケーブル","充電手段の確保に"],["ウェットティッシュ","水が使えない時に"],["ゴミ袋（大）","簡易トイレ等にも"],["軍手","がれき・作業用に"],["マスク","ほこり対策に"],["絆創膏・ガーゼ","応急処置に"],["ホイッスル","助けを呼ぶために"]]
+};
+function calc(scroll){
+ var cat=document.getElementById("cat").value,budget=Math.max(0,+document.getElementById("budget").value||0);
+ var items=LISTS[cat],total=items.length*110;
+ var rows=items.map(function(x,i){return "<label class='check'><input type='checkbox' id='c"+i+"'><span><b>"+x[0]+"</b><br><span class='small' style='text-align:left'>"+x[1]+"</span></span></label>";}).join("");
+ var judge=total<=budget?"予算 "+budget.toLocaleString("ja-JP")+"円 の範囲内です（目安）。":"予算を "+(total-budget).toLocaleString("ja-JP")+"円 上回る目安です。優先度の低いものから外しましょう。";
+ document.getElementById("result").innerHTML="<h2>買い物リスト（"+items.length+"点）</h2>"+rows
+  +"<p>合計目安 <span class='big num'>"+total.toLocaleString("ja-JP")+"円</span>（110円×"+items.length+"点）</p><p>"+judge+"</p>"
+  +"<button type='button' id='copyBtn' style='background:#d97706;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:bold;cursor:pointer'>リストをコピー</button> <span class='small' id='copyMsg'></span>";
+ document.getElementById("copyBtn").addEventListener("click",function(){
+  var text=items.map(function(x){return "□ "+x[0];}).join("\n")+"\n合計目安: "+total.toLocaleString("ja-JP")+"円";
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){document.getElementById("copyMsg").textContent="コピーしました";});
+ });
+ document.getElementById("stickySum").innerHTML="合計目安 <b class='num'>"+total.toLocaleString("ja-JP")+"円</b>（"+items.length+"点）";
+ if(scroll)document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("mainBtn").addEventListener("click",function(){calc(true);});
+document.querySelectorAll("input,select").forEach(function(e){e.addEventListener("input",function(){calc(false);});});
+calc(false);</script>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='hyakkin-list';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

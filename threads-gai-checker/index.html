@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads買いチェッカー｜バズ商品、本当に買うべき？買い度スコア診断</title>
+<meta name="description" content="Threadsでバズった商品を見かけたら、買う前にチェック。価格・口コミの質・自分の用途から「買い度スコア」と後悔しない判断ポイントを診断します。">
+<meta property="og:title" content="Threads買いチェッカー｜バズ商品、本当に買うべき？買い度スコア診断">
+<meta property="og:description" content="Threadsでバズった商品を見かけたら、買う前にチェック。価格・口コミの質・自分の用途から「買い度スコア」と後悔しない判断ポイントを診断します。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/threads-gai-checker/">
+<link rel="canonical" href="https://mexastarted.github.io/threads-gai-checker/">
+<style>:root{--accent:#0f766e;--soft:#e6f4f1;--bg:#f7fbfa;--ink:#26232a;--muted:#6b6570;--line:#ece7ea}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 120px}header{text-align:center;margin:10px 0 18px}
+.kicker{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:bold;letter-spacing:.12em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.8rem;line-height:1.35;margin:.45em 0 .3em}h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:.95rem;margin:0 auto;max-width:560px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.card h2{font-size:1.02rem;margin:0 0 10px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;margin:10px 0 4px}input[type=number],input[type=text],select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:11px;font-size:1rem;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento .wide{grid-column:1/-1}
+button.main{display:block;width:100%;max-width:380px;margin:18px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:15px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+button.main:active{transform:scale(.97)}.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent)}.num{font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#eee;border-radius:999px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.92rem;gap:8px}.note{background:#f7f5f6;border-radius:10px;padding:11px 13px;font-size:.82rem;color:var(--muted)}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}.circ h2{font-size:1.02rem;margin:0 0 8px}
+.circ ul{margin:0;padding-left:20px}.circ a{color:var(--accent);font-weight:bold}.pick{font-size:1.05rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.sticky .sum{font-size:.86rem;color:var(--muted)}.sticky .sum b{color:var(--accent);font-size:1.02rem}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:24px}
+.rank{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
+.rank .no{flex:0 0 38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:11px 13px;margin:8px 0;font-size:.93rem}
+.check input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:0 0 auto}
+@media(max-width:520px){.grid,.bento{grid-template-columns:1fr}h1{font-size:1.5rem}}
+</style>
+</head><body><div class="wrap">
+
+<header><span class="kicker">SNS買い物・マガジン診断</span>
+<h1>その「Threads買い」、<em>本当に買うべき？</em></h1>
+<p class="sub">バズ投稿を見て欲しくなったら、買う前に30秒チェック。価格・口コミ・用途から買い度スコアを出します。</p></header>
+<section class="card"><h2>気になっている商品をチェック <span class="tag">診断</span></h2>
+<label>商品名（任意）<input type="text" id="name" placeholder="例：バズってた化粧水"></label>
+<div class="grid">
+<label>価格（円）<input type="number" id="price" value="1500" min="0"></label>
+<label>ジャンル<select id="genre"><option>スキンケア・コスメ</option><option>日用品・掃除</option><option>食品・お菓子</option><option>収納・便利グッズ</option><option>その他</option></select></label></div>
+<div id="qs"></div></section>
+<button class="main" id="mainBtn">買い度を診断する</button>
+<p class="hint">スコアは判断の目安です。肌に使うものは成分・パッチテスト等もご確認ください。</p>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>バズ商品で後悔しない3つの見方</h2>
+<div class="rank"><span class="no">1</span><div><b>「あだ名」が付いているか</b><br><span class="small" style="text-align:left">愛称で呼ばれる商品は、実際に使っている人が多いサインの一つと言われます。</span></div></div>
+<div class="rank"><span class="no">2</span><div><b>価格が「試せる範囲」か</b><br><span class="small" style="text-align:left">バズ商品の多くは数百円〜3,000円台。高いものほど口コミを複数確認しましょう。</span></div></div>
+<div class="rank"><span class="no">3</span><div><b>自分の生活で使う場面があるか</b><br><span class="small" style="text-align:left">「便利そう」より「明日使う」が買い。使う場面が浮かばないものは保留がおすすめです。</span></div></div></section>
+<p class="note">※本サイトは特定商品の購入を保証・推奨するものではありません。価格・在庫は店舗により異なります。</p>
+
+<section class="circ next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../hyakkin-list/">100均で揃うリスト生成</a></li><li><a href="../yosan-haibun/">予算配分シミュレーター</a></li><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a></li><li><a href="../chokin-tassei/">貯金達成シミュレーター</a></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../hyakkin-list/">100均で揃うリスト生成</a></p><p class="small">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../hyakkin-list/">100均で揃うリスト生成</a></li><li><a href="../yosan-haibun/">予算配分シミュレーター</a></li><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a></li><li><a href="../chokin-tassei/">貯金達成シミュレーター</a></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<script>(function(){var pool=[["hyakkin-list", "100均で揃うリスト生成"], ["yosan-haibun", "予算配分シミュレーター"], ["oshikatsu-yosan", "推し活予算プランナー"], ["chokin-tassei", "貯金達成シミュレーター"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted</footer>
+</div>
+<div class="sticky"><span class="sum" id="stickySum"></span><button type="button" onclick="document.getElementById('mainBtn').click()">買い度を診断</button></div>
+<script>
+var QS=[
+ ["口コミは複数アカウントから出ている？",[["複数見た",25],["1件だけ見た",8],["広告っぽい投稿だけ",-10]]],
+ ["使う場面が具体的に浮かぶ？",[["明日から使う",25],["いつか使うかも",5],["正直、浮かばない",-15]]],
+ ["似たものを持っていない？",[["持っていない",20],["あるけど不満がある",12],["ほぼ同じものがある",-15]]],
+ ["売り切れ・品薄で焦っていない？",[["焦っていない",15],["少し焦っている",0],["今買わないと！と焦っている",-10]]],
+ ["成分・サイズ・仕様を確認した？",[["確認した",15],["まだ",-5]]]
+];
+document.getElementById("qs").innerHTML=QS.map(function(q,i){
+ return "<label>"+q[0]+"</label><select id='q"+i+"'>"+q[1].map(function(o,j){return "<option value='"+o[1]+"'>"+o[0]+"</option>";}).join("")+"</select>";
+}).join("");
+function calc(scroll){
+ var score=0;QS.forEach(function(_,i){score+=+document.getElementById("q"+i).value;});
+ var price=Math.max(0,+document.getElementById("price").value||0);
+ if(price<=1000)score+=10;else if(price<=3000)score+=5;else if(price>8000)score-=10;
+ score=Math.max(0,Math.min(100,score));
+ var name=document.getElementById("name").value.trim()||"その商品";
+ var verdict,advice;
+ if(score>=75){verdict="買い寄り";advice="条件がそろっています。価格と仕様を最終確認して、1つだけ試すのがおすすめです。";}
+ else if(score>=50){verdict="保留して様子見";advice="気になる要素はあるものの、決め手がもう少し欲しいところ。口コミをあと2〜3件見てから判断しましょう。";}
+ else if(score>=30){verdict="今は見送り寄り";advice="焦りや勢いが先行しているかもしれません。一晩置いて、明日も欲しければ再検討を。";}
+ else{verdict="見送り推奨";advice="今買うと後悔しやすい条件です。スクショして保存だけしておくのがおすすめです。";}
+ document.getElementById("result").innerHTML="<h2>診断結果</h2><p>「"+name.replace(/</g,"&lt;")+"」の買い度 <span class='big num'>"+score+"点</span></p>"
+  +"<div class='bar'><i style='width:"+score+"%'></i></div><p><b>"+verdict+"</b><br>"+advice+"</p>"
+  +"<p class='small'>ジャンル："+document.getElementById("genre").value+"／価格："+price.toLocaleString("ja-JP")+"円</p>";
+ document.getElementById("stickySum").innerHTML="買い度 <b class='num'>"+score+"点</b>（"+verdict+"）";
+ if(scroll)document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("mainBtn").addEventListener("click",function(){calc(true);});
+document.querySelectorAll("input,select").forEach(function(e){e.addEventListener("input",function(){calc(false);});});
+calc(false);</script>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='threads-gai-checker';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

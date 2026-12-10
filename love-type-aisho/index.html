@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>らぶタイプ相性チェッカー｜2人の恋愛タイプで相性％を診断・画像シェア</title>
+<meta name="description" content="2人の名前と恋愛タイプを選ぶだけで相性％と関係のヒントを診断。結果画像を保存してシェアできる無料の相性チェッカーです。">
+<meta property="og:title" content="らぶタイプ相性チェッカー｜2人の恋愛タイプで相性％を診断・画像シェア">
+<meta property="og:description" content="2人の名前と恋愛タイプを選ぶだけで相性％と関係のヒントを診断。結果画像を保存してシェアできる無料の相性チェッカーです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/love-type-aisho/">
+<link rel="canonical" href="https://mexastarted.github.io/love-type-aisho/">
+<style>:root{--accent:#e64980;--soft:#fff0f3;--bg:#fdfbfc;--ink:#26232a;--muted:#6b6570;--line:#ece7ea}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 120px}header{text-align:center;margin:10px 0 18px}
+.kicker{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:bold;letter-spacing:.12em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.8rem;line-height:1.35;margin:.45em 0 .3em}h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:.95rem;margin:0 auto;max-width:560px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.card h2{font-size:1.02rem;margin:0 0 10px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;margin:10px 0 4px}input[type=number],input[type=text],select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:11px;font-size:1rem;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento .wide{grid-column:1/-1}
+button.main{display:block;width:100%;max-width:380px;margin:18px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:15px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+button.main:active{transform:scale(.97)}.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent)}.num{font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#eee;border-radius:999px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.92rem;gap:8px}.note{background:#f7f5f6;border-radius:10px;padding:11px 13px;font-size:.82rem;color:var(--muted)}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}.circ h2{font-size:1.02rem;margin:0 0 8px}
+.circ ul{margin:0;padding-left:20px}.circ a{color:var(--accent);font-weight:bold}.pick{font-size:1.05rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.sticky .sum{font-size:.86rem;color:var(--muted)}.sticky .sum b{color:var(--accent);font-size:1.02rem}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:24px}
+.rank{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
+.rank .no{flex:0 0 38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:11px 13px;margin:8px 0;font-size:.93rem}
+.check input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:0 0 auto}
+@media(max-width:520px){.grid,.bento{grid-template-columns:1fr}h1{font-size:1.5rem}}
+</style>
+</head><body><div class="wrap">
+
+<header><span class="kicker">恋愛診断・エンタメ</span>
+<h1>2人の<em>らぶタイプ相性</em>、何％？</h1>
+<p class="sub">名前と恋愛タイプを選ぶだけ。相性％・うまくいくコツ・すれ違いポイントが分かります。結果は画像でシェアできます。</p></header>
+<section class="card"><h2>2人を入力 <span class="tag">診断</span></h2><div class="grid">
+<div><label>あなたの名前<input type="text" id="n1" placeholder="例：りん"></label>
+<label>あなたの恋愛タイプ<select id="t1"></select></label></div>
+<div><label>相手の名前<input type="text" id="n2" placeholder="例：そら"></label>
+<label>相手の恋愛タイプ<select id="t2"></select></label></div></div>
+<p class="small">タイプが分からない場合は、先に恋愛タイプ診断もどうぞ（下のおすすめから）。</p></section>
+<button class="main" id="mainBtn">相性を診断する</button>
+<p class="hint">エンタメ診断です。相性の良し悪しを断定するものではありません。</p>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>PR</h2>
+<p style="font-size:.93rem">新しい出会いを探している方へ。マッチングサービスの詳細はこちらから確認できます。</p>
+<p><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="sponsored noopener" target="_blank" style="display:inline-block;background:#e64980;color:#fff;border-radius:999px;padding:12px 26px;font-weight:bold;text-decoration:none">Pappy（マッチングサービス）を見る</a></p>
+<p class="small" style="text-align:left">※PR（広告リンク）です。サービスの内容・料金は公式ページでご確認ください。</p></section>
+<p class="note">※診断結果は娯楽目的の目安です。大切なのは％よりも、2人のコミュニケーションです。</p>
+
+<section class="circ next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../love-type-shindan/">恋愛タイプ診断</a></li><li><a href="../aisho-seiza/">星座ペア相性占い</a></li><li><a href="../kare-honne-tarot/">彼の本音タロット</a></li><li><a href="../kidoku-moyamoya/">既読無視モヤモヤ診断</a></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../love-type-shindan/">恋愛タイプ診断</a></p><p class="small">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../love-type-shindan/">恋愛タイプ診断</a></li><li><a href="../aisho-seiza/">星座ペア相性占い</a></li><li><a href="../kare-honne-tarot/">彼の本音タロット</a></li><li><a href="../kidoku-moyamoya/">既読無視モヤモヤ診断</a></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<script>(function(){var pool=[["love-type-shindan", "恋愛タイプ診断"], ["aisho-seiza", "星座ペア相性占い"], ["kare-honne-tarot", "彼の本音タロット"], ["kidoku-moyamoya", "既読無視モヤモヤ診断"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted</footer>
+</div>
+<div class="sticky"><span class="sum" id="stickySum"></span><button type="button" onclick="document.getElementById('mainBtn').click()">相性を診断</button></div>
+<script>
+var TYPES=[
+ {name:"甘えたい・かまってタイプ",axis:[3,1,2]},
+ {name:"尽くす・支えるタイプ",axis:[1,3,2]},
+ {name:"自由・マイペースタイプ",axis:[1,1,3]},
+ {name:"情熱・まっすぐタイプ",axis:[3,3,1]},
+ {name:"慎重・じっくりタイプ",axis:[1,2,1]},
+ {name:"友達感覚・フラットタイプ",axis:[2,1,3]}
+];
+var opts=TYPES.map(function(t,i){return "<option value='"+i+"'>"+t.name+"</option>";}).join("");
+document.getElementById("t1").innerHTML=opts;document.getElementById("t2").innerHTML=opts;
+document.getElementById("t2").selectedIndex=3;
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function calc(scroll){
+ var a=TYPES[+document.getElementById("t1").value],b=TYPES[+document.getElementById("t2").value];
+ var n1=esc(document.getElementById("n1").value.trim()||"あなた"),n2=esc(document.getElementById("n2").value.trim()||"相手");
+ var diff=a.axis.reduce(function(s,x,i){return s+Math.abs(x-b.axis[i]);},0);
+ var score=Math.max(45,Math.min(98,96-diff*7));
+ var labels=["甘え・甘えられのバランス","尽くし合いのバランス","自由度のバランス"];
+ var rows=labels.map(function(l,i){var p=100-Math.abs(a.axis[i]-b.axis[i])*30;
+  return "<div class='row'><span>"+l+"</span><b class='num'>"+p+"%</b></div><div class='bar'><i style='width:"+p+"%'></i></div>";}).join("");
+ var comment=score>=85?"息の合いやすい組み合わせ。素直な言葉を増やすほど、安心感が育ちやすいペアです。"
+  :score>=70?"良いバランスのペア。ときどきペースの違いが出るので、予定や気持ちは早めに共有するのがコツです。"
+  :score>=58?"違いが魅力にもすれ違いにもなるペア。「相手はこういうタイプ」と知っておくだけで、受け取り方が変わります。"
+  :"タイプの違いが大きめのペア。無理に合わせるより、譲れない部分と譲れる部分を分けて話すのがおすすめです。";
+ document.getElementById("result").innerHTML="<h2>"+n1+" × "+n2+" の相性</h2>"
+  +"<p style='text-align:center'><span class='big num' style='font-size:3rem'>"+score+"%</span></p>"+rows
+  +"<p>"+comment+"</p><p class='small'>"+n1+"："+a.name+"／"+n2+"："+b.name+"</p>"
+  +"<canvas id='shareCanvas' width='800' height='800' style='display:none'></canvas>"
+  +"<button type='button' id='dlBtn' style='background:#e64980;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer'>結果画像を保存する</button>";
+ document.getElementById("dlBtn").addEventListener("click",function(){
+  var cv=document.getElementById("shareCanvas"),ctx=cv.getContext("2d");
+  ctx.fillStyle="#fff0f3";ctx.fillRect(0,0,800,800);
+  ctx.fillStyle="#e64980";ctx.textAlign="center";
+  ctx.font="bold 44px sans-serif";ctx.fillText("らぶタイプ相性",400,150);
+  ctx.fillStyle="#26232a";ctx.font="bold 40px sans-serif";
+  ctx.fillText((document.getElementById("n1").value.trim()||"あなた")+" × "+(document.getElementById("n2").value.trim()||"相手"),400,260);
+  ctx.fillStyle="#e64980";ctx.font="bold 170px sans-serif";ctx.fillText(score+"%",400,480);
+  ctx.fillStyle="#6b6570";ctx.font="30px sans-serif";
+  ctx.fillText(a.name,400,580);ctx.fillText(b.name,400,630);
+  ctx.font="26px sans-serif";ctx.fillText("mexastarted.github.io/love-type-aisho",400,720);
+  var aEl=document.createElement("a");aEl.download="love-type-aisho.png";aEl.href=cv.toDataURL("image/png");aEl.click();
+ });
+ document.getElementById("stickySum").innerHTML="相性 <b class='num'>"+score+"%</b>";
+ if(scroll)document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("mainBtn").addEventListener("click",function(){calc(true);});
+document.querySelectorAll("input,select").forEach(function(e){e.addEventListener("input",function(){calc(false);});});
+calc(false);</script>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='love-type-aisho';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

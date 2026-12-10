@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遠征費まるごと計算｜交通・宿泊・チケット込みの推し活遠征総額シミュレーター</title>
+<meta name="description" content="推し活遠征の交通費・宿泊費・チケット代・食費・グッズ代をまとめて計算。1人あたり・日割り・予算との差まで分かる無料シミュレーターです。">
+<meta property="og:title" content="遠征費まるごと計算｜交通・宿泊・チケット込みの推し活遠征総額シミュレーター">
+<meta property="og:description" content="推し活遠征の交通費・宿泊費・チケット代・食費・グッズ代をまとめて計算。1人あたり・日割り・予算との差まで分かる無料シミュレーターです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/oshikatsu-ensei/">
+<link rel="canonical" href="https://mexastarted.github.io/oshikatsu-ensei/">
+<style>:root{--accent:#7c3aed;--soft:#f3efff;--bg:#faf8ff;--ink:#26232a;--muted:#6b6570;--line:#ece7ea}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 120px}header{text-align:center;margin:10px 0 18px}
+.kicker{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:bold;letter-spacing:.12em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.8rem;line-height:1.35;margin:.45em 0 .3em}h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:.95rem;margin:0 auto;max-width:560px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.card h2{font-size:1.02rem;margin:0 0 10px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;margin:10px 0 4px}input[type=number],input[type=text],select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:11px;font-size:1rem;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento .wide{grid-column:1/-1}
+button.main{display:block;width:100%;max-width:380px;margin:18px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:15px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+button.main:active{transform:scale(.97)}.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent)}.num{font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#eee;border-radius:999px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.92rem;gap:8px}.note{background:#f7f5f6;border-radius:10px;padding:11px 13px;font-size:.82rem;color:var(--muted)}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}.circ h2{font-size:1.02rem;margin:0 0 8px}
+.circ ul{margin:0;padding-left:20px}.circ a{color:var(--accent);font-weight:bold}.pick{font-size:1.05rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.sticky .sum{font-size:.86rem;color:var(--muted)}.sticky .sum b{color:var(--accent);font-size:1.02rem}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:24px}
+.rank{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
+.rank .no{flex:0 0 38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:11px 13px;margin:8px 0;font-size:.93rem}
+.check input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:0 0 auto}
+@media(max-width:520px){.grid,.bento{grid-template-columns:1fr}h1{font-size:1.5rem}}
+</style>
+</head><body><div class="wrap">
+
+<header><span class="kicker">推し活遠征シミュレーター</span>
+<h1>遠征費、<em>まるごと</em>いくら？</h1>
+<p class="sub">交通・宿泊・チケット・食費・グッズまで全部入れて、遠征1回の総額と「あといくら貯めればいいか」を3秒で見える化します。</p></header>
+<div class="bento">
+<section class="card wide"><h2>① 交通と宿泊 <span class="tag">STEP 1</span></h2><div class="grid">
+<label>交通費（往復）<input type="number" id="trans" value="28000" min="0"></label>
+<label>宿泊費（1泊あたり）<input type="number" id="hotel" value="9000" min="0"></label>
+<label>泊数<input type="number" id="nights" value="1" min="0" max="14"></label>
+<label>現地の移動費（電車・バス等）<input type="number" id="local" value="2000" min="0"></label></div></section>
+<section class="card"><h2>② ライブ・イベント <span class="tag">STEP 2</span></h2>
+<label>チケット代<input type="number" id="ticket" value="11000" min="0"></label>
+<label>グッズ予算<input type="number" id="goods" value="8000" min="0"></label></section>
+<section class="card"><h2>③ 生活費まわり <span class="tag">STEP 3</span></h2>
+<label>食費（1日あたり）<input type="number" id="food" value="5000" min="0"></label>
+<label>日数<input type="number" id="days" value="2" min="1" max="14"></label>
+<label>その他・予備費<input type="number" id="misc" value="3000" min="0"></label></section>
+<section class="card wide"><h2>④ 予算と人数</h2><div class="grid">
+<label>今回の遠征予算<input type="number" id="budget" value="70000" min="0"></label>
+<label>割り勘する人数（宿泊・交通を分ける場合）<input type="number" id="people" value="1" min="1" max="10"></label></div></section>
+</div>
+<button class="main" id="mainBtn">遠征費を計算する</button>
+<p class="hint">金額はすべて目安です。早割や平日宿泊で大きく変わることがあります。</p>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>遠征費を抑えるコツ</h2><ul class="tips">
+<li><b>交通は早割・セット割を先に確認</b>新幹線・飛行機は早めの予約で安くなる場合があります。宿泊とセットのプランも比較してみましょう。</li>
+<li><b>宿は会場から少し離す</b>会場最寄りは高騰しがち。電車で2〜3駅離れるだけで下がることがあります。終演後の移動手段だけ先に確認を。</li>
+<li><b>グッズは「絶対買う」リストを先に決める</b>現地の熱気で買いすぎないよう、上限と優先順位を決めておくと安心です。</li>
+<li><b>予備費は総額の1割目安</b>急な移動や追加購入に備えて、少し余裕を持たせておきましょう。</li></ul></section>
+<p class="note">※表示は入力値からの目安計算です。実際の料金は時期・予約状況で変わります。</p>
+
+<section class="circ next" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a></li><li><a href="../warikan-keisan/">割り勘計算</a></li><li><a href="../chokin-tassei/">貯金達成シミュレーター</a></li><li><a href="../yosan-haibun/">予算配分シミュレーター</a></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../oshikatsu-yosan/">推し活予算プランナー</a></p><p class="small">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a></li><li><a href="../warikan-keisan/">割り勘計算</a></li><li><a href="../chokin-tassei/">貯金達成シミュレーター</a></li><li><a href="../yosan-haibun/">予算配分シミュレーター</a></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<script>(function(){var pool=[["oshikatsu-yosan", "推し活予算プランナー"], ["warikan-keisan", "割り勘計算"], ["chokin-tassei", "貯金達成シミュレーター"], ["yosan-haibun", "予算配分シミュレーター"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted</footer>
+</div>
+<div class="sticky"><span class="sum" id="stickySum"></span><button type="button" onclick="document.getElementById('mainBtn').click()">遠征費を計算</button></div>
+<script>
+var fmt=function(n){return Math.round(n).toLocaleString("ja-JP");};
+function v(id){return Math.max(0,+document.getElementById(id).value||0);}
+function calc(scroll){
+ var items=[["交通費（往復）",v("trans")],["宿泊費",v("hotel")*v("nights")],["現地移動費",v("local")],["チケット代",v("ticket")],["グッズ予算",v("goods")],["食費",v("food")*Math.max(1,v("days"))],["その他・予備費",v("misc")]];
+ var total=items.reduce(function(s,x){return s+x[1];},0);
+ var people=Math.max(1,v("people")), budget=v("budget"), diff=budget-total;
+ var rows=items.map(function(x){var p=total?Math.round(x[1]/total*100):0;return '<div class="row"><span>'+x[0]+'（'+p+'%）</span><b class="num">'+fmt(x[1])+'円</b></div><div class="bar"><i style="width:'+p+'%"></i></div>';}).join("");
+ var judge=diff>=0?'<p style="background:#ebfbee;border:1.5px solid #69db7c;border-radius:12px;padding:12px">予算 <b class="num">'+fmt(budget)+'円</b> の範囲内です（余り目安 <b class="num">'+fmt(diff)+'円</b>）。</p>'
+  :'<p style="background:#fff5f5;border:1.5px solid #fa5252;border-radius:12px;padding:12px">予算を <b class="num">'+fmt(-diff)+'円</b> 上回る見込みです。交通の早割・宿のエリア変更・グッズ上限の見直しが効きやすいポイントです。</p>';
+ document.getElementById("result").innerHTML='<h2>遠征費の内訳（目安）</h2><p>総額 <span class="big num">'+fmt(total)+'円</span></p>'+rows
+  +'<p>1人あたり目安：<b class="num">'+fmt(total/people)+'円</b>（'+people+'人で割った場合）／ 1日あたり：<b class="num">'+fmt(total/Math.max(1,v("days")))+'円</b></p>'+judge
+  +'<p class="small">毎月1万円ずつ貯めるなら、約'+Math.max(1,Math.ceil(total/10000))+'ヶ月で到達する計算です。</p>';
+ document.getElementById("stickySum").innerHTML='遠征総額 <b class="num">'+fmt(total)+'円</b>';
+ if(scroll)document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("mainBtn").addEventListener("click",function(){calc(true);});
+document.querySelectorAll("input").forEach(function(e){e.addEventListener("input",function(){calc(false);});});
+calc(false);</script>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='oshikatsu-ensei';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>
