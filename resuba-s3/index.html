@@ -4,6 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<!-- build: 2026-12-12 bulk-equip + rarity-frame-boost -->
 <link rel="icon" href="data:," />
 <title>レスバ Season 3 ― 第1話〜第5話「地獄のねこ」</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -865,6 +869,7 @@
 .rar>*{position:relative;z-index:2}
 .rar::before,.rar::after{content:"";position:absolute;pointer-events:none;z-index:1;animation-play-state:paused}
 .rar.rar-live::before,.rar.rar-live::after{animation-play-state:running}
+.rar-LR::before,.rar-LR::after,.rar-UR::before,.rar-UR::after{animation-play-state:running}
 /* パーティクル層（疑似要素のみ・DOM追加なし） */
 .rar::before{inset:-40% -10%;opacity:.55;background-repeat:repeat;background-size:90px 90px;will-change:transform,opacity}
 @keyframes rarRise{from{transform:translateY(26px)}to{transform:translateY(-26px)}}
@@ -889,16 +894,16 @@
 .rar-SSR::after{top:0;bottom:0;left:0;width:42%;background:linear-gradient(90deg,transparent,rgba(255,233,122,.42),transparent);animation:rarSweep 2.7s ease-in-out infinite}
 .rar-SSR .ic{border-color:#ffd94d;box-shadow:0 0 16px rgba(255,217,77,.75)}
 /* UR：虹色オーラ＋強めパーティクル */
-.rar-UR{border-color:transparent!important;background:linear-gradient(160deg,#2a2008,#141126 55%,#0a1a2a);animation:rarGlowUR 2.4s ease-in-out infinite;animation-play-state:paused}
-.rar-UR.rar-live{animation-play-state:running}
+.rar-UR{border:2.5px solid #ffd700!important;background:linear-gradient(160deg,#3a2c08,#1a1430 55%,#0a243a);box-shadow:0 0 18px rgba(255,215,0,.55),inset 0 0 20px rgba(255,215,0,.2);animation:rarGlowUR 2s ease-in-out infinite;animation-play-state:paused}
+.rar-UR{animation-play-state:running}
 .rar-UR::before{opacity:.95;background-image:radial-gradient(circle 2.6px at 12% 20%,#ffd700 98%,transparent),radial-gradient(circle 2.2px at 58% 38%,#ff9ecb 98%,transparent),radial-gradient(circle 2px at 30% 72%,#7ae7ff 98%,transparent),radial-gradient(circle 1.8px at 84% 62%,#b6ff5e 98%,transparent),radial-gradient(circle 1.6px at 72% 12%,#c8a0ff 98%,transparent),radial-gradient(circle 1.5px at 44% 90%,#fff 98%,transparent);background-size:64px 64px;animation:rarRise 3s linear infinite alternate,rarPulse 1.7s ease-in-out infinite}
 .rar-UR::after{inset:0;border-radius:inherit;padding:2.5px;background:conic-gradient(from var(--rar-ang),#ff5470,#ffd700,#b6ff5e,#37c8ff,#b18cff,#ff9ecb,#ff5470);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:rarSpinAng 3.2s linear infinite}
 .rar-UR .ic{border-color:#ffd700;box-shadow:0 0 18px rgba(255,215,0,.85),0 0 26px rgba(177,140,255,.5)}
 /* LR：赤黒＋黒い雷が枠をバチバチ纏う */
-.rar-LR{border:2px solid #ff2020!important;color:#fff;background:radial-gradient(ellipse at 50% 0%,rgba(255,32,32,.34),transparent 55%),linear-gradient(160deg,#2b0208,#120005 55%,#000);animation:rarGlowLR 1.6s ease-in-out infinite;animation-play-state:paused}
-.rar-LR.rar-live{animation-play-state:running}
+.rar-LR{border:3px solid #ff2020!important;color:#fff;background:radial-gradient(ellipse at 50% 0%,rgba(255,32,32,.55),transparent 60%),linear-gradient(160deg,#4a0210,#1c0008 55%,#000);box-shadow:0 0 22px rgba(255,32,32,.75),0 0 44px rgba(160,0,0,.5),inset 0 0 26px rgba(255,32,32,.35);animation:rarGlowLR 1.2s ease-in-out infinite;animation-play-state:paused}
+.rar-LR{animation-play-state:running}
 .rar-LR::before{opacity:.9;background-image:radial-gradient(circle 2.6px at 10% 18%,#ff5a3c 98%,transparent),radial-gradient(circle 2.2px at 54% 34%,#ff2020 98%,transparent),radial-gradient(circle 2px at 28% 70%,#ffb3ab 98%,transparent),radial-gradient(circle 1.8px at 82% 58%,#c40000 98%,transparent),radial-gradient(circle 1.6px at 70% 10%,#fff 98%,transparent),radial-gradient(circle 1.5px at 40% 92%,#ff7a5c 98%,transparent);background-size:58px 58px;animation:rarRise 2.2s linear infinite alternate,rarPulse 1.1s ease-in-out infinite}
-.rar-LR::after{inset:-3px;border-radius:inherit;z-index:3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'%3E%3Cpath d='M2 8 L16 2 L24 10 L38 3 L48 11 L62 4 L70 8' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M2 8 L16 2 L24 10 L38 3 L48 11 L62 4 L70 8' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'%3E%3Cpath d='M2 6 L16 12 L24 4 L38 11 L48 3 L62 10 L70 6' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M2 6 L16 12 L24 4 L38 11 L48 3 L62 10 L70 6' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='72' viewBox='0 0 14 72'%3E%3Cpath d='M8 2 L2 16 L10 24 L3 38 L11 48 L4 62 L8 70' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M8 2 L2 16 L10 24 L3 38 L11 48 L4 62 L8 70' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='72' viewBox='0 0 14 72'%3E%3Cpath d='M6 2 L12 16 L4 24 L11 38 L3 48 L10 62 L6 70' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M6 2 L12 16 L4 24 L11 38 L3 48 L10 62 L6 70' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;background-position:top left,bottom left,top left,top right;background-size:72px 14px,72px 14px,14px 72px,14px 72px;filter:drop-shadow(0 0 5px rgba(255,32,32,.95));animation:rarBolt .55s steps(1,end) infinite}
+.rar-LR::after{inset:-3px;border-radius:inherit;z-index:3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'%3E%3Cpath d='M2 8 L16 2 L24 10 L38 3 L48 11 L62 4 L70 8' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M2 8 L16 2 L24 10 L38 3 L48 11 L62 4 L70 8' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'%3E%3Cpath d='M2 6 L16 12 L24 4 L38 11 L48 3 L62 10 L70 6' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M2 6 L16 12 L24 4 L38 11 L48 3 L62 10 L70 6' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='72' viewBox='0 0 14 72'%3E%3Cpath d='M8 2 L2 16 L10 24 L3 38 L11 48 L4 62 L8 70' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M8 2 L2 16 L10 24 L3 38 L11 48 L4 62 L8 70' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='72' viewBox='0 0 14 72'%3E%3Cpath d='M6 2 L12 16 L4 24 L11 38 L3 48 L10 62 L6 70' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M6 2 L12 16 L4 24 L11 38 L3 48 L10 62 L6 70' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;background-position:top left,bottom left,top left,top right;background-size:64px 20px,64px 20px,20px 64px,20px 64px;filter:drop-shadow(0 0 8px rgba(255,32,32,1));animation:rarBolt .55s steps(1,end) infinite}
 .rar-LR .ic{border-color:#ff2020;background:#160005;box-shadow:0 0 18px rgba(255,32,32,.9),inset 0 0 14px rgba(0,0,0,.9)}
 .rar-LR .sg-tag{background:#2b0208;border:1px solid rgba(255,32,32,.65);color:#ffd9d4}
 .rar-N{border-color:rgba(154,160,176,.5)!important}
@@ -5095,7 +5100,8 @@ function defaultSave(){
 }
 function loadSave(){
   try{const raw=localStorage.getItem(SAVE_KEY);if(raw){S=Object.assign(defaultSave(),JSON.parse(raw));
-    if(!S.grantAllEquip){Object.keys(EQUIP).forEach(id=>{S.equips[id]={lv:10000};});S.grantAllEquip=true;saveGame();}
+    if(!S.grantAllEquip){Object.keys(EQUIP).forEach(id=>{S.equips[id]={lv:10000};});S.grantAllEquip=true;}
+    sanitizeEquipped();saveGame();
     return;}}catch(e){}
   S=defaultSave();saveGame();
 }
@@ -5104,6 +5110,21 @@ function ownedChars(){return Object.keys(S.chars).filter(id=>charDef(id));}
 function ownedEquips(){return Object.keys(S.equips).filter(id=>EQUIP[id]);}
 function charLv(id){return (S.chars[id]&&S.chars[id].lv)||1;}
 function equipLv(id){return (S.equips[id]&&S.equips[id].lv)||1;}
+/* 装備は1人1本・1種類のみ：同じ装備品を複数キャラに同時装備できない */
+function equipHolder(eid){return Object.keys(S.equipped||{}).find(cid=>Object.values(S.equipped[cid]||{}).includes(eid))||null;}
+function sanitizeEquipped(){
+  if(!S.equipped||typeof S.equipped!=="object")S.equipped={};
+  const seen=new Set();
+  Object.keys(S.equipped).forEach(cid=>{
+    const eq=S.equipped[cid]||{};
+    Object.keys(eq).forEach(slotId=>{
+      const eid=eq[slotId],e=EQUIP[eid];
+      if(!e||e.slot!==slotId||!S.equips[eid]||seen.has(eid))delete eq[slotId];
+      else seen.add(eid);
+    });
+    S.equipped[cid]=eq;
+  });
+}
 function addExp(n){S.exp+=n;while(S.exp>=S.playerLv*100){S.exp-=S.playerLv*100;S.playerLv++;}}
 
 /* ---------- 共通UI ---------- */
@@ -5166,7 +5187,7 @@ function renderHome(){
    +'<button class="sg-tile" data-home-go="scr-quest"><span class="ic">⛏️</span><b>強化素材集め</b><small>EASY〜EXTRA HARDで素材ドロップ。</small></button>'
    +'<button class="sg-tile" data-home-go="scr-formation"><span class="ic">👥</span><b>編成・装備</b><small>5体を選んで武器・防具を装備。</small></button>'
    +'</div>'
-   +'<div class="sg-card" style="margin-top:12px"><b>お知らせ</b><p class="sg-note">ソシャゲ化アップデート：ホーム／メイン／ガチャ／強化／編成／素材集めを追加しました。畑は未開放（近日公開）です。データはこの端末に自動保存されます。</p></div>';
+   +'<div class="sg-card" style="margin-top:12px"><b>お知らせ</b><p class="sg-note">最新アップデート（12/12）：編成画面に「一括装備（最適）」「一括外し」を追加。装備枠はレアリティ別デザイン（LRは赤黒＋黒雷）です。この表示が見えていれば最新版です。畑は未開放（近日公開）。データはこの端末に自動保存されます。</p></div>';
   $s("#sg-home-main").addEventListener("click",()=>goScreen("scr-main"));
   $$s("[data-home-go]").forEach(b=>b.addEventListener("click",()=>goScreen(b.dataset.homeGo)));
 }
@@ -5391,6 +5412,73 @@ function renderEnhance(){
 
 /* ---------- 編成・装備 ---------- */
 let formationSlot=0, equipChar=null;
+/* 一括装備：編成中の全キャラに、戦力が最大になる組み合わせを重複なしで割り当てる */
+function equipScore(cid,eid){
+  const e=EQUIP[eid],st=equipStats(e,equipLv(eid));
+  let score=st.atk*9+st.hp*1.4+st.def*90000; /* charPowerと同じ換算 */
+  if(e.ability){
+    const base=AB_CHARS[AB_ID[cid]]||AB_CHARS.dev;
+    const atkApprox=base.atk*(.85+RARITY_MUL[charRarity(cid)]*.35)*Math.min(1e9,Math.pow(1.01,charLv(cid)-1));
+    const ab=e.ability;
+    if(ab.type==="opening")score+=ab.mult*atkApprox*900;
+    else if(ab.type==="openingHeal")score+=ab.mult*atkApprox*900+400000;
+    else if(ab.type==="atkBuff")score+=900000;
+    else if(ab.type==="allBuff")score+=800000;
+    else if(ab.type==="revive")score+=700000;
+    else if(ab.type==="shield")score+=600000;
+    else if(ab.type==="ultFull")score+=550000;
+    else if(ab.type==="defBreak")score+=500000;
+    else if(ab.type==="critBuff")score+=450000;
+  }
+  return score;
+}
+function bulkEquipOptimal(){
+  const party=S.party.filter(id=>S.chars[id]);
+  if(!party.length){toast("編成キャラがいません");return;}
+  const before=partyPower();
+  /* 編成中の装備をいったん全て外してから最適割り当て（他キャラ装備中も付け替え対象） */
+  party.forEach(cid=>{S.equipped[cid]={};});
+  let count=0;
+  SLOTS.forEach(slot=>{
+    const candidates=ownedEquips().filter(id=>EQUIP[id].slot===slot.id);
+    const unassigned=new Set(party),unused=new Set(candidates);
+    while(unassigned.size&&unused.size){
+      let best=null;
+      unassigned.forEach(cid=>unused.forEach(eid=>{
+        const sc=equipScore(cid,eid);
+        if(!best||sc>best.sc)best={cid,eid,sc};
+      }));
+      /* 同じ装備を他キャラが付けていたら外す（1人1本・1種類のみ） */
+      Object.keys(S.equipped).forEach(cid=>{
+        if(S.equipped[cid]&&S.equipped[cid][slot.id]===best.eid)delete S.equipped[cid][slot.id];
+      });
+      if(!S.equipped[best.cid])S.equipped[best.cid]={};
+      S.equipped[best.cid][slot.id]=best.eid;
+      unassigned.delete(best.cid);unused.delete(best.eid);count++;
+    }
+  });
+  sanitizeEquipped();saveGame();
+  try{sfx.win();}catch(e){}
+  toast("一括装備完了！ "+count+"点を装備／編成戦力 "+fmt(before)+" → "+fmt(partyPower()));
+  renderFormation();
+}
+function bulkUnequip(){
+  const party=S.party.filter(id=>S.chars[id]);
+  let count=0;
+  party.forEach(cid=>{count+=Object.keys(S.equipped[cid]||{}).length;S.equipped[cid]={};});
+  saveGame();try{sfx.select();}catch(e){}
+  toast(count?("一括外し完了！ "+count+"点を外しました／編成戦力 "+fmt(partyPower())):"装備しているものがありません");
+  renderFormation();
+}
+function confirmBulkUnequip(){
+  const count=S.party.reduce((a,cid)=>a+Object.keys(S.equipped[cid]||{}).length,0);
+  if(!count){toast("装備しているものがありません");return;}
+  openModal('<h3>装備を一括で外しますか？</h3><p class="sg-note">編成中の全キャラ（'+S.party.length+'体）の装備 '+count+'点を全て外します。</p>'
+   +'<div class="actions"><button class="sg-btn" id="sg-bulk-unequip-cancel">キャンセル</button>'
+   +'<button class="sg-btn pink" id="sg-bulk-unequip-ok">一括で外す</button></div>');
+  $s("#sg-bulk-unequip-cancel").addEventListener("click",closeModal);
+  $s("#sg-bulk-unequip-ok").addEventListener("click",()=>{closeModal();bulkUnequip();});
+}
 function renderFormation(){
   if(!equipChar||!S.chars[equipChar])equipChar=S.party[0];
   const slots=S.party.map((id,i)=>{
@@ -5415,13 +5503,19 @@ function renderFormation(){
   $s("#sg-formation-body").innerHTML=
    '<div class="sg-card"><b>出陣メンバー（5体）</b> <span class="sg-note">枠をタップしてから、下のカードをタップすると入れ替わります。</span>'
    +'<div class="sg-party" style="margin-top:10px">'+slots+'</div>'
-   +'<div class="sg-note">編成戦力 <b style="color:#fff">'+fmt(partyPower())+'</b> ／ 選択中：'+(formationSlot+1)+'枠目（'+esc(charName(S.party[formationSlot]))+'）</div></div>'
+   +'<div class="sg-note">編成戦力 <b style="color:#fff">'+fmt(partyPower())+'</b> ／ 選択中：'+(formationSlot+1)+'枠目（'+esc(charName(S.party[formationSlot]))+'）</div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px">'
+   +'<button class="sg-btn primary" id="sg-bulk-equip">⚔️ 一括装備（最適）</button>'
+   +'<button class="sg-btn" id="sg-bulk-unequip">🧹 一括外し</button></div>'
+   +'<div class="sg-note" style="margin-top:6px">一括装備は編成中の全キャラに戦力最大の組み合わせを装備します。同じ装備は1人だけが付けられます（装備中は付け替え）。</div></div>'
    +'<p class="sg-note">所持キャラ（スクロールして選択）</p><div class="sg-list">'+cards+'</div>'
    +'<div class="sg-card" style="margin-top:14px"><div class="sg-row"><div style="font-size:44px">'+esc(charEmoji(equipChar))+'</div>'
    +'<div class="sg-grow"><b>'+esc(charName(equipChar))+'</b> <span class="sg-tag">Lv'+charLv(equipChar)+'</span>'
    +'<div class="sg-note">武器1＋防具5種を装備可能。部位をタップして装備を変更。</div></div></div>'
    +'<div class="sg-eqslots">'+eqSlots+'</div>'
    +'<button class="sg-btn" id="sg-form-enhance">🔨 このキャラを強化</button></div>';
+  $s("#sg-bulk-equip").addEventListener("click",bulkEquipOptimal);
+  $s("#sg-bulk-unequip").addEventListener("click",confirmBulkUnequip);
   $$s("[data-slot]").forEach(b=>b.addEventListener("click",()=>{formationSlot=Number(b.dataset.slot);equipChar=S.party[formationSlot];renderFormation();}));
   $$s("[data-card]").forEach(b=>b.addEventListener("click",()=>{
     const id=b.dataset.card,cur=S.party.indexOf(id);
@@ -5439,23 +5533,25 @@ function renderFormation(){
 function openEquipPicker(charId,slotId){
   const slot=SLOTS.find(s=>s.id===slotId);
   const list=ownedEquips().filter(id=>EQUIP[id].slot===slotId)
-    .sort((a,b)=>RARITIES.indexOf(EQUIP[b].rarity)-RARITIES.indexOf(EQUIP[a].rarity)||equipLv(b)-equipLv(a));
+    .sort((a,b)=>equipScore(charId,b)-equipScore(charId,a));
   const cur=(S.equipped[charId]||{})[slotId];
-  openModal('<h3>'+slot.icon+' '+slot.name+'を選ぶ</h3><p class="sg-note">'+esc(charName(charId))+' に装備。所持 '+list.length+'種。</p>'
+  openModal('<h3>'+slot.icon+' '+slot.name+'を選ぶ</h3><p class="sg-note">'+esc(charName(charId))+' に装備。所持 '+list.length+'種。同じ装備は1人だけが付けられます。</p>'
    +(list.length?list.map(id=>{
       const e=EQUIP[id],st=equipStats(e,equipLv(id));
-      const holder=Object.keys(S.equipped).find(cid=>cid!==charId&&S.equipped[cid]&&S.equipped[cid][slotId]===id);
+      const holder=equipHolder(id);
       return '<button class="sg-item rar rar-'+e.rarity+(id===cur?" sel":"")+'" data-pick-eq="'+id+'"><span class="ic">'+esc(e.icon)+'</span>'
        +'<span class="sg-grow"><b class="r-'+e.rarity+'">'+e.rarity+'</b> <b>'+esc(e.name)+'</b> <span class="sg-tag">Lv'+equipLv(id)+'</span>'
        +'<small>攻撃+'+fmt(st.atk)+' HP+'+fmt(st.hp)+(st.def?' 防御+'+Math.round(st.def*100)+'%':"")
-       +(e.ability?'<br>'+esc(e.ability.desc):"")+(holder?'<br>'+esc(charName(holder))+'が装備中（付け替え）':"")+'</small></span></button>';
+       +(e.ability?'<br>'+esc(e.ability.desc):"")+(holder?'<br><b style="color:#ffd94d">装備中：'+esc(charName(holder))+'</b>'+(holder!==charId?'（タップで付け替え）':""):"")+'</small></span></button>';
     }).join(""):'<p class="sg-note">この部位の装備を持っていません。ガチャで入手しよう。</p>')
    +'<div class="actions"><button class="sg-btn" id="sg-eq-remove">外す</button><button class="sg-btn primary" id="sg-eq-close">閉じる</button></div>');
   $$s("[data-pick-eq]").forEach(b=>b.addEventListener("click",()=>{
     const id=b.dataset.pickEq;
-    Object.keys(S.equipped).forEach(cid=>{if(S.equipped[cid]&&S.equipped[cid][slotId]===id)delete S.equipped[cid][slotId];});
+    const prevHolder=equipHolder(id);
+    Object.keys(S.equipped).forEach(cid=>{Object.keys(S.equipped[cid]||{}).forEach(sl=>{if(S.equipped[cid][sl]===id)delete S.equipped[cid][sl];});});
     if(!S.equipped[charId])S.equipped[charId]={};
-    S.equipped[charId][slotId]=id;saveGame();closeModal();toast(EQUIP[id].name+" を装備");renderFormation();
+    S.equipped[charId][slotId]=id;sanitizeEquipped();saveGame();closeModal();
+    toast(EQUIP[id].name+" を"+charName(charId)+"に装備"+(prevHolder&&prevHolder!==charId?"（"+charName(prevHolder)+"から付け替え）":""));renderFormation();
   }));
   $s("#sg-eq-remove").addEventListener("click",()=>{if(S.equipped[charId])delete S.equipped[charId][slotId];saveGame();closeModal();renderFormation();});
   $s("#sg-eq-close").addEventListener("click",closeModal);
@@ -5743,7 +5839,7 @@ renderNavs();
 addSkipButton();
 setupTitle();
 renderWallets();
-window.SG={get save(){return S;},EQUIP,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,doGacha,renderFormation,renderEnhance,renderGacha};
+window.SG={get save(){return S;},EQUIP,SLOTS,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,doGacha,renderFormation,renderEnhance,renderGacha,bulkEquipOptimal,bulkUnequip,confirmBulkUnequip,equipScore,equipHolder,sanitizeEquipped,partyPower,charPower,openEquipPicker,ownedEquips,equipLv,charName};
 })();
 </script>
 
