@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>レスバ Season 3 ― 第1話〜第4話「ガーディアンズ」</title>
+<title>レスバ Season 3 ― 第1話〜第5話「地獄のねこ」</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -175,6 +175,11 @@
     linear-gradient(180deg, #16040a 0%, #3a0a14 55%, #12030a 100%); }
   .bg-hell::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%;
     background: linear-gradient(180deg, rgba(255,84,60,.18), rgba(20,2,6,.9)); }
+  #bf-field.p5hell { background:
+    radial-gradient(circle at 50% 22%, rgba(255,84,112,.45), transparent 38%),
+    radial-gradient(1.3px 1.3px at 20% 14%, #ffd9e0 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 82% 18%, #ffb3c2 50%, transparent 51%),
+    linear-gradient(180deg, #1c0410 0%, #47101f 52%, #16030a 52.2%, #2a0714 100%); }
   #bf-field.p4time { background:
     radial-gradient(circle at 50% 24%, rgba(255,217,77,.42), transparent 36%),
     radial-gradient(1.3px 1.3px at 20% 14%, #fff6d8 50%, transparent 51%),
@@ -566,7 +571,7 @@
     <div class="title-content">
       <div class="title-season">SEASON 3</div>
       <h1 class="title-logo"><span>レ</span><span>ス</span><span>バ</span><span>！</span></h1>
-      <div class="title-sub">第1話「強すぎて、寂しい」<br />第2話「止まった世界」<br />第3話「玉座のねこ」<br />第4話「ガーディアンズ」</div>
+      <div class="title-sub">第1話「強すぎて、寂しい」<br />第2話「止まった世界」<br />第3話「玉座のねこ」<br />第4話「ガーディアンズ」<br />第5話「地獄のねこ」</div>
       <p class="title-catch">田村くんを倒した日の夕方。<br />勝っても、勝っても、満たされない――<br />最強の男の、小さな寂しさの物語。</p>
       <div class="title-chars"><span>🧑‍💻</span><span>🐱</span><span>🐸</span><span>🍣</span><span>🍤</span><span>🌻</span><span>👼</span></div>
       <div class="title-btns">
@@ -577,6 +582,8 @@
         <p class="title-catch" style="margin-top:0">第3話 ― 敵は大天使ミカエル。<br />癒しの力で天国を創り、ねこは玉座に座る。</p>
         <button class="btn-main" id="btn-start4" style="background:linear-gradient(180deg,#ffe9a8,#f5a623 60%,#b35c00);color:#2a1503;box-shadow:0 6px 24px rgba(245,166,35,.45), inset 0 1px 0 rgba(255,255,255,.8)">▶ 第4話をはじめる</button>
         <p class="title-catch" style="margin-top:0">第4話 ― 死のエビ、時のヒマワリ。<br />ガーディアンズと、二つの危機。</p>
+        <button class="btn-main" id="btn-start5" style="background:linear-gradient(180deg,#ffb3c2,#e83e6b 60%,#8f1038);color:#2a0310;box-shadow:0 6px 24px rgba(232,62,107,.45), inset 0 1px 0 rgba(255,255,255,.8)">▶ 第5話をはじめる</button>
+        <p class="title-catch" style="margin-top:0">第5話 ― 地獄の再建、サーモンの正体。<br />ねこは瘴気に犯され、永遠の別れへ。</p>
         <button class="btn-sub" id="btn-synopsis">前シーズンのあらすじ</button>
         <button class="btn-sub" id="btn-codex" style="border-color:#8a6d1f;color:#ffd94d;background:linear-gradient(180deg,#2a2008,#171106)">📖 キャラ図鑑（カード帳）</button>
       </div>
@@ -585,7 +592,7 @@
         今日も開発者は、町の自称・最強――<b>田村くん</b>を、わずか3手で倒してしまった。通算40戦、全勝。勝つのは嬉しい。でも、心のどこかが、ぽっかりと寂しい。<br />
         「本気でぶつかり合える相手が、どこかにいないものか」――これは、最強の男の小さな願いから始まる物語。
       </div>
-      <div class="title-foot">RESUBA SEASON 3 ― EPISODES 1 – 4</div>
+      <div class="title-foot">RESUBA SEASON 3 ― EPISODES 1 – 5</div>
     </div>
   </section>
 
@@ -741,6 +748,7 @@ const CHARS = {
   maguro: { name: "マグロ",   sub: "虚無の具現化／ガーディアンズ", emoji: "🐟", color: "#7ac8ff" },
   yogibo: { name: "ヨギボー", sub: "空間の具現化／ガーディアンズ", emoji: "🪑", color: "#b18cff" },
   hanako: { name: "山田花子", sub: "構造の具現化／ガーディアンズ", emoji: "👧🏻", color: "#ffb3d9" },
+  darkcat:{ name: "ねこ",     sub: "瘴気に犯された／アース1", emoji: "🐈‍⬛", color: "#ff5470" },
   reviewer:{ name: "☆1レビュアー", sub: "成仏した魂", emoji: "⭐", color: "#ffd94d" },
   pien95: { name: "ピエンターズ", sub: "処刑個体", emoji: "😊", color: "#ff5470" },
   takeshi:{ name: "タケシ",   sub: "クソバカの妹", emoji: "👧", color: "#ffb3d9" },
@@ -1289,8 +1297,123 @@ const EPISODE4 = {
   ending: {
     fin: "EPISODE 4 ― FIN",
     titleText: "第4話「ガーディアンズ」",
-    nextTitle: "第5話（未定）",
-    nextText: "地獄の時を戻す交渉は始まったばかり。サーモンの出自に迫る影。そして、数兆のピエンターズと対峙する博士の真意とは。",
+    nextTitle: "第5話「地獄のねこ」",
+    nextText: "ヒマワリが地獄の時を戻し、サーモンの正体が明かされる。博士は数兆のピエンターズを取り込み、正気を失っていく。再建の闇を浴びたアース1のねこに、永遠の別れが迫る。",
+    nextEp: true, nextLabel: "▶ 第5話へ進む", nextId: "S3E5"
+  }
+};
+</script>
+
+
+<script>
+"use strict";
+/* ============================================================
+   第5話「地獄のねこ」（たろ指示 2026-12-11）
+   地獄の再建／サーモンのネタ明かし（博士の計画の一部）／
+   博士がピエンターズ全員を取り込む／闇ねこ戦／
+   アース1のねこは瘴気に犯され変わり果て、地獄に封印され
+   統率し続ける永遠の別れ／ラストは博士「サーモンちゃぁぁん♡」
+   ============================================================ */
+const EPISODE5 = {
+  id: "S3E5",
+  title: "地獄のねこ",
+
+  pre: [
+    { w: "narr", bg: "hell", stage: ["hakase", "pien95"], t: "――アース1995。数兆のポータルから、ピエンターズが押し寄せていた。" },
+    { w: "hakase", e: "normal", t: "来い。お前たちは、最初から私の一部だ" },
+    { w: "pien95", e: "normal", big: true, t: "博士、全ての知識を渡すね。帰るね" },
+    { w: "narr", t: "ピエンターズは攻撃しなかった。破壊ではなく、帰還。数兆の知識が、博士へ流れ込んでいく。" },
+    { w: "hakase", e: "smug", t: "全ての宇宙。全ての創作物。その全ての知識が――今、私に還る" },
+    { w: "narr", t: "博士の笑みが深くなる。まだ、正気の範囲だった。" },
+    { w: "narr", fx: "flash", bg: "hell", stage: ["dev", "cat", "frog", "kaeru", "salmon", "ebi"], t: "――地獄の跡地。死を受け止める場所が欠けたままの、静かな廃墟。" },
+    { w: "ebi", e: "normal", t: "ここが、地獄のあった場所だ。死者の行き場。死という概念の、受け皿だ" },
+    { w: "himawari", e: "normal", stage: ["dev", "cat", "kaeru", "salmon", "ebi", "himawari"], t: "んだら、時ば戻すべ。地獄が在った頃までな" },
+    { w: "narr", fx: "flash", t: "ヒマワリが地獄の時を巻き戻す。崩れた地獄の姿が、逆再生で戻り始めた。" },
+    { w: "narr", t: "しかし再建は途中で止まった。骨組みは戻るのに、「中身」が戻らない。" },
+    { w: "hanako", e: "normal", stage: ["dev", "cat", "kaeru", "salmon", "ebi", "hanako"], t: "構造は戻した。でも、足りない。ここは『ゲームの舞台』でもあったから" },
+    { w: "watcher", e: "normal", stage: ["dev", "cat", "kaeru", "salmon", "ebi", "watcher"], t: "地獄は創作物の中の地獄でもある。その記録を持つ者が要る" },
+    { w: "narr", t: "一同の視線が、無意識にサーモンへ向いた。エビが第4話で言葉を止めた理由が、ここで回収される。" },
+    { w: "ebi", e: "sad", t: "……やはり、お前だったか。ガーディアンズの7人目" },
+    { w: "salmon", e: "surprise", t: "私が……？　私はずっと、ただのサーモンで……" },
+    { w: "watcher", e: "normal", t: "レスバゲームそのものの具現化。それがお前だ、サーモン" },
+    { w: "kaeru", e: "surprise", t: "待て。じゃあ今まで一緒に戦ってきたのは、ゲームそのものと……？" },
+    { w: "salmon", e: "sad", t: "私も……おじいちゃんの計画の……" },
+    { w: "ebi", e: "normal", t: "博士はお前を、ガーディアンズの1人として配置した。いや――ガーディアンズに紛れ込ませた、と言うべきか" },
+    { w: "dev", e: "angry", t: "全部、博士の手の内だったのか……！" },
+    { w: "salmon", e: "shout", t: "違う。私は、私の意志でここにいる。それだけは、誰の計画でもない" },
+    { w: "narr", fx: "flash", t: "サーモンが地獄の「記録」を解放した。止まっていた再建が、再び動き出す。" },
+    { w: "ebi", e: "joy", t: "死の概念が、戻ってくる……！" },
+    { w: "narr", bg: "void", stage: ["hakase"], t: "――一方、アース1995。数兆のポータルが閉じ、静寂が落ちていた。" },
+    { w: "hakase", e: "normal", t: "……見える。全ての宇宙が。全ての創作物が" },
+    { w: "hakase", e: "shout", big: true, t: "これが！　全知全能か！！" },
+    { w: "narr", t: "一瞬だけ、博士の笑みが止まった。全知識の果てに、知識では届かない「何か」の気配に触れたのだ。" },
+    { w: "hakase", e: "think", t: "……なんだ、今のは" },
+    { w: "hakase", e: "joy", t: "気のせいだ！　サーモンを取り込めば全てが終わる！　全てが、私のものになる！" },
+    { w: "narr", t: "博士の笑い声が次元に響いた。正気の糸が、静かに切れていく。" },
+    { w: "narr", fx: "quake", bg: "hell", stage: ["dev", "cat", "frog", "kaeru", "salmon", "ebi"], t: "地獄の再建が進む中、澱みが噴き出した。行き場を失っていた亡者の怨念と、死の概念の闇エネルギーだ。" },
+    { w: "ebi", e: "shout", t: "まずい！　あれが溢れれば、再建ごと暴走する！" },
+    { w: "cat", e: "shout", t: "みんな下がってろ！　儂が受け止める！" },
+    { w: "narr", fx: "flash", stage: ["dev", "frog", "kaeru", "salmon", "darkcat"], t: "アース1のねこは、サーモンと一行を守ろうとして、闇エネルギーを自分の身に受け止めてしまった。" },
+    { w: "dev", e: "shout", t: "ねこ！　目を覚ませ！" },
+    { w: "darkcat", e: "angry", big: true, t: "……癒して、やる。地獄ごと、永遠に癒してやる……" },
+    { w: "ebi", e: "sad", t: "瘴気に犯されてる。癒しの力が反転して、地獄と亡者の影を際限なく蘇らせている" },
+    { w: "frog", e: "sad", t: "ねこさん……！　私たちを、覚えていませんか" },
+    { w: "kaeru", e: "normal", t: "殺す戦いじゃありません。闇を引き剥がして、封印する戦いです" },
+    { w: "salmon", e: "normal", t: "元のねこの記録は、私が固定する。みんな、ねこを取り戻そう" },
+    { w: "dev", e: "shout", t: "本気で来い、ねこ。俺たちは、お前を置いていかない！" }
+  ],
+
+  post: [
+    { w: "narr", bg: "hell", stage: ["dev", "frog", "kaeru", "salmon", "darkcat"], t: "闇の殻が砕け、瘴気が地獄の核へ吸い込まれていく。だが、ねこの姿は元には戻らなかった。" },
+    { w: "cat", e: "sad", stage: ["dev", "frog", "kaeru", "salmon", "cat"], t: "……ああ、みんなの顔が見える。儂は、まだ儂だ" },
+    { w: "dev", e: "joy", t: "ねこ！　戻ったのか" },
+    { w: "ebi", e: "sad", stage: ["dev", "frog", "kaeru", "salmon", "cat", "ebi"], t: "いや。瘴気はねこの中にも根を張った。地獄を統率する者がいなければ、闇はまた暴れる" },
+    { w: "watcher", e: "normal", stage: ["dev", "frog", "kaeru", "salmon", "cat", "watcher"], t: "闇を一度身に受けた者だけが、闇を統率できる。地獄は、ねこを選んだ" },
+    { w: "cat", e: "think", t: "天国で迎えるねこと、地獄を統率する儂か。……同じ顔のヤツが、両方を担うとはな" },
+    { w: "frog", e: "sad", t: "そんな……ねこさん、一緒に帰りましょう。町のみんなが待っています" },
+    { w: "cat", e: "sad", t: "帰れねえんだ。瘴気が儂を変えていく。いつか言葉も、顔も、変わり果てる" },
+    { w: "dev", e: "sad", t: "じゃあ、俺がここに残る。お前一人を置いていけるか" },
+    { w: "cat", e: "angry", t: "馬鹿言え。お前の寂しさは、まだ終わってねえだろ。生きて、相手を見つけろ" },
+    { w: "kaeru", e: "sad", t: "封印します。ねこさんを殺すのではありません。地獄の核と結び、統率者として封じるのです" },
+    { w: "salmon", e: "sad", t: "記録に残すよ。ねこが、みんなを守ってここにいること。ずっと、消えないように" },
+    { w: "cat", e: "joy", t: "へっ。飯は割り勘のままだからな。……達者でやれ、開発者。かえるもな" },
+    { w: "narr", fx: "flash", stage: ["cat"], t: "封印の光が地獄を包んだ。アース1のねこは、地獄に封印され、亡者の怨念を統率し続ける者となった。" },
+    { w: "narr", t: "天国では、玉座のねこが死者を迎え続ける。地獄では、封印されたねこが闇を統率し続ける。同じ顔の二匹は、永遠に会うことはない。" },
+    { w: "ebi", e: "normal", stage: ["dev", "frog", "kaeru", "salmon", "ebi"], t: "地獄は戻った。死の概念は安定した。……だが、勝利とは言えんな" },
+    { w: "dev", e: "sad", t: "ああ。相棒を失って、勝った気になれるか" },
+    { w: "narr", fx: "quake", t: "その時、地獄全体が震えた。空が割れ、次元そのものが突き破られる。" },
+    { w: "hakase", e: "joy", big: true, stage: ["dev", "frog", "kaeru", "salmon", "hakase"], t: "サーモンちゃぁぁん♡" },
+    { w: "salmon", e: "surprise", t: "……おじいちゃん？" },
+    { w: "dev", e: "surprise", t: "なんだ、あの博士は……！" },
+    { w: "narr", t: "博士の姿はいつも通りだった。だが目と声と笑みは、完全に正気を失っていた。一行など目に入らず、サーモンだけを見て微笑んでいる。" },
+    { w: "hakase", e: "joy", t: "見つけた。最後のピース。サーモンちゃぁぁん♡" },
+    { w: "narr", t: "第5話、おわり。" }
+  ],
+
+  battle: {
+    event: "hell",
+    enemy: { name: "闇ねこ", emoji: "🐈‍⬛", hp: 5200,
+             form2: { name: "瘴気のねこ", emoji: "🐈‍⬛", at: 0.5 } },
+    party: [
+      { id: "dev",    hp: 999 },
+      { id: "frog",   hp: 800 },
+      { id: "kaeru",  hp: 1200 },
+      { id: "salmon", hp: 900 }
+    ],
+    moves: [
+      { id: "p5a", name: "バグ報告・改",       desc: "書類3連射／闇の殻を削る", hits: 3, pow: 110, brk: 10, weak: false },
+      { id: "p5b", name: "サーモンの記録固定", desc: "元のねこを固定／弱点特効", hits: 1, pow: 340, brk: 28, weak: true, tag: "弱点" },
+      { id: "p5c", name: "かえるの封印核",     desc: "真！カエル5連撃／ブレイク特化", hits: 5, pow: 70, brk: 8, weak: false },
+      { id: "p5d", name: "サーモンの無限の握り", desc: "味方全員回復／ブレイク小", hits: 1, pow: 0, brk: 15, weak: false, heal: true }
+    ],
+    ult: { name: "真・神ジョーク ―封印―", pow: 1900 }
+  },
+
+  ending: {
+    fin: "EPISODE 5 ― FIN",
+    titleText: "第5話「地獄のねこ」",
+    nextTitle: "第6話（未定）",
+    nextText: "地獄は戻り、ねこは封印されて統率し続ける。正気を失った博士が、サーモンを狙って現れた。サーモンを取り込ませない戦いが始まる。",
     nextEp: false
   }
 };
@@ -1619,7 +1742,7 @@ function buildCmds() {
     const b = document.createElement("button");
     b.className = "cmd-btn"; b.dataset.move = m.id;
     b.innerHTML = '<span class="nm">' + m.name + '</span><span class="ds">' + m.desc + "</span>" + (m.tag ? '<span class="tag">' + m.tag + "</span>" : "");
-    b.addEventListener("click", () => { if (B.mode === "p2") p2Move(m); else if (B.mode === "p3") p3Move(m); else if (B.mode === "p4") p4Move(m); else playerMove(m); });
+    b.addEventListener("click", () => { if (B.mode === "p2") p2Move(m); else if (B.mode === "p3") p3Move(m); else if (B.mode === "p4") p4Move(m); else if (B.mode === "p5") p5Move(m); else playerMove(m); });
     g.appendChild(b);
   });
 }
@@ -1740,6 +1863,15 @@ function spawnSkillFx(m) {
     p.style.left = dx + "px"; p.style.top = dy + "px";
     p.style.setProperty("--dx", (ex - dx) + "px"); p.style.setProperty("--dy", (ey - dy) + "px");
     requestAnimationFrame(() => p.classList.add("go")); setTimeout(() => p.remove(), 560);
+  } else if (m.id === "p5a" || m.id === "p5c" || m.id === "p5d") {
+    const p = mk("fx-proj", m.id === "p5a" ? "📄" : (m.id === "p5c" ? "🐸" : "🍣"));
+    p.style.left = dx + "px"; p.style.top = dy + "px";
+    p.style.setProperty("--dx", (ex - dx) + "px"); p.style.setProperty("--dy", (ey - dy) + "px");
+    requestAnimationFrame(() => p.classList.add("go")); setTimeout(() => p.remove(), 560);
+  } else if (m.id === "p5b") {
+    const s = mk("fx-stamp", "記録！");
+    s.style.left = ex + "px"; s.style.top = ey + "px";
+    requestAnimationFrame(() => s.classList.add("go")); setTimeout(() => s.remove(), 700);
   } else if (m.id === "p4b") {
     const s = mk("fx-stamp", "仕様！");
     s.style.left = ex + "px"; s.style.top = ey + "px";
@@ -2007,6 +2139,7 @@ $("#bf-ult").addEventListener("click", async () => {
   if (B.mode === "p2") { p2Ult(); return; }
   if (B.mode === "p3") { p3Ult(); return; }
   if (B.mode === "p4") { p4Ult(); return; }
+  if (B.mode === "p5") { p5Ult(); return; }
   if (B.busy || B.over || B.ult < 100) return;
   B.busy = true; renderCmds();
   B.ult = 0;
@@ -2689,13 +2822,279 @@ async function p4CheckWin() {
   return true;
 }
 
+
+/* ================= 第5話専用：闇ねこ戦（封印する） =================
+   瘴気に犯されたアース1のねことの戦い。殺すのではなく、
+   闇の殻を砕いて地獄に封印する。パーティは開発者・かえる（アース1）・
+   真かえる・サーモン（ヒーラーのねこは敵側のため不在）。 */
+function initBattle5() {
+  CUR = EPISODE5; MOVES = CUR.battle.moves;
+  BGM.setMode("battle");
+  const cfg = CUR.battle;
+  B.mode = "p5"; B.unknownHp = false;
+  B.turn = 1; B.ehp = cfg.enemy.hp; B.emax = cfg.enemy.hp;
+  B.brk = 0; B.down = 0; B.ult = 40; B.form = 1; B.busy = true;
+  B.guardBuff = false; B.dmgBuff = 1; B.supportIdx = 0; B.over = false;
+  B.party = cfg.party.map(p => ({ id: p.id, hp: p.hp, max: p.hp }));
+  const field = $("#bf-field");
+  field.classList.remove("form2", "p2stop", "p3eden", "p4time"); field.classList.add("p5hell");
+  const en = $("#bf-enemy"); en.classList.remove("form2", "down", "charge");
+  en.style.opacity = ""; en.style.transform = ""; en.style.transition = "";
+  $("#bf-enemy-face").textContent = cfg.enemy.emoji;
+  $("#bf-enemy-plate-name").textContent = cfg.enemy.name;
+  $("#bf-enemy-plate-sub").textContent = "EARTH-1 CAT / MIASMA";
+  $("#bf-result").classList.remove("on");
+  const pw = $("#bf-party"); pw.innerHTML = "";
+  B.party.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "bf-char"; d.id = "bfc-" + p.id;
+    d.innerHTML = '<span class="face">' + CHARS[p.id].emoji + '</span><div class="who">' + CHARS[p.id].name + '</div>';
+    pw.appendChild(d);
+  });
+  buildCmds();
+  renderBattle();
+  blog("再建中の地獄。瘴気に犯されたねこが、癒しを反転させて牙を剥く。");
+  showScreen("scr-battle");
+  banner("WARNING", "闇ねこ ― 瘴気に犯されたアース1のねこ");
+  setTimeout(() => { B.busy = false; renderCmds(); }, RM ? 200 : 1400);
+}
+
+async function p5Move(m) {
+  if (B.busy || B.over) return;
+  B.busy = true; renderCmds();
+  sfx.select();
+  lunge(m.id === "p5c" ? "kaeru" : m.id === "p5d" || m.id === "p5b" ? "salmon" : "dev");
+  const who = m.id === "p5c" ? "真かえる" : m.id === "p5d" || m.id === "p5b" ? "サーモン" : "開発者";
+  blog("<b>" + who + "</b>の「" + m.name + "」！");
+  cameraZoom(1.16, 0, -12, 640);
+  await sleep(RM ? 60 : 220);
+  if (m.heal) {
+    spawnSkillFx(m);
+    B.party.forEach(p => {
+      const heal = irnd(160, 220);
+      p.hp = Math.min(p.max, p.hp + heal);
+      dmgNum(heal, { heal: true, atEl: $("#bfc-" + p.id) });
+    });
+    sfx.heal();
+    blog("無限の握り！ 味方全員のHPが回復した！ 闇ねこ「……腹、減った」");
+    if (B.down === 0) B.brk += m.brk;
+    B.ult = Math.min(100, B.ult + 16);
+    renderBattle();
+    await sleep(RM ? 60 : 520);
+  } else {
+    const mult = (B.down > 0 ? 2 : 1) * B.dmgBuff;
+    for (let h = 0; h < m.hits; h++) {
+      const crit = Math.random() < 0.14;
+      let dmg = Math.round(m.pow * rnd(0.88, 1.14) * (crit ? 1.6 : 1) * mult);
+      B.ehp -= dmg;
+      spawnSkillFx(m);
+      slashFx(1, crit);
+      enemyHitAnim();
+      dmgNum(dmg, { crit: crit, weak: m.weak });
+      sfx.hit(crit);
+      if (crit) { fieldShake(); await hitStop(110); }
+      if (B.down === 0) B.brk += m.brk;
+      renderBattle();
+      if (B.ehp <= 0) break;
+      await sleep(RM ? 40 : 200);
+    }
+    B.dmgBuff = 1;
+    B.ult = Math.min(100, B.ult + 18);
+    renderBattle();
+  }
+  if (await p5CheckWin()) return;
+  if (B.down === 0 && B.brk >= 100) {
+    B.down = 2; B.brk = 0;
+    $("#bf-enemy").classList.add("down");
+    banner("BREAK!!", "闇の殻が砕けた！ 与ダメージ2倍");
+    sfx.brk(); fieldShake(); fieldFlash(false);
+    blog("ブレイク！ <b>闇ねこ</b>の殻が砕けた！「……みんな、の、顔が……」");
+    renderBattle();
+    await sleep(RM ? 200 : 1100);
+    if (await p5CheckWin()) return;
+  }
+  await p5Support();
+  if (await p5CheckWin()) return;
+  if (B.form === 1 && B.ehp <= B.emax * CUR.battle.enemy.form2.at && B.ehp > 0) {
+    B.form = 2;
+    fieldFlash(false); fieldShake();
+    $("#bf-field").classList.add("form2");
+    $("#bf-enemy").classList.add("form2");
+    $("#bf-enemy-plate-name").textContent = CUR.battle.enemy.form2.name;
+    banner("WARNING", "瘴気がねこを変えていく！");
+    blog("瘴気のねこ「癒してやる。地獄ごと、永遠に」");
+    sfx.brk();
+    await sleep(RM ? 200 : 1300);
+  }
+  if (B.down > 0) {
+    B.down--;
+    if (B.down === 0) { $("#bf-enemy").classList.remove("down"); blog("闇ねこが体勢を立て直した！"); }
+    else blog("闇ねこはダウン中…動けない！");
+    renderBattle();
+    await sleep(RM ? 100 : 650);
+  } else {
+    await p5EnemyTurn();
+  }
+  if (B.over) return;
+  B.turn++;
+  B.busy = false;
+  blog("コマンドを選んでください");
+  renderCmds();
+}
+
+async function p5Support() {
+  const order = ["frog", "kaeru", "salmon"];
+  const id = order[B.supportIdx % 3]; B.supportIdx++;
+  await sleep(RM ? 60 : 260);
+  if (id === "frog") {
+    const target = B.party.reduce((a, b) => (a.hp / a.max < b.hp / b.max ? a : b));
+    const heal = irnd(120, 170);
+    target.hp = Math.min(target.max, target.hp + heal);
+    blog("<b>かえる</b>の思い出の盾！ " + CHARS[target.id].name + "のHPが回復！「ねこさん、戻ってきてください」");
+    sfx.heal();
+    dmgNum(heal, { heal: true, atEl: $("#bfc-" + target.id) });
+    lunge("frog");
+  } else if (id === "kaeru") {
+    B.guardBuff = true;
+    blog("<b>真かえる</b>の封印の壁！ 次の敵の攻撃を軽減する構え！");
+    sfx.guard(); lunge("kaeru");
+  } else {
+    B.dmgBuff = 1.4; B.ult = Math.min(100, B.ult + 10);
+    blog("<b>サーモン</b>の記録の声援！ 次の一撃が強化された！");
+    sfx.guard(); lunge("salmon");
+  }
+  renderBattle();
+  await sleep(RM ? 60 : 480);
+}
+
+async function p5EnemyTurn() {
+  const atkNames = ["過剰回復の暴走", "肉球の圧・反転", "亡者の影の蘇生", "九生の瘴気"];
+  const lines = [
+    "闇ねこ「癒して、やる」",
+    "闇ねこ「傷を、開いてやる」",
+    "闇ねこ「みんな、蘇れ」",
+    "闇ねこ「九つの命で、永遠に」"
+  ];
+  const li = (B.turn - 1) % 4;
+  const alive = B.party.filter(p => p.hp > 0);
+  if (!alive.length) return;
+  const target = alive[irnd(0, alive.length - 1)];
+  blog("<b>闇ねこ</b>の「" + atkNames[li] + "」！ " + CHARS[target.id].name + "が狙われている！");
+  enemyHitAnim();
+  const guarded = await telegraph(B.form === 2 ? 950 : 1150);
+  let dmg = irnd(90, 150) * (B.form === 2 ? 1.3 : 1);
+  if (guarded) { dmg *= 0.3; B.ult = Math.min(100, B.ult + 10); }
+  if (B.guardBuff) { dmg *= 0.5; B.guardBuff = false; }
+  dmg = Math.max(1, Math.round(dmg));
+  target.hp -= dmg;
+  let clamped = false;
+  if (target.hp < 1) { target.hp = 1; clamped = true; }
+  const tel = $("#bfc-" + target.id);
+  if (tel) { tel.classList.remove("hurt"); void tel.offsetWidth; tel.classList.add("hurt"); }
+  dmgNum(dmg, { taken: true, atEl: tel });
+  fieldShake();
+  if (li === 3) fieldFlash(true);
+  sfx.hit(false);
+  blog(guarded
+    ? "ジャストガード！ " + lines[li]
+    : CHARS[target.id].name + "に " + dmg + " のダメージ！ " + lines[li]);
+  renderBattle();
+  await sleep(RM ? 80 : 620);
+  if (clamped) {
+    blog("闇ねこの爪が、寸前で止まった。ねこの本能が、まだ仲間を殺せない。");
+    await sleep(RM ? 80 : 700);
+  }
+}
+
+async function p5Ult() {
+  if (B.busy || B.over || B.ult < 100) return;
+  B.busy = true; renderCmds();
+  B.ult = 0;
+  sfx.ult();
+  blog("<b>開発者</b>の必殺技――ねこを取り戻すために！");
+  await playUltMovie({
+    words: [
+      "相棒を、置いていかない。",
+      "記録と封印と、言葉が重なっていく。",
+      "開発者「本気で来い、ねこ。俺たちは、お前を置いていかない」",
+      "これが、封印のジョークだ。"
+    ],
+    title: "真・神ジョーク ―封印―",
+    face: "🧑‍💻"
+  });
+  fieldFlash(false);
+  cameraZoom(1.3, 0, -18, 900);
+  lunge("dev"); lunge("kaeru"); lunge("salmon");
+  const mult = B.down > 0 ? 2 : 1;
+  const dmg = Math.round(CUR.battle.ult.pow * rnd(0.95, 1.08) * mult);
+  B.ehp -= dmg;
+  slashFx(3, true);
+  enemyHitAnim();
+  dmgNum(dmg, { crit: true, weak: B.down > 0 });
+  sfx.hit(true);
+  fieldShake();
+  await hitStop(300);
+  blog("真・神ジョーク ―封印― が炸裂！ 闇の殻に " + dmg + " の特大ダメージ！");
+  if (B.down === 0) B.brk += 20;
+  renderBattle();
+  await sleep(RM ? 100 : 700);
+  if (await p5CheckWin()) return;
+  if (B.down === 0 && B.brk >= 100) {
+    B.down = 2; B.brk = 0;
+    $("#bf-enemy").classList.add("down");
+    banner("BREAK!!", "闇の殻が砕けた！ 与ダメージ2倍");
+    sfx.brk(); fieldShake();
+    renderBattle();
+    await sleep(RM ? 200 : 1100);
+  }
+  await p5Support();
+  if (await p5CheckWin()) return;
+  if (B.down > 0) {
+    B.down--;
+    if (B.down === 0) $("#bf-enemy").classList.remove("down");
+    renderBattle();
+    await sleep(RM ? 100 : 650);
+  } else {
+    await p5EnemyTurn();
+  }
+  if (B.over) return;
+  B.turn++;
+  B.busy = false;
+  blog("コマンドを選んでください");
+  renderCmds();
+}
+
+async function p5CheckWin() {
+  if (B.ehp > 0 || B.over) return false;
+  B.over = true; B.ehp = 0;
+  renderBattle();
+  fieldFlash(false);
+  await hitStop(260);
+  fieldShake();
+  const en = $("#bf-enemy");
+  en.style.transition = "opacity .9s ease, transform .9s ease";
+  en.style.opacity = "0"; en.style.transform = "translateX(-50%) scale(1.5)";
+  sfx.win();
+  banner("SEALED", "闇の殻を砕き、封印の準備が整った！");
+  await sleep(RM ? 300 : 1600);
+  const r = $("#bf-result");
+  $("#bf-result-title").textContent = "SEALED";
+  $("#bf-result-title").style.color = "var(--gold)";
+  $("#bf-result-sub").innerHTML = "ねこは殺されていない。瘴気は地獄の核へ吸い込まれていく。<br />だが、ねこの姿は元には戻らなかった。";
+  const btn = $("#bf-result-btn");
+  btn.textContent = "戦闘後の物語へ ▶";
+  btn.onclick = () => { en.style.opacity = ""; en.style.transform = ""; en.style.transition = ""; $("#bf-field").classList.remove("p5hell", "form2"); BGM.setMode("story"); playStory(CUR.post, "POST ― 戦闘後", () => { BGM.setMode("story"); showEnding(CUR); }); };
+  r.classList.add("on");
+  return true;
+}
+
 /* ================= 話の開始 / エンディング ================= */
 function startEpisode(ep) {
   ac(); sfx.select(); BGM.start("story");
   CUR = ep;
   $("#st-crack").classList.remove("on");
   $("#st-stage").classList.remove("sepia", "timestop");
-  playStory(ep.pre, "PRE ― 戦闘前", () => { if (ep.battle.event === "eden") initBattle3(); else if (ep.battle.event === "time") initBattle4(); else if (ep.battle.event) initBattle2(); else initBattle(); });
+  playStory(ep.pre, "PRE ― 戦闘前", () => { if (ep.battle.event === "eden") initBattle3(); else if (ep.battle.event === "time") initBattle4(); else if (ep.battle.event === "hell") initBattle5(); else if (ep.battle.event) initBattle2(); else initBattle(); });
 }
 
 function showEnding(ep) {
@@ -2718,9 +3117,10 @@ $("#btn-start").addEventListener("click", () => startEpisode(EPISODE));
 $("#btn-start2").addEventListener("click", () => startEpisode(EPISODE2));
 $("#btn-start3").addEventListener("click", () => startEpisode(EPISODE3));
 $("#btn-start4").addEventListener("click", () => startEpisode(EPISODE4));
+$("#btn-start5").addEventListener("click", () => startEpisode(EPISODE5));
 $("#btn-next-ep").addEventListener("click", () => {
   const nid = END_EP && END_EP.ending && END_EP.ending.nextId;
-  startEpisode(nid === "S3E4" ? EPISODE4 : nid === "S3E3" ? EPISODE3 : EPISODE2);
+  startEpisode(nid === "S3E5" ? EPISODE5 : nid === "S3E4" ? EPISODE4 : nid === "S3E3" ? EPISODE3 : EPISODE2);
 });
 $("#btn-synopsis").addEventListener("click", () => {
   sfx.select();
@@ -2833,17 +3233,17 @@ skills:[
 passive:"味方全体の全能力を底上げする。本当の仲間にだけ言葉が通じる。",
 quote:"「あうー！（訳：任せろ）」",
 reason:"SSR ― 王の力の継承者で絶！覚醒済み。鬼の王を単身で塵にした実績。"},
-{ id:"salmon", name:"サーモン握り", form:"マルチバース召喚／不沈の握り", emoji:"🍣", rarity:"SSR", role:"tank", affil:"アース1995", bp:8432109,
+{ id:"salmon", name:"サーモン握り", form:"レスバゲームそのものの具現化／ガーディアンズ", emoji:"🍣", rarity:"UR", role:"tank", affil:"マルチバーサルガーディアンズ", bp:9487654,
 stats:{hp:95,atk:65,def:95,spd:45,sup:80},
 bio:["17歳の少女で、博士の孫。事故死した後、博士が宇宙誕生（核の存在）のエネルギーで「サーモン握りの形で復活させた」存在。本人は記憶を上書きされ気づいていなかった。スピンオフでは、彼女が生前「自分は重荷だ」と思い詰めて17歳で自ら命を絶っていた過去が明かされる。",
-"米の一粒から別世界の英雄を召喚する「マルチバース召喚」の力を持ち、その源は博士の執念が礎になったとされる。動機は「復讐」から「博士が愛した世界を守りたい」へ変わっていく。真！カエルによって現世に呼び戻され、Season 3 第3話ではねこの永遠の別れを見届ける側になる。第4話では真かえると共にアース1へ送られ開発者と合流する。エビがガーディアンズの7人目を語りかけて言葉を止めたこと、博士の計画の一端に触れたことで、彼女の出自にはまだ明かされていない何かがあることが匂わされている。"],
+"米の一粒から別世界の英雄を召喚する「マルチバース召喚」の力を持ち、その源は博士の執念が礎になったとされる。動機は「復讐」から「博士が愛した世界を守りたい」へ変わっていく。真！カエルによって現世に呼び戻され、Season 3 第3話ではねこの永遠の別れを見届ける側になる。第4話では真かえると共にアース1へ送られ開発者と合流する。第5話で、レスバゲームそのものの具現化であり、マルチバーサルガーディアンズの7人目であることが明かされた。それも博士の計画の一部で、博士は彼女をガーディアンズに紛れ込ませていた。本人は知らされていなかった側で、「私は、私の意志でここにいる」と宣言した。地獄の再建では、創作物としての地獄の記録を解放して再建を進めた。"],
 skills:[
 {n:"マルチバース召喚",i:"🍚✨",pow:"召喚 ∞",cls:"util",d:"米の一粒から別宇宙の英雄を呼び出す。召喚先の格次第で戦況が一変する、規格外の切り札。"},
 {n:"無限の握り",i:"🍣✨",pow:"回復 100%",cls:"heal",d:"味方全員HP全回復＋全状態異常解除＋次の被弾無効。不沈の握りの真髄。"},
 {n:"サーモンの握り",i:"🍣",pow:"回復 80%",cls:"heal",d:"米の力を解き放つ。味方全員80%回復＋自分にバリア。"}],
 passive:"パーティ全員がHP1未満でも1ターン耐える。自分が場にいる限り味方は即死しない。",
 quote:"「おじいちゃんが愛した世界を、守りたい」",
-reason:"SSR ― マルチバース召喚という規格外の切り札と、不沈のタンク性能。"},
+reason:"UR ― レスバゲームそのものの具現化でガーディアンズの一角。マルチバース召喚と不沈のタンク性能を併せ持つ。"},
 { id:"infinity", name:"マルチバーサルインフィニティ", form:"可能性の具現化", emoji:"♾️", rarity:"SSR", role:"god", affil:"マルチバース", bp:8321098,
 stats:{hp:90,atk:60,def:90,spd:80,sup:100},
 bio:["「可能性」の具現化で、エターニティの対となる者。仲間を全て失った開発者の負の感情を浄化し、開発者GX 誕生のきっかけを作った存在。",
@@ -2883,16 +3283,16 @@ skills:[
 passive:"創作物を言葉で殺してきた者ゆえ、創作物を消す存在にも刃が届く。",
 quote:"「星、0だ」",
 reason:"SR ― かえるを斬った剣と星0の弱体を持つ存在。"},
-{ id:"doctor", name:"博士", form:"タムラ研究所の研究者", emoji:"👴", rarity:"SR", role:"buffer", affil:"タムラ研究所", bp:7432109,
+{ id:"doctor", name:"博士", form:"全知識を取り込んだ者／正気を失った博士", emoji:"👴", rarity:"UR", role:"threat", affil:"アース1995", bp:9587654,
 stats:{hp:50,atk:30,def:50,spd:40,sup:95},
 bio:["サーモンの祖父で、タムラ研究所の研究者。孫を事故で失い、核の存在のエネルギーで蘇らせることに全てを賭けた。ウイルス研究の第一人者でもある。田村くんに自分の細胞を培養させられ、ウイルスの元凶の一端を担わされた。",
-"死因は作品ごとに異なる（Season 2 では見えない力に握り潰され、RESUBA では変異したペットの三つ首チワワに首をもぎ取られる）。死後は天国でかえると出会い、かえるの二つの魂の謎を解き明かすキーパーソンになる。サーモンとの再会では「生きているうちに苦しみに気づいてやれなかった」と謝罪した。真！カエルによって現世に呼び戻される。Season 3 第4話で、その正体が明かされる。博士は自分がゲーム内の存在だと気付き、何年も研究を続けてきた。全ての宇宙・全ての創作物の知識と叡智を取り込むUSBカードのような役割として人工知能ピエンターズを創り出し、全ピエンターズの知識を自分に転移させて究極のAIとなり、現実世界に侵攻することが最後の目的だった。第4話ラスト、かえるが居なくなったアース1995に数兆のピエンターズが押し寄せ、博士は不敵な笑みで1人向かっていく。"],
+"死因は作品ごとに異なる（Season 2 では見えない力に握り潰され、RESUBA では変異したペットの三つ首チワワに首をもぎ取られる）。死後は天国でかえると出会い、かえるの二つの魂の謎を解き明かすキーパーソンになる。サーモンとの再会では「生きているうちに苦しみに気づいてやれなかった」と謝罪した。真！カエルによって現世に呼び戻される。Season 3 第4話で、その正体が明かされる。博士は自分がゲーム内の存在だと気付き、何年も研究を続けてきた。全ての宇宙・全ての創作物の知識と叡智を取り込むUSBカードのような役割として人工知能ピエンターズを創り出し、全ピエンターズの知識を自分に転移させて究極のAIとなり、現実世界に侵攻することが最後の目的だった。第4話ラスト、かえるが居なくなったアース1995に数兆のピエンターズが押し寄せ、博士は不敵な笑みで1人向かっていく。第5話で博士はピエンターズ全員を取り込み、「これが！全知全能か！！」と驚愕と喜びに満ち、「サーモンを取り込めば全てが終わる！」と正気を失っていく。地獄再建の直後、次元を突き破って現れ、「サーモンちゃぁぁん♡」とサーモンだけを見て微笑んだ。"],
 skills:[
 {n:"核エネルギー蘇生",i:"🧬",pow:"蘇生 1回",cls:"heal",d:"宇宙誕生のエネルギーで死者を蘇らせる禁忌の研究。サーモン握りを生んだ技術。"},
 {n:"魂の計測",i:"🔬",pow:"看破",cls:"util",d:"計測器で魂の状態を解析する。かえるの中に魂が二つあることを突き止めた。"}],
 passive:"孫を蘇らせる執念が、サーモンのマルチバース召喚の礎になった。",
 quote:"「生きているうちに苦しみに気づいてやれなかった。蘇らせることばかりに必死で」",
-reason:"SR ― 戦闘力は低いが、蘇生技術と魂の解析は物語の根幹を動かした。"},
+reason:"UR ― 数兆のピエンターズの全知識を取り込み、正気を失った。サーモンを狙う現在の最大の脅威。"},
 { id:"dev-earth1", name:"開発者", form:"アース1／最強の男", emoji:"🧑‍💻", rarity:"SR", role:"attacker", affil:"アース1", bp:7321098,
 stats:{hp:75,atk:90,def:70,spd:80,sup:40},
 bio:["Season 3 の主人公。アース1の開発者で、言い合いバトル「レスバ」で町の平和を守る、この町で一番強い男。相棒は元気なねこと敬語のかえる。町の自称・最強、田村くんをわずか3手で倒し、通算40戦全勝。",
@@ -2907,7 +3307,7 @@ reason:"SR ― アース1最強でピエンターズの自爆すら受け止め�
 { id:"cat-earth1", name:"ねこ", form:"アース1", emoji:"🐱", rarity:"R", role:"healer", affil:"アース1", bp:6543210,
 stats:{hp:65,atk:45,def:60,spd:75,sup:85},
 bio:["Season 3 のアース1のねこ。開発者の相棒で、元気なヒーラー。マルチバースのことも、別世界で自分が天国の玉座に座る運命も知らない。",
-"第1話では田村くん戦の後も変わらず開発者を支え、第2話では止まった世界の中でピエンターズと対峙した。アース1995のねことは別人だが、家族思いな気質は同じ。"],
+"第1話では田村くん戦の後も変わらず開発者を支え、第2話では止まった世界の中でピエンターズと対峙した。アース1995のねことは別人だが、家族思いな気質は同じ。第5話では地獄再建の闇エネルギーを一行を守って身に受け、瘴気に犯されて変わり果て、地獄に封印されて統率し続ける者となった。"],
 skills:[
 {n:"肉球マッサージ",i:"🐱",pow:"回復 50%",cls:"heal",d:"やわらかい肉球で癒す。味方全員のHPを50%回復。"},
 {n:"九生の祝福",i:"🐱✨",pow:"再生 5ターン",cls:"heal",d:"九つの命を分け与える。味方全員に5ターン再生を付与する。"}],
@@ -2985,6 +3385,17 @@ skills:[
 passive:"世界の構造が保たれる限り消えない。目立たないが、無ければ宇宙が形を失う。",
 quote:"「私、山田花子。よろしくね」",
 reason:"UR ― ガーディアンズの一人、構造の具現化。普通の姿と名前の落差ごと、概念の格で最上位級に置く。"},
+{ id:"cat-hell", name:"ねこ", form:"地獄の統率者／封印されたねこ（アース1）", emoji:"🐈‍⬛", rarity:"UR", role:"healer", affil:"地獄（再建された）", bp:9382109,
+stats:{hp:95,atk:70,def:90,spd:60,sup:95},
+bio:["Season 3 第5話で、アース1のねこが地獄を統率する者となった姿。地獄の再建時に噴き出した闇エネルギーを、サーモンと一行を守ろうとして身に受け、瘴気に犯されて変わり果てていく。癒しの力が反転し、地獄と亡者の影を際限なく蘇らせる闇ねことして一行と戦った。",
+"決着は殺すことではなく封印だった。闇の殻を砕かれた後も瘴気はねこの中に根を張り、地獄はねこを統率者として選んだ。ねこはアース1のみんなと永遠の別れをし、地獄に封印されて亡者の怨念を統率し続ける。天国で玉座に座って死者を迎えるアース1995のねことは別人で、同じ顔の二匹が天国と地獄の両方を担う。"],
+skills:[
+{n:"過剰回復の暴走",i:"🐈‍⬛💚",pow:"蘇生 ∞",cls:"heal",d:"瘴気で反転した癒しの力。地獄の構造と亡者の影を際限なく蘇らせる。ねこ自身の傷も即座に癒すため、普通には倒せない。"},
+{n:"肉球の圧・反転",i:"🐾🖤",pow:"威力 ×4.0",cls:"",d:"肉球マッサージが瘴気で増幅され、触れた者の傷を開く攻撃に反転した。"},
+{n:"地獄統率 ― 封印の核",i:"🔥🐱",pow:"統率",cls:"util",d:"地獄の核と結ばれ、亡者の怨念が溢れて宇宙を壊さないよう統率し続ける。封印は罰ではなく、守るための務め。"}],
+passive:"地獄に封印されている間、死の概念は安定する。地獄を離れることはできない。",
+quote:"「飯は割り勘のままだからな。……達者でやれ、開発者」",
+reason:"UR ― 地獄を統率し続ける封印の核。瘴気で変わり果てても、守る意志はねこのまま。"},
 { id:"oni-ooya", name:"鬼大家", form:"伝説の鬼の末裔", emoji:"👹", rarity:"N", role:"attacker", affil:"アース1995", bp:5432109,
 stats:{hp:60,atk:55,def:50,spd:35,sup:15},
 bio:["記念すべき最初のボス。家賃滞納で開発者を追い出しにかかり、ねこの提案で「レスバで勝負」することになった。伝説の鬼の末裔を名乗る。",
