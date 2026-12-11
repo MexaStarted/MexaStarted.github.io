@@ -857,6 +857,68 @@
 .ab-unit .ab-power-num{display:inline-block;margin-top:2px;background:rgba(5,6,16,.72);border-radius:999px;padding:1px 7px;font-size:9.5px;line-height:1.3}
 #ab-field.sg-battling .ab-name,#ab-field.sg-battling .ab-power-num,#ab-field.sg-battling .ab-role{display:none!important}
 
+
+/* ===== レアリティ枠：パーティクル＆アニメーション盛り盛り ===== */
+@property --rar-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.rar{position:relative;isolation:isolate;overflow:hidden}
+.sg-item.rar{content-visibility:auto;contain-intrinsic-size:auto 76px}
+.rar>*{position:relative;z-index:2}
+.rar::before,.rar::after{content:"";position:absolute;pointer-events:none;z-index:1;animation-play-state:paused}
+.rar.rar-live::before,.rar.rar-live::after{animation-play-state:running}
+/* パーティクル層（疑似要素のみ・DOM追加なし） */
+.rar::before{inset:-40% -10%;opacity:.55;background-repeat:repeat;background-size:90px 90px;will-change:transform,opacity}
+@keyframes rarRise{from{transform:translateY(26px)}to{transform:translateY(-26px)}}
+@keyframes rarSweep{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes rarPulse{0%,100%{opacity:.35}50%{opacity:.95}}
+@keyframes rarSpinAng{to{--rar-ang:360deg}}
+@keyframes rarBolt{0%,100%{opacity:.25;transform:translate(0,0)}8%{opacity:1;transform:translate(1px,-1px)}16%{opacity:.4;transform:translate(-1px,1px)}24%{opacity:1;transform:translate(2px,0)}38%{opacity:.55}52%{opacity:1;transform:translate(-2px,-1px)}66%{opacity:.35;transform:translate(1px,1px)}80%{opacity:.95;transform:translate(0,-2px)}}
+@keyframes rarGlowLR{0%,100%{box-shadow:0 0 10px rgba(255,32,32,.55),inset 0 0 24px rgba(0,0,0,.92)}50%{box-shadow:0 0 26px rgba(255,32,32,.95),0 0 44px rgba(120,0,0,.55),inset 0 0 30px rgba(0,0,0,.96)}}
+@keyframes rarGlowUR{0%,100%{box-shadow:0 0 10px rgba(255,215,0,.45),0 0 20px rgba(120,90,255,.35)}50%{box-shadow:0 0 22px rgba(255,215,0,.8),0 0 34px rgba(255,90,200,.45)}}
+/* R：控えめな緑の粒 */
+.rar-R{border-color:rgba(93,202,138,.55)!important;background:linear-gradient(160deg,#14241c,#0d1712)}
+.rar-R::before{opacity:.32;background-image:radial-gradient(circle 2px at 18% 30%,#9dffc4 98%,transparent),radial-gradient(circle 1.6px at 68% 62%,#5dca8a 98%,transparent),radial-gradient(circle 1.4px at 42% 84%,#c9ffe0 98%,transparent);animation:rarRise 7s linear infinite alternate}
+.rar-R .ic{border-color:rgba(93,202,138,.6);box-shadow:0 0 8px rgba(93,202,138,.35)}
+/* SR：青い光沢スイープ＋粒 */
+.rar-SR{border-color:rgba(93,158,255,.75)!important;background:linear-gradient(160deg,#12203c,#0b1226)}
+.rar-SR::before{background-image:radial-gradient(circle 2px at 22% 26%,#bcd8ff 98%,transparent),radial-gradient(circle 1.8px at 74% 58%,#5d9eff 98%,transparent),radial-gradient(circle 1.5px at 48% 86%,#e6f2ff 98%,transparent),radial-gradient(circle 1.3px at 88% 18%,#7ac8ff 98%,transparent);animation:rarRise 5.5s linear infinite alternate}
+.rar-SR::after{top:0;bottom:0;left:0;width:38%;background:linear-gradient(90deg,transparent,rgba(160,205,255,.34),transparent);animation:rarSweep 3.4s ease-in-out infinite}
+.rar-SR .ic{border-color:rgba(93,158,255,.8);box-shadow:0 0 12px rgba(93,158,255,.55)}
+/* SSR：金色の輝き＋星屑パーティクル */
+.rar-SSR{border-color:rgba(255,201,77,.9)!important;background:linear-gradient(160deg,#2b2140,#171126 55%,#241a08);box-shadow:0 0 14px rgba(255,201,77,.4),inset 0 0 18px rgba(255,180,0,.14)}
+.rar-SSR::before{opacity:.85;background-image:radial-gradient(circle 2.4px at 14% 24%,#fff3c4 98%,transparent),radial-gradient(circle 2px at 62% 44%,#ffd94d 98%,transparent),radial-gradient(circle 1.8px at 36% 76%,#ffe97a 98%,transparent),radial-gradient(circle 1.6px at 86% 70%,#fff 98%,transparent),radial-gradient(circle 1.4px at 78% 14%,#c8a0ff 98%,transparent);background-size:76px 76px;animation:rarRise 4s linear infinite alternate,rarPulse 2.2s ease-in-out infinite}
+.rar-SSR::after{top:0;bottom:0;left:0;width:42%;background:linear-gradient(90deg,transparent,rgba(255,233,122,.42),transparent);animation:rarSweep 2.7s ease-in-out infinite}
+.rar-SSR .ic{border-color:#ffd94d;box-shadow:0 0 16px rgba(255,217,77,.75)}
+/* UR：虹色オーラ＋強めパーティクル */
+.rar-UR{border-color:transparent!important;background:linear-gradient(160deg,#2a2008,#141126 55%,#0a1a2a);animation:rarGlowUR 2.4s ease-in-out infinite;animation-play-state:paused}
+.rar-UR.rar-live{animation-play-state:running}
+.rar-UR::before{opacity:.95;background-image:radial-gradient(circle 2.6px at 12% 20%,#ffd700 98%,transparent),radial-gradient(circle 2.2px at 58% 38%,#ff9ecb 98%,transparent),radial-gradient(circle 2px at 30% 72%,#7ae7ff 98%,transparent),radial-gradient(circle 1.8px at 84% 62%,#b6ff5e 98%,transparent),radial-gradient(circle 1.6px at 72% 12%,#c8a0ff 98%,transparent),radial-gradient(circle 1.5px at 44% 90%,#fff 98%,transparent);background-size:64px 64px;animation:rarRise 3s linear infinite alternate,rarPulse 1.7s ease-in-out infinite}
+.rar-UR::after{inset:0;border-radius:inherit;padding:2.5px;background:conic-gradient(from var(--rar-ang),#ff5470,#ffd700,#b6ff5e,#37c8ff,#b18cff,#ff9ecb,#ff5470);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:rarSpinAng 3.2s linear infinite}
+.rar-UR .ic{border-color:#ffd700;box-shadow:0 0 18px rgba(255,215,0,.85),0 0 26px rgba(177,140,255,.5)}
+/* LR：赤黒＋黒い雷が枠をバチバチ纏う */
+.rar-LR{border:2px solid #ff2020!important;color:#fff;background:radial-gradient(ellipse at 50% 0%,rgba(255,32,32,.34),transparent 55%),linear-gradient(160deg,#2b0208,#120005 55%,#000);animation:rarGlowLR 1.6s ease-in-out infinite;animation-play-state:paused}
+.rar-LR.rar-live{animation-play-state:running}
+.rar-LR::before{opacity:.9;background-image:radial-gradient(circle 2.6px at 10% 18%,#ff5a3c 98%,transparent),radial-gradient(circle 2.2px at 54% 34%,#ff2020 98%,transparent),radial-gradient(circle 2px at 28% 70%,#ffb3ab 98%,transparent),radial-gradient(circle 1.8px at 82% 58%,#c40000 98%,transparent),radial-gradient(circle 1.6px at 70% 10%,#fff 98%,transparent),radial-gradient(circle 1.5px at 40% 92%,#ff7a5c 98%,transparent);background-size:58px 58px;animation:rarRise 2.2s linear infinite alternate,rarPulse 1.1s ease-in-out infinite}
+.rar-LR::after{inset:-3px;border-radius:inherit;z-index:3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'%3E%3Cpath d='M2 8 L16 2 L24 10 L38 3 L48 11 L62 4 L70 8' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M2 8 L16 2 L24 10 L38 3 L48 11 L62 4 L70 8' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'%3E%3Cpath d='M2 6 L16 12 L24 4 L38 11 L48 3 L62 10 L70 6' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M2 6 L16 12 L24 4 L38 11 L48 3 L62 10 L70 6' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='72' viewBox='0 0 14 72'%3E%3Cpath d='M8 2 L2 16 L10 24 L3 38 L11 48 L4 62 L8 70' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M8 2 L2 16 L10 24 L3 38 L11 48 L4 62 L8 70' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='72' viewBox='0 0 14 72'%3E%3Cpath d='M6 2 L12 16 L4 24 L11 38 L3 48 L10 62 L6 70' fill='none' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M6 2 L12 16 L4 24 L11 38 L3 48 L10 62 L6 70' fill='none' stroke='%23ff2020' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;background-position:top left,bottom left,top left,top right;background-size:72px 14px,72px 14px,14px 72px,14px 72px;filter:drop-shadow(0 0 5px rgba(255,32,32,.95));animation:rarBolt .55s steps(1,end) infinite}
+.rar-LR .ic{border-color:#ff2020;background:#160005;box-shadow:0 0 18px rgba(255,32,32,.9),inset 0 0 14px rgba(0,0,0,.9)}
+.rar-LR .sg-tag{background:#2b0208;border:1px solid rgba(255,32,32,.65);color:#ffd9d4}
+.rar-N{border-color:rgba(154,160,176,.5)!important}
+.sg-pull.rar-LR{animation:sgPop .45s ease both,rarGlowLR 1.6s ease-in-out .45s infinite}
+.sg-pull.rar-UR{animation:sgPop .45s ease both,rarGlowUR 2.4s ease-in-out .45s infinite}
+.cdx-card.rar-LR{animation:cdxPop .3s both,rarGlowLR 1.6s ease-in-out .3s infinite}
+.cdx-card.rar-UR{animation:cdxPop .3s both,rarGlowUR 2.4s ease-in-out .3s infinite}
+/* 選択状態はレアリティ枠より優先して分かるように */
+.sg-item.sel.rar,.sg-mini.sel.rar,.sg-slot.sel.rar{outline:2.5px solid var(--gold);outline-offset:1px}
+/* 演出強度連動 */
+body[data-fx="off"] .rar,body[data-fx="off"] .rar::before,body[data-fx="off"] .rar::after{animation:none!important}
+body[data-fx="off"] .rar::before{opacity:.18}
+body[data-fx="off"] .rar-LR::after{opacity:.75}
+body[data-fx="light"] .rar-R::before,body[data-fx="light"] .rar-SR::before,body[data-fx="light"] .rar-SR::after{display:none}
+body[data-fx="light"] .rar::before{opacity:.4}
+body[data-fx="light"] .rar-LR::after{animation-duration:1.4s;opacity:.8}
+body[data-fx="max"] .rar::before{opacity:1}
+body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 0 9px rgba(255,32,32,1))}
+@media(prefers-reduced-motion:reduce){.rar,.rar::before,.rar::after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -3906,7 +3968,7 @@ function renderCodex(){
   $("#cdx-count").textContent="収録 "+CODEX.length+" 体";
   $("#cdx-grid").innerHTML=list.map((c,i)=>{
     const col=CDX_RC[c.rarity];
-    return '<div class="cdx-card r-'+c.rarity+'" data-id="'+c.id+'" style="--c:'+col+';background:'+cdxBG(c.rarity)+';animation-delay:'+(i*0.02)+'s'+((c.rarity==='LR'||c.rarity==='UR'||c.rarity==='SSR')?';box-shadow:0 0 10px '+col+'66':'')+'" role="button" aria-label="'+c.name+'">'
+    return '<div class="cdx-card rar rar-'+c.rarity+' r-'+c.rarity+'" data-id="'+c.id+'" style="--c:'+col+';background:'+cdxBG(c.rarity)+';animation-delay:'+(i*0.02)+'s'+((c.rarity==='LR'||c.rarity==='UR'||c.rarity==='SSR')?';box-shadow:0 0 10px '+col+'66':'')+'" role="button" aria-label="'+c.name+'">'
       +cdxFX(c.rarity)
       +'<div class="top" style="color:'+col+'">'+c.rarity+'</div>'
       +'<div class="role">'+CDX_ROLE[c.role].split(" ")[0]+'</div>'
@@ -3943,7 +4005,7 @@ function openCodexDetail(id){
     '<div class="cdx-skill"><div class="sh"><span>'+s.i+'</span><span class="sn">'+s.n+'</span><span class="pow '+s.cls+'">'+s.pow+'</span></div><div class="sd">'+s.d+'</div></div>'
   ).join("");
   $("#cdx-detail-wrap").innerHTML=
-    '<div class="cdx-detail" style="--c:'+col+';background:'+cdxBG(c.rarity)+'">'
+    '<div class="cdx-detail rar rar-'+c.rarity+'" style="--c:'+col+';background:'+cdxBG(c.rarity)+'">'
     +cdxFX(c.rarity)
     +'<button class="close" id="cdx-close" aria-label="閉じる">✕</button>'
     +'<div class="cdx-d-emo"><span>'+c.emoji+'</span></div>'
@@ -4041,7 +4103,7 @@ let fxLevel = "normal";
 try { fxLevel = localStorage.getItem("resubaFxLevel") || (RM ? "light" : "normal"); } catch(e) { fxLevel = RM ? "light" : "normal"; }
 if (!(fxLevel in FX_LEVELS)) fxLevel = "normal";
 function fxSetLevel(lv){ if(!(lv in FX_LEVELS)) return; fxLevel = lv; try{ localStorage.setItem("resubaFxLevel", lv); }catch(e){}
-  document.querySelectorAll("#fxg-seg button").forEach(b=>b.classList.toggle("on", b.dataset.lv===lv)); }
+  document.querySelectorAll("#fxg-seg button").forEach(b=>b.classList.toggle("on", b.dataset.lv===lv)); if(document.body)document.body.dataset.fx=lv; }
 
 function fxHash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0); }
 const FX_COLOR_RULES = [
@@ -5218,7 +5280,7 @@ function pullHTML(p,i){
   const name=isChar?charName(p.id):EQUIP[p.id].name;
   const sub=isChar?(charDef(p.id)?charDef(p.id).form:""):(SLOTS.find(s=>s.id===EQUIP[p.id].slot).name+(EQUIP[p.id].ability?"／"+EQUIP[p.id].ability.desc:""));
   const icon=isChar?charEmoji(p.id):EQUIP[p.id].icon;
-  return '<div class="sg-pull" style="animation-delay:'+(i*0.09)+'s;border-color:'+(p.rarity==="LR"?"#ff2020":p.rarity==="UR"?"#ffd700":"#343a55")+'">'
+  return '<div class="sg-pull rar rar-'+p.rarity+'" style="animation-delay:'+(i*0.09)+'s;border-color:'+(p.rarity==="LR"?"#ff2020":p.rarity==="UR"?"#ffd700":"#343a55")+'">'
    +'<b class="r-'+p.rarity+'">'+p.rarity+'</b><span class="fc">'+esc(icon)+'</span><div class="nm">'+esc(name)+'</div>'
    +'<small>'+esc(sub)+'</small><small style="color:'+(p.dup?"#aeb6c9":"#7dffb0")+'">'+esc(p.msg)+'</small></div>';
 }
@@ -5297,7 +5359,7 @@ function renderEnhance(){
     const mc=enhanceCost(rarity,lv),cc=enhanceCoinCost(rarity,lv);
     const name=isChar?charName(id):EQUIP[id].name, icon=isChar?charEmoji(id):EQUIP[id].icon;
     const sub=isChar?(charDef(id)?charDef(id).form:""):(SLOTS.find(s=>s.id===EQUIP[id].slot).name+(EQUIP[id].ability?"／"+EQUIP[id].ability.desc:""));
-    detail='<div class="sg-card"><div class="sg-row"><div style="font-size:52px">'+esc(icon)+'</div><div class="sg-grow">'
+    detail='<div class="sg-card rar rar-'+rarity+'"><div class="sg-row"><div style="font-size:52px">'+esc(icon)+'</div><div class="sg-grow">'
      +'<b class="r-'+rarity+'">'+rarity+'</b> <b>'+esc(name)+'</b><div class="sg-note">'+esc(sub)+'</div>'
      +'<b>Lv'+fmt(lv)+' / 10000</b>'+(isChar?' <span class="sg-note">戦力 '+fmt(charPower(id))+'</span>':"")+'</div></div>'
      +(lv>=10000?'<p class="sg-note">最大レベル到達！</p>'
@@ -5316,7 +5378,7 @@ function renderEnhance(){
       const name=isChar?charName(id):EQUIP[id].name, icon=isChar?charEmoji(id):EQUIP[id].icon;
       const lv=isChar?charLv(id):equipLv(id);
       const sub=isChar?("戦力 "+fmt(charPower(id))):SLOTS.find(s=>s.id===EQUIP[id].slot).name;
-      return '<button class="sg-item'+(id===enhanceSel?" sel":"")+'" data-enh-sel="'+id+'"><span class="ic">'+esc(icon)+'</span>'
+      return '<button class="sg-item rar rar-'+rarity+(id===enhanceSel?" sel":"")+'" data-enh-sel="'+id+'"><span class="ic">'+esc(icon)+'</span>'
        +'<span class="sg-grow"><b class="r-'+rarity+'">'+rarity+'</b> <b>'+esc(name)+'</b> <span class="sg-tag">Lv'+fmt(lv)+'</span><small>'+esc(sub)+'</small></span></button>';
     }).join("");
   $$s("[data-etab]").forEach(b=>b.addEventListener("click",()=>{enhanceTab=b.dataset.etab;enhanceSel=null;renderEnhance();}));
@@ -5333,21 +5395,21 @@ function renderFormation(){
   if(!equipChar||!S.chars[equipChar])equipChar=S.party[0];
   const slots=S.party.map((id,i)=>{
     const r=charRarity(id);
-    return '<button class="sg-slot'+(i===formationSlot?" sel":"")+'" data-slot="'+i+'"><span class="pos">'+(i<2?"前衛":"後衛")+(i+1)+'</span>'
+    return '<button class="sg-slot rar rar-'+r+(i===formationSlot?" sel":"")+'" data-slot="'+i+'"><span class="pos">'+(i<2?"前衛":"後衛")+(i+1)+'</span>'
      +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
      +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+'<br>戦力 '+fmt(charPower(id))+'</div>'+(((S.equipped[id]||{}).weapon&&EQUIP[(S.equipped[id]||{}).weapon]&&EQUIP[(S.equipped[id]||{}).weapon].rarity==="LR")?'<span class="sg-lr-badge">⚡LR武器</span>':"")+'</button>';
   }).join("");
   const cards=ownedChars().sort((a,b)=>RARITIES.indexOf(charRarity(b))-RARITIES.indexOf(charRarity(a))||charPower(b)-charPower(a))
    .map(id=>{
      const r=charRarity(id),inParty=S.party.includes(id);
-     return '<button class="sg-mini'+(inParty?" inparty":"")+(id===equipChar?" sel":"")+'" data-card="'+id+'">'
+     return '<button class="sg-mini rar rar-'+r+(inParty?" inparty":"")+(id===equipChar?" sel":"")+'" data-card="'+id+'">'
       +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
       +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(inParty?"<br>出陣中":"")+'</div></button>';
    }).join("");
   const eq=S.equipped[equipChar]||{};
   const eqSlots=SLOTS.map(slot=>{
     const eid=eq[slot.id],e=eid?EQUIP[eid]:null;
-    return '<button class="sg-eqslot" data-eqslot="'+slot.id+'"><span class="ic">'+(e?esc(e.icon):slot.icon)+'</span>'
+    return '<button class="sg-eqslot'+(e?" rar rar-"+e.rarity:"")+'" data-eqslot="'+slot.id+'"><span class="ic">'+(e?esc(e.icon):slot.icon)+'</span>'
      +'<b>'+(e?esc(e.name):slot.name+"：なし")+'</b><small>'+(e?('<b class="r-'+e.rarity+'">'+e.rarity+'</b> Lv'+equipLv(eid)):"タップで装備")+'</small></button>';
   }).join("");
   $s("#sg-formation-body").innerHTML=
@@ -5383,7 +5445,7 @@ function openEquipPicker(charId,slotId){
    +(list.length?list.map(id=>{
       const e=EQUIP[id],st=equipStats(e,equipLv(id));
       const holder=Object.keys(S.equipped).find(cid=>cid!==charId&&S.equipped[cid]&&S.equipped[cid][slotId]===id);
-      return '<button class="sg-item'+(id===cur?" sel":"")+'" data-pick-eq="'+id+'"><span class="ic">'+esc(e.icon)+'</span>'
+      return '<button class="sg-item rar rar-'+e.rarity+(id===cur?" sel":"")+'" data-pick-eq="'+id+'"><span class="ic">'+esc(e.icon)+'</span>'
        +'<span class="sg-grow"><b class="r-'+e.rarity+'">'+e.rarity+'</b> <b>'+esc(e.name)+'</b> <span class="sg-tag">Lv'+equipLv(id)+'</span>'
        +'<small>攻撃+'+fmt(st.atk)+' HP+'+fmt(st.hp)+(st.def?' 防御+'+Math.round(st.def*100)+'%':"")
        +(e.ability?'<br>'+esc(e.ability.desc):"")+(holder?'<br>'+esc(charName(holder))+'が装備中（付け替え）':"")+'</small></span></button>';
@@ -5641,7 +5703,7 @@ function renderFree(){
   $s("#sg-free-body").innerHTML='<p class="sg-note">過去作の敵が全'+list.length+'体。選んで全オート戦闘し、倒せばそのキャラを獲得して編成・強化で使えます。獲得済み '+got+'/'+list.length+'体。再戦報酬は🔩素材。</p>'
    +list.map(c=>{
      const r=charRarity(c.id),t=FREE_TIER[r]||FREE_TIER.R,owned=!!S.chars[c.id];
-     return '<button class="sg-item" data-free="'+c.id+'"><span class="ic">'+esc(c.emoji)+'</span>'
+     return '<button class="sg-item rar rar-'+r+'" data-free="'+c.id+'"><span class="ic">'+esc(c.emoji)+'</span>'
       +'<span class="sg-grow"><b class="r-'+r+'">'+r+'</b> <b>'+esc(c.name)+'</b> '
       +(owned?'<span class="sg-tag" style="color:#7dffb0">獲得済み Lv'+charLv(c.id)+'</span>':'<span class="sg-tag" style="color:#ffb3c2">未獲得</span>')
       +'<small>'+esc(c.form)+'<br>難易度 '+'★'.repeat(t.stars)+'☆'.repeat(10-t.stars)+' ／ 戦力目安 '+fmt(c.bp)+'</small></span>'
@@ -5685,5 +5747,30 @@ window.SG={get save(){return S;},EQUIP,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,d
 })();
 </script>
 
+
+<script>
+/* レアリティ枠：画面内にあるカードだけアニメーション（発熱対策・上限あり） */
+(function(){
+  try{ if(typeof fxLevel!=="undefined") document.body.dataset.fx=fxLevel; }catch(e){}
+  var live=0, MAXLIVE=14;
+  var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      var el=en.target;
+      if(en.isIntersecting && live<MAXLIVE){ if(!el.classList.contains("rar-live")){el.classList.add("rar-live");live++;} }
+      else if(el.classList.contains("rar-live")){ el.classList.remove("rar-live"); live=Math.max(0,live-1); }
+    });
+  },{rootMargin:"80px"}):null;
+  function scan(){
+    document.querySelectorAll(".rar:not(.rar-obs)").forEach(function(el){
+      el.classList.add("rar-obs");
+      if(io) io.observe(el); else el.classList.add("rar-live");
+    });
+  }
+  var t=null;
+  new MutationObserver(function(){ clearTimeout(t); t=setTimeout(scan,60); })
+    .observe(document.body,{childList:true,subtree:true});
+  scan();
+})();
+</script>
 </body>
 </html>
