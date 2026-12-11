@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅行プラン自動生成｜行きたい場所から日程表メーカー</title>
+<meta name="description" content="行き先・日数・行きたい場所を入れるだけで、時刻入りの旅行日程表を自動生成する無料ツール。作ったプランはコピーして同行者に共有できます。">
+<meta property="og:title" content="旅行プラン自動生成｜行きたい場所から日程表メーカー">
+<meta property="og:description" content="行き先・日数・行きたい場所を入れるだけで、時刻入りの旅行日程表を自動生成する無料ツール。作ったプランはコピーして同行者に共有できます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/ryoko-plan-maker/">
+<link rel="canonical" href="https://mexastarted.github.io/ryoko-plan-maker/">
+<style>:root{--accent:#0284c7;--soft:#e8f5fd;--bg:#f6fbfe;--ink:#22303a;--muted:#647684;--line:#dcebf3;--card:#fff;--input:#fff;--track:#e2eff7;--hero:linear-gradient(135deg,#0369a1,#0ea5e9 55%,#2dd4bf);--heroink:#fff;--em:#fef08a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:var(--heroink);box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0.35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;text-decoration:none;border:0;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.cta:active{transform:scale(.97)}.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--input);color:var(--ink);font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento.wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button{padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;background:var(--input);color:var(--ink);font-size:.9rem;cursor:pointer}
+.chips button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+.q{margin:18px 0}.q p{font-weight:bold;margin:0 0 8px}.q.no{color:var(--accent)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{padding:12px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--input);font-size:.93rem;cursor:pointer;text-align:left;color:var(--ink)}
+.opts button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+button.main{display:block;width:100%;max-width:400px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+button.sub2{display:block;width:100%;max-width:400px;margin:10px auto;background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3}
+.bar{height:13px;background:var(--track);border-radius:999px;overflow:hidden;margin:4px 0 11px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width.6s}
+.row{display:flex;justify-content:space-between;font-size:.93rem;gap:8px}.num{font-variant-numeric:tabular-nums}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}
+.circ li{margin:8px 0}.circ a{color:var(--accent);font-weight:bold;text-decoration:none}
+.circ.desc{display:block;font-size:.8rem;color:var(--muted)}
+.adbox{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:16px 18px;margin:14px 0;text-align:center}
+.adbox.pr{display:inline-block;background:var(--track);color:var(--muted);font-size:.66rem;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.adbox a{color:var(--accent);font-weight:bold;font-size:1.02rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem}
+.sticky.sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.sw{border-radius:14px;height:74px;display:flex;align-items:flex-end;padding:7px;font-size:.68rem;font-weight:bold;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.wheelwrap{text-align:center}.wheel{width:230px;height:230px;margin:14px auto;border-radius:50%;border:10px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:conic-gradient(#ffd93d 0 45deg,#ff8fab 45deg 90deg,#6bcbef 90deg 135deg,#95d5b2 135deg 180deg,#ffd93d 180deg 225deg,#ff8fab 225deg 270deg,#6bcbef 270deg 315deg,#95d5b2 315deg 360deg);transition:transform 2.4s cubic-bezier(.15,.9,.25,1)}
+.wheel span{background:#fff;border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center}
+table{width:100%;border-collapse:collapse;font-size:.93rem}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--accent)}td.t{white-space:nowrap;font-weight:bold;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.grid,.bento,.opts{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">TRIP PLANNER</span><h1>行きたい場所から<em>日程表</em>を自動作成</h1><p class="sub">場所を1行ずつ書くだけで、各日に振り分けて時刻入りの旅行プランを作ります。同行者への共有もコピー1回。</p>
+<a class="cta" href="#tool">無料で作る</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>1〜4日</b><span>対応日数</span></div><div class="stat"><b>約1分</b><span>入力時間</span></div><div class="stat"><b>共有OK</b><span>コピー機能</span></div></div>
+<section class="card" id="tool"><h2>旅行の条件を入力<span class="tag">約1分</span></h2>
+<div class="bento">
+<label class="wide">行き先・旅行名<input type="text" id="dest" placeholder="例：京都1泊2日" maxlength="30"></label>
+<label>日数<select id="days"><option value="1">日帰り（1日）</option><option value="2" selected>1泊2日</option><option value="3">2泊3日</option><option value="4">3泊4日</option></select></label>
+<label>1日のスタート時刻<input type="time" id="start" value="09:00"></label>
+<label>1スポットの滞在（分）<input type="number" id="stay" value="90" min="15" max="480" step="15"></label>
+<label>スポット間の移動（分）<input type="number" id="move" value="30" min="0" max="240" step="5"></label>
+<label class="wide">行きたい場所（1行に1つ）<textarea id="spots" rows="7" placeholder="清水寺&#10;伏見稲荷大社&#10;嵐山&#10;錦市場&#10;金閣寺&#10;二条城"></textarea></label>
+</div>
+<p class="hint">場所を上から順に各日へ振り分けて、時刻入りの日程表を作ります</p>
+<button class="main" id="mainBtn">日程表を作る</button><p class="hint" id="msg"></p></section>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>上手な使い方</h2><ul class="tips">
+<li><b>優先順位の高い場所を上に</b>上から順に1日目へ入るので、絶対に行きたい場所を先に書くのがコツです。</li>
+<li><b>滞在・移動時間は余裕を持って</b>実際は列や寄り道で延びがちです。移動30分・滞在90分くらいから始めるのがおすすめです。</li>
+<li><b>コピーして共有</b>作った日程表はテキストでコピーして、同行者にそのまま送れます。</li></ul>
+<p class="note">※時刻は入力値からの目安です。営業時間・交通機関の時刻は事前にご確認ください。</p></section>
+<script>
+function fmt(min){var h=Math.floor(min/60)%24,m=min%60;return (h<10?'0':'')+h+':'+(m<10?'0':'')+m}
+document.getElementById('mainBtn').addEventListener('click',function(){
+var dest=document.getElementById('dest').value.trim()||'旅行プラン';
+var days=+document.getElementById('days').value;
+var parts=(document.getElementById('start').value||'09:00').split(':');
+var startMin=(+parts[0])*60+(+parts[1]);
+var stay=Math.max(15,+document.getElementById('stay').value||90);
+var move=Math.max(0,+document.getElementById('move').value||0);
+var spots=document.getElementById('spots').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);
+if(!spots.length){document.getElementById('msg').textContent='行きたい場所を1つ以上入力してください';return;}
+document.getElementById('msg').textContent='';
+var perDay=Math.ceil(spots.length/days);
+var html='<h2>'+dest+' 日程表</h2>',text=dest+' 日程表\n';
+for(var d=0;d<days;d++){
+var daySpots=spots.slice(d*perDay,(d+1)*perDay);
+if(!daySpots.length)break;
+html+='<h3 style="color:var(--accent);margin:16px 0 6px">'+(d+1)+'日目</h3><table>';
+text+='\n\n';
+var t=startMin;
+daySpots.forEach(function(s,i){
+html+='<tr><td class="t">'+fmt(t)+'〜'+fmt(t+stay)+'</td><td>'+s+'</td></tr>';
+text+=fmt(t)+'〜'+fmt(t+stay)+' '+s+'\n';
+t+=stay;
+if(i<daySpots.length-1){html+='<tr><td class="t" style="color:var(--muted)">'+fmt(t)+'〜</td><td style="color:var(--muted)">移動（約'+move+'分）</td></tr>';t+=move;}
+});
+html+='</table><p class="small" style="text-align:left">'+fmt(t)+'頃に終了予定（'+daySpots.length+'スポット）</p>';
+}
+html+='<p class="note">全'+spots.length+'スポットを'+days+'日に振り分けました。時刻は目安です。</p>'
++'<button class="sub2" id="copyBtn">日程表をコピーして共有</button>';
+document.getElementById('result').innerHTML=html;
+document.getElementById('result').scrollIntoView({behavior:'smooth'});
+document.getElementById('copyBtn').addEventListener('click',function(){
+if(navigator.clipboard)navigator.clipboard.writeText(text);this.textContent='コピーしました';
+});
+});
+</script>
+
+
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../kyo-nani-sur/">今日何する？ルーレット</a><span class="desc">休日の過ごし方を10秒で決定</span></li><li><a href="../oshikatsu-ensei/">遠征費まるごと計算</a><span class="desc">交通・宿泊・チケット代を合算</span></li><li><a href="../hyakkin-list/">100均で揃うリスト生成</a><span class="desc">旅行グッズの買い物リストに</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../kyo-nani-sur/">今日何する？ルーレット</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../kyo-nani-sur/">今日何する？ルーレット</a><span class="desc">休日の過ごし方を10秒で決定</span></li><li><a href="../oshikatsu-ensei/">遠征費まるごと計算</a><span class="desc">交通・宿泊・チケット代を合算</span></li><li><a href="../hyakkin-list/">100均で揃うリスト生成</a><span class="desc">旅行グッズの買い物リストに</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["kyo-nani-sur", "今日何する？ルーレット"], ["oshikatsu-ensei", "遠征費まるごと計算"], ["hyakkin-list", "100均で揃うリスト生成"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜結果は楽しむための目安です</footer>
+</div>
+<div class="sticky"><span class="sum">日程表を自動作成</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で作る</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='ryoko-plan-maker';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>
