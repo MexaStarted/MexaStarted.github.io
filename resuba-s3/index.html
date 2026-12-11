@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<!-- build: 2026-12-12 char-gacha-30 + awakening -->
+<!-- build: 2026-12-12 all-chars-unlocked + LR chikuwa -->
 <link rel="icon" href="data:," />
 <title>レスバ Season 3 ― 第1話〜第5話「地獄のねこ」</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -5143,11 +5143,16 @@ RARITIES.forEach(r=>{W_NAMES[r].forEach((n,i)=>{
   const id="w-"+r+"-"+i;
   EQUIP[id]={id,slot:"weapon",rarity:r,name:n,icon:W_ICONS[i],ability:r==="LR"?LR_ABILITIES[i]:null};
 });});
+/* 特殊LR武器「ちくわ」：攻撃力アップ0%。味方を犠牲に自身が10秒間攻撃力+1000%、
+   10秒後に味方全員HP10%で復活、さらに10秒後に再び犠牲……を繰り返す。ガチャ対象外・初期所持。 */
+EQUIP["w-LR-chikuwa"]={id:"w-LR-chikuwa",slot:"weapon",rarity:"LR",name:"ちくわ",icon:"🍢",zeroStats:true,gacha:false,
+  ability:{type:"chikuwa",desc:"特殊：攻撃力アップ0%。戦闘開始時、自身以外の味方全員のHPを0にし、自身の攻撃力を10秒間+1000%。10秒後に死亡中の味方全員をHP10%で復活させ、さらに10秒後に再び味方全員をHP0にして攻撃力+1000%。これを繰り返す（装備者が倒れると停止）"}};
 ARMOR_SLOTS.forEach(slot=>{["R","SR","SSR","UR"].forEach(r=>{A_NAMES[slot.id].forEach((n,i)=>{
   const id="a-"+slot.id+"-"+r+"-"+i;
   EQUIP[id]={id,slot:slot.id,rarity:r,name:R_PREFIX[r]+n,icon:slot.icon,ability:null};
 });});});
 function equipBase(e){
+  if(e.zeroStats)return{atk:0,hp:0,def:0}; /* ちくわ：攻撃力アップ0% */
   const m=RARITY_MUL[e.rarity];
   if(e.slot==="weapon")return{atk:Math.round(90*m),hp:Math.round(24*m),def:0};
   return{atk:Math.round(9*m),hp:Math.round(150*m),def:Math.min(.34,.012*m)};
@@ -5162,7 +5167,7 @@ const SAVE_KEY="resubaS3SoshageV1";
 let S=null;
 function defaultSave(){
   return{ver:1,gems:6000,coins:80000,mats:2500,playerLv:1,exp:0,
-    chars:{"dev-earth1":{lv:1},"cat-earth1":{lv:1},"frog-earth1":{lv:1},"tamura-earth1":{lv:1},"oni-ooya":{lv:1}},
+    chars:Object.fromEntries(CODEX.map(c=>[c.id,{lv:1,awake:0}])),grantAllChars:true,
     equips:Object.fromEntries(Object.keys(EQUIP).map(id=>[id,{lv:10000}])),grantAllEquip:true,
     equipped:{"dev-earth1":{weapon:"w-R-0",head:"a-head-R-0",body:"a-body-R-0"}},
     party:["dev-earth1","cat-earth1","frog-earth1","tamura-earth1","oni-ooya"],
@@ -5173,6 +5178,12 @@ function loadSave(){
     S.awakeMats=Object.assign({R:0,SR:0,SSR:0,UR:0,LR:0},S.awakeMats||{});
     Object.values(S.chars||{}).forEach(c=>{if(c&&typeof c==="object"&&c.awake==null)c.awake=0;});
     if(!S.grantAllEquip){Object.keys(EQUIP).forEach(id=>{S.equips[id]={lv:10000};});S.grantAllEquip=true;}
+    /* キャラ全開放＋新装備（ちくわ等）の自動付与。既存のレベル・覚醒は保持 */
+    if(!S.chars||typeof S.chars!=="object")S.chars={};
+    CODEX.forEach(c=>{if(!S.chars[c.id])S.chars[c.id]={lv:1,awake:0};});
+    S.grantAllChars=true;
+    if(!S.equips||typeof S.equips!=="object")S.equips={};
+    Object.keys(EQUIP).forEach(id=>{if(!S.equips[id])S.equips[id]={lv:10000};});
     sanitizeEquipped();saveGame();
     return;}}catch(e){}
   S=defaultSave();saveGame();
@@ -5259,7 +5270,7 @@ function renderHome(){
    +'<button class="sg-tile" data-home-go="scr-quest"><span class="ic">⛏️</span><b>強化素材集め</b><small>EASY〜EXTRA HARDで素材ドロップ。</small></button>'
    +'<button class="sg-tile" data-home-go="scr-formation"><span class="ic">👥</span><b>編成・装備</b><small>5体を選んで武器・防具を装備。</small></button>'
    +'</div>'
-   +'<div class="sg-card" style="margin-top:12px"><b>お知らせ</b><p class="sg-note">最新アップデート（12/12）：キャラガチャに30体追加！ダブりで覚醒素材を入手し、強化画面で覚醒（全ステータス+30%）できます。この表示が見えていれば最新版です。畑は未開放（近日公開）。データはこの端末に自動保存されます。</p></div>';
+   +'<div class="sg-card" style="margin-top:12px"><b>お知らせ</b><p class="sg-note">最新アップデート（12/12）：キャラ全開放！全56体が最初から使えます。さらに特殊LR武器「ちくわ」追加（味方を犠牲に攻撃力+1000%⇄HP10%復活を繰り返す）。この表示が見えていれば最新版です。畑は未開放（近日公開）。データはこの端末に自動保存されます。</p></div>';
   $s("#sg-home-main").addEventListener("click",()=>goScreen("scr-main"));
   $$s("[data-home-go]").forEach(b=>b.addEventListener("click",()=>goScreen(b.dataset.homeGo)));
 }
@@ -5355,7 +5366,7 @@ function pickOne(tab){
     const id=pool[Math.floor(Math.random()*pool.length)];
     return{kind:"char",id,rarity};
   }
-  const pool=Object.values(EQUIP).filter(e=>e.rarity===rarity&&(tab==="weapon"?e.slot==="weapon":e.slot!=="weapon"));
+  const pool=Object.values(EQUIP).filter(e=>e.gacha!==false&&e.rarity===rarity&&(tab==="weapon"?e.slot==="weapon":e.slot!=="weapon"));
   const e=pool[Math.floor(Math.random()*pool.length)];
   return{kind:"equip",id:e.id,rarity};
 }
@@ -5406,7 +5417,7 @@ function renderGacha(){
    +'<div class="sg-hero"><div class="sg-face">'+(gachaTab==="char"?"👼":gachaTab==="weapon"?"🗡️":"🛡️")+'</div>'
    +'<h2>'+(gachaTab==="char"?"キャラガチャ":gachaTab==="weapon"?"武器ガチャ":"防具ガチャ")+'</h2>'
    +'<p>'+(gachaTab==="char"?"LR："+lrChars.map(id=>esc(charEmoji(id))+esc(charName(id))).join("・")
-        :gachaTab==="weapon"?"LR武器は10種。ゲーム破壊級の特殊能力付き。"
+        :gachaTab==="weapon"?"LR武器は10種＋特殊LR武器「ちくわ🍢」（所持中・ガチャ対象外）。ゲーム破壊級の特殊能力付き。"
         :"頭・胴・腕・脚・アクセサリー。各部位×各レア10種。LRは武器のみ。")+'</p>'
    +'<div class="sg-rates">'+["R","SR","SSR","UR","LR"].map(r=>'<div><b class="r-'+r+'">'+r+'</b>'+(rates[r]!=null?rates[r]+"%":"なし")+'</div>').join("")+'</div>'
    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px">'
@@ -5417,7 +5428,7 @@ function renderGacha(){
    +'<div class="sg-card" style="margin-top:12px"><b>排出率</b><p class="sg-note">'
    +(gachaTab==="armor"?"R 79.90% ／ SR 17% ／ SSR 3% ／ UR 0.1% ／ LRなし（防具にLRはありません）"
                         :"R 79.88% ／ SR 17% ／ SSR 3% ／ UR 0.1% ／ LR 0.02%")
-   +'<br>武器は各レア10種、防具は部位ごとに各レア10種（全250種）。キャラは全'+Object.keys(GACHA_RARITY).length+'体。</p></div>';
+   +'<br>武器は各レア10種＋特殊LR「ちくわ」、防具は部位ごとに各レア10種（全251種）。キャラは全'+Object.keys(GACHA_RARITY).length+'体。</p></div>';
   $$s("[data-gtab]").forEach(b=>b.addEventListener("click",()=>{gachaTab=b.dataset.gtab;renderGacha();}));
   $s("#sg-pull1").addEventListener("click",()=>doGacha(1));
   $s("#sg-pull10").addEventListener("click",()=>doGacha(10));
@@ -5507,7 +5518,9 @@ function renderEnhance(){
 let formationSlot=0, equipChar=null;
 /* 一括装備：編成中の全キャラに、戦力が最大になる組み合わせを重複なしで割り当てる */
 function equipScore(cid,eid){
-  const e=EQUIP[eid],st=equipStats(e,equipLv(eid));
+  const e=EQUIP[eid];
+  if(e.ability&&e.ability.type==="chikuwa")return -1e15; /* ちくわは手動装備用：一括装備では選ばない */
+  const st=equipStats(e,equipLv(eid));
   let score=st.atk*9+st.hp*1.4+st.def*90000; /* charPowerと同じ換算 */
   if(e.ability){
     const base=AB_CHARS[AB_ID[cid]]||AB_CHARS.dev;
@@ -5626,7 +5639,7 @@ function renderFormation(){
 function openEquipPicker(charId,slotId){
   const slot=SLOTS.find(s=>s.id===slotId);
   const list=ownedEquips().filter(id=>EQUIP[id].slot===slotId)
-    .sort((a,b)=>equipScore(charId,b)-equipScore(charId,a));
+    .sort((a,b)=>((b==="w-LR-chikuwa")-(a==="w-LR-chikuwa"))||equipScore(charId,b)-equipScore(charId,a)); /* ちくわは先頭に固定（手動装備用） */
   const cur=(S.equipped[charId]||{})[slotId];
   openModal('<h3>'+slot.icon+' '+slot.name+'を選ぶ</h3><p class="sg-note">'+esc(charName(charId))+' に装備。所持 '+list.length+'種。同じ装備は1人だけが付けられます。</p>'
    +(list.length?list.map(id=>{
@@ -5747,7 +5760,7 @@ function lrOpening(){
   const enemies=AB.units.filter(u=>u.side==="enemy"&&u.alive);
   let fired=false;
   allies.forEach(u=>{
-    (u.sgAbilities||[]).forEach(ab=>{
+    (u.sgAbilities||[]).filter(ab=>ab.type!=="chikuwa").forEach(ab=>{
       fired=true;
       if(ab.type==="opening"||ab.type==="openingHeal"){
         enemies.forEach(t=>abDamage(u,t,ab.mult,{skill:true,noDodge:true}));
@@ -5762,9 +5775,73 @@ function lrOpening(){
       else if(ab.type==="allBuff"){u.atk*=1.8;u.def=Math.min(.75,u.def+.2);u.crit=Math.min(.95,u.crit+.3);u.dodge=Math.min(.7,u.dodge+.25);abLog(u.name+" 全能力大幅UP！");}
     });
   });
+  /* 特殊LR武器「ちくわ」は他LR能力の後に発動 */
+  allies.forEach(u=>{
+    if((u.sgAbilities||[]).some(ab=>ab.type==="chikuwa")&&u.alive){fired=true;chikuwaSacrifice(u,true);}
+  });
   if(fired){try{if(typeof fxPlay==="function")fxPlay(fxPick("climax","lr-opening|"+Date.now()),{host:document.getElementById("ab-field"),chip:false});}catch(e){}}
   abUpdateBars();abCheckEnd();
 }
+/* ---------- 特殊LR武器「ちくわ」 ----------
+   戦闘開始時：自身以外の生存中の味方全員のHPを0にし、自身の攻撃力を10秒間+1000%（11倍）。
+   10秒後：死亡している味方全員をHP10%で復活（バフ終了）。
+   さらに10秒後：再び味方全員をHP0にして攻撃力+1000%。これを繰り返す。
+   装備者が死亡したら停止。ちくわによる味方HP0は、装備者が生きている限り敗北にならない
+   （味方生存判定に装備者自身が含まれるため）。タイマーは戦闘時間（速度・一時停止に連動）。 */
+function chikuwaSacrifice(u,first){
+  if(!u.alive||AB.over)return;
+  if(!u.sgChikuwa)u.sgChikuwa={phase:"buff",t:0,baseAtk:u.atk,stopped:false};
+  const st=u.sgChikuwa;
+  st.phase="buff";st.t=0;
+  AB.units.filter(m=>m.side==="ally"&&m!==u&&m.alive).forEach(m=>{
+    m.hp=0;m.alive=false;m.shield=0;m.sgChikuwaDown=true;
+    abNum(m,"🍢 犠牲","immune");
+  });
+  u.atk=st.baseAtk*11; /* +1000% */
+  abNum(u,"🍢 ちくわ！ 攻撃力+1000%","crit");
+  abLog(u.name+"「ちくわ」発動！ 味方を犠牲に攻撃力+1000%（10秒）→ 味方は10秒後にHP10%で復活");
+  try{sfx.ult();}catch(e){}
+  try{if(typeof fxPlay==="function")fxPlay(fxPick("climax","chikuwa|"+Date.now()),{host:document.getElementById("ab-field"),chip:false});}catch(e){}
+  abUpdateBars();
+}
+function chikuwaRevive(u){
+  const st=u.sgChikuwa;if(!st)return;
+  st.phase="revive";st.t=0;
+  u.atk=st.baseAtk; /* バフ終了 */
+  let n=0;
+  AB.units.filter(m=>m.side==="ally"&&m!==u&&!m.alive).forEach(m=>{
+    m.alive=true;m.hp=m.maxhp*.1;m.sgChikuwaDown=false;n++;
+    abNum(m,"復活 HP10%","heal");
+  });
+  abNum(u,"🍢 ちくわ：味方復活","heal");
+  abLog(u.name+"「ちくわ」：味方"+n+"体がHP10%で復活！ 10秒後に再び犠牲になる");
+  try{sfx.heal();}catch(e){}
+  abUpdateBars();
+}
+function chikuwaTick(dt){
+  if(AB.over)return;
+  AB.units.filter(u=>u.side==="ally"&&u.sgChikuwa&&!u.sgChikuwa.stopped).forEach(u=>{
+    const st=u.sgChikuwa;
+    if(!u.alive){ /* 装備者が死亡したら停止（味方はそのまま） */
+      st.stopped=true;u.atk=st.baseAtk;
+      abLog(u.name+" が倒れ、「ちくわ」の効果は止まった");
+      return;
+    }
+    st.t+=dt;
+    while(st.t>=10&&u.alive&&!AB.over){
+      st.t-=10;
+      if(st.phase==="buff")chikuwaRevive(u);
+      else chikuwaSacrifice(u,false);
+      /* 犠牲/復活で phase が切り替わり t は0に戻るため、余りは次周期へ持ち越さない */
+      st.t=0;
+    }
+  });
+}
+const _abStep=abStep;
+abStep=function(dt){
+  _abStep(dt);
+  chikuwaTick(dt);
+};
 const _abStart=abStart;
 abStart=function(){
   if(AB.running)return;
@@ -5891,7 +5968,7 @@ function freeEnemies(){
 function renderFree(){
   const list=freeEnemies();
   const got=list.filter(c=>S.chars[c.id]).length;
-  $s("#sg-free-body").innerHTML='<p class="sg-note">過去作の敵が全'+list.length+'体。選んで全オート戦闘し、倒せばそのキャラを獲得して編成・強化で使えます。獲得済み '+got+'/'+list.length+'体。再戦報酬は🔩素材。</p>'
+  $s("#sg-free-body").innerHTML='<p class="sg-note">過去作の敵が全'+list.length+'体。キャラは全開放済みで全員編成・強化で使えます。フリー対戦の再戦報酬は🔩素材。所持 '+got+'/'+list.length+'体。再戦報酬は🔩素材。</p>'
    +list.map(c=>{
      const r=charRarity(c.id),t=FREE_TIER[r]||FREE_TIER.R,owned=!!S.chars[c.id];
      return '<button class="sg-item rar rar-'+r+'" data-free="'+c.id+'"><span class="ic">'+esc(c.emoji)+'</span>'
@@ -5913,7 +5990,7 @@ function startFree(charId){
     allies:S.party.map(id=>AB_ID[id]||"dev"),
     enemies:[AB_ID[charId]||"tamura",minion,minion,minion,minion],
     enemyNames:[c.name,"取り巻き・壱","取り巻き・弐","取り巻き・参","取り巻き・四"],
-    note:"難易度 "+"★".repeat(t.stars)+"。倒せば「"+c.name+"」を獲得！",
+    note:"難易度 "+"★".repeat(t.stars)+"。「"+c.name+"」との再戦！勝てば🔩素材。",
     winSub:c.name+" を倒した！",loseSub:c.name+" には届かなかった……。強化して再戦しよう。"};
   try{ac();BGM.start("battle");}catch(e){}
   initAutoBattle(fakeEp,false);
@@ -5934,7 +6011,7 @@ renderNavs();
 addSkipButton();
 setupTitle();
 renderWallets();
-window.SG={get save(){return S;},EQUIP,SLOTS,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,doGacha,renderFormation,renderEnhance,renderGacha,bulkEquipOptimal,bulkUnequip,confirmBulkUnequip,equipScore,equipHolder,sanitizeEquipped,partyPower,charPower,openEquipPicker,ownedEquips,equipLv,charName,GACHA_RARITY,EXTRA_CHARS,applyPull,doAwaken,awakeLv,awakeMul,awakeMatCount,AWAKE_MAX};
+window.SG={get save(){return S;},EQUIP,SLOTS,CODEX,ownedChars,equipStats,chikuwaSacrifice,chikuwaRevive,chikuwaTick,lrOpening,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,doGacha,renderFormation,renderEnhance,renderGacha,bulkEquipOptimal,bulkUnequip,confirmBulkUnequip,equipScore,equipHolder,sanitizeEquipped,partyPower,charPower,openEquipPicker,ownedEquips,equipLv,charName,GACHA_RARITY,EXTRA_CHARS,applyPull,doAwaken,awakeLv,awakeMul,awakeMatCount,AWAKE_MAX};
 })();
 </script>
 
