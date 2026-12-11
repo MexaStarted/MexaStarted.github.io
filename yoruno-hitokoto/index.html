@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夜のひとこと交換｜知らない誰かへの言葉を受け取る</title><meta name="description" content="気持ちをひとこと置いて、誰かからの言葉をひとつ受け取る無料サイト。登録不要。"><meta property="og:title" content="夜のひとこと交換｜知らない誰かへの言葉を受け取る"><meta property="og:description" content="気持ちをひとこと置いて、誰かからの言葉をひとつ受け取る無料サイト。登録不要。"><meta property="og:type" content="website">
+<style>:root{--bg:#141126;--card:#211a3d;--tx:#f4f0ff;--mut:#b9b0d8;--bd:#3a3160;--ac:#e8c87a;--in:#171231}
+*{box-sizing:border-box}body{margin:0;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
+.wrap{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+.eyebrow{letter-spacing:.25em;font-size:11px;color:var(--ac);font-weight:700}
+h1{font-family:'Hiragino Mincho ProN',serif;font-size:clamp(30px,8vw,46px);line-height:1.25;margin:10px 0}
+.lead{color:var(--mut);font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chip{border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-size:12px;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;margin:20px 0;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+label{font-size:13px;font-weight:700}textarea,input,select{width:100%;margin:8px 0 14px;padding:14px;border-radius:14px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font-size:16px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px;background:var(--ac);color:#171321;font-weight:800;font-size:16px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.sub{background:transparent;color:var(--tx);border:1px solid var(--bd);margin-top:10px}
+.result{display:none}.result.show{display:block;animation:up .45s ease}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.big{font-family:'Hiragino Mincho ProN',serif;font-size:26px;line-height:1.5}
+.score{font-size:64px;font-weight:900;color:var(--ac);line-height:1}
+.small{font-size:12px;color:var(--mut)} .circ{margin-top:34px}.circ ul{list-style:none;padding:0}.circ li{margin:8px 0}.circ a{display:block;padding:14px 16px;border:1px solid var(--bd);border-radius:14px;color:var(--tx);text-decoration:none;background:var(--card)}
+.post{border-bottom:1px solid var(--bd);padding:14px 2px}.name{font-weight:800}.handle{color:var(--mut);font-size:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main class="wrap"><p class="eyebrow">YORU NO HITOKOTO</p><h1>夜のひとこと交換</h1>
+<p class="lead">知らない誰かと直接つながる代わりに、今の気持ちをひとこと置いて、誰かからの言葉をひとつ受け取る場所。登録不要・無料・約30秒。</p>
+<div class="chips"><span class="chip">匿名のまま</span><span class="chip">実在の相手とは繋がりません</span><span class="chip">シェアできるカード付き</span></div>
+<section class="card"><label>いまの気持ちに近いもの</label><select id="mood"><option value="tired">疲れた</option><option value="lonely">寂しい</option><option value="love">恋愛でモヤモヤ</option><option value="work">仕事がしんどい</option><option value="hope">背中を押してほしい</option></select>
+<label>ひとこと（任意・80字まで）</label><textarea id="msg" maxlength="80" rows="3" placeholder="例：今日は誰にも言えないけど、ちょっと疲れた"></textarea>
+<button class="btn" id="go">誰かのひとことを受け取る</button></section>
+<section class="card result" id="res"><p class="eyebrow">SOMEONE, SOMEWHERE</p><p class="big" id="reply"></p><p id="echo"></p>
+<a class="btn" id="shareX" target="_blank" rel="noopener">Xでシェアする</a><button class="btn sub" id="copy">Threads用に文章をコピー</button><button class="btn sub" id="again">もうひとつ受け取る</button></section>
+<section class="card"><h2>安全のための約束</h2><p>このサイトは実在の人とのマッチングやチャットを行いません。表示される言葉は運営側で用意した文章です。出会い・連絡先交換・個人情報の入力はできません。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../yoruno-hitokoto/">夜のひとこと交換 — 知らない誰かへの言葉を受け取る</a></li>
+<li><a href="../homerare-timeline/">ほめられタイムライン — 投稿すると架空のみんなが褒めてくれる</a></li>
+<li><a href="../futari-aisho-battle/">ふたり相性バトル — URLを送って相性を比べる</a></li>
+<li><a href="../spiritual-uranai/">星と月のスピリチュアル占い</a></li>
+<li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<p class="small">エンタメコンテンツです。入力内容はこの端末のブラウザ内でのみ処理され、サーバーへ送信されません。本名・住所・連絡先などの個人情報は入力しないでください。</p>
+</main><script>
+const R={tired:["今日を終えただけで、もう十分えらいよ。","休むことは、逃げることじゃないよ。","明日のことは、明日の自分に半分まかせよう。"],lonely:["ひとりの夜にも、同じ空を見てる人はいるよ。","寂しいって言えるのは、誰かを大事にできる証拠。","今夜は温かい飲み物と、早めの布団で勝ち。"],love:["返事の速さで、あなたの価値は決まらないよ。","好きな気持ちも、疲れた気持ちも、両方本当でいい。","連絡する前に、まず自分の心に聞いてみて。"],work:["仕事の評価と、あなたの価値は別物だよ。","今日のしんどさは、今日で置いていこう。","無理な日は、最低限できたら合格でいい。"],hope:["小さく始めた人から、景色は変わっていくよ。","怖いのは、本気だから。まず一歩だけ。","あなたが思うより、積み重ねは残ってるよ。"]};
+let cur='';
+function pick(){const m=document.getElementById('mood').value;const a=R[m];cur=a[Math.floor(Math.random()*a.length)];document.getElementById('reply').textContent='「'+cur+'」';const msg=document.getElementById('msg').value.trim();document.getElementById('echo').textContent=msg?'あなたのひとこと：「'+msg+'」':'';document.getElementById('res').classList.add('show');const t='夜のひとこと交換で受け取った言葉\n「'+cur+'」\nあなたもひとこと置いてみて';document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t+'\nhttps://mexastarted.github.io/yoruno-hitokoto/');document.getElementById('res').scrollIntoView({behavior:'smooth'});}
+document.getElementById('go').onclick=pick;document.getElementById('again').onclick=pick;
+document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writeText('夜のひとこと交換で受け取った言葉\n「'+cur+'」\nhttps://mexastarted.github.io/yoruno-hitokoto/');alert('コピーしました');};
+</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='yoruno-hitokoto';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

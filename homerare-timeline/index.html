@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ほめられタイムライン｜投稿すると褒めてくれる小さなSNSごっこ</title><meta name="description" content="ひとこと投稿すると架空のフォロワーが褒めてくれる無料サイト。登録不要。"><meta property="og:title" content="ほめられタイムライン｜投稿すると褒めてくれる小さなSNSごっこ"><meta property="og:description" content="ひとこと投稿すると架空のフォロワーが褒めてくれる無料サイト。登録不要。"><meta property="og:type" content="website">
+<style>:root{--bg:#fff7f0;--card:#ffffff;--tx:#2b2118;--mut:#7a6a5c;--bd:#f0ddcb;--ac:#ffb35c;--in:#fffdf9}
+*{box-sizing:border-box}body{margin:0;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
+.wrap{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+.eyebrow{letter-spacing:.25em;font-size:11px;color:var(--ac);font-weight:700}
+h1{font-family:'Hiragino Mincho ProN',serif;font-size:clamp(30px,8vw,46px);line-height:1.25;margin:10px 0}
+.lead{color:var(--mut);font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chip{border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-size:12px;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;margin:20px 0;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+label{font-size:13px;font-weight:700}textarea,input,select{width:100%;margin:8px 0 14px;padding:14px;border-radius:14px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font-size:16px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px;background:var(--ac);color:#171321;font-weight:800;font-size:16px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.sub{background:transparent;color:var(--tx);border:1px solid var(--bd);margin-top:10px}
+.result{display:none}.result.show{display:block;animation:up .45s ease}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.big{font-family:'Hiragino Mincho ProN',serif;font-size:26px;line-height:1.5}
+.score{font-size:64px;font-weight:900;color:var(--ac);line-height:1}
+.small{font-size:12px;color:var(--mut)} .circ{margin-top:34px}.circ ul{list-style:none;padding:0}.circ li{margin:8px 0}.circ a{display:block;padding:14px 16px;border:1px solid var(--bd);border-radius:14px;color:var(--tx);text-decoration:none;background:var(--card)}
+.post{border-bottom:1px solid var(--bd);padding:14px 2px}.name{font-weight:800}.handle{color:var(--mut);font-size:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main class="wrap"><p class="eyebrow">HOMERARE TIMELINE</p><h1>ほめられタイムライン</h1>
+<p class="lead">ひとこと投稿すると、架空のフォロワーたちが全力で褒めてくれる小さなSNSごっこ。登録不要・無料・約20秒。</p>
+<div class="chips"><span class="chip">承認欲求を満たす</span><span class="chip">全員フィクション</span><span class="chip">結果をシェアできる</span></div>
+<section class="card"><label>今日のひとこと</label><textarea id="post" maxlength="100" rows="3" placeholder="例：今日、仕事を最後までやり切った"></textarea>
+<button class="btn" id="go">投稿して褒められる</button></section>
+<section class="card result" id="res"><div id="tl"></div><p class="small" id="likes"></p>
+<a class="btn" id="shareX" target="_blank" rel="noopener">Xでシェアする</a><button class="btn sub" id="copy">Threads用に文章をコピー</button></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../yoruno-hitokoto/">夜のひとこと交換 — 知らない誰かへの言葉を受け取る</a></li>
+<li><a href="../homerare-timeline/">ほめられタイムライン — 投稿すると架空のみんなが褒めてくれる</a></li>
+<li><a href="../futari-aisho-battle/">ふたり相性バトル — URLを送って相性を比べる</a></li>
+<li><a href="../spiritual-uranai/">星と月のスピリチュアル占い</a></li>
+<li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<p class="small">エンタメコンテンツです。入力内容はこの端末のブラウザ内でのみ処理され、サーバーへ送信されません。本名・住所・連絡先などの個人情報は入力しないでください。</p>
+</main><script>
+const P=[["ゆき","@yuki_night","それ、普通にすごいと思う。今日のMVP。"],["そら","@sora_note","見てたよ。ちゃんと積み重なってる。"],["みお","@mio_days","えらい。自分を褒めていい日だよ。"],["れん","@ren_log","その一歩、未来の自分が感謝するやつ。"],["はな","@hana_memo","無理しすぎずにね。でも今日は拍手。"],["かい","@kai_room","静かに強いタイプだよね、あなた。"]];
+document.getElementById('go').onclick=()=>{const v=document.getElementById('post').value.trim()||'今日もなんとか生きてる';const shuffled=[...P].sort(()=>Math.random()-.5).slice(0,4);let h='<div class="post"><span class="name">あなた</span> <span class="handle">@you</span><br>'+v.replace(/</g,'&lt;')+'</div>';shuffled.forEach(p=>{h+='<div class="post"><span class="name">'+p[0]+'</span> <span class="handle">'+p[1]+'</span><br>'+p[2]+'</div>'});document.getElementById('tl').innerHTML=h;const likes=128+Math.floor(Math.random()*800);document.getElementById('likes').textContent='いいね '+likes+'件（フィクションです）';document.getElementById('res').classList.add('show');const t='ほめられタイムラインで褒められた\n「'+v+'」\nいいね'+likes+'件';document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t+'\nhttps://mexastarted.github.io/homerare-timeline/');document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writeText(t+'\nhttps://mexastarted.github.io/homerare-timeline/');alert('コピーしました');};document.getElementById('res').scrollIntoView({behavior:'smooth'});};
+</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='homerare-timeline';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>

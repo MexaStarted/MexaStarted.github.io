@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ふたり相性バトル｜URLを送って相性を比べる診断</title><meta name="description" content="ニックネームと生まれ月で恋愛タイプを出し、招待URLで相手と相性スコアを比べる無料診断。"><meta property="og:title" content="ふたり相性バトル｜URLを送って相性を比べる診断"><meta property="og:description" content="ニックネームと生まれ月で恋愛タイプを出し、招待URLで相手と相性スコアを比べる無料診断。"><meta property="og:type" content="website">
+<style>:root{--bg:#101827;--card:#1a2740;--tx:#eef4ff;--mut:#a9bad6;--bd:#2d4066;--ac:#7ee0c3;--in:#121e33}
+*{box-sizing:border-box}body{margin:0;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
+.wrap{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+.eyebrow{letter-spacing:.25em;font-size:11px;color:var(--ac);font-weight:700}
+h1{font-family:'Hiragino Mincho ProN',serif;font-size:clamp(30px,8vw,46px);line-height:1.25;margin:10px 0}
+.lead{color:var(--mut);font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chip{border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-size:12px;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;margin:20px 0;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+label{font-size:13px;font-weight:700}textarea,input,select{width:100%;margin:8px 0 14px;padding:14px;border-radius:14px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font-size:16px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px;background:var(--ac);color:#171321;font-weight:800;font-size:16px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.sub{background:transparent;color:var(--tx);border:1px solid var(--bd);margin-top:10px}
+.result{display:none}.result.show{display:block;animation:up .45s ease}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.big{font-family:'Hiragino Mincho ProN',serif;font-size:26px;line-height:1.5}
+.score{font-size:64px;font-weight:900;color:var(--ac);line-height:1}
+.small{font-size:12px;color:var(--mut)} .circ{margin-top:34px}.circ ul{list-style:none;padding:0}.circ li{margin:8px 0}.circ a{display:block;padding:14px 16px;border:1px solid var(--bd);border-radius:14px;color:var(--tx);text-decoration:none;background:var(--card)}
+.post{border-bottom:1px solid var(--bd);padding:14px 2px}.name{font-weight:800}.handle{color:var(--mut);font-size:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main class="wrap"><p class="eyebrow">FUTARI AISHO BATTLE</p><h1>ふたり相性バトル</h1>
+<p class="lead">名前と生まれ月から「恋愛タイプ」を出し、URLを送った相手と相性スコアで比べる診断。登録不要・無料・約30秒。</p>
+<div class="chips"><span class="chip">2人で遊べる</span><span class="chip">URLを送るだけ</span><span class="chip">結果シェア付き</span></div>
+<section class="card" id="invite" style="display:none"><h2>招待が届いています</h2><p id="inviteText"></p></section>
+<section class="card"><label>ニックネーム</label><input id="name" maxlength="12" placeholder="例：たろ">
+<label>生まれ月</label><select id="month"></select>
+<label>休日の過ごし方</label><select id="style"><option value="0">家でゆっくり</option><option value="1">外でアクティブ</option><option value="2">友達とワイワイ</option><option value="3">ひとりで趣味</option></select>
+<button class="btn" id="go">タイプを出して招待URLを作る</button></section>
+<section class="card result" id="res"><p class="eyebrow">YOUR TYPE</p><p class="big" id="type"></p><p id="desc"></p><div id="battle"></div>
+<button class="btn" id="copyUrl">招待URLをコピー</button><a class="btn sub" id="shareX" target="_blank" rel="noopener">Xでシェアする</a><button class="btn sub" id="copy">Threads用に文章をコピー</button></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul>
+<li><a href="../yoruno-hitokoto/">夜のひとこと交換 — 知らない誰かへの言葉を受け取る</a></li>
+<li><a href="../homerare-timeline/">ほめられタイムライン — 投稿すると架空のみんなが褒めてくれる</a></li>
+<li><a href="../futari-aisho-battle/">ふたり相性バトル — URLを送って相性を比べる</a></li>
+<li><a href="../spiritual-uranai/">星と月のスピリチュアル占い</a></li>
+<li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a></li></ul></nav>
+<p class="small">エンタメコンテンツです。入力内容はこの端末のブラウザ内でのみ処理され、サーバーへ送信されません。本名・住所・連絡先などの個人情報は入力しないでください。</p>
+</main><script>
+const T=[["静かな月タイプ","落ち着いた距離感で、相手を安心させるタイプ。"],["太陽ダッシュタイプ","明るさと行動力で場を動かすタイプ。"],["星読みタイプ","相手の気持ちを読むのが上手いタイプ。"],["風まかせタイプ","自由で予測不能、飽きさせないタイプ。"],["大地の守りタイプ","誠実で長続きしやすいタイプ。"],["炎の情熱タイプ","好きになったらまっすぐなタイプ。"]];
+const sel=document.getElementById('month');for(let i=1;i<=12;i++){let o=document.createElement('option');o.value=i;o.textContent=i+'月';sel.appendChild(o);}
+const q=new URLSearchParams(location.search);const inv=q.get('from');let invType=q.get('t');
+if(inv){document.getElementById('invite').style.display='block';document.getElementById('inviteText').textContent=inv+'さんから相性バトルの招待です。あなたのタイプを出すと相性スコアが出ます。';}
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h;}
+document.getElementById('go').onclick=()=>{const name=document.getElementById('name').value.trim()||'あなた';const idx=hash(name+sel.value+document.getElementById('style').value)%T.length;document.getElementById('type').textContent=name+'さんは「'+T[idx][0]+'」';document.getElementById('desc').textContent=T[idx][1];let battle='';let score=null;if(inv&&invType!==null){score=55+((hash(name+inv+idx+invType)%45));battle='<p class="score">'+score+'点</p><p>'+inv+'さんとの相性スコア（エンタメ診断）</p>';}document.getElementById('battle').innerHTML=battle;const url='https://mexastarted.github.io/futari-aisho-battle/?from='+encodeURIComponent(name)+'&t='+idx;document.getElementById('res').classList.add('show');const t=name+'は「'+T[idx][0]+'」でした'+(score?'。'+inv+'さんとの相性は'+score+'点！':'。あなたとの相性、測ってみて');document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t+'\n'+url);document.getElementById('copyUrl').onclick=async()=>{await navigator.clipboard.writeText(url);alert('招待URLをコピーしました');};document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writeText(t+'\n'+url);alert('コピーしました');};document.getElementById('res').scrollIntoView({behavior:'smooth'});};
+</script><!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='futari-aisho-battle';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body></html>
