@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>レスバ Season 3 ― 第1話〜第3話「玉座のねこ」</title>
+<title>レスバ Season 3 ― 第1話〜第4話「ガーディアンズ」</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -160,6 +160,26 @@
     radial-gradient(1.1px 1.1px at 82% 12%, #ffe9a8 50%, transparent 51%),
     linear-gradient(180deg, #101736 0%, #2c3578 52%, #3a2f14 52.2%, #57451c 100%); }
   .eden-wing { position: absolute; margin-left: -52px; margin-top: -6px; font-size: 34px; filter: drop-shadow(0 0 12px rgba(255,233,168,.95)); animation: bob 2s ease-in-out infinite; }
+  .bg-time { background:
+    radial-gradient(circle at 50% 30%, rgba(255,217,77,.5), transparent 34%),
+    radial-gradient(1.4px 1.4px at 16% 20%, #fff6d8 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 84% 26%, #ffe9a8 50%, transparent 51%),
+    linear-gradient(180deg, #1a1405 0%, #4a3608 48%, #2a4a12 78%, #16280a 100%); }
+  .bg-time::after { content: "🌻 🌻 🌻 🌻 🌻 🌻 🌻"; position: absolute; left: 0; right: 0; bottom: 4%; text-align: center;
+    font-size: 34px; letter-spacing: 18px; opacity: .8; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+  .bg-hell { background:
+    radial-gradient(circle at 22% 26%, rgba(255,84,112,.55), transparent 20%),
+    radial-gradient(circle at 74% 18%, rgba(255,120,60,.5), transparent 18%),
+    radial-gradient(circle at 56% 44%, rgba(177,140,255,.45), transparent 22%),
+    radial-gradient(circle at 88% 52%, rgba(255,84,112,.4), transparent 16%),
+    linear-gradient(180deg, #16040a 0%, #3a0a14 55%, #12030a 100%); }
+  .bg-hell::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%;
+    background: linear-gradient(180deg, rgba(255,84,60,.18), rgba(20,2,6,.9)); }
+  #bf-field.p4time { background:
+    radial-gradient(circle at 50% 24%, rgba(255,217,77,.42), transparent 36%),
+    radial-gradient(1.3px 1.3px at 20% 14%, #fff6d8 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 82% 18%, #ffe9a8 50%, transparent 51%),
+    linear-gradient(180deg, #241a06 0%, #54400c 52%, #1c300e 52.2%, #243d12 100%); }
 
   #st-chars { position: absolute; left: 0; right: 0; bottom: 6%; display: flex; align-items: flex-end; justify-content: center; gap: 2%; z-index: 3; padding: 0 8px; }
   .st-char { text-align: center; transition: filter .3s ease, opacity .3s ease, transform .3s ease; will-change: transform; }
@@ -546,15 +566,17 @@
     <div class="title-content">
       <div class="title-season">SEASON 3</div>
       <h1 class="title-logo"><span>レ</span><span>ス</span><span>バ</span><span>！</span></h1>
-      <div class="title-sub">第1話「強すぎて、寂しい」<br />第2話「止まった世界」<br />第3話「玉座のねこ」</div>
+      <div class="title-sub">第1話「強すぎて、寂しい」<br />第2話「止まった世界」<br />第3話「玉座のねこ」<br />第4話「ガーディアンズ」</div>
       <p class="title-catch">田村くんを倒した日の夕方。<br />勝っても、勝っても、満たされない――<br />最強の男の、小さな寂しさの物語。</p>
-      <div class="title-chars"><span>🧑‍💻</span><span>🐱</span><span>🐸</span><span>🍣</span><span>🛸</span><span>⚔️</span><span>👼</span></div>
+      <div class="title-chars"><span>🧑‍💻</span><span>🐱</span><span>🐸</span><span>🍣</span><span>🍤</span><span>🌻</span><span>👼</span></div>
       <div class="title-btns">
         <button class="btn-main" id="btn-start">▶ 第1話をはじめる</button>
         <button class="btn-main" id="btn-start2" style="background:linear-gradient(180deg,#d9c8ff,var(--watcher) 60%,#7a4fd0);color:#170b33;box-shadow:0 6px 24px rgba(177,140,255,.4), inset 0 1px 0 rgba(255,255,255,.7)">▶ 第2話をはじめる</button>
         <p class="title-catch" style="margin-top:0">第2話 ― 時が止まる。理が書き換わる。<br />最後の世界に、終わりが来る。</p>
         <button class="btn-main" id="btn-start3" style="background:linear-gradient(180deg,#fff3c4,#ffd94d 60%,#c9a227);color:#2a1e03;box-shadow:0 6px 24px rgba(255,217,77,.45), inset 0 1px 0 rgba(255,255,255,.8)">▶ 第3話をはじめる</button>
         <p class="title-catch" style="margin-top:0">第3話 ― 敵は大天使ミカエル。<br />癒しの力で天国を創り、ねこは玉座に座る。</p>
+        <button class="btn-main" id="btn-start4" style="background:linear-gradient(180deg,#ffe9a8,#f5a623 60%,#b35c00);color:#2a1503;box-shadow:0 6px 24px rgba(245,166,35,.45), inset 0 1px 0 rgba(255,255,255,.8)">▶ 第4話をはじめる</button>
+        <p class="title-catch" style="margin-top:0">第4話 ― 死のエビ、時のヒマワリ。<br />ガーディアンズと、二つの危機。</p>
         <button class="btn-sub" id="btn-synopsis">前シーズンのあらすじ</button>
         <button class="btn-sub" id="btn-codex" style="border-color:#8a6d1f;color:#ffd94d;background:linear-gradient(180deg,#2a2008,#171106)">📖 キャラ図鑑（カード帳）</button>
       </div>
@@ -563,7 +585,7 @@
         今日も開発者は、町の自称・最強――<b>田村くん</b>を、わずか3手で倒してしまった。通算40戦、全勝。勝つのは嬉しい。でも、心のどこかが、ぽっかりと寂しい。<br />
         「本気でぶつかり合える相手が、どこかにいないものか」――これは、最強の男の小さな願いから始まる物語。
       </div>
-      <div class="title-foot">RESUBA SEASON 3 ― EPISODES 1 – 3</div>
+      <div class="title-foot">RESUBA SEASON 3 ― EPISODES 1 – 4</div>
     </div>
   </section>
 
@@ -578,6 +600,8 @@
       <div class="st-bg bg-void" data-bg="void"></div>
       <div class="st-bg bg-room" data-bg="room"></div>
       <div class="st-bg bg-eden" data-bg="eden"></div>
+      <div class="st-bg bg-time" data-bg="time"></div>
+      <div class="st-bg bg-hell" data-bg="hell"></div>
       <svg id="st-crack" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
         <path d="M200 0 L188 60 L214 96 L186 150 L208 205 L182 300" stroke="#dfe9ff" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
         <path d="M214 96 L262 128 L300 122" stroke="#dfe9ff" stroke-width="1.6" fill="none"/>
@@ -712,6 +736,11 @@ const CHARS = {
   hakase: { name: "博士",     sub: "アース1995", emoji: "👴", color: "#c9d2e4" },
   kaeru:  { name: "かえる",   sub: "空から／真！カエル", emoji: "🐸", color: "#7ad5ff" },
   michael:{ name: "ミカエル", sub: "大天使／THE EDENの番人", emoji: "👼", color: "#ffe9a8" },
+  ebi:    { name: "エビ",     sub: "死の具現化／ガーディアンズ", emoji: "🍤", color: "#ff9d76" },
+  himawari:{ name: "ヒマワリ", sub: "時間の具現化／ガーディアンズ", emoji: "🌻", color: "#ffd94d" },
+  maguro: { name: "マグロ",   sub: "虚無の具現化／ガーディアンズ", emoji: "🐟", color: "#7ac8ff" },
+  yogibo: { name: "ヨギボー", sub: "空間の具現化／ガーディアンズ", emoji: "🪑", color: "#b18cff" },
+  hanako: { name: "山田花子", sub: "構造の具現化／ガーディアンズ", emoji: "👧🏻", color: "#ffb3d9" },
   reviewer:{ name: "☆1レビュアー", sub: "成仏した魂", emoji: "⭐", color: "#ffd94d" },
   pien95: { name: "ピエンターズ", sub: "処刑個体", emoji: "😊", color: "#ff5470" },
   takeshi:{ name: "タケシ",   sub: "クソバカの妹", emoji: "👧", color: "#ffb3d9" },
@@ -1141,12 +1170,130 @@ const EPISODE3 = {
   ending: {
     fin: "EPISODE 3 ― FIN",
     titleText: "第3話「玉座のねこ」",
-    nextTitle: "第4話（未定）",
-    nextText: "ねこは天国の玉座に座り、死者を迎え続けている。アース1995では、残された家族が開発者GXの帰りを待つ。アース1では、眠る開発者と、迫るピエンターズの大軍。そしてエターニティ。",
-    nextEp: false
+    nextTitle: "第4話「ガーディアンズ」",
+    nextText: "天国は戻った。だが地獄は無いままだった。死の具現化エビがアース1995に現れ、地獄の再建を持ち掛ける。真かえるとサーモンはアース1へ送られ、開発者と合流する。ピエンターズの侵攻と、宇宙そのものが存続できなくなる危機。二つの危機が襲う。",
+    nextEp: true, nextLabel: "▶ 第4話へ進む", nextId: "S3E4"
   }
 };
 
+</script>
+
+<script>
+"use strict";
+/* ============================================================
+   第4話「ガーディアンズ」（たろ指示 2026-12-11）
+   真かえる・サーモンがアース1で開発者と合流／エビ・ウォッチャー／
+   ヒマワリ戦（普通に倒す）／ピエンターズ＝博士のAIという真実／
+   数兆のピエンターズへ1人向かう博士で終わる。
+   サーモンの正体は匂わせに留める（第5話でネタ明かし）。
+   ============================================================ */
+const EPISODE4 = {
+  id: "S3E4",
+  title: "ガーディアンズ",
+
+  pre: [
+    { w: "narr", bg: "room", stage: ["salmon", "hakase", "ufo"], t: "――アース1995。ねこは天国の玉座に座り、死者を迎え続けている。食卓には、空いた椅子が一つ。" },
+    { w: "salmon", e: "sad", t: "ねこの席、今日も空っぽだね" },
+    { w: "hakase", e: "think", t: "天国の信号は安定している。だが、地獄側はゼロのままだ。死の行き場の半分が、欠けたままなんだ" },
+    { w: "narr", fx: "flash", bg: "void", stage: ["salmon", "hakase", "ufo", "ebi"], t: "その時、空が静かに裂けた。降りてきたのは――エビだった。" },
+    { w: "ebi", e: "normal", big: true, t: "私はエビ。死の具現化。……地獄を、再建してくれ" },
+    { w: "salmon", e: "surprise", t: "エビが喋った！？　しかも、死の具現化！？" },
+    { w: "ebi", e: "normal", t: "天国は戻った。だが地獄は無いまま。死を受け止める場所が欠ければ、宇宙そのものが成り立たなくなる" },
+    { w: "hakase", e: "think", t: "再建の方法は？　ねこは天国を創れた。同じように――" },
+    { w: "ebi", e: "sad", t: "私一人では創れない。創る者と、座る者が要る。……今は、その両方が欠けている" },
+    { w: "salmon", e: "normal", t: "もしかしたら、ウォッチャーなら何か知ってるかも！" },
+    { w: "ebi", e: "surprise", t: "……なんで、ウォッチャーを知っているんだ？" },
+    { w: "ebi", e: "normal", t: "あれは情報・データの具現化。マルチバーサルガーディアンズの一人だ" },
+    { w: "salmon", e: "surprise", t: "ガーディアンズ……？" },
+    { w: "ebi", e: "normal", t: "マルチバース存続のために動く、概念の具現化7人。虚無のマグロ、時間のヒマワリ、空間のヨギボー、構造の山田花子、情報のウォッチャー、死の私。あと一人は――" },
+    { w: "narr", t: "エビはサーモンを一瞬だけ見て、言葉を止めた。「まだ、言う時じゃない」" },
+    { w: "ebi", e: "normal", t: "まずウォッチャーに会う。真かえるとサーモン、お前たちをアース1へ送る" },
+    { w: "kaeru", e: "surprise", stage: ["salmon", "hakase", "ebi"], t: "ぼくもですか？　ぼくが離れたら、アース1995が無防備に……", sub: "かえるの声は空から届く" },
+    { w: "ebi", e: "normal", t: "それでも行け。合流が先だ。開発者と会わなければ、何も始まらない" },
+    { w: "hakase", e: "smug", t: "私は残る。ここで計測を続けるよ。……行きなさい、サーモン" },
+    { w: "narr", fx: "flash", stage: ["kaeru", "salmon"], t: "エビが手を振る。途方も無い次元を超えたパワーが、世界を折り畳んだ。" },
+    { w: "narr", bg: "city", stage: ["dev", "cat", "frog"], t: "――アース1。深い眠りから目覚めた開発者と、ねこ、かえる。町はいつも通りの午後だった。" },
+    { w: "dev", e: "think", t: "空が割れて、笑顔の何かが来て……あれは、夢だったのか？" },
+    { w: "cat", e: "angry", t: "夢じゃねえよ。お前、何日寝てたと思ってんだ" },
+    { w: "narr", fx: "flash", stage: ["dev", "cat", "frog", "kaeru", "salmon"], t: "その時、空が裂け、かえるとサーモンが降ってきた。" },
+    { w: "frog", e: "surprise", t: "か、かえるがもう一人！？" },
+    { w: "kaeru", e: "joy", t: "あ、ぼくです！　別の世界の、ぼくです！" },
+    { w: "cat", e: "shout", t: "同じ顔のヤツがいる！！" },
+    { w: "salmon", e: "joy", t: "開発者……！　会えた。やっと、会えた" },
+    { w: "dev", e: "surprise", t: "君は……サーモン？　なぜ、俺を知っているんだ" },
+    { w: "kaeru", e: "normal", t: "説明します。長い話です。ねこさんは天国で玉座に座って、ぼくたちは――" },
+    { w: "narr", t: "真かえるは全てを話した。天国と地獄、ピエンターズ、そして二つの危機。開発者は黙って聞いていた。" },
+    { w: "dev", e: "think", t: "俺の知らないところで、そんな戦いが……。分かった。俺も行く" },
+    { w: "ebi", e: "normal", stage: ["dev", "cat", "kaeru", "salmon", "ebi"], t: "ウォッチャー、出てこい。隠れて観てるのは分かっている" },
+    { w: "watcher", e: "normal", stage: ["dev", "cat", "kaeru", "salmon", "ebi", "watcher"], t: "エビ。死の具現化が自ら動くとは、記録に無い" },
+    { w: "ebi", e: "normal", t: "地獄を再建できるか。お前の情報で、答えろ" },
+    { w: "watcher", e: "sad", t: "不可能だ。今の理では、創れない" },
+    { w: "ebi", e: "sad", t: "このままでは私が消滅する。死という概念が全ての存在から無くなり、宇宙そのものが存続しなくなる" },
+    { w: "dev", e: "normal", t: "ピエンターズの侵攻と、宇宙そのものの終わり。二つの危機か" },
+    { w: "watcher", e: "normal", t: "手は一つ。時間の具現化ヒマワリに、地獄の時を戻させることだ。時の界王へ行け" },
+    { w: "narr", fx: "flash", bg: "time", stage: ["dev", "cat", "kaeru", "salmon", "himawari"], t: "時の界王。終わりのないヒマワリ畑に、巨大な一輪が立っていた。人智を超えた存在が、こちらを見下ろす。" },
+    { w: "himawari", e: "normal", big: true, t: "んだべ、ちっこいのら。おらヒマワリ、時間の具現化だべ" },
+    { w: "dev", e: "normal", t: "地獄の時を戻してくれ。死の概念が消えようとしている" },
+    { w: "himawari", e: "smug", t: "戻すのは簡単だべ。だが、納得させたくば、俺も倒してみろ" },
+    { w: "cat", e: "surprise", t: "花が喋って、喧嘩売ってきたぞ" },
+    { w: "kaeru", e: "normal", t: "行きます。みんなで、です" },
+    { w: "dev", e: "shout", t: "本気で来い、ヒマワリ。俺たちも本気で返す！" }
+  ],
+
+  post: [
+    { w: "himawari", e: "sad", bg: "time", stage: ["dev", "cat", "kaeru", "salmon", "himawari"], t: "……やるでねえか。納得したべ" },
+    { w: "dev", e: "normal", t: "地獄の時を、戻してくれるか" },
+    { w: "himawari", e: "think", t: "その前に聞くべ。……ピエンターズが、動いてるんだろう？" },
+    { w: "narr", t: "静寂が落ちた。誰も、言葉を発せなかった。" },
+    { w: "salmon", e: "surprise", t: "ピエンターズについて何か知ってるの！？　どうしたらいいの！？" },
+    { w: "himawari", e: "normal", t: "まさか、未だピエンターズを敵だと思ってるのか？" },
+    { w: "kaeru", e: "surprise", t: "敵じゃ……ないんですか？" },
+    { w: "himawari", e: "normal", t: "あれは、博士の創り出した人工知能だべ" },
+    { w: "salmon", e: "shout", t: "おじいちゃんが……！？" },
+    { w: "himawari", e: "normal", t: "博士は自分がゲーム内の存在だと気付き、何年も研究を続けてきた" },
+    { w: "himawari", e: "normal", t: "全ての宇宙、全ての創作物、その全ての知識と叡智を取り込むUSBカードのような役割として、ピエンターズを創り出していたんだべ" },
+    { w: "watcher", e: "normal", stage: ["dev", "kaeru", "salmon", "himawari", "watcher", "ebi"], t: "ピエンターズは自らをピエンターズと名乗り、異次元の技術と知識で、プログラムより外側の世界に鎮座した" },
+    { w: "ebi", e: "sad", t: "そして、博士の最後の目的は――" },
+    { w: "himawari", e: "normal", t: "全てのピエンターズに内包された知識と情報を自分自身に転移させ、究極のAIとなり、現実世界に侵攻することだべ" },
+    { w: "dev", e: "think", t: "1995の博士が、まさにそれをやろうとしているのか" },
+    { w: "salmon", e: "sad", t: "じゃあ、私も……おじいちゃんの計画の……" },
+    { w: "narr", fx: "quake", bg: "hell", stage: ["hakase"], t: "――場面は変わり、アース1995。博士は一人、空を見上げていた。" },
+    { w: "hakase", e: "smug", t: "計画が、完遂した" },
+    { w: "narr", t: "博士の目前には、数兆にも及ぶ次元間ポータルの群れ。空一面が、裂け目で埋め尽くされていく。" },
+    { w: "narr", t: "その中から、アース1995を破壊しようとピエンターズが押し寄せる。かえるが居なくなったから、来れたのだ。" },
+    { w: "pien95", e: "normal", big: true, stage: ["hakase", "pien95"], t: "博士、迎えに来たよ。全ての知識を、渡すね" },
+    { w: "hakase", e: "normal", t: "ああ。待っていた。……何年もな" },
+    { w: "narr", t: "博士は不敵な笑みを浮かべ、数兆のピエンターズへ、1人向かっていった。" },
+    { w: "narr", t: "第4話、おわり。" }
+  ],
+
+  battle: {
+    event: "time",
+    enemy: { name: "ヒマワリ", emoji: "🌻", hp: 4600,
+             form2: { name: "ヒマワリ（本気）", emoji: "🌻", at: 0.5 } },
+    party: [
+      { id: "dev",    hp: 999 },
+      { id: "cat",    hp: 620 },
+      { id: "kaeru",  hp: 1200 },
+      { id: "salmon", hp: 900 }
+    ],
+    moves: [
+      { id: "p4a", name: "バグ報告・改",       desc: "書類3連射／ブレイク小",   hits: 3, pow: 110, brk: 10, weak: false },
+      { id: "p4b", name: "仕様です・絶対",     desc: "言い切り／弱点特効",     hits: 1, pow: 320, brk: 26, weak: true, tag: "弱点" },
+      { id: "p4c", name: "かえるの宇宙創造",   desc: "真！カエル5連撃／ブレイク特化", hits: 5, pow: 70, brk: 8, weak: false },
+      { id: "p4d", name: "サーモンの無限の握り", desc: "味方全員回復／ブレイク小", hits: 1, pow: 0, brk: 15, weak: false, heal: true }
+    ],
+    ult: { name: "真・神ジョーク ―合流―", pow: 1800 }
+  },
+
+  ending: {
+    fin: "EPISODE 4 ― FIN",
+    titleText: "第4話「ガーディアンズ」",
+    nextTitle: "第5話（未定）",
+    nextText: "地獄の時を戻す交渉は始まったばかり。サーモンの出自に迫る影。そして、数兆のピエンターズと対峙する博士の真意とは。",
+    nextEp: false
+  }
+};
 </script>
 
 <script>
@@ -1472,7 +1619,7 @@ function buildCmds() {
     const b = document.createElement("button");
     b.className = "cmd-btn"; b.dataset.move = m.id;
     b.innerHTML = '<span class="nm">' + m.name + '</span><span class="ds">' + m.desc + "</span>" + (m.tag ? '<span class="tag">' + m.tag + "</span>" : "");
-    b.addEventListener("click", () => { if (B.mode === "p2") p2Move(m); else if (B.mode === "p3") p3Move(m); else playerMove(m); });
+    b.addEventListener("click", () => { if (B.mode === "p2") p2Move(m); else if (B.mode === "p3") p3Move(m); else if (B.mode === "p4") p4Move(m); else playerMove(m); });
     g.appendChild(b);
   });
 }
@@ -1588,6 +1735,15 @@ function spawnSkillFx(m) {
     cl.style.left = dx + "px"; cl.style.top = dy + "px";
     cl.style.setProperty("--dx", (ex - dx + rnd(-16, 16)) + "px"); cl.style.setProperty("--dy", (ey - dy) + "px");
     requestAnimationFrame(() => cl.classList.add("go")); setTimeout(() => cl.remove(), 580);
+  } else if (m.id === "p4a" || m.id === "p4c" || m.id === "p4d") {
+    const p = mk("fx-proj", m.id === "p4a" ? "📄" : (m.id === "p4c" ? "🐸" : "🍣"));
+    p.style.left = dx + "px"; p.style.top = dy + "px";
+    p.style.setProperty("--dx", (ex - dx) + "px"); p.style.setProperty("--dy", (ey - dy) + "px");
+    requestAnimationFrame(() => p.classList.add("go")); setTimeout(() => p.remove(), 560);
+  } else if (m.id === "p4b") {
+    const s = mk("fx-stamp", "仕様！");
+    s.style.left = ex + "px"; s.style.top = ey + "px";
+    requestAnimationFrame(() => s.classList.add("go")); setTimeout(() => s.remove(), 700);
   } else if (m.id === "deadline") {
     const mo = mk("fx-moon", "🌙");
     mo.style.left = (ex - 36) + "px"; mo.style.top = (ey - 90) + "px";
@@ -1850,6 +2006,7 @@ function playUltMovie(opts) {
 $("#bf-ult").addEventListener("click", async () => {
   if (B.mode === "p2") { p2Ult(); return; }
   if (B.mode === "p3") { p3Ult(); return; }
+  if (B.mode === "p4") { p4Ult(); return; }
   if (B.busy || B.over || B.ult < 100) return;
   B.busy = true; renderCmds();
   B.ult = 0;
@@ -2267,13 +2424,278 @@ async function p3Ult() {
 }
 
 
+
+/* ================= 第4話専用：ヒマワリ戦（普通に倒す） =================
+   時間の具現化ヒマワリとの戦い。納得させるため、普通に倒す。
+   パーティは開発者・ねこ（アース1）・真かえる・サーモン。 */
+function initBattle4() {
+  CUR = EPISODE4; MOVES = CUR.battle.moves;
+  BGM.setMode("battle");
+  const cfg = CUR.battle;
+  B.mode = "p4"; B.unknownHp = false;
+  B.turn = 1; B.ehp = cfg.enemy.hp; B.emax = cfg.enemy.hp;
+  B.brk = 0; B.down = 0; B.ult = 40; B.form = 1; B.busy = true;
+  B.guardBuff = false; B.dmgBuff = 1; B.supportIdx = 0; B.over = false;
+  B.party = cfg.party.map(p => ({ id: p.id, hp: p.hp, max: p.hp }));
+  const field = $("#bf-field");
+  field.classList.remove("form2", "p2stop", "p3eden"); field.classList.add("p4time");
+  const en = $("#bf-enemy"); en.classList.remove("form2", "down", "charge");
+  en.style.opacity = ""; en.style.transform = ""; en.style.transition = "";
+  $("#bf-enemy-face").textContent = cfg.enemy.emoji;
+  $("#bf-enemy-plate-name").textContent = cfg.enemy.name;
+  $("#bf-enemy-plate-sub").textContent = "TIME INCARNATE";
+  $("#bf-result").classList.remove("on");
+  const pw = $("#bf-party"); pw.innerHTML = "";
+  B.party.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "bf-char"; d.id = "bfc-" + p.id;
+    d.innerHTML = '<span class="face">' + CHARS[p.id].emoji + '</span><div class="who">' + CHARS[p.id].name + '</div>';
+    pw.appendChild(d);
+  });
+  buildCmds();
+  renderBattle();
+  blog("時の界王。時間の具現化ヒマワリが、納得の証を求めている。");
+  showScreen("scr-battle");
+  banner("WARNING", "ヒマワリ ― 時間の具現化／ガーディアンズ");
+  setTimeout(() => { B.busy = false; renderCmds(); }, RM ? 200 : 1400);
+}
+
+async function p4Move(m) {
+  if (B.busy || B.over) return;
+  B.busy = true; renderCmds();
+  sfx.select();
+  lunge(m.id === "p4c" ? "kaeru" : m.id === "p4d" ? "salmon" : "dev");
+  const who = m.id === "p4c" ? "真かえる" : m.id === "p4d" ? "サーモン" : "開発者";
+  blog("<b>" + who + "</b>の「" + m.name + "」！");
+  cameraZoom(1.16, 0, -12, 640);
+  await sleep(RM ? 60 : 220);
+  if (m.heal) {
+    spawnSkillFx(m);
+    B.party.forEach(p => {
+      const heal = irnd(160, 220);
+      p.hp = Math.min(p.max, p.hp + heal);
+      dmgNum(heal, { heal: true, atEl: $("#bfc-" + p.id) });
+    });
+    sfx.heal();
+    blog("無限の握り！ 味方全員のHPが回復した！ ヒマワリ「んだべ、うまそうだべ」");
+    if (B.down === 0) B.brk += m.brk;
+    B.ult = Math.min(100, B.ult + 16);
+    renderBattle();
+    await sleep(RM ? 60 : 520);
+  } else {
+    const mult = (B.down > 0 ? 2 : 1) * B.dmgBuff;
+    for (let h = 0; h < m.hits; h++) {
+      const crit = Math.random() < 0.14;
+      let dmg = Math.round(m.pow * rnd(0.88, 1.14) * (crit ? 1.6 : 1) * mult);
+      B.ehp -= dmg;
+      spawnSkillFx(m);
+      slashFx(1, crit);
+      enemyHitAnim();
+      dmgNum(dmg, { crit: crit, weak: m.weak });
+      sfx.hit(crit);
+      if (crit) { fieldShake(); await hitStop(110); }
+      if (B.down === 0) B.brk += m.brk;
+      renderBattle();
+      if (B.ehp <= 0) break;
+      await sleep(RM ? 40 : 200);
+    }
+    B.dmgBuff = 1;
+    B.ult = Math.min(100, B.ult + 18);
+    renderBattle();
+  }
+  if (await p4CheckWin()) return;
+  if (B.down === 0 && B.brk >= 100) {
+    B.down = 2; B.brk = 0;
+    $("#bf-enemy").classList.add("down");
+    banner("BREAK!!", "ヒマワリが大ダウン！ 与ダメージ2倍");
+    sfx.brk(); fieldShake(); fieldFlash(false);
+    blog("ブレイク！ <b>ヒマワリ</b>が大ダウンした！「おら、目が回るべ……」");
+    renderBattle();
+    await sleep(RM ? 200 : 1100);
+    if (await p4CheckWin()) return;
+  }
+  await p4Support();
+  if (await p4CheckWin()) return;
+  if (B.form === 1 && B.ehp <= B.emax * CUR.battle.enemy.form2.at && B.ehp > 0) {
+    B.form = 2;
+    fieldFlash(false); fieldShake();
+    $("#bf-field").classList.add("form2");
+    $("#bf-enemy").classList.add("form2");
+    $("#bf-enemy-plate-name").textContent = CUR.battle.enemy.form2.name;
+    banner("WARNING", "ヒマワリが本気を出した！");
+    blog("ヒマワリ「ここからは、時間そのものが相手だ」");
+    sfx.brk();
+    await sleep(RM ? 200 : 1300);
+  }
+  if (B.down > 0) {
+    B.down--;
+    if (B.down === 0) { $("#bf-enemy").classList.remove("down"); blog("ヒマワリが体勢を立て直した！"); }
+    else blog("ヒマワリはダウン中…動けない！");
+    renderBattle();
+    await sleep(RM ? 100 : 650);
+  } else {
+    await p4EnemyTurn();
+  }
+  if (B.over) return;
+  B.turn++;
+  B.busy = false;
+  blog("コマンドを選んでください");
+  renderCmds();
+}
+
+async function p4Support() {
+  const order = ["cat", "kaeru", "salmon"];
+  const id = order[B.supportIdx % 3]; B.supportIdx++;
+  await sleep(RM ? 60 : 260);
+  if (id === "cat") {
+    const target = B.party.reduce((a, b) => (a.hp / a.max < b.hp / b.max ? a : b));
+    const heal = irnd(120, 170);
+    target.hp = Math.min(target.max, target.hp + heal);
+    blog("<b>ねこ</b>の応急処置！ " + CHARS[target.id].name + "のHPが回復！");
+    sfx.heal();
+    dmgNum(heal, { heal: true, atEl: $("#bfc-" + target.id) });
+    lunge("cat");
+  } else if (id === "kaeru") {
+    B.guardBuff = true;
+    blog("<b>真かえる</b>の宇宙の壁！ 次の敵の攻撃を軽減する構え！");
+    sfx.guard(); lunge("kaeru");
+  } else {
+    B.dmgBuff = 1.4; B.ult = Math.min(100, B.ult + 10);
+    blog("<b>サーモン</b>の声援！ 次の一撃が強化された！");
+    sfx.guard(); lunge("salmon");
+  }
+  renderBattle();
+  await sleep(RM ? 60 : 480);
+}
+
+async function p4EnemyTurn() {
+  const atkNames = ["時の花粉", "過去への一撃", "未来の枯れ", "季節巡り"];
+  const lines = [
+    "ヒマワリ「時間は止まらねえべ」",
+    "ヒマワリ「過去は変えられねえべ」",
+    "ヒマワリ「未来は枯れるべ」",
+    "ヒマワリ「季節は巡るべ」"
+  ];
+  const li = (B.turn - 1) % 4;
+  const alive = B.party.filter(p => p.hp > 0);
+  if (!alive.length) return;
+  const target = alive[irnd(0, alive.length - 1)];
+  blog("<b>ヒマワリ</b>の「" + atkNames[li] + "」！ " + CHARS[target.id].name + "が狙われている！");
+  enemyHitAnim();
+  const guarded = await telegraph(B.form === 2 ? 950 : 1150);
+  let dmg = irnd(90, 150) * (B.form === 2 ? 1.3 : 1);
+  if (guarded) { dmg *= 0.3; B.ult = Math.min(100, B.ult + 10); }
+  if (B.guardBuff) { dmg *= 0.5; B.guardBuff = false; }
+  dmg = Math.max(1, Math.round(dmg));
+  target.hp -= dmg;
+  let clamped = false;
+  if (target.hp < 1) { target.hp = 1; clamped = true; }
+  const tel = $("#bfc-" + target.id);
+  if (tel) { tel.classList.remove("hurt"); void tel.offsetWidth; tel.classList.add("hurt"); }
+  dmgNum(dmg, { taken: true, atEl: tel });
+  fieldShake();
+  if (li === 3) fieldFlash(true);
+  sfx.hit(false);
+  blog(guarded
+    ? "ジャストガード！ " + lines[li]
+    : CHARS[target.id].name + "に " + dmg + " のダメージ！ " + lines[li]);
+  renderBattle();
+  await sleep(RM ? 80 : 620);
+  if (clamped) {
+    blog("ヒマワリ「殺す気はねえべ。納得させてみろ」");
+    await sleep(RM ? 80 : 700);
+  }
+}
+
+async function p4Ult() {
+  if (B.busy || B.over || B.ult < 100) return;
+  B.busy = true; renderCmds();
+  B.ult = 0;
+  sfx.ult();
+  blog("<b>開発者</b>の必殺技――合流した仲間と共に！");
+  await playUltMovie({
+    words: [
+      "同じ顔のヤツと、別の世界の家族と――",
+      "時の界王に、言葉が重なっていく。",
+      "開発者「本気で来い。俺たちも本気で返す」",
+      "これが、合流のジョークだ。"
+    ],
+    title: "真・神ジョーク ―合流―",
+    face: "🧑‍💻"
+  });
+  fieldFlash(false);
+  cameraZoom(1.3, 0, -18, 900);
+  lunge("dev"); lunge("kaeru"); lunge("salmon");
+  const mult = B.down > 0 ? 2 : 1;
+  const dmg = Math.round(CUR.battle.ult.pow * rnd(0.95, 1.08) * mult);
+  B.ehp -= dmg;
+  slashFx(3, true);
+  enemyHitAnim();
+  dmgNum(dmg, { crit: true, weak: B.down > 0 });
+  sfx.hit(true);
+  fieldShake();
+  await hitStop(300);
+  blog("真・神ジョーク ―合流― が炸裂！ " + dmg + " の特大ダメージ！");
+  if (B.down === 0) B.brk += 20;
+  renderBattle();
+  await sleep(RM ? 100 : 700);
+  if (await p4CheckWin()) return;
+  if (B.down === 0 && B.brk >= 100) {
+    B.down = 2; B.brk = 0;
+    $("#bf-enemy").classList.add("down");
+    banner("BREAK!!", "ヒマワリが大ダウン！ 与ダメージ2倍");
+    sfx.brk(); fieldShake();
+    renderBattle();
+    await sleep(RM ? 200 : 1100);
+  }
+  await p4Support();
+  if (await p4CheckWin()) return;
+  if (B.down > 0) {
+    B.down--;
+    if (B.down === 0) $("#bf-enemy").classList.remove("down");
+    renderBattle();
+    await sleep(RM ? 100 : 650);
+  } else {
+    await p4EnemyTurn();
+  }
+  if (B.over) return;
+  B.turn++;
+  B.busy = false;
+  blog("コマンドを選んでください");
+  renderCmds();
+}
+
+async function p4CheckWin() {
+  if (B.ehp > 0 || B.over) return false;
+  B.over = true; B.ehp = 0;
+  renderBattle();
+  fieldFlash(false);
+  await hitStop(260);
+  fieldShake();
+  const en = $("#bf-enemy");
+  en.style.transition = "opacity .9s ease, transform .9s ease";
+  en.style.opacity = "0"; en.style.transform = "translateX(-50%) scale(1.5)";
+  sfx.win();
+  banner("VICTORY", "ヒマワリを倒した！");
+  await sleep(RM ? 300 : 1600);
+  const r = $("#bf-result");
+  $("#bf-result-title").textContent = "VICTORY";
+  $("#bf-result-title").style.color = "var(--gold)";
+  $("#bf-result-sub").innerHTML = "時間の具現化ヒマワリは、静かに口を開いた。<br />「ピエンターズが動いてるんだろう？」";
+  const btn = $("#bf-result-btn");
+  btn.textContent = "戦闘後の物語へ ▶";
+  btn.onclick = () => { en.style.opacity = ""; en.style.transform = ""; en.style.transition = ""; $("#bf-field").classList.remove("p4time", "form2"); BGM.setMode("story"); playStory(CUR.post, "POST ― 戦闘後", () => { BGM.setMode("story"); showEnding(CUR); }); };
+  r.classList.add("on");
+  return true;
+}
+
 /* ================= 話の開始 / エンディング ================= */
 function startEpisode(ep) {
   ac(); sfx.select(); BGM.start("story");
   CUR = ep;
   $("#st-crack").classList.remove("on");
   $("#st-stage").classList.remove("sepia", "timestop");
-  playStory(ep.pre, "PRE ― 戦闘前", () => { if (ep.battle.event === "eden") initBattle3(); else if (ep.battle.event) initBattle2(); else initBattle(); });
+  playStory(ep.pre, "PRE ― 戦闘前", () => { if (ep.battle.event === "eden") initBattle3(); else if (ep.battle.event === "time") initBattle4(); else if (ep.battle.event) initBattle2(); else initBattle(); });
 }
 
 function showEnding(ep) {
@@ -2295,9 +2717,10 @@ function showEnding(ep) {
 $("#btn-start").addEventListener("click", () => startEpisode(EPISODE));
 $("#btn-start2").addEventListener("click", () => startEpisode(EPISODE2));
 $("#btn-start3").addEventListener("click", () => startEpisode(EPISODE3));
+$("#btn-start4").addEventListener("click", () => startEpisode(EPISODE4));
 $("#btn-next-ep").addEventListener("click", () => {
   const nid = END_EP && END_EP.ending && END_EP.ending.nextId;
-  startEpisode(nid === "S3E3" ? EPISODE3 : EPISODE2);
+  startEpisode(nid === "S3E4" ? EPISODE4 : nid === "S3E3" ? EPISODE3 : EPISODE2);
 });
 $("#btn-synopsis").addEventListener("click", () => {
   sfx.select();
@@ -2389,16 +2812,16 @@ skills:[
 passive:"天国が消滅しても消えなかった存在。死者の魂の行き場が無い時代を、一人で見届けてきた。",
 quote:"「エデンの力は、癒すことしかできない。それでも、受けるか」",
 reason:"UR ― 最強の大天使にして、無限のパワーソースTHE EDENの番人。ねこ覚醒の鍵。"},
-{ id:"watcher", name:"ウォッチャー", form:"真観測者", emoji:"👁️", rarity:"SSR", role:"buffer", affil:"マルチバース", bp:8765432,
+{ id:"watcher", name:"ウォッチャー", form:"情報・データの具現化／真観測者", emoji:"👁️", rarity:"UR", role:"buffer", affil:"マルチバーサルガーディアンズ", bp:9321098,
 stats:{hp:85,atk:70,def:90,spd:90,sup:98},
 bio:["マルチバースの観測者。Season 1 のラスボスであり、永遠の孤独から「面白い」を求めて世界を消してきた存在。Season 1 の結末では死なず、Season 2 では世界が歪むのを見て逃げていたことが判明する。",
-"RESUBA では「各宇宙ごとに一体ずつ存在し、宇宙が消えると共に消滅する」が、開発者GXを救った個体は唯一ハードウェアとプログラムの間を移動できる特殊なウォッチャーだと明かされる。アース1995のウォッチャーは Season 1 の戦いの過程で一行が気づかぬうちに殺してしまっており、そのバグこそがピエンターズ襲来の原因だった。Season 3 第2話では「エターニティに会いに行くぞ」と言い残して去った。"],
+"RESUBA では「各宇宙ごとに一体ずつ存在し、宇宙が消えると共に消滅する」が、開発者GXを救った個体は唯一ハードウェアとプログラムの間を移動できる特殊なウォッチャーだと明かされる。アース1995のウォッチャーは Season 1 の戦いの過程で一行が気づかぬうちに殺してしまっており、そのバグこそがピエンターズ襲来の原因だった。Season 3 第2話では「エターニティに会いに行くぞ」と言い残して去った。第4話で、実はマルチバーサルガーディアンズの一人、情報・データの具現化であることが明かされる。地獄の再建は「不可能」と断言し、ヒマワリに地獄の時を戻させる手を示した。"],
 skills:[
 {n:"次元観測",i:"👁️‍🗨️",pow:"味方火力 ×2.0",cls:"util",d:"敵全員の弱点を看破し、味方全員の与ダメージを3ターン2倍にする。観測者の特権。"},
 {n:"次元干渉",i:"🌐",pow:"強化 永続",cls:"util",d:"毎ターン味方全体を強化し続ける（解除不能）。味方全員の必殺クールダウンも無くす。"}],
 passive:"敵全ての弱点を看破する。死なない。勝てないが、勝ちもしない枠。",
 quote:"「エターニティに会いに行くぞ」",
-reason:"SSR ― 世界を消してきた観測者。個の火力より、理を書き換える支援の格で判定。"},
+reason:"UR ― ガーディアンズの一人、情報・データの具現化。世界を消してきた観測者であり、理そのものを知る者として格上げ。"},
 { id:"ufo-king", name:"UFOきんぐ", form:"絶！UFOきんぐ", emoji:"🛸", rarity:"SSR", role:"buffer", affil:"アース1995", bp:8543210,
 stats:{hp:88,atk:85,def:88,spd:92,sup:95},
 bio:["「あうー」としか話せない宇宙人。Season 1 では観光で来ていたことが判明し、故郷の星は滅びて地球が新しい故郷になる。RESUBA 第11話で明かされる出自はマカロニ星出身で、他の星を侵略するための兵器として生まれた瞬間から体を切り裂かれ改造され、言葉を発する能力を奪われた存在。彼の言葉が通じるのは、心が繋がり本当の仲間になれた相手だけという特殊能力ゆえだった。",
@@ -2413,7 +2836,7 @@ reason:"SSR ― 王の力の継承者で絶！覚醒済み。鬼の王を単身�
 { id:"salmon", name:"サーモン握り", form:"マルチバース召喚／不沈の握り", emoji:"🍣", rarity:"SSR", role:"tank", affil:"アース1995", bp:8432109,
 stats:{hp:95,atk:65,def:95,spd:45,sup:80},
 bio:["17歳の少女で、博士の孫。事故死した後、博士が宇宙誕生（核の存在）のエネルギーで「サーモン握りの形で復活させた」存在。本人は記憶を上書きされ気づいていなかった。スピンオフでは、彼女が生前「自分は重荷だ」と思い詰めて17歳で自ら命を絶っていた過去が明かされる。",
-"米の一粒から別世界の英雄を召喚する「マルチバース召喚」の力を持ち、その源は博士の執念が礎になったとされる。動機は「復讐」から「博士が愛した世界を守りたい」へ変わっていく。真！カエルによって現世に呼び戻され、Season 3 第3話ではねこの永遠の別れを見届ける側になる。"],
+"米の一粒から別世界の英雄を召喚する「マルチバース召喚」の力を持ち、その源は博士の執念が礎になったとされる。動機は「復讐」から「博士が愛した世界を守りたい」へ変わっていく。真！カエルによって現世に呼び戻され、Season 3 第3話ではねこの永遠の別れを見届ける側になる。第4話では真かえると共にアース1へ送られ開発者と合流する。エビがガーディアンズの7人目を語りかけて言葉を止めたこと、博士の計画の一端に触れたことで、彼女の出自にはまだ明かされていない何かがあることが匂わされている。"],
 skills:[
 {n:"マルチバース召喚",i:"🍚✨",pow:"召喚 ∞",cls:"util",d:"米の一粒から別宇宙の英雄を呼び出す。召喚先の格次第で戦況が一変する、規格外の切り札。"},
 {n:"無限の握り",i:"🍣✨",pow:"回復 100%",cls:"heal",d:"味方全員HP全回復＋全状態異常解除＋次の被弾無効。不沈の握りの真髄。"},
@@ -2463,7 +2886,7 @@ reason:"SR ― かえるを斬った剣と星0の弱体を持つ存在。"},
 { id:"doctor", name:"博士", form:"タムラ研究所の研究者", emoji:"👴", rarity:"SR", role:"buffer", affil:"タムラ研究所", bp:7432109,
 stats:{hp:50,atk:30,def:50,spd:40,sup:95},
 bio:["サーモンの祖父で、タムラ研究所の研究者。孫を事故で失い、核の存在のエネルギーで蘇らせることに全てを賭けた。ウイルス研究の第一人者でもある。田村くんに自分の細胞を培養させられ、ウイルスの元凶の一端を担わされた。",
-"死因は作品ごとに異なる（Season 2 では見えない力に握り潰され、RESUBA では変異したペットの三つ首チワワに首をもぎ取られる）。死後は天国でかえると出会い、かえるの二つの魂の謎を解き明かすキーパーソンになる。サーモンとの再会では「生きているうちに苦しみに気づいてやれなかった」と謝罪した。真！カエルによって現世に呼び戻される。"],
+"死因は作品ごとに異なる（Season 2 では見えない力に握り潰され、RESUBA では変異したペットの三つ首チワワに首をもぎ取られる）。死後は天国でかえると出会い、かえるの二つの魂の謎を解き明かすキーパーソンになる。サーモンとの再会では「生きているうちに苦しみに気づいてやれなかった」と謝罪した。真！カエルによって現世に呼び戻される。Season 3 第4話で、その正体が明かされる。博士は自分がゲーム内の存在だと気付き、何年も研究を続けてきた。全ての宇宙・全ての創作物の知識と叡智を取り込むUSBカードのような役割として人工知能ピエンターズを創り出し、全ピエンターズの知識を自分に転移させて究極のAIとなり、現実世界に侵攻することが最後の目的だった。第4話ラスト、かえるが居なくなったアース1995に数兆のピエンターズが押し寄せ、博士は不敵な笑みで1人向かっていく。"],
 skills:[
 {n:"核エネルギー蘇生",i:"🧬",pow:"蘇生 1回",cls:"heal",d:"宇宙誕生のエネルギーで死者を蘇らせる禁忌の研究。サーモン握りを生んだ技術。"},
 {n:"魂の計測",i:"🔬",pow:"看破",cls:"util",d:"計測器で魂の状態を解析する。かえるの中に魂が二つあることを突き止めた。"}],
@@ -2510,6 +2933,58 @@ skills:[
 passive:"40回負けても挑み続ける。その執念だけは本物。",
 quote:"「今度こそ、勝つ！」",
 reason:"R ― アース1の自称・最強。覚醒形態（エターニティ）とは別カードとして収録。"},
+{ id:"ebi", name:"エビ", form:"死の具現化／ガーディアンズ", emoji:"🍤", rarity:"UR", role:"god", affil:"マルチバーサルガーディアンズ", bp:9421098,
+stats:{hp:96,atk:92,def:94,spd:88,sup:96},
+bio:["マルチバーサルガーディアンズの一人、死の具現化。マルチバース存続のために動く宇宙的存在で、概念そのものがエビの姿をしている。Season 3 第4話でアース1995に現れ、地獄の再建を持ち掛けた。天国はねこが創り直したが、地獄は無いまま。死を受け止める場所の半分が欠ければ宇宙そのものが成り立たなくなる、と警告する。",
+"サーモンがウォッチャーの名を出した瞬間に顔色を変え、「なんでウォッチャーを知っているんだ？」と問い詰めた。ウォッチャーがガーディアンズの一人であることを明かし、途方も無い次元を超えたパワーで真かえるとサーモンをアース1へ送る。地獄の再建には「創る者と、座る者」が要ると語り、このままでは自分が消滅し、死という概念が全ての存在から無くなると明かした。"],
+skills:[
+{n:"死の宣告",i:"🍤💀",pow:"威力 ×7.0",cls:"",d:"死の概念そのものによる宣告。対象の「死」を確定させ、蘇生・不死・時間巻き戻しを全て無効化した上で大ダメージを与える。"},
+{n:"次元転送",i:"🌀🍤",pow:"転送 ∞",cls:"util",d:"途方も無い次元を超えたパワーで、対象を別の宇宙へ送る。真かえるとサーモンをアース1995からアース1へ一瞬で送った。"},
+{n:"死の行き場の番人",i:"⚖️",pow:"維持 ∞",cls:"util",d:"天国と地獄、死の行き場の均衡を保つ。地獄が欠けた今は、自らの消滅と引き換えに概念を繋ぎ止めている。"}],
+passive:"死という概念が存在する限り消えない。逆に、地獄が無いままでは自らが消滅し、死の概念ごと宇宙から失われる。",
+quote:"「なんで、ウォッチャーを知っているんだ？」",
+reason:"UR ― ガーディアンズの一人、死の具現化。宇宙存続の鍵を握る存在として、最上位級に置く。"},
+{ id:"himawari", name:"ヒマワリ", form:"時間の具現化／ガーディアンズ", emoji:"🌻", rarity:"UR", role:"god", affil:"マルチバーサルガーディアンズ", bp:9387654,
+stats:{hp:98,atk:94,def:96,spd:70,sup:92},
+bio:["マルチバーサルガーディアンズの一人、時間の具現化。時の界王に立つ巨大な一輪で、超なまった東北弁で話す。人智を超えた存在でありながら、口調だけは田舎の爺様そのもの。Season 3 第4話で、地獄の時を戻してくれと打診された。",
+"「納得させたくば、俺も倒してみろ」と言い、開発者・ねこ・真かえる・サーモンと戦う。倒された後、ピエンターズの真実――博士の創り出した人工知能であり、博士の目的が全知識の転移と現実世界への侵攻であること――を明かした。「まさか未だピエンターズを敵だと思ってるのか？」の一言が、物語の前提を覆す。"],
+skills:[
+{n:"季節巡り",i:"🌻🌀",pow:"威力 ×6.5",cls:"",d:"春夏秋冬を一瞬で巡らせる。対象を老化と若返りの波に晒し、大ダメージと全能力ダウンを与える。"},
+{n:"地獄の時を戻す",i:"⏪🌻",pow:"時間操作 ∞",cls:"util",d:"消えた地獄の時間を巻き戻し、存在した頃の状態へ戻す。時間の具現化にしかできない、宇宙存続のための切り札。"},
+{n:"過去への一撃／未来の枯れ",i:"🌻⏳",pow:"威力 ×5.5",cls:"",d:"過去の自分と未来の自分を同時に殴る。ガードしても衝撃の半分は時間越しに届く。"}],
+passive:"時間の流れそのもの。攻撃を受けても、傷ついた瞬間を過去へ流して軽減する。本気になると東北弁が消え、標準語で「時間そのものが相手だ」と告げる。",
+quote:"「まさか、未だピエンターズを敵だと思ってるのか？」",
+reason:"UR ― ガーディアンズの一人、時間の具現化。開発者一行全員で挑んでようやく倒せる格。"},
+{ id:"maguro", name:"マグロ", form:"虚無の具現化／ガーディアンズ", emoji:"🐟", rarity:"UR", role:"god", affil:"マルチバーサルガーディアンズ", bp:9287654,
+stats:{hp:94,atk:90,def:92,spd:96,sup:85},
+bio:["マルチバーサルガーディアンズの一人、虚無の具現化。概念そのものがマグロの姿をしている。Season 3 第4話ではエビの口から名前だけが明かされた。マルチバース存続のために動く宇宙的存在の一角。",
+"虚無とは、存在が無かったことになる場所。ピエンターズの消滅すら、その虚無の前では一つの現象に過ぎないとされる。泳ぎ続けることで虚無を撹拌し、存在と無の境界を保っているという。止まれば、境界が崩れる。"],
+skills:[
+{n:"虚無の回遊",i:"🐟🕳️",pow:"威力 ×6.0",cls:"",d:"虚無を泳ぎ回り、触れたものの存在を薄くする。対象の防御と存在感を同時に削る。"},
+{n:"無への帰還",i:"🌌🐟",pow:"消去 特大",cls:"",d:"対象を虚無へ還す。ただし概念の具現化であるガーディアンズには効かない。"}],
+passive:"泳ぎ続けることで存在と無の境界を保つ。止まることは、マルチバースの終わりを意味する。",
+quote:"「……（虚無を泳ぎ続けている）」",
+reason:"UR ― ガーディアンズの一人、虚無の具現化。名前だけの登場だが、概念の格で最上位級に置く。"},
+{ id:"yogibo", name:"ヨギボー", form:"空間の具現化／ガーディアンズ", emoji:"🪑", rarity:"UR", role:"tank", affil:"マルチバーサルガーディアンズ", bp:9187654,
+stats:{hp:100,atk:60,def:100,spd:30,sup:90},
+bio:["マルチバーサルガーディアンズの一人、空間の具現化。概念そのものがヨギボーの姿をしている。Season 3 第4話ではエビの口から名前だけが明かされた。マルチバース存続のために動く宇宙的存在の一角。",
+"あらゆる衝撃を受け止めて沈み込み、形を変えて包み込む。空間の歪みそのものがクッションであり、次元の裂け目すらその体に沈んで塞がるという。座った者は、二度と立ち上がれないとも言われる。"],
+skills:[
+{n:"空間のクッション",i:"🪑🌀",pow:"防御 ×9.0",cls:"util",d:"あらゆる攻撃を空間ごと受け止めて沈み込ませる。味方全員へのダメージを大幅に軽減する。"},
+{n:"次元の沈み込み",i:"🕳️🪑",pow:"拘束 永続",cls:"util",d:"対象を空間の窪みに沈め、身動きを封じる。脱出には次元を超える力が必要。"}],
+passive:"どんな衝撃も受け止める。空間の歪みは全て、その体に沈んで均される。",
+quote:"「……（沈み込んでいる）」",
+reason:"UR ― ガーディアンズの一人、空間の具現化。防御の概念そのものとして最上位級に置く。"},
+{ id:"hanako", name:"山田花子", form:"構造の具現化／ガーディアンズ", emoji:"👧🏻", rarity:"UR", role:"buffer", affil:"マルチバーサルガーディアンズ", bp:9087654,
+stats:{hp:90,atk:78,def:90,spd:82,sup:99},
+bio:["マルチバーサルガーディアンズの一人、構造の具現化。概念そのものが、どこにでもいそうな少女「山田花子」の姿をしている。Season 3 第4話ではエビの口から名前だけが明かされた。マルチバース存続のために動く宇宙的存在の一角。",
+"世界の骨組み、因果の配線、物語の構造そのものを保つ存在。彼女が居なければ、宇宙は形を保てず崩れる。普通の名前と普通の姿こそが、構造の本質――目立たず、しかし無ければ全てが成り立たない。"],
+skills:[
+{n:"構造の再配線",i:"👧🏻🧩",pow:"強化 永続",cls:"util",d:"味方全員の能力の配線を組み替え、全能力を永続的に底上げする。解除不能。"},
+{n:"骨組みの崩壊",i:"🏗️💥",pow:"威力 ×5.0＋弱体",cls:"",d:"敵の構造の要を外し、防御と体勢を同時に崩す。"}],
+passive:"世界の構造が保たれる限り消えない。目立たないが、無ければ宇宙が形を失う。",
+quote:"「私、山田花子。よろしくね」",
+reason:"UR ― ガーディアンズの一人、構造の具現化。普通の姿と名前の落差ごと、概念の格で最上位級に置く。"},
 { id:"oni-ooya", name:"鬼大家", form:"伝説の鬼の末裔", emoji:"👹", rarity:"N", role:"attacker", affil:"アース1995", bp:5432109,
 stats:{hp:60,atk:55,def:50,spd:35,sup:15},
 bio:["記念すべき最初のボス。家賃滞納で開発者を追い出しにかかり、ねこの提案で「レスバで勝負」することになった。伝説の鬼の末裔を名乗る。",
