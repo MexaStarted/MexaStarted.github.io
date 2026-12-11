@@ -924,6 +924,26 @@ body[data-fx="max"] .rar::before{opacity:1}
 body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 0 9px rgba(255,32,32,1))}
 @media(prefers-reduced-motion:reduce){.rar,.rar::before,.rar::after{animation:none!important}}
 
+
+/* 固有パッシブ・状態効果表示 */
+.ab-status{position:absolute;left:50%;top:-17px;transform:translateX(-50%);z-index:5;max-width:92px;white-space:nowrap;overflow:hidden;font-size:11px;line-height:1.25;padding:1px 5px;border-radius:999px;background:rgba(5,6,16,.78);border:1px solid rgba(255,255,255,.28);text-shadow:0 1px 3px #000;pointer-events:none}
+.ab-status:empty{display:none}
+.ab-unit.boss .ab-status{top:-42px;font-size:12px;max-width:130px}
+.ab-card-status{min-height:13px;font-size:9px;line-height:1.3;white-space:nowrap;overflow:hidden}
+.ab-dmgnum.buff{font-size:15px;color:#7dffb0}
+.ab-dmgnum.debuff{font-size:15px;color:#ff9ecb}
+.sg-profile{border-color:rgba(255,217,77,.55)}
+.sg-profile .sg-note{margin:5px 0}
+
+/* 戦闘ダメージ表記を最前面・大きく */
+#ab-nums{position:absolute;inset:0;z-index:35;pointer-events:none;overflow:visible}
+#ab-projs{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:visible}
+.ab-dmgnum{font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.9),0 0 18px currentColor}
+.ab-dmgnum.normal{font-size:23px;color:#fff}
+.ab-dmgnum.crit{font-size:36px}
+.ab-dmgnum.skill{font-size:29px}
+.ab-dmgnum.heal{font-size:23px}
+.ab-dmgnum.allyhurt{font-size:21px}
 </style>
 </head>
 <body>
@@ -3966,7 +3986,7 @@ function cdxFX(r){var col=CDX_RC[r];var h='<div class="cdxfx">';
   else if(r==="R"){h+='<div class="topbar-fx" style="background:'+col+';box-shadow:0 0 8px '+col+'"></div>';}
   h+="</div>";return h;}
 let cdxFilter="ALL";
-function cdxFmt(n){return n.toLocaleString("ja-JP");}
+function cdxFmt(n){n=Math.abs(n);const u=[[1e15,"Qa"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]];for(const [v,x] of u){if(n>=v){const y=n/v;return (y>=100?String(Math.round(y)):y.toFixed(1).replace(/\.0$/,""))+x;}}return String(Math.round(n));}
 function renderCodex(){
   const list=CODEX.filter(c=>cdxFilter==="ALL"||c.rarity===cdxFilter)
     .slice().sort((a,b)=>CDX_ORDER[a.rarity]-CDX_ORDER[b.rarity]||b.bp-a.bp);
@@ -4588,9 +4608,8 @@ const AB = {ep:null,cfg:null,units:[],running:false,paused:false,speed:1,time:18
   formation:0,swapped:false,over:false,cutinUntil:0,dmgDealt:0,edenGauge:0,demo:false,fxThrottle:0};
 function abFmt(n){
   n=Math.abs(n);
-  if(n>=1e9)return (n/1e9).toFixed(2)+"B";
-  if(n>=1e6)return (n/1e6).toFixed(2)+"M";
-  if(n>=1e3)return (n/1e3).toFixed(1)+"K";
+  const u=[[1e15,"Qa"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]];
+  for(const [v,x] of u){if(n>=v){const y=n/v;return (y>=100?String(Math.round(y)):y.toFixed(1).replace(/\.0$/,""))+x;}}
   return String(Math.round(n));
 }
 function abPower(u){return Math.round((u.maxhp/1e6)*8200+(u.atk/1e6)*46000+u.def*90000+u.crit*60000);}
@@ -4768,12 +4787,12 @@ function abStep(dt){
 }
 function abNum(u,text,cls){
   const wrap=document.getElementById("ab-nums");
-  if(wrap.childElementCount>42)wrap.firstElementChild.remove();
+  if(wrap.childElementCount>48)wrap.firstElementChild.remove();
   const d=document.createElement("div");
   d.className="ab-dmgnum "+cls;d.textContent=text;
   d.style.left=(u.x+rnd(-3,3))+"%";d.style.top=(u.y-(u.boss?15:9))+"%";
   wrap.appendChild(d);
-  const dur=RM?520:980;
+  const dur=RM?620:1180;
   d.animate([
     {opacity:0,transform:"translate(-50%,-30%) scale(.72)"},
     {opacity:1,offset:.18,transform:"translate(-50%,-72%) scale(1.14)"},
@@ -5013,6 +5032,7 @@ window.initAutoBattle=initAutoBattle;window.AB=AB;window.AB_CONFIGS=AB_CONFIGS;
 const $s=s=>document.querySelector(s), $$s=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Math.floor(n).toLocaleString("ja-JP");
+const fmtPower=n=>{n=Math.abs(Number(n)||0);const u=[[1e15,"Qa"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]];for(const [v,x] of u){if(n>=v){const y=n/v;return (y>=100?String(Math.round(y)):y.toFixed(1).replace(/\.0$/,""))+x;}}return String(Math.round(n));};
 const RARITIES=["R","SR","SSR","UR","LR"];
 const RARITY_MUL={N:.7,R:1,SR:1.8,SSR:3.4,UR:7,LR:18};
 const GACHA_RATES={R:79.88,SR:17,SSR:3,UR:0.1,LR:0.02}; /* 合計100% */
@@ -5258,11 +5278,11 @@ function renderHome(){
   $s("#sg-home-body").innerHTML=
    '<div class="sg-player"><div class="sg-avatar">'+esc(charEmoji(lead))+'</div><div class="sg-grow">'
    +'<div class="nm">たろ <span class="sg-tag">Rank '+S.playerLv+'</span></div>'
-   +'<div class="lv">所持キャラ '+ownedChars().length+'体 ／ 装備 '+ownedEquips().length+'種 ／ 編成戦力 '+fmt(partyPower())+'</div>'
+   +'<div class="lv">所持キャラ '+ownedChars().length+'体 ／ 装備 '+ownedEquips().length+'種 ／ 編成戦力 '+fmtPower(partyPower())+'</div>'
    +'<div class="sg-exp"><i style="width:'+Math.min(100,S.exp/(S.playerLv*100)*100)+'%"></i></div></div>'
    +'<div>'+walletHTML()+'</div></div>'
    +'<div class="sg-hero"><div class="sg-face'+(((S.equipped[lead]||{}).weapon&&EQUIP[(S.equipped[lead]||{}).weapon]&&EQUIP[(S.equipped[lead]||{}).weapon].rarity==="LR")?" sg-lr-hero":"")+'">'+esc(charEmoji(lead))+'</div>'
-   +'<h2>'+esc(c?c.name:"開発者")+'</h2><p>'+esc(c?c.form:"")+'<br>Lv'+charLv(lead)+' ／ '+charRarity(lead)+' ／ 戦力 '+fmt(charPower(lead))+'</p>'
+   +'<h2>'+esc(c?c.name:"開発者")+'</h2><p>'+esc(c?c.form:"")+'<br>Lv'+charLv(lead)+' ／ '+charRarity(lead)+' ／ 戦力 '+fmtPower(charPower(lead))+'</p>'
    +'<button class="sg-bigbtn" id="sg-home-main">▶ メインへ</button></div>'
    +'<div class="sg-grid">'
    +'<button class="sg-tile" data-home-go="scr-sgstory"><span class="ic">📖</span><b>ストーリー</b><small>第1話〜第5話。会話劇はスキップ可能。</small></button>'
@@ -5270,7 +5290,7 @@ function renderHome(){
    +'<button class="sg-tile" data-home-go="scr-quest"><span class="ic">⛏️</span><b>強化素材集め</b><small>EASY〜EXTRA HARDで素材ドロップ。</small></button>'
    +'<button class="sg-tile" data-home-go="scr-formation"><span class="ic">👥</span><b>編成・装備</b><small>5体を選んで武器・防具を装備。</small></button>'
    +'</div>'
-   +'<div class="sg-card" style="margin-top:12px"><b>お知らせ</b><p class="sg-note">最新アップデート（12/12）：キャラ全開放！全56体が最初から使えます。さらに特殊LR武器「ちくわ」追加（味方を犠牲に攻撃力+1000%⇄HP10%復活を繰り返す）。この表示が見えていれば最新版です。畑は未開放（近日公開）。データはこの端末に自動保存されます。</p></div>';
+   +'<div class="sg-card" style="margin-top:12px"><b>お知らせ</b><p class="sg-note">最新アップデート（12/12）：全56キャラに固有パッシブ実装！スキル・必殺技にもバフ／デバフ／回復／状態異常／シールド／吸血／反射／蘇生などの追加効果が付きました。編成カードの長押し・強化・図鑑で詳細が見られます。戦力は4.1Bのような略称表示になりました。この表示が見えていれば最新版です。畑は未開放（近日公開）。データはこの端末に自動保存されます。</p></div>';
   $s("#sg-home-main").addEventListener("click",()=>goScreen("scr-main"));
   $$s("[data-home-go]").forEach(b=>b.addEventListener("click",()=>goScreen(b.dataset.homeGo)));
 }
@@ -5285,7 +5305,7 @@ function renderMain(){
    ["scr-gacha","🎰","ガチャ","キャラ・武器・防具。LRは武器とキャラのみ。",""],
    ["scr-free","🥊","フリー対戦","過去作の敵がズラっと。倒せば仲間になる。",""],
    ["scr-fx","✨","演出ギャラリー","全1150演出＋強度設定。",""]];
-  $s("#sg-main-body").innerHTML='<div class="sg-card"><div class="sg-row"><div class="sg-grow"><b>編成戦力 '+fmt(partyPower())+'</b>'
+  $s("#sg-main-body").innerHTML='<div class="sg-card"><div class="sg-row"><div class="sg-grow"><b>編成戦力 '+fmtPower(partyPower())+'</b>'
    +'<div class="sg-note">'+S.party.map(id=>esc(charEmoji(id))+" "+esc(charName(id))+" Lv"+charLv(id)).join(" ／ ")+'</div></div>'
    +'<button class="sg-btn" id="sg-main-formation">編成</button></div></div>'
    +'<div class="sg-grid">'+tiles.map(t=>'<button class="sg-tile '+t[4]+'" data-main-go="'+t[0]+'"><span class="ic">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small>'
@@ -5330,7 +5350,7 @@ const QUESTS=[
  {id:"xhard",name:"EXTRA HARD",label:"エクストラハード",scale:4.2,enemyMul:3.2,mats:12000,coins:30000,gems:80,exp:320,desc:"LR武器・高レベル強化が前提の最高難度。",enemies:["pien","pien95","pien95","darkcat","enma"],bossName:"ピエンターズ"}];
 let currentQuest=null;
 function renderQuest(){
-  $s("#sg-quest-body").innerHTML='<div class="sg-card"><b>現在の編成戦力 '+fmt(partyPower())+'</b><div class="sg-note">'
+  $s("#sg-quest-body").innerHTML='<div class="sg-card"><b>現在の編成戦力 '+fmtPower(partyPower())+'</b><div class="sg-note">'
    +S.party.map(id=>esc(charEmoji(id))+" "+esc(charName(id))+" Lv"+charLv(id)).join(" ／ ")
    +'</div><button class="sg-btn" id="sg-quest-formation" style="margin-top:9px">👥 編成を変更</button></div>'
    +'<div class="sg-diff">'+QUESTS.map((q,i)=>'<button data-quest="'+i+'"><b>'+q.name+'</b> <span class="sg-tag">'+q.label+'</span>'
@@ -5479,7 +5499,7 @@ function renderEnhance(){
     const sub=isChar?(charDef(id)?charDef(id).form:""):(SLOTS.find(s=>s.id===EQUIP[id].slot).name+(EQUIP[id].ability?"／"+EQUIP[id].ability.desc:""));
     detail='<div class="sg-card rar rar-'+rarity+'"><div class="sg-row"><div style="font-size:52px">'+esc(icon)+'</div><div class="sg-grow">'
      +'<b class="r-'+rarity+'">'+rarity+'</b> <b>'+esc(name)+'</b><div class="sg-note">'+esc(sub)+'</div>'
-     +'<b>Lv'+fmt(lv)+' / 10000</b>'+(isChar?' <span class="sg-note">戦力 '+fmt(charPower(id))+'</span>':"")+'</div></div>'
+     +'<b>Lv'+fmt(lv)+' / 10000</b>'+(isChar?' <span class="sg-note">戦力 '+fmtPower(charPower(id))+'</span>':"")+'</div></div>'
      +(lv>=10000?'<p class="sg-note">最大レベル到達！</p>'
        :'<p class="sg-note">次のLv必要：🔩'+fmt(mc)+'（所持 '+fmt(S.mats)+'）／ 🪙'+fmt(cc)+'（所持 '+fmt(S.coins)+'）<br>1レベルで全ステータス+1%。必要素材は素材集め約'+Math.max(1,Math.round(mc/45000*10)/10)+'時間分で、レベルが上がるほど増えます。</p>'
        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="sg-btn primary" id="sg-enh1">＋1 Lv</button>'
@@ -5501,7 +5521,7 @@ function renderEnhance(){
       const rarity=isChar?charRarity(id):EQUIP[id].rarity;
       const name=isChar?charName(id):EQUIP[id].name, icon=isChar?charEmoji(id):EQUIP[id].icon;
       const lv=isChar?charLv(id):equipLv(id);
-      const sub=isChar?("戦力 "+fmt(charPower(id))+(awakeLv(id)?" ／ 🌟覚醒"+awakeLv(id):"")):SLOTS.find(s=>s.id===EQUIP[id].slot).name;
+      const sub=isChar?("戦力 "+fmtPower(charPower(id))+(awakeLv(id)?" ／ 🌟覚醒"+awakeLv(id):"")):SLOTS.find(s=>s.id===EQUIP[id].slot).name;
       return '<button class="sg-item rar rar-'+rarity+(id===enhanceSel?" sel":"")+'" data-enh-sel="'+id+'"><span class="ic">'+esc(icon)+'</span>'
        +'<span class="sg-grow"><b class="r-'+rarity+'">'+rarity+'</b> <b>'+esc(name)+'</b> <span class="sg-tag">Lv'+fmt(lv)+'</span><small>'+esc(sub)+'</small></span></button>';
     }).join("");
@@ -5565,7 +5585,7 @@ function bulkEquipOptimal(){
   });
   sanitizeEquipped();saveGame();
   try{sfx.win();}catch(e){}
-  toast("一括装備完了！ "+count+"点を装備／編成戦力 "+fmt(before)+" → "+fmt(partyPower()));
+  toast("一括装備完了！ "+count+"点を装備／編成戦力 "+fmtPower(before)+" → "+fmtPower(partyPower()));
   renderFormation();
 }
 function bulkUnequip(){
@@ -5573,7 +5593,7 @@ function bulkUnequip(){
   let count=0;
   party.forEach(cid=>{count+=Object.keys(S.equipped[cid]||{}).length;S.equipped[cid]={};});
   saveGame();try{sfx.select();}catch(e){}
-  toast(count?("一括外し完了！ "+count+"点を外しました／編成戦力 "+fmt(partyPower())):"装備しているものがありません");
+  toast(count?("一括外し完了！ "+count+"点を外しました／編成戦力 "+fmtPower(partyPower())):"装備しているものがありません");
   renderFormation();
 }
 function confirmBulkUnequip(){
@@ -5591,7 +5611,7 @@ function renderFormation(){
     const r=charRarity(id);
     return '<button class="sg-slot rar rar-'+r+(i===formationSlot?" sel":"")+'" data-slot="'+i+'"><span class="pos">'+(i<2?"前衛":"後衛")+(i+1)+'</span>'
      +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
-     +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(awakeLv(id)?' 🌟'+awakeLv(id):"")+'<br>戦力 '+fmt(charPower(id))+'</div>'+(((S.equipped[id]||{}).weapon&&EQUIP[(S.equipped[id]||{}).weapon]&&EQUIP[(S.equipped[id]||{}).weapon].rarity==="LR")?'<span class="sg-lr-badge">⚡LR武器</span>':"")+'</button>';
+     +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(awakeLv(id)?' 🌟'+awakeLv(id):"")+'<br>戦力 '+fmtPower(charPower(id))+'</div>'+(((S.equipped[id]||{}).weapon&&EQUIP[(S.equipped[id]||{}).weapon]&&EQUIP[(S.equipped[id]||{}).weapon].rarity==="LR")?'<span class="sg-lr-badge">⚡LR武器</span>':"")+'</button>';
   }).join("");
   const cards=ownedChars().sort((a,b)=>RARITIES.indexOf(charRarity(b))-RARITIES.indexOf(charRarity(a))||charPower(b)-charPower(a))
    .map(id=>{
@@ -5609,7 +5629,7 @@ function renderFormation(){
   $s("#sg-formation-body").innerHTML=
    '<div class="sg-card"><b>出陣メンバー（5体）</b> <span class="sg-note">枠をタップしてから、下のカードをタップすると入れ替わります。</span>'
    +'<div class="sg-party" style="margin-top:10px">'+slots+'</div>'
-   +'<div class="sg-note">編成戦力 <b style="color:#fff">'+fmt(partyPower())+'</b> ／ 選択中：'+(formationSlot+1)+'枠目（'+esc(charName(S.party[formationSlot]))+'）</div>'
+   +'<div class="sg-note">編成戦力 <b style="color:#fff">'+fmtPower(partyPower())+'</b> ／ 選択中：'+(formationSlot+1)+'枠目（'+esc(charName(S.party[formationSlot]))+'）</div>'
    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px">'
    +'<button class="sg-btn primary" id="sg-bulk-equip">⚔️ 一括装備（最適）</button>'
    +'<button class="sg-btn" id="sg-bulk-unequip">🧹 一括外し</button></div>'
@@ -5751,7 +5771,7 @@ initAutoBattle=function(ep,demo){
   document.getElementById("ab-field").classList.remove("sg-battling");
   applyPartyToBattle(isQuest);
   const note=document.getElementById("ab-prep-note");
-  if(note)note.textContent=AB.cfg.note+" 編成戦力 "+fmt(partyPower())+"。";
+  if(note)note.textContent=AB.cfg.note+" 編成戦力 "+fmtPower(partyPower())+"。";
 };
 window.initAutoBattle=initAutoBattle;
 
@@ -5974,7 +5994,7 @@ function renderFree(){
      return '<button class="sg-item rar rar-'+r+'" data-free="'+c.id+'"><span class="ic">'+esc(c.emoji)+'</span>'
       +'<span class="sg-grow"><b class="r-'+r+'">'+r+'</b> <b>'+esc(c.name)+'</b> '
       +(owned?'<span class="sg-tag" style="color:#7dffb0">獲得済み Lv'+charLv(c.id)+'</span>':'<span class="sg-tag" style="color:#ffb3c2">未獲得</span>')
-      +'<small>'+esc(c.form)+'<br>難易度 '+'★'.repeat(t.stars)+'☆'.repeat(10-t.stars)+' ／ 戦力目安 '+fmt(c.bp)+'</small></span>'
+      +'<small>'+esc(c.form)+'<br>難易度 '+'★'.repeat(t.stars)+'☆'.repeat(10-t.stars)+' ／ 戦力目安 '+fmtPower(c.bp)+'</small></span>'
       +'<span class="sg-btn '+(owned?"":"pink")+'" style="pointer-events:none">対戦</span></button>';
    }).join("");
   $$s("[data-free]").forEach(b=>b.addEventListener("click",()=>startFree(b.dataset.free)));
@@ -6040,5 +6060,664 @@ window.SG={get save(){return S;},EQUIP,SLOTS,CODEX,ownedChars,equipStats,chikuwa
   scan();
 })();
 </script>
+<script>
+"use strict";
+/* ============================================================
+固有パッシブ＋技効果拡張（全56キャラ）
+バフ/デバフ/回復/継続回復/状態異常/シールド/吸血/反射/
+無敵・回避/ゲージ増減/蘇生/追撃/反撃などを実戦闘に実装。
+会話劇原稿・決着モード（負け/癒し/封印）・ちくわは不変。
+============================================================ */
+(function(){
+const PASSIVES={
+"the-dev":["作者の理","statusResist",70],
+"pien":["終わりの圧","enemyAtkDown",12],
+"frog-true":["最後の砦","partyShieldRegen",5],
+"dev-gx":["永遠の成長","growth",2],
+"cat-eden":["玉座の癒し","regenParty",3.2],
+"tamura-eternity":["核の遺伝子","execute",22],
+"michael":["天界の守護","partyDef",12],
+"watcher":["弱点看破","enemyDefDown",14],
+"ufo-king":["心の通訳","partyCrit",10],
+"salmon":["不沈の握り","partyShieldStart",18],
+"infinity":["可能性は尽きない","gauge",55],
+"aphrodite":["地球の微笑み","regenParty",2.2],
+"kusobaka":["緋焔の執念","lowHpAtk",38],
+"reviewer":["星0の宣告","debuffBoost",35],
+"doctor":["全知識の演算","critGauge",14],
+"dev-earth1":["最強の寂しさ","allyDeath",16],
+"cat-earth1":["家族想い","healBoost",32],
+"frog-earth1":["臆病な盾","damageCut",16],
+"tamura-earth1":["特訓の成果","critChain",30],
+"ebi":["死の具現化","execute",28],
+"himawari":["時の眷属","enemySpdDown",16],
+"maguro":["虚無の疾走","openingSpd",24],
+"yogibo":["座り心地の守り","shieldRegen",6],
+"hanako":["構造看破","enemyDefDown",16],
+"cat-hell":["瘴気の統率","lifesteal",14],
+"oni-ooya":["家賃の執念","counter",28],
+"kotori-earth1":["空からの応援","partySpd",12],
+"takeshi":["家族の絆","allyDeath",13],
+"tamura-bunshin1":["分身の連携","critChain",24],
+"pan-ya":["焼きたての香り","regenParty",1.5],
+"yubin-ya":["必ず届ける","gauge",42],
+"tengai-kotori":["光の羽ばたき","regenSelf",3],
+"seibutsu-tamashii":["静かな祈り","cleanse",6],
+"jigoku-kooni":["真面目な仕事","openingDef",18],
+"kiroku-yosei":["記録の羽ペン","partyCrit",7],
+"shugyo-minarai":["心頭滅却","statusResist",48],
+"hien-deshi":["師匠の背中","lowHpAtk",30],
+"star4-reviewer":["公正な評価","debuffBoost",28],
+"ufo-crew":["円盤の連携","partyAtk",8],
+"tengai-monban":["門前の不動","shieldStart",24],
+"jigoku-gokusotsu":["鎖の番人","counter",24],
+"toki-minarai":["一秒の猶予","firstGuard",1],
+"kukan-annai":["近道の扉","partySpd",14],
+"shi-annai":["灯火の導き","enemyAtkDown",10],
+"enma":["厳格な裁き","execute",24],
+"hyogikai-shoki":["削除リスト","enemyDefDown",15],
+"tengai-seraphim":["聖なる歌声","healBoost",28],
+"jigoku-kerberos":["三頭の警戒","counter",32],
+"kanosei-tabibito":["分岐の直感","openingDodge",16],
+"kiroku-shugosha":["記録の防壁","partyShieldStart",15],
+"pien-king":["王の宣告","enemySpdDown",18],
+"tengai-shitennagami":["天界総軍","partyAtk",13],
+"jigoku-fuku":["瘴気の秩序","lifesteal",12],
+"multiverse-choritsusha":["世界の調律","cleanse",5],
+"dev-shin":["星5の宇宙","critChain",38],
+"archive":["全記録の保管","statusResist",62]
+};
+const P_DESC={
+statusResist:v=>"状態異常を受ける確率と持続時間が"+v+"%軽減される。",
+enemyAtkDown:v=>"戦闘開始時、敵全員の攻撃力-"+v+"%（12秒）。",
+partyShieldRegen:v=>"5秒ごとに味方全員へ最大HP"+v+"%のシールドを付与する。",
+growth:v=>"2秒ごとに攻撃力+"+v+"%ずつ成長する（最大+40%）。",
+regenParty:v=>"味方全員が毎秒最大HPの"+v+"%を回復する。",
+execute:v=>"HP35%以下の敵へのダメージ+"+v+"%。",
+partyDef:v=>"戦闘開始時、味方全員の防御力+"+v+"%（12秒）。",
+enemyDefDown:v=>"戦闘開始時、敵全員の防御力-"+v+"%（12秒）。",
+partyCrit:v=>"戦闘開始時、味方全員の会心率+"+v+"%（12秒）。",
+partyShieldStart:v=>"戦闘開始時、味方全員に最大HP"+v+"%のシールドを付与する。",
+gauge:v=>"必殺ゲージの溜まる速度+"+v+"%。",
+lowHpAtk:v=>"自身のHP50%以下で攻撃力+"+v+"%。",
+debuffBoost:v=>"自身が与える状態異常の成功率と持続時間+"+v+"%。",
+critGauge:v=>"会心発生時、必殺ゲージ+"+v+"。",
+allyDeath:v=>"味方が倒れるたび攻撃力+"+v+"%（最大3回まで累積）。ちくわの犠牲では発動しない。",
+healBoost:v=>"自身の回復効果+"+v+"%。",
+damageCut:v=>"受けるダメージ-"+v+"%。",
+critChain:v=>"会心発生時、"+v+"%の確率で追撃する。",
+enemySpdDown:v=>"戦闘開始時、敵全員の速度-"+v+"%（12秒）。",
+openingSpd:v=>"戦闘開始時、自身の速度+"+v+"%（12秒）。",
+shieldRegen:v=>"5秒ごとに自身へ最大HP"+v+"%のシールドを付与する。",
+lifesteal:v=>"与えたダメージの"+v+"%を自身のHPとして吸収する。",
+counter:v=>"被弾時、"+v+"%の確率で攻撃者へ反撃する。",
+partySpd:v=>"戦闘開始時、味方全員の速度+"+v+"%（12秒）。",
+regenSelf:v=>"自身が毎秒最大HPの"+v+"%を回復する。",
+cleanse:v=>v+"秒ごとに味方全員のデバフ・状態異常を1つ解除する。",
+openingDef:v=>"戦闘開始時、自身の防御力+"+v+"%（12秒）。",
+openingDodge:v=>"戦闘開始時、自身の回避率+"+v+"%（12秒）。",
+shieldStart:v=>"戦闘開始時、自身に最大HP"+v+"%のシールドを付与する。",
+firstGuard:()=>"戦闘中1回だけ、致死ダメージをHP1で耐える（ちくわの犠牲は対象外）。",
+partyAtk:v=>"戦闘開始時、味方全員の攻撃力+"+v+"%（12秒）。"
+};
+function passiveOf(id){const p=PASSIVES[id];if(!p)return null;return{name:p[0],type:p[1],value:p[2],desc:P_DESC[p[1]](p[2])};}
+
+/* ---------- 技効果：役割別プールからキャラごとに組み合わせ ---------- */
+const FX={
+atkUp:{k:"buff",stat:"atk",icon:"⚔️⬆",label:"攻撃アップ"},
+defUp:{k:"buff",stat:"def",icon:"🛡️⬆",label:"防御アップ"},
+spdUp:{k:"buff",stat:"spd",icon:"💨⬆",label:"速度アップ"},
+critUp:{k:"buff",stat:"crit",icon:"⭐⬆",label:"会心アップ"},
+dodgeUp:{k:"buff",stat:"dodge",icon:"🌪️⬆",label:"回避アップ"},
+atkDown:{k:"buff",stat:"atk",icon:"⚔️⬇",label:"攻撃ダウン",neg:true},
+defDown:{k:"buff",stat:"def",icon:"🛡️⬇",label:"防御ダウン",neg:true},
+spdDown:{k:"buff",stat:"spd",icon:"💨⬇",label:"速度ダウン",neg:true},
+blind:{k:"status",status:"blind",icon:"🌑",label:"暗闇（命中低下）"},
+burn:{k:"status",status:"burn",icon:"🔥",label:"炎上（継続ダメージ）"},
+poison:{k:"status",status:"poison",icon:"☠️",label:"毒（継続ダメージ）"},
+freeze:{k:"status",status:"freeze",icon:"❄️",label:"凍結（行動停止）"},
+paralyze:{k:"status",status:"paralyze",icon:"⚡",label:"麻痺（行動低下）"},
+hot:{k:"hot",icon:"💚",label:"継続回復"},
+heal:{k:"heal",icon:"💖",label:"追加回復"},
+shield:{k:"shield",icon:"🔷",label:"シールド"},
+cleanse:{k:"cleanse",icon:"✨",label:"デバフ解除"},
+gaugeUp:{k:"gauge",icon:"🔥⬆",label:"必殺ゲージ増加"},
+gaugeDown:{k:"gauge",icon:"🔥⬇",label:"必殺ゲージ減少",neg:true},
+lifesteal:{k:"lifesteal",icon:"🩸",label:"吸血"},
+reflect:{k:"reflect",icon:"🪞",label:"ダメージ反射"},
+invuln:{k:"invuln",icon:"👑",label:"無敵"},
+revive:{k:"revive",icon:"🕊️",label:"蘇生"}
+};
+const SKILL_POOL={
+attacker:["burn","defDown","critUp","lifesteal","atkUp","poison"],
+tank:["shield","defUp","atkDown","reflect","cleanse","heal"],
+healer:["hot","cleanse","defUp","shield","gaugeUp","heal"],
+buffer:["atkUp","spdUp","critUp","gaugeUp","spdDown","dodgeUp"],
+debuffer:["atkDown","defDown","blind","poison","gaugeDown","spdDown"],
+god:["atkUp","defDown","shield","hot","freeze","gaugeUp"],
+threat:["poison","atkDown","blind","lifesteal","gaugeDown","burn"]
+};
+const ULT_POOL={
+attacker:["atkUp","burn","critUp","lifesteal","defDown","invuln"],
+tank:["shield","reflect","defUp","revive","atkDown","invuln"],
+healer:["revive","hot","cleanse","shield","gaugeUp","defUp"],
+buffer:["atkUp","critUp","spdUp","gaugeUp","freeze","dodgeUp"],
+debuffer:["defDown","blind","poison","gaugeDown","freeze","atkDown"],
+god:["revive","freeze","shield","atkUp","hot","invuln"],
+threat:["burn","poison","gaugeDown","blind","lifesteal","freeze"]
+};
+function hashId(id){let h=0;for(let i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return h;}
+function fxFor(c,ult){
+const pool=(ult?ULT_POOL:SKILL_POOL)[c.role]||SKILL_POOL.attacker;
+const h=hashId(c.id)+(ult?7:0);
+const keys=[pool[h%pool.length],pool[(h+2)%pool.length]];
+if(ult)keys.push(pool[(h+4)%pool.length]);
+return [...new Set(keys)].map(key=>{
+const base=FX[key],neg=!!base.neg;
+const target=neg||["burn","poison","freeze","paralyze","blind"].includes(key)?"enemies":
+(["lifesteal","reflect","invuln"].includes(key)?"self":"party");
+return Object.assign({key,target,
+value:ult?.20:.12,dur:ult?7:5,chance:ult?.8:.62},base);
+});
+}
+function fxDesc(list){
+return list.map(f=>{
+const who=f.target==="enemies"?"敵全員":f.target==="self"?"自身":"味方全員";
+if(f.k==="buff")return who+"の"+f.label+"（"+Math.round(f.value*100)+"%・"+f.dur+"秒）";
+if(f.k==="status")return "敵全員に"+Math.round(f.chance*100)+"%で"+f.label+"（"+f.dur+"秒）";
+if(f.k==="hot")return who+"に"+f.label+"（"+f.dur+"秒）";
+if(f.k==="heal")return who+"を"+f.label;
+if(f.k==="shield")return who+"に"+f.label+"付与";
+if(f.k==="cleanse")return who+"の"+f.label;
+if(f.k==="gauge")return who+"の"+f.label;
+if(f.k==="lifesteal")return "与ダメージの一部を吸収して回復";
+if(f.k==="reflect")return who+"に"+f.label+"（"+f.dur+"秒）";
+if(f.k==="invuln")return who+"が"+f.dur+"秒間"+f.label;
+if(f.k==="revive")return "倒れた味方1体をHP18%で"+f.label+"（ちくわの犠牲は対象外）";
+return f.label;
+}).join("＋");
+}
+const PROFILE={};
+CODEX.forEach(c=>{
+const skillFx=fxFor(c,false),ultFx=fxFor(c,true);
+PROFILE[c.id]={passive:passiveOf(c.id),skillFx,ultFx,
+skillDesc:fxDesc(skillFx),ultDesc:fxDesc(ultFx)};
+if(c.passive&&c.passive.indexOf("固有パッシブ")<0){
+const p=PROFILE[c.id].passive;
+c.passive="固有パッシブ「"+p.name+"」："+p.desc+"<br><span style=\"opacity:.82\">設定："+c.passive+"</span>";
+}
+if(c.skills&&c.skills[0]&&c.skills[0].d.indexOf("追加効果：")<0)
+c.skills[0].d+=" 追加効果："+PROFILE[c.id].skillDesc+"。";
+if(c.skills&&c.skills[1]&&c.skills[1].d.indexOf("追加効果：")<0)
+c.skills[1].d+=" 追加効果："+PROFILE[c.id].ultDesc+"。";
+if(c.skills&&c.skills.length<2){
+const ultNames={infinity:"全可能性の収束","tamura-earth1":"対・開発者スーツ"};
+c.skills.push({n:ultNames[c.id]||"必殺技",i:"✨",pow:"必殺",cls:"",d:"必殺技。追加効果："+PROFILE[c.id].ultDesc+"。"});
+}
+});
+function profileHTML(id){
+const c=CODEX.find(x=>x.id===id),pr=PROFILE[id];if(!c||!pr)return"";
+return '<div class="sg-card sg-profile"><b>🌟 固有パッシブ「'+pr.passive.name+'」</b>'
++'<p class="sg-note">'+pr.passive.desc+'</p>'
++'<p class="sg-note"><b>スキル「'+(c.skills[0]?c.skills[0].n:'スキル')+'」</b>：'+pr.skillDesc+'</p>'
++'<p class="sg-note"><b>必殺技「'+(c.skills[1]?c.skills[1].n:'必殺技')+'」</b>：'+pr.ultDesc+'</p></div>';
+}
+
+/* ---------- 編成・強化画面へ詳細表示 ---------- */
+let injectTimer=null;
+function injectProfile(){
+const form=document.getElementById("sg-formation-body");
+if(form&&form.children.length&&window.SG&&SG.save&&SG.save.party){
+const sel=form.querySelector(".sg-slot.sel");
+const idx=sel?Array.from(form.querySelectorAll(".sg-slot")).indexOf(sel):0;
+const id=SG.save.party[Math.max(0,idx)];
+let box=form.querySelector(".sg-profile");
+if(id&&(!box||box.dataset.char!==id)){
+if(box)box.remove();
+const tmp=document.createElement("div");tmp.innerHTML=profileHTML(id);
+box=tmp.firstElementChild;box.dataset.char=id;
+const cards=form.querySelector(".sg-list");
+if(cards)form.insertBefore(box,cards);else form.appendChild(box);
+}
+}
+const enh=document.getElementById("sg-enhance-body");
+if(enh&&enh.children.length){
+const sel=enh.querySelector("[data-enh-sel].sel");
+const id=sel?sel.dataset.enhSel:null;
+let box=enh.querySelector(".sg-profile");
+if(id&&PROFILE[id]&&(!box||box.dataset.char!==id)){
+if(box)box.remove();
+const tmp=document.createElement("div");tmp.innerHTML=profileHTML(id);
+box=tmp.firstElementChild;box.dataset.char=id;
+const detail=enh.querySelector(".sg-card");
+if(detail&&detail.nextSibling)enh.insertBefore(box,detail.nextSibling);else enh.appendChild(box);
+}else if((!id||!PROFILE[id])&&box)box.remove();
+}
+}
+new MutationObserver(()=>{clearTimeout(injectTimer);injectTimer=setTimeout(injectProfile,40);})
+.observe(document.body,{childList:true,subtree:true});
+
+/* ---------- 戦闘ユニットへの割り当て ---------- */
+const AB_TO_CODEX={dev:"dev-earth1",cat:"cat-earth1",frog:"frog-earth1",tamura:"tamura-earth1",
+tamura2:"tamura-bunshin1",bird:"kotori-earth1",reviewer:"reviewer",gx:"dev-gx",watcher:"watcher",
+pien:"pien",pien95:"pien",neko:"cat-eden",kusobaka:"kusobaka",takeshi:"takeshi",kaeru:"frog-true",
+salmon:"salmon",michael:"michael",aphro:"aphrodite",ebi:"ebi",himawari:"himawari",yogibo:"yogibo",
+hanako:"hanako",maguro:"maguro",darkcat:"cat-hell",enma:"enma",oniooya:"oni-ooya",hakase:"doctor",
+ufo:"ufo-king",eternity:"tamura-eternity",infinity:"infinity","the-dev-ab":"the-dev"};
+function unitCodexId(u){
+if(u.sgCharId&&PROFILE[u.sgCharId])return u.sgCharId;
+if(u.id&&u.id.indexOf("x-")===0&&PROFILE[u.id.slice(2)])return u.id.slice(2);
+return AB_TO_CODEX[u.id]||"dev-earth1";
+}
+function initUnit(u){
+u.sgCodexId=unitCodexId(u);
+u.sgProfile=PROFILE[u.sgCodexId];
+if(!AB.running||!u.sgFx){
+u.sgFx=[];u.sgPassiveState={timer:0,cleanseT:0,shieldT:0,growth:0,allyDeath:0,guardUsed:false,reviveUsed:false,chainCd:0,counterCd:0};
+u.sgOpened=false;
+}
+}
+const _renderUnits=abRenderUnits;
+abRenderUnits=function(){
+_renderUnits();
+AB.units.forEach(u=>{
+initUnit(u);
+if(u.el&&!u.el.querySelector(".ab-status")){
+const st=document.createElement("div");st.className="ab-status";st.setAttribute("aria-hidden","true");
+u.el.appendChild(st);u.statusEl=st;
+}
+if(u.cardEl&&!u.cardEl.querySelector(".ab-card-status")){
+const st=document.createElement("div");st.className="ab-card-status";
+u.cardEl.appendChild(st);u.cardStatusEl=st;
+}
+});
+updateStatusIcons();
+};
+function fxOf(u,kind,stat){return (u.sgFx||[]).filter(f=>f.k===kind&&(!stat||f.stat===stat));}
+function statMul(u,stat){
+let m=1;
+fxOf(u,"buff",stat).forEach(f=>{m*=1+(f.neg?-f.value:f.value);});
+const p=u.sgProfile&&u.sgProfile.passive;
+if(p){
+if(p.type==="lowHpAtk"&&stat==="atk"&&u.hp<u.maxhp*.5)m*=1+p.value/100;
+if(p.type==="growth"&&stat==="atk")m*=1+Math.min(.4,(u.sgPassiveState.growth||0)/100);
+if(p.type==="allyDeath"&&stat==="atk")m*=1+(u.sgPassiveState.allyDeath||0)*p.value/100;
+}
+return Math.max(.25,Math.min(2.2,m));
+}
+function statusIcons(u){
+const icons=[];
+(u.sgFx||[]).forEach(f=>{if(!icons.includes(f.icon))icons.push(f.icon);});
+if(u.shield>0&&!icons.includes("🔷"))icons.push("🔷");
+if(u.sgProfile&&AB.running&&!icons.includes("🌟"))icons.push("🌟");
+return icons.slice(0,6).join("");
+}
+function updateStatusIcons(){
+AB.units.forEach(u=>{
+const t=u.alive?statusIcons(u):"";
+if(u.statusEl&&u.statusEl.textContent!==t)u.statusEl.textContent=t;
+if(u.cardStatusEl&&u.cardStatusEl.textContent!==t)u.cardStatusEl.textContent=t;
+});
+}
+const _updateBars=abUpdateBars;
+abUpdateBars=function(){_updateBars();updateStatusIcons();};
+
+function addFx(src,dst,fx){
+if(!dst.alive)return false;
+let dur=fx.dur||6,chance=fx.chance==null?1:fx.chance;
+const enemyScale=src.side==="enemy"?.55:1;
+if(enemyScale<1){dur*=enemyScale;chance*=.75;}
+const sp=src.sgProfile&&src.sgProfile.passive,dp=dst.sgProfile&&dst.sgProfile.passive;
+if(fx.k==="status"&&sp&&sp.type==="debuffBoost"){chance*=1+sp.value/100;dur*=1+sp.value/100;}
+if((fx.k==="status"||fx.neg)&&dp&&dp.type==="statusResist"){
+chance*=1-dp.value/100;dur*=1-dp.value/100;
+}
+if(dst.boss&&(fx.k==="status"||fx.neg)){chance*=.55;dur*=.55;}
+if(Math.random()>chance)return false;
+const key=fx.key||fx.k+(fx.stat||fx.status||"");
+dst.sgFx=dst.sgFx.filter(f=>f.key!==key);
+dst.sgFx.push(Object.assign({},fx,{key,left:dur,src,value:(fx.value||0)*enemyScale}));
+abNum(dst,fx.icon+" "+fx.label,fx.neg||fx.k==="status"?"debuff":"buff");
+return true;
+}
+function cleanseUnit(u,all){
+const before=u.sgFx.length;
+if(all)u.sgFx=u.sgFx.filter(f=>!(f.neg||f.k==="status"));
+else{
+const i=u.sgFx.findIndex(f=>f.neg||f.k==="status");
+if(i>=0)u.sgFx.splice(i,1);
+}
+if(u.sgFx.length<before)abNum(u,"✨ 解除","buff");
+}
+function reviveUnit(src,ult){
+const dead=AB.units.filter(u=>u.side===src.side&&!u.alive&&!u.sgChikuwaDown)
+.sort((a,b)=>b.maxhp-a.maxhp)[0];
+if(!dead)return false;
+dead.alive=true;dead.hp=dead.maxhp*(ult?.18:.14);dead.sgFx=[];
+abNum(dead,"🕊️ 蘇生","heal");abLog(src.name+" が "+dead.name+" を蘇生した！");
+return true;
+}
+function applyFxList(src,list,ult){
+if(!src.alive||AB.over)return;
+const mates=abAlive(src.side),foes=abAlive(src.side==="ally"?"enemy":"ally");
+const labels=[];
+list.forEach(fx=>{
+const targets=fx.target==="enemies"?foes:fx.target==="self"?[src]:mates;
+let hit=false;
+if(fx.k==="buff"||fx.k==="status"||fx.k==="hot"||fx.k==="reflect"||fx.k==="invuln"){
+targets.forEach(t=>{if(addFx(src,t,fx))hit=true;});
+}else if(fx.k==="heal"){
+targets.forEach(t=>{abHeal(src,t,ult?1.05:.55);hit=true;});
+}else if(fx.k==="shield"){
+targets.forEach(t=>{t.shield=Math.min(t.maxhp*.38,t.shield+t.maxhp*(ult?.15:.08));abNum(t,"🔷 シールド","buff");hit=true;});
+}else if(fx.k==="cleanse"){
+targets.forEach(t=>{cleanseUnit(t,ult);hit=true;});
+}else if(fx.k==="gauge"){
+targets.forEach(t=>{
+t.ultGauge=Math.max(0,Math.min(100,t.ultGauge+(fx.neg?-(ult?28:16):(ult?24:14))));
+abNum(t,fx.icon,fx.neg?"debuff":"buff");hit=true;
+});
+}else if(fx.k==="lifesteal"){
+addFx(src,src,Object.assign({},fx,{value:ult?.22:.13}));hit=true;
+}else if(fx.k==="revive"){
+hit=reviveUnit(src,ult);
+if(!hit)mates.forEach(t=>abHeal(src,t,.8));
+}
+if(hit)labels.push(fx.icon+fx.label);
+});
+if(labels.length)abLog(src.name+"："+labels.join("／"));
+abUpdateBars();
+}
+
+/* ---------- パッシブ開幕 ---------- */
+function openPassives(){
+AB.units.forEach(u=>{
+initUnit(u);
+if(!u.alive||u.sgOpened)return;
+u.sgOpened=true;
+const p=u.sgProfile.passive,mates=abAlive(u.side),foes=abAlive(u.side==="ally"?"enemy":"ally");
+const buff=(targets,stat,v,neg,label,icon)=>targets.forEach(t=>addFx(u,t,
+{key:"passive-"+p.type+"-"+stat,k:"buff",stat,value:v/100*(u.side==="enemy"?.55:1),dur:12,neg:!!neg,label,icon}));
+if(p.type==="partyAtk")buff(mates,"atk",p.value,false,"攻撃アップ","⚔️⬆");
+else if(p.type==="partyDef")buff(mates,"def",p.value,false,"防御アップ","🛡️⬆");
+else if(p.type==="partySpd")buff(mates,"spd",p.value,false,"速度アップ","💨⬆");
+else if(p.type==="partyCrit")buff(mates,"crit",p.value,false,"会心アップ","⭐⬆");
+else if(p.type==="enemyAtkDown")buff(foes,"atk",p.value,true,"攻撃ダウン","⚔️⬇");
+else if(p.type==="enemyDefDown")buff(foes,"def",p.value,true,"防御ダウン","🛡️⬇");
+else if(p.type==="enemySpdDown")buff(foes,"spd",p.value,true,"速度ダウン","💨⬇");
+else if(p.type==="openingSpd")buff([u],"spd",p.value,false,"速度アップ","💨⬆");
+else if(p.type==="openingDef")buff([u],"def",p.value,false,"防御アップ","🛡️⬆");
+else if(p.type==="openingDodge")buff([u],"dodge",p.value,false,"回避アップ","🌪️⬆");
+else if(p.type==="shieldStart")u.shield=Math.max(u.shield,u.maxhp*p.value/100);
+else if(p.type==="partyShieldStart")mates.forEach(t=>t.shield=Math.max(t.shield,t.maxhp*p.value/100));
+abNum(u,"🌟 "+p.name,"buff");
+});
+abLog("全キャラ固有パッシブ発動！");
+abUpdateBars();
+}
+const _abStart=abStart;
+abStart=function(){
+if(AB.running)return;
+AB.units.forEach(initUnit);
+_abStart();
+setTimeout(()=>{if(AB.running&&!AB.over)openPassives();},RM?560:1320);
+};
+const challenge=document.getElementById("ab-btn-challenge");
+if(challenge){challenge.removeEventListener("click",_abStart);challenge.addEventListener("click",abStart);}
+
+/* ---------- ダメージ・回復への効果反映 ---------- */
+let nested=0;
+const _abDamage=abDamage;
+abDamage=function(src,dst,mult,opts){
+opts=opts||{};
+if(!src||!dst||!dst.alive)return 0;
+initUnit(src);initUnit(dst);
+if(fxOf(dst,"invuln").length&&!opts.dot){abNum(dst,"👑 無敵","immune");return 0;}
+if(fxOf(src,"status").some(f=>f.status==="blind")&&!opts.dot&&Math.random()<.32){
+abNum(dst,"🌑 ミス","dodge");return 0;
+}
+const wasAlive=dst.alive,beforeHp=dst.hp;
+const save={atk:src.atk,crit:src.crit,def:dst.def,dodge:dst.dodge};
+let m=mult;
+const sp=src.sgProfile.passive,dp=dst.sgProfile.passive;
+if(sp.type==="execute"&&dst.hp<dst.maxhp*.35)m*=1+sp.value/100*(src.side==="enemy"?.55:1);
+src.atk*=statMul(src,"atk");
+src.crit=Math.max(0,Math.min(.95,src.crit+(statMul(src,"crit")-1)*.55));
+dst.def=Math.max(0,Math.min(.82,dst.def+(statMul(dst,"def")-1)*.55));
+dst.dodge=Math.max(0,Math.min(.82,dst.dodge+(statMul(dst,"dodge")-1)*.5));
+let r=0;
+try{r=_abDamage(src,dst,m,opts);}finally{
+src.atk=save.atk;src.crit=save.crit;dst.def=save.def;dst.dodge=save.dodge;
+}
+const dealt=Math.max(0,beforeHp-dst.hp);
+if(r>0&&dealt>0){
+const critShown=dst.el&&false; /* 会心判定は元処理内。追撃は確率で別途判定 */
+if(sp.type==="lifesteal"&&src.alive){
+const amt=dealt*sp.value/100*(src.side==="enemy"?.5:1);src.hp=Math.min(src.maxhp,src.hp+amt);
+abNum(src,"🩸 +"+abFmt(amt),"heal");
+}
+fxOf(src,"lifesteal").forEach(f=>{
+if(src.alive){const amt=dealt*f.value;src.hp=Math.min(src.maxhp,src.hp+amt);abNum(src,"🩸 +"+abFmt(amt),"heal");}
+});
+if(nested<2){
+nested++;
+try{
+const reflect=fxOf(dst,"reflect")[0];
+if(reflect&&src.alive&&dst.alive&&!opts.dot)
+abDamage(dst,src,.16,{skill:true,noDodge:true,reflect:true});
+if(dp.type==="counter"&&src.alive&&dst.alive&&!opts.dot&&!opts.counter&&
+AB.elapsed>=(dst.sgPassiveState.counterCd||0)&&Math.random()<dp.value/100*(dst.side==="enemy"?.6:1)){
+dst.sgPassiveState.counterCd=AB.elapsed+2.5;
+abNum(dst,"↩️ 反撃","buff");
+abDamage(dst,src,.42,{skill:true,counter:true});
+}
+if(sp.type==="critChain"&&src.alive&&dst.alive&&!opts.chain&&
+AB.elapsed>=(src.sgPassiveState.chainCd||0)&&Math.random()<sp.value/100*(src.side==="enemy"?.6:1)){
+src.sgPassiveState.chainCd=AB.elapsed+2;
+abNum(src,"🌟 追撃","buff");
+abDamage(src,dst,.45,{skill:true,chain:true});
+}
+if(sp.type==="critGauge"&&Math.random()<src.crit)
+src.ultGauge=Math.min(100,src.ultGauge+sp.value);
+}finally{nested--;}
+}
+}
+if(wasAlive&&!dst.alive){
+/* 致死耐え（ちくわ犠牲は直接HP0化のためここを通らない） */
+if(dp.type==="firstGuard"&&!dst.sgPassiveState.guardUsed&&!dst.sgChikuwaDown){
+dst.sgPassiveState.guardUsed=true;dst.alive=true;dst.hp=1;
+abNum(dst,"🌟 一秒の猶予","buff");abLog(dst.name+" はパッシブでHP1で耐えた！");
+}else{
+AB.units.filter(u=>u.side===dst.side&&u.alive&&u!==dst).forEach(u=>{
+const p=u.sgProfile&&u.sgProfile.passive;
+if(p&&p.type==="allyDeath"&&u.sgPassiveState.allyDeath<3){
+u.sgPassiveState.allyDeath++;
+abNum(u,"🌟 "+p.name+" 攻撃アップ","buff");
+}
+});
+}
+}
+abUpdateBars();
+return r;
+};
+const _abHeal=abHeal;
+abHeal=function(src,dst,mult){
+initUnit(src);
+const p=src.sgProfile.passive;
+const m=mult*(p.type==="healBoost"?1+p.value/100:1);
+return _abHeal(src,dst,m);
+};
+
+/* ---------- スキル・必殺技へ追加効果 ---------- */
+const _abSkill=abSkill;
+abSkill=function(u,f){
+initUnit(u);
+_abSkill(u,f);
+if(u.alive)applyFxList(u,u.sgProfile.skillFx,false);
+};
+const _abUlt=abUlt;
+abUlt=function(u,f){
+initUnit(u);
+_abUlt(u,f);
+setTimeout(()=>{if(u.alive&&!AB.over)applyFxList(u,u.sgProfile.ultFx,true);},RM?400:940);
+};
+
+/* ---------- 時間経過：継続効果・パッシブ周期 ---------- */
+function tickEffects(dt){
+AB.units.forEach(u=>{
+initUnit(u);
+if(!u.alive){u.sgFx=[];return;}
+const st=u.sgPassiveState,p=u.sgProfile.passive;
+st.timer+=dt;st.cleanseT+=dt;st.shieldT+=dt;
+if(p.type==="gauge")u.ultGauge=Math.min(100,u.ultGauge+dt*4.6*p.value/100);
+if(p.type==="growth"&&st.timer>=2){st.timer=0;st.growth=Math.min(40,(st.growth||0)+p.value);}
+const regenScale=(u.side==="enemy"?.5:1)*.45;
+if(p.type==="regenSelf")u.hp=Math.min(u.maxhp,u.hp+u.maxhp*p.value/100*dt*regenScale);
+if(p.type==="regenParty")abAlive(u.side).forEach(t=>t.hp=Math.min(t.maxhp,t.hp+t.maxhp*p.value/100*dt*regenScale));
+if(p.type==="cleanse"&&st.cleanseT>=p.value){
+st.cleanseT=0;abAlive(u.side).forEach(t=>cleanseUnit(t,false));
+}
+if((p.type==="shieldRegen"||p.type==="partyShieldRegen")&&st.shieldT>=5){
+st.shieldT=0;
+const targets=p.type==="partyShieldRegen"?abAlive(u.side):[u];
+targets.forEach(t=>t.shield=Math.min(t.maxhp*.38,t.shield+t.maxhp*p.value/100*.55));
+}
+const keep=[];
+u.sgFx.forEach(fx=>{
+fx.left-=dt;
+if(fx.k==="hot")u.hp=Math.min(u.maxhp,u.hp+u.maxhp*.005*dt+(fx.src?fx.src.atk*.018*dt:0));
+if(fx.k==="status"&&(fx.status==="burn"||fx.status==="poison")&&fx.src&&fx.src.alive){
+/* 継続ダメージは1秒ごとにまとめて表示（DOM負荷対策） */
+fx.acc=(fx.acc||0)+dt;
+if(fx.acc>=1){
+const tick=fx.acc;fx.acc=0;
+abDamage(fx.src,u,.075*tick,{skill:true,noDodge:true,dot:true});
+}
+}
+if(fx.left>0&&u.alive)keep.push(fx);
+});
+if(u.alive)u.sgFx=keep;
+});
+}
+const _abStep=abStep;
+abStep=function(dt){
+/* 速度バフ/デバフ・凍結・麻痺を移動と行動間隔へ反映 */
+const saved=AB.units.map(u=>{
+initUnit(u);
+const frozen=fxOf(u,"status").some(f=>f.status==="freeze");
+const para=fxOf(u,"status").some(f=>f.status==="paralyze");
+const old={spd:u.spd,cd:u.cd,skillCd:u.skillCd};
+u.spd*=statMul(u,"spd")*(frozen?0:para?.45:1);
+if(frozen){u.cd+=dt;u.skillCd+=dt;}
+else if(para){u.cd+=dt*.55;u.skillCd+=dt*.55;}
+return old;
+});
+try{_abStep(dt);}finally{
+AB.units.forEach((u,i)=>{u.spd=saved[i].spd;});
+}
+if(AB.running&&!AB.over)tickEffects(dt);
+abUpdateBars();
+};
+
+window.SG_PASSIVES={PASSIVES,PROFILE,passiveOf,profileHTML,openPassives,applyFxList,tickEffects,unitCodexId};
+injectProfile();
+})();
+</script>
+
+<script>
+"use strict";
+/* 編成カード長押し詳細ダイアログ＋戦力略称表示補助 */
+(function(){
+function fmtPower(n){
+  n=Math.abs(Number(n)||0);
+  const units=[[1e15,"Qa"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]];
+  for(const [v,s] of units){
+    if(n>=v){
+      const x=n/v;
+      return (x>=100?String(Math.round(x)):x.toFixed(1).replace(/\.0$/,""))+s;
+    }
+  }
+  return String(Math.round(n));
+}
+window.fmtPower=fmtPower;
+function esc(s){return String(s).replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openCharDialog(id){
+  const c=CODEX.find(x=>x.id===id),pr=window.SG_PASSIVES&&SG_PASSIVES.PROFILE[id];
+  if(!c||!pr||!window.SG)return;
+  const save=SG.save,lv=(save.chars[id]&&save.chars[id].lv)||1;
+  const awake=(save.chars[id]&&save.chars[id].awake)||0;
+  const rarity=SG.GACHA_RARITY[id]||c.rarity;
+  const eq=save.equipped[id]||{};
+  const eqHtml=SG.SLOTS.map(slot=>{
+    const eid=eq[slot.id],e=eid?SG.EQUIP[eid]:null;
+    return '<div class="sg-note">'+slot.icon+' '+slot.name+'：'+(e?esc(e.icon+" "+e.name)+"（"+e.rarity+" Lv"+SG.equipLv(eid)+"）":"なし")+'</div>';
+  }).join("");
+  const statRows=[["hp","HP","#5dca8a"],["atk","ATK","#ff6b6b"],["def","DEF","#5d9eff"],["spd","SPD","#FFD700"],["sup","SUP","#c8a0ff"]]
+    .map(([k,lab,col])=>'<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="width:38px;font-weight:900;color:'+col+'">'+lab+'</span>'
+      +'<div style="flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden"><i style="display:block;height:100%;width:'+Math.min(100,c.stats[k])+'%;background:'+col+'"></i></div>'
+      +'<b style="width:34px;text-align:right">'+(c.stats[k]>=100?"∞":c.stats[k])+'</b></div>').join("");
+  const dlg=document.getElementById("sg-dialog"),modal=document.getElementById("sg-modal");
+  if(!dlg||!modal)return;
+  dlg.innerHTML='<div style="text-align:center"><div style="font-size:64px;line-height:1.1">'+esc(c.emoji)+'</div>'
+    +'<h3 style="margin:4px 0">'+esc(c.name)+'</h3>'
+    +'<p class="sg-note">'+esc(c.form)+'<br><b class="r-'+rarity+'">'+rarity+'</b> ／ Lv'+lv+(awake?' ／ 🌟覚醒'+awake:"")+' ／ 戦力 <b style="color:#ffe97a">'+fmtPower(SG.charPower(id))+'</b></p></div>'
+    +'<div style="margin:10px 0"><b>ステータス</b>'+statRows+'</div>'
+    +'<div class="sg-card" style="margin:10px 0"><b>🌟 固有パッシブ「'+esc(pr.passive.name)+'」</b><p class="sg-note">'+esc(pr.passive.desc)+'</p></div>'
+    +'<div class="sg-card" style="margin:10px 0"><b>スキル「'+esc(c.skills[0]?c.skills[0].n:"スキル")+'」</b><p class="sg-note">'+esc(pr.skillDesc)+'</p>'
+    +'<b>必殺技「'+esc(c.skills[1]?c.skills[1].n:"必殺技")+'」</b><p class="sg-note">'+esc(pr.ultDesc)+'</p></div>'
+    +'<div style="margin:10px 0"><b>装備</b>'+eqHtml+'</div>'
+    +'<div class="actions"><button class="sg-btn primary" id="sg-char-dialog-close">閉じる</button></div>';
+  modal.classList.add("on");
+  const close=document.getElementById("sg-char-dialog-close");
+  if(close)close.addEventListener("click",()=>modal.classList.remove("on"));
+}
+window.openCharDialog=openCharDialog;
+
+let suppressUntil=0;
+document.addEventListener("click",e=>{
+  if(Date.now()<suppressUntil&&e.target.closest(".sg-mini,.sg-slot")){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  }
+},true);
+function bindLongPress(el,id){
+  if(!el||el.dataset.longPressBound)return;
+  el.dataset.longPressBound="1";
+  let timer=null,startX=0,startY=0;
+  const clear=()=>{if(timer){clearTimeout(timer);timer=null;}};
+  el.addEventListener("pointerdown",e=>{
+    startX=e.clientX;startY=e.clientY;clear();
+    timer=setTimeout(()=>{
+      timer=null;suppressUntil=Date.now()+800;
+      try{if(navigator.vibrate)navigator.vibrate(18);}catch(err){}
+      openCharDialog(id);
+    },450);
+  });
+  el.addEventListener("pointermove",e=>{
+    if(Math.hypot(e.clientX-startX,e.clientY-startY)>12)clear();
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev,clear));
+  el.addEventListener("contextmenu",e=>{e.preventDefault();});
+}
+function bindCards(){
+  const form=document.getElementById("sg-formation-body");
+  if(!form||!window.SG||!SG.save)return;
+  form.querySelectorAll(".sg-mini[data-card]").forEach(el=>bindLongPress(el,el.dataset.card));
+  form.querySelectorAll(".sg-slot").forEach((el,i)=>{
+    const id=SG.save.party[i];if(id)bindLongPress(el,id);
+  });
+  if(form.children.length&&!form.querySelector(".sg-longpress-hint")){
+    const hint=document.createElement("p");
+    hint.className="sg-note sg-longpress-hint";
+    hint.textContent="カードを長押しすると、ステータス・技・固有パッシブ・装備の詳細が見られます。";
+    form.insertBefore(hint,form.firstChild);
+  }
+}
+let t=null;
+new MutationObserver(()=>{clearTimeout(t);t=setTimeout(bindCards,40);})
+  .observe(document.body,{childList:true,subtree:true});
+bindCards();
+})();
+</script>
+
 </body>
 </html>
