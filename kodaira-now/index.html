@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こだいらNOW｜小平市のニュース・新店・イベント・求人を毎朝お届け</title>
+<meta name="description" content="東京都小平市専用の地域ニュース。イオン小平の新店オープン、クリスマスマルシェなどのイベント、市政、グルメ、小平市内のアルバイト・正社員求人を毎朝まとめてお届けします。無料・登録不要。">
+<link rel="canonical" href="https://mexastarted.github.io/kodaira-now/">
+<meta property="og:title" content="こだいらNOW｜小平市の今が3分で分かる">
+<meta property="og:description" content="小平市の新店・イベント・市政・グルメ・仕事を毎朝まとめる地域新聞。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/kodaira-now/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1a18;--paper:#faf7f0;--card:#fffdf8;--red:#b3271e;--navy:#16324f;--gold:#b98a2f;--muted:#6f6a5e;--line:#e3dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Kaku Gothic New",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+.topbar{background:var(--navy);color:#fff;font-size:12px;padding:7px 16px;text-align:center;letter-spacing:.04em}
+header{text-align:center;padding:34px 16px 18px;border-bottom:4px double var(--ink)}
+.kicker{font-size:12px;letter-spacing:.35em;color:var(--red);font-weight:700}
+h1{font-family:"Shippori Mincho",serif;font-size:clamp(44px,9vw,76px);font-weight:800;letter-spacing:.04em;line-height:1.1}
+h1 .now{color:var(--red)}
+.tagline{margin-top:8px;font-size:15px;color:#3d3a33}
+.dateline{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.dateline span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px}
+nav.tabs{position:sticky;top:0;z-index:10;background:rgba(250,247,240,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 4px;scrollbar-width:none}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--ink);background:transparent;border-radius:999px;padding:8px 18px;font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;min-height:40px}
+nav.tabs button.active{background:var(--ink);color:#fff}
+.lead{margin:26px 0 8px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--red);padding:26px;border-radius:6px}
+.label{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.12em;color:#fff;background:var(--red);padding:2px 10px;border-radius:3px}
+.label.navy{background:var(--navy)}.label.gold{background:var(--gold)}.label.green{background:#2e6b46}
+.lead h2{font-family:"Shippori Mincho",serif;font-size:clamp(24px,5vw,38px);line-height:1.35;margin:12px 0 10px}
+.lead p{color:#3d3a33;max-width:46em}
+.meta{font-size:12.5px;color:var(--muted);margin-top:12px}
+h2.sec{font-family:"Shippori Mincho",serif;font-size:22px;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline}
+h2.sec small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-family:"Shippori Mincho",serif;font-size:18.5px;line-height:1.45}
+.card p{font-size:14px;color:#45423a;flex:1}
+.card .meta{margin-top:0}
+.src{font-size:12.5px;font-weight:700;color:var(--navy);text-decoration:none}
+.src:hover{text-decoration:underline}
+.job{border-left:5px solid #2e6b46}
+.pay{font-weight:900;color:#2e6b46;font-size:15px}
+.note{background:#f1ead9;border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:13.5px;margin-top:16px}
+.circ{margin-top:44px;background:var(--navy);color:#fff;border-radius:8px;padding:26px}
+.circ h2{font-family:"Shippori Mincho",serif;font-size:21px;margin-bottom:14px}
+.circ ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.circ a{display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:13px 15px;text-decoration:none;font-size:14px}
+.circ a:hover{background:rgba(255,255,255,.16)}
+footer{margin-top:40px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+.hidden{display:none!important}
+@media(max-width:560px){.lead{padding:20px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">小平市の今を、毎朝まとめてお届けします｜無料・登録不要</div>
+<header>
+  <div class="kicker">KODAIRA CITY DAILY</div>
+  <h1>こだいら<span class="now">NOW</span></h1>
+  <p class="tagline">新店・イベント・市政・グルメ・仕事。小平市の今日が3分で分かる地域新聞です。</p>
+  <div class="dateline">
+    <!-- EDITION-DATE-START --><span>2026年12月11日（金）朝刊</span><!-- EDITION-DATE-END -->
+    <span>毎朝7時台に更新</span><span>小平市専用</span>
+  </div>
+</header>
+<div class="wrap">
+<nav class="tabs" aria-label="カテゴリ">
+  <button class="active" data-cat="all">総合</button>
+  <button data-cat="open">オープン</button>
+  <button data-cat="event">イベント</button>
+  <button data-cat="city">市政</button>
+  <button data-cat="gourmet">グルメ</button>
+  <button data-cat="job">仕事</button>
+</nav>
+
+<!-- EDITION-START -->
+<article class="lead" data-cat="open gourmet">
+  <span class="label">今日のトップ</span>
+  <h2>イオン小平にケンタッキー、12月29日オープン</h2>
+  <p>イオン小平（小川東町2-12-1）1階に「ケンタッキーフライドチキン イオン小平店」が2026年12月29日にオープン予定です。営業時間は10:00〜21:00の予定。クリスマス直後の開店で、年末年始の買い物ついでに立ち寄れる新しい選択肢が増えます。</p>
+  <p class="meta">オープン／グルメ ・ 小川東町 ・ 八坂駅から徒歩約6分</p>
+  <a class="src" href="https://www.aeon-cre-solutions.jp/sc/kodaira/shops/1f-003/" rel="noopener">イオン小平 公式ショップ情報を見る →</a>
+</article>
+
+<h2 class="sec">今日の見出し <small>2026年12月11日 朝刊</small></h2>
+<div class="grid">
+  <article class="card" data-cat="open gourmet">
+    <span><span class="label">オープン</span></span>
+    <h3>フードスタイル小平店が11月27日にオープン</h3>
+    <p>イオン小平1階の食品フロアが新しくなりました。ミスタードーナツも同日にオープンしています。</p>
+    <p class="meta">小川東町 ・ イオン小平1階</p>
+  </article>
+  <article class="card" data-cat="open gourmet">
+    <span><span class="label">オープン</span></span>
+    <h3>イオン小平にドムドムハンバーガー、12月5日オープン</h3>
+    <p>懐かしのドムドムハンバーガーがイオン小平1階に登場。ケンタッキー開店と合わせて、1階のグルメが一気に充実します。</p>
+    <p class="meta">小川東町 ・ イオン小平1階</p>
+  </article>
+  <article class="card" data-cat="event">
+    <span><span class="label gold">イベント</span></span>
+    <h3>小平中央公園で12月19日にクリスマスマルシェ2026</h3>
+    <p>12月19日（土）10:00〜15:00、小平中央公園で開催。小平産の冬野菜やブルーベリー商品、ハンドメイド雑貨、ワークショップ、キッチンカーが並び、コダレンジャーショーも予定されています。</p>
+    <p class="meta">12月19日（土）10:00〜15:00 ・ 小平中央公園</p>
+    <a class="src" href="https://kodaira.goguynet.jp/2026/11/20/christmas-marche/" rel="noopener">イベント詳細を見る →</a>
+  </article>
+  <article class="card" data-cat="event">
+    <span><span class="label gold">イベント</span></span>
+    <h3>ガスミュージアムで「みんデパ」クリスマスマルシェ開催</h3>
+    <p>大島町のガスミュージアムでもクリスマスマルシェが開かれます。中央公園と合わせて、12月の小平はマルシェ日和です。</p>
+    <p class="meta">大島町 ・ ガスミュージアム</p>
+  </article>
+  <article class="card" data-cat="city">
+    <span><span class="label navy">市政</span></span>
+    <h3>中央エリア複合施設整備、入札が再び不調</h3>
+    <p>小平市中央エリアの複合施設整備をめぐり、入札が再び不調となりました。今後の進め方に注目が集まります。</p>
+    <p class="meta">市政 ・ 中央エリア</p>
+  </article>
+  <article class="card" data-cat="city">
+    <span><span class="label navy">市政</span></span>
+    <h3>学校体育館の冷暖房使用料など説明会、12月11日・13日</h3>
+    <p>学校体育館の冷暖房使用料などに関する説明会が12月11日と13日に開かれます。利用団体・保護者の方は日程の確認を。</p>
+    <p class="meta">12月11日・13日 ・ 市政</p>
+  </article>
+  <article class="card" data-cat="gourmet open">
+    <span><span class="label green">グルメ</span></span>
+    <h3>イオン小平1階にミスタードーナツがオープン</h3>
+    <p>11月27日にオープンしたミスタードーナツ。フードスタイル、ドムドム、ケンタッキーと並び、イオン小平の1階は小平の新しい「食の玄関口」になっています。</p>
+    <p class="meta">小川東町 ・ イオン小平1階</p>
+  </article>
+</div>
+
+<h2 class="sec">小平市内の仕事 <small>アルバイト・正社員のみ／派遣・力仕事系は除く</small></h2>
+<div class="grid">
+  <article class="card job" data-cat="job">
+    <span><span class="label green">アルバイト</span></span>
+    <h3>ケンタッキーフライドチキン イオン小平店 店舗スタッフ</h3>
+    <p>12月下旬オープンの新店スタッフ募集。週2日・1日3時間から相談できるシフト制です。</p>
+    <p class="pay">時給1,300円</p>
+    <p class="meta">小川東町2-12-1 ・ イオン小平内</p>
+    <a class="src" href="https://www.froma.com/viewjob/992ee4de075cbd82/" rel="noopener">求人詳細を見る →</a>
+  </article>
+  <article class="card job" data-cat="job">
+    <span><span class="label green">正社員</span></span>
+    <h3>はなの舞 小平駐屯地店 正社員・店長候補</h3>
+    <p>ホール業務からスタートし、店舗運営を目指す正社員募集。勤務地は小平市喜平町です。</p>
+    <p class="pay">月給270,000円〜490,000円</p>
+    <p class="meta">喜平町2-3-1 ・ チムニー株式会社</p>
+    <a class="src" href="https://townwork.net/viewjob/jobid_d2afaae9874d6cdb/" rel="noopener">求人詳細を見る →</a>
+  </article>
+</div>
+<div class="note">仕事タブの掲載ルール：小平市内のアルバイト・正社員求人のみを載せています。派遣系と力仕事系、同じ会社・店舗の重複求人は除いています。応募前に勤務地・雇用形態・給与をリンク先で必ずご確認ください。</div>
+<!-- EDITION-END -->
+
+<nav class="circ" aria-label="おすすめサイト">
+  <h2>こちらのサイトもオススメ</h2>
+  <ul>
+    <li><a href="../spiritual-uranai/">星と月のスピリチュアル占い — 今日の運勢・星座・タロットが無料</a></li>
+    <li><a href="../yoruno-hitokoto/">夜のひとこと交換 — 知らない誰かへの言葉を受け取る</a></li>
+    <li><a href="../links/">リンク集 — note記事とサイトの入口まとめ</a></li>
+    <li><a href="https://mexastarted.github.io/">サイト集ハブ — 全サイト一覧</a></li>
+  </ul>
+</nav>
+
+<footer>
+  <p>こだいらNOWは小平市の公開情報を毎朝まとめる地域ニュースサイトです。掲載内容は各公式発表・公開情報に基づきますが、営業時間・日程・求人条件は変更される場合があります。最新情報はリンク先の公式案内でご確認ください。</p>
+  <p style="margin-top:8px">運営：こだいらNOW編集部 ／ 毎朝7時台更新 ／ 無料・登録不要</p>
+</footer>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('nav.tabs button');
+  var items=document.querySelectorAll('[data-cat]');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      var cat=b.getAttribute('data-cat');
+      items.forEach(function(el){
+        var cats=(el.getAttribute('data-cat')||'').split(' ');
+        el.classList.toggle('hidden',cat!=='all'&&cats.indexOf(cat)<0);
+      });
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+})();
+</script>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='kodaira-now';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body>
+</html>
