@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<!-- build: 2026-12-12 bulk-equip + rarity-frame-boost -->
+<!-- build: 2026-12-12 char-gacha-30 + awakening -->
 <link rel="icon" href="data:," />
 <title>レスバ Season 3 ― 第1話〜第5話「地獄のねこ」</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -5041,6 +5041,76 @@ function charDef(id){return CODEX.find(c=>c.id===id);}
 function charRarity(id){return GACHA_RARITY[id]||(charDef(id)?charDef(id).rarity:"R");}
 function charName(id){const c=charDef(id);return c?c.name:id;}
 function charEmoji(id){const c=charDef(id);return c?c.emoji:"❓";}
+/* ---------- キャラガチャ追加30体（R10/SR8/SSR6/UR4/LR2） ---------- */
+const EXTRA_CHARS=[
+ /* R 10体 */
+ ["kotori-earth1","ことり","アース1の応援鳥","🐦","R","buffer","アース1","応援のさえずり","空からの祝福","アース1の夕空を飛ぶ小鳥。開発者たちの戦いをいつも空から見守り、さえずりで背中を押す。"],
+ ["takeshi","タケシ","家族の絆を信じる者","👧","R","buffer","アース1995","兄への声援","家族の絆","仲間を信じる気持ちが力になる。絶望の中でも声を上げ続けた、家族の絆の象徴。"],
+ ["tamura-bunshin1","特訓分身・壱","田村くんの特訓分身","🦸","R","attacker","アース1","分身パンチ","分身ラッシュ","田村くんが特訓の末に生み出した分身の一体。本体譲りの熱血と、ちょっとしたズレが持ち味。"],
+ ["pan-ya","パン屋さん","アース1の住人","🍞","R","healer","アース1","焼きたてパン","みんなの朝ごはん","アース1の商店街でパンを焼く住人。戦いの後の一口が、どんな回復魔法より効くこともある。"],
+ ["yubin-ya","郵便屋さん","アース1の住人","📮","R","buffer","アース1","手紙の配達","届け、想いよ","アース1を駆け回る郵便屋さん。届かなかった手紙も、いつか必ず届けると信じている。"],
+ ["tengai-kotori","天界の小鳥","天国を飛ぶ小鳥","🕊️","R","healer","天界","天国のさえずり","光の羽ばたき","天国の光の中を飛ぶ小鳥。その羽ばたきは、死者の魂をそっと慰める。"],
+ ["seibutsu-tamashii","成仏した魂","安らぎを得た魂","👻","R","buffer","死者の国","静かな祈り","成仏の光","長い旅の末に安らぎを得た魂。残された者たちへ、静かな祈りを送り続ける。"],
+ ["jigoku-kooni","地獄の小鬼","地獄の下っ端","👺","R","attacker","地獄","小鬼の棍棒","地獄の洗礼","再建された地獄で働く小鬼。怖い顔の割に、仕事は真面目で几帳面。"],
+ ["kiroku-yosei","記録係の妖精","マルチバースの記録係","🧚","R","buffer","マルチバース","記録の羽ペン","全記録の朗読","世界中の出来事を記録する妖精。ウォッチャーの記録を、こっそり手伝っているらしい。"],
+ ["shugyo-minarai","修行僧の見習い","アース1の修行者","🧘","R","tank","アース1","不動の構え","心頭滅却","アース1の山寺で修行する見習い僧。心を空にして、どんな攻撃も受け止める。"],
+ /* SR 8体 */
+ ["hien-deshi","緋焔の弟子","緋焔の剣士の弟子","🔥","SR","attacker","死者の国","緋焔斬・習","緋焔・継承剣","クソバカの剣を継ぐ弟子。師匠の背中を追い、死者の国で炎の剣を磨き続ける。"],
+ ["star4-reviewer","☆4レビュアー","あと一歩の評価者","⭐","SR","debuffer","アース1995","星の評価・改","☆5への昇華","星1レビュアーのライバル。厳しいが公正で、良いものには素直に星を付ける。"],
+ ["ufo-crew","UFO乗組員","円盤のクルー","🛸","SR","buffer","アース1995","円盤ビーム","大艦隊の援護","UFOきんぐの円盤に乗る乗組員。侵略よりも、地球のご飯に興味がある。"],
+ ["tengai-monban","天界の門番","天国の門を守る者","🪽","SR","tank","天界","門前の盾","天国の門・閉門","天国の門を守る門番。玉座のねこの静寂を、誰にも乱させない。"],
+ ["jigoku-gokusotsu","地獄の獄卒","地獄の番人","⛓️","SR","tank","地獄","獄卒の鎖","地獄の牢獄","再建された地獄の番人。封印されたねこの統率のもと、秩序を守る。"],
+ ["toki-minarai","時間の見習い","時間の眷属","⏳","SR","buffer","マルチバース","時の砂時計","一秒の巻き戻し","ヒマワリの眷属である時間の見習い。まだ一秒しか戻せないが、その一秒が命を救うこともある。"],
+ ["kukan-annai","空間の案内人","空間の眷属","🚪","SR","buffer","マルチバース","近道の扉","空間転移の扉","ヨギボーの眷属である空間の案内人。どんな場所へも、最短の扉を開く。"],
+ ["shi-annai","死の案内人","死の眷属","🕯️","SR","debuffer","マルチバース","灯火の導き","終わりへの案内","エビの眷属である死の案内人。死者を恐れさせるのではなく、静かに導く存在。"],
+ /* SSR 6体 */
+ ["enma","閻魔大王","死者を裁く者","👹","SSR","tank","地獄","裁きの一撃","地獄の審判","地獄で死者を裁く閻魔大王。その裁きは厳格だが、決して私情を挟まない。"],
+ ["hyogikai-shoki","評議会の書記","評議会の記録官","📜","SSR","debuffer","評議会","削除リスト","評議会の決定","ピエンターズの評議会で記録を付ける書記。消える世界の名前を、最後まで書き残す。"],
+ ["tengai-seraphim","天界のセラフィム","六翼の天使","😇","SSR","healer","天界","聖なる歌声","天界の大合唱","六枚の翼を持つ高位天使。ミカエルのもとで天界の秩序と癒しを担う。"],
+ ["jigoku-kerberos","地獄の三頭犬","地獄の門の番犬","🐕‍🦺","SSR","attacker","地獄","三頭の咆哮","地獄の門・開放","地獄の門を守る三頭の番犬。三つの頭は、それぞれ過去・現在・未来を見ているという。"],
+ ["kanosei-tabibito","可能性の旅人","分岐を渡る者","🧭","SSR","buffer","マルチバース","分岐の羅針盤","全可能性の地図","無数の可能性の分岐を旅する者。インフィニティの気配を追い続けている。"],
+ ["kiroku-shugosha","記録の守護者","記録を守る盾","📚","SSR","tank","マルチバース","記録の盾","全記録の防壁","世界の記録そのものを守る守護者。記録が消えれば、存在も消えることを知っている。"],
+ /* UR 4体 */
+ ["pien-king","ぴえん王","評議会の王","👑","UR","threat","評議会","王の宣告","創作物の消滅開始","ピエンターズの評議会を統べる王。その笑顔の宣告で、世界は静かに終わりへ向かう。"],
+ ["tengai-shitennagami","天界の熾天使長","ミカエルの副官","🔱","UR","god","天界","熾天使の炎剣","天界総軍の号令","最強の大天使ミカエルの副官を務める熾天使長。天界の軍勢を率いる。"],
+ ["jigoku-fuku","地獄の副統率者","封印のねこの副官","🦇","UR","threat","地獄","瘴気の翼","地獄全軍の号令","地獄の統率者であるねこの副官。瘴気に犯されながらも、地獄の秩序を守り続ける。"],
+ ["multiverse-choritsusha","マルチバースの調律者","世界の音を整える者","🎼","UR","god","マルチバース","世界の調律","全宇宙の大合奏","マルチバース全体の「音」を整える調律者。世界の不協和音を聞き分ける。"],
+ /* LR 2体 */
+ ["dev-shin","真・開発者","星5レビューの覚醒者","⭐","LR","attacker","アース1995","神ジョーク「この宇宙、レビューしたら星5つけといたぞ」","真・神ジョーク ― 星5の宇宙","覚醒して真・開発者となった姿。禁断の神ジョークは、言葉のバトル「レスバ」の到達点そのもの。"],
+ ["archive","終焉の記録者アーカイブ","全ての記録の保管者","🌌","LR","god","マルチバース最深部","全記録の開示","終焉の記録 ― 全消去の前夜","マルチバース最深部で、全ての世界の記録を保管する存在。終わる世界の記録も、始まる世界の記録も、ここに眠る。"]
+];
+const EXTRA_BASE={R:{hp:36,atk:4.2,def:.10,spd:8.2,range:16,crit:.10,dodge:.10,bp:5800000,stat:52},
+ SR:{hp:46,atk:5.6,def:.15,spd:8.4,range:18,crit:.14,dodge:.12,bp:7200000,stat:66},
+ SSR:{hp:58,atk:6.6,def:.22,spd:8.2,range:22,crit:.16,dodge:.15,bp:8400000,stat:80},
+ UR:{hp:72,atk:7.6,def:.30,spd:8.4,range:24,crit:.19,dodge:.17,bp:9300000,stat:92},
+ LR:{hp:96,atk:9.4,def:.40,spd:8.8,range:26,crit:.24,dodge:.20,bp:9850000,stat:100}};
+const EXTRA_ROLE={attacker:{kind:"melee",label:"アタッカー",hp:.95,atk:1.18,def:.9},tank:{kind:"tank",label:"タンク",hp:1.35,atk:.78,def:1.5},
+ healer:{kind:"healer",label:"ヒーラー",hp:.85,atk:.62,def:.9},buffer:{kind:"ranged",label:"サポーター",hp:.88,atk:.8,def:1},
+ debuffer:{kind:"ranged",label:"デバッファー",hp:.88,atk:.92,def:.95},god:{kind:"ranged",label:"神格",hp:1.1,atk:1.1,def:1.15},
+ threat:{kind:"melee",label:"脅威",hp:1.15,atk:1.15,def:1.1}};
+EXTRA_CHARS.forEach((x,i)=>{
+  const [id,name,form,emoji,rarity,role,affil,skill,ult,bio]=x;
+  if(CODEX.some(c=>c.id===id))return;
+  const b=EXTRA_BASE[rarity],r=EXTRA_ROLE[role]||EXTRA_ROLE.attacker,v=1+((i%5)-2)*.04;
+  CODEX.push({id,name,form,emoji,rarity,role,affil,bp:Math.round(b.bp*v),
+    stats:{hp:Math.min(100,Math.round(b.stat*r.hp)),atk:Math.min(100,Math.round(b.stat*r.atk)),
+      def:Math.min(100,Math.round(b.stat*r.def)),spd:Math.round(b.stat*.85),sup:role==="healer"||role==="buffer"?Math.min(100,b.stat+8):Math.round(b.stat*.6)},
+    bio:[bio],skills:[{n:skill,i:emoji,pow:"威力 ×"+(rarity==="LR"?"9.9":rarity==="UR"?"6.0":rarity==="SSR"?"4.2":rarity==="SR"?"3.0":"2.0"),cls:role==="healer"?"heal":role==="buffer"||role==="god"?"util":"",d:skill+"を放つ。"+form+"の真骨頂。"},
+      {n:ult,i:"✨",pow:"必殺",cls:role==="healer"?"heal":"",d:"必殺技「"+ult+"」。戦況を一変させる一撃。"}],
+    passive:form+"としての格を持つ。覚醒で全ステータスが上がる。",
+    quote:"「"+name+"、参上！」",
+    reason:rarity+" ― キャラガチャ追加30体の一体。"+form+"。"});
+  GACHA_RARITY[id]=rarity;
+  AB_ID[id]="x-"+id;
+  AB_CHARS["x-"+id]={name,emoji,color:rarity==="LR"?"#ff2020":rarity==="UR"?"#ffd700":rarity==="SSR"?"#c8a0ff":rarity==="SR"?"#5d9eff":"#5dca8a",
+    role:r.label,hp:Math.round(b.hp*r.hp*v),atk:+(b.atk*r.atk*v).toFixed(2),def:Math.min(.6,+(b.def*r.def).toFixed(3)),
+    spd:b.spd,range:(r.kind==="melee"||r.kind==="tank")?15:30,crit:b.crit,dodge:b.dodge,skill,ult,kind:r.kind,
+    boss:rarity==="UR"||rarity==="LR"};
+});
+const AWAKE_MAX=10;
+function awakeLv(id){return (S&&S.chars[id]&&S.chars[id].awake)||0;}
+function awakeMul(id){return Math.pow(1.3,awakeLv(id));}
+function awakeMatCount(rarity){return (S&&S.awakeMats&&S.awakeMats[rarity])||0;}
 
 /* ---------- 装備カタログ：武器 各レア10種 / 防具 部位×各レア10種 ---------- */
 const W_NAMES={
@@ -5096,10 +5166,12 @@ function defaultSave(){
     equips:Object.fromEntries(Object.keys(EQUIP).map(id=>[id,{lv:10000}])),grantAllEquip:true,
     equipped:{"dev-earth1":{weapon:"w-R-0",head:"a-head-R-0",body:"a-body-R-0"}},
     party:["dev-earth1","cat-earth1","frog-earth1","tamura-earth1","oni-ooya"],
-    cleared:{},questClears:{},gachaCount:0};
+    cleared:{},questClears:{},gachaCount:0,awakeMats:{R:0,SR:0,SSR:0,UR:0,LR:0}};
 }
 function loadSave(){
   try{const raw=localStorage.getItem(SAVE_KEY);if(raw){S=Object.assign(defaultSave(),JSON.parse(raw));
+    S.awakeMats=Object.assign({R:0,SR:0,SSR:0,UR:0,LR:0},S.awakeMats||{});
+    Object.values(S.chars||{}).forEach(c=>{if(c&&typeof c==="object"&&c.awake==null)c.awake=0;});
     if(!S.grantAllEquip){Object.keys(EQUIP).forEach(id=>{S.equips[id]={lv:10000};});S.grantAllEquip=true;}
     sanitizeEquipped();saveGame();
     return;}}catch(e){}
@@ -5165,7 +5237,7 @@ function partyPower(){
 }
 function charPower(id){
   const base=AB_CHARS[AB_ID[id]]||AB_CHARS.dev, lv=charLv(id), rm=RARITY_MUL[charRarity(id)];
-  let p=(base.hp*8200+base.atk*46000)*rm*Math.min(1e12,Math.pow(1.01,lv-1));
+  let p=(base.hp*8200+base.atk*46000)*rm*Math.min(1e12,Math.pow(1.01,lv-1))*awakeMul(id);
   const eq=S.equipped[id]||{};
   Object.values(eq).forEach(eid=>{if(EQUIP[eid]){const st=equipStats(EQUIP[eid],equipLv(eid));p+=st.atk*9+st.hp*1.4+st.def*90000;}});
   return Math.round(p);
@@ -5187,7 +5259,7 @@ function renderHome(){
    +'<button class="sg-tile" data-home-go="scr-quest"><span class="ic">⛏️</span><b>強化素材集め</b><small>EASY〜EXTRA HARDで素材ドロップ。</small></button>'
    +'<button class="sg-tile" data-home-go="scr-formation"><span class="ic">👥</span><b>編成・装備</b><small>5体を選んで武器・防具を装備。</small></button>'
    +'</div>'
-   +'<div class="sg-card" style="margin-top:12px"><b>お知らせ</b><p class="sg-note">最新アップデート（12/12）：編成画面に「一括装備（最適）」「一括外し」を追加。装備枠はレアリティ別デザイン（LRは赤黒＋黒雷）です。この表示が見えていれば最新版です。畑は未開放（近日公開）。データはこの端末に自動保存されます。</p></div>';
+   +'<div class="sg-card" style="margin-top:12px"><b>お知らせ</b><p class="sg-note">最新アップデート（12/12）：キャラガチャに30体追加！ダブりで覚醒素材を入手し、強化画面で覚醒（全ステータス+30%）できます。この表示が見えていれば最新版です。畑は未開放（近日公開）。データはこの端末に自動保存されます。</p></div>';
   $s("#sg-home-main").addEventListener("click",()=>goScreen("scr-main"));
   $$s("[data-home-go]").forEach(b=>b.addEventListener("click",()=>goScreen(b.dataset.homeGo)));
 }
@@ -5200,7 +5272,7 @@ function renderMain(){
    ["scr-enhance","🔨","強化","キャラ・装備をLv10000まで。",""],
    ["scr-formation","👥","編成","5体選択＋武器・防具の装備。",""],
    ["scr-gacha","🎰","ガチャ","キャラ・武器・防具。LRは武器とキャラのみ。",""],
-   ["scr-free","🥊","フリー対戦","過去作の敵全26体。倒せば仲間になる。",""],
+   ["scr-free","🥊","フリー対戦","過去作の敵がズラっと。倒せば仲間になる。",""],
    ["scr-fx","✨","演出ギャラリー","全1150演出＋強度設定。",""]];
   $s("#sg-main-body").innerHTML='<div class="sg-card"><div class="sg-row"><div class="sg-grow"><b>編成戦力 '+fmt(partyPower())+'</b>'
    +'<div class="sg-note">'+S.party.map(id=>esc(charEmoji(id))+" "+esc(charName(id))+" Lv"+charLv(id)).join(" ／ ")+'</div></div>'
@@ -5290,8 +5362,10 @@ function pickOne(tab){
 function dupMats(rarity){return{R:60,SR:180,SSR:600,UR:3000,LR:20000}[rarity]||60;}
 function applyPull(p){
   if(p.kind==="char"){
-    if(S.chars[p.id]){const m=dupMats(p.rarity);S.mats+=m;return{...p,dup:true,msg:"ダブり→🔩"+fmt(m)};}
-    S.chars[p.id]={lv:1};return{...p,dup:false,msg:"NEW!"};
+    if(S.chars[p.id]){S.awakeMats=Object.assign({R:0,SR:0,SSR:0,UR:0,LR:0},S.awakeMats||{});
+      S.awakeMats[p.rarity]=(S.awakeMats[p.rarity]||0)+1;
+      return{...p,dup:true,awakeMat:p.rarity,msg:"ダブり→🌟覚醒素材"+p.rarity+" +1（所持"+S.awakeMats[p.rarity]+"）"};}
+    S.chars[p.id]={lv:1,awake:0};return{...p,dup:false,msg:"NEW!"};
   }
   if(S.equips[p.id]){const m=dupMats(p.rarity);S.mats+=m;return{...p,dup:true,msg:"ダブり→🔩"+fmt(m)};}
   S.equips[p.id]={lv:1};return{...p,dup:false,msg:"NEW!"};
@@ -5314,7 +5388,7 @@ function doGacha(count){
   saveGame();
   try{sfx.win();if(typeof fxPlay==="function")fxPlay(fxPick("climax","gacha|"+Date.now()),{host:document.getElementById("scr-gacha"),chip:false});}catch(e){}
   const best=results.some(r=>r.rarity==="LR")?"LR出現！！":results.some(r=>r.rarity==="UR")?"UR出現！":"ガチャ結果";
-  openModal('<h3>🎰 '+best+'</h3><p class="sg-note">ダブりは自動で強化素材🔩に変換されます。</p>'
+  openModal('<h3>🎰 '+best+'</h3><p class="sg-note">キャラのダブりは同レアリティの🌟覚醒素材+1、装備のダブりは強化素材🔩に変換されます。</p>'
    +'<div class="sg-gacha-result'+(count===1?" one":"")+'">'+results.map(pullHTML).join("")+'</div>'
    +'<div class="actions"><button class="sg-btn" id="sg-gacha-close">閉じる</button>'
    +'<button class="sg-btn primary" id="sg-gacha-again">もう'+count+'回（💎'+fmt(cost)+'）</button></div>');
@@ -5338,7 +5412,8 @@ function renderGacha(){
    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px">'
    +'<button class="sg-btn" id="sg-pull1">単発<br>💎'+GACHA_COST+'</button>'
    +'<button class="sg-btn pink" id="sg-pull10">10連<br>💎'+fmt(GACHA_COST*10)+'</button></div>'
-   +'<p class="sg-note" style="text-align:center;margin-top:9px">所持 💎'+fmt(S.gems)+' ／ 累計 '+fmt(S.gachaCount)+'回 ／ ダブりは🔩変換</p></div>'
+   +'<p class="sg-note" style="text-align:center;margin-top:9px">所持 💎'+fmt(S.gems)+' ／ 累計 '+fmt(S.gachaCount)+'回 ／ キャラのダブりは🌟覚醒素材+1</p>'
+   +(gachaTab==="char"?'<p class="sg-note" style="text-align:center">🌟覚醒素材所持：'+RARITIES.map(r=>'<b class="r-'+r+'">'+r+'</b> '+awakeMatCount(r)).join(" ／ ")+'<br>強化画面で同レアリティ素材10個を使うと覚醒（全ステータス+30%）</p>':"")+'</div>'
    +'<div class="sg-card" style="margin-top:12px"><b>排出率</b><p class="sg-note">'
    +(gachaTab==="armor"?"R 79.90% ／ SR 17% ／ SSR 3% ／ UR 0.1% ／ LRなし（防具にLRはありません）"
                         :"R 79.88% ／ SR 17% ／ SSR 3% ／ UR 0.1% ／ LR 0.02%")
@@ -5369,6 +5444,17 @@ function doEnhance(kind,id,times){
   else toast("素材かコインが足りません。素材集めへ行こう");
   renderEnhance();
 }
+function doAwaken(id){
+  if(!S.chars[id])return;
+  const rarity=charRarity(id),aw=awakeLv(id);
+  if(aw>=AWAKE_MAX){toast("覚醒は最大"+AWAKE_MAX+"回までです");return;}
+  if(awakeMatCount(rarity)<10){toast("🌟覚醒素材"+rarity+"が足りません（必要10／所持"+awakeMatCount(rarity)+"）。キャラガチャのダブりで入手できます");return;}
+  S.awakeMats[rarity]-=10;
+  S.chars[id].awake=aw+1;
+  addExp(50);saveGame();try{sfx.win();}catch(e){}
+  toast("🌟覚醒！ "+charName(id)+" 覚醒"+(aw+1)+"段階目・全ステータス+30%");
+  renderEnhance();
+}
 function renderEnhance(){
   const isChar=enhanceTab==="char";
   const ids=isChar?ownedChars().sort((a,b)=>RARITIES.indexOf(charRarity(b))-RARITIES.indexOf(charRarity(a))||charLv(b)-charLv(a))
@@ -5387,6 +5473,12 @@ function renderEnhance(){
        :'<p class="sg-note">次のLv必要：🔩'+fmt(mc)+'（所持 '+fmt(S.mats)+'）／ 🪙'+fmt(cc)+'（所持 '+fmt(S.coins)+'）<br>1レベルで全ステータス+1%。必要素材は素材集め約'+Math.max(1,Math.round(mc/45000*10)/10)+'時間分で、レベルが上がるほど増えます。</p>'
        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="sg-btn primary" id="sg-enh1">＋1 Lv</button>'
        +'<button class="sg-btn" id="sg-enh10">＋10 Lv（可能な分）</button></div>')
+     +(isChar?('<div style="margin-top:12px;border-top:1px solid #343a55;padding-top:10px">'
+       +'<b>🌟 覚醒 '+awakeLv(id)+' / '+AWAKE_MAX+'段階</b> <span class="sg-note">全ステータス ×'+awakeMul(id).toFixed(2)+'（1回ごとに+30%）</span>'
+       +'<p class="sg-note">覚醒素材'+rarity+'：所持 '+awakeMatCount(rarity)+' ／ 必要 10（キャラガチャで同レアリティのキャラがダブると+1）</p>'
+       +(awakeLv(id)>=AWAKE_MAX?'<p class="sg-note">覚醒最大到達！</p>'
+         :'<button class="sg-btn pink" id="sg-awaken" style="width:100%">🌟 覚醒する（覚醒素材'+rarity+' ×10）</button>')
+       +'</div>'):"")
      +'</div>';
   }
   $s("#sg-enhance-body").innerHTML=
@@ -5398,7 +5490,7 @@ function renderEnhance(){
       const rarity=isChar?charRarity(id):EQUIP[id].rarity;
       const name=isChar?charName(id):EQUIP[id].name, icon=isChar?charEmoji(id):EQUIP[id].icon;
       const lv=isChar?charLv(id):equipLv(id);
-      const sub=isChar?("戦力 "+fmt(charPower(id))):SLOTS.find(s=>s.id===EQUIP[id].slot).name;
+      const sub=isChar?("戦力 "+fmt(charPower(id))+(awakeLv(id)?" ／ 🌟覚醒"+awakeLv(id):"")):SLOTS.find(s=>s.id===EQUIP[id].slot).name;
       return '<button class="sg-item rar rar-'+rarity+(id===enhanceSel?" sel":"")+'" data-enh-sel="'+id+'"><span class="ic">'+esc(icon)+'</span>'
        +'<span class="sg-grow"><b class="r-'+rarity+'">'+rarity+'</b> <b>'+esc(name)+'</b> <span class="sg-tag">Lv'+fmt(lv)+'</span><small>'+esc(sub)+'</small></span></button>';
     }).join("");
@@ -5407,6 +5499,7 @@ function renderEnhance(){
   const e1=$s("#sg-enh1"),e10=$s("#sg-enh10");
   if(e1)e1.addEventListener("click",()=>doEnhance(enhanceTab,enhanceSel,1));
   if(e10)e10.addEventListener("click",()=>doEnhance(enhanceTab,enhanceSel,10));
+  const awk=$s("#sg-awaken");if(awk)awk.addEventListener("click",()=>doAwaken(enhanceSel));
   renderWallets();
 }
 
@@ -5485,7 +5578,7 @@ function renderFormation(){
     const r=charRarity(id);
     return '<button class="sg-slot rar rar-'+r+(i===formationSlot?" sel":"")+'" data-slot="'+i+'"><span class="pos">'+(i<2?"前衛":"後衛")+(i+1)+'</span>'
      +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
-     +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+'<br>戦力 '+fmt(charPower(id))+'</div>'+(((S.equipped[id]||{}).weapon&&EQUIP[(S.equipped[id]||{}).weapon]&&EQUIP[(S.equipped[id]||{}).weapon].rarity==="LR")?'<span class="sg-lr-badge">⚡LR武器</span>':"")+'</button>';
+     +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(awakeLv(id)?' 🌟'+awakeLv(id):"")+'<br>戦力 '+fmt(charPower(id))+'</div>'+(((S.equipped[id]||{}).weapon&&EQUIP[(S.equipped[id]||{}).weapon]&&EQUIP[(S.equipped[id]||{}).weapon].rarity==="LR")?'<span class="sg-lr-badge">⚡LR武器</span>':"")+'</button>';
   }).join("");
   const cards=ownedChars().sort((a,b)=>RARITIES.indexOf(charRarity(b))-RARITIES.indexOf(charRarity(a))||charPower(b)-charPower(a))
    .map(id=>{
@@ -5600,7 +5693,9 @@ function applyPartyToBattle(isQuest){
     u.sgCharId=cid;
     if(c){u.name=c.name;u.emoji=c.emoji;}
     const lvMul=Math.min(1e12,Math.pow(1.01,lv-1));
-    const rmMul=.85+rm*.35;u.maxhp*=rmMul*lvMul;u.atk*=rmMul*lvMul;
+    const rmMul=.85+rm*.35,awMul=awakeMul(cid);
+    u.maxhp*=rmMul*lvMul*awMul;u.atk*=rmMul*lvMul*awMul;
+    if(awakeLv(cid)>0){u.def=Math.min(.75,u.def+.02*awakeLv(cid));u.crit=Math.min(.95,u.crit+.015*awakeLv(cid));u.dodge=Math.min(.7,u.dodge+.01*awakeLv(cid));u.spd*=1+.03*awakeLv(cid);}
     const eq=S.equipped[cid]||{};
     u.sgAbilities=[];
     u.sgLR=!!(eq.weapon&&EQUIP[eq.weapon]&&EQUIP[eq.weapon].rarity==="LR");
@@ -5728,7 +5823,7 @@ abFinish=function(result){
   }else if(epId&&String(epId).startsWith("FREE-")&&currentFree){
     if(result==="win"){
       const cid=currentFree;
-      if(!S.chars[cid]){S.chars[cid]={lv:1};sub.innerHTML+=" <br><b>🎉 "+esc(charName(cid))+" を獲得！ 編成・強化で使えます</b>";}
+      if(!S.chars[cid]){S.chars[cid]={lv:1,awake:0};sub.innerHTML+=" <br><b>🎉 "+esc(charName(cid))+" を獲得！ 編成・強化で使えます</b>";}
       else{const m=dupMats(charRarity(cid))*3;S.mats+=m;sub.innerHTML+=" <br><b>再戦報酬：🔩"+fmt(m)+"</b>";}
       addExp(50);saveGame();
     }
@@ -5839,7 +5934,7 @@ renderNavs();
 addSkipButton();
 setupTitle();
 renderWallets();
-window.SG={get save(){return S;},EQUIP,SLOTS,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,doGacha,renderFormation,renderEnhance,renderGacha,bulkEquipOptimal,bulkUnequip,confirmBulkUnequip,equipScore,equipHolder,sanitizeEquipped,partyPower,charPower,openEquipPicker,ownedEquips,equipLv,charName};
+window.SG={get save(){return S;},EQUIP,SLOTS,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,doGacha,renderFormation,renderEnhance,renderGacha,bulkEquipOptimal,bulkUnequip,confirmBulkUnequip,equipScore,equipHolder,sanitizeEquipped,partyPower,charPower,openEquipPicker,ownedEquips,equipLv,charName,GACHA_RARITY,EXTRA_CHARS,applyPull,doAwaken,awakeLv,awakeMul,awakeMatCount,AWAKE_MAX};
 })();
 </script>
 
