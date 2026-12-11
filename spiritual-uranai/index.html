@@ -251,6 +251,29 @@ footer .fl-copy{font-size:11px;color:#8f97ad;margin-top:22px;letter-spacing:.1em
 .rv{opacity:1;transform:none;transition:none}
 .tcard .inner{transition:none}
 }
+
+/* ===== fukuen-special-20261211 START (期間終了後はこのCSSと特集セクションを削除) ===== */
+.special-wrap{max-width:1000px;margin:0 auto;background:linear-gradient(165deg,var(--indigo) 0%,var(--indigo-2) 58%,#2a2148 100%);color:#f0e9d4;border:1px solid var(--gold-line);padding:52px 26px 44px;position:relative;overflow:hidden}
+.special-wrap::before{content:"";position:absolute;inset:12px;border:1px solid rgba(217,196,138,.35);pointer-events:none}
+.special-wrap .eyebrow{color:var(--gold-soft)}
+.special-wrap h2.ttl{color:#fff}
+.special-period{text-align:center;font-size:12px;letter-spacing:.28em;color:var(--gold-soft);margin-bottom:18px}
+.special-lead{max-width:680px;margin:0 auto 34px;text-align:center;font-size:13.5px;line-height:2.1;color:#ddd5ba}
+.special-grid{display:grid;grid-template-columns:1fr;gap:14px;position:relative;z-index:1}
+@media (min-width:760px){.special-grid{grid-template-columns:1fr 1fr}}
+.special-day{background:rgba(251,249,244,.06);border:1px solid rgba(217,196,138,.32);padding:22px 22px 18px}
+.special-day .sd-date{font-family:var(--serif);font-size:19px;letter-spacing:.14em;color:#fff}
+.special-day .sd-date span{font-size:11px;color:var(--gold-soft);letter-spacing:.3em;margin-left:8px}
+.special-sign{margin-top:14px;padding-top:14px;border-top:1px dotted rgba(217,196,138,.35)}
+.special-sign b{font-family:var(--serif);letter-spacing:.1em;color:var(--gold-soft)}
+.special-sign p{font-size:12.5px;line-height:1.95;color:#d9d2ba;margin-top:4px}
+.special-read{max-width:760px;margin:36px auto 0;position:relative;z-index:1}
+.special-read h3{font-family:var(--serif);text-align:center;letter-spacing:.18em;color:#fff;font-size:18px;margin-bottom:16px}
+.special-read p{font-size:13.5px;line-height:2.15;color:#ddd5ba;margin-bottom:14px}
+.special-cta{display:block;max-width:520px;margin:30px auto 0;text-align:center;background:var(--gold);color:var(--indigo);text-decoration:none;font-weight:700;font-size:12.5px;letter-spacing:.22em;padding:16px 20px;position:relative;z-index:1}
+.special-cta:hover{background:var(--gold-soft)}
+.special-note{max-width:680px;margin:18px auto 0;text-align:center;font-size:11.5px;line-height:1.9;color:#bdb59c;position:relative;z-index:1}
+/* ===== fukuen-special-20261211 END ===== */
 </style>
 </head>
 <body>
@@ -286,6 +309,47 @@ footer .fl-copy{font-size:11px;color:#8f97ad;margin-top:22px;letter-spacing:.1em
 </div>
 <div class="hero-scroll">SCROLL</div>
 </div>
+
+<!-- ===== fukuen-special-20261211 START 復縁・片思い特集（2026-12-16まで／期間終了後はこのセクションと対応CSSを削除して通常案内に戻す） ===== -->
+<section class="blk rv" id="sec-fukuen-special">
+<div class="container">
+<div class="special-wrap">
+<p class="eyebrow">SPECIAL FEATURE</p>
+<h2 class="ttl">復縁・片思い特集</h2>
+<div class="ttl-rule"></div>
+<p class="special-period">2026年12月11日（金）〜12月16日（水）</p>
+<p class="special-lead">忘れられないあの人への気持ちも、まだ始まっていない片思いも。<br>この6日間だけ、星座ごとに「心を整えるラッキーデー」を割り当てました。連絡する・しないを決める前に、自分の気持ちを見つめる読み物としてお楽しみください。</p>
+<div class="special-grid">
+<div class="special-day"><p class="sd-date">12月11日<span>金曜日</span></p>
+<div class="special-sign"><b>♈ 牡羊座</b><p>勢いで送る前に一呼吸。今日は「伝えたいこと」を紙に書き出して、言葉を整える日に向いています。</p></div>
+<div class="special-sign"><b>♎ 天秤座</b><p>相手の反応より、自分の心地よさを優先して。身だしなみを整える小さな変化が自信につながりそうです。</p></div></div>
+<div class="special-day"><p class="sd-date">12月12日<span>土曜日</span></p>
+<div class="special-sign"><b>♉ 牡牛座</b><p>思い出の場所や曲に触れるなら、今日は短い時間だけ。温かい飲み物で、気持ちをゆっくりほどいて。</p></div>
+<div class="special-sign"><b>♏ 蠍座</b><p>深く考え込む夜ほど、結論は明日に。今日は自分の好きなものに没頭する時間が心の栄養になります。</p></div></div>
+<div class="special-day"><p class="sd-date">12月13日<span>日曜日</span></p>
+<div class="special-sign"><b>♊ 双子座</b><p>友人との何気ない会話にヒントがありそう。恋の話でなくても、笑える時間が気持ちを軽くしてくれます。</p></div>
+<div class="special-sign"><b>♐ 射手座</b><p>少し遠くまで歩いてみて。景色が変わると、止まっていた考えも動き出しやすくなります。</p></div></div>
+<div class="special-day"><p class="sd-date">12月14日<span>月曜日</span></p>
+<div class="special-sign"><b>♋ 蟹座</b><p>大切な人への感謝を思い出す日。直接伝えなくても、心の中で言葉にするだけで温かさが残ります。</p></div>
+<div class="special-sign"><b>♑ 山羊座</b><p>仕事や日常を整えることが、恋の土台にも。今日の小さな達成をひとつ、自分のために積み重ねて。</p></div></div>
+<div class="special-day"><p class="sd-date">12月15日<span>火曜日</span></p>
+<div class="special-sign"><b>♌ 獅子座</b><p>自分の魅力を思い出す日。好きな服や香りで、鏡の中の自分に少し微笑んでみてください。</p></div>
+<div class="special-sign"><b>♒ 水瓶座</b><p>いつもと違う情報や音楽に触れてみて。新しい視点が、固まっていた気持ちをほぐしてくれそうです。</p></div></div>
+<div class="special-day"><p class="sd-date">12月16日<span>水曜日</span></p>
+<div class="special-sign"><b>♍ 乙女座</b><p>特集最終日。部屋の小さな一角を整えて、新しい気持ちを迎える場所を作ってみましょう。</p></div>
+<div class="special-sign"><b>♓ 魚座</b><p>夢や直感を大切に。今日感じたことはメモに残して、焦らず自分のペースで進んでください。</p></div></div>
+</div>
+<div class="special-read">
+<h3>連絡する前に、3つの問い</h3>
+<p>復縁でも片思いでも、気持ちが強い時ほど「今すぐ動きたい」と感じやすいものです。そんな時は、まず自分に3つだけ聞いてみてください。①その連絡は、相手のためですか、それとも不安を消すためですか。②返事が来なかった時、自分を責めずにいられますか。③今日の自分は、よく眠れて、よく食べられていますか。</p>
+<p>答えに迷ったら、ラッキーデーは「動く日」ではなく「整える日」として使ってください。気持ちを整えた先の選択は、きっと今より穏やかなものになります。この特集は、結果を約束するものではなく、あなたの心に寄り添う読み物です。</p>
+</div>
+<a class="special-cta" href="https://note.com/famous_broom714" target="_blank" rel="noopener">noteで恋愛・失恋の記事を読む</a>
+<p class="special-note">※本特集は2026年12月16日までの期間限定です。占いはエンタメとしてお楽しみください。恋愛の結果を保証するものではありません。</p>
+</div>
+</div>
+</section>
+<!-- ===== fukuen-special-20261211 END ===== -->
 
 <section class="blk rv" id="sec-fortune">
 <div class="container">
