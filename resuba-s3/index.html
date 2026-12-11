@@ -5095,7 +5095,7 @@ function renderHome(){
    +'<div class="lv">所持キャラ '+ownedChars().length+'体 ／ 装備 '+ownedEquips().length+'種 ／ 編成戦力 '+fmt(partyPower())+'</div>'
    +'<div class="sg-exp"><i style="width:'+Math.min(100,S.exp/(S.playerLv*100)*100)+'%"></i></div></div>'
    +'<div>'+walletHTML()+'</div></div>'
-   +'<div class="sg-hero"><div class="sg-face">'+esc(charEmoji(lead))+'</div>'
+   +'<div class="sg-hero"><div class="sg-face'+(((S.equipped[lead]||{}).weapon&&EQUIP[(S.equipped[lead]||{}).weapon]&&EQUIP[(S.equipped[lead]||{}).weapon].rarity==="LR")?" sg-lr-hero":"")+'">'+esc(charEmoji(lead))+'</div>'
    +'<h2>'+esc(c?c.name:"開発者")+'</h2><p>'+esc(c?c.form:"")+'<br>Lv'+charLv(lead)+' ／ '+charRarity(lead)+' ／ 戦力 '+fmt(charPower(lead))+'</p>'
    +'<button class="sg-bigbtn" id="sg-home-main">▶ メインへ</button></div>'
    +'<div class="sg-grid">'
@@ -5335,7 +5335,7 @@ function renderFormation(){
     const r=charRarity(id);
     return '<button class="sg-slot'+(i===formationSlot?" sel":"")+'" data-slot="'+i+'"><span class="pos">'+(i<2?"前衛":"後衛")+(i+1)+'</span>'
      +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
-     +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+'<br>戦力 '+fmt(charPower(id))+'</div></button>';
+     +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+'<br>戦力 '+fmt(charPower(id))+'</div>'+(((S.equipped[id]||{}).weapon&&EQUIP[(S.equipped[id]||{}).weapon]&&EQUIP[(S.equipped[id]||{}).weapon].rarity==="LR")?'<span class="sg-lr-badge">⚡LR武器</span>':"")+'</button>';
   }).join("");
   const cards=ownedChars().sort((a,b)=>RARITIES.indexOf(charRarity(b))-RARITIES.indexOf(charRarity(a))||charPower(b)-charPower(a))
    .map(id=>{
@@ -5445,6 +5445,7 @@ function applyPartyToBattle(isQuest){
     const rmMul=.85+rm*.35;u.maxhp*=rmMul*lvMul;u.atk*=rmMul*lvMul;
     const eq=S.equipped[cid]||{};
     u.sgAbilities=[];
+    u.sgLR=!!(eq.weapon&&EQUIP[eq.weapon]&&EQUIP[eq.weapon].rarity==="LR");
     Object.values(eq).forEach(eid=>{
       const e=EQUIP[eid];if(!e)return;
       const st=equipStats(e,equipLv(eid));
@@ -5460,6 +5461,19 @@ function applyPartyToBattle(isQuest){
   }
   abPositions();abRenderUnits();abUpdatePower();
 }
+const _abRenderUnits=abRenderUnits;
+abRenderUnits=function(){
+  _abRenderUnits();
+  const lv=(typeof FX_LEVELS!=="undefined")?FX_LEVELS[fxLevel]:2;
+  AB.units.forEach(u=>{
+    if(!u.sgLR||!u.el||lv===0)return;
+    u.el.classList.add("sg-lr");
+    const aura=document.createElement("span");aura.className="sg-aura";u.el.prepend(aura);
+    if(lv>=2){["b1","b2","b3"].forEach(cls=>{
+      const b=document.createElement("span");b.className="sg-bolt "+cls;b.textContent="⚡";u.el.appendChild(b);
+    });}
+  });
+};
 const _initAutoBattle=initAutoBattle;
 initAutoBattle=function(ep,demo){
   const isQuest=!!(ep&&String(ep.id).startsWith("QUEST-"));
