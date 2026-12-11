@@ -734,6 +734,129 @@
     .ab-unit .ab-face,.ab-unit .ab-ring,#ab-cutin .ab-cutin-rays{animation:none}
   }
 
+/* ===== SOSHAGE EXTENSION ===== */
+.sg-screen{overflow:hidden;background:radial-gradient(ellipse 100% 46% at 50% 0%,rgba(91,61,240,.34),transparent 62%),linear-gradient(180deg,#0b0d1c,#070812 55%,#05060d)}
+.sg-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 86px;min-height:0}
+.sg-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(10,12,24,.94);border-bottom:1px solid var(--border);z-index:5}
+.sg-back{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--panel2);color:#fff;font-size:18px}
+.sg-title{font-size:19px;font-weight:900;letter-spacing:.04em}
+.sg-sub{font-size:11px;color:#9aa3b2;margin-top:1px}
+.sg-wallet{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sg-coin{background:#171a2b;border:1px solid #343a55;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+.sg-coin b{color:var(--gold)}
+.sg-bottomnav{position:absolute;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(8,9,18,.96);border-top:1px solid #343a55;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.sg-bottomnav button{background:none;border:0;color:#aeb6c9;font-size:10px;font-weight:800;padding:4px 0;min-height:48px;border-radius:10px}
+.sg-bottomnav button span{display:block;font-size:20px;line-height:1.15}
+.sg-bottomnav button.on{color:#fff;background:linear-gradient(180deg,#3a2a7a,#211650)}
+.sg-hero{position:relative;border:1px solid #4a3f7d;border-radius:22px;overflow:hidden;padding:18px 16px 14px;background:radial-gradient(circle at 78% 18%,rgba(255,217,77,.35),transparent 34%),radial-gradient(circle at 18% 82%,rgba(122,200,255,.28),transparent 38%),linear-gradient(145deg,#24165c,#10142e 58%,#2a0a24);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.sg-hero .sg-face{font-size:92px;line-height:1;text-align:center;filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));animation:sgFloat 3.2s ease-in-out infinite}
+@keyframes sgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sg-hero h2{margin:8px 0 2px;text-align:center;font-size:24px}
+.sg-hero p{margin:0;text-align:center;color:#cdd5e6;font-size:12px;line-height:1.6}
+.sg-player{display:flex;gap:10px;align-items:center;margin-bottom:12px;background:rgba(20,22,38,.88);border:1px solid #343a55;border-radius:16px;padding:10px 12px}
+.sg-avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;background:radial-gradient(circle at 35% 30%,#fff3,#0000),linear-gradient(145deg,#5b3df0,#e83e6b);border:2px solid var(--gold)}
+.sg-player .nm{font-weight:900}.sg-player .lv{font-size:11px;color:#aeb6c9}
+.sg-exp{height:7px;background:#262a3e;border-radius:99px;overflow:hidden;margin-top:5px;width:150px}.sg-exp i{display:block;height:100%;background:linear-gradient(90deg,#7ac8ff,#c8f060)}
+.sg-bigbtn{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:16px;font-size:18px;font-weight:900;color:#231203;background:linear-gradient(180deg,#fff3c4,#ffd94d 55%,#e8a812);box-shadow:0 8px 24px rgba(255,217,77,.35)}
+.sg-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.sg-tile{position:relative;text-align:left;border:1px solid #3a4060;border-radius:18px;padding:15px 13px;min-height:104px;color:#fff;background:linear-gradient(160deg,#1d2138,#111426);overflow:hidden}
+.sg-tile .ic{font-size:34px;display:block;margin-bottom:7px}.sg-tile b{font-size:16px}.sg-tile small{display:block;color:#aeb6c9;line-height:1.45;margin-top:3px;font-size:11px}
+.sg-tile.locked{opacity:.62;filter:saturate(.45)}
+.sg-badge{position:absolute;top:9px;right:9px;background:var(--danger);color:#fff;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:900}
+.sg-badge.gray{background:#555d73}
+.sg-card{background:linear-gradient(160deg,#1a1e33,#101222);border:1px solid #343a55;border-radius:17px;padding:13px;margin-bottom:11px}
+.sg-row{display:flex;gap:10px;align-items:center}.sg-grow{flex:1;min-width:0}
+.sg-btn{border:1px solid #4a5170;background:linear-gradient(180deg,#2a2f4a,#1a1e33);color:#fff;border-radius:12px;padding:11px 13px;font-weight:900;min-height:46px}
+.sg-btn.primary{border:0;color:#231203;background:linear-gradient(180deg,#fff3c4,#ffd94d 60%,#e8a812)}
+.sg-btn.pink{border:0;color:#fff;background:linear-gradient(180deg,#ff7aa2,#e83e6b 60%,#a31242)}
+.sg-btn:disabled{opacity:.42}
+.sg-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.sg-tabs.two{grid-template-columns:1fr 1fr}
+.sg-tabs button{padding:11px 4px;border-radius:12px;border:1px solid #343a55;background:#14172a;color:#aeb6c9;font-weight:900;min-height:46px}
+.sg-tabs button.on{color:#fff;background:linear-gradient(180deg,#5b3df0,#34207e);border-color:#8f76ff}
+.sg-note{font-size:11.5px;color:#aeb6c9;line-height:1.65}
+.sg-rates{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}
+.sg-rates div{text-align:center;background:#12152a;border:1px solid #2e3350;border-radius:10px;padding:7px 2px;font-size:10px;color:#aeb6c9}
+.sg-rates b{display:block;font-size:13px}
+.r-R{color:#5dca8a}.r-SR{color:#5d9eff}.r-SSR{color:#c8a0ff}.r-UR{color:#ffd700}.r-LR{color:#ff3b30;text-shadow:0 0 9px rgba(255,32,32,.8)}
+.sg-party{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:12px}
+.sg-slot{border:2px solid #343a55;background:linear-gradient(180deg,#1d2138,#101222);border-radius:14px;padding:8px 2px 7px;color:#fff;text-align:center;min-height:104px;position:relative}
+.sg-slot.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,217,77,.25),0 8px 20px rgba(0,0,0,.35)}
+.sg-slot .pos{position:absolute;top:5px;left:6px;font-size:9px;color:#9aa3b2;font-weight:900}
+.sg-slot .fc,.sg-mini .fc{font-size:36px;line-height:1.15;display:block}
+.sg-slot .nm,.sg-mini .nm{font-size:10.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-slot .meta,.sg-mini .meta{font-size:9.5px;color:#aeb6c9}
+.sg-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sg-mini{border:1.5px solid #343a55;background:#14172a;border-radius:13px;padding:8px 3px;color:#fff;text-align:center;min-height:98px;position:relative}
+.sg-mini.inparty{border-color:#5dca8a}.sg-mini.sel{border-color:var(--gold)}
+.sg-mini .fc{font-size:31px}
+.sg-tag{display:inline-block;border-radius:999px;padding:2px 7px;background:#262a44;font-size:9.5px;font-weight:900}
+.sg-item{display:flex;gap:11px;align-items:center;width:100%;text-align:left;color:#fff;background:linear-gradient(160deg,#1a1e33,#101222);border:1px solid #343a55;border-radius:15px;padding:11px;margin-bottom:8px}
+.sg-item.sel{border-color:var(--gold)}
+.sg-item .ic{font-size:34px;width:48px;height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:center;background:#0d1022;border-radius:13px;border:1px solid #2e3350}
+.sg-item b{font-size:13.5px}.sg-item small{display:block;color:#aeb6c9;line-height:1.45;margin-top:2px}
+.sg-diff{display:grid;grid-template-columns:1fr;gap:9px}
+.sg-diff button{text-align:left;color:#fff;border-radius:16px;padding:14px;border:1px solid #343a55;background:linear-gradient(120deg,#1d2138,#101222)}
+.sg-diff b{font-size:16px}.sg-diff small{display:block;color:#aeb6c9;margin-top:3px;line-height:1.5}
+.sg-modal{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,4,10,.78)}
+.sg-modal.on{display:flex}
+.sg-dialog{width:min(430px,100%);max-height:88%;overflow-y:auto;background:linear-gradient(180deg,#1d2138,#111426);border:1px solid #4a5170;border-radius:20px;padding:18px;box-shadow:0 22px 60px rgba(0,0,0,.65)}
+.sg-dialog h3{margin:0 0 8px;font-size:19px}
+.sg-dialog .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.sg-gacha-result{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
+.sg-gacha-result.one{grid-template-columns:1fr;max-width:170px;margin-left:auto;margin-right:auto}
+.sg-pull{border:1.5px solid #343a55;background:#12152a;border-radius:13px;padding:9px 3px;text-align:center;animation:sgPop .45s ease both}
+.sg-pull .fc{font-size:34px;display:block}.sg-pull .nm{font-size:10px;font-weight:900;line-height:1.35}.sg-pull small{font-size:9px;color:#aeb6c9;display:block;line-height:1.35}
+@keyframes sgPop{from{opacity:0;transform:scale(.65) translateY(14px)}to{opacity:1;transform:none}}
+.sg-toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);z-index:80;background:#fff;color:#14161f;border-radius:999px;padding:10px 16px;font-weight:900;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;max-width:92%;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.sg-toast.on{opacity:1;transform:translateX(-50%)}
+.sg-lock{text-align:center;padding:44px 18px}.sg-lock .big{font-size:76px}.sg-lock h2{margin:10px 0 6px}
+.sg-eqslots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:11px 0}
+.sg-eqslot{border:1.5px dashed #4a5170;background:#12152a;color:#fff;border-radius:13px;padding:10px 4px;min-height:86px;text-align:center}
+.sg-eqslot .ic{font-size:27px;display:block}.sg-eqslot b{font-size:10.5px;display:block;line-height:1.35}.sg-eqslot small{font-size:9.5px;color:#aeb6c9}
+.sg-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.sg-stat div{background:#12152a;border:1px solid #2e3350;border-radius:11px;padding:8px 2px;text-align:center;font-size:10px;color:#aeb6c9}.sg-stat b{display:block;color:#fff;font-size:14px;margin-top:2px}
+#btn-skip{border-color:#e83e6b;color:#ffb3c2}
+.cdx-card.sg-unowned{filter:grayscale(.85) brightness(.58)}
+.cdx-card .sg-own{position:absolute;left:6px;bottom:6px;z-index:4;background:#000c;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:2px 7px;font-size:9px;font-weight:900}
+@media(max-width:380px){.sg-list{grid-template-columns:repeat(3,1fr)}.sg-gacha-result{grid-template-columns:repeat(3,1fr)}.sg-hero .fc{font-size:76px}.sg-wallet{display:none}}
+@media(prefers-reduced-motion:reduce){.sg-hero .fc,.sg-pull{animation:none}}
+
+/* ===== 戦闘画面の見やすさ修正（390px縦画面） ===== */
+.ab-unit{width:64px;margin-left:-32px;margin-top:-46px}
+.ab-unit .ab-face{font-size:34px;line-height:1.05}
+.ab-unit .ab-name{display:inline-block;max-width:78px;overflow:hidden;text-overflow:ellipsis;background:rgba(5,6,16,.78);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:2px 7px;font-size:10.5px;line-height:1.25;vertical-align:top}
+.ab-unit .ab-role{display:none}
+.ab-unit .ab-power-num{display:none}
+.ab-unit .ab-hpwrap{width:58px;height:8px;margin-top:3px;border-color:rgba(255,255,255,.65)}
+.ab-unit .ab-ultwrap{width:46px}
+.ab-unit .ab-ring{width:52px;height:15px;bottom:-6px;opacity:.85}
+.ab-unit .ab-shadow{width:48px;height:12px;bottom:-5px}
+.ab-unit.boss{width:118px;margin-left:-59px;margin-top:-86px}
+.ab-unit.boss .ab-face{font-size:68px}
+.ab-unit.boss .ab-name{max-width:116px;font-size:12.5px;background:rgba(42,4,16,.86);border-color:rgba(255,217,77,.7)}
+.ab-unit.boss .ab-hpwrap{width:104px;height:11px}
+.ab-unit.boss .ab-ultwrap{width:88px}
+.ab-unit.boss .ab-ring{width:104px;height:29px;bottom:-12px}
+.ab-unit.boss .ab-shadow{width:98px;height:24px;bottom:-10px}
+.ab-unit.boss::before{top:-21px;font-size:9.5px;padding:2px 8px}
+.ab-support{top:36px;left:8px}.ab-support span{width:31px;height:31px;font-size:17px;border-radius:10px}
+.ab-side-label{font-size:9px;padding:3px 8px}
+.ab-dmgnum.normal{font-size:18px}.ab-dmgnum.crit{font-size:28px}.ab-dmgnum.skill{font-size:23px}
+@media(max-width:430px){
+ .ab-unit{width:62px;margin-left:-31px;margin-top:-44px}
+ .ab-unit .ab-face{font-size:33px}
+ .ab-unit.boss{width:112px;margin-left:-56px;margin-top:-82px}
+ .ab-unit.boss .ab-face{font-size:66px}
+ .ab-unit.boss .ab-ring{width:98px;height:27px}
+ .ab-unit.boss .ab-hpwrap{width:98px}
+ .ab-prep-note{font-size:11px;margin-bottom:6px}
+}
+
+/* 準備画面：名前＋戦力を読めるチップ表示／戦闘中：HP・必殺バーのみ */
+.ab-unit .ab-power-num{display:inline-block;margin-top:2px;background:rgba(5,6,16,.72);border-radius:999px;padding:1px 7px;font-size:9.5px;line-height:1.3}
+#ab-field.sg-battling .ab-name,#ab-field.sg-battling .ab-power-num,#ab-field.sg-battling .ab-role{display:none!important}
+
 </style>
 </head>
 <body>
@@ -984,6 +1107,79 @@
     </div>
   </section>
 
+<!-- SOSHAGE: HOME -->
+<section id="scr-home" class="screen sg-screen">
+  <div class="sg-scroll" id="sg-home-body"></div>
+  <nav class="sg-bottomnav" data-nav="home"></nav>
+</section>
+<!-- SOSHAGE: MAIN -->
+<section id="scr-main" class="screen sg-screen">
+  <div class="sg-head"><button class="sg-back" data-go="scr-home" aria-label="ホームへ戻る">←</button>
+    <div><div class="sg-title">メイン</div><div class="sg-sub">遊ぶメニューを選んでください</div></div>
+    <div class="sg-wallet" data-wallet></div></div>
+  <div class="sg-scroll" id="sg-main-body"></div>
+  <nav class="sg-bottomnav" data-nav="main"></nav>
+</section>
+<!-- SOSHAGE: STORY SELECT -->
+<section id="scr-sgstory" class="screen sg-screen">
+  <div class="sg-head"><button class="sg-back" data-go="scr-main" aria-label="メインへ戻る">←</button>
+    <div><div class="sg-title">📖 ストーリー</div><div class="sg-sub">第1話〜第5話・会話劇スキップ対応</div></div>
+    <div class="sg-wallet" data-wallet></div></div>
+  <div class="sg-scroll" id="sg-story-body"></div>
+  <nav class="sg-bottomnav" data-nav="story"></nav>
+</section>
+<!-- SOSHAGE: QUEST -->
+<section id="scr-quest" class="screen sg-screen">
+  <div class="sg-head"><button class="sg-back" data-go="scr-main" aria-label="メインへ戻る">←</button>
+    <div><div class="sg-title">⛏️ 強化素材集め</div><div class="sg-sub">全オート戦闘で素材・コイン・石を入手</div></div>
+    <div class="sg-wallet" data-wallet></div></div>
+  <div class="sg-scroll" id="sg-quest-body"></div>
+  <nav class="sg-bottomnav" data-nav="quest"></nav>
+</section>
+<!-- SOSHAGE: FARM -->
+<section id="scr-farm" class="screen sg-screen">
+  <div class="sg-head"><button class="sg-back" data-go="scr-main" aria-label="メインへ戻る">←</button>
+    <div><div class="sg-title">🌱 畑</div><div class="sg-sub">未開放</div></div>
+    <div class="sg-wallet" data-wallet></div></div>
+  <div class="sg-scroll"><div class="sg-card sg-lock"><div class="big">🌱</div><h2>畑は未開放です</h2>
+    <p class="sg-note">近日公開予定。種をまいて、強化素材や特別な作物を育てる場所になる予定です。<br>今は「強化素材集め」で素材を集めてください。</p>
+    <button class="sg-btn primary" data-go="scr-quest" style="margin-top:14px">⛏️ 強化素材集めへ</button></div></div>
+  <nav class="sg-bottomnav" data-nav="farm"></nav>
+</section>
+<!-- SOSHAGE: ENHANCE -->
+<section id="scr-enhance" class="screen sg-screen">
+  <div class="sg-head"><button class="sg-back" data-go="scr-main" aria-label="メインへ戻る">←</button>
+    <div><div class="sg-title">🔨 強化</div><div class="sg-sub">キャラ・装備をLv10000まで強化</div></div>
+    <div class="sg-wallet" data-wallet></div></div>
+  <div class="sg-scroll" id="sg-enhance-body"></div>
+  <nav class="sg-bottomnav" data-nav="enhance"></nav>
+</section>
+<!-- SOSHAGE: FORMATION -->
+<section id="scr-formation" class="screen sg-screen">
+  <div class="sg-head"><button class="sg-back" data-go="scr-main" aria-label="メインへ戻る">←</button>
+    <div><div class="sg-title">👥 編成</div><div class="sg-sub">5体まで出陣・装備もここで変更</div></div>
+    <div class="sg-wallet" data-wallet></div></div>
+  <div class="sg-scroll" id="sg-formation-body"></div>
+  <nav class="sg-bottomnav" data-nav="formation"></nav>
+</section>
+<!-- SOSHAGE: GACHA -->
+<section id="scr-gacha" class="screen sg-screen">
+  <div class="sg-head"><button class="sg-back" data-go="scr-main" aria-label="メインへ戻る">←</button>
+    <div><div class="sg-title">🎰 ガチャ</div><div class="sg-sub">キャラ・武器・防具</div></div>
+    <div class="sg-wallet" data-wallet></div></div>
+  <div class="sg-scroll" id="sg-gacha-body"></div>
+  <nav class="sg-bottomnav" data-nav="gacha"></nav>
+</section>
+<!-- SOSHAGE: FREE BATTLE -->
+<section id="scr-free" class="screen sg-screen">
+  <div class="sg-head"><button class="sg-back" data-go="scr-main" aria-label="メインへ戻る">←</button>
+    <div><div class="sg-title">🥊 フリー対戦</div><div class="sg-sub">過去作の敵を倒して仲間にしよう</div></div>
+    <div class="sg-wallet" data-wallet></div></div>
+  <div class="sg-scroll" id="sg-free-body"></div>
+  <nav class="sg-bottomnav" data-nav="free"></nav>
+</section>
+<div class="sg-modal" id="sg-modal" role="dialog" aria-modal="true"><div class="sg-dialog" id="sg-dialog"></div></div>
+<div class="sg-toast" id="sg-toast" aria-live="polite"></div>
 </div>
 
 <script>
@@ -4738,6 +4934,741 @@ document.getElementById("ab-btn-home").addEventListener("click",()=>{
   if(fx)btns.insertBefore(b,fx);else btns.appendChild(b);
 })();
 window.initAutoBattle=initAutoBattle;window.AB=AB;window.AB_CONFIGS=AB_CONFIGS;
+</script>
+
+<script>
+"use strict";
+/* ============================================================
+   SOSHAGE EXTENSION ― ホーム/メイン/ストーリー/素材集め/畑/
+   強化/編成/ガチャ/装備。会話劇原稿は変更しない。
+   ============================================================ */
+(function(){
+const $s=s=>document.querySelector(s), $$s=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.floor(n).toLocaleString("ja-JP");
+const RARITIES=["R","SR","SSR","UR","LR"];
+const RARITY_MUL={N:.7,R:1,SR:1.8,SSR:3.4,UR:7,LR:18};
+const GACHA_RATES={R:79.88,SR:17,SSR:3,UR:0.1,LR:0.02}; /* 合計100% */
+const ARMOR_RATES={R:79.90,SR:17,SSR:3,UR:0.1}; /* 防具にLRなし */
+const SLOTS=[{id:"weapon",name:"武器",icon:"⚔️"},{id:"head",name:"頭",icon:"⛑️"},{id:"body",name:"胴",icon:"🥋"},{id:"arms",name:"腕",icon:"🧤"},{id:"legs",name:"脚",icon:"🥾"},{id:"accessory",name:"アクセサリー",icon:"💎"}];
+const ARMOR_SLOTS=SLOTS.slice(1);
+
+/* ---------- キャラ定義（図鑑ベース＋ガチャ格付け） ---------- */
+const GACHA_RARITY={"cat-earth1":"R","frog-earth1":"R","tamura-earth1":"R","oni-ooya":"R",
+ "dev-earth1":"SR","kusobaka":"SR","reviewer":"SR",
+ "ufo-king":"SSR","infinity":"SSR","aphrodite":"SSR",
+ "dev-gx":"UR","watcher":"UR","ebi":"UR","himawari":"UR","maguro":"UR","yogibo":"UR","hanako":"UR","cat-hell":"UR","doctor":"UR",
+ "pien":"LR","frog-true":"LR","cat-eden":"LR","michael":"LR","tamura-eternity":"LR","salmon":"LR"};
+const AB_ID={"dev-earth1":"dev","cat-earth1":"cat","frog-earth1":"frog","tamura-earth1":"tamura","oni-ooya":"oniooya",
+ "kusobaka":"kusobaka","reviewer":"reviewer","ufo-king":"ufo","aphrodite":"aphro","dev-gx":"gx","watcher":"watcher",
+ "ebi":"ebi","himawari":"himawari","maguro":"maguro","yogibo":"yogibo","hanako":"hanako","cat-hell":"darkcat",
+ "doctor":"hakase","pien":"pien","frog-true":"kaeru","cat-eden":"neko","michael":"michael","salmon":"salmon"};
+/* 図鑑に無い戦闘用ステータスを補う */
+Object.assign(AB_CHARS,{
+ "eternity":{name:"マルチバーサルエターニティ",emoji:"🕴️",color:"#ffb066",role:"宇宙の核",hp:96,atk:9.6,def:.38,spd:8.6,range:18,crit:.24,dodge:.16,skill:"宇宙の重圧",ult:"マルチバーサル・クラッシュ",kind:"melee"},
+ "infinity":{name:"マルチバーサルインフィニティ",emoji:"♾️",color:"#c8a0ff",role:"可能性の具現化",hp:72,atk:7.4,def:.30,spd:8.8,range:30,crit:.18,dodge:.20,skill:"無限の分岐",ult:"全可能性の収束",kind:"ranged"},
+ "the-dev-ab":{name:"THE 開発者",emoji:"👨‍💻",color:"#ff2020",role:"神格",hp:120,atk:11,def:.45,spd:8,range:22,crit:.25,dodge:.18,skill:"世界の記述",ult:"全消去",kind:"ranged"}
+});
+AB_ID["tamura-eternity"]="eternity"; AB_ID["infinity"]="infinity"; AB_ID["the-dev"]="the-dev-ab";
+function charDef(id){return CODEX.find(c=>c.id===id);}
+function charRarity(id){return GACHA_RARITY[id]||(charDef(id)?charDef(id).rarity:"R");}
+function charName(id){const c=charDef(id);return c?c.name:id;}
+function charEmoji(id){const c=charDef(id);return c?c.emoji:"❓";}
+
+/* ---------- 装備カタログ：武器 各レア10種 / 防具 部位×各レア10種 ---------- */
+const W_NAMES={
+ R:["木刀","鉄の剣","訓練用ナイフ","竹槍","石斧","銅の短剣","旅人の杖","鉄拳グローブ","木の弓","錆びた大剣"],
+ SR:["銀の剣","炎の短剣","氷結の槍","雷鳴の斧","風切りの弓","聖なる杖","黒鉄の大剣","毒牙のナイフ","水流の鞭","大地のハンマー"],
+ SSR:["緋焔の剣","蒼氷の槍","雷帝の斧","月光の弓","星屑の杖","闇夜の大剣","聖光のレイピア","龍鱗の刀","時空の短剣","幻影の双剣"],
+ UR:["天界の聖剣","地獄の魔剣","虚無の刃","時間逆流の槍","空間断裂の斧","構造分解の弓","死神の鎌","EDENの杖","宇宙創造の掌具","記録固定の筆"],
+ LR:["終焉の開幕剣","天国創造の聖杖","地獄統率の魔剣","虚無帰還の刃","時間停止の槍","空間崩壊の斧","全記録の書","死の宣告鎌","宇宙核の大剣","ゲーム破壊の鍵"]};
+const W_ICONS=["🗡️","⚔️","🔪","🔱","🪓","🏹","🪄","🥊","🔨","🗝️"];
+const LR_ABILITIES=[
+ {type:"opening",mult:15,desc:"開幕：敵全員に攻撃力の1500%ダメージ"},
+ {type:"openingHeal",mult:8,desc:"開幕：敵全員に攻撃力の800%ダメージ＋味方全員を大回復"},
+ {type:"ultFull",desc:"開幕：必殺ゲージMAXで開始"},
+ {type:"atkBuff",desc:"常時：味方全員の攻撃力+60%"},
+ {type:"critBuff",desc:"常時：会心率+45%・会心ダメージ大幅UP"},
+ {type:"defBreak",desc:"開幕：敵全員の防御を大幅に下げる"},
+ {type:"shield",desc:"開幕：味方全員に最大HP60%のバリア"},
+ {type:"opening",mult:12,desc:"開幕：敵全員に攻撃力の1200%ダメージ（回避不可）"},
+ {type:"revive",desc:"常時：味方全員が一度だけHP40%で復活"},
+ {type:"allBuff",desc:"常時：攻撃・防御・会心・回避が全て大幅UP"}];
+const A_NAMES={
+ head:["布の帽子","革の兜","鉄の兜","銀の冠","炎の兜","氷の冠","雷の兜","星の髪飾り","天界の輪","地獄の角兜"],
+ body:["布の服","革の鎧","鉄の鎧","銀の鎧","炎の鎧","氷の鎧","雷の鎧","星屑のローブ","天界の衣","地獄の鎧"],
+ arms:["布の手袋","革の籠手","鉄の籠手","銀の腕輪","炎の拳甲","氷の腕甲","雷の籠手","星の腕輪","天界の籠手","地獄の爪"],
+ legs:["布の靴","革のブーツ","鉄の具足","銀のブーツ","炎の靴","氷のブーツ","雷の靴","星屑の靴","天界の靴","地獄の具足"],
+ accessory:["木のペンダント","銅の指輪","銀の指輪","金の首飾り","炎の宝石","氷の宝石","雷の宝石","星の宝石","天界の宝玉","地獄の宝玉"]};
+const R_PREFIX={R:"",SR:"上質な",SSR:"輝く",UR:"神話の"};
+const EQUIP={};
+RARITIES.forEach(r=>{W_NAMES[r].forEach((n,i)=>{
+  const id="w-"+r+"-"+i;
+  EQUIP[id]={id,slot:"weapon",rarity:r,name:n,icon:W_ICONS[i],ability:r==="LR"?LR_ABILITIES[i]:null};
+});});
+ARMOR_SLOTS.forEach(slot=>{["R","SR","SSR","UR"].forEach(r=>{A_NAMES[slot.id].forEach((n,i)=>{
+  const id="a-"+slot.id+"-"+r+"-"+i;
+  EQUIP[id]={id,slot:slot.id,rarity:r,name:R_PREFIX[r]+n,icon:slot.icon,ability:null};
+});});});
+function equipBase(e){
+  const m=RARITY_MUL[e.rarity];
+  if(e.slot==="weapon")return{atk:Math.round(90*m),hp:Math.round(24*m),def:0};
+  return{atk:Math.round(9*m),hp:Math.round(150*m),def:Math.min(.34,.012*m)};
+}
+function equipStats(e,lv){
+  const b=equipBase(e),k=1+(lv-1)*.01;
+  return{atk:b.atk*k,hp:b.hp*k,def:Math.min(.6,b.def*(1+(lv-1)*.012))};
+}
+
+/* ---------- セーブデータ ---------- */
+const SAVE_KEY="resubaS3SoshageV1";
+let S=null;
+function defaultSave(){
+  return{ver:1,gems:6000,coins:80000,mats:2500,playerLv:1,exp:0,
+    chars:{"dev-earth1":{lv:1},"cat-earth1":{lv:1},"frog-earth1":{lv:1},"tamura-earth1":{lv:1},"oni-ooya":{lv:1}},
+    equips:Object.fromEntries(Object.keys(EQUIP).map(id=>[id,{lv:10000}])),grantAllEquip:true,
+    equipped:{"dev-earth1":{weapon:"w-R-0",head:"a-head-R-0",body:"a-body-R-0"}},
+    party:["dev-earth1","cat-earth1","frog-earth1","tamura-earth1","oni-ooya"],
+    cleared:{},questClears:{},gachaCount:0};
+}
+function loadSave(){
+  try{const raw=localStorage.getItem(SAVE_KEY);if(raw){S=Object.assign(defaultSave(),JSON.parse(raw));
+    if(!S.grantAllEquip){Object.keys(EQUIP).forEach(id=>{S.equips[id]={lv:10000};});S.grantAllEquip=true;saveGame();}
+    return;}}catch(e){}
+  S=defaultSave();saveGame();
+}
+function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){} renderWallets();}
+function ownedChars(){return Object.keys(S.chars).filter(id=>charDef(id));}
+function ownedEquips(){return Object.keys(S.equips).filter(id=>EQUIP[id]);}
+function charLv(id){return (S.chars[id]&&S.chars[id].lv)||1;}
+function equipLv(id){return (S.equips[id]&&S.equips[id].lv)||1;}
+function addExp(n){S.exp+=n;while(S.exp>=S.playerLv*100){S.exp-=S.playerLv*100;S.playerLv++;}}
+
+/* ---------- 共通UI ---------- */
+let toastTimer=null;
+function toast(msg){const t=$s("#sg-toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),2600);}
+function openModal(html){$s("#sg-dialog").innerHTML=html;$s("#sg-modal").classList.add("on");}
+function closeModal(){$s("#sg-modal").classList.remove("on");}
+$s("#sg-modal").addEventListener("click",e=>{if(e.target.id==="sg-modal")closeModal();});
+function walletHTML(){return '<span class="sg-coin">💎 <b>'+fmt(S.gems)+'</b></span><span class="sg-coin">🪙 <b>'+fmt(S.coins)+'</b></span><span class="sg-coin">🔩 <b>'+fmt(S.mats)+'</b></span>';}
+function renderWallets(){$$s("[data-wallet]").forEach(el=>el.innerHTML=walletHTML());}
+const NAV=[["home","🏠","ホーム","scr-home"],["story","📖","ストーリー","scr-sgstory"],["quest","⛏️","素材集め","scr-quest"],["gacha","🎰","ガチャ","scr-gacha"],["formation","👥","編成","scr-formation"]];
+function renderNavs(){
+  $$s("[data-nav]").forEach(nav=>{
+    const cur=nav.dataset.nav;
+    nav.innerHTML=NAV.map(n=>'<button data-navgo="'+n[3]+'" class="'+(cur===n[0]?"on":"")+'"><span>'+n[1]+'</span>'+n[2]+'</button>').join("");
+  });
+  $$s("[data-navgo]").forEach(b=>b.addEventListener("click",()=>goScreen(b.dataset.navgo)));
+  $$s("[data-go]").forEach(b=>{if(!b.dataset.bound){b.dataset.bound="1";b.addEventListener("click",()=>goScreen(b.dataset.go));}});
+}
+function goScreen(id){
+  try{sfx.select();}catch(e){}
+  if(id==="scr-home")renderHome();
+  if(id==="scr-main")renderMain();
+  if(id==="scr-sgstory")renderStorySelect();
+  if(id==="scr-quest")renderQuest();
+  if(id==="scr-enhance")renderEnhance();
+  if(id==="scr-formation")renderFormation();
+  if(id==="scr-gacha")renderGacha();
+  if(id==="scr-free")renderFree();
+  renderWallets();
+  showScreen(id);
+}
+window.sgGo=goScreen;
+
+/* ---------- ホーム / メイン ---------- */
+function partyPower(){
+  return S.party.reduce((a,id)=>a+charPower(id),0);
+}
+function charPower(id){
+  const base=AB_CHARS[AB_ID[id]]||AB_CHARS.dev, lv=charLv(id), rm=RARITY_MUL[charRarity(id)];
+  let p=(base.hp*8200+base.atk*46000)*rm*Math.min(1e12,Math.pow(1.01,lv-1));
+  const eq=S.equipped[id]||{};
+  Object.values(eq).forEach(eid=>{if(EQUIP[eid]){const st=equipStats(EQUIP[eid],equipLv(eid));p+=st.atk*9+st.hp*1.4+st.def*90000;}});
+  return Math.round(p);
+}
+function renderHome(){
+  const lead=S.party[0]||"dev-earth1", c=charDef(lead);
+  $s("#sg-home-body").innerHTML=
+   '<div class="sg-player"><div class="sg-avatar">'+esc(charEmoji(lead))+'</div><div class="sg-grow">'
+   +'<div class="nm">たろ <span class="sg-tag">Rank '+S.playerLv+'</span></div>'
+   +'<div class="lv">所持キャラ '+ownedChars().length+'体 ／ 装備 '+ownedEquips().length+'種 ／ 編成戦力 '+fmt(partyPower())+'</div>'
+   +'<div class="sg-exp"><i style="width:'+Math.min(100,S.exp/(S.playerLv*100)*100)+'%"></i></div></div>'
+   +'<div>'+walletHTML()+'</div></div>'
+   +'<div class="sg-hero"><div class="sg-face">'+esc(charEmoji(lead))+'</div>'
+   +'<h2>'+esc(c?c.name:"開発者")+'</h2><p>'+esc(c?c.form:"")+'<br>Lv'+charLv(lead)+' ／ '+charRarity(lead)+' ／ 戦力 '+fmt(charPower(lead))+'</p>'
+   +'<button class="sg-bigbtn" id="sg-home-main">▶ メインへ</button></div>'
+   +'<div class="sg-grid">'
+   +'<button class="sg-tile" data-home-go="scr-sgstory"><span class="ic">📖</span><b>ストーリー</b><small>第1話〜第5話。会話劇はスキップ可能。</small></button>'
+   +'<button class="sg-tile" data-home-go="scr-gacha"><span class="ic">🎰</span><b>ガチャ</b><small>UR 0.1% ／ LR 0.02%。キャラ・武器・防具。</small><span class="sg-badge">NEW</span></button>'
+   +'<button class="sg-tile" data-home-go="scr-quest"><span class="ic">⛏️</span><b>強化素材集め</b><small>EASY〜EXTRA HARDで素材ドロップ。</small></button>'
+   +'<button class="sg-tile" data-home-go="scr-formation"><span class="ic">👥</span><b>編成・装備</b><small>5体を選んで武器・防具を装備。</small></button>'
+   +'</div>'
+   +'<div class="sg-card" style="margin-top:12px"><b>お知らせ</b><p class="sg-note">ソシャゲ化アップデート：ホーム／メイン／ガチャ／強化／編成／素材集めを追加しました。畑は未開放（近日公開）です。データはこの端末に自動保存されます。</p></div>';
+  $s("#sg-home-main").addEventListener("click",()=>goScreen("scr-main"));
+  $$s("[data-home-go]").forEach(b=>b.addEventListener("click",()=>goScreen(b.dataset.homeGo)));
+}
+function renderMain(){
+  const tiles=[
+   ["scr-codex","📖","図鑑","キャラ図鑑（カード帳）。所持状況も表示。",""],
+   ["scr-sgstory","🎬","ストーリー","第1話〜第5話を選んで開始。",""],
+   ["scr-quest","⛏️","強化素材集め","EASY〜EXTRA HARD。全オート戦闘。",""],
+   ["scr-farm","🌱","畑","未開放・近日公開。","locked"],
+   ["scr-enhance","🔨","強化","キャラ・装備をLv10000まで。",""],
+   ["scr-formation","👥","編成","5体選択＋武器・防具の装備。",""],
+   ["scr-gacha","🎰","ガチャ","キャラ・武器・防具。LRは武器とキャラのみ。",""],
+   ["scr-free","🥊","フリー対戦","過去作の敵全26体。倒せば仲間になる。",""],
+   ["scr-fx","✨","演出ギャラリー","全1150演出＋強度設定。",""]];
+  $s("#sg-main-body").innerHTML='<div class="sg-card"><div class="sg-row"><div class="sg-grow"><b>編成戦力 '+fmt(partyPower())+'</b>'
+   +'<div class="sg-note">'+S.party.map(id=>esc(charEmoji(id))+" "+esc(charName(id))+" Lv"+charLv(id)).join(" ／ ")+'</div></div>'
+   +'<button class="sg-btn" id="sg-main-formation">編成</button></div></div>'
+   +'<div class="sg-grid">'+tiles.map(t=>'<button class="sg-tile '+t[4]+'" data-main-go="'+t[0]+'"><span class="ic">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small>'
+     +(t[4]==="locked"?'<span class="sg-badge gray">未開放</span>':"")+'</button>').join("")+'</div>';
+  $s("#sg-main-formation").addEventListener("click",()=>goScreen("scr-formation"));
+  $$s("[data-main-go]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.mainGo;
+    if(id==="scr-codex"){try{renderCodexFilters();renderCodex();}catch(e){} showScreen(id);return;}
+    if(id==="scr-fx"){const b2=document.getElementById("btn-fx");if(b2)b2.click();return;}
+    goScreen(id);
+  }));
+}
+
+/* ---------- ストーリー選択 ---------- */
+const EPISODES_META=[
+ {ep:()=>EPISODE,no:1,title:"強すぎて、寂しい",desc:"田村くんを倒した日の夕方。最強の男の、小さな寂しさ。",icon:"🧑‍💻"},
+ {ep:()=>EPISODE2,no:2,title:"止まった世界",desc:"時が止まる。理が書き換わる。勝てない敵、ピエンターズ。",icon:"🌀"},
+ {ep:()=>EPISODE3,no:3,title:"玉座のねこ",desc:"敵は大天使ミカエル。癒しの力で天国を創る。",icon:"👼"},
+ {ep:()=>EPISODE4,no:4,title:"ガーディアンズ",desc:"死のエビ、時のヒマワリ。二つの危機。",icon:"🌻"},
+ {ep:()=>EPISODE5,no:5,title:"地獄のねこ",desc:"地獄の再建、サーモンの正体。ねことの永遠の別れ。",icon:"🐈‍⬛"}];
+function renderStorySelect(){
+  $s("#sg-story-body").innerHTML='<p class="sg-note">話を選んで開始。会話劇の途中で右下の「⏭ スキップ」から戦闘前後を飛ばせます。編成した5体で戦闘に出陣します。クリア報酬：初回 💎300＋素材、再クリア 💎30。</p>'
+   +EPISODES_META.map(m=>{
+     const ep=m.ep(), cleared=S.cleared[ep.id];
+     return '<div class="sg-card"><div class="sg-row"><div style="font-size:44px">'+m.icon+'</div><div class="sg-grow">'
+      +'<b>第'+m.no+'話「'+esc(m.title)+'」</b> '+(cleared?'<span class="sg-tag" style="color:#7dffb0">CLEAR</span>':"")
+      +'<div class="sg-note">'+esc(m.desc)+'</div></div>'
+      +'<button class="sg-btn primary" data-ep="'+m.no+'">▶ 開始</button></div></div>';
+   }).join("");
+  $$s("[data-ep]").forEach(b=>b.addEventListener("click",()=>{
+    const m=EPISODES_META[Number(b.dataset.ep)-1];
+    startEpisode(m.ep());
+  }));
+}
+
+/* ---------- 強化素材集め ---------- */
+const QUESTS=[
+ {id:"easy",name:"EASY",label:"イージー",scale:.55,enemyMul:.7,mats:180,coins:600,gems:10,exp:20,desc:"初心者向け。まずはここで素材集め。",enemies:["tamura","tamura2","tamura2","bird","reviewer"],bossName:"田村くん"},
+ {id:"normal",name:"NORMAL",label:"ノーマル",scale:.95,enemyMul:1,mats:520,coins:1600,gems:15,exp:45,desc:"編成を整えたらここ。素材がぐっと増える。",enemies:["ufo","tamura2","reviewer","bird","kusobaka"],bossName:"UFOきんぐ"},
+ {id:"hard",name:"HARD",label:"ハード",scale:1.55,enemyMul:1.45,mats:1500,coins:4200,gems:25,exp:90,desc:"強化したキャラ・装備が欲しい難易度。",enemies:["himawari","yogibo","hanako","maguro","watcher"],bossName:"ヒマワリ"},
+ {id:"vhard",name:"VERY HARD",label:"ベリーハード",scale:2.5,enemyMul:2.1,mats:4200,coins:11000,gems:40,exp:170,desc:"UR級の戦力推奨。ドロップは大量。",enemies:["michael","aphro","ebi","hanako","watcher"],bossName:"ミカエル"},
+ {id:"xhard",name:"EXTRA HARD",label:"エクストラハード",scale:4.2,enemyMul:3.2,mats:12000,coins:30000,gems:80,exp:320,desc:"LR武器・高レベル強化が前提の最高難度。",enemies:["pien","pien95","pien95","darkcat","enma"],bossName:"ピエンターズ"}];
+let currentQuest=null;
+function renderQuest(){
+  $s("#sg-quest-body").innerHTML='<div class="sg-card"><b>現在の編成戦力 '+fmt(partyPower())+'</b><div class="sg-note">'
+   +S.party.map(id=>esc(charEmoji(id))+" "+esc(charName(id))+" Lv"+charLv(id)).join(" ／ ")
+   +'</div><button class="sg-btn" id="sg-quest-formation" style="margin-top:9px">👥 編成を変更</button></div>'
+   +'<div class="sg-diff">'+QUESTS.map((q,i)=>'<button data-quest="'+i+'"><b>'+q.name+'</b> <span class="sg-tag">'+q.label+'</span>'
+     +(S.questClears[q.id]?'<span class="sg-tag" style="color:#7dffb0">CLEAR ×'+S.questClears[q.id]+'</span>':"")
+     +'<small>'+esc(q.desc)+'<br>ボス：'+esc(q.bossName)+' ／ 報酬：🔩'+fmt(q.mats)+' 🪙'+fmt(q.coins)+' 💎'+q.gems+'</small></button>').join("")+'</div>';
+  $s("#sg-quest-formation").addEventListener("click",()=>goScreen("scr-formation"));
+  $$s("[data-quest]").forEach(b=>b.addEventListener("click",()=>startQuest(QUESTS[Number(b.dataset.quest)])));
+}
+function startQuest(q){
+  currentQuest=q;
+  const fakeEp={id:"QUEST-"+q.id,title:"強化素材集め "+q.name,pre:[],post:[],ending:null};
+  AB_CONFIGS[fakeEp.id]={stage:"強化素材集め ― "+q.name,mode:"win",scale:q.scale,
+    allies:S.party.map(id=>AB_ID[id]||"dev"),enemies:q.enemies.slice(),
+    note:q.name+"：ボスは"+q.bossName+"。勝てば 🔩"+fmt(q.mats)+" 🪙"+fmt(q.coins)+" 💎"+q.gems+"。",
+    winSub:"素材を入手した！",loseSub:"敗北……。編成・強化・ガチャで戦力を上げよう。"};
+  try{ac();BGM.start("battle");}catch(e){}
+  initAutoBattle(fakeEp,false);
+}
+
+/* ---------- ガチャ ---------- */
+let gachaTab="char";
+const GACHA_COST=300;
+function rollRarity(tab){
+  const rates=tab==="armor"?ARMOR_RATES:GACHA_RATES;
+  let r=Math.random()*100;
+  for(const k of ["LR","UR","SSR","SR","R"]){if(rates[k]==null)continue;if(r<rates[k])return k;r-=rates[k];}
+  return "R";
+}
+function pickOne(tab){
+  const rarity=rollRarity(tab);
+  if(tab==="char"){
+    const pool=Object.keys(GACHA_RARITY).filter(id=>GACHA_RARITY[id]===rarity);
+    const id=pool[Math.floor(Math.random()*pool.length)];
+    return{kind:"char",id,rarity};
+  }
+  const pool=Object.values(EQUIP).filter(e=>e.rarity===rarity&&(tab==="weapon"?e.slot==="weapon":e.slot!=="weapon"));
+  const e=pool[Math.floor(Math.random()*pool.length)];
+  return{kind:"equip",id:e.id,rarity};
+}
+function dupMats(rarity){return{R:60,SR:180,SSR:600,UR:3000,LR:20000}[rarity]||60;}
+function applyPull(p){
+  if(p.kind==="char"){
+    if(S.chars[p.id]){const m=dupMats(p.rarity);S.mats+=m;return{...p,dup:true,msg:"ダブり→🔩"+fmt(m)};}
+    S.chars[p.id]={lv:1};return{...p,dup:false,msg:"NEW!"};
+  }
+  if(S.equips[p.id]){const m=dupMats(p.rarity);S.mats+=m;return{...p,dup:true,msg:"ダブり→🔩"+fmt(m)};}
+  S.equips[p.id]={lv:1};return{...p,dup:false,msg:"NEW!"};
+}
+function pullHTML(p,i){
+  const isChar=p.kind==="char";
+  const name=isChar?charName(p.id):EQUIP[p.id].name;
+  const sub=isChar?(charDef(p.id)?charDef(p.id).form:""):(SLOTS.find(s=>s.id===EQUIP[p.id].slot).name+(EQUIP[p.id].ability?"／"+EQUIP[p.id].ability.desc:""));
+  const icon=isChar?charEmoji(p.id):EQUIP[p.id].icon;
+  return '<div class="sg-pull" style="animation-delay:'+(i*0.09)+'s;border-color:'+(p.rarity==="LR"?"#ff2020":p.rarity==="UR"?"#ffd700":"#343a55")+'">'
+   +'<b class="r-'+p.rarity+'">'+p.rarity+'</b><span class="fc">'+esc(icon)+'</span><div class="nm">'+esc(name)+'</div>'
+   +'<small>'+esc(sub)+'</small><small style="color:'+(p.dup?"#aeb6c9":"#7dffb0")+'">'+esc(p.msg)+'</small></div>';
+}
+function doGacha(count){
+  const cost=GACHA_COST*count;
+  if(S.gems<cost){toast("💎が足りません（必要 "+fmt(cost)+"）。素材集めやストーリーで集めよう");return;}
+  S.gems-=cost;S.gachaCount+=count;
+  const results=[];
+  for(let i=0;i<count;i++)results.push(applyPull(pickOne(gachaTab)));
+  saveGame();
+  try{sfx.win();if(typeof fxPlay==="function")fxPlay(fxPick("climax","gacha|"+Date.now()),{host:document.getElementById("scr-gacha"),chip:false});}catch(e){}
+  const best=results.some(r=>r.rarity==="LR")?"LR出現！！":results.some(r=>r.rarity==="UR")?"UR出現！":"ガチャ結果";
+  openModal('<h3>🎰 '+best+'</h3><p class="sg-note">ダブりは自動で強化素材🔩に変換されます。</p>'
+   +'<div class="sg-gacha-result'+(count===1?" one":"")+'">'+results.map(pullHTML).join("")+'</div>'
+   +'<div class="actions"><button class="sg-btn" id="sg-gacha-close">閉じる</button>'
+   +'<button class="sg-btn primary" id="sg-gacha-again">もう'+count+'回（💎'+fmt(cost)+'）</button></div>');
+  $s("#sg-gacha-close").addEventListener("click",()=>{closeModal();renderGacha();renderWallets();});
+  $s("#sg-gacha-again").addEventListener("click",()=>{closeModal();doGacha(count);});
+  renderGacha();
+}
+function renderGacha(){
+  const rates=gachaTab==="armor"?ARMOR_RATES:GACHA_RATES;
+  const lrChars=Object.keys(GACHA_RARITY).filter(id=>GACHA_RARITY[id]==="LR");
+  $s("#sg-gacha-body").innerHTML=
+   '<div class="sg-tabs"><button data-gtab="char" class="'+(gachaTab==="char"?"on":"")+'">👥 キャラ</button>'
+   +'<button data-gtab="weapon" class="'+(gachaTab==="weapon"?"on":"")+'">⚔️ 武器</button>'
+   +'<button data-gtab="armor" class="'+(gachaTab==="armor"?"on":"")+'">🛡️ 防具</button></div>'
+   +'<div class="sg-hero"><div class="sg-face">'+(gachaTab==="char"?"👼":gachaTab==="weapon"?"🗡️":"🛡️")+'</div>'
+   +'<h2>'+(gachaTab==="char"?"キャラガチャ":gachaTab==="weapon"?"武器ガチャ":"防具ガチャ")+'</h2>'
+   +'<p>'+(gachaTab==="char"?"LR："+lrChars.map(id=>esc(charEmoji(id))+esc(charName(id))).join("・")
+        :gachaTab==="weapon"?"LR武器は10種。ゲーム破壊級の特殊能力付き。"
+        :"頭・胴・腕・脚・アクセサリー。各部位×各レア10種。LRは武器のみ。")+'</p>'
+   +'<div class="sg-rates">'+["R","SR","SSR","UR","LR"].map(r=>'<div><b class="r-'+r+'">'+r+'</b>'+(rates[r]!=null?rates[r]+"%":"なし")+'</div>').join("")+'</div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px">'
+   +'<button class="sg-btn" id="sg-pull1">単発<br>💎'+GACHA_COST+'</button>'
+   +'<button class="sg-btn pink" id="sg-pull10">10連<br>💎'+fmt(GACHA_COST*10)+'</button></div>'
+   +'<p class="sg-note" style="text-align:center;margin-top:9px">所持 💎'+fmt(S.gems)+' ／ 累計 '+fmt(S.gachaCount)+'回 ／ ダブりは🔩変換</p></div>'
+   +'<div class="sg-card" style="margin-top:12px"><b>排出率</b><p class="sg-note">'
+   +(gachaTab==="armor"?"R 79.90% ／ SR 17% ／ SSR 3% ／ UR 0.1% ／ LRなし（防具にLRはありません）"
+                        :"R 79.88% ／ SR 17% ／ SSR 3% ／ UR 0.1% ／ LR 0.02%")
+   +'<br>武器は各レア10種、防具は部位ごとに各レア10種（全250種）。キャラは全'+Object.keys(GACHA_RARITY).length+'体。</p></div>';
+  $$s("[data-gtab]").forEach(b=>b.addEventListener("click",()=>{gachaTab=b.dataset.gtab;renderGacha();}));
+  $s("#sg-pull1").addEventListener("click",()=>doGacha(1));
+  $s("#sg-pull10").addEventListener("click",()=>doGacha(10));
+  renderWallets();
+}
+
+/* ---------- 強化 ---------- */
+let enhanceTab="char", enhanceSel=null;
+function enhanceCost(rarity,lv){const base={N:8000,R:12000,SR:20000,SSR:35000,UR:60000,LR:120000}[rarity]||12000;return Math.ceil(base*Math.pow(1+lv/25,1.5));}
+function enhanceCoinCost(rarity,lv){return enhanceCost(rarity,lv)*2;}
+function doEnhance(kind,id,times){
+  let done=0;
+  for(let i=0;i<times;i++){
+    const lv=kind==="char"?charLv(id):equipLv(id);
+    if(lv>=10000)break;
+    const rarity=kind==="char"?charRarity(id):EQUIP[id].rarity;
+    const mc=enhanceCost(rarity,lv),cc=enhanceCoinCost(rarity,lv);
+    if(S.mats<mc||S.coins<cc)break;
+    S.mats-=mc;S.coins-=cc;
+    if(kind==="char")S.chars[id].lv++;else S.equips[id].lv++;
+    done++;
+  }
+  if(done>0){addExp(done*5);saveGame();try{sfx.heal();}catch(e){}toast("Lvアップ！ +"+done);}
+  else toast("素材かコインが足りません。素材集めへ行こう");
+  renderEnhance();
+}
+function renderEnhance(){
+  const isChar=enhanceTab==="char";
+  const ids=isChar?ownedChars().sort((a,b)=>RARITIES.indexOf(charRarity(b))-RARITIES.indexOf(charRarity(a))||charLv(b)-charLv(a))
+                   :ownedEquips().sort((a,b)=>RARITIES.indexOf(EQUIP[b].rarity)-RARITIES.indexOf(EQUIP[a].rarity)||equipLv(b)-equipLv(a));
+  if(!enhanceSel||!ids.includes(enhanceSel))enhanceSel=ids[0]||null;
+  let detail="";
+  if(enhanceSel){
+    const id=enhanceSel,lv=isChar?charLv(id):equipLv(id),rarity=isChar?charRarity(id):EQUIP[id].rarity;
+    const mc=enhanceCost(rarity,lv),cc=enhanceCoinCost(rarity,lv);
+    const name=isChar?charName(id):EQUIP[id].name, icon=isChar?charEmoji(id):EQUIP[id].icon;
+    const sub=isChar?(charDef(id)?charDef(id).form:""):(SLOTS.find(s=>s.id===EQUIP[id].slot).name+(EQUIP[id].ability?"／"+EQUIP[id].ability.desc:""));
+    detail='<div class="sg-card"><div class="sg-row"><div style="font-size:52px">'+esc(icon)+'</div><div class="sg-grow">'
+     +'<b class="r-'+rarity+'">'+rarity+'</b> <b>'+esc(name)+'</b><div class="sg-note">'+esc(sub)+'</div>'
+     +'<b>Lv'+fmt(lv)+' / 10000</b>'+(isChar?' <span class="sg-note">戦力 '+fmt(charPower(id))+'</span>':"")+'</div></div>'
+     +(lv>=10000?'<p class="sg-note">最大レベル到達！</p>'
+       :'<p class="sg-note">次のLv必要：🔩'+fmt(mc)+'（所持 '+fmt(S.mats)+'）／ 🪙'+fmt(cc)+'（所持 '+fmt(S.coins)+'）<br>1レベルで全ステータス+1%。必要素材は素材集め約'+Math.max(1,Math.round(mc/45000*10)/10)+'時間分で、レベルが上がるほど増えます。</p>'
+       +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="sg-btn primary" id="sg-enh1">＋1 Lv</button>'
+       +'<button class="sg-btn" id="sg-enh10">＋10 Lv（可能な分）</button></div>')
+     +'</div>';
+  }
+  $s("#sg-enhance-body").innerHTML=
+   '<div class="sg-tabs two"><button data-etab="char" class="'+(isChar?"on":"")+'">👥 キャラ強化</button>'
+   +'<button data-etab="equip" class="'+(!isChar?"on":"")+'">⚔️ 装備強化</button></div>'
+   +detail
+   +'<p class="sg-note">強化したい'+(isChar?"キャラ":"装備")+'をタップで選択（所持 '+(isChar?ownedChars().length+"体":ownedEquips().length+"種")+'）'+(isChar?"":" 全装備Lv10000所持中（上位60種表示）")+'</p>'
+   +ids.slice(0,isChar?999:60).map(id=>{
+      const rarity=isChar?charRarity(id):EQUIP[id].rarity;
+      const name=isChar?charName(id):EQUIP[id].name, icon=isChar?charEmoji(id):EQUIP[id].icon;
+      const lv=isChar?charLv(id):equipLv(id);
+      const sub=isChar?("戦力 "+fmt(charPower(id))):SLOTS.find(s=>s.id===EQUIP[id].slot).name;
+      return '<button class="sg-item'+(id===enhanceSel?" sel":"")+'" data-enh-sel="'+id+'"><span class="ic">'+esc(icon)+'</span>'
+       +'<span class="sg-grow"><b class="r-'+rarity+'">'+rarity+'</b> <b>'+esc(name)+'</b> <span class="sg-tag">Lv'+fmt(lv)+'</span><small>'+esc(sub)+'</small></span></button>';
+    }).join("");
+  $$s("[data-etab]").forEach(b=>b.addEventListener("click",()=>{enhanceTab=b.dataset.etab;enhanceSel=null;renderEnhance();}));
+  $$s("[data-enh-sel]").forEach(b=>b.addEventListener("click",()=>{enhanceSel=b.dataset.enhSel;renderEnhance();window.scrollTo(0,0);}));
+  const e1=$s("#sg-enh1"),e10=$s("#sg-enh10");
+  if(e1)e1.addEventListener("click",()=>doEnhance(enhanceTab,enhanceSel,1));
+  if(e10)e10.addEventListener("click",()=>doEnhance(enhanceTab,enhanceSel,10));
+  renderWallets();
+}
+
+/* ---------- 編成・装備 ---------- */
+let formationSlot=0, equipChar=null;
+function renderFormation(){
+  if(!equipChar||!S.chars[equipChar])equipChar=S.party[0];
+  const slots=S.party.map((id,i)=>{
+    const r=charRarity(id);
+    return '<button class="sg-slot'+(i===formationSlot?" sel":"")+'" data-slot="'+i+'"><span class="pos">'+(i<2?"前衛":"後衛")+(i+1)+'</span>'
+     +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
+     +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+'<br>戦力 '+fmt(charPower(id))+'</div></button>';
+  }).join("");
+  const cards=ownedChars().sort((a,b)=>RARITIES.indexOf(charRarity(b))-RARITIES.indexOf(charRarity(a))||charPower(b)-charPower(a))
+   .map(id=>{
+     const r=charRarity(id),inParty=S.party.includes(id);
+     return '<button class="sg-mini'+(inParty?" inparty":"")+(id===equipChar?" sel":"")+'" data-card="'+id+'">'
+      +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
+      +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(inParty?"<br>出陣中":"")+'</div></button>';
+   }).join("");
+  const eq=S.equipped[equipChar]||{};
+  const eqSlots=SLOTS.map(slot=>{
+    const eid=eq[slot.id],e=eid?EQUIP[eid]:null;
+    return '<button class="sg-eqslot" data-eqslot="'+slot.id+'"><span class="ic">'+(e?esc(e.icon):slot.icon)+'</span>'
+     +'<b>'+(e?esc(e.name):slot.name+"：なし")+'</b><small>'+(e?('<b class="r-'+e.rarity+'">'+e.rarity+'</b> Lv'+equipLv(eid)):"タップで装備")+'</small></button>';
+  }).join("");
+  $s("#sg-formation-body").innerHTML=
+   '<div class="sg-card"><b>出陣メンバー（5体）</b> <span class="sg-note">枠をタップしてから、下のカードをタップすると入れ替わります。</span>'
+   +'<div class="sg-party" style="margin-top:10px">'+slots+'</div>'
+   +'<div class="sg-note">編成戦力 <b style="color:#fff">'+fmt(partyPower())+'</b> ／ 選択中：'+(formationSlot+1)+'枠目（'+esc(charName(S.party[formationSlot]))+'）</div></div>'
+   +'<p class="sg-note">所持キャラ（スクロールして選択）</p><div class="sg-list">'+cards+'</div>'
+   +'<div class="sg-card" style="margin-top:14px"><div class="sg-row"><div style="font-size:44px">'+esc(charEmoji(equipChar))+'</div>'
+   +'<div class="sg-grow"><b>'+esc(charName(equipChar))+'</b> <span class="sg-tag">Lv'+charLv(equipChar)+'</span>'
+   +'<div class="sg-note">武器1＋防具5種を装備可能。部位をタップして装備を変更。</div></div></div>'
+   +'<div class="sg-eqslots">'+eqSlots+'</div>'
+   +'<button class="sg-btn" id="sg-form-enhance">🔨 このキャラを強化</button></div>';
+  $$s("[data-slot]").forEach(b=>b.addEventListener("click",()=>{formationSlot=Number(b.dataset.slot);equipChar=S.party[formationSlot];renderFormation();}));
+  $$s("[data-card]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.card,cur=S.party.indexOf(id);
+    if(cur===formationSlot){equipChar=id;renderFormation();return;}
+    if(cur>=0){const tmp=S.party[formationSlot];S.party[formationSlot]=id;S.party[cur]=tmp;}
+    else S.party[formationSlot]=id;
+    equipChar=id;saveGame();try{sfx.select();}catch(e){}
+    toast(charName(id)+" を"+(formationSlot+1)+"枠目に編成");
+    renderFormation();
+  }));
+  $$s("[data-eqslot]").forEach(b=>b.addEventListener("click",()=>openEquipPicker(equipChar,b.dataset.eqslot)));
+  $s("#sg-form-enhance").addEventListener("click",()=>{enhanceTab="char";enhanceSel=equipChar;goScreen("scr-enhance");});
+  renderWallets();
+}
+function openEquipPicker(charId,slotId){
+  const slot=SLOTS.find(s=>s.id===slotId);
+  const list=ownedEquips().filter(id=>EQUIP[id].slot===slotId)
+    .sort((a,b)=>RARITIES.indexOf(EQUIP[b].rarity)-RARITIES.indexOf(EQUIP[a].rarity)||equipLv(b)-equipLv(a));
+  const cur=(S.equipped[charId]||{})[slotId];
+  openModal('<h3>'+slot.icon+' '+slot.name+'を選ぶ</h3><p class="sg-note">'+esc(charName(charId))+' に装備。所持 '+list.length+'種。</p>'
+   +(list.length?list.map(id=>{
+      const e=EQUIP[id],st=equipStats(e,equipLv(id));
+      const holder=Object.keys(S.equipped).find(cid=>cid!==charId&&S.equipped[cid]&&S.equipped[cid][slotId]===id);
+      return '<button class="sg-item'+(id===cur?" sel":"")+'" data-pick-eq="'+id+'"><span class="ic">'+esc(e.icon)+'</span>'
+       +'<span class="sg-grow"><b class="r-'+e.rarity+'">'+e.rarity+'</b> <b>'+esc(e.name)+'</b> <span class="sg-tag">Lv'+equipLv(id)+'</span>'
+       +'<small>攻撃+'+fmt(st.atk)+' HP+'+fmt(st.hp)+(st.def?' 防御+'+Math.round(st.def*100)+'%':"")
+       +(e.ability?'<br>'+esc(e.ability.desc):"")+(holder?'<br>'+esc(charName(holder))+'が装備中（付け替え）':"")+'</small></span></button>';
+    }).join(""):'<p class="sg-note">この部位の装備を持っていません。ガチャで入手しよう。</p>')
+   +'<div class="actions"><button class="sg-btn" id="sg-eq-remove">外す</button><button class="sg-btn primary" id="sg-eq-close">閉じる</button></div>');
+  $$s("[data-pick-eq]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.pickEq;
+    Object.keys(S.equipped).forEach(cid=>{if(S.equipped[cid]&&S.equipped[cid][slotId]===id)delete S.equipped[cid][slotId];});
+    if(!S.equipped[charId])S.equipped[charId]={};
+    S.equipped[charId][slotId]=id;saveGame();closeModal();toast(EQUIP[id].name+" を装備");renderFormation();
+  }));
+  $s("#sg-eq-remove").addEventListener("click",()=>{if(S.equipped[charId])delete S.equipped[charId][slotId];saveGame();closeModal();renderFormation();});
+  $s("#sg-eq-close").addEventListener("click",closeModal);
+}
+
+/* ---------- 会話劇スキップ ---------- */
+function addSkipButton(){
+  const ctrl=document.getElementById("st-ctrl");
+  if(!ctrl||document.getElementById("btn-skip"))return;
+  const b=document.createElement("button");
+  b.className="mini-btn";b.id="btn-skip";b.textContent="⏭ スキップ";
+  b.addEventListener("click",ev=>{
+    ev.stopPropagation();
+    openModal('<h3>会話劇をスキップしますか？</h3><p class="sg-note">この場面の会話を飛ばして次へ進みます（戦闘前なら戦闘へ、戦闘後ならエンディングへ）。</p>'
+     +'<div class="actions"><button class="sg-btn" id="sg-skip-cancel">キャンセル</button>'
+     +'<button class="sg-btn pink" id="sg-skip-ok">スキップする</button></div>');
+    $s("#sg-skip-cancel").addEventListener("click",closeModal);
+    $s("#sg-skip-ok").addEventListener("click",()=>{
+      closeModal();
+      clearTimeout(ST.timer);clearTimeout(ST.autoTimer);ST.typing=false;
+      const f=ST.after;ST.after=null;ST.idx=ST.lines.length;
+      if(f)f();
+    });
+  });
+  ctrl.insertBefore(b,document.getElementById("st-next"));
+}
+
+/* ---------- 戦闘連携：編成・レベル・装備・LR能力・配置 ---------- */
+const SG_SLOTS={
+ ally:[[29,20],[12,34],[29,48],[12,62],[29,76]],
+ enemy:[[68,20],[89,44],[68,56],[89,70],[68,84]]};
+const _abPositions=abPositions;
+abPositions=function(){
+  const order=u=>AB.swapped&&u.side==="ally"?(4-u.idx):u.idx;
+  AB.units.forEach(u=>{
+    const p=SG_SLOTS[u.side][order(u)];
+    u.homeX=p[0];u.homeY=p[1];
+    if(!AB.running){u.x=p[0];u.y=p[1];}
+  });
+};
+function applyPartyToBattle(isQuest){
+  const allies=AB.units.filter(u=>u.side==="ally");
+  allies.forEach((u,i)=>{
+    const cid=S.party[i];if(!cid)return;
+    const c=charDef(cid),lv=charLv(cid),rm=RARITY_MUL[charRarity(cid)];
+    u.sgCharId=cid;
+    if(c){u.name=c.name;u.emoji=c.emoji;}
+    const lvMul=Math.min(1e12,Math.pow(1.01,lv-1));
+    const rmMul=.85+rm*.35;u.maxhp*=rmMul*lvMul;u.atk*=rmMul*lvMul;
+    const eq=S.equipped[cid]||{};
+    u.sgAbilities=[];
+    Object.values(eq).forEach(eid=>{
+      const e=EQUIP[eid];if(!e)return;
+      const st=equipStats(e,equipLv(eid));
+      u.atk+=st.atk*100;u.maxhp+=st.hp*100;u.def=Math.min(.72,u.def+st.def);
+      if(e.ability)u.sgAbilities.push(e.ability);
+    });
+    u.hp=u.maxhp;
+  });
+  if(isQuest&&currentQuest){
+    AB.units.filter(u=>u.side==="enemy").forEach(u=>{
+      u.maxhp*=currentQuest.enemyMul;u.atk*=currentQuest.enemyMul;u.hp=u.maxhp;
+    });
+  }
+  abPositions();abRenderUnits();abUpdatePower();
+}
+const _initAutoBattle=initAutoBattle;
+initAutoBattle=function(ep,demo){
+  const isQuest=!!(ep&&String(ep.id).startsWith("QUEST-"));
+  if(!isQuest&&AB_CONFIGS[ep.id]){
+    /* ストーリー戦闘にも編成を反映（敵・決着モードは原稿通り） */
+    AB_CONFIGS[ep.id].allies=S.party.map(id=>AB_ID[id]||"dev");
+  }
+  _initAutoBattle(ep,demo);
+  document.getElementById("ab-field").classList.remove("sg-battling");
+  applyPartyToBattle(isQuest);
+  const note=document.getElementById("ab-prep-note");
+  if(note)note.textContent=AB.cfg.note+" 編成戦力 "+fmt(partyPower())+"。";
+};
+window.initAutoBattle=initAutoBattle;
+
+function lrOpening(){
+  const allies=AB.units.filter(u=>u.side==="ally"&&u.alive);
+  const enemies=AB.units.filter(u=>u.side==="enemy"&&u.alive);
+  let fired=false;
+  allies.forEach(u=>{
+    (u.sgAbilities||[]).forEach(ab=>{
+      fired=true;
+      if(ab.type==="opening"||ab.type==="openingHeal"){
+        enemies.forEach(t=>abDamage(u,t,ab.mult,{skill:true,noDodge:true}));
+        abLog(u.name+" LR武器開幕！ 敵全員に"+Math.round(ab.mult*100)+"%ダメージ！");
+        if(ab.type==="openingHeal")allies.forEach(m=>abHeal(u,m,4));
+      }else if(ab.type==="ultFull"){u.ultGauge=100;abLog(u.name+" 必殺ゲージMAXで開幕！");}
+      else if(ab.type==="atkBuff"){allies.forEach(m=>m.atk*=1.6);abLog("味方全員の攻撃力+60%！");}
+      else if(ab.type==="critBuff"){u.crit=Math.min(.95,u.crit+.45);abLog(u.name+" 会心率大幅UP！");}
+      else if(ab.type==="defBreak"){enemies.forEach(t=>t.def=Math.max(0,t.def-.35));abLog("敵全員の防御ダウン！");}
+      else if(ab.type==="shield"){allies.forEach(m=>m.shield=Math.max(m.shield,m.maxhp*.6));abLog("味方全員にバリア！");}
+      else if(ab.type==="revive"){allies.forEach(m=>m.sgRevive=true);abLog("味方全員に復活の加護！");}
+      else if(ab.type==="allBuff"){u.atk*=1.8;u.def=Math.min(.75,u.def+.2);u.crit=Math.min(.95,u.crit+.3);u.dodge=Math.min(.7,u.dodge+.25);abLog(u.name+" 全能力大幅UP！");}
+    });
+  });
+  if(fired){try{if(typeof fxPlay==="function")fxPlay(fxPick("climax","lr-opening|"+Date.now()),{host:document.getElementById("ab-field"),chip:false});}catch(e){}}
+  abUpdateBars();abCheckEnd();
+}
+const _abStart=abStart;
+abStart=function(){
+  if(AB.running)return;
+  document.getElementById("ab-field").classList.add("sg-battling"); /* 名前・戦力を消し、HP/必殺バーのみ */
+  _abStart();
+  setTimeout(()=>{if(AB.running&&!AB.over)lrOpening();},RM?500:1250);
+};
+document.getElementById("ab-btn-challenge").removeEventListener("click",_abStart);
+document.getElementById("ab-btn-challenge").addEventListener("click",abStart);
+
+/* 復活（LR能力）＋キャラ同士の重なり緩和 */
+const _abDamage=abDamage;
+abDamage=function(src,dst,mult,opts){
+  const wasAlive=dst.alive;
+  const r=_abDamage(src,dst,mult,opts);
+  if(wasAlive&&!dst.alive&&dst.sgRevive){
+    dst.sgRevive=false;dst.alive=true;dst.hp=dst.maxhp*.4;
+    abNum(dst,"復活！","heal");abLog(dst.name+" が復活した！");abUpdateBars();
+  }
+  return r;
+};
+setInterval(()=>{
+  if(!AB.running||AB.paused||AB.over)return;
+  const us=AB.units.filter(u=>u.alive);
+  for(let i=0;i<us.length;i++)for(let j=i+1;j<us.length;j++){
+    const a=us[i],b=us[j],dx=b.x-a.x,dy=b.y-a.y;
+    if(Math.abs(dx)<9&&Math.abs(dy)<11){
+      const push=(9-Math.abs(dx))*.22*(dx>=0?1:-1);
+      a.x=Math.max(6,Math.min(94,a.x-push));b.x=Math.max(6,Math.min(94,b.x+push));
+      const py=(11-Math.abs(dy))*.16*(dy>=0?1:-1);
+      a.y=Math.max(14,Math.min(85,a.y-py));b.y=Math.max(14,Math.min(85,b.y+py));
+    }
+  }
+},140);
+
+/* ---------- 戦闘報酬 ---------- */
+const _abFinish=abFinish;
+abFinish=function(result){
+  const isQuest=!!(AB.ep&&String(AB.ep.id).startsWith("QUEST-"));
+  const epId=AB.ep?AB.ep.id:null;
+  _abFinish(result);
+  const sub=document.getElementById("ab-result-sub");
+  const btn=document.getElementById("ab-result-btn");
+  if(isQuest&&currentQuest){
+    if(result==="win"){
+      const q=currentQuest;
+      S.mats+=q.mats;S.coins+=q.coins;S.gems+=q.gems;addExp(q.exp);
+      S.questClears[q.id]=(S.questClears[q.id]||0)+1;saveGame();
+      sub.innerHTML+=" <br><b>報酬：🔩"+fmt(q.mats)+" 🪙"+fmt(q.coins)+" 💎"+q.gems+"</b>";
+    }else{
+      sub.innerHTML+=" <br>報酬なし。編成・強化・ガチャで戦力を上げよう。";
+    }
+    btn.textContent="メインへ戻る";
+    const old=btn.onclick;
+    btn.onclick=()=>{document.getElementById("ab-result").classList.remove("on");try{BGM.setMode("story");}catch(e){}goScreen("scr-main");};
+  }else if(epId&&String(epId).startsWith("FREE-")&&currentFree){
+    if(result==="win"){
+      const cid=currentFree;
+      if(!S.chars[cid]){S.chars[cid]={lv:1};sub.innerHTML+=" <br><b>🎉 "+esc(charName(cid))+" を獲得！ 編成・強化で使えます</b>";}
+      else{const m=dupMats(charRarity(cid))*3;S.mats+=m;sub.innerHTML+=" <br><b>再戦報酬：🔩"+fmt(m)+"</b>";}
+      addExp(50);saveGame();
+    }
+    btn.textContent="フリー対戦へ戻る";
+    btn.onclick=()=>{document.getElementById("ab-result").classList.remove("on");try{BGM.setMode("story");}catch(e){}goScreen("scr-free");};
+  }else if(epId&&!AB.demo&&(result==="win"||result==="seal"||result==="eden")){
+    const first=!S.cleared[epId];
+    const gems=first?300:30,mats=first?800:120;
+    S.cleared[epId]=true;S.gems+=gems;S.mats+=mats;addExp(60);saveGame();
+    sub.innerHTML+=" <br><b>クリア報酬：💎"+gems+" 🔩"+fmt(mats)+"</b>";
+  }
+};
+
+/* ---------- 図鑑に所持状況 ---------- */
+const _renderCodex=renderCodex;
+renderCodex=function(){
+  _renderCodex();
+  $$s(".cdx-card").forEach(el=>{
+    const id=el.dataset.id,owned=!!S.chars[id];
+    el.classList.toggle("sg-unowned",!owned);
+    const tag=document.createElement("span");tag.className="sg-own";
+    tag.textContent=owned?("所持 Lv"+charLv(id)):"未所持";
+    el.appendChild(tag);
+  });
+  const cnt=document.getElementById("cdx-count");
+  if(cnt)cnt.textContent="収録 "+CODEX.length+" 体 ／ 所持 "+ownedChars().length+" 体";
+};
+
+/* ---------- タイトル→ホーム、戻り先の整理 ---------- */
+function setupTitle(){
+  const btns=document.querySelector(".title-btns");
+  if(btns&&!document.getElementById("btn-tohome")){
+    const keep=["btn-synopsis","btn-fx","btn-codex"];
+    Array.from(btns.children).forEach(el=>{
+      if(el.id&&keep.includes(el.id))return;
+      if(el.id==="btn-autobattle")return;
+      el.style.display="none";
+    });
+    const b=document.createElement("button");
+    b.className="btn-main";b.id="btn-tohome";
+    b.textContent="▶ タップしてホームへ";
+    b.addEventListener("click",()=>{try{ac();BGM.start("story");}catch(e){}goScreen("scr-home");});
+    btns.insertBefore(b,btns.firstChild);
+  }
+  const sub=document.querySelector(".title-sub");
+  if(sub)sub.innerHTML="第1話〜第5話＋ガチャ・強化・編成・素材集め<br>ソシャゲ化アップデート実装";
+  const tot=document.getElementById("btn-totitle");
+  if(tot){tot.textContent="ホームへ戻る";tot.addEventListener("click",()=>goScreen("scr-home"));}
+  const cdx=document.getElementById("cdx-back");
+  if(cdx)cdx.addEventListener("click",()=>goScreen("scr-main"));
+  const fx=document.getElementById("fxg-back");
+  if(fx)fx.addEventListener("click",()=>goScreen("scr-main"));
+  const home=document.getElementById("ab-btn-home");
+  if(home)home.addEventListener("click",()=>{document.getElementById("ab-field").classList.remove("sg-battling");goScreen("scr-main");});
+}
+
+
+/* ---------- フリー対戦：過去作の敵を倒して獲得 ---------- */
+const FREE_TIER={N:{stars:1,scale:.45,mul:.55},R:{stars:2,scale:.6,mul:.7},SR:{stars:4,scale:.95,mul:1},
+ SSR:{stars:6,scale:1.5,mul:1.5},UR:{stars:8,scale:2.3,mul:2.3},LR:{stars:10,scale:3.8,mul:3.6}};
+let currentFree=null;
+function freeEnemies(){
+  return CODEX.slice().sort((a,b)=>a.bp-b.bp);
+}
+function renderFree(){
+  const list=freeEnemies();
+  const got=list.filter(c=>S.chars[c.id]).length;
+  $s("#sg-free-body").innerHTML='<p class="sg-note">過去作の敵が全'+list.length+'体。選んで全オート戦闘し、倒せばそのキャラを獲得して編成・強化で使えます。獲得済み '+got+'/'+list.length+'体。再戦報酬は🔩素材。</p>'
+   +list.map(c=>{
+     const r=charRarity(c.id),t=FREE_TIER[r]||FREE_TIER.R,owned=!!S.chars[c.id];
+     return '<button class="sg-item" data-free="'+c.id+'"><span class="ic">'+esc(c.emoji)+'</span>'
+      +'<span class="sg-grow"><b class="r-'+r+'">'+r+'</b> <b>'+esc(c.name)+'</b> '
+      +(owned?'<span class="sg-tag" style="color:#7dffb0">獲得済み Lv'+charLv(c.id)+'</span>':'<span class="sg-tag" style="color:#ffb3c2">未獲得</span>')
+      +'<small>'+esc(c.form)+'<br>難易度 '+'★'.repeat(t.stars)+'☆'.repeat(10-t.stars)+' ／ 戦力目安 '+fmt(c.bp)+'</small></span>'
+      +'<span class="sg-btn '+(owned?"":"pink")+'" style="pointer-events:none">対戦</span></button>';
+   }).join("");
+  $$s("[data-free]").forEach(b=>b.addEventListener("click",()=>startFree(b.dataset.free)));
+  renderWallets();
+}
+function startFree(charId){
+  const c=charDef(charId);if(!c)return;
+  currentFree=charId;
+  const r=charRarity(charId),t=FREE_TIER[r]||FREE_TIER.R;
+  const minion=t.stars>=8?"pien95":t.stars>=6?"oniooya":t.stars>=4?"tamura2":"bird";
+  const fakeEp={id:"FREE-"+charId,title:"フリー対戦 "+c.name,pre:[],post:[],ending:null};
+  AB_CONFIGS[fakeEp.id]={stage:"フリー対戦 ― "+c.name,mode:"win",scale:t.scale,
+    allies:S.party.map(id=>AB_ID[id]||"dev"),
+    enemies:[AB_ID[charId]||"tamura",minion,minion,minion,minion],
+    enemyNames:[c.name,"取り巻き・壱","取り巻き・弐","取り巻き・参","取り巻き・四"],
+    note:"難易度 "+"★".repeat(t.stars)+"。倒せば「"+c.name+"」を獲得！",
+    winSub:c.name+" を倒した！",loseSub:c.name+" には届かなかった……。強化して再戦しよう。"};
+  try{ac();BGM.start("battle");}catch(e){}
+  initAutoBattle(fakeEp,false);
+  /* ボスを大きく・格付け通りの強さに */
+  const boss=AB.units.find(u=>u.side==="enemy"&&u.idx===0);
+  if(boss){
+    boss.boss=true;boss.name=c.name;boss.emoji=c.emoji;
+    const rm=RARITY_MUL[r];
+    boss.maxhp*=rm*.55*t.mul;boss.atk*=rm*.5*t.mul;boss.hp=boss.maxhp;
+    AB.units.filter(u=>u.side==="enemy"&&u.idx>0).forEach(u=>{u.maxhp*=t.mul;u.atk*=t.mul;u.hp=u.maxhp;});
+    abPositions();abRenderUnits();abUpdatePower();
+  }
+}
+
+/* ---------- 初期化 ---------- */
+loadSave();
+renderNavs();
+addSkipButton();
+setupTitle();
+renderWallets();
+window.SG={get save(){return S;},EQUIP,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,doGacha,renderFormation,renderEnhance,renderGacha};
+})();
 </script>
 
 </body>
