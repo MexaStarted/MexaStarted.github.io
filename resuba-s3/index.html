@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<!-- build: 2026-12-12 all-chars-unlocked + LR chikuwa -->
+<!-- build: 2026-12-12 kusodasa-badge -->
 <link rel="icon" href="data:," />
 <title>レスバ Season 3 ― 第1話〜第5話「地獄のねこ」</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -6716,6 +6716,560 @@ let t=null;
 new MutationObserver(()=>{clearTimeout(t);t=setTimeout(bindCards,40);})
   .observe(document.body,{childList:true,subtree:true});
 bindCards();
+})();
+</script>
+
+<style>
+/* ===== クソダサバッチ ===== */
+#badge-fx{position:absolute;inset:0;pointer-events:none;z-index:26;overflow:hidden}
+.badge-banner{position:absolute;left:50%;top:16%;transform:translate(-50%,-50%) rotate(-3deg);z-index:40;
+  background:linear-gradient(180deg,#fff7ae,#ffd94d);color:#5b2d00;border:3px dashed #e83e6b;border-radius:14px;
+  padding:8px 16px;font-weight:900;font-size:clamp(15px,4.4vw,22px);box-shadow:0 8px 24px rgba(0,0,0,.5);
+  white-space:nowrap;animation:badgeBanner 1.7s ease forwards}
+@keyframes badgeBanner{0%{opacity:0;transform:translate(-50%,-90%) rotate(4deg) scale(.6)}
+ 18%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1.12)}
+ 30%{transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
+ 82%{opacity:1}100%{opacity:0;transform:translate(-50%,-130%) rotate(-6deg) scale(.94)}}
+.badge-obj{position:absolute;transform:translate(-50%,-50%);line-height:1;will-change:transform,opacity;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));text-align:center}
+.badge-drop{animation:badgeDrop .85s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes badgeDrop{0%{opacity:0;transform:translate(-50%,-340%) rotate(-14deg) scale(.7)}
+ 55%{opacity:1;transform:translate(-50%,-46%) rotate(5deg) scale(1.18)}
+ 72%{transform:translate(-50%,-62%) rotate(-3deg) scale(.96)}
+ 100%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(1)}}
+.badge-splat{animation:badgeSplat .9s ease-out forwards}
+@keyframes badgeSplat{0%{opacity:0;transform:translate(-50%,-260%) scale(.8)}
+ 45%{opacity:1;transform:translate(-50%,-50%) scale(1.5,.55)}
+ 65%{transform:translate(-50%,-58%) scale(1.15,.85)}
+ 100%{opacity:.95;transform:translate(-50%,-50%) scale(1.3,.7)}}
+.badge-spin{animation:badgeSpin .9s linear infinite}
+@keyframes badgeSpin{0%{transform:translate(-50%,-50%) rotate(-7deg) scale(1)}
+ 50%{transform:translate(-50%,-56%) rotate(7deg) scale(1.08)}
+ 100%{transform:translate(-50%,-50%) rotate(-7deg) scale(1)}}
+.badge-tornado{font-size:110px;animation:badgeTornado .55s linear infinite;opacity:.92}
+@keyframes badgeTornado{0%{transform:translate(-50%,-50%) rotate(-9deg) scaleX(1)}
+ 50%{transform:translate(-54%,-52%) rotate(9deg) scaleX(-1)}
+ 100%{transform:translate(-50%,-50%) rotate(-9deg) scaleX(1)}}
+.badge-rain{position:absolute;inset:0;overflow:hidden;opacity:.75}
+.badge-rain i{position:absolute;top:-12%;width:2px;height:44px;border-radius:2px;
+  background:linear-gradient(180deg,transparent,#7ad5ff);animation:badgeRainFall .62s linear infinite}
+@keyframes badgeRainFall{to{transform:translateY(560px) rotate(9deg)}}
+.badge-note{animation:badgeNote 1.5s ease-out forwards}
+@keyframes badgeNote{0%{opacity:0;transform:translate(-50%,0) scale(.6)}
+ 25%{opacity:1}100%{opacity:0;transform:translate(-20%,-190%) rotate(24deg) scale(1.25)}}
+.badge-meteor{animation:badgeMeteor .8s cubic-bezier(.4,.6,.7,1) forwards}
+@keyframes badgeMeteor{0%{opacity:0;transform:translate(-320%,-320%) rotate(-38deg) scale(.7)}
+ 35%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) rotate(-38deg) scale(1.3)}}
+.badge-hole{animation:badgeHole 1.1s ease forwards}
+@keyframes badgeHole{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+ 35%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}
+ 100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.badge-wave{position:absolute;border:4px solid;border-radius:50%;transform:translate(-50%,-50%);
+  animation:badgeWave .95s ease-out forwards;pointer-events:none}
+@keyframes badgeWave{0%{width:20px;height:20px;opacity:.95}100%{width:340px;height:340px;opacity:0}}
+.badge-slip{animation:badgeSlip 1s ease forwards}
+@keyframes badgeSlip{0%{opacity:0;transform:translate(-50%,-50%) rotate(0)}
+ 30%{opacity:1;transform:translate(-90%,-70%) rotate(-160deg)}
+ 60%{transform:translate(-30%,-30%) rotate(120deg)}
+ 100%{opacity:1;transform:translate(-50%,-50%) rotate(360deg)}}
+.badge-stage{position:relative;height:190px;border-radius:18px;overflow:hidden;margin-bottom:12px;
+  background:radial-gradient(ellipse at 50% 85%,#3a2a12 0%,#171233 55%,#0b0e22 100%);
+  border:3px dashed #e83e6b}
+.badge-stage .floor{position:absolute;left:0;right:0;bottom:0;height:34%;
+  background:linear-gradient(180deg,rgba(255,217,77,.18),rgba(0,0,0,.25));transform:skewY(-2deg)}
+.badge-stage .cap{position:absolute;left:10px;top:8px;z-index:5;font-weight:900;color:#ffe97a;
+  text-shadow:0 2px 8px #000;font-size:13px}
+.badge-grid{display:grid;grid-template-columns:1fr;gap:11px}
+@media(min-width:560px){.badge-grid{grid-template-columns:1fr 1fr}}
+.badge-card{position:relative;border-radius:18px;padding:14px;color:#fff;overflow:hidden;
+  background:linear-gradient(160deg,#221a3d,#101222);border:2px solid #3a4060}
+.badge-card.on{border-color:#ffd94d;box-shadow:0 0 0 2px rgba(255,217,77,.35),0 10px 28px rgba(0,0,0,.45)}
+.badge-card .sticker{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:42px;transform:rotate(-7deg);
+  border:4px dashed rgba(255,255,255,.85);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 0 18px rgba(255,255,255,.25)}
+.badge-card.on .sticker{animation:badgeSpin 1.6s linear infinite}
+.badge-card h3{margin:0 0 2px;font-size:16px}
+.badge-card .catch{color:#ffe97a;font-size:11.5px;font-weight:800}
+.badge-card p{color:#c6cde0;font-size:12.5px;line-height:1.55;margin:7px 0 10px}
+.badge-card .row{display:flex;gap:12px;align-items:center}
+.badge-card .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.badge-eqtag{position:absolute;right:10px;top:10px;background:#ffd94d;color:#5b2d00;font-weight:900;
+  font-size:11px;border-radius:99px;padding:3px 10px;transform:rotate(3deg)}
+</style>
+<script>
+"use strict";
+/* ============================================================
+   クソダサバッチ ― 10種から1つ装備、全戦闘に適用。
+   会話劇原稿・決着モード（負け/癒し/封印）・ちくわ・
+   固有パッシブとは干渉しない（ダメージはabDamage経由）。
+   ============================================================ */
+(function(){
+const BADGES=[
+ {id:"katsudon",icon:"🍱",name:"半分こカツ丼バッジ",color:"#ff9d3c",catch:"勝負メシは、命と半分こ。",
+  desc:"18秒ごと（バフ10秒＋クールタイム8秒）：攻撃力が一番高い味方のHPを半分にし、10秒間 攻撃力+50%＋与えたダメージの50%を回復するバフを付与。"},
+ {id:"rain",icon:"🌧️",name:"びしょ濡れ天気予報バッジ",color:"#4db8ff",catch:"降水確率100%。敵だけ。",
+  desc:"戦闘開始時から雨が降り続ける。1秒に1回、敵全体にチーム全体の攻撃力の1%のダメージ＋50%の確率で防御力-5%（10秒間）のデバフ。"},
+ {id:"tornado",icon:"🌪️",name:"扇風機MAX竜巻バッジ",color:"#9be7ff",catch:"首振り機能は、ない。",
+  desc:"画面中央に竜巻が30秒間出現。触れている敵に、残りHP1%分のダメージを1秒間に2回与える。近くの敵は少し吸い寄せられる。"},
+ {id:"pudding",icon:"🍮",name:"巨大プリンバッジ",color:"#ffd94d",catch:"カラメルは、凶器。",
+  desc:"12秒ごと、巨大プリンが敵陣に落下。敵全体にチーム攻撃力合計25%のダメージ＋速度-30%（3秒）。甘い香りで味方全員が最大HP5%回復。"},
+ {id:"banana",icon:"🍌",name:"バナナの皮バッジ",color:"#ffe97a",catch:"古典は、強い。",
+  desc:"6秒ごと、ランダムな敵1体がバナナの皮で転倒。チーム攻撃力合計10%のダメージ＋2秒間行動停止（ボスは1秒）。"},
+ {id:"fridge",icon:"🧊",name:"冷蔵庫ドーンバッジ",color:"#b8f1ff",catch:"開けたら、冬。",
+  desc:"戦闘開始時に冷蔵庫が落下し、敵全体にチーム攻撃力合計15%のダメージ＋2秒凍結（ボスは1秒）、味方全員にシールド。その後15秒ごとに冷気の波。"},
+ {id:"karaoke",icon:"🎤",name:"カラオケ熱唱バッジ",color:"#ff7ad9",catch:"サビだけ、無限リピート。",
+  desc:"8秒ごと、熱唱で味方全員の必殺ゲージ+18＆攻撃力+15%（6秒）。音波がランダムな敵1体にチーム攻撃力合計20%のダメージ。"},
+ {id:"pitfall",icon:"🕳️",name:"落とし穴バッジ",color:"#c98aff",catch:"掘ったのは、昨日。",
+  desc:"10秒ごと、HP割合が一番高い敵が落とし穴へ。現在HP8%のダメージ（ボスは4%）＋防御力-30%（6秒）＋2秒間行動停止。"},
+ {id:"meteor",icon:"☄️",name:"隕石おとしバッジ",color:"#ff6b6b",catch:"狙いは、だいたい合ってる。",
+  desc:"14秒ごと、隕石が敵陣へ落下。敵全体にチーム攻撃力合計35%のダメージ＋炎上付与。ただし味方も最大HP3%の巻き添え（HP1未満にはならない）。"},
+ {id:"kotatsu",icon:"🍊",name:"こたつ天国バッジ",color:"#ffb066",catch:"出られないのは、敵も同じ。",
+  desc:"味方全員が毎秒最大HP1.2%回復＆防御力+20%、敵全員は眠気で速度-15%。10秒ごとにみかんを投げ、ランダムな敵にチーム攻撃力合計15%のダメージ＋味方ゲージ+10。"}
+];
+const byId=id=>BADGES.find(b=>b.id===id)||null;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function save(){return window.SG&&SG.save?SG.save:null;}
+function equippedId(){const s=save();return s&&byId(s.badge)?s.badge:null;}
+function persist(){const s=save();if(!s)return;try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}}
+function fxLv(){try{return FX_LEVELS[fxLevel];}catch(e){return 2;}}
+function toast2(m){const t=document.getElementById("sg-toast");if(!t)return;t.textContent=m;t.classList.add("on");
+  setTimeout(()=>t.classList.remove("on"),2600);}
+
+/* ---------- 演出 ---------- */
+function overlay(host){
+  let o=host.querySelector(":scope > .badge-fx-layer");
+  if(!o){o=document.createElement("div");o.className="badge-fx-layer";
+    o.style.cssText="position:absolute;inset:0;pointer-events:none;z-index:26;overflow:hidden";
+    host.appendChild(o);}
+  return o;
+}
+function spawn(host,cls,html,x,y,size,life){
+  if(fxLv()===0)return null;
+  const o=overlay(host);
+  if(o.childElementCount>40)o.firstElementChild.remove();
+  const d=document.createElement("div");
+  d.className="badge-obj "+cls;d.innerHTML=html;
+  d.style.left=x+"%";d.style.top=y+"%";d.style.fontSize=size+"px";
+  o.appendChild(d);
+  if(life)setTimeout(()=>d.remove(),life);
+  return d;
+}
+function wave(host,x,y,color){
+  if(fxLv()===0)return;
+  const o=overlay(host),d=document.createElement("div");
+  d.className="badge-wave";d.style.left=x+"%";d.style.top=y+"%";d.style.borderColor=color;
+  o.appendChild(d);setTimeout(()=>d.remove(),1000);
+}
+function banner(host,b){
+  const o=overlay(host),d=document.createElement("div");
+  d.className="badge-banner";d.textContent=b.icon+" "+b.name+"！";
+  o.appendChild(d);setTimeout(()=>d.remove(),1750);
+}
+function playAnim(id,host,x,y){
+  const b=byId(id);if(!b||!host)return;
+  x=x==null?50:x;y=y==null?52:y;
+  if(id==="katsudon"){spawn(host,"badge-drop","🍱",x,y,74,1500);
+    ["💖","✨","💖"].forEach((g,i)=>spawn(host,"badge-note",g,x-9+i*9,y-8,30,1500));}
+  else if(id==="rain"){for(let i=0;i<10;i++)spawn(host,"","💧",8+i*9.5,18+(i%3)*9,26,900)
+      &&0;const o=overlay(host);Array.from(o.children).slice(-10).forEach((d,i)=>{
+      d.animate([{transform:"translate(-50%,-160%)",opacity:0},{opacity:1,offset:.3},
+        {transform:"translate(-50%,260%)",opacity:0}],{duration:850,delay:i*55,easing:"ease-in"});
+      setTimeout(()=>d.remove(),1500);});}
+  else if(id==="tornado"){const d=spawn(host,"badge-tornado","🌪️",50,52,110,2400);
+    if(d)d.classList.add("badge-obj");}
+  else if(id==="pudding"){spawn(host,"badge-splat","🍮",x,y,120,1700);wave(host,x,y,"#ffd94d");}
+  else if(id==="banana"){spawn(host,"badge-slip","🍌",x,y,64,1400);
+    spawn(host,"badge-note","💫",x,y-14,38,1400);}
+  else if(id==="fridge"){spawn(host,"badge-drop","🧊",x,y,96,1700);wave(host,x,y,"#b8f1ff");
+    ["❄️","❄️","❄️"].forEach((g,i)=>spawn(host,"badge-note",g,x-14+i*14,y-10,34,1500));}
+  else if(id==="karaoke"){spawn(host,"badge-spin","🎤",x,y,72,1700);
+    ["🎵","🎶","🎵","🎶"].forEach((g,i)=>spawn(host,"badge-note",g,x-18+i*12,y-6,36,1600));}
+  else if(id==="pitfall"){spawn(host,"badge-hole","🕳️",x,y+10,110,1700);
+    spawn(host,"badge-drop","😱",x,y-6,52,1500);}
+  else if(id==="meteor"){spawn(host,"badge-meteor","☄️",x,y,104,1500);wave(host,x,y,"#ff6b6b");
+    if(!RM)host.animate([{transform:"translate(0,0)"},{transform:"translate(-6px,4px)",offset:.35},
+      {transform:"translate(6px,-4px)",offset:.6},{transform:"translate(0,0)"}],{duration:420,easing:"ease-out"});}
+  else if(id==="kotatsu"){spawn(host,"badge-drop","🍊",x,y,72,1600);
+    spawn(host,"badge-note","💤",x+12,y-14,36,1600);wave(host,x,y,"#ffb066");}
+}
+
+/* ---------- バッチ選択画面 ---------- */
+function ensureScreen(){
+  if(document.getElementById("scr-badge"))return;
+  const sec=document.createElement("section");
+  sec.id="scr-badge";sec.className="screen sg-screen";
+  sec.innerHTML='<div class="sg-head"><button class="sg-back" id="badge-back" aria-label="メインへ戻る">←</button>'
+    +'<div><div class="sg-title">🏅 クソダサバッチ</div><div class="sg-sub">10種から1つ装備・全戦闘に適用</div></div>'
+    +'<div class="sg-wallet" data-wallet></div></div>'
+    +'<div class="sg-scroll" id="sg-badge-body"></div>'
+    +'<nav class="sg-bottomnav">'
+    +[["scr-home","🏠","ホーム"],["scr-sgstory","📖","ストーリー"],["scr-quest","⛏️","素材集め"],
+      ["scr-gacha","🎰","ガチャ"],["scr-formation","👥","編成"]]
+      .map(n=>'<button data-badge-nav="'+n[0]+'"><span>'+n[1]+'</span>'+n[2]+'</button>').join("")
+    +'</nav>';
+  const modal=document.getElementById("sg-modal");
+  if(modal&&modal.parentNode)modal.parentNode.insertBefore(sec,modal);
+  else document.body.appendChild(sec);
+  sec.querySelector("#badge-back").addEventListener("click",()=>{if(window.sgGo)sgGo("scr-main");});
+  sec.querySelectorAll("[data-badge-nav]").forEach(b=>
+    b.addEventListener("click",()=>{if(window.sgGo)sgGo(b.dataset.badgeNav);}));
+}
+function renderBadge(){
+  ensureScreen();
+  const eq=equippedId(),eqB=byId(eq);
+  const body=document.getElementById("sg-badge-body");
+  body.innerHTML=
+    '<div class="badge-stage" id="badge-stage"><div class="floor"></div>'
+    +'<div class="cap">🎬 演出プレビュー（各バッチの「演出を見る」で再生）</div>'
+    +(eqB?'<div class="badge-obj badge-spin" style="left:50%;top:54%;font-size:84px">'+eqB.icon+'</div>'
+          +'<div class="cap" style="top:auto;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap">装備中：'+esc(eqB.name)+'</div>'
+        :'<div class="cap" style="top:52%;left:50%;transform:translate(-50%,-50%);font-size:15px">まだ装備していません</div>')
+    +'</div>'
+    +'<div class="sg-card"><div class="sg-row"><div class="sg-grow"><b>'
+    +(eqB?eqB.icon+" "+esc(eqB.name)+" を装備中":"バッチ未装備")+'</b>'
+    +'<div class="sg-note">装備したバッチはストーリー・強化素材集め・フリー対戦の全戦闘で自動発動します。1つだけ装備でき、いつでも外せます。</div></div>'
+    +(eqB?'<button class="sg-btn" id="badge-unequip">外す</button>':"")
+    +'</div></div>'
+    +'<div class="badge-grid">'
+    +BADGES.map(b=>'<div class="badge-card'+(b.id===eq?" on":"")+'">'
+      +(b.id===eq?'<span class="badge-eqtag">装備中</span>':"")
+      +'<div class="row"><div class="sticker" style="background:radial-gradient(circle at 35% 30%,#ffffff55,'+b.color+' 62%)">'+b.icon+'</div>'
+      +'<div><h3>'+esc(b.name)+'</h3><div class="catch">'+esc(b.catch)+'</div></div></div>'
+      +'<p>'+esc(b.desc)+'</p>'
+      +'<div class="btns"><button class="sg-btn" data-badge-preview="'+b.id+'">🎬 演出を見る</button>'
+      +'<button class="sg-btn '+(b.id===eq?"":"primary")+'" data-badge-equip="'+b.id+'">'
+      +(b.id===eq?"装備中（外す）":"これを装備")+'</button></div></div>').join("")
+    +'</div>';
+  const un=body.querySelector("#badge-unequip");
+  if(un)un.addEventListener("click",()=>setBadge(null));
+  body.querySelectorAll("[data-badge-equip]").forEach(btn=>
+    btn.addEventListener("click",()=>setBadge(btn.dataset.badgeEquip===eq?null:btn.dataset.badgeEquip)));
+  body.querySelectorAll("[data-badge-preview]").forEach(btn=>
+    btn.addEventListener("click",()=>{
+      const stage=document.getElementById("badge-stage"),b=byId(btn.dataset.badgePreview);
+      banner(stage,b);playAnim(b.id,stage,50,56);
+      try{sfx.select();}catch(e){}
+      stage.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"});
+    }));
+  document.querySelectorAll("[data-wallet]").forEach(el=>{
+    const s=save();if(s)el.innerHTML='<span class="sg-coin">💎 <b>'+s.gems.toLocaleString("ja-JP")
+      +'</b></span><span class="sg-coin">🪙 <b>'+s.coins.toLocaleString("ja-JP")
+      +'</b></span><span class="sg-coin">🔩 <b>'+s.mats.toLocaleString("ja-JP")+'</b></span>';});
+}
+function setBadge(id){
+  const s=save();if(!s)return;
+  s.badge=id;persist();
+  try{sfx.select();}catch(e){}
+  toast2(id?byId(id).icon+"「"+byId(id).name+"」を装備した！":"バッチを外した");
+  renderBadge();updateMainTile();
+  const stage=document.getElementById("badge-stage");
+  if(id&&stage){banner(stage,byId(id));playAnim(id,stage,50,56);}
+}
+function openBadge(){renderBadge();showScreen("scr-badge");}
+
+/* ---------- メイン画面タイル＋ホームお知らせ ---------- */
+function updateMainTile(){
+  const tile=document.getElementById("sg-main-badge-tile");
+  if(!tile)return;
+  const b=byId(equippedId());
+  tile.querySelector("small").textContent=b
+    ?"装備中："+b.icon+" "+b.name+"（全戦闘で発動）"
+    :"10種から1つ装備。全戦闘で自動発動する特殊能力。";
+}
+function injectMainTile(){
+  const body=document.getElementById("sg-main-body");
+  if(!body||!body.querySelector(".sg-grid")||document.getElementById("sg-main-badge-tile"))return;
+  const grid=body.querySelector(".sg-grid");
+  const btn=document.createElement("button");
+  btn.className="sg-tile";btn.id="sg-main-badge-tile";
+  btn.innerHTML='<span class="ic">🏅</span><b>クソダサバッチ</b><small></small><span class="sg-badge">NEW</span>';
+  btn.addEventListener("click",openBadge);
+  const tiles=grid.children;
+  grid.insertBefore(btn,tiles.length?tiles[tiles.length-1]:null);
+  updateMainTile();
+}
+function injectHomeNotice(){
+  const body=document.getElementById("sg-home-body");
+  if(!body)return;
+  body.querySelectorAll(".sg-card p.sg-note").forEach(p=>{
+    if(p.textContent.indexOf("最新アップデート")>=0&&p.textContent.indexOf("クソダサバッチ")<0){
+      p.textContent="最新アップデート（12/12）：新機能「クソダサバッチ」追加！メイン画面から10種のバッチを1つ装備でき、全戦闘で自動発動します（半分こカツ丼／びしょ濡れ天気予報／扇風機MAX竜巻／巨大プリン／バナナの皮／冷蔵庫ドーン／カラオケ熱唱／落とし穴／隕石おとし／こたつ天国）。この表示が見えていれば最新版です。畑は未開放（近日公開）。データはこの端末に自動保存されます。";
+    }
+  });
+}
+let injectT=null;
+new MutationObserver(()=>{
+  clearTimeout(injectT);
+  injectT=setTimeout(()=>{injectMainTile();injectHomeNotice();},40);
+}).observe(document.body,{childList:true,subtree:true});
+
+/* ---------- 戦闘適用 ---------- */
+const B={id:null,started:false,t:0,next:0,buffUnit:null,buffUntil:-1,lsAcc:0,lsT:0,
+  rainEl:null,tornadoEl:null,tornadoDone:false};
+const SCHEDULE={katsudon:[0.2,18],rain:[0.2,1],tornado:[0.2,0.5],pudding:[7,12],
+  banana:[4,6],fridge:[15,15],karaoke:[5,8],pitfall:[6,10],meteor:[9,14],kotatsu:[8,10]};
+function allies(){return AB.units.filter(u=>u.side==="ally"&&u.alive);}
+function enemies(){return AB.units.filter(u=>u.side==="enemy"&&u.alive);}
+function effAtk(u){let a=u.atk;
+  if(u.sgChikuwa&&u.sgChikuwa.phase==="buff"&&!u.sgChikuwa.stopped)a/=11;
+  return a;}
+function teamAtk(){return allies().reduce((s,u)=>s+effAtk(u),0);}
+function srcUnit(){return allies().slice().sort((a,b)=>effAtk(b)-effAtk(a))[0]||null;}
+function badgeDamage(dst,teamFrac){
+  const src=srcUnit();if(!src||!dst||!dst.alive)return 0;
+  const mult=teamAtk()*teamFrac/Math.max(1,src.atk);
+  return abDamage(src,dst,mult,{skill:true,noDodge:true,dot:true});
+}
+function pushFx(u,fx){
+  if(!u.alive)return;
+  u.sgFx=(u.sgFx||[]).filter(f=>f.key!==fx.key);
+  u.sgFx.push(Object.assign({},fx,{left:fx.dur,src:fx.src||null}));
+}
+function buffFx(key,stat,value,dur,neg,label,icon){
+  return{key,k:"buff",stat,value,dur,neg:!!neg,label,icon};
+}
+function healFrac(u,frac,label){
+  if(!u.alive||u.sgChikuwaDown)return;
+  const amt=u.maxhp*frac;
+  u.hp=Math.min(u.maxhp,u.hp+amt);
+  if(label)abNum(u,label+" +"+abFmt(amt),"heal");
+}
+function field(){return document.getElementById("ab-field");}
+function cleanupFx(){
+  const f=field();if(!f)return;
+  const o=f.querySelector(":scope > .badge-fx-layer");
+  if(o)o.innerHTML="";
+  B.rainEl=null;B.tornadoEl=null;
+}
+function resetBattle(){
+  B.id=equippedId();B.started=false;B.t=0;B.buffUnit=null;B.buffUntil=-1;
+  B.lsAcc=0;B.lsT=0;B.tornadoDone=false;
+  B.next=B.id?SCHEDULE[B.id][0]:0;
+  cleanupFx();
+}
+function startBadge(){
+  if(!B.id||B.started||!AB.running||AB.over)return;
+  B.started=true;
+  const b=byId(B.id),f=field();
+  banner(f,b);
+  abLog("🏅 クソダサバッチ「"+b.name+"」発動！");
+  try{sfx.ult();}catch(e){}
+  if(B.id==="rain"&&fxLv()>0){
+    const o=overlay(f),rain=document.createElement("div");
+    rain.className="badge-rain";
+    const n=fxLv()===1?9:fxLv()===3?30:20;
+    for(let i=0;i<n;i++){const d=document.createElement("i");
+      d.style.left=(Math.random()*100)+"%";
+      d.style.animationDelay=(Math.random()*.62)+"s";
+      d.style.height=(34+Math.random()*26)+"px";
+      rain.appendChild(d);}
+    o.appendChild(rain);B.rainEl=rain;
+  }
+  if(B.id==="tornado"){
+    B.tornadoEl=spawn(f,"badge-tornado","🌪️",50,52,118,0);
+    wave(f,50,52,"#9be7ff");
+  }
+  if(B.id==="fridge"){
+    playAnim("fridge",f,74,50);
+    enemies().forEach(t=>{
+      badgeDamage(t,.15);
+      pushFx(t,{key:"badge-freeze",k:"status",status:"freeze",dur:t.boss?1:2,
+        label:"凍結",icon:"❄️"});
+      abNum(t,"❄️ 凍結","debuff");
+    });
+    allies().forEach(u=>{u.shield=Math.min(u.maxhp*.4,u.shield+u.maxhp*.08);});
+    abLog("🧊 冷蔵庫ドーン！ 敵全体が凍りついた");
+  }
+  if(B.id==="kotatsu"){
+    playAnim("kotatsu",f,20,56);
+    refreshKotatsu();
+  }
+  abUpdateBars();
+}
+function refreshKotatsu(){
+  allies().forEach(u=>pushFx(u,buffFx("badge-kotatsu-def","def",.20,11,false,"防御アップ","🍊")));
+  enemies().forEach(t=>pushFx(t,buffFx("badge-kotatsu-spd","spd",.15,11,true,"眠気・速度ダウン","💤")));
+}
+function trigger(){
+  const f=field(),id=B.id;
+  if(id==="katsudon"){
+    const u=srcUnit();if(!u)return;
+    u.hp=Math.max(1,u.hp/2);
+    pushFx(u,buffFx("badge-katsudon-atk","atk",.5,10,false,"攻撃アップ","🍱"));
+    B.buffUnit=u;B.buffUntil=AB.elapsed+10;B.lsAcc=0;
+    playAnim(id,f,u.x,u.y);
+    abNum(u,"🍱 HP半分！攻撃+50%・吸血50%","crit");
+    abLog("🍱 半分こカツ丼！ "+u.name+" のHP半分、攻撃+50%＆与ダメ50%回復（10秒）");
+  }else if(id==="rain"){
+    enemies().forEach(t=>{
+      badgeDamage(t,.01);
+      if(t.alive&&Math.random()<.5){
+        pushFx(t,buffFx("badge-rain-def","def",.05,10,true,"防御ダウン","🌧️"));
+        abNum(t,"🌧️ 防御-5%","debuff");
+      }
+    });
+  }else if(id==="tornado"){
+    if(B.t>30)return;
+    const src=srcUnit();if(!src)return;
+    enemies().forEach(t=>{
+      const d=Math.hypot(t.x-50,(t.y-52)*1.35);
+      if(d<23){
+        const mult=(t.hp*.01)/Math.max(1,src.atk)/Math.max(.2,1-t.def*.72);
+        abDamage(src,t,mult,{skill:true,noDodge:true,dot:true});
+      }
+    });
+  }else if(id==="pudding"){
+    playAnim(id,f,74,52);
+    enemies().forEach(t=>{badgeDamage(t,.25);
+      pushFx(t,buffFx("badge-pudding-spd","spd",.3,3,true,"速度ダウン","🍮"));});
+    allies().forEach(u=>healFrac(u,.05,"🍮"));
+    abLog("🍮 巨大プリン落下！ 敵全体ダメージ＋味方回復");
+  }else if(id==="banana"){
+    const foes=enemies();if(!foes.length)return;
+    const t=foes[Math.floor(Math.random()*foes.length)];
+    playAnim(id,f,t.x,t.y);
+    badgeDamage(t,.10);
+    if(t.alive){pushFx(t,{key:"badge-banana",k:"status",status:"freeze",
+      dur:t.boss?1:2,label:"転倒",icon:"🍌"});abNum(t,"🍌 転倒！","debuff");}
+    abLog("🍌 "+t.name+" がバナナの皮で転んだ！");
+  }else if(id==="fridge"){
+    playAnim(id,f,74,50);
+    enemies().forEach(t=>{badgeDamage(t,.06);
+      pushFx(t,buffFx("badge-fridge-spd","spd",.2,5,true,"速度ダウン","🧊"));});
+    allies().forEach(u=>{u.shield=Math.min(u.maxhp*.4,u.shield+u.maxhp*.08);});
+    abLog("🧊 冷気の波！ 敵の速度ダウン＋味方シールド");
+  }else if(id==="karaoke"){
+    playAnim(id,f,20,44);
+    allies().forEach(u=>{u.ultGauge=Math.min(100,u.ultGauge+18);
+      pushFx(u,buffFx("badge-karaoke-atk","atk",.15,6,false,"攻撃アップ","🎤"));});
+    const foes=enemies();
+    if(foes.length)badgeDamage(foes[Math.floor(Math.random()*foes.length)],.20);
+    abLog("🎤 カラオケ熱唱！ 味方ゲージ＋攻撃アップ");
+  }else if(id==="pitfall"){
+    const foes=enemies();if(!foes.length)return;
+    const t=foes.slice().sort((a,b)=>b.hp/b.maxhp-a.hp/a.maxhp)[0];
+    playAnim(id,f,t.x,t.y);
+    const src=srcUnit();
+    if(src){const frac=t.boss?.04:.08;
+      const mult=(t.hp*frac)/Math.max(1,src.atk)/Math.max(.2,1-t.def*.72);
+      abDamage(src,t,mult,{skill:true,noDodge:true,dot:true});}
+    if(t.alive){pushFx(t,buffFx("badge-pitfall-def","def",.3,6,true,"防御ダウン","🕳️"));
+      pushFx(t,{key:"badge-pitfall-stop",k:"status",status:"freeze",dur:2,label:"落とし穴",icon:"🕳️"});
+      abNum(t,"🕳️ 落とし穴！","debuff");}
+    abLog("🕳️ "+t.name+" が落とし穴に落ちた！");
+  }else if(id==="meteor"){
+    playAnim(id,f,74,50);
+    const src=srcUnit();
+    enemies().forEach(t=>{badgeDamage(t,.35);
+      if(t.alive&&src)pushFx(t,{key:"badge-meteor-burn",k:"status",status:"burn",
+        dur:5,label:"炎上",icon:"🔥",src});});
+    allies().forEach(u=>{if(!u.sgChikuwaDown){
+      u.hp=Math.max(1,u.hp-u.maxhp*.03);abNum(u,"☄️ 巻き添え","allyhurt");}});
+    abLog("☄️ 隕石落下！ 敵全体に大ダメージ（味方も少し巻き添え）");
+  }else if(id==="kotatsu"){
+    refreshKotatsu();
+    const foes=enemies();
+    if(foes.length){const t=foes[Math.floor(Math.random()*foes.length)];
+      playAnim(id,f,t.x,t.y);badgeDamage(t,.15);}
+    allies().forEach(u=>u.ultGauge=Math.min(100,u.ultGauge+10));
+    abLog("🍊 みかん投げ！ 味方ゲージアップ");
+  }
+  abUpdateBars();
+}
+function tick(dt){
+  if(!B.id||!B.started||AB.over)return;
+  B.t+=dt;
+  if(B.id==="kotatsu"){
+    allies().forEach(u=>{if(!u.sgChikuwaDown)
+      u.hp=Math.min(u.maxhp,u.hp+u.maxhp*.012*dt);});
+  }
+  if(B.id==="tornado"){
+    if(B.t<=30){
+      enemies().forEach(t=>{
+        const d=Math.hypot(t.x-50,(t.y-52)*1.35);
+        if(d<36&&d>10){t.x+=(50-t.x)*Math.min(1,dt*.55);}
+      });
+    }else if(!B.tornadoDone){
+      B.tornadoDone=true;
+      if(B.tornadoEl){B.tornadoEl.remove();B.tornadoEl=null;}
+      abLog("🌪️ 竜巻は消えた（30秒経過）");
+    }
+  }
+  /* カツ丼の吸血表示をまとめる */
+  if(B.lsAcc>0){
+    B.lsT+=dt;
+    if(B.lsT>=.5&&B.buffUnit&&B.buffUnit.alive){
+      abNum(B.buffUnit,"🍱 +"+abFmt(B.lsAcc),"heal");
+      B.lsAcc=0;B.lsT=0;
+    }
+  }
+  const interval=SCHEDULE[B.id][1];
+  let guard=0;
+  while(B.t>=B.next&&guard++<8){
+    B.next+=interval;
+    if(B.id==="tornado"&&B.t>30.5)break;
+    trigger();
+    if(AB.over)break;
+  }
+}
+
+/* ---------- 既存処理への接続 ---------- */
+const _init=initAutoBattle;
+initAutoBattle=function(ep,demo){
+  _init(ep,demo);
+  resetBattle();
+  const note=document.getElementById("ab-prep-note");
+  const b=byId(B.id);
+  if(note&&b)note.textContent+=" 装備バッチ："+b.icon+" "+b.name+"。";
+};
+window.initAutoBattle=initAutoBattle;
+
+const _start=abStart;
+abStart=function(){
+  if(AB.running)return;
+  resetBattle();
+  _start();
+  setTimeout(startBadge,RM?620:1420);
+};
+const challengeBtn=document.getElementById("ab-btn-challenge");
+if(challengeBtn){challengeBtn.removeEventListener("click",_start);
+  challengeBtn.addEventListener("click",abStart);}
+
+const _step=abStep;
+abStep=function(dt){
+  _step(dt);
+  if(AB.running&&!AB.over)tick(dt);
+};
+
+const _damage=abDamage;
+abDamage=function(src,dst,mult,opts){
+  const before=dst?dst.hp:0;
+  const r=_damage(src,dst,mult,opts);
+  if(B.id==="katsudon"&&B.buffUnit&&src===B.buffUnit&&src.alive&&
+     AB.elapsed<=B.buffUntil&&dst){
+    const dealt=Math.max(0,before-dst.hp);
+    if(dealt>0){
+      const heal=dealt*.5;
+      src.hp=Math.min(src.maxhp,src.hp+heal);
+      B.lsAcc+=heal;
+    }
+  }
+  return r;
+};
+
+const _finish=abFinish;
+abFinish=function(result){
+  B.started=false;
+  cleanupFx();
+  _finish(result);
+};
+const homeBtn=document.getElementById("ab-btn-home");
+if(homeBtn)homeBtn.addEventListener("click",()=>{B.started=false;cleanupFx();});
+
+ensureScreen();
+injectMainTile();
+window.SG_BADGES={BADGES,equippedId,setBadge,openBadge,renderBadge,playAnim,
+  get state(){return B;},trigger,startBadge,tick,resetBattle};
 })();
 </script>
 
