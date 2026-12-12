@@ -19363,5 +19363,39 @@ details.dbg-fold .c50-card,details.dbg-fold .c51-card,details.dbg-fold .c52-card
   document.addEventListener('click',function(){setTimeout(cleanup,60);},true);
 })();
 </script>
+
+<style id="bottom-clean-20261212">
+/* 下部整理: 重複ショートカット・挨拶・折りたたみ補助パネル群を画面から外す */
+#c49-greet,#c49-quick{display:none!important}
+details.dbg-fold{display:none!important}
+#sg-home-body{padding-bottom:24px!important}
+/* 戦闘下部: ログ帯と味方カードの状態アイコン列を消してすっきり */
+.ab-log,.ab-logline{display:none!important}
+</style>
+<script id="bottom-clean-js-20261212">
+(function(){
+  var busy=false;
+  function clean(){
+    if(busy)return; busy=true;
+    var home=document.getElementById('sg-home-body');
+    if(home){
+      var seen=false;
+      [...home.children].forEach(function(c){
+        if(String(c.className).indexOf('sg-grid')>=0){seen=true;return;}
+        if(seen&&c.style.display!=='none')c.style.display='none';
+      });
+    }
+    document.querySelectorAll('details.dbg-fold,#c49-greet,#c49-quick').forEach(function(e){if(e.style.display!=='none')e.style.display='none';});
+    busy=false;
+  }
+  clean();
+  /* 常時ポーリングは発熱のもとなので、ホームに何か追加された時だけ掃除する */
+  var home=document.getElementById('sg-home-body');
+  if(home&&window.MutationObserver){
+    new MutationObserver(function(){requestAnimationFrame(clean);}).observe(home,{childList:true});
+  }
+  document.addEventListener('click',function(){setTimeout(clean,60);},true);
+})();
+</script>
 </body>
 </html>
