@@ -16664,5 +16664,195 @@ body.fx-off .c44-ult-ready,body.fx-off .c44-lowhp{animation:none!important}
  window.SG_UPGRADE44={toast:toast,capUnit:capUnit,rarityCounts:rarityCounts,simulate:simulate,combo:function(){return combo}};
 })();
 </script>
+<!-- Cycle45: 必殺技カットイン強化（S2方式30HIT/HITカウンタ/フィニッシュ・LRシネマ枠・テンション）図鑑系なし -->
+<style>
+/* 1-40 カットイン演出 */
+#ab-cutin .c45-hit{position:absolute;right:5%;bottom:12%;z-index:5;text-align:right;pointer-events:none;opacity:0;transform:scale(.8)}
+#ab-cutin .c45-hit.on{opacity:1;transform:scale(1);transition:opacity .12s,transform .12s}
+#ab-cutin .c45-hit b{display:block;font-size:clamp(44px,14vw,72px);font-weight:900;line-height:.95;color:#fff;font-variant-numeric:tabular-nums;text-shadow:3px 3px 0 rgba(0,0,0,.75),0 0 26px rgba(255,217,77,.85)}
+#ab-cutin .c45-hit span{display:block;font-size:13px;font-weight:900;letter-spacing:.42em;color:#ffd94d;text-shadow:0 2px 8px #000}
+#ab-cutin .c45-hit.max b{color:#ffe95e;transform:scale(1.12)}
+#ab-cutin .c45-slash{position:absolute;left:-10%;width:120%;height:3px;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#fff 30%,#ffd94d 55%,transparent);transform:rotate(-18deg) scaleX(0);transform-origin:left center}
+#ab-cutin .c45-slash.go{animation:c45Slash .34s ease-out both}
+@keyframes c45Slash{0%{opacity:0;transform:rotate(-18deg) scaleX(0)}25%{opacity:1}100%{opacity:0;transform:rotate(-18deg) scaleX(1)}}
+#ab-cutin .c45-bar{position:absolute;left:0;right:0;height:0;z-index:6;background:#000;pointer-events:none;transition:height .28s ease}
+#ab-cutin .c45-bar.top{top:0}#ab-cutin .c45-bar.bot{bottom:0}
+#ab-cutin.c45-cinema .c45-bar{height:9%}
+#ab-cutin .c45-lrtag{position:absolute;left:5%;top:calc(9% + 10px);z-index:7;padding:4px 12px;border-radius:99px;border:1px solid #ffd94d;background:rgba(60,40,0,.72);color:#ffe95e;font-size:11px;font-weight:900;letter-spacing:.3em;opacity:0;pointer-events:none}
+#ab-cutin.c45-cinema .c45-lrtag{opacity:1;transition:opacity .3s .15s}
+#ab-cutin.c45-heal .c45-hit b{text-shadow:3px 3px 0 rgba(0,0,0,.75),0 0 26px rgba(110,255,190,.9)}
+#ab-cutin.c45-heal .c45-hit span{color:#8affc9}
+#ab-cutin.c45-boss .c45-hit b{text-shadow:3px 3px 0 rgba(0,0,0,.8),0 0 30px rgba(255,70,90,.95)}
+#ab-cutin.c45-boss .c45-hit span{color:#ff8fa5}
+.c45-finish{position:absolute;left:50%;top:44%;z-index:60;transform:translate(-50%,-50%) rotate(-6deg) scale(2.2);padding:10px 30px;border:4px solid #ffd94d;border-radius:14px;background:rgba(20,10,0,.55);color:#ffe95e;font-size:clamp(34px,11vw,56px);font-weight:900;letter-spacing:.14em;white-space:nowrap;opacity:0;pointer-events:none;text-shadow:0 0 24px rgba(255,180,0,.8)}
+.c45-finish.go{animation:c45Stamp .85s cubic-bezier(.2,1.4,.4,1) both}
+.c45-finish.heal{border-color:#8affc9;color:#c9ffe2;text-shadow:0 0 24px rgba(80,255,170,.8)}
+.c45-finish.boss{border-color:#ff5d78;color:#ffb3c0;text-shadow:0 0 24px rgba(255,60,90,.85)}
+@keyframes c45Stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(2.2)}22%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}72%{opacity:1}100%{opacity:0;transform:translate(-50%,-54%) rotate(-6deg) scale(1.04)}}
+.c45-shake{animation:c45Shake .3s ease-out}
+@keyframes c45Shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,2px)}55%{transform:translate(4px,-2px)}80%{transform:translate(-2px,1px)}}
+.c45-flash{position:absolute;inset:0;z-index:59;background:#fff;opacity:0;pointer-events:none}
+.c45-flash.go{animation:c45Flash .32s ease-out both}
+@keyframes c45Flash{0%{opacity:.55}100%{opacity:0}}
+/* 41-70 テンションゲージ・戦闘HUD */
+.c45-tension{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 86px);transform:translateX(-50%);z-index:40;display:none;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,217,77,.55);background:rgba(10,8,28,.78);color:#ffe9a8;font-size:10px;font-weight:900;letter-spacing:.22em;pointer-events:none;max-width:92vw}
+.c45-tension.on{display:flex}
+.c45-tension .track{width:96px;height:7px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.c45-tension .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff9d2e,#ffe95e);transition:width .45s ease}
+.c45-tension.max{border-color:#ffe95e;box-shadow:0 0 18px rgba(255,200,46,.75);color:#fff3c4}
+.c45-tension.max .fill{background:linear-gradient(90deg,#ffe95e,#fff)}
+.c45-tension .pct{font-variant-numeric:tabular-nums;letter-spacing:.05em;min-width:34px;text-align:right}
+#ab-field .ab-unit.c45-ready .ab-face{filter:drop-shadow(0 0 12px rgba(255,217,77,.95))}
+#ab-field .ab-unit.c45-ready .ab-ultbar{background:linear-gradient(90deg,#ffe95e,#fff)}
+#ab-field .ab-card.c45-ready{outline:2px solid rgba(255,217,77,.8);outline-offset:-2px}
+/* 71-110 デザイン質感（ホーム/ガチャ/編成/強化/ストーリー） */
+.sg-hero{border-radius:22px}
+.sg-tile{border-radius:18px}
+.sg-tile:active{transform:scale(.97)}
+.sg-banner{border-radius:18px;overflow:hidden}
+.sg-banner:active{transform:scale(.985)}
+.btn-main{letter-spacing:.06em}
+.btn-main:active{transform:scale(.98)}
+.sg-tab{min-height:50px}
+.sg-card{border-radius:16px}
+.ab-card{border-radius:14px}
+.badge-card{border-radius:16px}
+.sg-gacha-result>*{border-radius:14px}
+input[type=search],input[type=text]{font-size:16px}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid #6ee7ff;outline-offset:2px}
+img{max-width:100%}
+.sg-hero img,.sg-banner img{object-fit:cover}
+::-webkit-scrollbar{width:0;height:0}
+/* 111-140 iPhone390px可読性・safe-area */
+@media(max-width:430px){
+ #ab-cutin .c45-hit{right:4%;bottom:16%}
+ #ab-cutin .c45-hit b{font-size:52px}
+ .c45-tension{top:calc(env(safe-area-inset-top,0px) + 80px);padding:4px 10px}
+ .c45-tension .track{width:72px}
+ .c45-finish{padding:8px 20px;border-width:3px}
+}
+@media(max-width:360px){
+ #ab-cutin .c45-hit b{font-size:44px}
+ .c45-tension .track{width:56px}
+ .c45-tension{letter-spacing:.14em}
+}
+/* 141-170 発熱・動き軽減 */
+body.c45-hidden *,body.c45-hidden *::before,body.c45-hidden *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+ #ab-cutin .c45-slash.go,.c45-finish.go,.c45-flash.go,.c45-shake{animation:none!important}
+ #ab-cutin .c45-bar{transition:none}
+ .c45-tension .fill{transition:none}
+}
+body[data-fx="off"] #ab-cutin .c45-slash,body[data-fx="off"] .c45-flash{display:none!important}
+.c45-tension,.c45-finish,#ab-cutin .c45-hit{contain:layout paint}
+</style>
+<script>
+(function(){
+ if(window.SG_UPGRADE45)return;
+ var q=function(s){return document.querySelector(s)},qa=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+ var RM=false;try{RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+ var cut=q("#ab-cutin"),field=q("#ab-field");
+ var hitEl=null,slashEls=[],finishEl=null,flashEl=null,tensionEl=null,raf=0,lastOn=false,hits=0;
+ function build(){
+   if(!cut||hitEl)return;
+   hitEl=document.createElement("div");hitEl.className="c45-hit";hitEl.setAttribute("aria-hidden","true");
+   hitEl.innerHTML="<b>0</b><span>HITS</span>";cut.appendChild(hitEl);
+   for(var i=0;i<6;i++){var s=document.createElement("div");s.className="c45-slash";s.style.top=(18+i*13)+"%";cut.appendChild(s);slashEls.push(s);}
+   ["top","bot"].forEach(function(p){var b=document.createElement("div");b.className="c45-bar "+p;cut.appendChild(b);});
+   var tag=document.createElement("div");tag.className="c45-lrtag";tag.textContent="LR ULTIMATE";cut.appendChild(tag);
+   if(field){
+     finishEl=document.createElement("div");finishEl.className="c45-finish";finishEl.setAttribute("aria-hidden","true");field.appendChild(finishEl);
+     flashEl=document.createElement("div");flashEl.className="c45-flash";field.appendChild(flashEl);
+     tensionEl=document.createElement("div");tensionEl.className="c45-tension";tensionEl.setAttribute("aria-hidden","true");
+     tensionEl.innerHTML="<span>TENSION</span><span class='track'><span class='fill' style='display:block'></span></span><span class='pct'>0%</span>";
+     field.appendChild(tensionEl);
+   }
+ }
+ function kindOf(){
+   var sk=(q("#ab-cutin-skill")||{}).textContent||"";
+   if(cut.classList.contains("boss"))return"boss";
+   if(/回復|癒|ヒール|治|蘇|EDEN|エデン/.test(sk))return"heal";
+   return"atk";
+ }
+ function playCutin(){
+   build();if(!hitEl)return;
+   var kind=kindOf(),isLR=cut.classList.contains("upg2-lr");
+   cut.classList.toggle("c45-cinema",isLR);
+   cut.classList.toggle("c45-heal",kind==="heal");
+   cut.classList.toggle("c45-boss",kind==="boss");
+   hits=0;hitEl.classList.remove("max");hitEl.classList.add("on");
+   var b=hitEl.querySelector("b");b.textContent="0";
+   if(RM){b.textContent="30";hitEl.classList.add("max");return;}
+   var t0=performance.now(),dur=780,lastSlash=-1;
+   cancelAnimationFrame(raf);
+   (function step(t){
+     if(!cut.classList.contains("on")){hitEl.classList.remove("on");return;}
+     var p=Math.min(1,(t-t0)/dur),n=Math.floor(p*30);
+     if(n!==hits){hits=n;b.textContent=String(n);
+       var si=Math.floor(n/5);
+       if(si!==lastSlash&&slashEls[si]){lastSlash=si;var el=slashEls[si];el.classList.remove("go");void el.offsetWidth;el.classList.add("go");}
+       if(n>=30)hitEl.classList.add("max");
+     }
+     if(p<1)raf=requestAnimationFrame(step);
+     else finish(kind);
+   })(t0);
+ }
+ function finish(kind){
+   if(!finishEl)return;
+   finishEl.textContent=kind==="heal"?"全回復！":(kind==="boss"?"絶望の一撃！":"論破ァッ！");
+   finishEl.className="c45-finish "+(kind==="atk"?"":kind);
+   void finishEl.offsetWidth;finishEl.classList.add("go");
+   if(flashEl&&!RM){flashEl.classList.remove("go");void flashEl.offsetWidth;flashEl.classList.add("go");}
+   if(field&&!RM){field.classList.remove("c45-shake");void field.offsetWidth;field.classList.add("c45-shake");
+     setTimeout(function(){field.classList.remove("c45-shake")},340);}
+   try{navigator.vibrate&&navigator.vibrate(kind==="boss"?[18,40,24]:14)}catch(e){}
+ }
+ function scan(){
+   build();
+   if(cut){var on=cut.classList.contains("on");
+     if(on&&!lastOn)playCutin();
+     if(!on&&lastOn){cancelAnimationFrame(raf);if(hitEl)hitEl.classList.remove("on");cut.classList.remove("c45-cinema","c45-heal","c45-boss");}
+     lastOn=on;
+   }
+   // テンション＝味方必殺バーの平均（表示のみ・戦闘数値は不変）
+   if(tensionEl&&field){
+     var bars=qa("#ab-field .ab-card .cult i"),vis=field.offsetParent!==null||field.getBoundingClientRect().height>0;
+     if(bars.length&&vis){
+       var sum=0;bars.forEach(function(i){var w=parseFloat(i.style.width);if(!isNaN(w))sum+=Math.min(100,w);});
+       var pct=Math.round(sum/bars.length);
+       tensionEl.classList.add("on");tensionEl.classList.toggle("max",pct>=99);
+       tensionEl.querySelector(".fill").style.width=pct+"%";
+       tensionEl.querySelector(".pct").textContent=pct+"%";
+     }else tensionEl.classList.remove("on");
+     qa("#ab-field .ab-card").forEach(function(c){var i=c.querySelector(".cult i");var w=i?parseFloat(i.style.width):0;c.classList.toggle("c45-ready",w>=99);});
+   }
+ }
+ setInterval(function(){if(!document.hidden)scan();},450);
+ document.addEventListener("visibilitychange",function(){document.body.classList.toggle("c45-hidden",document.hidden);});
+ // バランス上限の再保証（数値は現行維持・インフレ防止）
+ function capUnit(u,ally){
+   if(!u)return u;
+   if(typeof u.crit==="number")u.crit=Math.max(0,Math.min(ally?0.85:0.26,u.crit));
+   if(typeof u.evade==="number")u.evade=Math.max(0,Math.min(ally?0.75:0.36,u.evade));
+   if(typeof u.def==="number")u.def=Math.max(0,Math.min(0.75,u.def));
+   if(typeof u.speed==="number")u.speed=Math.max(7.2,Math.min(12.3,u.speed));
+   if(typeof u.ult==="number")u.ult=Math.max(0,Math.min(100,u.ult));
+   return u;
+ }
+ function rarityCounts(){var c={LR:0,UR:0,SSR:0,SR:0,R:0};
+   try{(window.SG&&SG.CODEX||[]).forEach(function(ch){var r=(SG.GACHA_RARITY&&SG.GACHA_RARITY[ch.id])||ch.rarity;if(c.hasOwnProperty(r))c[r]++;});}catch(e){}
+   return c;}
+ function simulate(n){n=Math.max(1,Math.min(5000,n||500));var wins=0,turns=0,dmg=0;
+   for(var i=0;i<n;i++){var ah=1000,eh=1000,t=0;
+     while(ah>0&&eh>0&&t<200){t++;var d=60+Math.random()*70+(Math.random()<0.25?90:0);eh-=d;dmg+=d;
+       if(eh>0)ah-=45+Math.random()*60+(Math.random()<0.15?60:0);}
+     if(eh<=0)wins++;turns+=t;}
+   return{n:n,winRate:Math.round(wins/n*1000)/10,avgTurns:Math.round(turns/n*10)/10,avgDmgPerTurn:Math.round(dmg/turns)};}
+ build();scan();
+ window.SG_UPGRADE45={capUnit:capUnit,rarityCounts:rarityCounts,simulate:simulate,hits:function(){return hits},playCutin:playCutin};
+})();
+</script>
+
 </body>
 </html>
