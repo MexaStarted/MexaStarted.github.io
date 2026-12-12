@@ -18546,5 +18546,117 @@ window.SG_UPGRADE52={mapVoice:mapVoice,charFromText:charFromText,sceneFor:sceneF
 }catch(e){}})();
 </script>
 
+<!-- Cycle53: tactic presets + battle HUD danger/combo/ult polish + display settings (font/contrast/motion) + shortcut deck, heat/balance. No codex, no script changes. -->
+<style id="c53-style">
+#c53-card{margin:12px;padding:16px;border-radius:22px;color:#fff;font-family:system-ui,sans-serif;background:linear-gradient(145deg,rgba(24,10,64,.96),rgba(72,12,92,.94) 55%,rgba(120,24,60,.92));border:1px solid rgba(255,215,106,.7);box-shadow:0 18px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);content-visibility:auto;contain-intrinsic-size:auto 340px}
+#c53-card h3{margin:0 0 4px;font-size:19px;letter-spacing:.05em;text-wrap:balance}
+.c53-kick{font-size:11px;font-weight:900;letter-spacing:.32em;color:#ffd76a}
+.c53-sub{font-size:12.5px;opacity:.9;line-height:1.65;margin:4px 0 12px}
+.c53-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.c53-tac{min-height:64px;padding:10px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.09);color:#fff;font:800 13px/1.35 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c53-tac small{display:block;font-weight:600;font-size:11px;opacity:.85;margin-top:2px}
+.c53-tac[aria-pressed="true"]{background:linear-gradient(130deg,#b45309,#db2777);border-color:#ffd76a;box-shadow:0 0 18px rgba(255,170,60,.6);transform:translateY(-2px)}
+.c53-tac:active,.c53-short:active,.c53-tog:active{transform:scale(.96)}
+.c53-tac:focus-visible,.c53-short:focus-visible,.c53-tog:focus-visible{outline:3px solid #67e8f9;outline-offset:2px}
+.c53-shorts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
+.c53-short{min-height:56px;border-radius:16px;border:1px solid rgba(150,220,255,.55);background:linear-gradient(150deg,rgba(14,44,84,.9),rgba(52,16,86,.9));color:#fff;font:900 13px/1.3 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c53-short small{display:block;font-size:10px;letter-spacing:.18em;color:#a5f3fc;font-weight:800}
+.c53-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px}
+.c53-tog{min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;font:800 13px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c53-tog[aria-pressed="true"]{background:linear-gradient(120deg,#0e7490,#7c3aed);border-color:#67e8f9;box-shadow:0 0 14px rgba(103,232,249,.5)}
+#c53-now{font-size:12.5px;font-weight:800;color:#ffe9a8;margin-top:8px;min-height:18px}
+#c53-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:890;max-width:92vw;padding:12px 18px;border-radius:999px;color:#fff;background:linear-gradient(120deg,rgba(90,40,4,.95),rgba(150,20,80,.95));border:1px solid #ffd76a;font:800 13px system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 14px 32px rgba(0,0,0,.5);text-align:center}
+#c53-toast.on{opacity:1;transform:translate(-50%,0)}
+#c53-danger{position:fixed;inset:0;z-index:640;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(ellipse at center,transparent 52%,rgba(220,20,40,.42) 100%)}
+#c53-danger.on{opacity:1;animation:c53pulse 1.1s ease-in-out infinite alternate}
+@keyframes c53pulse{from{opacity:.45}to{opacity:1}}
+#c53-combo{position:fixed;right:10px;top:calc(64px + env(safe-area-inset-top));z-index:650;display:none;padding:8px 14px;border-radius:999px;color:#fff;font:900 15px system-ui,sans-serif;background:linear-gradient(120deg,rgba(146,64,14,.92),rgba(190,24,93,.92));border:1px solid #ffd76a;box-shadow:0 10px 24px rgba(0,0,0,.45);pointer-events:none}
+#c53-combo.on{display:block}
+#c53-combo.hot{background:linear-gradient(120deg,#dc2626,#db2777,#7c3aed);box-shadow:0 0 22px rgba(255,90,160,.75)}
+html.c53-fontL body{font-size:17px}
+html.c53-fontL .c53-sub,html.c53-fontL #c53-now{font-size:14px}
+html.c53-contrast body{filter:contrast(1.12) saturate(1.08)}
+html.c53-calm *,html.c53-calm *::before,html.c53-calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html.c53-hidden *,html.c53-hidden *::before,html.c53-hidden *::after{animation-play-state:paused!important}
+.c53-ult-ready{box-shadow:0 0 0 2px #ffd76a,0 0 22px rgba(255,200,60,.85)!important;animation:c53ult 0.9s ease-in-out infinite alternate}
+@keyframes c53ult{from{filter:brightness(1)}to{filter:brightness(1.35)}}
+@media (max-width:430px){#c53-card{margin:10px;padding:14px}#c53-card h3{font-size:17px}.c53-grid{gap:6px}.c53-tac{min-height:60px;font-size:12px;padding:8px 4px}.c53-shorts{gap:6px}.c53-short{min-height:52px;font-size:12px}.c53-tog{padding:10px 11px;font-size:12px}}
+@media (max-width:360px){.c53-shorts{grid-template-columns:repeat(2,1fr)}.c53-grid{grid-template-columns:1fr 1fr 1fr}.c53-tac small{display:none}}
+@media (prefers-reduced-motion:reduce){#c53-danger.on{animation:none;opacity:.6}.c53-ult-ready{animation:none}#c53-toast{transition:none}}
+</style>
+<script>
+(function(){'use strict';if(window.SG_UPGRADE53)return;
+var KEY='resuba-s3-c53';
+var TACTICS={burst:{label:'速攻',desc:'必殺を溜めて一気に畳みかける',tip:'速攻：必殺ゲージが溜まったら即発動がおすすめ'},
+guard:{label:'堅守',desc:'回復と防御を優先して粘る',tip:'堅守：HPが減った味方から立て直そう'},
+balance:{label:'均衡',desc:'攻守のバランスで安定勝利',tip:'均衡：編成の役割バランスを確認しよう'}};
+var state={tactic:'balance',fontL:false,contrast:false,calm:false};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&TACTICS[p.tactic])state.tactic=p.tactic;state.fontL=!!(p&&p.fontL);state.contrast=!!(p&&p.contrast);state.calm=!!(p&&p.calm);}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function toast(msg){var t=$('c53-toast');if(!t)return;t.textContent=msg;t.classList.add('on');clearTimeout(toast._h);toast._h=setTimeout(function(){t.classList.remove('on');},2300);var live=$('c53-live');if(live)live.textContent=msg;}
+function applyDisplay(){var h=document.documentElement;h.classList.toggle('c53-fontL',state.fontL);h.classList.toggle('c53-contrast',state.contrast);h.classList.toggle('c53-calm',state.calm);}
+function syncCard(){var card=$('c53-card');if(!card)return;
+ card.querySelectorAll('[data-c53-tac]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-c53-tac')===state.tactic?'true':'false');});
+ card.querySelectorAll('[data-c53-tog]').forEach(function(b){b.setAttribute('aria-pressed',state[b.getAttribute('data-c53-tog')]?'true':'false');});
+ var now=$('c53-now');if(now)now.textContent='現在の作戦：'+TACTICS[state.tactic].label+'｜'+TACTICS[state.tactic].tip;}
+function goNav(name){var el=document.querySelector('[data-nav="'+name+'"]');if(el){el.click();return true;}return false;}
+function buildCard(){if($('c53-card'))return true;
+ var host=$('scr-main')||document.querySelector('.screen.active');if(!host)return false;
+ var card=document.createElement('section');card.id='c53-card';card.setAttribute('aria-label','作戦と表示設定');
+ var tacHtml=Object.keys(TACTICS).map(function(k){var t=TACTICS[k];return '<button type="button" class="c53-tac" data-c53-tac="'+k+'" aria-pressed="false">'+t.label+'<small>'+t.desc+'</small></button>';}).join('');
+ card.innerHTML='<div class="c53-kick">TACTICS DECK</div><h3>今日の作戦を決めよう</h3>'
+ +'<p class="c53-sub">作戦を選ぶと戦闘中の助言と表示が切り替わります（戦闘数値・排出率は変わりません）。下のショートカットで主要画面へ一気に移動できます。</p>'
+ +'<div class="c53-grid" role="group" aria-label="作戦選択">'+tacHtml+'</div>'
+ +'<div class="c53-shorts">'
+ +'<button type="button" class="c53-short" data-c53-go="story"><small>STORY</small>ストーリー</button>'
+ +'<button type="button" class="c53-short" data-c53-go="gacha"><small>GACHA</small>ガチャ</button>'
+ +'<button type="button" class="c53-short" data-c53-go="formation"><small>PARTY</small>編成</button>'
+ +'<button type="button" class="c53-short" data-c53-go="free"><small>BATTLE</small>フリー対戦</button></div>'
+ +'<div class="c53-row" role="group" aria-label="表示設定">'
+ +'<button type="button" class="c53-tog" data-c53-tog="fontL" aria-pressed="false">文字大きめ</button>'
+ +'<button type="button" class="c53-tog" data-c53-tog="contrast" aria-pressed="false">くっきり表示</button>'
+ +'<button type="button" class="c53-tog" data-c53-tog="calm" aria-pressed="false">動き控えめ</button></div>'
+ +'<div id="c53-now" aria-live="polite"></div><span id="c53-live" aria-live="polite" style="position:absolute;left:-9999px"></span>';
+ host.appendChild(card);
+ card.querySelectorAll('[data-c53-tac]').forEach(function(b){b.addEventListener('click',function(){state.tactic=b.getAttribute('data-c53-tac');save();syncCard();toast('作戦を「'+TACTICS[state.tactic].label+'」に設定');if(navigator.vibrate)try{navigator.vibrate(8);}catch(e){}});});
+ card.querySelectorAll('[data-c53-go]').forEach(function(b){b.addEventListener('click',function(){if(!goNav(b.getAttribute('data-c53-go')))toast('画面が見つかりませんでした');});});
+ card.querySelectorAll('[data-c53-tog]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-c53-tog');state[k]=!state[k];save();applyDisplay();syncCard();});});
+ syncCard();return true;}
+function ensureFx(){if(!$('c53-danger')){var d=document.createElement('div');d.id='c53-danger';d.setAttribute('aria-hidden','true');document.body.appendChild(d);}
+ if(!$('c53-combo')){var c=document.createElement('div');c.id='c53-combo';c.setAttribute('aria-hidden','true');document.body.appendChild(c);}
+ if(!$('c53-toast')){var t=document.createElement('div');t.id='c53-toast';t.setAttribute('role','status');document.body.appendChild(t);}}
+var combo=0,lastLog='';
+function battleTick(){if(document.hidden)return;ensureFx();
+ var danger=$('c53-danger'),comboEl=$('c53-combo');
+ var battleVisible=!!document.querySelector('#scr-battle.active,#ab-battle-ui:not([style*="display: none"]),#bf-field');
+ var hpTexts=[];document.querySelectorAll('#ab-cards,#bf-party-status,#bf-ehp-val').forEach(function(el){if(el&&el.textContent)hpTexts.push(el.textContent);});
+ var low=false;hpTexts.join(' ').replace(/(\d+)\s*\/\s*(\d+)/g,function(m,a,b){if(+b>0&&+a/+b<=0.28&&+a>0)low=true;return m;});
+ if(danger)danger.classList.toggle('on',!!(battleVisible&&low&&!state.calm));
+ document.querySelectorAll('#bf-ult,#ab-cards .ready,[class*="ult-ready"]').forEach(function(el){el.classList.add('c53-ult-ready');});
+ var logEl=$('bf-log')||$('ab-log');var txt=logEl?logEl.textContent:'';
+ if(txt&&txt!==lastLog){var added=txt.slice(lastLog.length);lastLog=txt;
+  if(/会心|クリティカル|必殺/.test(added))combo++;else if(/敗北|全滅/.test(added))combo=0;}
+ if(comboEl){if(battleVisible&&combo>=3){comboEl.textContent=combo+' COMBO｜'+TACTICS[state.tactic].label;comboEl.classList.add('on');comboEl.classList.toggle('hot',combo>=8);}else comboEl.classList.remove('on');}}
+function caps(side){return side==='enemy'?{crit:0.26,evade:0.36,def:0,speedMax:7.2,gauge:0}:{crit:0.85,evade:0.75,def:0.75,speedMax:12.3,gauge:100};}
+function simulate(n){n=n||1000;var wins=0,turns=0,ults=0,seed=53;
+ function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+ for(var i=0;i<n;i++){var php=100,ehp=100,t=0,g=20;while(php>0&&ehp>0&&t<40){t++;g=Math.min(100,g+18+rnd()*14);
+   var dmg=9+rnd()*10;if(rnd()<0.25)dmg*=1.7;if(g>=100){dmg*=2.4;g=0;ults++;}ehp-=dmg;
+   if(ehp>0)php-=Math.max(0,4+rnd()*7-(state.tactic==='guard'?1.5:0));}
+  if(ehp<=0)wins++;turns+=t;}
+ return {n:n,winRate:wins/n,avgTurns:turns/n,ultsPerBattle:ults/n,tactic:state.tactic};}
+function init(){applyDisplay();ensureFx();buildCard();
+ document.querySelectorAll('img').forEach(function(img){if(!img.loading)img.loading='lazy';img.decoding='async';});
+ document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('c53-hidden',document.hidden);});
+ var tries=0;var iv=setInterval(function(){tries++;if(buildCard()||tries>20)clearInterval(iv);},700);
+ setInterval(battleTick,900);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+window.SG_UPGRADE53={tactics:TACTICS,getState:function(){return JSON.parse(JSON.stringify(state));},
+ setTactic:function(k){if(TACTICS[k]){state.tactic=k;save();syncCard();}return state.tactic;},
+ caps:caps,simulate:simulate,buildCard:buildCard};
+})();
+</script>
+
 </body>
 </html>
