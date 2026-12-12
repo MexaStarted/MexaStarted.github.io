@@ -17210,5 +17210,306 @@ img{max-width:100%}
 }catch(e){}})();
 </script>
 
+
+<!-- Cycle48: LR ult cinematic (movie->return->total burst), preview sheet, gacha record, power delta, enhance burst -->
+<style id="c48-style">
+/* LR ult cinematic overlay */
+#c48-cine{position:fixed;inset:0;z-index:500;display:none;overflow:hidden;background:#04020c;color:#fff;
+ font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#c48-cine.on{display:block}
+#c48-cine .c48-bg{position:absolute;inset:-6%;background:
+ radial-gradient(circle at 50% 38%,rgba(255,215,106,.5),transparent 42%),
+ radial-gradient(circle at 20% 80%,rgba(255,80,180,.35),transparent 45%),
+ radial-gradient(circle at 82% 16%,rgba(90,200,255,.4),transparent 45%),
+ linear-gradient(180deg,#160a38,#04020c 70%);animation:c48bg 2.8s ease both}
+@keyframes c48bg{from{transform:scale(1.14);filter:brightness(.6)}55%{filter:brightness(1.25)}to{transform:scale(1);filter:brightness(1)}}
+#c48-cine .c48-rays{position:absolute;left:50%;top:40%;width:150vmax;height:150vmax;transform:translate(-50%,-50%);
+ background:repeating-conic-gradient(from 0deg,rgba(255,230,160,.16) 0 5deg,transparent 5deg 13deg);
+ border-radius:50%;animation:c48spin 7s linear infinite;pointer-events:none}
+@keyframes c48spin{to{transform:translate(-50%,-50%) rotate(50deg)}}
+#c48-cine .c48-bar{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:3;transition:transform .35s ease}
+#c48-cine .c48-bar.top{top:0;transform:translateY(-100%)}
+#c48-cine .c48-bar.bot{bottom:0;transform:translateY(100%)}
+#c48-cine.on .c48-bar{transform:none}
+#c48-cine .c48-face{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);z-index:2;
+ font-size:clamp(96px,34vw,150px);line-height:1;filter:drop-shadow(0 14px 34px rgba(0,0,0,.75)) drop-shadow(0 0 26px rgba(255,215,106,.65));
+ animation:c48face 2.8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes c48face{0%{transform:translate(-50%,-42%) scale(.4);opacity:0}24%{transform:translate(-50%,-50%) scale(1.12);opacity:1}
+ 40%{transform:translate(-50%,-50%) scale(1)}88%{opacity:1}100%{transform:translate(-50%,-56%) scale(1.05);opacity:0}}
+#c48-cine .c48-name{position:absolute;left:16px;right:16px;top:52%;z-index:2;text-align:center;
+ font-weight:900;font-size:clamp(24px,7.5vw,40px);letter-spacing:.1em;text-wrap:balance;
+ text-shadow:0 3px 0 rgba(0,0,0,.8),0 0 22px rgba(255,190,60,.8);animation:c48plate .55s .35s cubic-bezier(.2,1.6,.4,1) both}
+#c48-cine .c48-skill{position:absolute;left:16px;right:16px;top:61%;z-index:2;text-align:center;
+ font-weight:900;font-size:clamp(19px,6vw,32px);letter-spacing:.14em;color:#ffe9a8;text-wrap:balance;
+ padding:10px 14px;margin:0 auto;max-width:520px;border-top:2px solid rgba(255,215,106,.85);border-bottom:2px solid rgba(255,215,106,.85);
+ background:linear-gradient(90deg,transparent,rgba(30,18,0,.72),transparent);
+ text-shadow:0 2px 12px rgba(255,170,0,.9);animation:c48plate .55s .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes c48plate{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:none}}
+#c48-cine .c48-flash{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+#c48-cine .c48-flash.go{animation:c48flash .5s ease both}
+@keyframes c48flash{0%{opacity:0}18%{opacity:.92}100%{opacity:0}}
+#c48-cine.shake{animation:c48shake .45s ease both}
+@keyframes c48shake{0%,100%{transform:none}20%{transform:translate(-7px,4px)}45%{transform:translate(6px,-5px)}70%{transform:translate(-4px,-3px)}}
+#c48-skip{position:absolute;right:14px;bottom:calc(9vh + 14px);z-index:5;min-height:48px;padding:10px 20px;border-radius:999px;
+ border:1px solid rgba(255,255,255,.65);background:rgba(8,8,20,.66);color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#c48-skip:active{transform:scale(.95)}
+#c48-cine .c48-hint{position:absolute;left:0;right:0;bottom:calc(9vh + 20px);z-index:2;text-align:center;color:rgba(255,255,255,.72);
+ font-size:12px;letter-spacing:.18em;pointer-events:none}
+.c48-spark{position:absolute;z-index:2;width:7px;height:7px;border-radius:50%;background:#ffe9a8;pointer-events:none;
+ box-shadow:0 0 12px rgba(255,200,80,.95);animation:c48spark 1.5s ease-out both}
+@keyframes c48spark{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* total damage burst after returning to battle */
+#c48-total{position:fixed;left:50%;top:34%;z-index:490;pointer-events:none;text-align:center;opacity:0;
+ transform:translate(-50%,-50%) scale(.6);font-family:system-ui,sans-serif}
+#c48-total.go{animation:c48total 1.35s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes c48total{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+ 38%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-64%) scale(1.02)}}
+#c48-total small{display:block;color:#ffe9a8;font-weight:900;letter-spacing:.34em;font-size:13px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+#c48-total b{display:block;color:#fff;font-weight:900;font-size:clamp(44px,14vw,76px);line-height:1.05;font-variant-numeric:tabular-nums;
+ text-shadow:0 4px 0 rgba(120,60,0,.9),0 0 30px rgba(255,180,0,.95)}
+/* home LR card + preview sheet */
+#c48-lrcard{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;margin:0 0 12px;padding:12px 14px;border-radius:18px;
+ border:1px solid rgba(255,215,120,.75);color:#fff;text-align:left;cursor:pointer;touch-action:manipulation;
+ background:linear-gradient(115deg,rgba(70,20,120,.85),rgba(160,40,90,.7),rgba(255,150,40,.55));
+ box-shadow:0 10px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4);font:800 15px/1.4 system-ui,sans-serif}
+#c48-lrcard:active{transform:scale(.985)}
+#c48-lrcard .c48-lr-ic{font-size:30px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+#c48-lrcard small{display:block;color:#ffe9a8;font-size:12px;letter-spacing:.06em;font-weight:700}
+#c48-sheet{position:fixed;inset:0;z-index:480;display:none;background:rgba(4,2,14,.72);backdrop-filter:blur(5px)}
+#c48-sheet.on{display:block}
+#c48-sheet .c48-panel{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);max-height:82vh;overflow:auto;
+ border-radius:22px;border:1px solid rgba(255,215,120,.6);padding:16px 14px 14px;color:#fff;font-family:system-ui,sans-serif;
+ background:linear-gradient(180deg,rgba(34,20,70,.97),rgba(10,8,28,.97));box-shadow:0 -12px 40px rgba(0,0,0,.55);
+ animation:c48up .32s cubic-bezier(.2,1.3,.4,1) both;overscroll-behavior:contain}
+@keyframes c48up{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+#c48-sheet h3{margin:0 44px 4px 2px;font-size:18px;letter-spacing:.08em}
+#c48-sheet p{margin:0 2px 12px;color:#cfd6ff;font-size:12.5px;line-height:1.55}
+#c48-sheet .c48-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#c48-sheet .c48-cell{min-height:64px;border-radius:15px;border:1px solid rgba(255,255,255,.28);cursor:pointer;touch-action:manipulation;
+ background:linear-gradient(140deg,rgba(255,215,120,.22),rgba(150,80,255,.22));color:#fff;text-align:left;padding:10px 12px;
+ font:800 14px/1.35 system-ui,sans-serif}
+#c48-sheet .c48-cell:active{transform:scale(.97)}
+#c48-sheet .c48-cell span{display:block;font-size:24px;margin-bottom:2px}
+#c48-sheet .c48-cell small{display:block;color:#ffe9a8;font-weight:700;font-size:11.5px}
+#c48-close{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);
+ background:rgba(255,255,255,.12);color:#fff;font-size:19px;cursor:pointer;touch-action:manipulation}
+/* gacha record / power delta / enhance burst / toast */
+#c48-gacharec{margin:0 0 12px;padding:11px 14px;border-radius:16px;border:1px solid rgba(255,215,120,.55);color:#fff;
+ background:linear-gradient(120deg,rgba(20,16,50,.9),rgba(70,30,110,.75));font:700 13.5px/1.5 system-ui,sans-serif}
+#c48-gacharec b{color:#ffd76a;font-variant-numeric:tabular-nums}
+#c48-gacharec .c48-meter{height:9px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:7px}
+#c48-gacharec .c48-meter i{display:block;height:100%;border-radius:999px;transition:width .45s ease;
+ background:linear-gradient(90deg,#ffd76a,#ff7ad9,#6ee7ff);box-shadow:0 0 10px rgba(255,215,120,.8)}
+#c48-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:470;pointer-events:none;
+ transform:translate(-50%,14px);opacity:0;transition:opacity .25s ease,transform .25s ease;max-width:calc(100vw - 28px);
+ padding:10px 17px;border-radius:999px;border:1px solid rgba(255,215,120,.65);background:rgba(10,12,30,.88);color:#fff;
+ font:800 14px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+#c48-toast.on{opacity:1;transform:translate(-50%,0)}
+#c48-toast b{color:#ffd76a;font-variant-numeric:tabular-nums}
+.c48-burst{position:fixed;z-index:475;width:8px;height:8px;border-radius:50%;pointer-events:none;background:#ffe9a8;
+ box-shadow:0 0 11px rgba(255,200,80,.95);animation:c48spark .8s ease-out both}
+/* battle / story operability */
+#ab-btn-speed,#ab-btn-pause,#ab-btn-swap{min-height:50px;min-width:56px;touch-action:manipulation;font-weight:800}
+#ab-btn-speed:active,#ab-btn-pause:active,#ab-btn-swap:active{transform:scale(.94)}
+#bf-ult{min-height:58px;touch-action:manipulation}
+#bf-ult.ready{box-shadow:0 0 20px rgba(255,200,60,.75)}
+#st-next{min-height:56px;touch-action:manipulation}
+#st-box{touch-action:manipulation}
+.sg-tile,.sg-btn{will-change:auto}
+button{touch-action:manipulation}
+/* iPhone 390px */
+@media (max-width:430px){
+ #c48-lrcard{min-height:70px;font-size:14px;border-radius:16px}
+ #c48-sheet .c48-grid{gap:8px}
+ #c48-sheet .c48-cell{min-height:68px;font-size:13px;padding:9px 10px}
+ #c48-skip{min-height:50px;padding:10px 18px}
+ #c48-toast{bottom:calc(env(safe-area-inset-bottom,0px) + 84px);font-size:13px}
+ #ab-btn-speed,#ab-btn-pause,#ab-btn-swap{min-height:52px}
+}
+@media (max-width:360px){
+ #c48-sheet .c48-grid{grid-template-columns:1fr}
+ #c48-sheet .c48-cell{min-height:56px}
+ #c48-lrcard{font-size:13px;padding:10px 11px}
+}
+/* heat / motion safety */
+body.c48-hidden #c48-cine .c48-rays,body.c48-hidden .c48-spark{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+ #c48-cine .c48-bg,#c48-cine .c48-rays,#c48-cine .c48-face,#c48-cine .c48-name,#c48-cine .c48-skill,
+ #c48-cine.shake,#c48-total.go,#c48-sheet .c48-panel{animation:none!important}
+ #c48-total.go{opacity:1;transform:translate(-50%,-50%)}
+ .c48-spark,.c48-burst{display:none!important}
+ #c48-toast,#c48-gacharec .c48-meter i{transition:none!important}
+}
+</style>
+<script>
+(function(){try{
+ if(window.SG_UPGRADE48)return;
+ var $=function(s){return document.querySelector(s)};
+ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var LR=[
+  {n:"ピエンターズ",i:"🤖",skill:"マルチバース消滅の波動",keys:["ピエンターズ"]},
+  {n:"真！カエル",i:"🐸",skill:"必殺技",keys:["真！カエル","真!カエル"]},
+  {n:"ねこ（THE EDEN）",i:"🐱",skill:"THE EDEN ― 天国創造",keys:["THE EDEN","ねこ"]},
+  {n:"ミカエル",i:"👼",skill:"必殺技",keys:["ミカエル"]},
+  {n:"田村くん",i:"🧑",skill:"必殺技",keys:["田村"]},
+  {n:"サーモン",i:"🍣",skill:"必殺技",keys:["サーモン"]},
+  {n:"真・開発者",i:"🧑‍💻",skill:"必殺技",keys:["真・開発者"]},
+  {n:"終焉の記録者アーカイブ",i:"📚",skill:"必殺技",keys:["アーカイブ"]},
+  {n:"博士",i:"🧪",skill:"必殺技",keys:["博士"]}];
+ var cine=document.createElement("div");cine.id="c48-cine";cine.setAttribute("role","dialog");
+ cine.setAttribute("aria-label","LR必殺技シネマティック");
+ cine.innerHTML='<div class="c48-bg"></div><div class="c48-rays"></div><div class="c48-face"></div>'+
+  '<div class="c48-name"></div><div class="c48-skill"></div><div class="c48-flash"></div>'+
+  '<div class="c48-bar top"></div><div class="c48-bar bot"></div>'+
+  '<div class="c48-hint">TAP TO SKIP</div><button type="button" id="c48-skip">スキップ ▶▶</button>';
+ document.body.appendChild(cine);
+ var totalEl=document.createElement("div");totalEl.id="c48-total";
+ totalEl.innerHTML="<small>TOTAL DAMAGE</small><b>0</b>";document.body.appendChild(totalEl);
+ var toast=document.createElement("div");toast.id="c48-toast";toast.setAttribute("aria-live","polite");document.body.appendChild(toast);
+ var sheet=document.createElement("div");sheet.id="c48-sheet";
+ sheet.innerHTML='<div class="c48-panel"><button type="button" id="c48-close" aria-label="閉じる">✕</button>'+
+  "<h3>🎬 LR必殺シネマティック</h3><p>LRキャラの必殺技が発動すると、縦画面シネマティック→バトル画面復帰→合計ダメージ一気出しの流れで再生されます。タップでプレビューできます。</p>"+
+  '<div class="c48-grid">'+LR.map(function(c,ix){
+   return '<button type="button" class="c48-cell" data-ix="'+ix+'"><span>'+c.i+"</span>"+c.n+"<small>"+c.skill+"</small></button>";}).join("")+"</div></div>";
+ document.body.appendChild(sheet);
+ var playing=false,collecting=0,collectOn=false,lastPlay=0,playCount=0,timer=null,toastTimer=null;
+ function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
+ function showToast(html){toast.innerHTML=html;toast.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("on")},2400);}
+ function sparks(host,n){if(reduced||document.hidden)return;
+  for(var i=0;i<n;i++){var sp=document.createElement("div");sp.className="c48-spark";
+   sp.style.left=(38+Math.random()*24)+"%";sp.style.top=(30+Math.random()*22)+"%";
+   sp.style.setProperty("--dx",((Math.random()-.5)*340)+"px");
+   sp.style.setProperty("--dy",((Math.random()-.7)*340)+"px");
+   sp.style.animationDelay=(Math.random()*.5)+"s";host.appendChild(sp);
+   (function(el){setTimeout(function(){el.remove()},2200)})(sp);}}
+ function finishCine(){if(!playing)return;playing=false;collectOn=false;clearTimeout(timer);
+  cine.classList.remove("on","shake");
+  cine.querySelectorAll(".c48-spark").forEach(function(el){el.remove()});
+  if(collecting>0){totalEl.querySelector("b").textContent=fmt(collecting);
+   totalEl.classList.remove("go");void totalEl.offsetWidth;totalEl.classList.add("go");
+   if(navigator.vibrate){try{navigator.vibrate([18,40,26])}catch(e){}}}
+  collecting=0;}
+ function playCine(c,preview){var now=Date.now();
+  if(playing||document.hidden)return false;
+  if(!preview&&now-lastPlay<4500)return false;
+  lastPlay=now;playing=true;playCount++;collecting=0;collectOn=!preview;
+  cine.querySelector(".c48-face").textContent=c.i;
+  cine.querySelector(".c48-name").textContent=c.n;
+  cine.querySelector(".c48-skill").textContent="「"+c.skill+"」";
+  cine.classList.add("on");
+  var fl=cine.querySelector(".c48-flash");fl.classList.remove("go");void fl.offsetWidth;
+  setTimeout(function(){if(playing){fl.classList.add("go");
+   if(!reduced)cine.classList.add("shake");sparks(cine,16);
+   if(navigator.vibrate){try{navigator.vibrate(24)}catch(e){}}}},reduced?60:1050);
+  timer=setTimeout(finishCine,reduced?1100:2800);return true;}
+ cine.addEventListener("click",function(){finishCine()});
+ sheet.addEventListener("click",function(e){
+  if(e.target===sheet||e.target.id==="c48-close"){sheet.classList.remove("on");return;}
+  var cell=e.target.closest?e.target.closest(".c48-cell"):null;
+  if(cell){sheet.classList.remove("on");playCine(LR[+cell.dataset.ix],true);}});
+ /* battle log -> cinematic; damage numbers during it -> total burst */
+ function feedNum(node){if(!collectOn||!node||node.nodeType!==1)return;
+  var m=(node.textContent||"").replace(/,/g,"").match(/([+-]?\d+(?:\.\d+)?)/);if(!m)return;
+  var v=parseFloat(m[1]);if(isFinite(v)&&v>0)collecting+=v;}
+ function watchNums(sel){var el=$(sel);if(!el||el.dataset.c48)return;el.dataset.c48="1";
+  new MutationObserver(function(muts){muts.forEach(function(mu){mu.addedNodes.forEach(feedNum)})})
+   .observe(el,{childList:true});}
+ function feedLog(node){if(!node||node.nodeType!==1||playing)return;
+  var t=node.textContent||"";if(t.indexOf("必殺")<0)return;
+  for(var i=0;i<LR.length;i++){for(var j=0;j<LR[i].keys.length;j++){
+   if(t.indexOf(LR[i].keys[j])>=0){playCine(LR[i],false);return;}}}}
+ function watchLog(sel){var el=$(sel);if(!el||el.dataset.c48)return;el.dataset.c48="1";
+  new MutationObserver(function(muts){if(document.hidden)return;
+   muts.forEach(function(mu){mu.addedNodes.forEach(feedLog)})}).observe(el,{childList:true});}
+ /* gacha record (display only; rates untouched) */
+ var pulls=0;try{pulls=+localStorage.getItem("c48pulls")||0}catch(e){}
+ function milestone(){var marks=[10,50,100,300,500,1000];
+  for(var i=0;i<marks.length;i++)if(pulls<marks[i])return marks[i];return pulls+500;}
+ function renderGacha(){var host=$("#sg-gacha-body");if(!host)return;
+  var el=$("#c48-gacharec");
+  if(!el){el=document.createElement("div");el.id="c48-gacharec";host.insertBefore(el,host.firstChild);}
+  var next=milestone(),prev=next===10?0:[10,50,100,300,500].filter(function(m){return m<next}).pop()||0;
+  var pct=Math.max(0,Math.min(100,(pulls-prev)/(next-prev)*100));
+  el.innerHTML="🎰 ガチャ記録：累計 <b>"+fmt(pulls)+"</b> 連　次の節目 <b>"+fmt(next)+"</b> 連まであと <b>"+fmt(next-pulls)+"</b> 連"+
+   '<div class="c48-meter"><i style="width:'+pct+'%"></i></div>';}
+ function addPulls(n){pulls+=n;try{localStorage.setItem("c48pulls",String(pulls))}catch(e){}
+  renderGacha();
+  if([10,50,100,300,500,1000].indexOf(pulls)>=0)showToast("🎉 ガチャ累計 <b>"+fmt(pulls)+"連</b> 到達！");}
+ /* formation power delta */
+ var lastPower=null;
+ function parsePower(t){var m=(t||"").replace(/,/g,"").match(/([\d.]+)\s*([KMBT]?)/i);if(!m)return null;
+  var mult={K:1e3,M:1e6,B:1e9,T:1e12}[(m[2]||"").toUpperCase()]||1;return parseFloat(m[1])*mult;}
+ function watchPower(){var el=$("#ab-power-ally");if(!el)return;
+  var v=parsePower(el.textContent);if(v===null)return;
+  if(lastPower!==null&&v!==lastPower&&Math.abs(v-lastPower)>=1){
+   var d=v-lastPower;showToast("⚔️ 編成戦力 <b>"+(d>0?"+":"")+fmt(d)+"</b>（現在 "+fmt(v)+"）");}
+  lastPower=v;}
+ /* enhance burst */
+ function burstAt(el){if(reduced||document.hidden||!el)return;var r=el.getBoundingClientRect();
+  for(var i=0;i<9;i++){var b=document.createElement("div");b.className="c48-burst";
+   b.style.left=(r.left+r.width/2)+"px";b.style.top=(r.top+r.height/2)+"px";
+   b.style.setProperty("--dx",((Math.random()-.5)*190)+"px");
+   b.style.setProperty("--dy",(-40-Math.random()*110)+"px");document.body.appendChild(b);
+   (function(x){setTimeout(function(){x.remove()},900)})(b);}}
+ /* home LR card */
+ var cardDone=false;
+ function injectCard(){if(cardDone)return;var host=$("#sg-home-body");
+  if(!host||!host.children.length)return;
+  if($("#c48-lrcard")){cardDone=true;return;}
+  var b=document.createElement("button");b.type="button";b.id="c48-lrcard";
+  b.innerHTML='<span class="c48-lr-ic">🎬</span><span>LR必殺シネマティック<small>全9種の必殺演出をタップでプレビュー</small></span>';
+  b.setAttribute("aria-label","LR必殺シネマティックのプレビューを開く");
+  b.addEventListener("click",function(){sheet.classList.add("on")});
+  var rec=$("#c47-recommend");
+  if(rec&&rec.parentNode===host)host.insertBefore(b,rec.nextSibling);
+  else host.insertBefore(b,host.firstChild);
+  cardDone=true;}
+ document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("button"):null;if(!t||t.disabled)return;
+  if(t.id==="sg-pull1")addPulls(1);
+  else if(t.id==="sg-pull10")addPulls(10);
+  else if(t.id==="sg-enh1"||t.id==="sg-enh10"){burstAt(t);showToast("✨ 強化の光が弾けた！");}
+  else if(t.id==="ab-btn-speed")showToast("⏩ 戦闘速度を切り替え");
+  else if(t.id==="ab-btn-pause")showToast("⏸ 一時停止／再開");
+ },true);
+ function scan(){if(document.hidden)return;
+  watchNums("#ab-nums");watchNums("#bf-dmg");watchLog("#ab-log");watchLog("#bf-log");
+  injectCard();renderGacha();watchPower();}
+ setInterval(scan,800);
+ document.addEventListener("visibilitychange",function(){
+  document.body.classList.toggle("c48-hidden",document.hidden);
+  if(document.hidden)finishCine();});
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){sheet.classList.remove("on");finishCine();}});
+ function capUnit(u,ally){if(!u)return u;
+  if(typeof u.crit==="number")u.crit=Math.max(0,Math.min(ally?0.85:0.26,u.crit));
+  if(typeof u.evade==="number")u.evade=Math.max(0,Math.min(ally?0.75:0.36,u.evade));
+  if(typeof u.def==="number")u.def=Math.max(0,Math.min(0.75,u.def));
+  if(typeof u.speed==="number")u.speed=Math.max(7.2,Math.min(12.3,u.speed));
+  if(typeof u.ult==="number")u.ult=Math.max(0,Math.min(100,u.ult));return u;}
+ function ultDamage(atk,mult){atk=Math.max(0,Math.min(999999,atk||0));
+  mult=Math.max(1,Math.min(8,mult||1));return Math.round(atk*mult);}
+ function rarityCounts(){var c={LR:0,UR:0,SSR:0,SR:0,R:0};
+  try{(window.SG&&SG.CODEX||[]).forEach(function(ch){
+   var r=(SG.GACHA_RARITY&&SG.GACHA_RARITY[ch.id])||ch.rarity;
+   if(c.hasOwnProperty(r))c[r]++;});}catch(e){}return c;}
+ function simulate(n){n=Math.max(1,Math.min(5000,n||500));var wins=0,turns=0,dmg=0,crit=0,ults=0;
+  for(var i=0;i<n;i++){var ah=1000,eh=1000,t=0,gauge=0;
+   while(ah>0&&eh>0&&t<200){t++;gauge=Math.min(100,gauge+22);
+    var d=60+Math.random()*70;if(Math.random()<0.25){d+=90;crit++;}
+    if(gauge>=100){d+=ultDamage(95,2.4);gauge=0;ults++;}
+    eh-=d;dmg+=d;if(eh>0)ah-=45+Math.random()*60+(Math.random()<0.15?60:0);}
+   if(eh<=0)wins++;turns+=t;}
+  return{n:n,winRate:Math.round(wins/n*1000)/10,avgTurns:Math.round(turns/n*10)/10,
+   avgDmgPerTurn:Math.round(dmg/turns),critPerBattle:Math.round(crit/n*100)/100,
+   ultPerBattle:Math.round(ults/n*100)/100};}
+ window.SG_UPGRADE48={capUnit:capUnit,ultDamage:ultDamage,rarityCounts:rarityCounts,
+  simulate:simulate,playCine:function(ix){return playCine(LR[ix||0],true)},
+  stats:function(){return{plays:playCount,pulls:pulls,lrKinds:LR.length}}};
+ scan();
+}catch(e){}})();
+</script>
+
 </body>
 </html>
