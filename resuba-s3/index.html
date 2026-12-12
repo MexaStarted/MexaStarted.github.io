@@ -16437,27 +16437,32 @@ window.SG_UPGRADE43={version:43,images:["home-hero","battle-bg","gacha-banner","
 @media(max-width:430px){#upg-battle-hud{top:118px!important}.ab-power{font-size:10px;padding:4px 7px}.ab-power b{font-size:12px}}
 </style>
 <script>
-/* LR10-NORMALIZE: キャラLRは全体で10種類のみ（たろ指示 2026-12-12）。装備LRは対象外 */
+/* LR10-UR20-NORMALIZE: キャラLRは10種類・URは20種類のみ（たろ指示 2026-12-12）。装備は対象外 */
 (function(){
  try{
   if(!window.SG||!SG.CODEX||!SG.GACHA_RARITY)return;
-  var KEEP={"the-dev":1,"pien":1,"frog-true":1,"cat-eden":1,"michael":1,"tamura-eternity":1,"salmon":1,"dev-shin":1,"archive":1,"doctor":1};
+  var LR={"the-dev":1,"pien":1,"frog-true":1,"cat-eden":1,"michael":1,"tamura-eternity":1,"salmon":1,"dev-shin":1,"archive":1,"doctor":1};
+  var UR={"dev-gx":1,"watcher":1,"ebi":1,"himawari":1,"maguro":1,"yogibo":1,"hanako":1,"cat-hell":1,"pien-king":1,"tengai-shitennagami":1,"jigoku-fuku":1,"multiverse-choritsusha":1,"infinity":1,"ufo-king":1,"aphrodite":1,"enma":1,"hyogikai-shoki":1,"tengai-seraphim":1,"jigoku-kerberos":1,"kanosei-tabibito":1};
   var demoted=0;
+  function setR(c,r){c.rarity=r;SG.GACHA_RARITY[c.id]=r;}
   SG.CODEX.forEach(function(c){
    var r=SG.GACHA_RARITY[c.id]||c.rarity;
-   if(KEEP[c.id]){c.rarity="LR";SG.GACHA_RARITY[c.id]="LR";return;}
-   if(r==="LR"){
-    c.rarity="UR";SG.GACHA_RARITY[c.id]="UR";demoted++;
-    if(c.bp)c.bp=Math.round(c.bp*0.9);
-    if(c.stats)Object.keys(c.stats).forEach(function(k){c.stats[k]=Math.min(90,c.stats[k]);});
-    if(c.reason)c.reason=String(c.reason).replace(/^LR/,"UR");
+   if(LR[c.id]){setR(c,"LR");return;}
+   if(UR[c.id]){setR(c,"UR");return;}
+   if(r==="LR"||r==="UR"){
+    setR(c,"SSR");demoted++;
+    if(c.bp)c.bp=Math.round(c.bp*(r==="LR"?0.82:0.88));
+    if(c.stats)Object.keys(c.stats).forEach(function(k){c.stats[k]=Math.min(78,c.stats[k]);});
+    if(c.reason)c.reason=String(c.reason).replace(/^(LR|UR)/,"SSR");
    }
   });
   Object.keys(SG.GACHA_RARITY).forEach(function(id){
-   if(SG.GACHA_RARITY[id]==="LR"&&!KEEP[id]){SG.GACHA_RARITY[id]="UR";demoted++;}
+   if(LR[id])SG.GACHA_RARITY[id]="LR";
+   else if(UR[id])SG.GACHA_RARITY[id]="UR";
+   else if(SG.GACHA_RARITY[id]==="LR"||SG.GACHA_RARITY[id]==="UR"){SG.GACHA_RARITY[id]="SSR";demoted++;}
   });
-  window.__LR_CHARS=SG.CODEX.filter(function(c){return (SG.GACHA_RARITY[c.id]||c.rarity)==="LR";}).map(function(c){return c.id;});
-  window.__LR_DEMOTED=demoted;
+  function ids(r){return SG.CODEX.filter(function(c){return (SG.GACHA_RARITY[c.id]||c.rarity)===r;}).map(function(c){return c.id;});}
+  window.__LR_CHARS=ids("LR");window.__UR_CHARS=ids("UR");window.__RARITY_DEMOTED=demoted;
  }catch(e){}
 })();
 </script>
