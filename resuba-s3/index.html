@@ -19272,5 +19272,96 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+<!-- DEBUG CLEANUP 2026-12-12: 全画面デバッグ・情報量整理レイヤー -->
+<style>
+/* 戦闘用HUDは戦闘画面以外で出さない */
+#c54-hud,#c50-timer{display:none!important}
+/* 文字サイズバーはストーリー画面だけ */
+#c49-fontbar{display:none!important}
+body[data-screen="scr-story"] #c49-fontbar{display:flex!important}
+/* ストーリー用チップはストーリー画面だけ・下部操作と重ならない位置 */
+#c47-storyprog,#c51-readchip{display:none!important}
+body[data-screen="scr-story"] #c47-storyprog{display:block!important;top:calc(68px + env(safe-area-inset-top))!important}
+body[data-screen="scr-story"] #c51-readchip{display:block!important;bottom:calc(216px + env(safe-area-inset-bottom))!important}
+body[data-screen="scr-story"] #c50-toast{bottom:auto!important;top:calc(112px + env(safe-area-inset-top))!important}
+/* 再生チップは下部ナビの上・小さく */
+#c52-chip{bottom:calc(74px + env(safe-area-inset-bottom))!important;left:10px!important;right:auto!important;max-width:60vw!important;font-size:11px!important;padding:6px 10px!important;opacity:.92}
+/* トースト類は下部ナビ・操作ボタンと重ならない高さへ */
+#c48-toast,#c49-toast,#c50-toast,#c53-toast,#c55-toast,.c44-toast{bottom:calc(150px + env(safe-area-inset-bottom))!important}
+/* スクロール領域を必ず確保（後付けパネルに潰されない） */
+.screen>.sg-scroll{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
+/* 折りたたみ（補助情報の退避先） */
+details.dbg-fold{margin:14px 0 4px;border:1px solid #343a5e;border-radius:16px;background:rgba(18,20,42,.85);overflow:hidden}
+details.dbg-fold>summary{list-style:none;cursor:pointer;padding:16px 18px;font-size:16px;font-weight:900;color:#e8ecff;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+details.dbg-fold>summary::-webkit-details-marker{display:none}
+details.dbg-fold>summary::after{content:"開く ▾";font-size:12px;color:#9be7ff;flex:0 0 auto;margin-left:10px}
+details.dbg-fold[open]>summary::after{content:"閉じる ▴"}
+details.dbg-fold>.dbg-fold-body{padding:0 10px 12px}
+details.dbg-fold .c50-card,details.dbg-fold .c51-card,details.dbg-fold .c52-card,details.dbg-fold #c53-card,details.dbg-fold #c54-card,details.dbg-fold .c50-pity{margin:0!important}
+/* ホーム: 主役はプロフィール+導線。余白を増やす */
+#sg-home-body{padding-bottom:96px!important}
+#sg-home-body .sg-player{margin-bottom:14px}
+#sg-home-body .sg-hero{margin-bottom:6px}
+/* タイトル画面のキャラ列はみ出し防止 */
+#scr-title{overflow:hidden}
+
+/* 戦闘中の重複HUDを間引く（VSドット・別タイマー・重複コンボは非表示、本体表示で足りる） */
+#c54-hud,#c50-timer,#c53-combo,.c44-combo{display:none!important}
+#c49-combo{top:calc(238px + env(safe-area-inset-top))!important}
+#c47-ledger{top:calc(150px + env(safe-area-inset-top))!important;left:8px!important}
+#upg-battle-hud{top:auto!important;bottom:158px!important}
+#c47-ledger{top:auto!important;bottom:228px!important;left:8px!important}
+/* 下部ナビは最前面で常に見える */
+.sg-bottomnav{z-index:60!important}
+</style>
+<script>
+(function(){
+  function activeScreen(){var a=document.querySelector('.screen.active');return a?a.id:'';}
+  function summaryText(el){
+    var t=(el.innerText||'').replace(/\s+/g,' ').trim();
+    var m=t.match(/(戦闘記録＆今日のミッション|BGM ＆ LRフルボイス|ログインスタンプ|今日の作戦を決めよう|5 vs 5、殴り合いの手応えを|SSR\+ METER|DAILY & SETTINGS|BATTLE RECORD|SOUND|TACTICS DECK|BATTLE FEEL)/);
+    if(m)return m[1];
+    return t.slice(0,24)||'その他の情報';
+  }
+  function fold(el,label){
+    if(!el||el.dataset.dbgFolded)return;
+    el.dataset.dbgFolded='1';
+    var d=document.createElement('details');d.className='dbg-fold';
+    var s=document.createElement('summary');s.textContent=label||summaryText(el);
+    var body=document.createElement('div');body.className='dbg-fold-body';
+    el.parentNode.insertBefore(d,el);body.appendChild(el);d.appendChild(s);d.appendChild(body);
+  }
+  var KEEP={ 'sg-head':1,'sg-scroll':1,'sg-bottomnav':1,'ab-top':1,'ab-bottom':1 };
+  function cleanup(){
+    document.body.dataset.screen=activeScreen();
+    document.querySelectorAll('.screen').forEach(function(scr){
+      var scroll=scr.querySelector(':scope > .sg-scroll');
+      if(!scroll)return;
+      [...scr.children].forEach(function(c){
+        if(c===scroll)return;
+        var cls=String(c.className||'');
+        if(KEEP[cls.split(' ')[0]]||c.id==='ab-field')return;
+        if(cls.indexOf('upg2-more')>=0||c.querySelector('input[type="search"],input[placeholder*="検索"]')){c.style.flex='0 0 auto';return;}
+        if(c.dataset.dbgMoved)return;
+        c.dataset.dbgMoved='1';
+        scroll.appendChild(c);
+        if(/^c5\d/.test(c.id)||/^c5\d-/.test(cls))fold(c);
+      });
+    });
+    /* ホーム: グリッド導線より後ろのカード群は折りたたみへ */
+    var home=document.getElementById('sg-home-body');
+    if(home){
+      var seenGrid=false;
+      [...home.children].forEach(function(c){
+        if(String(c.className).indexOf('sg-grid')>=0){seenGrid=true;return;}
+        if(seenGrid&&!c.dataset.dbgFolded&&c.tagName!=='DETAILS')fold(c);
+      });
+    }
+  }
+  cleanup();
+  setInterval(cleanup,250);
+  document.addEventListener('click',function(){setTimeout(cleanup,60);},true);
+})();
+</script>
 </body>
 </html>
