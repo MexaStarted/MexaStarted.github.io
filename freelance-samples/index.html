@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>納品サンプル集｜GAS自動化・記事・SNS投稿文の実例（サンプル）</title>
+<meta name="description" content="受託作業の納品サンプル集です。GAS自動化デモ、恋愛・仕事・占いの記事サンプル各1本、失恋・復縁・占いのSNS投稿文サンプル各2本を掲載しています。すべてサンプルであり、実在の納品物ではありません。">
+<meta property="og:title" content="納品サンプル集｜GAS自動化・記事・SNS投稿文の実例（サンプル）">
+<meta property="og:description" content="どんな成果物が届くか、発注前に確認できるサンプル集です。すべてサンプルです。">
+<meta property="og:type" content="website">
+<style>
+:root{
+--ink:#1d2433;--muted:#5d6879;--line:#dfe5ee;--paper:#f7f8fb;--card:#ffffff;
+--navy:#16233f;--navy2:#22355e;--accent:#0e7c66;--accent-soft:#e6f4f0;
+--amber:#b7791f;--amber-soft:#fdf3e0;--rose:#a63d5c;--rose-soft:#fbeef2;
+--violet:#5b4a8a;--violet-soft:#efeafd;--radius:16px;
+--sans:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+--serif:"Hiragino Mincho ProN","Yu Mincho",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.85;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 72px}
+/* hero */
+.hero{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 62%,#2c4a7c 100%);color:#eef2fa;padding:52px 0 44px;margin-bottom:34px}
+.hero.wrap{padding-bottom:0}
+.eyebrow{font-size:11px;letter-spacing:.28em;font-weight:700;color:#9fd8c9;margin-bottom:14px}
+.hero h1{font-size:clamp(26px,5.6vw,40px);line-height:1.35;font-weight:800;letter-spacing:.01em}
+.hero h1.hl{color:#ffd98a}
+.hero.sub{margin-top:14px;color:#c9d4ea;font-size:15px;max-width:640px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.badge{font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;color:#eef2fa}
+.badge b{color:#ffd98a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips a{display:inline-block;background:#fff;color:var(--navy);font-weight:700;font-size:13px;text-decoration:none;border-radius:999px;padding:9px 16px;min-height:44px;line-height:26px}
+.chips a.ghost{background:transparent;color:#eef2fa;border:1px solid rgba(255,255,255,.45)}
+.note-box{background:var(--amber-soft);border:1px solid #ecd9ae;border-radius:var(--radius);padding:14px 18px;font-size:13.5px;margin-bottom:30px}
+.note-box b{color:var(--amber)}
+section{margin-bottom:44px}
+.sec-head{margin-bottom:16px}
+.sec-head.kicker{font-size:11px;letter-spacing:.24em;font-weight:700;color:var(--accent)}
+.sec-head h2{font-size:clamp(20px,4.4vw,27px);line-height:1.4;margin-top:4px}
+.sec-head p{color:var(--muted);font-size:14px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(22,35,63,.05)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;border-radius:6px;padding:2px 9px;margin-bottom:10px}
+.tag-gas{background:var(--accent-soft);color:var(--accent)}
+.tag-love{background:var(--rose-soft);color:var(--rose)}
+.tag-work{background:#e8eefb;color:var(--navy2)}
+.tag-fortune{background:var(--violet-soft);color:var(--violet)}
+.card h3{font-size:18px;line-height:1.5;margin-bottom:4px}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+.article{font-family:var(--serif);font-size:15px;line-height:2}
+.article p{margin-bottom:1em}
+.article h4{font-family:var(--sans);font-size:15px;margin:1.2em 0.4em}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:44px;line-height:44px}
+pre{background:#101a2e;color:#d7e3f8;border-radius:12px;padding:16px;overflow-x:auto;font-size:12.5px;line-height:1.7;margin:12px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+/* demo */
+.demo-grid{display:grid;gap:14px}
+@media(min-width:640px){.demo-grid{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{color:var(--muted);font-size:12px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:none;font:inherit;font-weight:700;font-size:15px;border-radius:12px;padding:13px 22px;min-height:48px;cursor:pointer;width:100%}
+.btn:active{transform:translateY(1px)}
+.btn-sub{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+.out{background:var(--accent-soft);border:1px solid #c4e4da;border-radius:12px;padding:14px 16px;font-size:14px;white-space:pre-wrap;min-height:96px}
+.out:empty::before{content:"ボタンを押すと、集計結果と通知文のサンプルがここに出ます。";color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:700;margin:12px 0}
+.flow span{background:#eef2f9;border-radius:8px;padding:5px 11px}
+.flow i{color:var(--muted);font-style:normal}
+/* sns */
+.sns-grid{display:grid;gap:14px}
+@media(min-width:640px){.sns-grid{grid-template-columns:1fr 1fr}}
+.sns{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.sns p{font-size:14.5px;line-height:1.9;white-space:pre-wrap}
+.copy{margin-top:12px;background:#eef2f9;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;font-weight:700;padding:9px 16px;min-height:44px;cursor:pointer;color:var(--navy)}
+/* steps / faq */
+.steps{display:grid;gap:12px}
+@media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step.num{font-size:26px;font-weight:800;color:var(--accent);line-height:1}
+.step h3{font-size:15px;margin:8px 0 4px}
+.step p{font-size:13.5px;color:var(--muted)}
+.faq dt{font-weight:700;margin-top:16px}
+.faq dd{color:#39445a;font-size:14.5px;margin-top:2px}
+/* circulation */
+.circ{background:var(--navy);color:#eef2fa;border-radius:20px;padding:26px 22px}
+.circ.kicker{font-size:11px;letter-spacing:.24em;font-weight:700;color:#9fd8c9}
+.circ h2{font-size:21px;margin:4px 0 14px}
+.circ ul{list-style:none;display:grid;gap:10px}
+@media(min-width:640px){.circ ul{grid-template-columns:repeat(3,1fr)}}
+.circ a{display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;text-decoration:none;color:#eef2fa;min-height:44px}
+.circ a b{display:block;font-size:15px}
+.circ a span{font-size:12.5px;color:#b9c6de}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:20px;line-height:1.9}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<p class="eyebrow">DELIVERY SAMPLES</p>
+<h1>発注前に、届くものが見える。<br><span class="hl">納品サンプル集</span></h1>
+<p class="sub">GAS・Excel自動化、記事執筆、SNS投稿文の受託サンプルです。文章のトーン、構成、自動化の動きを、相談の前にそのまま確認できます。</p>
+<div class="badges">
+<span class="badge">自動化デモ <b>1件</b></span>
+<span class="badge">記事サンプル <b>3本</b></span>
+<span class="badge">SNS投稿文 <b>6本</b></span>
+<span class="badge">問い合わせ受付 <b>いつでも</b></span>
+</div>
+<nav class="chips" aria-label="ページ内メニュー">
+<a href="#gas">自動化デモを見る</a>
+<a href="#articles" class="ghost">記事サンプル</a>
+<a href="#sns" class="ghost">SNS投稿文</a>
+<a href="#faq" class="ghost">進め方・FAQ</a>
+</nav>
+</div>
+</header>
+
+<div class="wrap">
+
+<div class="note-box"><b>サンプルについての注意：</b>このページの成果物はすべて<b>サンプル（見本）</b>です。実在のクライアントへの納品物ではなく、登場する名前・数字・相談内容も架空のものです。実際の納品では、ご依頼内容・目的・トーンに合わせて作り直します。</div>
+
+<!-- GAS -->
+<section id="gas">
+<div class="sec-head">
+<p class="kicker">SAMPLE 01 ／ AUTOMATION</p>
+<h2>GAS自動化デモ：申込の集計と通知文を自動生成</h2>
+<p>「フォームの回答を毎回手で数えて、報告文を書く」作業を自動化する例です。下のボタンで、実際に集計が動くところを試せます（このページ内のデモで、データは送信されません）。</p>
+</div>
+<div class="card">
+<span class="tag tag-gas">サンプル｜GAS自動化</span>
+<h3>入力 → 集計 → 通知文までを1クリックに</h3>
+<div class="flow"><span>フォーム回答（架空データ）</span><i>→</i><span>カテゴリ別に自動集計</span><i>→</i><span>報告・通知文を自動生成</span></div>
+<div class="demo-grid">
+<div>
+<table aria-label="架空の申込データ">
+<thead><tr><th>名前（架空）</th><th>希望コース</th><th>人数</th></tr></thead>
+<tbody id="demoRows"></tbody>
+</table>
+<p class="meta" style="margin-top:8px">※ 上表はデモ用の架空データです。実務ではフォーム回答や表計算の行をそのまま読み取ります。</p>
+</div>
+<div>
+<button class="btn" id="demoBtn" type="button">集計して通知文を作る</button>
+<p class="btn-sub">押した直後に結果が出ます／登録不要</p>
+<div class="out" id="demoOut" aria-live="polite" style="margin-top:12px"></div>
+</div>
+</div>
+<details>
+<summary>納品コードのイメージを見る（サンプル）</summary>
+<p style="font-size:14px">実際の納品では、Google Apps Script（GAS）で次のような処理を組み、ボタン実行・定期実行・フォーム送信時の自動実行など、運用に合わせた形でお渡しします。設定手順と使い方の説明もあわせて納品します。</p>
+<pre><code>// サンプル：回答シートを集計して通知文を作る
+function buildReport() {
+const sheet = SpreadsheetApp.getActiveSpreadsheet()
+.getSheetByName('回答');
+const rows = sheet.getDataRange().getValues().slice(1);
+const count = {};
+let total = 0;
+rows.forEach(r =&gt; {
+count[r[1]] = (count[r[1]] || 0) + Number(r[2] || 0);
+total += Number(r[2] || 0);
+});
+const lines = Object.entries(count)
+.map(([k, v]) =&gt; `・${k}：${v}名`);
+return `合計${total}名\n${lines.join('\n')}`;
+}</code></pre>
+<p style="font-size:14px">対応できる自動化の例：集計・転記・重複チェック、請求書や一覧表の自動作成、メール／チャットへの定型通知、CSVの整形、Excelマクロの置き換えなど。できること・できないことは、相談の段階で正直にお伝えします。</p>
+</details>
+</div>
+</section>
+
+<!-- Articles -->
+<section id="articles">
+<div class="sec-head">
+<p class="kicker">SAMPLE 02 ／ ARTICLES</p>
+<h2>記事サンプル3本（恋愛・仕事・占い）</h2>
+<p>note・ブログ向けの実用記事の見本です。悩みの言語化 → 具体策 → 今日できる一歩、という構成で書いています。効果を保証する表現や断定は使いません。</p>
+</div>
+
+<article class="card">
+<span class="tag tag-love">サンプル｜恋愛記事</span>
+<h3>別れたあと、連絡したくなった夜に読む3つの整理</h3>
+<p class="meta">想定：note／ブログ｜読了約3分｜テーマ：失恋・連絡の衝動</p>
+<div class="article">
+<p>夜になると、昼間は平気だったはずの気持ちが戻ってくる。スマホを開いて、送るつもりのなかった文章を打ちかけて、消して、また開く。失恋のあとの「連絡したい」は、弱さではなく、慣れ親しんだ日常が急になくなったことへの自然な反応です。だからまず、自分を責める材料にしないでください。</p>
+<h4>1. 「連絡したい理由」を3つに分ける</h4>
+<p>衝動の中身は、だいたい3種類に分かれます。①寂しさを埋めたい、②相手の今を知りたい、③伝え残したことがある。①なら、相手でなくても満たせる可能性があります。友達に電話する、散歩に出る、温かい飲み物を用意する。②は、知ったところで気持ちが落ち着くとは限らない情報です。③だけが、時間を置いてから検討する価値のある理由です。理由を分けるだけで、衝動は「今すぐ送るもの」から「明日の朝に判断するもの」に変わります。</p>
+<h4>2. 送る文章は、まずメモ帳に全部書く</h4>
+<p>気持ちを抑え込むより、出す場所を変えるほうが続きます。言いたかったこと、謝りたいこと、腹が立ったこと。送信しない前提で全部書いてください。書き終えたら一晩置き、翌朝読み直します。多くの場合、送りたかったのは文章そのものではなく、「自分の気持ちを誰かに受け取ってほしい」という願いだったことに気づきます。その受け取り役は、メモ帳でも、信頼できる友人でも構いません。</p>
+<h4>3. 連絡するかどうかは「目的」で決める</h4>
+<p>どうしても連絡を検討するなら、目的を一文で言えるかを確認してください。「荷物の受け渡しを決めたい」のように具体的で、返信がなくても生活が止まらない内容なら、短く事務的に送る選択もあります。逆に「気持ちを分かってほしい」が目的のときは、相手の反応次第で一日が決まってしまうため、自分の回復を相手に預ける形になりがちです。どちらが正解という話ではなく、目的が曖昧なまま送ると、後悔の材料が増えやすい、という整理です。</p>
+<p>今夜できる一歩は、スマホを別の部屋に置いて、メモ帳に気持ちを全部書くことです。連絡するかどうかは、明日の自分に任せて大丈夫です。</p>
+</div>
+</article>
+
+<article class="card">
+<span class="tag tag-work">サンプル｜仕事記事</span>
+<h3>上司への相談が伝わる人は、最初の一文が違う</h3>
+<p class="meta">想定：note／ブログ｜読了約3分｜テーマ：仕事の相談・伝え方</p>
+<div class="article">
+<p>「ちょっといいですか」と声をかけて、経緯を最初から話し始める。相手は忙しそうで、だんだん要点が分からなくなり、結局「で、どうしたいの？」と聞かれてしまう。相談が伝わらない原因の多くは、内容ではなく順番にあります。</p>
+<h4>最初の一文で「何の相談か」を言う</h4>
+<p>おすすめは、相談の種類を先に宣言することです。「判断をお願いしたい相談です」「報告と、確認が1点あります」「進め方で迷っていて、意見を聞きたいです」。この一文があるだけで、聞く側は頭の置き場所を作れます。経緯や背景は、そのあとで必要な分だけ添えれば十分です。</p>
+<h4>「事実・影響・希望」の3点に絞る</h4>
+<p>相談の中身は、3点に整理すると伝わりやすくなります。事実（何が起きているか）、影響（このままだと何が困るか）、希望（どうしたいか、または何を決めてほしいか）。たとえば「納期が2日遅れる見込みです（事実）。このままだと来週の検収に間に合いません（影響）。人員を1名追加するか、納期をずらすか、判断をお願いできますか（希望）」。この形なら、相手は追加で聞くべきことが明確になり、短時間で話が進みます。</p>
+<h4>選択肢は2つまで、自分の案を添える</h4>
+<p>丸投げの相談は、相手の負担が大きく、後回しにされがちです。選択肢を2つに絞り、「自分としてはAを考えています。理由は〜です」と添えると、相手はゼロから考える必要がなくなります。案が外れていても構いません。考えた跡が見える相談は、それ自体が信頼の材料になります。</p>
+<p>次の相談の前に、最初の一文と3点整理をメモに書いてみてください。話す時間そのものが短くなり、相手の反応も変わってくるはずです。</p>
+</div>
+</article>
+
+<article class="card">
+<span class="tag tag-fortune">サンプル｜占い記事</span>
+<h3>タロット1枚引きの読み方：カードより「問い」が大事な理由</h3>
+<p class="meta">想定：占いコンテンツ／ブログ｜読了約3分｜テーマ：タロット入門</p>
+<div class="article">
+<p>タロットを引いて、解説書の意味をそのまま当てはめても、どこかしっくりこない。そんな経験はありませんか。1枚引きで読みが深くなるかどうかは、カードの知識量よりも、引く前の「問いの立て方」で決まることが多いのです。なお、占いはエンターテインメントとして、自分の気持ちを整理するきっかけに使うのがおすすめです。</p>
+<h4>「どうなりますか」より「どう向き合うか」</h4>
+<p>「彼は私をどう思っていますか」「仕事はうまくいきますか」といった結果を問う形は、カードの解釈が願望に引っ張られやすくなります。代わりに「この状況で、私が大切にするとよいことは何ですか」「次の一歩を決めるために、見落としている視点は何ですか」と、自分側の向き合い方を問うと、どのカードが出ても具体的な気づきに変えやすくなります。</p>
+<h4>絵柄から先に読む、意味は後から</h4>
+<p>カードをめくったら、まず絵柄を眺めてください。人物の表情、向いている方向、明るいか暗いか。最初に浮かんだ印象を一言メモしてから、解説の意味と照らします。印象と意味が重なる部分が、そのときの自分にとっての読みどころです。逆位置が出た場合も「悪い」と決めつけず、「そのテーマが内側に向いている」「少し滞っている」といった幅のある読み方をすると、受け取りやすくなります。</p>
+<h4>最後に「今日できる小さな行動」を1つ決める</h4>
+<p>読みっぱなしにせず、行動に落とすのが1枚引きのコツです。たとえば「節制」が出たら、今日は予定を詰め込みすぎず、食事と睡眠のリズムを整える。「隠者」なら、夜に30分だけ一人で考えを書き出す。カードの示すテーマを、今日の生活の小さな一手に翻訳できれば、その占いは十分に役目を果たしています。</p>
+<p>問いを整え、絵柄から読み、行動を1つ決める。この3点だけでも、1枚引きの満足度はかなり変わります。気軽に、楽しむ範囲で試してみてください。</p>
+</div>
+</article>
+</section>
+
+<!-- SNS -->
+<section id="sns">
+<div class="sec-head">
+<p class="kicker">SAMPLE 03 ／ SNS POSTS</p>
+<h2>SNS投稿文サンプル6本（失恋・復縁・占い）</h2>
+<p>Threads／Instagram向けの短文見本です。共感 → 視点の転換 → 小さな行動、の流れを意識しています。断定や効果保証の表現は使っていません。</p>
+</div>
+<div class="sns-grid" id="snsGrid"></div>
+</section>
+
+<!-- How / FAQ -->
+<section id="faq">
+<div class="sec-head">
+<p class="kicker">HOW IT WORKS</p>
+<h2>進め方と、よくある質問</h2>
+<p>相談から納品までの流れです。作業・問い合わせとも、いつでも受け付けています。</p>
+</div>
+<div class="steps">
+<div class="step"><p class="num">1</p><h3>相談・見積もり</h3><p>やりたいこと、量、希望納期を教えてください。対応できる範囲と見積もりを、相談の段階で明確にお伝えします。</p></div>
+<div class="step"><p class="num">2</p><h3>制作</h3><p>目的・読者・トーンを確認してから作ります。自動化は使い方の説明付き、記事・投稿文は構成案の確認も可能です。</p></div>
+<div class="step"><p class="num">3</p><h3>納品・修正</h3><p>納品後、事前に決めた範囲で修正に対応します。追加で必要になった作業は、別途見積もりのうえで進めます。</p></div>
+</div>
+<div class="card" style="margin-top:16px">
+<dl class="faq">
+<dt>Q. このページのサンプルと同じものを納品してもらえますか？</dt>
+<dd>A. サンプルは見本です。実際の納品では、ご依頼の目的・読者・条件に合わせて新たに作成します。トーンや構成の希望があれば、サンプルを指して「この雰囲気で」と伝えていただく形も可能です。</dd>
+<dt>Q. 価格はどう決まりますか？</dt>
+<dd>A. 作業量と難易度から、相談の段階で見積もりを提示します。相場を踏まえた無理のない価格帯でご提案し、見積もりに納得いただいてから開始します。途中で勝手に金額が増えることはありません。</dd>
+<dt>Q. AIを使いますか？</dt>
+<dd>A. 制作にはAIを活用します。その旨は正直にお伝えし、内容の確認・調整を行ったうえで納品します。効果保証や断定表現、虚偽の経歴・資格は使いません。</dd>
+<dt>Q. 対応できない依頼はありますか？</dt>
+<dd>A. LP・デザイン制作、悩み相談・カウンセリング、医療・法律・税務の個別相談、レビューの代筆などは対象外です。対応可否は相談時にすぐお答えします。</dd>
+</dl>
+</div>
+</section>
+
+<!-- Circulation -->
+<nav class="circ" aria-label="おすすめサイト">
+<p class="kicker">MORE SITES</p>
+<h2>こちらのサイトもオススメ</h2>
+<ul>
+<li><a href="../spiritual-uranai/"><b>スピリチュアル占い</b><span>今日の運勢・星座・タロット・相性が無料で試せます</span></a></li>
+<li><a href="../seiza-today/"><b>今日の星座占い</b><span>12星座の運勢を毎日更新しています</span></a></li>
+<li><a href="../links/"><b>リンク集</b><span>毎日の運勢と実用記事への入口はこちら</span></a></li>
+</ul>
+</nav>
+
+<footer>
+<p>・このページの成果物はすべてサンプル（見本）であり、実在の納品物・実績ではありません。登場する名前・数字は架空のものです。</p>
+<p>・占いに関する内容はエンターテインメントです。結果は目安としてお楽しみください。大切な決断はご自身の判断と、必要に応じて専門家への相談をおすすめします。</p>
+<p>・掲載内容は2026年12月時点のサンプルです。対応範囲・価格は案件ごとに見積もりで確定します。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+// ---- GAS demo (架空データ) ----
+var rows=[
+["サンプルAさん","基礎コース",1],
+["サンプルBさん","応用コース",2],
+["サンプルCさん","基礎コース",1],
+["サンプルDさん","個別相談",1],
+["サンプルEさん","応用コース",3],
+["サンプルFさん","基礎コース",2]
+];
+var tb=document.getElementById('demoRows');
+rows.forEach(function(r){
+var tr=document.createElement('tr');
+r.forEach(function(c){var td=document.createElement('td');td.textContent=c;tr.appendChild(td);});
+tb.appendChild(tr);
+});
+document.getElementById('demoBtn').addEventListener('click',function(){
+var count={},total=0,people=0;
+rows.forEach(function(r){count[r[1]]=(count[r[1]]||0)+r[2];total+=r[2];people++;});
+var lines=Object.keys(count).map(function(k){return "・"+k+"："+count[k]+"名";});
+document.getElementById('demoOut').textContent=
+"申込"+people+"件／合計"+total+"名\n"+lines.join("\n")+
+"\n\nお疲れさまです。本日時点の申込は合計"+total+"名です。内訳は上記のとおりです。定員に近づいたコースがあれば、早めにご相談ください。";
+});
+
+// ---- SNS samples ----
+var posts=[
+{tag:"サンプル｜失恋",cls:"tag-love",text:"別れたあと、相手のSNSを見てしまう夜がある。\n見たところで気持ちが落ち着くわけじゃないのに、指が勝手に動く。\nそれは弱さじゃなくて、日常が急になくなった反動。\n今夜はスマホを別の部屋に置いて、温かいものを飲んで寝よう。判断は明日の自分に任せていい。"},
+{tag:"サンプル｜失恋",cls:"tag-love",text:"「もっとこうしていれば」って考えが止まらない日は、\n反省じゃなくて、疲れが溜まっているサインかもしれない。\n自分を責める材料探しは一旦お休み。\n今日できたことを1つだけ数えて、早めに布団に入ろう。"},
+{tag:"サンプル｜復縁",cls:"tag-love",text:"復縁を考えるとき、大事なのは「連絡するかどうか」より先に、\n別れた理由が今も同じままかどうか。\n理由が変わっていないのに距離だけ縮めると、同じ場所でつまずきやすい。\nまずは自分の生活と気持ちを整えることが、遠回りに見えて近道になることもある。"},
+{tag:"サンプル｜復縁",cls:"tag-love",text:"冷却期間って、相手を待つ時間じゃなくて、\n自分の毎日を取り戻す時間だと思う。\n仕事、友達、趣味、睡眠。\n生活が整ってくると、連絡したい気持ちの正体も見えてくる。\n焦らなくて大丈夫。自分のペースで。"},
+{tag:"サンプル｜占い",cls:"tag-fortune",text:"今日のタロット1枚引きの楽しみ方。\n「どうなりますか」じゃなくて、\n「今日、大切にするとよいことは何ですか」と聞いてみる。\nどのカードが出ても、今日の小さな行動に変えやすくなる。\n占いは、気持ちを整理するきっかけとして気軽にどうぞ。"},
+{tag:"サンプル｜占い",cls:"tag-fortune",text:"星座占いを見るときは、順位より「今日のひとこと行動」に注目するのがおすすめ。\n当たる・当たらないで一喜一憂するより、\n「今日はこれを意識してみよう」と決める材料にする。\nそのほうが、占いは日常の味方になってくれる。"}
+];
+var grid=document.getElementById('snsGrid');
+posts.forEach(function(p){
+var d=document.createElement('div');d.className='sns';
+var t=document.createElement('span');t.className='tag '+p.cls;t.textContent=p.tag;
+var body=document.createElement('p');body.textContent=p.text;
+var b=document.createElement('button');b.className='copy';b.type='button';b.textContent='この投稿文をコピー';
+b.addEventListener('click',function(){
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(p.text).then(function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='この投稿文をコピー';},1600);});
+}
+});
+d.appendChild(t);d.appendChild(body);d.appendChild(b);grid.appendChild(d);
+});
+})();
+</script>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='freelance-samples';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body>
+</html>
