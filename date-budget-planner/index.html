@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デート予算プランナー｜割り勘・奢り別の費用計算</title>
+<meta name="description" content="食事・チケット・交通費を入れるだけでデート1回の合計と、割り勘・6:4・7:3・全額奢り別の負担額、月額まで無料で計算できる予算プランナーです。">
+<meta property="og:title" content="デート予算プランナー｜割り勘・奢り別の費用計算">
+<meta property="og:description" content="食事・チケット・交通費を入れるだけでデート1回の合計と、割り勘・6:4・7:3・全額奢り別の負担額、月額まで無料で計算できる予算プランナーです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/date-budget-planner/">
+<link rel="canonical" href="https://mexastarted.github.io/date-budget-planner/">
+<style>:root{--accent:#0e7c86;--soft:#e2f4f5;--bg:#f4fbfb;--ink:#26222b;--muted:#6f6a7a;--line:#c9e6e8;--card:#fff;--hero:linear-gradient(135deg,#075e66,#0e7c86 55%,#3bb8c2);--em:#ffe9a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.16)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.95rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.95}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:#fff;color:var(--ink);font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button{padding:10px 15px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.9rem;cursor:pointer}
+.chips button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+.q{margin:16px 0}.q p{font-weight:bold;margin:0 0 8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opts button{padding:12px 10px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:.93rem;cursor:pointer;text-align:left;color:var(--ink)}
+.opts button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+button.main{display:block;width:100%;max-width:420px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:1.9rem;font-weight:bold;color:var(--accent);line-height:1.35;text-align:center}
+.bar{height:13px;background:var(--soft);border-radius:999px;overflow:hidden;margin:4px 0 11px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:4px 0}.num{font-variant-numeric:tabular-nums;font-weight:bold}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.88rem;margin:10px 0}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.draft{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;white-space:pre-wrap;font-size:.95rem}
+.draft button{margin-top:8px;background:var(--soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:8px 16px;font-weight:bold;cursor:pointer}
+.rank{list-style:none;padding:0;margin:0;counter-reset:r}.rank li{background:var(--soft);border-radius:14px;padding:14px;margin:10px 0}.rank b{color:var(--accent)}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:10px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.next3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}@media(max-width:560px){.next3{grid-template-columns:1fr}}
+.next3 a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink)}
+.next3 a b{color:var(--accent);display:block}.next3 a span{font-size:.8rem;color:var(--muted)}
+.adbox{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:16px 18px;margin:14px 0;text-align:center}
+.adbox .pr{display:inline-block;background:var(--soft);color:var(--muted);font-size:.66rem;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.adbox a{color:var(--accent);font-weight:bold;font-size:1.02rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center;z-index:10}
+.sticky a{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:13px 36px;font-weight:bold}
+footer{text-align:center;font-size:.78rem;color:var(--muted);margin:26px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:#fff}summary{font-weight:bold;cursor:pointer}
+</style></head><body>
+<div class="wrap">
+<header class="hero"><span class="kicker">DATE BUDGET PLANNER</span><h1>デート代、<em>いくら用意</em>すればいい？</h1><p class="sub">項目と負担割合を選ぶだけ。1回の合計・あなたの負担・月額までその場で分かります。</p>
+<a class="cta" href="#tool">予算を計算する（無料）</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>4項目</b><span>費用の内訳</span></div><div class="stat"><b>5パターン</b><span>負担割合</span></div><div class="stat"><b>登録不要</b><span>無料で使える</span></div></div>
+<section class="card" id="tool"><h2>デート1回の予算を組み立てる</h2>
+<label>デートのタイプ（プリセット）</label><div class="chips" id="preset">
+<button data-v="cafe">カフェ・軽め</button><button data-v="lunch" class="sel">ランチ＋おでかけ</button><button data-v="dinner">ディナー中心</button><button data-v="trip">日帰り遠出</button></div>
+<div class="grid">
+<div><label>食事・カフェ代（2人分）</label><input type="number" id="meal" value="5000" min="0" step="500"></div>
+<div><label>施設・チケット代（2人分）</label><input type="number" id="act" value="3000" min="0" step="500"></div>
+<div><label>交通費（2人分）</label><input type="number" id="trans" value="1600" min="0" step="100"></div>
+<div><label>その他（お土産・買い物など）</label><input type="number" id="other" value="2000" min="0" step="500"></div>
+</div>
+<label>負担の割合（あなた：相手）</label><div class="chips" id="ratio">
+<button data-v="50">割り勘 5:5</button><button data-v="60" class="sel">少し多め 6:4</button><button data-v="70">多め 7:3</button><button data-v="100">全額あなた</button><button data-v="30">相手が多め 3:7</button></div>
+<label>月に何回デートする？</label><input type="number" id="freq" value="4" min="1" max="31">
+<button class="main" onclick="calc()">予算を計算する（無料）</button>
+<p class="hint">金額は2人分の合計で入力してください。入力は送信されません。</p></section>
+<section class="card"><h2>予算の目安</h2><ul class="tips">
+<li><b>ランチデート</b>1人あたり1,500〜3,000円ほどが一つの目安です。</li>
+<li><b>ディナー</b>1人あたり5,000〜10,000円ほど。記念日など特別な日に。</li>
+<li><b>負担の形</b>割り勘・少し多め・交代で奢るなど、正解はカップルごと。無理のない形が長続きします。</li></ul></section>
+<section id="result" class="card" aria-live="polite"></section>
+<h2 style="font-size:1.02rem;margin:18px 0 0">次はこれもおすすめ</h2>
+<div class="next3"><a href="https://mexastarted.github.io/date-plan-shindan/"><b>デートプラン診断</b><span>2人に合うデートの形</span></a><a href="https://mexastarted.github.io/warikan-keisan/"><b>割り勘計算</b><span>きっちり分ける計算</span></a><a href="https://mexastarted.github.io/keisha-warikan/"><b>傾斜割り勘計算</b><span>割合を変えて分ける</span></a></div>
+
+<section class="card"><h2>よくある質問</h2><details><summary>無料ですか？登録は必要ですか？</summary><p>完全無料・登録不要です。入力は端末の中だけで処理されます。</p></details><details><summary>金額は1人分ですか、2人分ですか？</summary><p>2人分の合計で入力してください。負担額は割合で自動計算します。</p></details><details><summary>負担割合の正解はありますか？</summary><p>ありません。収入や価値観に合わせて、2人が無理のない形を選ぶのが一番です。</p></details><div class="note">金額の目安は一般的な相場感であり、お店や地域で大きく変わります。無理のない範囲で計画してください。</div></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="https://mexastarted.github.io/couple-kakeibo-sim/">カップル家計簿シミュレーター</a><span class="desc">生活費の分担を計算</span></li><li><a href="https://mexastarted.github.io/kekkon-hiyou/">結婚費用の目安</a><span class="desc">将来のお金も見てみる</span></li><li><a href="https://mexastarted.github.io/love-type-aisho/">らぶタイプ相性チェッカー</a><span class="desc">2人の恋愛タイプ診断</span></li></ul></nav>
+<footer>個人運営の無料ツールです。結果は目安であり、効果や結果を保証するものではありません。</footer>
+</div>
+<div class="sticky"><a href="#tool">予算を計算する（無料）</a></div>
+<script>
+const PRE={cafe:[2400,0,800,1000],lunch:[5000,3000,1600,2000],dinner:[14000,2000,2000,3000],trip:[8000,6000,8000,5000]};
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;c.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));e.target.classList.add('sel');
+if(c.id==='preset'){const p=PRE[e.target.dataset.v];['meal','act','trans','other'].forEach((id,i)=>document.getElementById(id).value=p[i])}}));
+const yen=n=>'¥'+Math.round(n).toLocaleString();
+function calc(){const v=id=>Math.max(0,+document.getElementById(id).value||0);
+const items=[['食事・カフェ',v('meal')],['施設・チケット',v('act')],['交通費',v('trans')],['その他',v('other')]];
+const total=items.reduce((a,b)=>a+b[1],0);const ratio=+document.querySelector('#ratio .sel').dataset.v;const freq=Math.max(1,+document.getElementById('freq').value||1);
+const mine=total*ratio/100,partner=total-mine;
+const rows=items.map(([n,x])=>'<div class="row"><span>'+n+'</span><span class="num">'+yen(x)+'</span></div><div class="bar"><i style="width:'+(total?x/total*100:0)+'%"></i></div>').join('');
+document.getElementById('result').innerHTML='<h2>デート予算の結果</h2><p class="big">合計 '+yen(total)+'</p>'+rows+
+'<div class="row"><span>あなたの負担（'+ratio+'%）</span><span class="num">'+yen(mine)+'</span></div>'+
+'<div class="row"><span>相手の負担（'+(100-ratio)+'%）</span><span class="num">'+yen(partner)+'</span></div>'+
+'<div class="note">月'+freq+'回なら、あなたの月額は <b>'+yen(mine*freq)+'</b>、2人合計で <b>'+yen(total*freq)+'</b> です。手取りの1割を超えるようなら、回数か内容の調整を検討してみてください。</div>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'})}
+</script>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='date-budget-planner';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>記念日プレゼント診断｜相手タイプ・予算別ランキング</title>
+<meta name="description" content="彼女・彼氏、誕生日・記念日・クリスマス、予算と相手のタイプを選ぶだけで、プレゼント候補を相性の良い順にTOP5で提案する無料診断です。">
+<meta property="og:title" content="記念日プレゼント診断｜相手タイプ・予算別ランキング">
+<meta property="og:description" content="彼女・彼氏、誕生日・記念日・クリスマス、予算と相手のタイプを選ぶだけで、プレゼント候補を相性の良い順にTOP5で提案する無料診断です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/kinenbi-present-shindan/">
+<link rel="canonical" href="https://mexastarted.github.io/kinenbi-present-shindan/">
+<style>:root{--accent:#b8860b;--soft:#faf3e0;--bg:#fffdf6;--ink:#26222b;--muted:#6f6a7a;--line:#eadfc0;--card:#fff;--hero:linear-gradient(135deg,#8a5a12,#b8860b 55%,#d9a441);--em:#ffe9a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.16)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.95rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.95}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:#fff;color:var(--ink);font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button{padding:10px 15px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.9rem;cursor:pointer}
+.chips button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+.q{margin:16px 0}.q p{font-weight:bold;margin:0 0 8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opts button{padding:12px 10px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:.93rem;cursor:pointer;text-align:left;color:var(--ink)}
+.opts button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+button.main{display:block;width:100%;max-width:420px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:1.9rem;font-weight:bold;color:var(--accent);line-height:1.35;text-align:center}
+.bar{height:13px;background:var(--soft);border-radius:999px;overflow:hidden;margin:4px 0 11px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:4px 0}.num{font-variant-numeric:tabular-nums;font-weight:bold}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.88rem;margin:10px 0}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.draft{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;white-space:pre-wrap;font-size:.95rem}
+.draft button{margin-top:8px;background:var(--soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:8px 16px;font-weight:bold;cursor:pointer}
+.rank{list-style:none;padding:0;margin:0;counter-reset:r}.rank li{background:var(--soft);border-radius:14px;padding:14px;margin:10px 0}.rank b{color:var(--accent)}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:10px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.next3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}@media(max-width:560px){.next3{grid-template-columns:1fr}}
+.next3 a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink)}
+.next3 a b{color:var(--accent);display:block}.next3 a span{font-size:.8rem;color:var(--muted)}
+.adbox{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:16px 18px;margin:14px 0;text-align:center}
+.adbox .pr{display:inline-block;background:var(--soft);color:var(--muted);font-size:.66rem;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.adbox a{color:var(--accent);font-weight:bold;font-size:1.02rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center;z-index:10}
+.sticky a{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:13px 36px;font-weight:bold}
+footer{text-align:center;font-size:.78rem;color:var(--muted);margin:26px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:#fff}summary{font-weight:bold;cursor:pointer}
+</style></head><body>
+<div class="wrap">
+<header class="hero"><span class="kicker">GIFT FINDER</span><h1>記念日のプレゼント、<em>外さない候補</em>を5つ</h1><p class="sub">相手・シーン・予算・タイプを選ぶだけ。予算に合う贈り物をランキングで出します。</p>
+<a class="cta" href="#tool">プレゼント候補を見る（無料）</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>TOP5</b><span>候補を提案</span></div><div class="stat"><b>5段階</b><span>予算帯</span></div><div class="stat"><b>登録不要</b><span>無料で使える</span></div></div>
+<section class="card" id="tool"><h2>相手と予算から、プレゼント候補をランキング</h2>
+<label>贈る相手</label><div class="chips" id="who">
+<button data-v="her" class="sel">彼女</button><button data-v="him">彼氏</button></div>
+<label>シーン</label><div class="chips" id="scene">
+<button data-v="bday" class="sel">誕生日</button><button data-v="anni">付き合った記念日</button><button data-v="xmas">クリスマス</button><button data-v="thanks">感謝・なんでもない日</button></div>
+<label>交際期間</label><div class="chips" id="len">
+<button data-v="0">3か月未満</button><button data-v="1" class="sel">3か月〜1年</button><button data-v="2">1年以上</button></div>
+<label>予算</label><div class="chips" id="budget">
+<button data-v="3000">〜3,000円</button><button data-v="5000" class="sel">〜5,000円</button><button data-v="10000">〜10,000円</button><button data-v="20000">〜20,000円</button><button data-v="50000">20,000円以上</button></div>
+<label>相手のタイプ（複数選択可）</label><div class="chips" id="type">
+<button data-v="fashion">おしゃれ好き</button><button data-v="food">食べるのが好き</button><button data-v="home">おうち時間好き</button><button data-v="exp">体験・おでかけ好き</button><button data-v="practical">実用品が嬉しい</button></div>
+<button class="main" onclick="diag()">プレゼント候補を見る（無料）</button>
+<p class="hint">予算に合う候補を、相性の良い順に5つ出します。</p></section>
+<section class="card"><h2>失敗しない選び方</h2><ul class="tips">
+<li><b>付き合いたては軽く</b>高価すぎる贈り物は相手に気を遣わせます。気軽に受け取れるものから。</li>
+<li><b>誕生日は「相手個人」、記念日は「2人」</b>誕生日は本人の好み、記念日は思い出に残るものが喜ばれやすいです。</li>
+<li><b>迷ったら希望を聞く</b>サプライズ＋希望確認の組み合わせが今の主流です。</li></ul></section>
+<section id="result" class="card" aria-live="polite"></section>
+<h2 style="font-size:1.02rem;margin:18px 0 0">次はこれもおすすめ</h2>
+<div class="next3"><a href="https://mexastarted.github.io/kinenbi-countdown/"><b>記念日カウントダウン</b><span>あと何日か計算</span></a><a href="https://mexastarted.github.io/date-budget-planner/"><b>デート予算プランナー</b><span>当日の予算も計画</span></a><a href="https://mexastarted.github.io/love-type-aisho/"><b>らぶタイプ相性チェッカー</b><span>2人の恋愛タイプ診断</span></a></div>
+<div class="adbox"><span class="pr">PR</span><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="sponsored nofollow">Hariqua｜天然石ジュエリーを記念日の贈り物に</a><p class="small">身につけるたび思い出せる、石言葉つきのジュエリーです。</p></div>
+<section class="card"><h2>よくある質問</h2><details><summary>無料ですか？登録は必要ですか？</summary><p>完全無料・登録不要です。入力は端末の中だけで処理されます。</p></details><details><summary>予算の相場はどれくらいですか？</summary><p>シーンや交際期間で変わりますが、5,000〜10,000円あたりが一つの中心です。無理のない範囲が一番です。</p></details><details><summary>サプライズと希望確認、どちらがいいですか？</summary><p>組み合わせがおすすめです。大きな贈り物は希望を聞き、小さなサプライズを添える形が失敗しにくいです。</p></details><div class="note">価格は一般的な目安であり、商品や店舗で変わります。相手の好みやアレルギーなどは事前に確認してください。</div></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="https://mexastarted.github.io/date-plan-shindan/">デートプラン診断</a><span class="desc">2人に合うデートの形</span></li><li><a href="https://mexastarted.github.io/spiritual-uranai/">星と月のスピリチュアル占い</a><span class="desc">今日の運勢・相性</span></li><li><a href="https://mexastarted.github.io/kekkon-hiyou/">結婚費用の目安</a><span class="desc">将来のお金も見てみる</span></li></ul></nav>
+<footer>個人運営の無料ツールです。結果は目安であり、効果や結果を保証するものではありません。</footer>
+</div>
+<div class="sticky"><a href="#tool">プレゼント候補を見る（無料）</a></div>
+<script>
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;
+if(c.id==='type'){e.target.classList.toggle('sel');return}
+c.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));e.target.classList.add('sel')}));
+const GIFTS=[
+{n:'アクセサリー（ネックレス・ブレスレット）',p:12000,who:'her',t:['fashion'],s:['bday','anni','xmas'],d:'身につけるたび思い出せる定番。金属アレルギーの有無だけ確認を。'},
+{n:'花束＋メッセージカード',p:4000,who:'both',t:[],s:['bday','anni','thanks'],d:'もらって嬉しい定番。カードの一言が本体と言っても過言ではありません。'},
+{n:'財布・カードケース',p:15000,who:'both',t:['practical','fashion'],s:['bday','xmas'],d:'毎日使うものだからこそ、少し良いものを。色の好みは事前にリサーチを。'},
+{n:'腕時計',p:20000,who:'both',t:['fashion','practical'],s:['bday','anni'],d:'節目の贈り物に。デザインの好みが分かれるので希望確認とセットで。'},
+{n:'高級スイーツ・グルメギフト',p:4500,who:'both',t:['food'],s:['bday','thanks','xmas'],d:'消えものは気を遣わせない。相手の好きなジャンルを選ぶのがコツ。'},
+{n:'ペアアイテム（キーホルダー・マグカップ）',p:3500,who:'both',t:['home'],s:['anni','xmas'],d:'2人の記念日にぴったり。付き合いたてでも重くならない価格帯。'},
+{n:'体験ギフト（食事・スパ・アクティビティ）',p:10000,who:'both',t:['exp','food'],s:['anni','bday'],d:'モノより思い出派に。一緒に過ごす時間そのものが贈り物になります。'},
+{n:'香水・フレグランス',p:8000,who:'both',t:['fashion'],s:['bday','xmas'],d:'好みが分かれるので、普段使っている香りの系統をチェックしてから。'},
+{n:'おうちグッズ（ルームウェア・ブランケット）',p:6000,who:'both',t:['home','practical'],s:['xmas','thanks','bday'],d:'おうち時間好きに。肌触りの良いものは満足度が高いです。'},
+{n:'趣味の道具・ガジェット',p:9000,who:'both',t:['practical','exp'],s:['bday','xmas'],d:'相手の趣味に寄せた贈り物は「分かってくれてる」感が強いです。'},
+{n:'フォトブック・思い出アルバム',p:3000,who:'both',t:['home'],s:['anni','thanks'],d:'交際1年などの節目に。手間が伝わる、手作り感のある贈り物。'},
+{n:'旅行・宿泊のプレゼント',p:40000,who:'both',t:['exp'],s:['anni','bday'],d:'長く付き合った2人の大きな節目に。日程調整は早めに。'}];
+function diag(){const who=document.querySelector('#who .sel').dataset.v,scene=document.querySelector('#scene .sel').dataset.v;
+const len=+document.querySelector('#len .sel').dataset.v,budget=+document.querySelector('#budget .sel').dataset.v;
+const types=[...document.querySelectorAll('#type .sel')].map(b=>b.dataset.v);
+let scored=GIFTS.filter(g=>g.who==='both'||g.who===who).map(g=>{let sc=0;
+if(g.p<=budget)sc+=3;else if(g.p<=budget*1.5)sc+=1;else sc-=4;
+if(g.s.includes(scene))sc+=2;
+types.forEach(t=>{if(g.t.includes(t))sc+=2});
+if(len===0&&g.p>=15000)sc-=3;
+if(len===2&&(g.n.includes('ペア')||g.n.includes('旅行')||g.n.includes('フォト')))sc+=1;
+return{g,sc}}).sort((a,b)=>b.sc-a.sc).slice(0,5);
+const yen=n=>'¥'+n.toLocaleString();
+document.getElementById('result').innerHTML='<h2>おすすめプレゼント TOP5</h2><ol class="rank">'+
+scored.map(({g},i)=>'<li><b>'+(i+1)+'位 '+g.n+'</b>（目安 '+yen(g.p)+'前後）<br>'+g.d+'</li>').join('')+
+'</ol><div class="note">価格は目安です。予算に無理に合わせず、相手が気軽に受け取れる範囲を選んでください。メッセージカードを添えると印象がぐっと上がります。</div>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'})}
+</script>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='kinenbi-present-shindan';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

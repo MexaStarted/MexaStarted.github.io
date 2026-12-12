@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カップル家計簿・生活費分担シミュレーター</title>
+<meta name="description" content="2人の手取りと家賃・食費・光熱費を入れるだけで、完全折半と収入比分担の負担額、手元に残るお金、貯蓄ペースを無料で計算できます。">
+<meta property="og:title" content="カップル家計簿・生活費分担シミュレーター">
+<meta property="og:description" content="2人の手取りと家賃・食費・光熱費を入れるだけで、完全折半と収入比分担の負担額、手元に残るお金、貯蓄ペースを無料で計算できます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/couple-kakeibo-sim/">
+<link rel="canonical" href="https://mexastarted.github.io/couple-kakeibo-sim/">
+<style>:root{--accent:#2e7d5b;--soft:#e4f2ec;--bg:#f5faf7;--ink:#26222b;--muted:#6f6a7a;--line:#cbe4d8;--card:#fff;--hero:linear-gradient(135deg,#1d5c40,#2e7d5b 55%,#4caf82);--em:#ffe9a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.16)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:1.95rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.95}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:#fff;color:var(--ink);font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button{padding:10px 15px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.9rem;cursor:pointer}
+.chips button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+.q{margin:16px 0}.q p{font-weight:bold;margin:0 0 8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opts button{padding:12px 10px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:.93rem;cursor:pointer;text-align:left;color:var(--ink)}
+.opts button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+button.main{display:block;width:100%;max-width:420px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:1.9rem;font-weight:bold;color:var(--accent);line-height:1.35;text-align:center}
+.bar{height:13px;background:var(--soft);border-radius:999px;overflow:hidden;margin:4px 0 11px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:4px 0}.num{font-variant-numeric:tabular-nums;font-weight:bold}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.88rem;margin:10px 0}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.draft{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;white-space:pre-wrap;font-size:.95rem}
+.draft button{margin-top:8px;background:var(--soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:8px 16px;font-weight:bold;cursor:pointer}
+.rank{list-style:none;padding:0;margin:0;counter-reset:r}.rank li{background:var(--soft);border-radius:14px;padding:14px;margin:10px 0}.rank b{color:var(--accent)}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:10px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.next3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}@media(max-width:560px){.next3{grid-template-columns:1fr}}
+.next3 a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink)}
+.next3 a b{color:var(--accent);display:block}.next3 a span{font-size:.8rem;color:var(--muted)}
+.adbox{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:16px 18px;margin:14px 0;text-align:center}
+.adbox .pr{display:inline-block;background:var(--soft);color:var(--muted);font-size:.66rem;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.adbox a{color:var(--accent);font-weight:bold;font-size:1.02rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center;z-index:10}
+.sticky a{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:13px 36px;font-weight:bold}
+footer{text-align:center;font-size:.78rem;color:var(--muted);margin:26px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:#fff}summary{font-weight:bold;cursor:pointer}
+</style></head><body>
+<div class="wrap">
+<header class="hero"><span class="kicker">COUPLE BUDGET SIM</span><h1>生活費の分担、<em>揉めない割合</em>を計算</h1><p class="sub">手取りと共有費を入れるだけ。折半と収入比、どちらが公平かその場で分かります。</p>
+<a class="cta" href="#tool">分担額を計算する（無料）</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>2方式</b><span>折半／収入比</span></div><div class="stat"><b>月額＋年額</b><span>貯蓄ペース</span></div><div class="stat"><b>登録不要</b><span>無料で使える</span></div></div>
+<section class="card" id="tool"><h2>生活費の分担をシミュレーション</h2>
+<div class="grid">
+<div><label>あなたの手取り（月）</label><input type="number" id="incA" value="280000" min="0" step="10000"></div>
+<div><label>相手の手取り（月）</label><input type="number" id="incB" value="220000" min="0" step="10000"></div>
+<div><label>家賃</label><input type="number" id="rent" value="100000" min="0" step="5000"></div>
+<div><label>食費（自炊＋2人の外食）</label><input type="number" id="food" value="60000" min="0" step="5000"></div>
+<div><label>水道・光熱費・通信費</label><input type="number" id="util" value="25000" min="0" step="1000"></div>
+<div><label>日用品・その他共有費</label><input type="number" id="misc" value="15000" min="0" step="1000"></div>
+</div>
+<label>分担の方式</label><div class="chips" id="method">
+<button data-v="half">完全折半 5:5</button><button data-v="income" class="sel">収入比で分担</button></div>
+<label>2人の貯蓄目標（月）</label><input type="number" id="save" value="50000" min="0" step="5000">
+<button class="main" onclick="calc()">分担額を計算する（無料）</button>
+<p class="hint">共有費だけを入力してください。個人の支出は含めないのが揉めないコツです。</p></section>
+<section class="card"><h2>揉めない家計の3ルール</h2><ul class="tips">
+<li><b>共有費と個人費を分ける</b>家賃・食費・光熱費は共有、趣味や交際費は個人。境界を決めると詮索がなくなります。</li>
+<li><b>収入差が大きいなら収入比</b>手取り差が1.5倍を超えるなら、折半より収入比の方が不公平感が出にくいです。</li>
+<li><b>月1回だけ見直す</b>毎日精算せず、月末に15分だけ確認する運用が長続きします。</li></ul></section>
+<section id="result" class="card" aria-live="polite"></section>
+<h2 style="font-size:1.02rem;margin:18px 0 0">次はこれもおすすめ</h2>
+<div class="next3"><a href="https://mexastarted.github.io/date-budget-planner/"><b>デート予算プランナー</b><span>デート代の負担も計算</span></a><a href="https://mexastarted.github.io/koteihi-minaoshi/"><b>固定費見直し診断</b><span>削れる固定費をチェック</span></a><a href="https://mexastarted.github.io/subsc-tanaoroshi/"><b>サブスク棚卸し</b><span>使っていない契約を発見</span></a></div>
+
+<section class="card"><h2>よくある質問</h2><details><summary>無料ですか？登録は必要ですか？</summary><p>完全無料・登録不要です。入力は端末の中だけで処理され、送信されません。</p></details><details><summary>折半と収入比、どちらがいいですか？</summary><p>手取り差が小さいなら折半、1.5倍以上開くなら収入比が不公平感が出にくいと言われます。</p></details><details><summary>個人の支出も入れるべきですか？</summary><p>入れないのがおすすめです。共有費だけを管理し、個人費はお互いに口を出さない形が長続きします。</p></details><div class="note">計算は入力値に基づくシミュレーションです。実際の生活費は地域や暮らし方で変わります。</div></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="https://mexastarted.github.io/warikan-keisan/">割り勘計算</a><span class="desc">その場の精算に</span></li><li><a href="https://mexastarted.github.io/kekkon-hiyou/">結婚費用の目安</a><span class="desc">将来のお金も見てみる</span></li><li><a href="https://mexastarted.github.io/love-type-aisho/">らぶタイプ相性チェッカー</a><span class="desc">お金の相性も大事</span></li></ul></nav>
+<footer>個人運営の無料ツールです。結果は目安であり、効果や結果を保証するものではありません。</footer>
+</div>
+<div class="sticky"><a href="#tool">分担額を計算する（無料）</a></div>
+<script>
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;c.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));e.target.classList.add('sel')}));
+const yen=n=>'¥'+Math.round(n).toLocaleString();
+function calc(){const v=id=>Math.max(0,+document.getElementById(id).value||0);
+const incA=v('incA'),incB=v('incB'),save=v('save');
+const items=[['家賃',v('rent')],['食費',v('food')],['水道・光熱・通信',v('util')],['日用品・その他',v('misc')]];
+const total=items.reduce((a,b)=>a+b[1],0);const method=document.querySelector('#method .sel').dataset.v;
+let shareA=method==='half'||incA+incB===0?0.5:incA/(incA+incB);
+const payA=total*shareA,payB=total-payA;
+const saveA=save*shareA,saveB=save-saveA;
+const leftA=incA-payA-saveA,leftB=incB-payB-saveB;
+const rows=items.map(([n,x])=>'<div class="row"><span>'+n+'</span><span class="num">'+yen(x)+'</span></div><div class="bar"><i style="width:'+(total?x/total*100:0)+'%"></i></div>').join('');
+let warn='';
+if(leftA<0||leftB<0)warn='<div class="note">どちらかの手元がマイナスになっています。共有費か貯蓄目標を見直すサインです。</div>';
+else if(total>(incA+incB)*0.6)warn='<div class="note">共有生活費が2人の手取り合計の6割を超えています。家賃など固定費の見直しを検討してみてください。</div>';
+document.getElementById('result').innerHTML='<h2>分担シミュレーション結果</h2><p class="big">共有生活費 '+yen(total)+'</p>'+rows+
+'<div class="row"><span>あなたの分担（'+Math.round(shareA*100)+'%）＋貯蓄</span><span class="num">'+yen(payA+saveA)+'</span></div>'+
+'<div class="row"><span>相手の分担（'+Math.round((1-shareA)*100)+'%）＋貯蓄</span><span class="num">'+yen(payB+saveB)+'</span></div>'+
+'<div class="row"><span>あなたの手元に残るお金</span><span class="num">'+yen(leftA)+'</span></div>'+
+'<div class="row"><span>相手の手元に残るお金</span><span class="num">'+yen(leftB)+'</span></div>'+warn+
+'<div class="note">年間貯蓄は <b>'+yen(save*12)+'</b> のペースです。昇給・転職のタイミングで割合を見直すルールを決めておくと安心です。</div>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'})}
+</script>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='couple-kakeibo-sim';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>
