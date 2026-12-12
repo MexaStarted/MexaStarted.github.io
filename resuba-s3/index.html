@@ -19397,5 +19397,160 @@ details.dbg-fold{display:none!important}
   document.addEventListener('click',function(){setTimeout(clean,60);},true);
 })();
 </script>
+<!-- ultmovie-fix-20261212: LR必殺ムービー接続（オートバトル abUlt → 動画 → ダメージ）／音付きv2 -->
+<style id="lrult-style">
+#lrult-movie{position:fixed;inset:0;z-index:950;background:#000;display:none;overflow:hidden}
+#lrult-movie.on{display:block}
+#lrult-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#lrult-movie .lrult-shade{position:absolute;left:0;right:0;bottom:0;height:32%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}
+#lrult-title{position:absolute;left:16px;right:16px;bottom:calc(46px + env(safe-area-inset-bottom));text-align:center;color:#ffe9a8;font:900 clamp(22px,7vw,36px)/1.25 system-ui,sans-serif;letter-spacing:.08em;text-shadow:0 3px 0 rgba(0,0,0,.75),0 0 30px rgba(255,190,40,.95);pointer-events:none;text-wrap:balance}
+#lrult-sub{position:absolute;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;color:#fff;font:800 11px system-ui,sans-serif;letter-spacing:.34em;opacity:.9;pointer-events:none}
+#lrult-skip{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));min-width:92px;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,233,168,.9);background:rgba(8,6,26,.72);color:#ffe9a8;font:900 14px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#lrult-tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;min-width:220px;min-height:64px;padding:16px 26px;border-radius:999px;border:2px solid #ffe9a8;background:rgba(120,10,20,.88);color:#fff;font:900 18px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 10px 34px rgba(0,0,0,.6)}
+#lrult-tap.on{display:block}
+#lrult-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;text-align:center;color:#ffe9a8;font:900 15px system-ui,sans-serif;letter-spacing:.2em}
+#lrult-load.on{display:block}
+#lrult-load .lrult-spin{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;border:5px solid rgba(255,233,168,.25);border-top-color:#ffe9a8;animation:lrultspin .8s linear infinite}
+@keyframes lrultspin{to{transform:rotate(360deg)}}
+#lrult-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.22)}
+#lrult-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7ac8,#ffd76a,#67e8f9)}
+</style>
+<script id="lrult-js-20261212">
+(function(){try{
+if(window.__lrUltFix)return;window.__lrUltFix=true;
+var FILES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
+ tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt'};
+var BY_ID={'the-dev':'the-dev','x-the-dev':'the-dev',pien:'pienters','x-pien':'pienters',pienters:'pienters','x-pienters':'pienters',
+ kaeru:'kaeru','frog-true':'kaeru','x-frog-true':'kaeru',neko:'neko','cat-eden':'neko','x-cat-eden':'neko',
+ michael:'michael','x-michael':'michael',tamura:'tamura','x-tamura':'tamura',salmon:'salmon','x-salmon':'salmon',
+ 'dev-shin':'shin-dev','shin-dev':'shin-dev','x-dev-shin':'shin-dev',archive:'archive','x-archive':'archive',
+ hakase:'hakase','x-hakase':'hakase'};
+function movieForUnit(u){if(!u)return null;
+ if(BY_ID[u.id])return BY_ID[u.id];
+ var n=String(u.name||''),ult=String(u.ult||'');
+ if(n.indexOf('THE')>=0&&n.indexOf('開発者')>=0)return 'the-dev';
+ if(n.indexOf('ピエンターズ')>=0)return 'pienters';
+ if(n.indexOf('真！カエル')>=0)return 'kaeru';
+ if(n.indexOf('ミカエル')>=0)return 'michael';
+ if(n.indexOf('田村くん')>=0)return 'tamura';
+ if(n.indexOf('サーモン')>=0)return 'salmon';
+ if(n.indexOf('真・開発者')>=0)return 'shin-dev';
+ if(n.indexOf('アーカイブ')>=0)return 'archive';
+ if(n==='博士')return 'hakase';
+ if(n.indexOf('ねこ')>=0&&/EDEN|天国/.test(ult))return 'neko';
+ return null}
+function movieForOpts(opts){opts=opts||{};
+ if(opts.movie&&FILES[opts.movie])return opts.movie;
+ if(opts.unit)return movieForUnit(opts.unit);
+ var t=String(opts.title||''),f=String(opts.face||'');
+ if(/EDEN|天国|ねこ/.test(t)||f.indexOf('👼')>=0)return 'neko';
+ if(/双|GX/.test(t))return 'shin-dev';
+ if(/マルチバース消滅/.test(t))return 'pienters';
+ return 'the-dev'}
+var cache={},order=[],pending={};
+function fetchMovie(name){
+ if(cache[name])return Promise.resolve(cache[name]);
+ if(pending[name])return pending[name];
+ pending[name]=fetch(FILES[name],{cache:'force-cache'}).then(function(r){
+  if(!r.ok)throw new Error('http '+r.status);return r.text()}).then(function(txt){
+  var b64=txt.replace(/\s+/g,''),bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+  cache[name]=url;order.push(name);
+  while(order.length>3){var old=order.shift();
+   if(old!==name&&cache[old]){URL.revokeObjectURL(cache[old]);delete cache[old]}}
+  delete pending[name];return url}).catch(function(e){delete pending[name];throw e});
+ return pending[name]}
+var el=null,video=null,titleEl=null,loadEl=null,tapEl=null,barEl=null,playing=false,unlocked=false;
+function build(){if(el)return;
+ el=document.createElement('div');el.id='lrult-movie';el.setAttribute('aria-hidden','true');
+ el.innerHTML='<video id="lrult-video" playsinline webkit-playsinline preload="auto"></video>'+
+  '<div class="lrult-shade"></div>'+
+  '<div id="lrult-load"><div class="lrult-spin"></div>必殺ムービー読込中…</div>'+
+  '<button id="lrult-tap" type="button">▶ 音声付きで再生</button>'+
+  '<button id="lrult-skip" type="button">スキップ ≫</button>'+
+  '<div id="lrult-title"></div><div id="lrult-sub">ULTIMATE</div>'+
+  '<div id="lrult-bar"><i></i></div>';
+ document.body.appendChild(el);
+ video=el.querySelector('#lrult-video');titleEl=el.querySelector('#lrult-title');
+ loadEl=el.querySelector('#lrult-load');tapEl=el.querySelector('#lrult-tap');
+ barEl=el.querySelector('#lrult-bar i')}
+/* ユーザー操作のタイミングで動画要素を解錠しておく（iOSの音付き自動再生対策） */
+document.addEventListener('pointerdown',function(){
+ try{prefetchFromBattle()}catch(e){}
+ if(unlocked||playing)return;build();
+ var any=order.length?cache[order[order.length-1]]:null;
+ if(!any)return;
+ try{video.muted=true;video.src=any;var p=video.play();
+  if(p&&p.then)p.then(function(){try{video.pause();video.currentTime=0;video.muted=false;unlocked=true}catch(e){}}).catch(function(){});
+ }catch(e){}
+},true);
+function prefetchFromBattle(){
+ if(typeof AB==='undefined'||!AB||!AB.units)return;
+ AB.units.forEach(function(u){var m=movieForUnit(u);if(m)fetchMovie(m).catch(function(){})})}
+function playLR(name,title){
+ if(playing||!FILES[name])return Promise.resolve(false);
+ playing=true;build();
+ titleEl.textContent=title||'必殺技';
+ el.classList.add('on');el.setAttribute('aria-hidden','false');
+ loadEl.classList.add('on');tapEl.classList.remove('on');barEl.style.width='0';
+ return new Promise(function(resolve){
+  var done=false,timer=0;
+  function finish(ok){if(done)return;done=true;playing=false;clearTimeout(timer);
+   try{video.pause()}catch(e){}
+   el.classList.remove('on');el.setAttribute('aria-hidden','true');
+   tapEl.classList.remove('on');loadEl.classList.remove('on');
+   video.removeAttribute('src');try{video.load()}catch(e){}
+   resolve(ok)}
+  el.querySelector('#lrult-skip').onclick=function(){finish(true)};
+  video.onended=function(){finish(true)};
+  video.onerror=function(){finish(false)};
+  video.ontimeupdate=function(){if(video.duration>0)
+   barEl.style.width=Math.min(100,video.currentTime/video.duration*100)+'%';};
+  timer=setTimeout(function(){finish(true)},16000);
+  function tryPlay(){
+   video.muted=false;video.volume=1;
+   var p=video.play();
+   if(p&&p.catch)p.catch(function(){
+    /* 音付き再生がブロックされたら、タップで音声付き再生（音は外さない） */
+    tapEl.classList.add('on');
+    tapEl.onclick=function(){tapEl.classList.remove('on');
+     video.muted=false;video.volume=1;
+     var p2=video.play();
+     if(p2&&p2.catch)p2.catch(function(){finish(false)});};
+   });}
+  fetchMovie(name).then(function(url){if(done)return;
+   loadEl.classList.remove('on');video.src=url;tryPlay();
+  }).catch(function(){finish(false)});
+ })}
+window.__lrUltPlay=playLR;window.__lrUltMovieForUnit=movieForUnit;
+/* ストーリー戦闘の必殺：LR動画へ差し替え（従来CSSカットインはフォールバック） */
+var origStory=window.__c51origUlt||window.playUltMovie;
+if(typeof origStory==='function'){
+ window.playUltMovie=function(opts){opts=opts||{};
+  var name=movieForOpts(opts);
+  return playLR(name,opts.title||'真・神ジョーク').then(function(ok){
+   if(!ok)return origStory(opts);return undefined;});};}
+/* オートバトル（フリー対戦・各話5対5）の必殺：LRは動画→戻ってダメージ一気出し */
+if(typeof abUlt==='function'&&!abUlt.__lrUlt){
+ var origAbUlt=abUlt;
+ var wrapped=function(u,f){
+  var name=movieForUnit(u);
+  if(!name||playing||(typeof AB!=='undefined'&&AB&&AB.over)){origAbUlt(u,f);return;}
+  u.ultGauge=0;
+  var title=(name==='pienters')?'マルチバース消滅の波動':(u.ult||'必殺技');
+  if(typeof AB!=='undefined'&&AB)AB.cutinUntil=performance.now()+120000;
+  playLR(name,title).then(function(){
+   if(typeof AB!=='undefined'&&AB)AB.cutinUntil=0;
+   if(typeof AB!=='undefined'&&AB&&AB.over)return;
+   origAbUlt(u,f);});};
+ wrapped.__lrUlt=true;abUlt=wrapped;window.abUlt=wrapped;}
+if(typeof abStart==='function'&&!abStart.__lrUlt){
+ var origStart=abStart;
+ var wrappedStart=function(){try{prefetchFromBattle()}catch(e){}return origStart.apply(this,arguments)};
+ wrappedStart.__lrUlt=true;abStart=wrappedStart;window.abStart=wrappedStart;}
+}catch(e){}})();
+</script>
 </body>
 </html>
