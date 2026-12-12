@@ -19528,7 +19528,7 @@ window.__lrUltPlay=playLR;window.__lrUltMovieForUnit=movieForUnit;
 /* ストーリー戦闘の必殺：LR動画へ差し替え（従来CSSカットインはフォールバック） */
 var origStory=window.__c51origUlt||window.playUltMovie;
 if(typeof origStory==='function'){
- window.playUltMovie=function(opts){opts=opts||{};
+ window.playUltMovie=function(opts){opts=opts||{};if(window.__ultMovieOff)return origStory(opts);
   var name=movieForOpts(opts);
   return playLR(name,opts.title||'真・神ジョーク').then(function(ok){
    if(!ok)return origStory(opts);return undefined;});};}
@@ -19536,6 +19536,7 @@ if(typeof origStory==='function'){
 if(typeof abUlt==='function'&&!abUlt.__lrUlt){
  var origAbUlt=abUlt;
  var wrapped=function(u,f){
+  if(window.__ultMovieOff){origAbUlt(u,f);return;}
   var name=movieForUnit(u);
   if(!name||playing||(typeof AB!=='undefined'&&AB&&AB.over)){origAbUlt(u,f);return;}
   u.ultGauge=0;
@@ -19552,5 +19553,85 @@ if(typeof abStart==='function'&&!abStart.__lrUlt){
  wrappedStart.__lrUlt=true;abStart=wrappedStart;window.abStart=wrappedStart;}
 }catch(e){}})();
 </script>
+
+<!-- battle-clean-20261212: バトル画面整理＋必殺技ムービーON/OFF -->
+<style id="battle-clean-style">
+/* 戦闘中：主役はキャラ・HP・必殺ゲージ。常時パネル類は退避 */
+body.bc-fight #c47-ledger,body.bc-fight #c49-combo,body.bc-fight #c53-combo,
+body.bc-fight #c54-hud,body.bc-fight #c52-chip,body.bc-fight .ab-log,
+body.bc-fight #c48-toast,body.bc-fight #c49-toast,body.bc-fight #c50-toast,
+body.bc-fight #c51-toast,body.bc-fight #c52-toast,body.bc-fight #c53-toast,
+body.bc-fight #c55-toast,body.bc-fight #c56-toast,body.bc-fight #upg-battle-hud,
+body.bc-fight .ab-power-row{display:none!important}
+/* 結果時：勝敗・ランキング・戻るボタンだけが主役 */
+body.bc-result .ab-top,body.bc-result .ab-bottom,body.bc-result #c47-ledger,
+body.bc-result #c49-combo,body.bc-result #c53-combo,body.bc-result #c54-hud,
+body.bc-result #c52-chip,body.bc-result #upg-battle-hud,
+body.bc-result #c48-toast,body.bc-result #c49-toast,body.bc-result #c50-toast,
+body.bc-result #c51-toast,body.bc-result #c52-toast,body.bc-result #c53-toast,
+body.bc-result #c55-toast,body.bc-result #c56-toast,
+body.bc-result .ab-side-label{display:none!important}
+body.bc-result #ab-result{z-index:900;padding:14px}
+body.bc-result .ab-result-card{max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.bc-result .ab-result-card .sg-note{font-size:14px;line-height:1.9}
+/* 上部バー：タイトルは省略表示、タイマーは固定幅で重ならない */
+#scr-auto .ab-stage{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr-auto .ab-vs{flex:0 0 auto}
+#scr-auto .ab-timer{flex:0 0 auto;text-align:right}
+/* 下部：操作ボタン＋トグル＋味方カードを1行に収める */
+#scr-auto .ab-ctrl-row{display:flex;align-items:center;gap:8px}
+#scr-auto .ab-cards{max-width:44%}
+#bc-ult-toggle{flex:0 0 auto;min-height:48px;padding:8px 12px;border-radius:999px;
+ border:2px solid #ffd76a;background:rgba(120,80,0,.55);color:#ffe9a8;
+ font:900 13px/1.2 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;white-space:nowrap}
+#bc-ult-toggle.off{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#9aa3b8}
+#bc-ult-toggle small{display:block;font-size:10px;font-weight:800;opacity:.85}
+</style>
+<script id="battle-clean-js">
+(function(){try{
+if(window.__battleClean)return;window.__battleClean=true;
+var KEY='resuba-ult-movie';
+function isOff(){try{return localStorage.getItem(KEY)==='off'}catch(e){return false}}
+window.__ultMovieOff=isOff();
+var btn=null;
+function renderBtn(){if(!btn)return;var off=window.__ultMovieOff;
+ btn.classList.toggle('off',off);
+ btn.innerHTML='🎬 必殺ムービー<small>'+(off?'OFF（カットインのみ）':'ON')+'</small>';
+ btn.setAttribute('aria-pressed',String(!off));}
+function buildBtn(){
+ if(btn&&document.body.contains(btn))return;
+ var row=document.querySelector('#scr-auto .ab-ctrl-row');if(!row)return;
+ btn=document.createElement('button');btn.id='bc-ult-toggle';btn.type='button';
+ btn.setAttribute('aria-label','必殺技ムービーのON/OFF切替');
+ btn.onclick=function(){window.__ultMovieOff=!window.__ultMovieOff;
+  try{localStorage.setItem(KEY,window.__ultMovieOff?'off':'on')}catch(e){}
+  renderBtn();};
+ var cards=row.querySelector('.ab-cards');
+ if(cards)row.insertBefore(btn,cards);else row.appendChild(btn);
+ renderBtn();}
+function state(){
+ var auto=document.getElementById('scr-auto');
+ var onAuto=!!(auto&&auto.classList.contains('active'));
+ var res=document.getElementById('ab-result');
+ var onResult=onAuto&&!!(res&&res.classList.contains('on'));
+ var battleUi=document.getElementById('ab-battle-ui');
+ var fighting=onAuto&&!onResult&&!!(battleUi&&battleUi.offsetParent!==null);
+ document.body.classList.toggle('bc-result',onResult);
+ document.body.classList.toggle('bc-fight',fighting);
+ if(onAuto)buildBtn();
+}
+/* 状態監視は軽量に：画面切替・結果表示の変化だけ拾う */
+var scr=document.getElementById('scr-auto'),res=document.getElementById('ab-result');
+if(window.MutationObserver){
+ var mo=new MutationObserver(function(){requestAnimationFrame(state)});
+ if(scr)mo.observe(scr,{attributes:true,attributeFilter:['class']});
+ if(res)mo.observe(res,{attributes:true,attributeFilter:['class']});
+}
+document.addEventListener('click',function(){setTimeout(state,80)},true);
+state();
+}catch(e){}})();
+</script>
+
 </body>
 </html>
