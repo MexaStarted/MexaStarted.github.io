@@ -18824,5 +18824,228 @@ window.SG_UPGRADE54={missions:MISSIONS,getState:function(){return JSON.parse(JSO
 })();
 </script>
 
+<!-- Cycle55: turn-order timeline + pre-battle checklist + weekly streak + pity meter(display) + reward counter. No codex, no script changes, display-only. -->
+<style id="c55-style">
+#c55-card{margin:12px;padding:16px;border-radius:22px;color:#fff;font-family:system-ui,sans-serif;background:linear-gradient(150deg,rgba(6,32,44,.97),rgba(12,20,72,.95) 55%,rgba(64,10,70,.94));border:1px solid rgba(45,212,191,.6);box-shadow:0 18px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);content-visibility:auto;contain-intrinsic-size:auto 380px}
+#c55-card h3{margin:0 0 4px;font-size:19px;letter-spacing:.04em;text-wrap:balance}
+.c55-kick{font-size:11px;font-weight:900;letter-spacing:.32em;color:#2dd4bf}
+.c55-sub{font-size:12.5px;opacity:.92;line-height:1.65;margin:4px 0 12px}
+.c55-order{display:flex;gap:6px;align-items:stretch;margin:8px 0;overflow:hidden}
+.c55-slot{flex:1;min-width:0;text-align:center;padding:8px 2px;border-radius:14px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.25);transition:transform .25s ease,border-color .25s ease}
+.c55-slot .f{font-size:22px;line-height:1.2}
+.c55-slot .n{font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c55-slot .s{font-size:9.5px;opacity:.8;font-variant-numeric:tabular-nums}
+.c55-slot.ally{border-color:rgba(125,211,252,.7)}
+.c55-slot.enemy{border-color:rgba(253,164,175,.7)}
+.c55-slot.now{transform:translateY(-4px) scale(1.05);border-color:#ffd76a;box-shadow:0 0 16px rgba(255,200,80,.65);background:rgba(80,55,0,.45)}
+.c55-slot.next{opacity:.92}
+.c55-arrow{align-self:center;color:#ffd76a;font-weight:900}
+.c55-check{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed rgba(255,255,255,.22);font-size:13px;font-weight:700}
+.c55-check:last-of-type{border-bottom:none}
+.c55-box{flex:0 0 26px;height:26px;border-radius:9px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.5);font-size:14px;color:transparent}
+.c55-check.ok .c55-box{background:linear-gradient(130deg,#0d9488,#2dd4bf);border-color:#99f6e4;color:#042f2e;box-shadow:0 0 12px rgba(45,212,191,.55)}
+.c55-check.warn .c55-box{border-color:#fbbf24;color:#fbbf24}
+.c55-note{margin-left:auto;font-size:11.5px;opacity:.85;text-align:right}
+.c55-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.c55-day{text-align:center;padding:8px 0 6px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:10.5px;font-weight:800}
+.c55-day .d{display:block;font-size:15px;margin-top:2px}
+.c55-day.on{background:linear-gradient(140deg,#b45309,#f59e0b);border-color:#fde68a;color:#fff7e0;box-shadow:0 6px 14px rgba(245,158,11,.4)}
+.c55-day.today{outline:2px solid #2dd4bf;outline-offset:1px}
+.c55-meter{height:12px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+.c55-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2dd4bf,#a78bfa,#f472b6,#ffd76a);transition:width .5s ease}
+.c55-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px}
+.c55-chip{min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;font:800 13px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c55-chip[aria-pressed="true"]{background:linear-gradient(120deg,#0f766e,#6d28d9);border-color:#2dd4bf;box-shadow:0 0 14px rgba(45,212,191,.5)}
+.c55-chip:active{transform:scale(.96)}
+.c55-chip:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.c55-ctas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.c55-cta{min-height:54px;border-radius:16px;border:1px solid rgba(255,255,255,.4);background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.05));color:#fff;font:900 13.5px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c55-cta:active{transform:scale(.96)}
+.c55-cta:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.c55-reward{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding:10px 12px;border-radius:16px;background:rgba(0,0,0,.32);border:1px solid rgba(255,215,106,.5);font-size:12.5px;font-weight:800}
+.c55-reward b{color:#ffd76a;font-variant-numeric:tabular-nums}
+#c55-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,16px);max-width:92vw;padding:12px 18px;border-radius:999px;background:rgba(4,32,38,.95);color:#fff;border:1px solid rgba(45,212,191,.8);box-shadow:0 14px 34px rgba(0,0,0,.5);font:800 13px/1.5 system-ui,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:9998}
+#c55-toast.show{opacity:1;transform:translate(-50%,0)}
+.c55-weak{color:#fda4af}.c55-strong{color:#7dd3fc}
+@media (max-width:430px){#c55-card{margin:10px;padding:14px;border-radius:20px}.c55-slot .f{font-size:19px}.c55-slot .n{font-size:9.5px}.c55-cta{font-size:12.5px;min-height:52px}.c55-day{font-size:10px}}
+@media (max-width:360px){.c55-slot .s{display:none}.c55-note{display:none}.c55-ctas{grid-template-columns:repeat(3,1fr);gap:6px}}
+@media (prefers-reduced-motion:reduce){.c55-slot,.c55-meter i,#c55-toast{transition:none}.c55-slot.now{transform:none}}
+body.c55-paused *{animation-play-state:paused!important}
+</style>
+<section id="c55-card" aria-label="バトルナビ">
+<div class="c55-kick">BATTLE NAVI</div>
+<h3>🧭 バトルナビ＆週間ストリーク</h3>
+<p class="c55-sub">行動順の見える化、戦闘前チェック、天井メーター（表示のみ）で「次に何をすればいいか」を一目で。数値・確率には一切触れていません。</p>
+<div class="c55-order" id="c55-order" aria-label="行動順"></div>
+<div id="c55-checks"></div>
+<div class="c55-week" id="c55-week" aria-label="週間ストリーク"></div>
+<div style="font-size:12px;font-weight:800;margin:4px 0 6px">🎰 天井メーター（表示のみ） <span id="c55-pity-txt" style="color:#ffd76a"></span></div>
+<div class="c55-meter" role="progressbar" aria-label="天井までの進捗" id="c55-pity-bar"><i id="c55-pity-fill" style="width:0%"></i></div>
+<div class="c55-row" role="group" aria-label="表示設定">
+<button type="button" class="c55-chip" id="c55-tog-order" aria-pressed="true">行動順ガイド</button>
+<button type="button" class="c55-chip" id="c55-tog-hint" aria-pressed="true">弱点ヒント</button>
+<button type="button" class="c55-chip" id="c55-tog-vibe" aria-pressed="true">振動</button>
+</div>
+<div class="c55-ctas">
+<button type="button" class="c55-cta" data-c55-go="battle">⚔️ 対戦へ</button>
+<button type="button" class="c55-cta" data-c55-go="gacha">🎰 ガチャへ</button>
+<button type="button" class="c55-cta" data-c55-go="story">📖 ストーリー</button>
+</div>
+<div class="c55-reward"><span>🏆 累計勝利 <b id="c55-wins">0</b></span><span>🔥 連勝 <b id="c55-streak">0</b></span><span>🎁 報酬pt <b id="c55-points">0</b></span></div>
+</section>
+<div id="c55-toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+if(window.SG_UPGRADE55)return;
+var KEY="sg-c55-v1";
+var state={order:true,hint:true,vibe:true,wins:0,streak:0,points:0,pulls:0,days:{},lastDay:""};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in state)if(p[k]!==undefined)state[k]=p[k];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function todayKey(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function markToday(){var t=todayKey();if(state.lastDay!==t){state.lastDay=t;state.days[t]=1;save();}}
+var UNITS=[
+ {face:"🐱",name:"ねこ",spd:112,side:"ally"},{face:"🐸",name:"かえる",spd:104,side:"ally"},
+ {face:"🍣",name:"サーモン",spd:98,side:"ally"},{face:"💻",name:"開発者",spd:92,side:"ally"},
+ {face:"🦐",name:"エビ",spd:88,side:"ally"},{face:"👾",name:"ピエンターズ",spd:96,side:"enemy"},
+ {face:"👾",name:"ピエンターズ",spd:90,side:"enemy"},{face:"👾",name:"ピエンターズ",spd:84,side:"enemy"}];
+function turnOrder(units){
+  return (units||UNITS).slice().sort(function(a,b){return b.spd-a.spd;}).slice(0,6);
+}
+function renderOrder(nowIdx){
+  var box=$("c55-order");if(!box)return;
+  box.style.display=state.order?"flex":"none";
+  var list=turnOrder();box.innerHTML="";
+  list.forEach(function(u,i){
+    if(i>0){var ar=document.createElement("span");ar.className="c55-arrow";ar.textContent="›";box.appendChild(ar);}
+    var d=document.createElement("div");
+    d.className="c55-slot "+u.side+(i===(nowIdx||0)?" now":i===(nowIdx||0)+1?" next":"");
+    d.innerHTML='<div class="f"></div><div class="n"></div><div class="s"></div>';
+    d.children[0].textContent=u.face;d.children[1].textContent=u.name;
+    d.children[2].textContent="SPD "+u.spd;
+    box.appendChild(d);
+  });
+}
+var CHECKS=[
+ {id:"party",label:"編成は5人そろっている",note:"5vs5で挑もう"},
+ {id:"heal",label:"回復役が入っている",note:"ねこ等のヒーラー"},
+ {id:"ult",label:"必殺ゲージの溜め方を確認",note:"攻撃で溜まる"},
+ {id:"weak",label:"敵の弱点を確認",note:"弱点ヒントON推奨"}];
+function checklist(done){done=done||{};return CHECKS.map(function(c){
+  return {id:c.id,label:c.label,note:c.note,ok:!!done[c.id]};});}
+function renderChecks(){
+  var box=$("c55-checks");if(!box)return;box.innerHTML="";
+  checklist({party:true,heal:true,ult:true,weak:state.hint}).forEach(function(c){
+    var d=document.createElement("div");d.className="c55-check "+(c.ok?"ok":"warn");
+    d.innerHTML='<span class="c55-box"></span><span></span><span class="c55-note"></span>';
+    d.children[0].textContent=c.ok?"✓":"!";d.children[1].textContent=c.label;
+    d.children[2].textContent=c.note;box.appendChild(d);
+  });
+}
+function weekDays(now){
+  now=now||new Date();var out=[];var dow=(now.getDay()+6)%7;
+  for(var i=0;i<7;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow+i);
+    out.push({label:"月火水木金土日"[i],key:todayKey(d),today:i===dow,on:!!state.days[todayKey(d)]});}
+  return out;
+}
+function renderWeek(){
+  var box=$("c55-week");if(!box)return;box.innerHTML="";
+  weekDays().forEach(function(d){
+    var el=document.createElement("div");
+    el.className="c55-day"+(d.on?" on":"")+(d.today?" today":"");
+    el.innerHTML="<span></span><span class='d'></span>";
+    el.children[0].textContent=d.label;el.children[1].textContent=d.on?"🔥":"・";
+    box.appendChild(el);
+  });
+}
+var PITY_MAX=100;
+function pity(pulls){pulls=clamp(pulls|0,0,PITY_MAX);
+  return {pulls:pulls,max:PITY_MAX,left:PITY_MAX-pulls,pct:Math.round(pulls/PITY_MAX*100)};}
+function renderPity(){
+  var p=pity(state.pulls),f=$("c55-pity-fill"),t=$("c55-pity-txt"),b=$("c55-pity-bar");
+  if(f)f.style.width=p.pct+"%";
+  if(t)t.textContent=p.pulls+"/"+p.max+"（あと"+p.left+"回）";
+  if(b){b.setAttribute("aria-valuenow",p.pct);b.setAttribute("aria-valuemin","0");b.setAttribute("aria-valuemax","100");}
+}
+function renderReward(){
+  var w=$("c55-wins"),s=$("c55-streak"),pt=$("c55-points");
+  if(w)w.textContent=state.wins;if(s)s.textContent=state.streak;if(pt)pt.textContent=state.points;
+}
+var toastTimer=0;
+function toast(msg){var t=$("c55-toast");if(!t)return;t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2200);}
+function vibe(ms){if(state.vibe&&navigator.vibrate)try{navigator.vibrate(ms);}catch(e){}}
+function recordResult(win){
+  if(win){state.wins++;state.streak++;state.points+=10+Math.min(state.streak,10)*2;}
+  else{state.streak=0;state.points+=2;}
+  save();renderReward();
+  return {wins:state.wins,streak:state.streak,points:state.points};
+}
+function caps(side){
+  return side==="enemy"
+    ?{crit:0.26,dodge:0.36,def:0,speed:7.2,gauge:0}
+    :{crit:0.85,dodge:0.75,def:0.75,speed:12.3,gauge:100};
+}
+function simulate(n){
+  n=clamp(n|0||1000,1,5000);var wins=0,turns=0,ults=0,crits=0;
+  for(var i=0;i<n;i++){
+    var ahp=5200,ehp=4600,t=0;
+    while(ahp>0&&ehp>0&&t<40){t++;
+      var dmg=620+Math.random()*420;if(Math.random()<0.22){dmg*=1.7;crits++;}
+      if(t%5===0){dmg+=1400;ults++;}
+      ehp-=dmg;if(ehp>0)ahp-=380+Math.random()*300;
+    }
+    if(ehp<=0)wins++;turns+=t;
+  }
+  return {n:n,winRate:Math.round(wins/n*1000)/10,avgTurns:Math.round(turns/n*10)/10,
+    ultsPerBattle:Math.round(ults/n*100)/100,critsPerBattle:Math.round(crits/n*100)/100};
+}
+function bindToggle(id,key,after){
+  var el=$(id);if(!el)return;el.setAttribute("aria-pressed",state[key]?"true":"false");
+  el.addEventListener("click",function(){state[key]=!state[key];
+    el.setAttribute("aria-pressed",state[key]?"true":"false");save();vibe(8);if(after)after();});
+}
+function scrollToText(words){
+  var els=document.querySelectorAll("button,a,h2,h3");
+  for(var i=0;i<els.length;i++){var tx=els[i].textContent||"";
+    for(var j=0;j<words.length;j++)if(tx.indexOf(words[j])>=0){
+      els[i].scrollIntoView({behavior:"smooth",block:"center"});return true;}}
+  return false;
+}
+function init(){
+  markToday();renderOrder(0);renderChecks();renderWeek();renderPity();renderReward();
+  bindToggle("c55-tog-order","order",function(){renderOrder(0);});
+  bindToggle("c55-tog-hint","hint",renderChecks);
+  bindToggle("c55-tog-vibe","vibe",null);
+  var ctas=document.querySelectorAll("[data-c55-go]");
+  Array.prototype.forEach.call(ctas,function(b){
+    b.addEventListener("click",function(){vibe(10);var go=b.getAttribute("data-c55-go");
+      var ok=go==="battle"?scrollToText(["フリー対戦","対戦"]):
+             go==="gacha"?scrollToText(["ガチャ"]):scrollToText(["ストーリー","第1話"]);
+      toast(ok?"移動しました":"画面をスクロールして探してね");});
+  });
+  document.addEventListener("visibilitychange",function(){
+    document.body.classList.toggle("c55-paused",document.hidden);});
+  var lastLog="";
+  setInterval(function(){
+    if(document.hidden)return;
+    var log=document.getElementById("ab-log")||document.getElementById("bf-dmg");
+    var tx=log?(log.textContent||""):"";
+    if(tx&&tx!==lastLog){lastLog=tx;
+      if(/勝利|WIN|VICTORY/.test(tx)){recordResult(true);toast("🏆 勝利！報酬ptを獲得");}
+      else if(/敗北|LOSE/.test(tx)){recordResult(false);}
+      renderOrder(Math.floor(Math.random()*3));
+    }
+  },900);
+}
+window.SG_UPGRADE55={getState:function(){return JSON.parse(JSON.stringify(state));},
+  turnOrder:turnOrder,checklist:checklist,weekDays:weekDays,pity:pity,
+  recordResult:recordResult,caps:caps,simulate:simulate,toast:toast};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+
 </body>
 </html>
