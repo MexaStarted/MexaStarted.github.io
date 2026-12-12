@@ -17703,5 +17703,238 @@ setInterval(function(){if(document.hidden)return;scan();ultScan()},900);
 }catch(e){}})();
 </script>
 
+
+<!-- Cycle50: battle record/streak, daily missions, overkill/heal/crit fx, battle timer, story progress, gacha pity meter, settings toggles -->
+<style id="c50-style">
+#c50-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:620;
+ max-width:min(92vw,440px);padding:12px 18px;border-radius:16px;border:1px solid rgba(255,215,106,.85);
+ background:linear-gradient(135deg,rgba(38,24,74,.96),rgba(14,10,34,.96));color:#fff;font:800 14px/1.5 system-ui,sans-serif;
+ text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);opacity:0;pointer-events:none;transition:.28s ease}
+#c50-toast.on{opacity:1;transform:translate(-50%,0)}
+.c50-card{margin:12px;padding:16px;border-radius:20px;color:#fff;font-family:system-ui,sans-serif;
+ background:linear-gradient(135deg,rgba(88,52,180,.92),rgba(30,20,72,.94) 55%,rgba(120,34,92,.88));
+ border:1px solid rgba(255,215,106,.75);box-shadow:0 16px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.28);
+ content-visibility:auto;contain-intrinsic-size:auto 150px}
+.c50-card h3{margin:0 0 4px;font-size:17px;letter-spacing:.08em;text-wrap:balance}
+.c50-card .c50-sub{font-size:12px;opacity:.88;line-height:1.6}
+.c50-kicker{font-size:11px;font-weight:900;letter-spacing:.32em;color:#ffe9a8}
+.c50-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.c50-stat{padding:10px 4px;border-radius:14px;text-align:center;background:rgba(0,0,0,.28);
+ border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.c50-stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums;color:#ffe9a8}
+.c50-stat span{font-size:11px;opacity:.9}
+.c50-mission{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin-top:10px;
+ padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.16)}
+.c50-mission.done{border-color:rgba(120,255,170,.8);background:rgba(10,70,40,.45)}
+.c50-mission .c50-mname{font-weight:800;font-size:14px}
+.c50-mission .c50-mcount{font-variant-numeric:tabular-nums;font-weight:900;color:#ffe9a8}
+.c50-bar{grid-column:1/-1;height:8px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.c50-bar i{display:block;height:100%;width:0;border-radius:999px;transition:width .5s ease;
+ background:linear-gradient(90deg,#ffb347,#ffe9a8,#7dffb0);box-shadow:0 0 10px rgba(255,215,106,.8)}
+.c50-toggles{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.c50-toggle{min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,215,106,.8);
+ background:rgba(0,0,0,.34);color:#fff;font:800 13px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent}
+.c50-toggle:active{transform:scale(.96)}
+.c50-toggle:focus-visible{outline:3px solid #67e8f9;outline-offset:2px}
+#c50-timer{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:480;display:none;
+ padding:8px 14px;border-radius:999px;border:1px solid rgba(255,215,106,.8);background:rgba(10,8,30,.78);
+ color:#ffe9a8;font:900 15px system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.08em;
+ pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+#c50-timer.on{display:block}
+#c50-stamp{position:fixed;left:50%;top:42%;z-index:610;pointer-events:none;opacity:0;text-align:center;
+ transform:translate(-50%,-50%) rotate(-6deg) scale(2.4);font:900 clamp(34px,11vw,64px)/1.1 system-ui,sans-serif;
+ letter-spacing:.1em;color:#ffe9a8;-webkit-text-stroke:2px rgba(90,40,0,.85);
+ text-shadow:0 4px 0 rgba(0,0,0,.7),0 0 34px rgba(255,170,0,.95)}
+#c50-stamp.go{animation:c50stamp .95s cubic-bezier(.2,1.5,.4,1) both}
+#c50-stamp.heal{color:#b6ffd2;-webkit-text-stroke:2px rgba(0,70,35,.85);text-shadow:0 4px 0 rgba(0,0,0,.7),0 0 34px rgba(60,255,150,.9)}
+@keyframes c50stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(2.4)}
+ 35%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}
+ 78%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) rotate(-6deg) scale(1.04)}}
+.c50-ripple{position:fixed;z-index:600;width:18px;height:18px;border-radius:50%;pointer-events:none;
+ border:3px solid rgba(110,255,175,.95);box-shadow:0 0 18px rgba(60,255,150,.8);animation:c50rip .8s ease-out both}
+@keyframes c50rip{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-50%) scale(5.2);opacity:0}}
+#c50-lines{position:fixed;inset:0;z-index:590;pointer-events:none;opacity:0;
+ background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,240,190,.28) 0 2deg,transparent 2deg 11deg);
+ -webkit-mask-image:radial-gradient(circle,transparent 42%,#000 78%);mask-image:radial-gradient(circle,transparent 42%,#000 78%)}
+#c50-lines.go{animation:c50lines .38s ease-out both}
+@keyframes c50lines{0%{opacity:0;transform:scale(1.12)}35%{opacity:1}100%{opacity:0;transform:scale(1)}}
+#c50-storybar{position:fixed;left:0;top:0;z-index:560;height:4px;width:0;pointer-events:none;
+ background:linear-gradient(90deg,#ff7ac8,#ffd76a,#67e8f9);box-shadow:0 0 12px rgba(255,215,106,.9);transition:width .25s ease}
+.c50-pity{margin:12px;padding:14px 16px;border-radius:18px;color:#fff;font-family:system-ui,sans-serif;
+ background:linear-gradient(135deg,rgba(70,30,130,.94),rgba(20,14,52,.94));border:1px solid rgba(255,215,106,.75);
+ box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25)}
+.c50-pity b{color:#ffe9a8;font-variant-numeric:tabular-nums}
+body.c50-phase2 #bf-enemy,body.c50-phase2 #ab-field{filter:saturate(1.18)}
+body.c50-phase3 #bf-enemy,body.c50-phase3 #ab-field{filter:saturate(1.35) contrast(1.06)}
+body.c50-fx-off #c50-lines,body.c50-fx-off .c50-ripple{display:none!important}
+body.c50-fx-off #c50-stamp.go{animation-duration:.4s}
+@media (max-width:430px){.c50-card{margin:10px;padding:14px}.c50-stats{gap:6px}.c50-stat b{font-size:17px}
+ .c50-toggle{min-height:48px;font-size:12px;padding:9px 11px}#c50-timer{font-size:13px;padding:7px 11px}}
+@media (max-width:360px){.c50-stats{grid-template-columns:repeat(2,1fr)}.c50-card h3{font-size:15px}}
+@media (prefers-reduced-motion:reduce){#c50-stamp.go,#c50-lines.go,.c50-ripple{animation:none!important}
+ .c50-bar i,#c50-storybar,#c50-toast{transition:none}}
+body.c50-hidden *,body.c50-hidden *::before,body.c50-hidden *::after{animation-play-state:paused!important}
+</style>
+<script>
+(function(){try{
+if(window.SG_UPGRADE50)return;
+var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function ls(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var fx=ls('c50-fx','on'),haptics=ls('c50-haptics',true);
+if(fx==='off')document.body.classList.add('c50-fx-off');
+function buzz(p){if(haptics&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+var toastEl=null,toastT=0;
+function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.id='c50-toast';
+ toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');document.body.appendChild(toastEl)}
+ toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastT);
+ toastT=setTimeout(function(){toastEl.classList.remove('on')},2400)}
+var rec=ls('c50-record',{w:0,l:0,streak:0,best:0,last:''});
+var today=new Date().toDateString();
+var mis=ls('c50-missions',{day:today,win:0,gacha:0,story:0});
+if(mis.day!==today)mis={day:today,win:0,gacha:0,story:0};
+var pity=ls('c50-pity',0);
+var stats={overkills:0,heals:0,crits:0,firstStrikes:0,comebacks:0};
+function capUnit(u,enemy){u=u||{};var c=function(v,lo,hi){v=+v||0;return Math.min(hi,Math.max(lo,v))};
+ return{crit:c(u.crit,0,enemy?0.26:0.85),evade:c(u.evade,0,enemy?0.36:0.75),
+ def:c(u.def,0,0.75),speed:c(u.speed,7.2,12.3),gauge:c(u.gauge,0,100)}}
+function simulate(n){n=Math.min(5000,Math.max(1,n|0||1000));var wins=0,turns=0,dmg=0,crit=0,ults=0;
+ for(var i=0;i<n;i++){var hp=1000,ehp=1000,g=0,t=0;
+  while(hp>0&&ehp>0&&t<60){t++;g=Math.min(100,g+22);var d=90+Math.random()*90;
+   if(Math.random()<0.25){d*=1.7;crit++}
+   if(g>=100){d*=2.4;g=0;ults++}
+   ehp-=d;dmg+=d;if(ehp>0)hp-=38+Math.random()*46}
+  if(ehp<=0)wins++;turns+=t}
+ return{winRate:Math.round(wins/n*1000)/10,avgTurns:Math.round(turns/n*10)/10,
+  avgDmgPerTurn:Math.round(dmg/turns),critPerBattle:Math.round(crit/n*100)/100,
+  ultPerBattle:Math.round(ults/n*100)/100}}
+var stampEl=null,stampAt=0;
+function stamp(text,heal){var now=Date.now();if(now-stampAt<900)return;stampAt=now;
+ if(!stampEl){stampEl=document.createElement('div');stampEl.id='c50-stamp';
+  stampEl.setAttribute('aria-hidden','true');document.body.appendChild(stampEl)}
+ stampEl.textContent=text;stampEl.className=heal?'heal':'';
+ void stampEl.offsetWidth;stampEl.classList.add('go');buzz(heal?10:[18,40,24])}
+var linesEl=null,linesAt=0;
+function critLines(){if(reduced||fx==='off')return;var now=Date.now();if(now-linesAt<700)return;linesAt=now;
+ if(!linesEl){linesEl=document.createElement('div');linesEl.id='c50-lines';
+  linesEl.setAttribute('aria-hidden','true');document.body.appendChild(linesEl)}
+ linesEl.classList.remove('go');void linesEl.offsetWidth;linesEl.classList.add('go')}
+function ripple(x,y){if(reduced||fx==='off')return;
+ var r=document.createElement('div');r.className='c50-ripple';
+ r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);
+ setTimeout(function(){r.remove()},850)}
+function missionDone(){var goals=[['win',1,'バトルに1回勝利'],['gacha',1,'ガチャを1回引く'],['story',1,'ストーリーを読む']];
+ return goals.map(function(g){return{name:g[2],cur:Math.min(mis[g[0]],g[1]),goal:g[1],done:mis[g[0]]>=g[1]}})}
+function bumpMission(k){var before=missionDone().filter(function(m){return m.done}).length;
+ mis[k]=(mis[k]||0)+1;save('c50-missions',mis);renderHome();
+ var after=missionDone().filter(function(m){return m.done}).length;
+ if(after>before)toast(after>=3?'デイリーミッション全達成！おつかれさま！':'ミッション達成！（'+after+'/3）')}
+function homeInject(){var host=document.querySelector('#sg-home-body,#scr-home');
+ if(!host||document.getElementById('c50-home'))return;
+ var card=document.createElement('section');card.id='c50-home';card.className='c50-card';
+ card.setAttribute('aria-label','戦闘記録とデイリーミッション');
+ host.appendChild(card);renderHome()}
+function renderHome(){var card=document.getElementById('c50-home');if(!card)return;
+ var total=rec.w+rec.l,rate=total?Math.round(rec.w/total*100):0;
+ var ms=missionDone().map(function(m){
+  return '<div class="c50-mission'+(m.done?' done':'')+'"><span class="c50-mname">'+(m.done?'✅ ':'⬜ ')+m.name+
+  '</span><span class="c50-mcount">'+m.cur+'/'+m.goal+'</span><span class="c50-bar"><i style="width:'+
+  Math.round(m.cur/m.goal*100)+'%"></i></span></div>'}).join('');
+ card.innerHTML='<div class="c50-kicker">BATTLE RECORD</div><h3>戦闘記録＆今日のミッション</h3>'+
+ '<div class="c50-sub">勝敗と連勝はこの端末に自動で記録されます。ミッションは毎日リセット。</div>'+
+ '<div class="c50-stats"><div class="c50-stat"><b>'+rec.w+'</b><span>勝利</span></div>'+
+ '<div class="c50-stat"><b>'+rec.l+'</b><span>敗北</span></div>'+
+ '<div class="c50-stat"><b>'+rate+'%</b><span>勝率</span></div>'+
+ '<div class="c50-stat"><b>'+rec.streak+'</b><span>連勝中（最高'+rec.best+'）</span></div></div>'+ms+
+ '<div class="c50-toggles"><button type="button" class="c50-toggle" id="c50-fx-btn">演出：'+(fx==='off'?'軽量':'通常')+'</button>'+
+ '<button type="button" class="c50-toggle" id="c50-hap-btn">振動：'+(haptics?'ON':'OFF')+'</button></div>';
+ var fb=document.getElementById('c50-fx-btn'),hb=document.getElementById('c50-hap-btn');
+ if(fb)fb.onclick=function(){fx=fx==='off'?'on':'off';save('c50-fx',fx);
+  document.body.classList.toggle('c50-fx-off',fx==='off');buzz(8);renderHome();
+  toast(fx==='off'?'演出を軽量モードにしました（発熱対策）':'演出を通常モードにしました')};
+ if(hb)hb.onclick=function(){haptics=!haptics;save('c50-haptics',haptics);buzz(8);renderHome();
+  toast('振動フィードバック：'+(haptics?'ON':'OFF'))}}
+var seenResult='',battleStart=0,timerEl=null,inBattle=false,firstHit=true,wasLow=false;
+function battleVisible(){var ids=['ab-field','bf-field'];
+ for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
+  if(el&&el.offsetParent!==null&&el.getBoundingClientRect().height>40)return true}return false}
+function timerTick(){if(!timerEl){timerEl=document.createElement('div');timerEl.id='c50-timer';
+  timerEl.setAttribute('aria-hidden','true');document.body.appendChild(timerEl)}
+ var vis=battleVisible();
+ if(vis&&!inBattle){inBattle=true;battleStart=Date.now();firstHit=true;wasLow=false;
+  document.body.classList.remove('c50-phase2','c50-phase3')}
+ if(!vis&&inBattle){inBattle=false;document.body.classList.remove('c50-phase2','c50-phase3')}
+ timerEl.classList.toggle('on',vis);
+ if(vis){var sec=Math.floor((Date.now()-battleStart)/1000);
+  timerEl.textContent='⏱ '+Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)}}
+function resultScan(){var els=document.querySelectorAll('#ab-result-title,#bf-result-title');
+ for(var i=0;i<els.length;i++){var t=(els[i].textContent||'').trim();if(!t)continue;
+  var vis=els[i].offsetParent!==null;if(!vis)continue;
+  var key=t+'|'+Math.floor(Date.now()/4000);if(seenResult===key)continue;seenResult=key;
+  if(/VICTORY|勝利|クリア|WIN/i.test(t)){rec.w++;rec.streak++;rec.best=Math.max(rec.best,rec.streak);
+   if(wasLow){stats.comebacks++;stamp('逆転勝利！')}
+   bumpMission('win')}
+  else if(/DEFEAT|敗北|LOSE/i.test(t)){rec.l++;rec.streak=0}
+  else continue;
+  rec.last=t;save('c50-record',rec);renderHome();
+  toast('戦闘記録：'+rec.w+'勝'+rec.l+'敗'+(rec.streak>1?'・'+rec.streak+'連勝中！':''));break}}
+var seenNums=new WeakSet();
+function numScan(){var nodes=document.querySelectorAll('#ab-nums > *,#bf-dmg > *');
+ nodes.forEach(function(n){if(seenNums.has(n))return;seenNums.add(n);
+  var txt=(n.textContent||'').replace(/,/g,'');
+  var m=txt.match(/(\d{2,})/);if(!m)return;var v=+m[1];
+  var heal=/\+|回復|heal/i.test(txt)||/heal|green/i.test(n.className||'');
+  var crit=/crit|会心|クリティカル/i.test(txt+' '+(n.className||''));
+  if(heal){stats.heals++;var r=n.getBoundingClientRect();
+   ripple(r.left+r.width/2,r.top+r.height/2);if(v>=3000)stamp('大回復！',true);return}
+  if(firstHit&&inBattle){firstHit=false;stats.firstStrikes++;stamp('先制攻撃！')}
+  if(crit){stats.crits++;critLines()}
+  if(v>=10000){stats.overkills++;stamp('OVERKILL!!')}
+  else if(v>=6000&&crit)stamp('痛恨の一撃！')})}
+function phaseScan(){if(!inBattle)return;
+ var bars=document.querySelectorAll('#bf-ehp,#ab-field [class*="hp"] i,#ab-field [style*="width"]');
+ var min=1;bars.forEach(function(b){var w=parseFloat(b.style&&b.style.width);
+  if(!isNaN(w)&&w>=0&&w<=100)min=Math.min(min,w/100)});
+ if(min<0.25){document.body.classList.add('c50-phase3');document.body.classList.remove('c50-phase2');wasLow=true}
+ else if(min<0.55){document.body.classList.add('c50-phase2');document.body.classList.remove('c50-phase3')}
+ else document.body.classList.remove('c50-phase2','c50-phase3')}
+var storyBar=null,storyCounted=false;
+function storyScan(){var host=document.querySelector('#scr-sgstory,#scr-story');
+ var vis=host&&host.offsetParent!==null;
+ if(!storyBar){storyBar=document.createElement('div');storyBar.id='c50-storybar';
+  storyBar.setAttribute('aria-hidden','true');document.body.appendChild(storyBar)}
+ if(!vis){storyBar.style.width='0';return}
+ if(!storyCounted){storyCounted=true;bumpMission('story')}
+ var max=document.documentElement.scrollHeight-innerHeight;
+ var p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+ storyBar.style.width=Math.round(p*100)+'%'}
+var gachaSeen=new WeakSet(),pityEl=null;
+function gachaScan(){var cards=document.querySelectorAll('[class*="gacha-result"],[class*="result-card"]');
+ var fresh=[];cards.forEach(function(c){if(!gachaSeen.has(c)){gachaSeen.add(c);fresh.push(c)}});
+ if(fresh.length){var hit=fresh.some(function(c){return /\b(LR|UR|SSR)\b/.test(c.textContent||'')});
+  pity=hit?0:pity+fresh.length;save('c50-pity',pity);bumpMission('gacha')}
+ var host=document.querySelector('#scr-gacha');
+ if(host&&host.offsetParent!==null&&!document.getElementById('c50-pity')){
+  pityEl=document.createElement('div');pityEl.id='c50-pity';pityEl.className='c50-pity';
+  host.appendChild(pityEl)}
+ if(pityEl&&document.body.contains(pityEl)){
+  var pct=Math.min(100,Math.round(pity/100*100));
+  pityEl.innerHTML='<div class="c50-kicker">SSR+ METER</div>'+
+   'SSR以上が出ていない連続回数：<b>'+pity+'回</b>（表示のみ・排出率は変わりません）'+
+   '<div class="c50-bar" style="margin-top:8px"><i style="width:'+pct+'%"></i></div>'}}
+function scan(){homeInject();timerTick();resultScan();numScan();phaseScan();storyScan();gachaScan()}
+document.addEventListener('visibilitychange',function(){
+ document.body.classList.toggle('c50-hidden',document.hidden)});
+window.SG_UPGRADE50={capUnit:capUnit,simulate:simulate,toast:toast,stamp:stamp,
+ record:function(){return{w:rec.w,l:rec.l,streak:rec.streak,best:rec.best}},
+ missions:missionDone,pity:function(){return pity},
+ stats:function(){return{overkills:stats.overkills,heals:stats.heals,crits:stats.crits,
+  firstStrikes:stats.firstStrikes,comebacks:stats.comebacks}}};
+scan();
+setInterval(function(){if(document.hidden)return;scan()},800);
+}catch(e){}})();
+</script>
+
 </body>
 </html>
