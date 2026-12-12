@@ -19047,5 +19047,230 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
+<!-- Cycle56: combo rank gauge + damage forecast + formation radar + login bonus + stamina forecast + hakase absorb movie player. No codex, no script changes, display-only. -->
+<style id="c56-style">
+#c56-card{margin:12px;padding:16px;border-radius:22px;color:#fff;font-family:system-ui,sans-serif;background:linear-gradient(155deg,rgba(40,6,54,.97),rgba(10,16,64,.95) 55%,rgba(54,26,4,.94));border:1px solid rgba(255,183,71,.55);box-shadow:0 18px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);content-visibility:auto;contain-intrinsic-size:auto 460px}
+#c56-card h3{margin:0 0 4px;font-size:19px;letter-spacing:.04em;text-wrap:balance}
+.c56-kick{font-size:11px;font-weight:900;letter-spacing:.32em;color:#ffb347}
+.c56-sub{font-size:12.5px;opacity:.92;line-height:1.65;margin:4px 0 12px}
+.c56-rank{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.25)}
+.c56-rank .big{font-size:44px;font-weight:1000;line-height:1;font-style:italic;text-shadow:0 0 18px rgba(255,190,60,.8);min-width:74px;text-align:center}
+.c56-rank .meta{flex:1;min-width:0;font-size:12.5px;line-height:1.6}
+.c56-meter{height:12px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;border:1px solid rgba(255,255,255,.25);margin-top:6px}
+.c56-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6,#ffd76a);transition:width .5s ease}
+.c56-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.c56-cell{padding:10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:12.5px;line-height:1.6;min-width:0}
+.c56-cell b{font-size:15px;font-variant-numeric:tabular-nums}
+.c56-radar{display:grid;gap:7px;margin:10px 0}
+.c56-axis{display:grid;grid-template-columns:52px 1fr 44px;gap:8px;align-items:center;font-size:12px;font-weight:800}
+.c56-axis .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.c56-axis .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb347,#ff5f8f);transition:width .5s ease}
+.c56-axis .val{text-align:right;font-variant-numeric:tabular-nums}
+.c56-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.c56-day{text-align:center;padding:8px 0 6px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:10.5px;font-weight:800}
+.c56-day .g{display:block;font-size:16px;margin-top:2px}
+.c56-day.done{background:linear-gradient(140deg,#7c2d12,#ea580c);border-color:#fdba74;box-shadow:0 6px 14px rgba(234,88,12,.4)}
+.c56-day.today{outline:2px solid #ffb347;outline-offset:1px}
+.c56-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px}
+.c56-chip{min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;font:800 13px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c56-chip[aria-pressed="true"]{background:linear-gradient(120deg,#9a3412,#6d28d9);border-color:#ffb347;box-shadow:0 0 14px rgba(255,179,71,.5)}
+.c56-chip:active{transform:scale(.96)}
+.c56-chip:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.c56-cta{width:100%;min-height:56px;margin-top:10px;border-radius:16px;border:1px solid rgba(255,215,106,.7);background:linear-gradient(140deg,rgba(124,45,18,.9),rgba(76,29,149,.9));color:#fff;font:900 14.5px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c56-cta:active{transform:scale(.98)}
+.c56-cta:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.c56-cta[disabled]{opacity:.55}
+#c56-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));max-width:92vw;padding:11px 16px;border-radius:999px;background:rgba(20,10,40,.95);color:#fff;font:800 13px system-ui,sans-serif;border:1px solid rgba(255,183,71,.7);z-index:9998;opacity:0;pointer-events:none;transition:opacity .25s ease;text-align:center}
+#c56-toast.on{opacity:1}
+#c56-movie{position:fixed;inset:0;background:#000;z-index:9999;display:none;place-items:center}
+#c56-movie.on{display:grid}
+#c56-movie video{width:100%;height:100%;object-fit:contain;background:#000}
+#c56-movie button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;min-width:52px;min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.55);color:#fff;font:900 18px system-ui,sans-serif;cursor:pointer}
+@media (max-width:430px){#c56-card{margin:10px;padding:14px;border-radius:20px}.c56-rank .big{font-size:36px;min-width:60px}.c56-cta{min-height:54px}}
+@media (max-width:340px){.c56-grid{grid-template-columns:1fr}.c56-day .g{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.c56-meter i,.c56-axis .bar i,#c56-toast{transition:none}}
+body.c56-hidden *{animation-play-state:paused!important}
+</style>
+<script>
+(function(){
+'use strict';
+if(window.SG_UPGRADE56)return;
+var KEY='resuba-s3-c56';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return{};}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+var state=load();
+if(typeof state.combo!=='number')state.combo=0;
+if(typeof state.loginDay!=='number')state.loginDay=1;
+if(!state.prefs)state.prefs={speed:1,auto:false,shake:true};
+var RANKS=[{r:'D',at:0},{r:'C',at:5},{r:'B',at:12},{r:'A',at:25},{r:'S',at:45},{r:'SS',at:75},{r:'SSS',at:120}];
+function comboRank(combo){
+  combo=Math.max(0,Math.floor(Number(combo)||0));
+  var cur=RANKS[0],next=null;
+  for(var i=0;i<RANKS.length;i++){if(combo>=RANKS[i].at){cur=RANKS[i];next=RANKS[i+1]||null;}}
+  var pct=next?Math.round((combo-cur.at)/(next.at-cur.at)*100):100;
+  return{rank:cur.r,combo:combo,next:next?next.r:null,nextAt:next?next.at:null,remain:next?next.at-combo:0,pct:Math.max(0,Math.min(100,pct)),bonus:Math.round(Math.min(60,combo*0.5)*10)/10};
+}
+function damageForecast(atk,def,crit){
+  atk=Math.max(0,Number(atk)||0);def=Math.max(0,Math.min(75,Number(def)||0));crit=Math.max(0,Math.min(85,Number(crit)||0));
+  var base=Math.max(1,Math.round(atk*(1-def/100)));
+  return{min:Math.max(1,Math.round(base*0.9)),avg:base,max:Math.round(base*1.1),critDmg:Math.round(base*1.5),expected:Math.round(base*(1+crit/100*0.5)),critRate:crit};
+}
+var AXES=[['攻撃',88],['防御',72],['回復',64],['速度',79],['必殺',91],['支援',58]];
+function radar(input){
+  var src=Array.isArray(input)&&input.length?input:AXES;
+  return src.map(function(a){var v=Math.max(0,Math.min(100,Math.round(Number(a[1])||0)));return{label:String(a[0]),value:v,grade:v>=85?'S':v>=70?'A':v>=55?'B':'C'};});
+}
+var GIFTS=['💎×50','🎫×1','💎×80','🧪×3','💎×120','🎫×2','💎×300'];
+function loginBonus(day){
+  day=Math.max(1,Math.min(7,Math.floor(Number(day)||1)));
+  return GIFTS.map(function(g,i){return{day:i+1,gift:g,done:i+1<day,today:i+1===day};});
+}
+function staminaForecast(cur,max,perMin){
+  cur=Math.max(0,Number(cur)||0);max=Math.max(cur,Number(max)||120);perMin=Number(perMin)>0?Number(perMin):0.2;
+  var lack=Math.max(0,max-cur);
+  return{cur:cur,max:max,lack:lack,minutes:Math.ceil(lack/perMin),full:lack===0};
+}
+function caps(side){
+  return side==='enemy'
+    ?{crit:0.25,dodge:0.35,def:0.75,spdMax:12.2,spdMin:7.3,gauge:100}
+    :{crit:0.85,dodge:0.75,def:0.75,spdMax:12.2,spdMin:7.3,gauge:100};
+}
+function simulate(n){
+  n=Math.max(1,Math.min(5000,Math.floor(Number(n)||1000)));
+  var wins=0,turns=0,ults=0,crits=0,seed=56;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+  for(var i=0;i<n;i++){
+    var php=100,ehp=100,t=0;
+    while(php>0&&ehp>0&&t<40){
+      t++;
+      var crit=rnd()<0.22;if(crit)crits++;
+      ehp-=crit?26:15;
+      if(t%5===0){ults++;ehp-=18;}
+      if(ehp>0)php-=rnd()<0.12?9:6;
+    }
+    turns+=t;if(ehp<=0)wins++;
+  }
+  return{n:n,winRate:Math.round(wins/n*1000)/10,avgTurns:Math.round(turns/n*10)/10,ultsPerBattle:Math.round(ults/n*100)/100,critsPerBattle:Math.round(crits/n*100)/100};
+}
+function toast(msg){
+  var t=document.getElementById('c56-toast');
+  if(!t){t=document.createElement('div');t.id='c56-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on');},2400);
+}
+function closeMovie(){
+  var m=document.getElementById('c56-movie');if(!m)return;
+  var v=m.querySelector('video');
+  if(v){try{v.pause();}catch(e){}if(v._url){URL.revokeObjectURL(v._url);v._url=null;}v.removeAttribute('src');}
+  m.classList.remove('on');
+}
+function playHakase(btn){
+  if(btn)btn.disabled=true;
+  toast('博士ムービーを読み込み中…');
+  var parts=['ult/hakase-absorb-1.txt','ult/hakase-absorb-2.txt'];
+  return Promise.all(parts.map(function(p){
+    return fetch(p).then(function(r){if(!r.ok)throw new Error(p+' '+r.status);return r.text();});
+  })).then(function(texts){
+    var b64=texts.join('').replace(/\s+/g,'');
+    var bin=atob(b64),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+    var m=document.getElementById('c56-movie');
+    if(!m){
+      m=document.createElement('div');m.id='c56-movie';
+      m.innerHTML='<video playsinline controls></video><button type="button" aria-label="ムービーを閉じる">✕</button>';
+      m.querySelector('button').addEventListener('click',closeMovie);
+      document.body.appendChild(m);
+    }
+    var v=m.querySelector('video');
+    v._url=url;v.src=url;v.muted=false;v.volume=1;
+    m.classList.add('on');
+    var p=v.play();if(p&&p.catch)p.catch(function(){toast('再生ボタンから音声付きで再生できます');});
+    return true;
+  }).catch(function(e){
+    toast('ムービーを読み込めませんでした');
+    return false;
+  }).then(function(ok){if(btn)btn.disabled=false;return ok;});
+}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function render(){
+  if(document.getElementById('c56-card'))return;
+  var card=el('section');card.id='c56-card';card.setAttribute('aria-label','バトルランクと編成レーダー');
+  card.appendChild(el('div','c56-kick','BATTLE RANK'));
+  card.appendChild(el('h3','', '⚔️ コンボランク＆編成レーダー'));
+  card.appendChild(el('p','c56-sub','コンボを積むほどランクとダメージボーナスが上がります。編成の強み・弱みと、今日のログイン報酬、スタミナ全回復までの目安もここで確認できます。'));
+  var cr=comboRank(state.combo);
+  var rank=el('div','c56-rank');
+  rank.appendChild(el('div','big',cr.rank));
+  var meta=el('div','meta');
+  meta.appendChild(el('div','',cr.combo+' コンボ ／ ダメージボーナス +'+cr.bonus+'%'));
+  meta.appendChild(el('div','',cr.next?('次の '+cr.next+' ランクまで あと '+cr.remain+' コンボ'):'最高ランク到達！'));
+  var meter=el('div','c56-meter');meter.setAttribute('role','progressbar');meter.setAttribute('aria-valuenow',String(cr.pct));meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax','100');meter.setAttribute('aria-label','次のランクまでの進捗');
+  var fill=el('i');fill.style.width=cr.pct+'%';meter.appendChild(fill);meta.appendChild(meter);
+  rank.appendChild(meta);card.appendChild(rank);
+  var df=damageForecast(1200,30,22);
+  var grid=el('div','c56-grid');
+  [['通常ダメージ予測',df.min+'〜'+df.max+'（平均 '+df.avg+'）'],['会心ダメージ予測',String(df.critDmg)+'（会心率 '+df.critRate+'%）'],['期待ダメージ',String(df.expected)],['スタミナ全回復まで',staminaForecast(84,120).minutes+' 分（84/120）']].forEach(function(c){
+    var cell=el('div','c56-cell');cell.appendChild(el('div','',c[0]));cell.appendChild(el('b','',c[1]));grid.appendChild(cell);
+  });
+  card.appendChild(grid);
+  var rad=el('div','c56-radar');
+  radar().forEach(function(a){
+    var row=el('div','c56-axis');
+    row.appendChild(el('span','',a.label));
+    var bar=el('div','bar');bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuenow',String(a.value));bar.setAttribute('aria-label',a.label);
+    var f=el('i');f.style.width=a.value+'%';bar.appendChild(f);row.appendChild(bar);
+    row.appendChild(el('span','val',a.value+' '+a.grade));
+    rad.appendChild(row);
+  });
+  card.appendChild(rad);
+  card.appendChild(el('div','c56-kick','LOGIN BONUS'));
+  var days=el('div','c56-days');
+  loginBonus(state.loginDay).forEach(function(d){
+    var c=el('div','c56-day'+(d.done?' done':'')+(d.today?' today':''));
+    c.appendChild(el('span','','DAY '+d.day));c.appendChild(el('span','g',d.done?'✔':d.gift.split('×')[0]));c.appendChild(el('span','',d.gift));
+    days.appendChild(c);
+  });
+  card.appendChild(days);
+  var row=el('div','c56-row');
+  [['speed','戦闘速度 ×'+state.prefs.speed],['auto','オート '+(state.prefs.auto?'ON':'OFF')],['shake','画面揺れ '+(state.prefs.shake?'ON':'OFF')]].forEach(function(p){
+    var b=el('button','c56-chip',p[1]);b.type='button';
+    b.setAttribute('aria-pressed',String(p[0]==='speed'?state.prefs.speed>1:!!state.prefs[p[0]]));
+    b.addEventListener('click',function(){
+      if(p[0]==='speed')state.prefs.speed=state.prefs.speed>=3?1:state.prefs.speed+1;
+      else state.prefs[p[0]]=!state.prefs[p[0]];
+      save(state);toast('設定を保存しました');
+      b.textContent=p[0]==='speed'?'戦闘速度 ×'+state.prefs.speed:(p[0]==='auto'?'オート ':'画面揺れ ')+(state.prefs[p[0]]?'ON':'OFF');
+      b.setAttribute('aria-pressed',String(p[0]==='speed'?state.prefs.speed>1:!!state.prefs[p[0]]));
+      if(navigator.vibrate)try{navigator.vibrate(8);}catch(e){}
+    });
+    row.appendChild(b);
+  });
+  card.appendChild(row);
+  var cta=el('button','c56-cta','🎬 博士 吸収・変貌ムービーを再生（音声あり）');cta.type='button';
+  cta.addEventListener('click',function(){playHakase(cta);});
+  card.appendChild(cta);
+  var host=document.querySelector('main')||document.body;
+  host.appendChild(card);
+}
+var lastLog='';
+function watch(){
+  if(document.hidden)return;
+  var log=document.body?document.body.innerText:'';
+  if(!log||log===lastLog)return;
+  var tail=log.slice(-4000);
+  var m=tail.match(/(\d+)\s*コンボ/g);
+  if(m){var v=parseInt(m[m.length-1],10);if(v!==state.combo){state.combo=v;save(state);}}
+  lastLog=log;
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.body)document.body.classList.toggle('c56-hidden',document.hidden);
+});
+window.SG_UPGRADE56={comboRank:comboRank,damageForecast:damageForecast,radar:radar,loginBonus:loginBonus,staminaForecast:staminaForecast,caps:caps,simulate:simulate,playHakase:playHakase,closeMovie:closeMovie,state:function(){return JSON.parse(JSON.stringify(state));}};
+function init(){try{render();}catch(e){}setInterval(watch,950);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 </body>
 </html>
