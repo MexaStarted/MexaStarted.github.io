@@ -18658,5 +18658,171 @@ window.SG_UPGRADE53={tactics:TACTICS,getState:function(){return JSON.parse(JSON.
 })();
 </script>
 
+<!-- Cycle54: 5vs5 formation HUD + hitstop + damage pops + victory banner + daily missions + battle-feel settings. No codex, no script changes, display-only (no stat/gacha changes). -->
+<style id="c54-style">
+#c54-card{margin:12px;padding:16px;border-radius:22px;color:#fff;font-family:system-ui,sans-serif;background:linear-gradient(150deg,rgba(8,24,64,.97),rgba(40,10,86,.95) 55%,rgba(96,16,52,.94));border:1px solid rgba(103,232,249,.65);box-shadow:0 18px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);content-visibility:auto;contain-intrinsic-size:auto 360px}
+#c54-card h3{margin:0 0 4px;font-size:19px;letter-spacing:.04em;text-wrap:balance}
+.c54-kick{font-size:11px;font-weight:900;letter-spacing:.32em;color:#67e8f9}
+.c54-sub{font-size:12.5px;opacity:.92;line-height:1.65;margin:4px 0 12px}
+.c54-vs{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:16px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.25);margin:8px 0}
+.c54-side{font:900 13px system-ui,sans-serif;text-align:center;min-width:0}
+.c54-pips{letter-spacing:3px;font-size:15px;line-height:1.5}
+.c54-ally{color:#7dd3fc}.c54-enemy{color:#fda4af}
+.c54-vsmark{font:900 15px system-ui,sans-serif;color:#ffd76a;text-shadow:0 0 12px rgba(255,180,60,.8)}
+.c54-mission{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed rgba(255,255,255,.22);font-size:13px;font-weight:700}
+.c54-mission:last-of-type{border-bottom:none}
+.c54-check{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.5);font-size:14px;color:transparent}
+.c54-mission.done .c54-check{background:linear-gradient(130deg,#059669,#22c55e);border-color:#a7f3d0;color:#fff;box-shadow:0 0 12px rgba(34,197,94,.6)}
+.c54-mission.done .c54-mname{opacity:.75;text-decoration:line-through}
+.c54-bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.c54-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);transition:width .4s ease}
+.c54-mcount{font-size:12px;opacity:.9;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.c54-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px}
+.c54-tog{min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;font:800 13px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c54-tog[aria-pressed="true"]{background:linear-gradient(120deg,#0369a1,#7c3aed);border-color:#67e8f9;box-shadow:0 0 14px rgba(103,232,249,.5)}
+.c54-tog:active,.c54-cta:active{transform:scale(.96)}
+.c54-tog:focus-visible,.c54-cta:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.c54-ctas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.c54-cta{min-height:54px;border-radius:16px;border:1px solid rgba(255,215,106,.6);background:linear-gradient(150deg,rgba(120,53,15,.92),rgba(157,23,77,.92));color:#fff;font:900 13px/1.3 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.c54-cta small{display:block;font-size:10px;letter-spacing:.18em;color:#fde68a;font-weight:800}
+#c54-now{font-size:12.5px;font-weight:800;color:#a5f3fc;margin-top:8px;min-height:18px}
+#c54-hud{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:655;display:none;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;color:#fff;background:rgba(6,10,32,.82);border:1px solid rgba(103,232,249,.6);font:900 12.5px system-ui,sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.45);pointer-events:none;max-width:94vw;white-space:nowrap}
+#c54-hud.on{display:flex}
+#c54-hud .c54-pips{font-size:13px;letter-spacing:2px}
+.c54-pop{position:fixed;z-index:660;pointer-events:none;font:900 26px system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 #7c2d12,0 0 16px rgba(255,160,40,.9);animation:c54pop .95s ease-out forwards;font-variant-numeric:tabular-nums}
+.c54-pop.crit{font-size:34px;color:#ffd76a}
+.c54-pop.ult{font-size:30px;color:#f0abfc;text-shadow:0 2px 0 #581c87,0 0 20px rgba(232,121,249,.95)}
+@keyframes c54pop{0%{opacity:0;transform:translateY(14px) scale(.6)}18%{opacity:1;transform:translateY(0) scale(1.15)}35%{transform:translateY(-8px) scale(1)}100%{opacity:0;transform:translateY(-56px) scale(.95)}}
+#c54-flash{position:fixed;inset:0;z-index:645;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.55),transparent 65%)}
+#c54-flash.on{animation:c54flash .22s ease-out}
+@keyframes c54flash{0%{opacity:1}100%{opacity:0}}
+body.c54-hitstop{animation:c54stop .18s ease-out}
+@keyframes c54stop{0%{transform:scale(.996)}60%{transform:scale(1.004)}100%{transform:scale(1)}}
+#c54-victory{position:fixed;inset:0;z-index:670;display:none;place-items:center;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(10,6,40,.55) 100%)}
+#c54-victory.on{display:grid}
+#c54-victory .c54-vtxt{font:900 clamp(34px,11vw,58px) system-ui,sans-serif;letter-spacing:.14em;color:#ffd76a;text-shadow:0 3px 0 #92400e,0 0 34px rgba(255,190,60,.9);animation:c54vin .55s cubic-bezier(.2,1.6,.4,1)}
+#c54-victory .c54-vsub{text-align:center;color:#fff;font:800 14px system-ui,sans-serif;letter-spacing:.3em;margin-top:6px}
+@keyframes c54vin{0%{opacity:0;transform:scale(2.2)}100%{opacity:1;transform:scale(1)}}
+html.c54-hidden *,html.c54-hidden *::before,html.c54-hidden *::after{animation-play-state:paused!important}
+button{-webkit-tap-highlight-color:transparent}
+img{user-select:none;-webkit-user-drag:none}
+::selection{background:rgba(124,58,237,.55);color:#fff}
+@media (max-width:430px){#c54-card{margin:10px;padding:14px}#c54-card h3{font-size:17px}.c54-cta{min-height:50px;font-size:12px}.c54-tog{padding:10px 11px;font-size:12px}.c54-pop{font-size:22px}.c54-pop.crit{font-size:29px}}
+@media (max-width:360px){.c54-ctas{grid-template-columns:1fr 1fr 1fr;gap:6px}.c54-vs{padding:8px}.c54-pips{letter-spacing:1px;font-size:13px}.c54-mission{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.c54-pop{animation-duration:.01ms}body.c54-hitstop{animation:none}#c54-flash.on{animation:none}#c54-victory .c54-vtxt{animation:none}.c54-bar i{transition:none}}
+</style>
+<script>
+(function(){'use strict';if(window.SG_UPGRADE54)return;
+var KEY='resuba-s3-c54';
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+var MISSIONS=[{k:'story',name:'ストーリーを進める',goal:1,nav:'story'},
+{k:'battle',name:'フリー対戦で戦う',goal:3,nav:'free'},
+{k:'gacha',name:'ガチャを引く',goal:1,nav:'gacha'}];
+var state={hitstop:true,pop:true,speed:1,day:today(),counts:{story:0,battle:0,gacha:0}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);
+ if(p){state.hitstop=p.hitstop!==false;state.pop=p.pop!==false;state.speed=p.speed===2?2:1;
+  if(p.day===today()&&p.counts)state.counts={story:+p.counts.story||0,battle:+p.counts.battle||0,gacha:+p.counts.gacha||0};}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function missionDone(){return MISSIONS.filter(function(m){return state.counts[m.k]>=m.goal;}).length;}
+function syncCard(){var card=$('c54-card');if(!card)return;
+ card.querySelectorAll('[data-c54-tog]').forEach(function(b){var k=b.getAttribute('data-c54-tog');
+  b.setAttribute('aria-pressed',(k==='speed'?state.speed===2:state[k])?'true':'false');});
+ MISSIONS.forEach(function(m){var row=card.querySelector('[data-c54-m="'+m.k+'"]');if(!row)return;
+  var c=Math.min(state.counts[m.k],m.goal);
+  row.classList.toggle('done',state.counts[m.k]>=m.goal);
+  var bar=row.querySelector('.c54-bar i');if(bar)bar.style.width=(c/m.goal*100)+'%';
+  var cnt=row.querySelector('.c54-mcount');if(cnt)cnt.textContent=c+' / '+m.goal;});
+ var now=$('c54-now');if(now)now.textContent='今日のミッション '+missionDone()+' / '+MISSIONS.length+' 達成'
+  +(missionDone()===MISSIONS.length?'｜全部クリア！お疲れさま':'｜演出速度 ×'+state.speed);}
+function goNav(name){var el=document.querySelector('[data-nav="'+name+'"]');if(el){el.click();return true;}return false;}
+function bump(k){if(state.day!==today()){state.day=today();state.counts={story:0,battle:0,gacha:0};}
+ if(k in state.counts){state.counts[k]++;save();syncCard();}}
+function buildCard(){if($('c54-card'))return true;
+ var host=$('scr-main')||document.querySelector('.screen.active');if(!host)return false;
+ var card=document.createElement('section');card.id='c54-card';card.setAttribute('aria-label','バトルフィールと今日のミッション');
+ var mHtml=MISSIONS.map(function(m){return '<div class="c54-mission" data-c54-m="'+m.k+'">'
+  +'<span class="c54-check" aria-hidden="true">✓</span><span class="c54-mname">'+m.name+'</span>'
+  +'<span class="c54-bar"><i style="width:0%"></i></span><span class="c54-mcount">0 / '+m.goal+'</span></div>';}).join('');
+ card.innerHTML='<div class="c54-kick">BATTLE FEEL</div><h3>5 vs 5、殴り合いの手応えを</h3>'
+ +'<p class="c54-sub">戦闘中は画面上部に味方5・敵5の陣形HUD、会心・必殺でヒットストップとダメージ数字が跳ねます（表示演出のみで戦闘数値・排出率は変わりません）。</p>'
+ +'<div class="c54-vs" aria-hidden="true"><span class="c54-side c54-ally">味方<span class="c54-pips"><br>●●●●●</span></span>'
+ +'<span class="c54-vsmark">VS</span>'
+ +'<span class="c54-side c54-enemy">敵<span class="c54-pips"><br>●●●●●</span></span></div>'
+ +mHtml
+ +'<div class="c54-row" role="group" aria-label="演出設定">'
+ +'<button type="button" class="c54-tog" data-c54-tog="hitstop" aria-pressed="true">ヒットストップ</button>'
+ +'<button type="button" class="c54-tog" data-c54-tog="pop" aria-pressed="true">ダメージ数字</button>'
+ +'<button type="button" class="c54-tog" data-c54-tog="speed" aria-pressed="false">演出速度 ×2</button></div>'
+ +'<div class="c54-ctas">'
+ +'<button type="button" class="c54-cta" data-c54-go="free"><small>BATTLE</small>フリー対戦</button>'
+ +'<button type="button" class="c54-cta" data-c54-go="story"><small>STORY</small>ストーリー</button>'
+ +'<button type="button" class="c54-cta" data-c54-go="gacha"><small>GACHA</small>ガチャ</button></div>'
+ +'<div id="c54-now" aria-live="polite"></div>';
+ host.appendChild(card);
+ card.querySelectorAll('[data-c54-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.getAttribute('data-c54-tog');
+  if(k==='speed')state.speed=state.speed===2?1:2;else state[k]=!state[k];
+  save();syncCard();if(navigator.vibrate)try{navigator.vibrate(8);}catch(e){}});});
+ card.querySelectorAll('[data-c54-go]').forEach(function(b){b.addEventListener('click',function(){goNav(b.getAttribute('data-c54-go'));});});
+ syncCard();return true;}
+function ensureFx(){
+ if(!$('c54-hud')){var h=document.createElement('div');h.id='c54-hud';h.setAttribute('aria-hidden','true');
+  h.innerHTML='<span class="c54-ally">味方 <span class="c54-pips">●●●●●</span></span><span class="c54-vsmark">VS</span><span class="c54-enemy"><span class="c54-pips">●●●●●</span> 敵</span>';
+  document.body.appendChild(h);}
+ if(!$('c54-flash')){var f=document.createElement('div');f.id='c54-flash';f.setAttribute('aria-hidden','true');document.body.appendChild(f);}
+ if(!$('c54-victory')){var v=document.createElement('div');v.id='c54-victory';v.setAttribute('aria-hidden','true');
+  v.innerHTML='<div><div class="c54-vtxt">VICTORY</div><div class="c54-vsub">勝 利</div></div>';
+  document.body.appendChild(v);}}
+var pops=0,lastStop=0,lastLog='',victoryUntil=0;
+function spawnPop(text,cls){if(!state.pop||pops>=6)return;pops++;
+ var el=document.createElement('div');el.className='c54-pop'+(cls?' '+cls:'');el.textContent=text;
+ el.style.left=(38+Math.random()*24)+'vw';el.style.top=(34+Math.random()*18)+'vh';
+ el.style.animationDuration=(state.speed===2?0.55:0.95)+'s';
+ document.body.appendChild(el);
+ setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);pops=Math.max(0,pops-1);},state.speed===2?600:1000);}
+function hitstop(){if(!state.hitstop)return;var now=Date.now();if(now-lastStop<800)return;lastStop=now;
+ var f=$('c54-flash');if(f){f.classList.remove('on');void f.offsetWidth;f.classList.add('on');}
+ document.body.classList.remove('c54-hitstop');void document.body.offsetWidth;
+ document.body.classList.add('c54-hitstop');
+ setTimeout(function(){document.body.classList.remove('c54-hitstop');},220);}
+function parseLog(added){
+ var dmg=added.match(/(\d[\d,]*)\s*(?:ダメージ|damage)/i);
+ if(/勝利|WIN|撃破/.test(added)&&!/敗北/.test(added)){victoryUntil=Date.now()+2600;hitstop();return 'victory';}
+ if(/必殺/.test(added)){hitstop();spawnPop(dmg?dmg[1]:'必殺！','ult');return 'ult';}
+ if(/会心|クリティカル/.test(added)){hitstop();spawnPop(dmg?dmg[1]:'会心！','crit');return 'crit';}
+ if(dmg){spawnPop(dmg[1],'');return 'damage';}
+ return null;}
+function battleTick(){if(document.hidden)return;ensureFx();
+ var battleVisible=!!document.querySelector('#scr-battle.active,#scr-free.active,#ab-battle-ui:not([style*="display: none"]),#bf-field');
+ var hud=$('c54-hud');if(hud)hud.classList.toggle('on',battleVisible);
+ var logEl=$('bf-log')||$('ab-log');var txt=logEl?logEl.textContent:'';
+ if(txt&&txt!==lastLog){var added=txt.length>lastLog.length?txt.slice(lastLog.length):txt;lastLog=txt;parseLog(added);}
+ var v=$('c54-victory');if(v)v.classList.toggle('on',Date.now()<victoryUntil);}
+function caps(side){return side==='enemy'?{crit:0.26,evade:0.36,def:0,speedMax:7.2,gauge:0}:{crit:0.85,evade:0.75,def:0.75,speedMax:12.3,gauge:100};}
+function simulate(n){n=Math.max(1,Math.min(5000,n||1000));var wins=0,turns=0,ults=0,crits=0,seed=54;
+ function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+ for(var i=0;i<n;i++){var php=500,ehp=500,t=0,g=20;
+  while(php>0&&ehp>0&&t<40){t++;g=Math.min(100,g+18+rnd()*14);
+   var dmg=55+rnd()*60;if(rnd()<0.25){dmg*=1.7;crits++;}
+   if(g>=100){dmg*=2.4;g=0;ults++;}ehp-=dmg;
+   if(ehp>0)php-=Math.max(0,26+rnd()*42);}
+  if(ehp<=0)wins++;turns+=t;}
+ return {n:n,winRate:+(wins/n).toFixed(3),avgTurns:+(turns/n).toFixed(1),
+  ultsPerBattle:+(ults/n).toFixed(2),critsPerBattle:+(crits/n).toFixed(2)};}
+function init(){ensureFx();buildCard();
+ document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-nav]'):null;
+  if(!t)return;var nav=t.getAttribute('data-nav');
+  if(nav==='story')bump('story');else if(nav==='free')bump('battle');else if(nav==='gacha')bump('gacha');},true);
+ document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('c54-hidden',document.hidden);});
+ var tries=0;var iv=setInterval(function(){tries++;if(buildCard()||tries>20)clearInterval(iv);},700);
+ setInterval(battleTick,state.speed===2?500:800);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+window.SG_UPGRADE54={missions:MISSIONS,getState:function(){return JSON.parse(JSON.stringify(state));},
+ setSpeed:function(s){state.speed=s===2?2:1;save();syncCard();return state.speed;},
+ bump:bump,missionDone:missionDone,parseLog:parseLog,caps:caps,simulate:simulate,buildCard:buildCard};
+})();
+</script>
+
 </body>
 </html>
