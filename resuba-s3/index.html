@@ -16436,5 +16436,30 @@ window.SG_UPGRADE43={version:43,images:["home-hero","battle-bg","gacha-banner","
 .ab-stage{max-width:52vw}
 @media(max-width:430px){#upg-battle-hud{top:118px!important}.ab-power{font-size:10px;padding:4px 7px}.ab-power b{font-size:12px}}
 </style>
+<script>
+/* LR10-NORMALIZE: キャラLRは全体で10種類のみ（たろ指示 2026-12-12）。装備LRは対象外 */
+(function(){
+ try{
+  if(!window.SG||!SG.CODEX||!SG.GACHA_RARITY)return;
+  var KEEP={"the-dev":1,"pien":1,"frog-true":1,"cat-eden":1,"michael":1,"tamura-eternity":1,"salmon":1,"dev-shin":1,"archive":1,"doctor":1};
+  var demoted=0;
+  SG.CODEX.forEach(function(c){
+   var r=SG.GACHA_RARITY[c.id]||c.rarity;
+   if(KEEP[c.id]){c.rarity="LR";SG.GACHA_RARITY[c.id]="LR";return;}
+   if(r==="LR"){
+    c.rarity="UR";SG.GACHA_RARITY[c.id]="UR";demoted++;
+    if(c.bp)c.bp=Math.round(c.bp*0.9);
+    if(c.stats)Object.keys(c.stats).forEach(function(k){c.stats[k]=Math.min(90,c.stats[k]);});
+    if(c.reason)c.reason=String(c.reason).replace(/^LR/,"UR");
+   }
+  });
+  Object.keys(SG.GACHA_RARITY).forEach(function(id){
+   if(SG.GACHA_RARITY[id]==="LR"&&!KEEP[id]){SG.GACHA_RARITY[id]="UR";demoted++;}
+  });
+  window.__LR_CHARS=SG.CODEX.filter(function(c){return (SG.GACHA_RARITY[c.id]||c.rarity)==="LR";}).map(function(c){return c.id;});
+  window.__LR_DEMOTED=demoted;
+ }catch(e){}
+})();
+</script>
 </body>
 </html>
