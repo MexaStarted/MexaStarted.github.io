@@ -17030,5 +17030,185 @@ body[data-fx="light"] .c46-cine img{animation-duration:1.2s}
   stats:function(){return{plays:plays,skips:skips,playing:playing}}};
 })();
 </script>
+
+<!-- Cycle47: battle ledger, milestones, result rank, home guidance, readability/heat -->
+<style id="c47-style">
+/* battle ledger & damage tiers */
+#c47-ledger{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 118px);z-index:240;pointer-events:none;
+ padding:7px 10px;border-radius:999px;border:1px solid rgba(255,215,120,.55);background:rgba(10,12,28,.72);
+ color:#fff;font:700 12px/1.35 system-ui,sans-serif;letter-spacing:.04em;opacity:0;transform:translateY(-6px);
+ transition:opacity .25s ease,transform .25s ease;backdrop-filter:blur(6px);max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#c47-ledger.on{opacity:1;transform:none}
+#c47-ledger b{color:#ffd76a;font-variant-numeric:tabular-nums}
+#c47-milestone{position:fixed;left:50%;top:26%;z-index:260;pointer-events:none;transform:translate(-50%,-50%) scale(.7) rotate(-4deg);
+ padding:10px 22px;border:3px solid #ffd76a;border-radius:14px;background:rgba(20,14,4,.78);color:#ffe9a8;
+ font:900 clamp(22px,7vw,38px)/1.1 system-ui,sans-serif;letter-spacing:.12em;opacity:0;text-shadow:0 2px 14px rgba(255,180,0,.8)}
+#c47-milestone.go{animation:c47stamp .95s ease both}
+@keyframes c47stamp{0%{opacity:0;transform:translate(-50%,-50%) scale(2) rotate(-8deg)}22%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}72%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1.04) rotate(-4deg)}}
+#ab-nums>*{text-shadow:0 2px 0 rgba(0,0,0,.85),0 0 10px rgba(255,255,255,.35);font-variant-numeric:tabular-nums}
+#ab-nums>.crit{color:#ffd76a!important;font-weight:900;filter:drop-shadow(0 0 8px rgba(255,170,0,.9))}
+#ab-nums>.heal{color:#7dffb0!important}
+#bf-dmg .dmg-num{text-shadow:0 2px 0 rgba(0,0,0,.85),0 0 10px rgba(255,255,255,.3);font-variant-numeric:tabular-nums}
+#bf-dmg .dmg-num.crit{color:#ffd76a;font-weight:900;filter:drop-shadow(0 0 9px rgba(255,170,0,.95))}
+#bf-dmg .dmg-num.heal{color:#7dffb0}
+#bf-dmg .dmg-num.taken{color:#ff8f8f}
+body.c47-lowhp #bf-field,body.c47-lowhp #ab-field{box-shadow:inset 0 0 0 3px rgba(255,60,60,.55),inset 0 0 42px rgba(255,0,0,.35)}
+body.c47-ultready #bf-ult{animation:c47ultpulse 1s ease-in-out infinite alternate}
+@keyframes c47ultpulse{from{filter:brightness(1)}to{filter:brightness(1.35) drop-shadow(0 0 12px rgba(255,210,80,.9))}}
+/* result rank & celebration */
+#c47-rank{position:absolute;right:14px;top:12px;z-index:5;width:74px;height:74px;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;border:4px solid #ffd76a;color:#ffd76a;
+ background:radial-gradient(circle at 35% 30%,rgba(255,240,190,.35),rgba(30,20,0,.82));
+ font:900 42px/1 system-ui,sans-serif;text-shadow:0 2px 12px rgba(255,180,0,.9);transform:rotate(10deg) scale(0);pointer-events:none}
+#c47-rank.go{animation:c47rank .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes c47rank{to{transform:rotate(10deg) scale(1)}}
+#c47-rank.rank-a{border-color:#c9a7ff;color:#e4d4ff}#c47-rank.rank-b{border-color:#8fd8ff;color:#d6f2ff}#c47-rank.rank-c{border-color:#b8c0cc;color:#eef2f7}
+.c47-confetti{position:fixed;top:-4vh;z-index:280;width:8px;height:14px;border-radius:2px;pointer-events:none;animation:c47fall 1.9s ease-in both}
+@keyframes c47fall{to{transform:translateY(108vh) rotate(680deg);opacity:.15}}
+#ab-result,#bf-result{overscroll-behavior:contain}
+#ab-result button,#bf-result button{min-height:52px;touch-action:manipulation}
+#ab-result-title,#bf-result-title{letter-spacing:.14em;text-wrap:balance}
+#ab-stat-time,#ab-stat-dmg,#ab-stat-mvp{font-variant-numeric:tabular-nums}
+/* home guidance / story / navigation */
+#c47-recommend{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;margin:0 0 12px;padding:11px 14px;
+ border-radius:18px;border:1px solid rgba(255,215,120,.6);color:#fff;text-align:left;cursor:pointer;
+ background:linear-gradient(120deg,rgba(255,170,60,.32),rgba(150,80,255,.30),rgba(40,160,255,.24));
+ box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);font:700 15px/1.4 system-ui,sans-serif}
+#c47-recommend:active{transform:scale(.985)}
+#c47-recommend .c47-r-ic{font-size:26px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+#c47-recommend small{display:block;color:#ffe9a8;font-size:12px;letter-spacing:.08em}
+#c47-storyprog{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:240;pointer-events:none;
+ padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(10,12,28,.72);color:#fff;
+ font:700 12px/1.3 system-ui,sans-serif;opacity:0;transition:opacity .25s ease}
+#c47-storyprog.on{opacity:1}
+#c47-transbar{position:fixed;left:0;top:0;height:3px;width:0;z-index:400;pointer-events:none;
+ background:linear-gradient(90deg,#ffd76a,#ff7ad9,#6ee7ff);box-shadow:0 0 10px rgba(255,215,120,.8);opacity:0}
+#c47-transbar.go{animation:c47trans .55s ease both}
+@keyframes c47trans{0%{width:0;opacity:1}70%{width:88%;opacity:1}100%{width:100%;opacity:0}}
+.sg-tile:focus-visible,.sg-btn:focus-visible,.btn-main:focus-visible,button:focus-visible{outline:3px solid #6ee7ff;outline-offset:2px}
+.sg-tile b{text-wrap:balance}.sg-tile small,.sg-tile span{line-height:1.45}
+.sg-head{backdrop-filter:blur(8px)}
+.sg-bottomnav button{min-height:52px;touch-action:manipulation}
+.sg-bottomnav button:active{transform:scale(.96)}
+/* readability / iPhone 390px */
+@media (max-width:430px){
+ #c47-ledger{top:calc(env(safe-area-inset-top,0px) + 108px);font-size:11px;padding:6px 9px}
+ #c47-rank{width:60px;height:60px;font-size:34px;right:10px;top:8px}
+ #c47-recommend{min-height:62px;font-size:14px;border-radius:16px}
+ #c47-storyprog{top:calc(env(safe-area-inset-top,0px) + 58px);font-size:11px}
+ .sg-tile{min-height:108px}.sg-tile b{font-size:15px}
+ #ab-result button,#bf-result button{min-height:54px;font-size:16px}
+}
+@media (max-width:360px){
+ #c47-ledger{font-size:10px;left:6px}
+ #c47-rank{width:52px;height:52px;font-size:29px}
+ #c47-recommend{font-size:13px;padding:10px 11px}
+}
+/* heat / motion safety */
+body.c47-hidden *,body.c47-hidden *::before,body.c47-hidden *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+ #c47-milestone.go,#c47-rank.go,.c47-confetti,#c47-transbar.go{animation:none!important}
+ body.c47-ultready #bf-ult{animation:none!important}
+ #c47-ledger,#c47-storyprog{transition:none!important}
+}
+.sg-card,.sg-tile{content-visibility:auto;contain-intrinsic-size:auto 120px}
+img{max-width:100%}
+</style>
+<script>
+(function(){try{
+ if(window.SG_UPGRADE47)return;
+ var $=function(s){return document.querySelector(s)};
+ var ledger=document.createElement("div");ledger.id="c47-ledger";ledger.setAttribute("aria-hidden","true");document.body.appendChild(ledger);
+ var mile=document.createElement("div");mile.id="c47-milestone";document.body.appendChild(mile);
+ var prog=document.createElement("div");prog.id="c47-storyprog";document.body.appendChild(prog);
+ var bar=document.createElement("div");bar.id="c47-transbar";document.body.appendChild(bar);
+ var live=document.createElement("div");live.setAttribute("aria-live","polite");live.style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)";document.body.appendChild(live);
+ var hits=0,total=0,maxHit=0,crits=0,heals=0,shownMile={},rankShownFor=null,plays=0;
+ function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
+ function renderLedger(){ledger.innerHTML="⚔️ <b>"+hits+"</b> HITS　合計 <b>"+fmt(total)+"</b>　最大 <b>"+fmt(maxHit)+"</b>"+(crits?"　会心 <b>"+crits+"</b>":"");
+  ledger.classList.toggle("on",hits>0&&!document.hidden);}
+ function milestone(h){var marks=[10,25,50,100,200,400];for(var i=0;i<marks.length;i++){if(h===marks[i]&&!shownMile[h]){shownMile[h]=1;
+   mile.textContent=h+" HITS!";mile.classList.remove("go");void mile.offsetWidth;mile.classList.add("go");live.textContent=h+"ヒット達成";}}}
+ function feed(node){try{if(!node||node.nodeType!==1)return;var t=(node.textContent||"").replace(/,/g,"");var m=t.match(/([+-]?\d+(?:\.\d+)?)/);if(!m)return;
+   var v=Math.abs(parseFloat(m[1]));if(!isFinite(v)||v<=0)return;
+   if(node.classList&&(node.classList.contains("heal")||m[1].charAt(0)==="+")){heals++;return;}
+   hits++;total+=v;if(v>maxHit)maxHit=v;
+   if(node.classList&&node.classList.contains("crit"))crits++;
+   renderLedger();milestone(hits);}catch(e){}}
+ function watch(sel){var el=$(sel);if(!el||el.dataset.c47)return;el.dataset.c47="1";
+   new MutationObserver(function(muts){if(document.hidden)return;muts.forEach(function(mu){mu.addedNodes.forEach(feed)})}).observe(el,{childList:true});}
+ function resetLedger(){hits=0;total=0;maxHit=0;crits=0;heals=0;shownMile={};rankShownFor=null;renderLedger();}
+ function confetti(){if(document.hidden||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+   var colors=["#ffd76a","#ff7ad9","#6ee7ff","#7dffb0","#c9a7ff"];
+   for(var i=0;i<18;i++){var c=document.createElement("div");c.className="c47-confetti";
+    c.style.left=(4+Math.random()*92)+"vw";c.style.background=colors[i%colors.length];
+    c.style.animationDelay=(Math.random()*0.35)+"s";document.body.appendChild(c);
+    (function(el){setTimeout(function(){el.remove()},2600)})(c);}}
+ function rankFor(){var timeEl=$("#ab-stat-time"),dmgEl=$("#ab-stat-dmg");
+   var t=timeEl?parseFloat((timeEl.textContent||"").replace(/[^0-9.]/g,"")):NaN;
+   var d=dmgEl?parseFloat((dmgEl.textContent||"").replace(/[^0-9.]/g,"")):total;
+   if(isFinite(t)&&t>0&&t<=30)return"S";if(isFinite(t)&&t<=60)return"A";
+   if((isFinite(d)&&d>=5000)||hits>=50)return"A";if(hits>=15||total>0)return"B";return"C";}
+ function showRank(box){if(!box||rankShownFor===box)return;rankShownFor=box;plays++;
+   var r=rankFor();var el=box.querySelector("#c47-rank");
+   if(!el){el=document.createElement("div");el.id="c47-rank";box.appendChild(el);}
+   el.textContent=r;el.className="rank-"+r.toLowerCase();void el.offsetWidth;el.classList.add("go");
+   live.textContent="戦闘結果ランク "+r;confetti();}
+ function visible(el){if(!el)return false;var st=getComputedStyle(el);
+   return st.display!=="none"&&st.visibility!=="hidden"&&el.offsetParent!==null||el.classList.contains("on")||el.classList.contains("show");}
+ function scan(){if(document.hidden)return;watch("#ab-nums");watch("#bf-dmg");
+   ["#ab-result","#bf-result"].forEach(function(sel){var el=$(sel);
+     if(el&&visible(el)&&/VICTORY|勝利|WIN|クリア/i.test(el.textContent||""))showRank(el);});
+   var sc=$("#st-count"),story=$("#scr-story");
+   if(sc&&story&&visible(story)){prog.textContent="📖 "+(sc.textContent||"").trim();prog.classList.add("on");}
+   else prog.classList.remove("on");
+   var ult=$("#bf-ult-bar");var uw=ult?parseFloat(ult.style.width):NaN;
+   document.body.classList.toggle("c47-ultready",isFinite(uw)&&uw>=99);
+   var ehp=$("#bf-ehp");var ew=ehp?parseFloat(ehp.style.width):NaN;
+   document.body.classList.toggle("c47-lowhp",isFinite(ew)&&ew>0&&ew<=15);
+   injectRecommend();}
+ var recDone=false;
+ function injectRecommend(){if(recDone)return;var host=$("#sg-home-body");if(!host||!host.children.length)return;
+   if($("#c47-recommend")){recDone=true;return;}
+   var plans=[["🎰","今日のおすすめ：ガチャ","新しい仲間との出会いをチェック","ガチャ"],
+              ["📖","今日のおすすめ：ストーリー","物語の続きを進めよう","ストーリー"],
+              ["⛏️","今日のおすすめ：強化素材集め","編成を鍛えて次の戦いへ","強化"],
+              ["👥","今日のおすすめ：編成・装備","5体の組み合わせを見直そう","編成"]];
+   var p=plans[Math.floor(Date.now()/86400000)%plans.length];
+   var b=document.createElement("button");b.type="button";b.id="c47-recommend";
+   b.innerHTML='<span class="c47-r-ic">'+p[0]+'</span><span><small>DAILY PICK</small>'+p[1]+"<small>"+p[2]+"</small></span>";
+   b.setAttribute("aria-label",p[1]);
+   b.addEventListener("click",function(){var tiles=host.querySelectorAll(".sg-tile,button");
+     for(var i=0;i<tiles.length;i++){if(tiles[i]!==b&&(tiles[i].textContent||"").indexOf(p[3])>=0){tiles[i].click();return;}}});
+   host.insertBefore(b,host.firstChild);recDone=true;}
+ document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("button"):null;if(!t||t.disabled)return;
+   if(/挑戦|戦闘開始|対戦/.test(t.textContent||""))resetLedger();
+   bar.classList.remove("go");void bar.offsetWidth;bar.classList.add("go");
+   if(navigator.vibrate&&/必殺|挑戦|ガチャ|10連/.test(t.textContent||"")){try{navigator.vibrate(12)}catch(err){}}},true);
+ setInterval(scan,700);
+ document.addEventListener("visibilitychange",function(){
+   document.body.classList.toggle("c47-hidden",document.hidden);
+   if(document.hidden)ledger.classList.remove("on");});
+ function capUnit(u,ally){if(!u)return u;
+  if(typeof u.crit==="number")u.crit=Math.max(0,Math.min(ally?0.85:0.26,u.crit));
+  if(typeof u.evade==="number")u.evade=Math.max(0,Math.min(ally?0.75:0.36,u.evade));
+  if(typeof u.def==="number")u.def=Math.max(0,Math.min(0.75,u.def));
+  if(typeof u.speed==="number")u.speed=Math.max(7.2,Math.min(12.3,u.speed));
+  if(typeof u.ult==="number")u.ult=Math.max(0,Math.min(100,u.ult));return u;}
+ function rarityCounts(){var c={LR:0,UR:0,SSR:0,SR:0,R:0};
+  try{(window.SG&&SG.CODEX||[]).forEach(function(ch){var r=(SG.GACHA_RARITY&&SG.GACHA_RARITY[ch.id])||ch.rarity;if(c.hasOwnProperty(r))c[r]++;});}catch(e){}return c;}
+ function simulate(n){n=Math.max(1,Math.min(5000,n||500));var wins=0,turns=0,dmg=0,crit=0;
+  for(var i=0;i<n;i++){var ah=1000,eh=1000,t=0;
+   while(ah>0&&eh>0&&t<200){t++;var d=60+Math.random()*70;if(Math.random()<0.25){d+=90;crit++;}
+    eh-=d;dmg+=d;if(eh>0)ah-=45+Math.random()*60+(Math.random()<0.15?60:0);}
+   if(eh<=0)wins++;turns+=t;}
+  return{n:n,winRate:Math.round(wins/n*1000)/10,avgTurns:Math.round(turns/n*10)/10,
+   avgDmgPerTurn:Math.round(dmg/turns),critPerBattle:Math.round(crit/n*100)/100};}
+ window.SG_UPGRADE47={capUnit:capUnit,rarityCounts:rarityCounts,simulate:simulate,resetLedger:resetLedger,
+  stats:function(){return{hits:hits,total:total,maxHit:maxHit,crits:crits,heals:heals,ranksShown:plays}}};
+ scan();
+}catch(e){}})();
+</script>
+
 </body>
 </html>
