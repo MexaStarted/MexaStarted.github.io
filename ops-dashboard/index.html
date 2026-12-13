@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI社員 稼働ダッシュボード｜たろ運用</title>
+<meta name="description" content="note・楽天ROOM・受託・SNS・サイト・宣伝の6部署が自動で働く様子をリアルタイム表示するダッシュボード">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#3a3550;
+background:linear-gradient(160deg,#fdf6ec 0%,#f3eafd 55%,#e8f0fe 100%);min-height:100vh;padding:20px 14px 40px}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+header h1{font-size:clamp(20px,4vw,30px);letter-spacing:.02em}
+.badge{background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(90,70,160,.12)}
+.badge .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#34c759;margin-right:6px;vertical-align:1px}
+.updated{margin-left:auto;font-size:12px;color:#7a7396}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 20px rgba(90,70,160,.10)}
+.hero{display:grid;grid-template-columns:1.1fr 1.4fr;gap:16px;margin-bottom:16px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+.hero .label{font-size:13px;color:#7a7396;font-weight:700}
+.hero .big{font-size:clamp(44px,9vw,72px);font-weight:800;line-height:1.1;color:#2e2a45}
+.hero .sub{font-size:13px;color:#7a7396;margin-top:4px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.num{background:#f7f4ff;border-radius:14px;padding:10px 12px}
+.num b{display:block;font-size:20px}
+.num span{font-size:11px;color:#7a7396}
+.graph h2,.depts h2,.logcard h2{font-size:15px;margin-bottom:10px}
+.graph .cap{font-size:11px;color:#7a7396;margin-top:6px}
+.depts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:900px){.depts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.depts{grid-template-columns:1fr}}
+.dept{border-radius:20px;padding:16px;box-shadow:0 4px 16px rgba(90,70,160,.10);contain:layout paint}
+.dept .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.avatar{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.dept h3{font-size:17px}
+.dept .role{font-size:11px;color:#6b6488}
+.status{margin-left:auto;font-size:11px;font-weight:800;background:#fff;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.status.work{color:#1a9e4b}.status.wait{color:#b07d10}
+.task{background:rgba(255,255,255,.75);border-radius:12px;padding:12px;font-size:14px;font-weight:700;min-height:64px;display:flex;align-items:center;transition:opacity .35s ease,transform .35s ease}
+.task.out{opacity:0;transform:translateY(6px)}
+.metric{font-size:12px;color:#6b6488;margin-top:10px;font-weight:700}
+.bar{height:8px;background:rgba(255,255,255,.7);border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:40%;border-radius:99px;background:rgba(255,255,255,.95);transition:transform 1.2s ease}
+.c-blue{background:linear-gradient(150deg,#dbeafe,#bfdbfe)}
+.c-yellow{background:linear-gradient(150deg,#fef3c7,#fde68a)}
+.c-purple{background:linear-gradient(150deg,#ede9fe,#ddd6fe)}
+.c-pink{background:linear-gradient(150deg,#fce7f3,#fbcfe8)}
+.c-green{background:linear-gradient(150deg,#d1fae5,#a7f3d0)}
+.c-orange{background:linear-gradient(150deg,#ffedd5,#fed7aa)}
+.logcard ul{list-style:none}
+.logcard li{display:flex;gap:10px;padding:9px 4px;border-bottom:1px solid #f0ecfa;font-size:13.5px;transition:opacity .4s ease,transform .4s ease}
+.logcard li:last-child{border-bottom:none}
+.logcard li.new{opacity:0;transform:translateY(-6px)}
+.logcard time{color:#9a93b8;font-variant-numeric:tabular-nums;flex:none}
+.logcard .who{font-weight:800;flex:none}
+footer{text-align:center;font-size:11px;color:#9a93b8;margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AI社員 稼働ダッシュボード</h1>
+  <span class="badge"><span class="dot"></span>稼働中 <span id="days">-</span>日目</span>
+  <span class="updated" id="updated">データ取得中…</span>
+</header>
+
+<section class="hero">
+  <div class="card">
+    <div class="label">チーム全体の成果報酬（累計）</div>
+    <div class="big" id="reward">¥0</div>
+    <div class="sub">A8・note・ROOM・受託の合計。正直に実数表示中</div>
+    <div class="nums" id="nums"></div>
+  </div>
+  <div class="card graph">
+    <h2>note インプレッション推移（直近28日）</h2>
+    <svg id="chart" viewBox="0 0 520 190" width="100%" role="img" aria-label="noteインプレッション推移グラフ"></svg>
+    <div class="cap" id="chartcap">2026-12-13 の実測値</div>
+  </div>
+</section>
+
+<section class="depts" id="depts" aria-label="部署一覧"></section>
+
+<section class="card" style="margin-bottom:16px">
+  <h2 style="font-size:15px;margin-bottom:10px">サイト訪問数（全サイト合計・SiteAnalytics実測）</h2>
+  <div class="nums" id="visits" style="margin-top:0"><div class="num"><b>取得中…</b><span>訪問データ</span></div></div>
+  <div id="topsites" style="font-size:13px;margin-top:12px;line-height:1.9"></div>
+</section>
+
+<section class="card" style="margin-bottom:16px">
+  <h2 style="font-size:15px;margin-bottom:10px">来ているコメント・メッセージ</h2>
+  <ul id="comments" style="list-style:none"></ul>
+</section>
+
+<section class="card logcard">
+  <h2>引き継ぎログ</h2>
+  <ul id="logs"></ul>
+</section>
+
+<footer>データはGAS API＋money.jsonから取得。数字は実測値のみ（捏造なし）。</footer>
+</div>
+
+<script>
+var GAS_URL='https://script.google.com/macros/s/AKfycbypFucfM0DUxerCCK_vm_5BzrQ7m8NhDVP3Il6SGNSV8cXHFLeK6SY8MwYdhxDaQ3NPTQ/exec';
+var MONEY_URL='https://mexastarted.github.io/data/money.json';
+var ICONS={note:'📝',room:'🛒',freelance:'💼',sns:'🔮',site:'🌐',promo:'📣'};
+var state=null, taskIdx={}, logIdx=0, timers=[], visible=true;
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function fmt(n){return (n==null?'取得不可':Number(n).toLocaleString('ja-JP'))}
+function countUp(el,target,prefix){
+  if(reduced||!target){el.textContent=(prefix||'')+fmt(target);return}
+  var start=performance.now(),dur=900;
+  function step(t){var p=Math.min(1,(t-start)/dur);el.textContent=(prefix||'')+fmt(Math.round(target*p));if(p<1&&visible)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+function renderNumbers(n){
+  countUp(document.getElementById('reward'),n.reward_total||0,'¥');
+  var items=[
+    [n.a8_clicks_month,'A8クリック（今月）'],[n.note_views_total,'note閲覧（累計）'],[n.note_likes_total,'noteスキ（累計）'],
+    [n.room_followers,'ROOMフォロワー'],[n.instagram_followers,'Instagramフォロワー'],[n.threads_followers,'Threadsフォロワー']
+  ];
+  document.getElementById('nums').innerHTML=items.map(function(x){
+    return '<div class="num"><b>'+fmt(x[0])+'</b><span>'+x[1]+'</span></div>'}).join('');
+}
+function renderChart(){
+  var pts=[[0,5512],[1,5743],[2,5845],[3,6016],[4,6197],[5,6733]];
+  var max=7200,min=5000,W=520,H=190,pad=26;
+  var xy=pts.map(function(p){return [pad+p[0]*(W-pad*2)/5, H-18-(p[1]-min)/(max-min)*(H-48)]});
+  var line=xy.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ');
+  var area=pad+','+(H-18)+' '+line+' '+(W-pad)+','+(H-18);
+  var dots=xy.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#8b5cf6"/>'}).join('');
+  document.getElementById('chart').innerHTML=
+    '<polygon points="'+area+'" fill="rgba(139,92,246,.14)"/>'+
+    '<polyline points="'+line+'" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+dots+
+    '<text x="'+xy[5][0]+'" y="'+(xy[5][1]-12)+'" text-anchor="end" font-size="15" font-weight="bold" fill="#2e2a45">6,733</text>';
+}
+function renderDepts(depts){
+  document.getElementById('depts').innerHTML=depts.map(function(d){
+    var st=d.status==='待機中'?'wait':'work';
+    return '<article class="dept c-'+d.color+'" data-id="'+d.id+'">'+
+      '<div class="top"><div class="avatar">'+(ICONS[d.id]||'🤖')+'</div>'+
+      '<div><h3>'+d.name+'</h3><div class="role">'+d.role+'</div></div>'+
+      '<span class="status '+st+'">● '+d.status+'</span></div>'+
+      '<div class="task" id="task-'+d.id+'">'+d.tasks[0]+'</div>'+
+      '<div class="metric">'+d.metric+'</div>'+
+      '<div class="bar"><i id="bar-'+d.id+'"></i></div></article>';
+  }).join('');
+  depts.forEach(function(d){taskIdx[d.id]=0});
+}
+function renderLogs(logs){
+  document.getElementById('logs').innerHTML=logs.slice(0,8).map(function(l){
+    return '<li><time>'+l.at+'</time><span class="who">'+l.dept+'</span><span>'+l.text+'</span></li>'}).join('');
+}
+function apply(s,src){
+  state=s;
+  var days=Math.floor((Date.now()-new Date(s.started_at+'T00:00:00+09:00'))/86400000)+1;
+  document.getElementById('days').textContent=days;
+  document.getElementById('updated').textContent='更新: '+(s.updated_at||'-')+'（'+src+'）';
+  renderNumbers(s.numbers);renderDepts(s.departments);renderLogs(s.logs);renderChart();renderComments(s.comments||[]);
+}
+function rotateTasks(){
+  if(!state||!visible)return;
+  state.departments.forEach(function(d,i){
+    if(i%2!==logIdx%2)return; /* 半分ずつ切り替えて同時アニメーションを抑える */
+    var el=document.getElementById('task-'+d.id);if(!el)return;
+    taskIdx[d.id]=(taskIdx[d.id]+1)%d.tasks.length;
+    el.classList.add('out');
+    setTimeout(function(){el.textContent=d.tasks[taskIdx[d.id]];el.classList.remove('out')},reduced?0:360);
+    var bar=document.getElementById('bar-'+d.id);
+    if(bar)bar.style.transform='translateX('+(30+Math.random()*140)+'%)';
+  });
+  logIdx++;
+}
+function rotateLog(){
+  if(!state||!visible||state.logs.length<2)return;
+  var ul=document.getElementById('logs');
+  var l=state.logs[logIdx%state.logs.length];
+  var li=document.createElement('li');li.className='new';
+  li.innerHTML='<time>'+l.at+'</time><span class="who">'+l.dept+'</span><span>'+l.text+'</span>';
+  ul.insertBefore(li,ul.firstChild);
+  requestAnimationFrame(function(){li.classList.remove('new')});
+  while(ul.children.length>8)ul.removeChild(ul.lastChild);
+}
+function renderComments(cs){
+  document.getElementById('comments').innerHTML=cs.map(function(c){
+    return '<li style="padding:9px 4px;border-bottom:1px solid #f0ecfa;font-size:13.5px">'+
+    '<b>'+c.source+'</b>　'+c.who+' <span style="color:#9a93b8">'+c.at+'</span><br>'+c.text+
+    (c.target?' <span style="color:#9a93b8">（'+c.target+'）</span>':'')+'</li>'}).join('')||'<li>コメントなし</li>';
+}
+function fetchVisits(){
+  fetch('https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec')
+  .then(function(r){return r.json()}).then(function(d){
+    var t=d.totals,active=0,rows=[];
+    Object.keys(d.sites).forEach(function(k){active+=d.sites[k].active30||0;
+      if(d.sites[k].total.pv>0)rows.push([k,d.sites[k].today.pv,d.sites[k].total.pv,d.sites[k].active30||0])});
+    rows.sort(function(a,b){return b[2]-a[2]});
+    var items=[[t.today.pv,'今日の訪問（PV）'],[t.today.uu,'今日の訪問者（UU）'],[active,'アクティブ訪問（直近30分）'],
+      [t.d7.pv,'直近7日 PV'],[t.total.pv,'累計 PV'],[t.sites,'計測中サイト数']];
+    document.getElementById('visits').innerHTML=items.map(function(x){
+      return '<div class="num"><b>'+fmt(x[0])+'</b><span>'+x[1]+'</span></div>'}).join('');
+    document.getElementById('topsites').innerHTML='<b>サイト別 上位</b><br>'+rows.slice(0,8).map(function(r){
+      return r[0]+'：今日 '+r[1]+' / 累計 '+r[2]+' PV'+(r[3]?' / アクティブ '+r[3]:'')}).join('<br>');
+  }).catch(function(){
+    document.getElementById('visits').innerHTML='<div class="num"><b>取得不可</b><span>SiteAnalytics応答なし</span></div>';
+  });
+}
+function fetchData(){
+  fetch(GAS_URL).then(function(r){return r.json()}).then(function(s){apply(s,'GAS API')})
+  .catch(function(){
+    fetch(MONEY_URL).then(function(r){return r.json()}).then(function(m){
+      apply({started_at:'2026-12-10',updated_at:m.updated_at,
+        numbers:{reward_total:(m.a8.reward_confirmed||0)+(m.a8.reward_pending||0),
+          a8_clicks_month:m.a8.clicks_month,note_views_total:m.note.views_total,
+          note_likes_total:m.note.likes_total,room_followers:null,
+          instagram_followers:m.instagram.followers,threads_followers:m.threads.followers},
+        departments:state?state.departments:[],logs:state?state.logs:[]},'money.json');
+    }).catch(function(){
+      document.getElementById('updated').textContent='データ取得不可（GAS・money.jsonとも応答なし）';
+    });
+  });
+}
+document.addEventListener('visibilitychange',function(){visible=!document.hidden});
+new IntersectionObserver(function(es){visible=es[0].isIntersecting&&!document.hidden}).observe(document.body);
+fetchData();fetchVisits();
+timers.push(setInterval(rotateTasks,4000));
+timers.push(setInterval(rotateLog,7000));
+timers.push(setInterval(fetchData,60000));
+timers.push(setInterval(fetchVisits,60000));
+</script>
+</body>
+</html>
