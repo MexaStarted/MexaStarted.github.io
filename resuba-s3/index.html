@@ -20949,5 +20949,65 @@ window.__MUGEN={open:openMugen,start:startRun,band:band,reward:reward,skipFor:sk
 })();
 </script>
 
+<!-- battle-bg-20261214: 戦闘背景（無限城／第1〜5話／フリーバトル） -->
+<style>
+#ab-field .ab-bgimg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 28%;opacity:0;transition:opacity .7s ease;pointer-events:none}
+#ab-field .ab-bgimg.on{opacity:1}
+#ab-field .ab-bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,16,.40) 0%,rgba(4,5,16,.30) 38%,rgba(4,5,16,.68) 78%,rgba(3,4,12,.88) 100%)}
+#ab-field.has-bgimg::before{opacity:.16}
+@media (prefers-reduced-motion:reduce){#ab-field .ab-bgimg{transition:none}}
+</style>
+<script>
+/* battle-bg-20261214
+   無限城・ストーリー各話・フリーバトルで戦闘背景を切り替える。
+   画像は bg/*.txt（WebP base64）を必要な時だけ遅延読み込みし、
+   キャッシュして再fetchしない。無限城の階移動でも点滅しない。 */
+(function(){try{
+var MAP={S3E1:"bg-ep1",S3E2:"bg-ep2",S3E3:"bg-ep3",S3E4:"bg-ep4",S3E5:"bg-ep5",MUGEN:"bg-mugen"};
+var cache={},cur="";
+function keyFor(ep){
+  if(!ep||!ep.id)return "";
+  if(MAP[ep.id])return MAP[ep.id];
+  if(/^FREE-/.test(ep.id))return "bg-free";
+  return "";
+}
+function apply(ep){
+  var field=document.getElementById("ab-field");if(!field)return;
+  var key=keyFor(ep);
+  var el=field.querySelector(".ab-bgimg");
+  if(!el){
+    el=document.createElement("div");el.className="ab-bgimg";
+    el.setAttribute("aria-hidden","true");
+    field.insertBefore(el,field.firstChild);
+  }
+  if(!key){cur="";el.classList.remove("on");field.classList.remove("has-bgimg");return;}
+  if(cur===key&&el.classList.contains("on"))return;
+  cur=key;
+  var show=function(url){
+    if(cur!==key)return;
+    el.style.backgroundImage="url("+url+")";
+    field.classList.add("has-bgimg");
+    requestAnimationFrame(function(){el.classList.add("on");});
+  };
+  if(cache[key]){show(cache[key]);return;}
+  if(typeof fetch!=="function")return;
+  fetch("bg/"+key+".txt").then(function(r){
+    if(!r.ok)throw new Error("bg fetch "+r.status);
+    return r.text();
+  }).then(function(t){
+    var url="data:image/webp;base64,"+t.replace(/\s+/g,"");
+    cache[key]=url;show(url);
+  }).catch(function(){/* 背景が取れなくても戦闘は通常表示 */});
+}
+if(typeof initAutoBattle==="function"&&!initAutoBattle.__bgWrapped){
+  var orig=initAutoBattle;
+  var wrapped=function(ep,demo){orig(ep,demo);try{apply(ep);}catch(e){}};
+  wrapped.__bgWrapped=true;
+  initAutoBattle=wrapped;window.initAutoBattle=wrapped;
+}
+window.__BATTLE_BG={apply:apply,keyFor:keyFor};
+}catch(e){if(window.console)console.warn("battle-bg",e);}})();
+</script>
+
 </body>
 </html>
