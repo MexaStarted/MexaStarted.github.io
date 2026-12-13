@@ -20600,7 +20600,7 @@ run();
   });
 }catch(e){}})();
 </script>
-<!-- mugen-castle-20261214: 無限城（1〜10000階・全オート放置・圧勝スキップ） -->
+<!-- mugen-castle-20261214: 無限城（1〜1000階・全オート放置・圧勝スキップ） -->
 <style>
 #scr-mugen .mg-floor{font-size:64px;font-weight:900;line-height:1.05;text-align:center;letter-spacing:.02em}
 #scr-mugen .mg-sub{text-align:center;opacity:.85;margin:4px 0 14px}
@@ -20617,12 +20617,12 @@ run();
 "use strict";
 /* ============================================================
    無限城 mugen-castle-20261214
-   1階から10000階。全オート放置。敵戦力は1階ごとに+5%（複利）。
-   9000階からLR出現。圧勝時は階をスキップ。負けたらその階で停止。
+   1階から1000階。全オート放置。敵戦力は1階ごとに+5%（複利）。
+   800階からLR出現。圧勝時は階をスキップ。負けたらその階で停止。
    ============================================================ */
 (function(){
 try{
-var MAXF=10000;
+var MAXF=1000;
 var state={active:false,floor:1,enemyTotalHp:0,lastSkip:0,pendingNext:0,sessionReward:{mats:0,coins:0,gems:0,exp:0},timer:0};
 function save(){return (window.SG&&SG.save)||null;}
 function mg(){
@@ -20641,11 +20641,12 @@ function fmt(n){n=Math.abs(Number(n)||0);
   return Math.floor(n).toLocaleString("ja-JP");}
 function codex(){return (window.SG&&SG.CODEX)||[];}
 function rarityOf(c){return (window.SG&&SG.GACHA_RARITY&&SG.GACHA_RARITY[c.id])||c.rarity||"R";}
-/* 階ごとの敵レアリティ帯：1階はN〜R級の弱い雑魚→SR→SSR→UR→9000〜LR */
+/* 階ごとの敵レアリティ帯：1階はN〜R級の弱い雑魚→SR→SSR→UR→800〜LR（1000階MAX） */
 function band(f){
-  if(f>=9000)return{boss:"LR",minion:"UR",label:"LRボス＋UR4体"};
-  if(f>=3000)return{boss:"UR",minion:"SSR",label:"URボス＋SSR4体"};
-  if(f>=500)return{boss:"SSR",minion:"SR",label:"SSRボス＋SR4体"};
+  if(f>=1000)return{boss:"LR",minion:"UR",label:"最終階 LRボス＋UR4体"};
+  if(f>=800)return{boss:"LR",minion:"UR",label:"LRボス＋UR4体"};
+  if(f>=550)return{boss:"UR",minion:"SSR",label:"URボス＋SSR4体"};
+  if(f>=300)return{boss:"SSR",minion:"SR",label:"SSRボス＋SR4体"};
   if(f>=100)return{boss:"SR",minion:"R",label:"SRボス＋R4体"};
   return{boss:"R",minion:"N",label:"Rボス＋N4体"};
 }
@@ -20715,7 +20716,7 @@ function ensureScreen(){
   var sec=document.createElement("section");
   sec.id="scr-mugen";sec.className="screen sg-screen";
   sec.innerHTML='<div class="sg-head"><button class="sg-back" id="mg-back" aria-label="メインへ戻る">←</button>'
-    +'<div><div class="sg-title">🏯 無限城</div><div class="sg-sub">全オート放置で10000階を目指す</div></div>'
+    +'<div><div class="sg-title">🏯 無限城</div><div class="sg-sub">全オート放置で1000階を目指す</div></div>'
     +'<div class="sg-wallet" data-wallet></div></div>'
     +'<div class="sg-scroll" id="sg-mugen-body"></div>';
   var free=document.getElementById("scr-free");
@@ -20737,7 +20738,7 @@ function renderMugen(){
   body.innerHTML=
     '<div class="sg-card"><div class="mg-sub">最高到達</div>'
     +'<div class="mg-floor">'+fmt(m.best||0)+'<small style="font-size:24px"> 階</small></div>'
-    +'<div class="mg-sub">'+(m.cleared?"🏆 10000階制覇済み":"全10000階 ／ 9000階からLR出現")+'</div>'
+    +'<div class="mg-sub">'+(m.cleared?"🏆 1000階制覇済み":"全1000階 ／ 800階からLR出現")+'</div>'
     +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+fmt(nextF)+'階</b>（'+b.label+'）<br>'
     +'敵戦力は1階ごとに+5%。圧勝すると階をスキップします。<br>'
     +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
@@ -20770,7 +20771,7 @@ function startFloor(f){
   state.floor=f;
   var enemies=rollEnemies(f),b=band(f);
   var party=(save()&&save().party)||[];
-  AB_CONFIGS["MUGEN"]={stage:"🏯 無限城 "+fmt(f)+"階 / 10000",mode:"win",scale:.5,
+  AB_CONFIGS["MUGEN"]={stage:"🏯 無限城 "+fmt(f)+"階 / 1000",mode:"win",scale:.5,
     allies:party.map(function(id){var c=codex().find(function(x){return x.id===id;});return c?abIdFor(c):"dev";}),
     enemies:enemies.map(abIdFor),
     enemyNames:enemies.map(function(c){return c.name;}),
@@ -20866,7 +20867,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
       if(sub)sub.innerHTML=fmt(f)+"階突破！"
         +(skip>1?" 圧勝のため <b>"+fmt(clearedTo)+"階までスキップ</b>！":"")
         +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
-        +(clearedTo>=MAXF?"<br><b>🏆 無限城10000階、制覇！</b>":"");
+        +(clearedTo>=MAXF?"<br><b>🏆 無限城1000階、制覇！</b>":"");
       if(btn){btn.textContent=clearedTo>=MAXF?"無限城へ戻る":"次の階へ ▶";
         btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
           if(clearedTo>=MAXF){state.active=false;removeStopButton();openMugen();}
@@ -20902,8 +20903,8 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
 }
 /* ホーム／メインに導線タイルを追加（再描画のたびに補う） */
 function addTiles(){
-  [["sg-home-body","無限城","1〜10000階。全オート放置で登る。"],
-   ["sg-main-body","無限城","全10000階。圧勝でスキップ、9000階からLR。"]].forEach(function(cfg){
+  [["sg-home-body","無限城","1〜1000階。全オート放置で登る。"],
+   ["sg-main-body","無限城","全1000階。圧勝でスキップ、800階からLR。"]].forEach(function(cfg){
     var body=document.getElementById(cfg[0]);if(!body)return;
     var grid=body.querySelector(".sg-grid");if(!grid)return;
     if(grid.querySelector("[data-mugen-tile]"))return;
