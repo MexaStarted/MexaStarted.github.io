@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同棲初期費用まるごと計算｜家賃から総額と分担が分かる</title>
+<meta name="description" content="家賃と敷金・礼金の条件を入れるだけで、同棲の初期費用（契約・引越し・家具家電・日用品）の総額、2人の分担額、貯める期間の目安を無料で計算できます。">
+<meta property="og:title" content="同棲初期費用まるごと計算｜家賃から総額と分担が分かる">
+<meta property="og:description" content="家賃と敷金・礼金の条件を入れるだけで、同棲の初期費用（契約・引越し・家具家電・日用品）の総額、2人の分担額、貯める期間の目安を無料で計算できます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/dosei-shoki-hiyou/">
+<link rel="canonical" href="https://mexastarted.github.io/dosei-shoki-hiyou/">
+<style>:root{--accent:#0f766e;--soft:#e6f4f1;--bg:#f4faf8;--ink:#17332f;--muted:#5f7a75;--line:#d7ebe6;--card:#fff;--input:#fff;--track:#dcefe9;--hero:linear-gradient(135deg,#134e4a,#0f766e 55%,#14b8a6);--heroink:#fff;--em:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:var(--heroink);box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0.35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;text-decoration:none;border:0;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.cta:active{transform:scale(.97)}.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--input);color:var(--ink);font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bento.wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button{padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;background:var(--input);color:var(--ink);font-size:.9rem;cursor:pointer}
+.chips button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+.q{margin:18px 0}.q p{font-weight:bold;margin:0 0 8px}.q.no{color:var(--accent)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{padding:12px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--input);font-size:.93rem;cursor:pointer;text-align:left;color:var(--ink)}
+.opts button.sel{border-color:var(--accent);background:var(--soft);font-weight:bold}
+button.main{display:block;width:100%;max-width:400px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+button.sub2{display:block;width:100%;max-width:400px;margin:10px auto;background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3}
+.bar{height:13px;background:var(--track);border-radius:999px;overflow:hidden;margin:4px 0 11px}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width.6s}
+.row{display:flex;justify-content:space-between;font-size:.93rem;gap:8px}.num{font-variant-numeric:tabular-nums}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}
+.circ li{margin:8px 0}.circ a{color:var(--accent);font-weight:bold;text-decoration:none}
+.circ.desc{display:block;font-size:.8rem;color:var(--muted)}
+.adbox{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:16px 18px;margin:14px 0;text-align:center}
+.adbox.pr{display:inline-block;background:var(--track);color:var(--muted);font-size:.66rem;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.adbox a{color:var(--accent);font-weight:bold;font-size:1.02rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem}
+.sticky.sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.sw{border-radius:14px;height:74px;display:flex;align-items:flex-end;padding:7px;font-size:.68rem;font-weight:bold;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.wheelwrap{text-align:center}.wheel{width:230px;height:230px;margin:14px auto;border-radius:50%;border:10px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:conic-gradient(#ffd93d 0 45deg,#ff8fab 45deg 90deg,#6bcbef 90deg 135deg,#95d5b2 135deg 180deg,#ffd93d 180deg 225deg,#ff8fab 225deg 270deg,#6bcbef 270deg 315deg,#95d5b2 315deg 360deg);transition:transform 2.4s cubic-bezier(.15,.9,.25,1)}
+.wheel span{background:#fff;border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center}
+table{width:100%;border-collapse:collapse;font-size:.93rem}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--accent)}td.t{white-space:nowrap;font-weight:bold;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.grid,.bento,.opts{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">COHABITATION COST</span><h1>同棲の初期費用、<em>全部でいくら</em>か先に分かります</h1><p class="sub">家賃を入れるだけで契約・引越し・家具家電・日用品の合計と、2人の分担額を計算。貯金計画までその場で立てられます。</p>
+<a class="cta" href="#tool">無料で計算する</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>4項目</b><span>内訳表示</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>分担</b><span>2人分を計算</span></div></div>
+
+<section class="card" id="tool"><h2>家賃を入れるだけ、初期費用の全体像<span class="tag">約1分</span></h2>
+<p class="note">入力→出力：家賃と条件から、契約・引越し・家具家電・日用品の合計と1人分を出します。金額は目安で、物件・時期で変わります。</p>
+<div class="chips" id="presets"><button type="button" data-p="light">持ち寄り多め</button><button type="button" data-p="std" class="sel">標準</button><button type="button" data-p="new">全部新調</button></div>
+<div class="grid">
+<div><label>家賃（円/月）<input type="number" id="rent" value="90000" min="0" step="1000"></label><p class="hint" style="text-align:left">物件ページの家賃＋管理費の合計が目安</p></div>
+<div><label>敷金（家賃の何か月分）<select id="shiki"><option value="0">0か月</option><option value="0.5">0.5か月</option><option value="1" selected>1か月</option><option value="2">2か月</option></select></label></div>
+<div><label>礼金（家賃の何か月分）<select id="rei"><option value="0">0か月</option><option value="0.5">0.5か月</option><option value="1" selected>1か月</option><option value="2">2か月</option></select></label></div>
+<div><label>仲介手数料<select id="broker"><option value="0">0円</option><option value="0.55">家賃0.5か月＋税</option><option value="1.1" selected>家賃1か月＋税</option></select></label></div>
+<div><label>保証会社・保険など（円）<input type="number" id="guarantee" value="60000" min="0" step="1000"></label></div>
+<div><label>引越し費用 2人分（円）<input type="number" id="moving" value="120000" min="0" step="1000"></label><p class="hint" style="text-align:left">繁忙期（3〜4月）は高くなりがち</p></div>
+<div><label>家具・家電（円）<input type="number" id="furniture" value="350000" min="0" step="10000"></label></div>
+<div><label>日用品・雑貨（円）<input type="number" id="daily" value="40000" min="0" step="1000"></label></div>
+<div><label>分担：あなたの負担割合（%）<input type="number" id="share" value="50" min="0" max="100"></label></div>
+<div><label>2人で月いくら貯める？（円）<input type="number" id="save" value="60000" min="0" step="1000"></label></div>
+</div>
+<button class="main" id="mainBtn">初期費用を計算する</button><p class="hint">押すとすぐ結果が出ます／登録不要</p></section>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>抑えるポイント3つ</h2><ul class="tips">
+<li><b>敷金・礼金なし物件を比べる</b>家賃が少し高くても、初期費用では安くなることがあります。上のセレクトを0にして差を見てください。</li>
+<li><b>家具家電は「今月必須」だけ先に</b>冷蔵庫・洗濯機・寝具を優先し、棚や装飾は暮らしてから足すと失敗が減ります。</li>
+<li><b>見積書の任意オプションを確認</b>消毒・サポート等の任意項目は、内容を確認して不要なら相談できる場合があります。</li></ul>
+<p class="note">※前家賃1か月分を含めて計算しています。日割り家賃・鍵交換・火災保険の細目は物件ごとに違うため、契約前の見積書で最終確認してください。</p></section>
+<script>
+var PRE={light:{furniture:120000,daily:25000,moving:80000},std:{furniture:350000,daily:40000,moving:120000},new:{furniture:600000,daily:60000,moving:160000}};
+document.getElementById('presets').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');var p=PRE[b.dataset.p];for(var k in p)document.getElementById(k).value=p[k];});
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
+function v(id){return Math.max(0,+document.getElementById(id).value||0);}
+document.getElementById('mainBtn').addEventListener('click',function(){
+var rent=v('rent');var contract=rent*(+document.getElementById('shiki').value+ +document.getElementById('rei').value+1+ +document.getElementById('broker').value)+v('guarantee');
+var rows=[['賃貸契約（敷金・礼金・前家賃・仲介・保証等）',contract],['引越し（2人分）',v('moving')],['家具・家電',v('furniture')],['日用品・雑貨',v('daily')]];
+var total=rows.reduce(function(s,r){return s+r[1]},0);var share=Math.min(100,v('share'));
+var mine=total*share/100,partner=total-mine;var save=v('save');var months=save>0?Math.ceil(total/save):0;
+var bars=rows.map(function(r){var pct=total?Math.round(r[1]/total*100):0;return '<div class="row"><span>'+r[0]+'</span><b class="num">'+yen(r[1])+'（'+pct+'%）</b></div><div class="bar"><i style="width:'+pct+'%"></i></div>';}).join('');
+document.getElementById('result').innerHTML='<h2>同棲の初期費用は</h2><p class="big">'+yen(total)+'</p><p>家賃の約<b>'+(rent?(total/rent).toFixed(1):'-')+'か月分</b>が目安です。</p>'+bars
++'<div class="grid"><div class="note"><b>あなた（'+share+'%）</b><br><span class="big" style="font-size:1.35rem">'+yen(mine)+'</span></div><div class="note"><b>パートナー（'+(100-share)+'%）</b><br><span class="big" style="font-size:1.35rem">'+yen(partner)+'</span></div></div>'
++(months?'<p class="note">2人で月'+yen(save)+'貯めると、約<b>'+months+'か月</b>で届きます。</p>':'')
++'<button class="sub2" id="copyBtn">結果をコピーして2人で共有</button>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});
+document.getElementById('copyBtn').addEventListener('click',function(){var t='同棲初期費用の目安：合計'+yen(total)+'（あなた'+yen(mine)+'／パートナー'+yen(partner)+'） https://mexastarted.github.io/dosei-shoki-hiyou/';if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent='コピーしました';});
+});
+</script>
+
+
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../couple-kakeibo-sim/">カップル家計簿・生活費分担シミュレーター</a><span class="desc">同棲後の生活費の分け方を計算</span></li><li><a href="../hikkoshi-hiyou/">引越し費用の目安計算</a><span class="desc">距離と荷物量から引越し代を試算</span></li><li><a href="../date-budget-planner/">デート予算プランナー</a><span class="desc">割り勘・奢り別に1回の予算を計算</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../couple-kakeibo-sim/">カップル家計簿・生活費分担シミュレーター</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../couple-kakeibo-sim/">カップル家計簿・生活費分担シミュレーター</a><span class="desc">同棲後の生活費の分け方を計算</span></li><li><a href="../hikkoshi-hiyou/">引越し費用の目安計算</a><span class="desc">距離と荷物量から引越し代を試算</span></li><li><a href="../date-budget-planner/">デート予算プランナー</a><span class="desc">割り勘・奢り別に1回の予算を計算</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["couple-kakeibo-sim", "カップル家計簿・生活費分担シミュレーター"], ["hikkoshi-hiyou", "引越し費用の目安計算"], ["date-budget-planner", "デート予算プランナー"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜結果は楽しむための目安です</footer>
+</div>
+<div class="sticky"><span class="sum">家賃入力・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で計算する</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='dosei-shoki-hiyou';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>
