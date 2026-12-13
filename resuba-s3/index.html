@@ -21347,5 +21347,170 @@ window.__seasonRemake={data:DATA,byId:byId,buildEp:buildEp,start:startRemake,
 }catch(e){if(window.console)console.warn("season-remake",e);}})();
 </script>
 
+<!-- resuba-stats-beacon: 統計計測（ダッシュボード用） -->
+<script>
+/* resuba-stats-beacon 2026-12-14
+   戦闘終了時にサマリーを GAS ResubaStats へ送る。個人を特定する情報は送らない
+   （匿名IDのみ）。送信失敗は握りつぶし、ゲーム動作に影響しない。 */
+(function(){try{
+var URL_="https://script.google.com/macros/s/AKfycbz4dCDM5yLAYSSGuX0jO3QjGcPPBMYN1N1PdhulF8LbnV9tCrfLfLMdY2UsNBrJVzSP8w/exec";
+var pid="";
+try{pid=localStorage.getItem("resubaStatsPid")||"";
+  if(!pid){pid="p"+Math.random().toString(36).slice(2)+Date.now().toString(36);
+    localStorage.setItem("resubaStatsPid",pid);}}catch(e){}
+function send(obj){
+  try{
+    obj.pid=pid;
+    var body=JSON.stringify(obj);
+    if(navigator.sendBeacon){
+      navigator.sendBeacon(URL_,new Blob([body],{type:"text/plain"}));
+    }else if(window.fetch){
+      fetch(URL_,{method:"POST",body:body,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});
+    }
+  }catch(e){}
+}
+send({type:"session"});
+/* 無限城の最高到達をセーブから同期（過去分も反映） */
+try{
+  var sv=window.SG&&SG.save;
+  if(sv&&sv.mugen&&sv.mugen.best>0)send({type:"mugen_best",best:sv.mugen.best});
+}catch(e){}
+
+var cur=null; /* 現在の戦闘の集計 */
+function rarityOf(name){
+  try{
+    var c=(window.SG&&SG.CODEX||[]).find(function(x){return x.name===name;});
+    return c?c.rarity:"";
+  }catch(e){return "";}
+}
+function unitRec(u){
+  if(!cur)return null;
+  var k=u.side+":"+u.name;
+  if(!cur.units[k])cur.units[k]={name:u.name,side:u.side,ult:0,skill:0,heal:0,max_hit:0};
+  return cur.units[k];
+}
+/* 最高ダメージ・回復量の記録（軽量ラッパー） */
+if(typeof abDamage==="function"&&!abDamage.__statsWrapped){
+  var origDmg=abDamage;
+  var wrappedDmg=function(src,dst,mult,opts){
+    var d=origDmg(src,dst,mult,opts);
+    try{
+      if(cur&&d>0&&src&&src.side==="ally"){
+        if(d>cur.max_hit)cur.max_hit=d;
+        var r=unitRec(src);if(r&&d>r.max_hit)r.max_hit=d;
+      }
+    }catch(e){}
+    return d;
+  };
+  wrappedDmg.__statsWrapped=true;
+  abDamage=wrappedDmg;window.abDamage=wrappedDmg;
+}
+if(typeof abHeal==="function"&&!abHeal.__statsWrapped){
+  var origHeal=abHeal;
+  var wrappedHeal=function(src,dst,mult,cap){
+    var before=dst?dst.hp:0;
+    var r=origHeal(src,dst,mult,cap);
+    try{
+      if(cur&&src&&src.side==="ally"&&dst){
+        var amt=Math.max(0,(dst.hp||0)-before);
+        var rec=unitRec(src);if(rec)rec.heal+=amt;
+      }
+    }catch(e){}
+    return r;
+  };
+  wrappedHeal.__statsWrapped=true;
+  abHeal=wrappedHeal;window.abHeal=wrappedHeal;
+}
+if(typeof abUlt==="function"&&!abUlt.__statsWrapped){
+  var origUlt=abUlt;
+  var wrappedUlt=function(u,f){
+    try{if(cur&&u&&u.side==="ally"){var r=unitRec(u);if(r)r.ult++;}}catch(e){}
+    return origUlt(u,f);
+  };
+  wrappedUlt.__statsWrapped=true;
+  abUlt=wrappedUlt;window.abUlt=wrappedUlt;
+}
+if(typeof abSkill==="function"&&!abSkill.__statsWrapped){
+  var origSkill=abSkill;
+  var wrappedSkill=function(u,f){
+    try{if(cur&&u&&u.side==="ally"){var r=unitRec(u);if(r)r.skill++;}}catch(e){}
+    return origSkill(u,f);
+  };
+  wrappedSkill.__statsWrapped=true;
+  abSkill=wrappedSkill;window.abSkill=wrappedSkill;
+}
+/* 戦闘開始で集計リセット */
+if(typeof initAutoBattle==="function"&&!initAutoBattle.__statsWrapped){
+  var origInit=initAutoBattle;
+  var wrappedInit=function(ep,demo){
+    cur={mode:(ep&&ep.id)||"unknown",max_hit:0,units:{}};
+    return origInit(ep,demo);
+  };
+  wrappedInit.__statsWrapped=true;
+  initAutoBattle=wrappedInit;window.initAutoBattle=wrappedInit;
+}
+/* 戦闘終了でサマリー送信（無限城ラッパーの外側で先に捕捉） */
+if(typeof abFinish==="function"&&!abFinish.__statsWrapped){
+  var origFinish=abFinish;
+  var wrappedFinish=function(result){
+    try{
+      if(cur&&typeof AB!=="undefined"&&AB.units){
+        var allies=AB.units.filter(function(u){return u.side==="ally";}).map(function(u){
+          var r=(cur.units["ally:"+u.name])||{};
+          return {name:u.name,rarity:rarityOf(u.name),dealt:Math.round(u.dealt||0),
+            ult:r.ult||0,skill:r.skill||0,heal:Math.round(r.heal||0),
+            max_hit:Math.round(r.max_hit||0),alive:!!u.alive};
+        });
+        var floor=0;
+        if(cur.mode==="MUGEN"){
+          var m=String((AB.cfg&&AB.cfg.stage)||"").match(/([0-9,]+)階/);
+          if(m)floor=parseInt(m[1].replace(/,/g,""),10)||0;
+        }
+        send({type:"battle",battle:{
+          mode:cur.mode,result:result,elapsed:Math.round(AB.elapsed||0),
+          dmg:Math.round(AB.dmgDealt||0),max_hit:Math.round(cur.max_hit||0),
+          floor:floor,allies:allies
+        }});
+      }
+    }catch(e){}
+    cur=null;
+    return origFinish(result);
+  };
+  wrappedFinish.__statsWrapped=true;
+  abFinish=wrappedFinish;window.abFinish=wrappedFinish;
+}
+/* ガチャ回数・レアリティ内訳の記録 */
+try{
+  var pullRarities={};
+  if(window.SG&&typeof SG.applyPull==="function"&&!SG.applyPull.__statsWrapped){
+    var origPull=SG.applyPull;
+    var wrappedPull=function(){
+      var r=origPull.apply(this,arguments);
+      try{if(r&&r.rarity)pullRarities[r.rarity]=(pullRarities[r.rarity]||0)+1;}catch(e){}
+      return r;
+    };
+    wrappedPull.__statsWrapped=true;
+    SG.applyPull=wrappedPull;
+  }
+  if(window.SG&&typeof SG.doGacha==="function"&&!SG.doGacha.__statsWrapped){
+    var origGacha=SG.doGacha;
+    var wrappedGacha=function(){
+      pullRarities={};
+      var before=(SG.save&&SG.save.gachaCount)||0;
+      var r=origGacha.apply(this,arguments);
+      try{
+        var after=(SG.save&&SG.save.gachaCount)||0;
+        if(after>before)send({type:"gacha",pulls:after-before,by_rarity:pullRarities});
+      }catch(e){}
+      return r;
+    };
+    wrappedGacha.__statsWrapped=true;
+    SG.doGacha=wrappedGacha;
+  }
+}catch(e){}
+window.__resubaStats={send:send};
+}catch(e){if(window.console)console.warn("resuba-stats-beacon",e);}})();
+</script>
+
 </body>
 </html>
