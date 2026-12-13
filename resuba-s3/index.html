@@ -21285,7 +21285,7 @@ window.renderStorySelect=renderStorySelect;
     if(busy)return;
     if(body.querySelector("[data-sr-root]"))return;
     if(!body.querySelector("[data-ep]"))return;
-    busy=true;
+    busy=true;currentSeason=0;
     try{renderStorySelect();}catch(e){}
     busy=false;
   });
