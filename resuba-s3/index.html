@@ -19847,5 +19847,121 @@ battle();
 }catch(e){}})();
 </script>
 
+
+<!-- formation-detail-20261214: 編成カードタップで詳細（技名・効果）、入れ替えは詳細内ボタン -->
+<style id="formation-detail-style">
+#fd-modal{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(3,3,10,.78);padding:16px}
+#fd-modal.on{display:grid}
+#fd-card{width:min(420px,96vw);max-height:88vh;overflow-y:auto;border-radius:22px;padding:18px;background:linear-gradient(180deg,#1c2044,#0d1024);border:1px solid rgba(255,217,77,.6);color:#fff;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+#fd-card .fd-art{width:100%;height:240px;object-fit:cover;object-position:center 18%;border-radius:16px;background:radial-gradient(ellipse at 50% 35%,#3a4066,#14172a 75%);filter:brightness(1.15)}
+#fd-card .fd-emo{font-size:84px;text-align:center;line-height:1.2}
+#fd-card h3{margin:10px 0 2px;font-size:22px;text-align:center}
+#fd-card .fd-meta{text-align:center;color:#c9d2e4;font-size:13px;line-height:1.7}
+#fd-card .fd-skill{margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+#fd-card .fd-skill b{color:#ffe97a}
+#fd-card .fd-skill .pow{float:right;color:#9be7ff;font-size:12px;font-weight:900}
+#fd-card .fd-skill p{margin:6px 0 0;font-size:13px;line-height:1.7;color:#e8ecff}
+#fd-card .fd-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#fd-card .fd-actions button{min-height:52px;border-radius:14px;border:1px solid #343a5e;background:#232848;color:#fff;font-weight:900;font-size:15px}
+#fd-card .fd-actions button.primary{background:linear-gradient(180deg,#ffe97a,#e8b90f);color:#1a1402;border-color:#ffe97a}
+.cdx-d-emo img.fd-codex-art{width:min(260px,72vw);height:300px;object-fit:cover;object-position:center 16%;border-radius:18px;filter:brightness(1.15)}
+</style>
+<script id="formation-detail-js">
+(function(){try{
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function charOf(id){var list=(window.SG&&SG.CODEX)||[];for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null;}
+function artOf(el){var img=el&&el.querySelector("img.tier-art,img.lr9-art,img.neko-art");return img?img.src:null;}
+var modal=document.createElement("div");modal.id="fd-modal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");
+modal.innerHTML='<div id="fd-card"></div>';document.body.appendChild(modal);
+modal.addEventListener("click",function(e){if(e.target===modal)modal.classList.remove("on");});
+function openDetail(id,art,slotIdx){
+ var c=charOf(id);if(!c)return;
+ var rarity=(window.SG&&SG.GACHA_RARITY&&SG.GACHA_RARITY[id])||c.rarity;
+ var skills=(c.skills||[]).map(function(sk,i,arr){
+  var label=(i===arr.length-1&&arr.length>1)?"必殺技":"技"+(i+1);
+  return '<div class="fd-skill"><b>'+label+'「'+esc(sk.n)+'」</b><span class="pow">'+esc(sk.pow||"")+'</span><p>'+esc(sk.d||"")+'</p></div>';
+ }).join("");
+ var inParty=window.SG&&SG.save&&SG.save.party.indexOf(id)>=0;
+ var card=document.getElementById("fd-card");
+ card.innerHTML=(art?'<img class="fd-art" src="'+art+'" alt="">':'<div class="fd-emo">'+esc(c.emoji)+'</div>')
+  +'<h3>'+esc(c.name)+'</h3>'
+  +'<div class="fd-meta">'+esc(c.form||"")+'<br><b>'+esc(rarity)+'</b> ／ BP '+Number(c.bp||0).toLocaleString("ja-JP")
+  +(inParty?' ／ 編成中':'')+'</div>'
+  +skills
+  +(c.passive?'<div class="fd-skill"><b>パッシブ</b><p>'+esc(c.passive)+'</p></div>':"")
+  +'<div class="fd-actions"><button type="button" id="fd-close">閉じる</button>'
+  +(slotIdx!=null
+    ?'<button type="button" class="primary" id="fd-select">この枠を選択</button>'
+    :'<button type="button" class="primary" id="fd-swap">選択中の枠に編成</button>')
+  +'</div>';
+ modal.classList.add("on");
+ document.getElementById("fd-close").addEventListener("click",function(){modal.classList.remove("on");});
+ var sel=document.getElementById("fd-select");
+ if(sel)sel.addEventListener("click",function(){
+   try{formationSlot=slotIdx;equipChar=id;}catch(e){}
+   modal.classList.remove("on");
+   if(window.SG&&SG.renderFormation)SG.renderFormation();
+ });
+ var sw=document.getElementById("fd-swap");
+ if(sw)sw.addEventListener("click",function(){
+   try{
+     var party=SG.save.party,cur=party.indexOf(id);
+     if(cur===formationSlot){equipChar=id;}
+     else if(cur>=0){var tmp=party[formationSlot];party[formationSlot]=id;party[cur]=tmp;equipChar=id;}
+     else{party[formationSlot]=id;equipChar=id;}
+     if(typeof saveGame==="function")saveGame();
+     if(typeof toast==="function")toast(c.name+" を"+(formationSlot+1)+"枠目に編成");
+   }catch(e){}
+   modal.classList.remove("on");
+   if(window.SG&&SG.renderFormation)SG.renderFormation();
+ });
+}
+document.addEventListener("click",function(e){
+ var slot=e.target.closest("#sg-formation-body [data-slot]");
+ var card=e.target.closest("#sg-formation-body [data-card]");
+ if(!slot&&!card)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ if(slot){
+   var idx=Number(slot.dataset.slot);
+   var id=window.SG&&SG.save?SG.save.party[idx]:null;
+   if(id)openDetail(id,artOf(slot),idx);
+ }else{
+   openDetail(card.dataset.card,artOf(card),null);
+ }
+},true);
+/* 図鑑詳細：画像表示＋技ラベル（技効果は既存表示を維持） */
+function codexDetailFix(){
+ var wrap=document.getElementById("cdx-detail-wrap");if(!wrap)return;
+ var emo=wrap.querySelector(".cdx-d-emo");
+ if(emo&&!emo.querySelector("img")){
+   var nameEl=wrap.querySelector(".cdx-d-name");
+   var name=nameEl?nameEl.textContent.trim():"";
+   var cards=document.querySelectorAll(".cdx-card");
+   for(var i=0;i<cards.length;i++){
+     var nm=cards[i].querySelector(".foot .nm");
+     if(nm&&nm.textContent.indexOf(name)>=0){
+       var art=artOf(cards[i]);
+       if(art){emo.innerHTML='<img class="fd-codex-art" src="'+art+'" alt="">';}
+       break;
+     }
+   }
+ }
+ var skills=wrap.querySelectorAll(".cdx-skill .sn");
+ skills.forEach(function(sn,i){
+   if(sn.dataset.fdLabel)return;sn.dataset.fdLabel="1";
+   sn.textContent=((i===skills.length-1&&skills.length>1)?"必殺技「":"技"+(i+1)+"「")+sn.textContent+"」";
+ });
+}
+var pending=false;
+new MutationObserver(function(){
+ if(pending)return;pending=true;
+ requestAnimationFrame(function(){pending=false;try{codexDetailFix();
+   var hint=document.querySelector(".sg-longpress-hint");
+   if(hint)hint.textContent="カードをタップすると詳細（技名・技効果）が見られます。入れ替えは詳細内のボタンから。";
+ }catch(e){}});
+}).observe(document.body,{childList:true,subtree:true});
+}catch(e){}})();
+</script>
+
 </body>
 </html>
