@@ -3739,7 +3739,7 @@ skills:[
 {n:"無影連斬 ― 五十の絶",i:"🌑",pow:"威力 ×0.3×50",cls:"",d:"攻撃力が最も高い敵の背後にワープし、攻撃力30%のダメージを50回与える。その後、敵から最も遠い味方の背後へワープする。"},
 {n:"自己崩壊 ― 神格解放",i:"💥",pow:"自己強化",cls:"util",d:"残りHPの50%を消費し、戦闘中の攻撃力が50%上昇する。さらに必殺ゲージが99%上昇する。"},
 {n:"無の境地",i:"🕳️",pow:"必殺 ×20.0",cls:"",d:"必殺技。敵全体に攻撃力2000%のダメージを与え、与えたダメージの50%を自身の攻撃力に付与する。その後、味方全員をHP0にし、そのHP総量を自身のHPに加算する。"}],
-passive:"状態異常を受ける確率と持続時間が大きく軽減される。",
+passive:"敵から受けるダメージを常に50%軽減し、自身が敵にダメージを与えた時、その30%を回復する。状態異常も大きく軽減される。",
 quote:"「全ては、無に還る」",
 reason:"LR（最高ランク）― 悪の側面。BPはTHE開発者と同値の9,999,999。"},
 { id:"pien", name:"ピエンターズ", form:"評議会／世界の終わり", emoji:"🌀", rarity:"LR", role:"threat", affil:"評議会", bp:9999998,
@@ -6242,7 +6242,7 @@ const PASSIVES={
 "multiverse-choritsusha":["世界の調律","cleanse",5],
 "dev-shin":["星5の宇宙","critChain",38],
 "archive":["全記録の保管","statusResist",62],
-"god":["無の理","statusResist",70]
+"god":["無の理 ― 虚無の加護","godVoid",50]
 };
 const P_DESC={
 statusResist:v=>"状態異常を受ける確率と持続時間が"+v+"%軽減される。",
@@ -6275,7 +6275,8 @@ openingDef:v=>"戦闘開始時、自身の防御力+"+v+"%（12秒）。",
 openingDodge:v=>"戦闘開始時、自身の回避率+"+v+"%（12秒）。",
 shieldStart:v=>"戦闘開始時、自身に最大HP"+v+"%のシールドを付与する。",
 firstGuard:()=>"戦闘中1回だけ、致死ダメージをHP1で耐える（ちくわの犠牲は対象外）。",
-partyAtk:v=>"戦闘開始時、味方全員の攻撃力+"+v+"%（12秒）。"
+partyAtk:v=>"戦闘開始時、味方全員の攻撃力+"+v+"%（12秒）。",
+godVoid:v=>"敵から受けるダメージを常に"+v+"%軽減し、自身が敵にダメージを与えた時、その30%を回復する。状態異常を受ける確率と持続時間も70%軽減される。"
 };
 function passiveOf(id){const p=PASSIVES[id];if(!p)return null;return{name:p[0],type:p[1],value:p[2],desc:P_DESC[p[1]](p[2])};}
 
@@ -6490,8 +6491,8 @@ const enemyScale=src.side==="enemy"?.55:1;
 if(enemyScale<1){dur*=enemyScale;chance*=.75;}
 const sp=src.sgProfile&&src.sgProfile.passive,dp=dst.sgProfile&&dst.sgProfile.passive;
 if(fx.k==="status"&&sp&&sp.type==="debuffBoost"){chance*=1+sp.value/100;dur*=1+sp.value/100;}
-if((fx.k==="status"||fx.neg)&&dp&&dp.type==="statusResist"){
-chance*=1-dp.value/100;dur*=1-dp.value/100;
+if((fx.k==="status"||fx.neg)&&dp&&(dp.type==="statusResist"||dp.type==="godVoid")){
+const resist=dp.type==="godVoid"?70:dp.value;chance*=1-resist/100;dur*=1-resist/100;
 }
 if(dst.boss&&(fx.k==="status"||fx.neg)){chance*=.55;dur*=.55;}
 if(Math.random()>chance)return false;
@@ -6602,6 +6603,7 @@ const save={atk:src.atk,crit:src.crit,def:dst.def,dodge:dst.dodge};
 let m=mult;
 const sp=src.sgProfile.passive,dp=dst.sgProfile.passive;
 if(sp.type==="execute"&&dst.hp<dst.maxhp*.35)m*=1+sp.value/100*(src.side==="enemy"?.55:1);
+if(dp.type==="godVoid"&&src.side!==dst.side)m*=1-dp.value/100; /* god-passive-20261214: GOD被ダメージ常時50%軽減 */
 src.atk*=statMul(src,"atk");
 src.crit=Math.max(0,Math.min(.95,src.crit+(statMul(src,"crit")-1)*.55));
 dst.def=Math.max(0,Math.min(.82,dst.def+(statMul(dst,"def")-1)*.55));
@@ -6616,6 +6618,10 @@ const critShown=dst.el&&false; /* 会心判定は元処理内。追撃は確率�
 if(sp.type==="lifesteal"&&src.alive){
 const amt=dealt*sp.value/100*(src.side==="enemy"?.5:1);src.hp=Math.min(src.maxhp,src.hp+amt);
 abNum(src,"🩸 +"+abFmt(amt),"heal");
+}
+if(sp.type==="godVoid"&&src.alive&&src.side!==dst.side){ /* god-passive-20261214: GOD与ダメージ30%回復 */
+const amt=dealt*.3;src.hp=Math.min(src.maxhp,src.hp+amt);
+abNum(src,"🕳️ +"+abFmt(amt),"heal");
 }
 fxOf(src,"lifesteal").forEach(f=>{
 if(src.alive){const amt=dealt*f.value;src.hp=Math.min(src.maxhp,src.hp+amt);abNum(src,"🩸 +"+abFmt(amt),"heal");}
