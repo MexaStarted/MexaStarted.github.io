@@ -960,6 +960,78 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
 </style>
 </head>
 <body>
+<!-- enhance-crash-fix-20261214: 実機タブクラッシュ対策（最優先で読み込む） -->
+<script>
+/* 原因: document.body全体を監視するMutationObserverが56個、全体走査の
+   setIntervalが多数あり、画面描画のたびに全モジュールが一斉に走って
+   スマホのレンダラが落ちていた（Chrome「このページを開けません」）。
+   対策: body全体監視のコールバックは予算制で少しずつ実行し、
+   全体走査系タイマーは間隔を伸ばす。対象を絞った監視と
+   属性監視（ガチャ演出検知）はそのまま即時実行する。 */
+(function(){
+  if(window.__perfGovernor)return;window.__perfGovernor=true;
+  var NativeMO=window.MutationObserver;
+  if(NativeMO){
+    var queue=[],queued=new Map(),draining=false;
+    function drain(){
+      if(document.hidden){setTimeout(drain,500);return;}
+      var n=0;
+      while(queue.length&&n<6){
+        var job=queue.shift();queued.delete(job.inst);n++;
+        try{job.cb.call(job.inst,job.records,job.inst);}catch(e){}
+      }
+      if(queue.length)setTimeout(drain,200);else draining=false;
+    }
+    function schedule(inst,cb,records){
+      var job=queued.get(inst);
+      if(job){job.records=job.records.concat(records);}
+      else{job={inst:inst,cb:cb,records:records.slice()};queued.set(inst,job);queue.push(job);}
+      if(!draining){draining=true;setTimeout(drain,0);}
+    }
+    function GovernedMO(cb){
+      var self=this;
+      this._governed=false;
+      this._native=new NativeMO(function(records,obs){
+        if(self._governed)schedule(self,cb,records);
+        else cb.call(self,records,self);
+      });
+    }
+    GovernedMO.prototype.observe=function(target,options){
+      options=options||{};
+      var wholePage=(target===document.body||target===document.documentElement)&&options.subtree;
+      /* 属性監視はガチャ結果検知など即時性が要るので対象外 */
+      this._governed=!!(wholePage&&!options.attributes);
+      return this._native.observe(target,options);
+    };
+    GovernedMO.prototype.disconnect=function(){return this._native.disconnect();};
+    GovernedMO.prototype.takeRecords=function(){return this._native.takeRecords();};
+    window.MutationObserver=GovernedMO;
+  }
+  var nativeSetInterval=window.setInterval;
+  var slowNames={cleanup:1,scan:1,scanBattle:1,gachaPoll:1,watch:1,addTiles:1,ultScan:1,buildCard:1};
+  window.setInterval=function(fn,delay){
+    var args=[].slice.call(arguments);
+    if(typeof fn==="function"&&typeof delay==="number"&&delay>=250&&delay<1000){
+      if(slowNames[fn.name]||!fn.name)args[1]=2500;
+    }
+    return nativeSetInterval.apply(window,args);
+  };
+})();
+</script>
+<style id="enhance-crash-fix-style">
+/* 下部ナビに強化を常時表示（6項目） */
+.sg-bottomnav{grid-template-columns:repeat(6,1fr)!important}
+.sg-bottomnav button{font-size:9.5px}
+/* 強化一覧: 行ごとの無限アニメーションを止め、静的な格付け表示にする */
+#scr-enhance .sg-item.rar-LR,#scr-enhance .sg-item.rar-UR,
+#scr-enhance .sg-item.rar-SSR,#scr-enhance .sg-item.rar-SR{animation:none!important}
+#scr-enhance .sg-item.rar::before,#scr-enhance .sg-item.rar::after{animation:none!important;filter:none!important}
+#scr-enhance *,#scr-formation *{will-change:auto!important}
+#scr-enhance .sg-card,#scr-enhance .sg-item{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media (prefers-reduced-motion:reduce){
+  #scr-enhance .sg-item,#scr-formation .sg-mini{animation:none!important}
+}
+</style>
 <div id="game">
   <header id="topbar">
     <span class="kari">Season 3</span>
@@ -5376,7 +5448,7 @@ function closeModal(){$s("#sg-modal").classList.remove("on");}
 $s("#sg-modal").addEventListener("click",e=>{if(e.target.id==="sg-modal")closeModal();});
 function walletHTML(){return '<span class="sg-coin">💎 <b>'+fmt(S.gems)+'</b></span><span class="sg-coin">🪙 <b>∞</b></span><span class="sg-coin">🔩 <b>∞</b></span>';}
 function renderWallets(){$$s("[data-wallet]").forEach(el=>el.innerHTML=walletHTML());}
-const NAV=[["home","🏠","ホーム","scr-home"],["story","📖","ストーリー","scr-sgstory"],["quest","⛏️","素材集め","scr-quest"],["gacha","🎰","ガチャ","scr-gacha"],["formation","👥","編成","scr-formation"]];
+const NAV=[["home","🏠","ホーム","scr-home"],["story","📖","ストーリー","scr-sgstory"],["formation","👥","編成","scr-formation"],["enhance","🔨","強化","scr-enhance"],["gacha","🎰","ガチャ","scr-gacha"],["quest","⛏️","素材集め","scr-quest"]];
 function renderNavs(){
   $$s("[data-nav]").forEach(nav=>{
     const cur=nav.dataset.nav;
@@ -5427,6 +5499,7 @@ function renderHome(){
    +'<button class="sg-tile" data-home-go="scr-gacha"><span class="ic">🎰</span><b>ガチャ</b><small>UR 0.1% ／ LR 0.02%。キャラ・武器・防具。</small><span class="sg-badge">NEW</span></button>'
    +'<button class="sg-tile" data-home-go="scr-quest"><span class="ic">⛏️</span><b>強化素材集め</b><small>EASY〜EXTRA HARDで素材ドロップ。</small></button>'
    +'<button class="sg-tile" data-home-go="scr-formation"><span class="ic">👥</span><b>編成・装備</b><small>5体を選んで武器・防具を装備。</small></button>'
+   +'<button class="sg-tile" data-home-go="scr-enhance"><span class="ic">🔨</span><b>強化</b><small>レベル上げ・覚醒。一括MAX対応。</small></button>'
    +'</div>'
    +'<div class="sg-card" style="margin-top:12px"><b>お知らせ</b><p class="sg-note">最新アップデート（12/12）：全56キャラに固有パッシブ実装！スキル・必殺技にもバフ／デバフ／回復／状態異常／シールド／吸血／反射／蘇生などの追加効果が付きました。編成カードの長押し・強化・図鑑で詳細が見られます。戦力は4.1Bのような略称表示になりました。この表示が見えていれば最新版です。畑は未開放（近日公開）。データはこの端末に自動保存されます。</p></div>';
   $s("#sg-home-main").addEventListener("click",()=>goScreen("scr-main"));
@@ -5436,9 +5509,9 @@ function renderMain(){
   const tiles=[
    ["scr-codex","📖","図鑑","キャラ図鑑（カード帳）。所持状況も表示。",""],
    ["scr-sgstory","🎬","ストーリー","第1話〜第5話を選んで開始。",""],
+   ["scr-enhance","🔨","強化","レベル上げ・覚醒。一括MAX対応。",""],
    ["scr-quest","⛏️","強化素材集め","EASY〜EXTRA HARD。全オート戦闘。",""],
    ["scr-farm","🌱","畑","未開放・近日公開。","locked"],
-   ["scr-enhance","🔨","強化","キャラ・装備をLv10000まで。",""],
    ["scr-formation","👥","編成","5体選択＋武器・防具の装備。",""],
    ["scr-gacha","🎰","ガチャ","キャラ・武器・防具。LRは武器とキャラのみ。",""],
    ["scr-free","🥊","フリー対戦","過去作の敵がズラっと。倒せば仲間になる。",""],
@@ -5595,7 +5668,7 @@ function renderGacha(){
 
 /* ---------- 強化 ---------- */
 /* 一覧は60件ずつ描画する。全1557体を一度に描くとスマホで固まる/発熱するため */
-let enhanceTab="char", enhanceSel=null, enhanceShown=60, enhanceQuery="";
+let enhanceTab="char", enhanceSel=null, enhanceShown=30, enhanceQuery="";
 function enhanceCost(rarity,lv){const base={N:8000,R:12000,SR:20000,SSR:35000,UR:60000,LR:120000}[rarity]||12000;return Math.ceil(base*Math.pow(1+lv/25,1.5));}
 function enhanceCoinCost(rarity,lv){return enhanceCost(rarity,lv)*2;}
 function doEnhance(kind,id,times){
@@ -5726,7 +5799,7 @@ function renderEnhance(){
        +'<span class="sg-grow"><b class="r-'+rarity+'">'+rarity+'</b> <b>'+esc(name)+'</b> <span class="sg-tag">Lv'+fmt(lv)+'</span><small>'+esc(sub)+'</small></span></button>';
     }).join("")
    +(ids.length>enhanceShown?'<button class="sg-btn" id="sg-enh-more" style="width:100%;margin-top:10px">もっと見る（残り'+fmt(ids.length-enhanceShown)+'件）</button>':"");
-  $$s("[data-etab]").forEach(b=>b.addEventListener("click",()=>{enhanceTab=b.dataset.etab;enhanceSel=null;enhanceShown=60;enhanceQuery="";renderEnhance();}));
+  $$s("[data-etab]").forEach(b=>b.addEventListener("click",()=>{enhanceTab=b.dataset.etab;enhanceSel=null;enhanceShown=30;enhanceQuery="";renderEnhance();}));
   $$s("[data-enh-sel]").forEach(b=>b.addEventListener("click",()=>{enhanceSel=b.dataset.enhSel;renderEnhance();window.scrollTo(0,0);}));
   $$s("[data-bulkmax]").forEach(b=>b.addEventListener("click",()=>{
     const [mode,scope]=b.dataset.bulkmax.split(":");
@@ -5739,12 +5812,15 @@ function renderEnhance(){
   bind("#sg-enh-max",()=>doEnhance(enhanceTab,enhanceSel,10000));
   bind("#sg-awaken",()=>doAwaken(enhanceSel,1));
   bind("#sg-awaken-max",()=>doAwaken(enhanceSel,AWAKE_MAX));
-  bind("#sg-enh-more",()=>{enhanceShown+=60;renderEnhance();});
+  bind("#sg-enh-more",()=>{enhanceShown+=30;renderEnhance();});
   const search=$s("#sg-enh-search");
   if(search)search.addEventListener("input",()=>{
-    enhanceQuery=search.value;enhanceShown=60;renderEnhance();
-    const again=$s("#sg-enh-search");
-    if(again){again.focus();try{again.setSelectionRange(again.value.length,again.value.length);}catch(e){}}
+    clearTimeout(search._deb);
+    search._deb=setTimeout(()=>{
+      enhanceQuery=search.value;enhanceShown=30;renderEnhance();
+      const again=$s("#sg-enh-search");
+      if(again){again.focus();try{again.setSelectionRange(again.value.length,again.value.length);}catch(e){}}
+    },250);
   });
   renderWallets();
 }
@@ -7815,7 +7891,7 @@ function ensureHub(){if($("#scr-upg"))return;
  const game=$("#game");game.appendChild(sec);
  $("#upg-back").onclick=()=>SG.goScreen("scr-main");
  const nav=sec.querySelector("[data-nav]");
- nav.innerHTML=[["scr-home","🏠","ホーム"],["scr-sgstory","📖","ストーリー"],["scr-quest","⛏️","素材集め"],["scr-gacha","🎰","ガチャ"],["scr-formation","👥","編成"]]
+ nav.innerHTML=[["scr-home","🏠","ホーム"],["scr-sgstory","📖","ストーリー"],["scr-formation","👥","編成"],["scr-enhance","🔨","強化"],["scr-gacha","🎰","ガチャ"],["scr-quest","⛏️","素材集め"]]
   .map(n=>'<button data-upg-nav="'+n[0]+'"><span>'+n[1]+'</span>'+n[2]+'</button>').join("");
  nav.querySelectorAll("[data-upg-nav]").forEach(b=>b.onclick=()=>SG.goScreen(b.dataset.upgNav));
 }
@@ -19432,7 +19508,7 @@ details.dbg-fold .c50-card,details.dbg-fold .c51-card,details.dbg-fold .c52-card
 (function(){
   function activeScreen(){var a=document.querySelector('.screen.active');return a?a.id:'';}
   function summaryText(el){
-    var t=(el.innerText||'').replace(/\s+/g,' ').trim();
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
     var m=t.match(/(戦闘記録＆今日のミッション|BGM ＆ LRフルボイス|ログインスタンプ|今日の作戦を決めよう|5 vs 5、殴り合いの手応えを|SSR\+ METER|DAILY & SETTINGS|BATTLE RECORD|SOUND|TACTICS DECK|BATTLE FEEL)/);
     if(m)return m[1];
     return t.slice(0,24)||'その他の情報';
