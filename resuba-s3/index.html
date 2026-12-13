@@ -4787,7 +4787,7 @@ function abTarget(u){
     return da-db;
   })[0];
 }
-function abStep(dt){
+function abStep(dt){ /* balance-fix-20261214 */
   const f=AB_FORMATIONS[AB.formation];
   AB.units.forEach(u=>{
     if(!u.alive)return;
@@ -4807,7 +4807,7 @@ function abStep(dt){
       if(u.cd<=0){abAttack(u,t,f);u.cd=rnd(.82,1.28)/(u.kind==="melee"?1.12:.92);}
     }
     if(u.skillCd<=0&&AB.elapsed>1.2){abSkill(u,f);u.skillCd=rnd(5.4,8.6);}
-    if(u.ultGauge>=100&&AB.elapsed>3){abUlt(u,f);}
+    if(u.ultGauge>=100&&AB.elapsed>3&&AB.elapsed>=(u.ultCdUntil||0)){u.ultCdUntil=AB.elapsed+14;abUlt(u,f);}
     abPlace(u);
   });
   abUpdateBars();
@@ -4878,8 +4878,8 @@ function abDamage(src,dst,mult,opts){
   if(AB.cfg.mode==="seal"&&dst.boss)dmg=Math.min(dmg,Math.max(0,dst.hp-dst.maxhp*.04));
   dst.hp-=dmg;src.dealt+=dmg;
   if(src.side==="ally")AB.dmgDealt+=dmg;
-  if(!opts.noGauge){dst.ultGauge=Math.min(100,dst.ultGauge+7);
-  src.ultGauge=Math.min(100,src.ultGauge+5);}
+  if(!opts.noGauge){dst.ultGauge=Math.min(100,dst.ultGauge+3);
+  src.ultGauge=Math.min(100,src.ultGauge+2);}
   if(!opts.quiet){abNum(dst,(crit?"CRITICAL ":"")+abFmt(dmg),crit?"crit":(opts.skill?"skill":(dst.side==="ally"?"allyhurt":"normal")));
   if(dst.el){dst.el.classList.add("hitflash");setTimeout(()=>dst.el&&dst.el.classList.remove("hitflash"),130);}
   try{sfx.hit(crit);}catch(e){}}
@@ -4887,9 +4887,10 @@ function abDamage(src,dst,mult,opts){
   abUpdateBars();
   return dmg;
 }
-function abHeal(src,dst,mult){
+function abHeal(src,dst,mult,capFrac){
   if(!dst.alive)return;
-  const amt=src.atk*mult*rnd(.9,1.15);
+  /* balance-fix-20261214: 回復キャップ（必殺40%／技15%） */
+  const amt=Math.min(src.atk*mult*rnd(.9,1.15),dst.maxhp*(capFrac||.15));
   dst.hp=Math.min(dst.maxhp,dst.hp+amt);
   abNum(dst,"+"+abFmt(amt),"heal");
   if(AB.cfg.mode==="eden"&&src.side==="ally")AB.edenGauge=Math.min(100,AB.edenGauge+mult*.62);
@@ -4904,7 +4905,7 @@ function abAttack(u,t,f){
       {transform:(u.side==="enemy"?"scaleX(-1) ":"")+"translateX(0)"}
     ],{duration:300,easing:"ease-out"});
   }
-  if(t.side===u.side){abHeal(u,t,1.95);abLog(u.name+"「"+u.skill+"」で回復");return;}
+  if(t.side===u.side){abHeal(u,t,1.95,.15);abLog(u.name+"「"+u.skill+"」で回復");return;}
   if(u.range>20)abProj(u,t,u.kind==="healer"?"✦":"◆",u.color);
   abDamage(u,t,u.kind==="tank"?.82:1);
 }
@@ -4921,7 +4922,10 @@ function abTierMul(u,ult){
   if(!u||u.sgCharId==="god"||u.id==="x-god"||u.id==="god")return 1;
   let cid=u.sgCodexId||u.sgCharId||AB_TIER_ID[u.id]||(u.id&&u.id.indexOf("x-")===0?u.id.slice(2):null);
   if(ult&&cid==="frog-true")return 1; /* 真！カエル必殺は別作業の憑依仕様のため強化対象外 */
-  const t=cid&&AB_TIER_BOOST[cid];if(!t)return 1;
+  let t=cid&&AB_TIER_BOOST[cid];
+  if(!t&&cid){const cd=(typeof CODEX!=="undefined")?CODEX.find(c=>c.id===cid):null;
+    if(cd&&cd.rarity==="SSR")t="SSR";} /* balance-fix-20261214: SSR全員へ拡張 */
+  if(!t)return 1;
   const f=ult?(t==="LR"?9:t==="UR"?6:3.5):(t==="LR"?6:t==="UR"?4:2.5);
   return u.side==="enemy"?1+(f-1)*.35:f;
 }
@@ -5006,10 +5010,10 @@ function abSkill(u,f){
   const mates=abAlive(u.side);
   abLog(u.name+"「"+u.skill+"」発動！");
   if(u.kind==="healer"){
-    mates.forEach(m=>abHeal(u,m,1.65*abTierMul(u,false)));
+    mates.forEach(m=>abHeal(u,m,1.65*abTierMul(u,false),.15));
     abFx("defense","skill|"+u.id+"|"+AB.elapsed.toFixed(0));
   }else if(u.kind==="tank"){
-    mates.forEach(m=>{m.shield=Math.min(m.maxhp*1.5,m.shield+m.maxhp*.16*abTierMul(u,false));abNum(m,"バリア","immune");});
+    mates.forEach(m=>{m.shield=Math.min(m.maxhp*.5,m.shield+m.maxhp*.16*abTierMul(u,false));abNum(m,"バリア","immune");});
     foes.slice(0,3).forEach(t=>abDamage(u,t,.92*abTierMul(u,false),{skill:true}));
     abFx("defense","skill|"+u.id+"|"+AB.elapsed.toFixed(0));
   }else if(u.kind==="ranged"){
@@ -5026,7 +5030,7 @@ function abSkill(u,f){
   abUpdateBars();
 }
 function abUlt(u,f){
-  u.ultGauge=0;
+  u.ultGauge=0;u.ultCdUntil=(AB.elapsed||0)+14; /* balance-fix-20261214: 必殺クールダウン14秒 */
   const cut=document.getElementById("ab-cutin");
   cut.className=u.boss?"on boss":"on";
   document.getElementById("ab-cutin-face").textContent=u.emoji;
@@ -5043,7 +5047,7 @@ function abUlt(u,f){
     const mates=abAlive(u.side);
     if(abIsGod(u)){abGodUltDamage(u);}
     else if(u.id==="kaeru"||u.sgCharId==="frog-true"||u.id==="x-frog-true"){if(window.__frogPossess)window.__frogPossess(u);} /* frog-possess-20261214 */
-    else if(u.kind==="healer"){mates.forEach(m=>abHeal(u,m,3.9*abTierMul(u,true)));}
+    else if(u.kind==="healer"){mates.forEach(m=>abHeal(u,m,3.9*abTierMul(u,true),.40));}
     else foes.forEach(t=>abDamage(u,t,(u.boss?2.5:3.15)*abTierMul(u,true),{skill:true,critBonus:.18,noDodge:u.boss}));
     if(AB.cfg.mode==="eden"&&u.side==="ally")AB.edenGauge=Math.min(100,AB.edenGauge+10);
     abUpdateBars();abCheckEnd();
@@ -5163,7 +5167,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fmt=n=>Math.floor(n).toLocaleString("ja-JP");
 const fmtPower=n=>{n=Math.abs(Number(n)||0);const u=[[1e15,"Qa"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]];for(const [v,x] of u){if(n>=v){const y=n/v;return (y>=100?String(Math.round(y)):y.toFixed(1).replace(/\.0$/,""))+x;}}return String(Math.round(n));};
 const RARITIES=["R","SR","SSR","UR","LR"];
-const RARITY_MUL={N:.7,R:1,SR:1.8,SSR:3.4,UR:7,LR:18};
+const RARITY_MUL={N:.7,R:1,SR:1.8,SSR:3.2,UR:6,LR:12}; /* balance-fix-20261214: 格上戦の崖を緩める */
 const GACHA_RATES={R:79.88,SR:17,SSR:3,UR:0.1,LR:0.02}; /* 合計100% */
 const ARMOR_RATES={R:79.90,SR:17,SSR:3,UR:0.1}; /* 防具にLRなし */
 const SLOTS=[{id:"weapon",name:"武器",icon:"⚔️"},{id:"head",name:"頭",icon:"⛑️"},{id:"body",name:"胴",icon:"🥋"},{id:"arms",name:"腕",icon:"🧤"},{id:"legs",name:"脚",icon:"🥾"},{id:"accessory",name:"アクセサリー",icon:"💎"}];
@@ -5752,7 +5756,10 @@ function renderFormation(){
       +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(inParty?' <span class="fa-inparty">編成中</span>':"")+'</div></button>';
    }).join("");
   $s("#sg-formation-body").innerHTML=
-   '<div class="fa-power">合計戦力 <b>'+fmtPower(partyPower())+'</b></div>'
+   '<div class="fa-power"><span class="fa-bulk-btns">'
+   +'<button class="sg-btn primary fa-bulk" id="sg-bulk-equip">⚔️ 一括装備（最適）</button>'
+   +'<button class="sg-btn fa-bulk" id="sg-bulk-unequip">🧹 一括外し</button></span>'
+   +'<span>合計戦力 <b>'+fmtPower(partyPower())+'</b></span></div>'
    +'<div class="fa-party">'+slots+'</div>'
    +'<div class="sg-list fa-owned">'+cards+'</div>';
   $$s("#sg-formation-body [data-slot]").forEach(b=>b.addEventListener("click",()=>{formationSlot=Number(b.dataset.slot);equipChar=S.party[formationSlot];renderFormation();}));
@@ -5765,6 +5772,9 @@ function renderFormation(){
     toast(charName(id)+" を"+(formationSlot+1)+"枠目に編成");
     renderFormation();
   }));
+  /* bulk-equip-restore-20261214: 一括装備・一括外し復活 */
+  $s("#sg-bulk-equip").addEventListener("click",bulkEquipOptimal);
+  $s("#sg-bulk-unequip").addEventListener("click",confirmBulkUnequip);
   renderWallets();
 }
 function openEquipPicker(charId,slotId){
@@ -5896,12 +5906,12 @@ function lrOpening(){
       if(ab.type==="opening"||ab.type==="openingHeal"){
         enemies.forEach(t=>abDamage(u,t,ab.mult,{skill:true,noDodge:true}));
         abLog(u.name+" LR武器開幕！ 敵全員に"+Math.round(ab.mult*100)+"%ダメージ！");
-        if(ab.type==="openingHeal")allies.forEach(m=>abHeal(u,m,4));
+        if(ab.type==="openingHeal")allies.forEach(m=>abHeal(u,m,4,.40));
       }else if(ab.type==="ultFull"){u.ultGauge=100;abLog(u.name+" 必殺ゲージMAXで開幕！");}
       else if(ab.type==="atkBuff"){allies.forEach(m=>m.atk*=1.6);abLog("味方全員の攻撃力+60%！");}
       else if(ab.type==="critBuff"){u.crit=Math.min(.95,u.crit+.45);abLog(u.name+" 会心率大幅UP！");}
       else if(ab.type==="defBreak"){enemies.forEach(t=>t.def=Math.max(0,t.def-.35));abLog("敵全員の防御ダウン！");}
-      else if(ab.type==="shield"){allies.forEach(m=>m.shield=Math.max(m.shield,m.maxhp*.6));abLog("味方全員にバリア！");}
+      else if(ab.type==="shield"){allies.forEach(m=>m.shield=Math.min(m.maxhp*.5,Math.max(m.shield,m.maxhp*.5)));abLog("味方全員にバリア！");}
       else if(ab.type==="revive"){allies.forEach(m=>m.sgRevive=true);abLog("味方全員に復活の加護！");}
       else if(ab.type==="allBuff"){u.atk*=1.8;u.def=Math.min(.75,u.def+.2);u.crit=Math.min(.95,u.crit+.3);u.dodge=Math.min(.7,u.dodge+.25);abLog(u.name+" 全能力大幅UP！");}
     });
@@ -6242,13 +6252,13 @@ const PASSIVES={
 "pien":["終わりの圧","enemyAtkDown",75],
 "frog-true":["最後の砦","partyShieldRegen",30],
 "dev-gx":["永遠の成長","growth",12],
-"cat-eden":["玉座の癒し","regenParty",25],
+"cat-eden":["玉座の癒し","regenParty",6],
 "tamura-eternity":["核の遺伝子","execute",180],
 "michael":["天界の守護","partyDef",80],
 "watcher":["弱点看破","enemyDefDown",60],
 "ufo-king":["心の通訳","partyCrit",45],
-"salmon":["不沈の握り","partyShieldStart",90],
-"infinity":["可能性は尽きない","gauge",180],
+"salmon":["不沈の握り","partyShieldStart",50],
+"infinity":["可能性は尽きない","gauge",50],
 "aphrodite":["地球の微笑み","regenParty",12],
 "kusobaka":["緋焔の執念","lowHpAtk",38],
 "reviewer":["星0の宣告","debuffBoost",35],
@@ -6287,7 +6297,7 @@ const PASSIVES={
 "tengai-seraphim":["聖なる歌声","healBoost",110],
 "jigoku-kerberos":["三頭の警戒","counter",75],
 "kanosei-tabibito":["分岐の直感","openingDodge",60],
-"kiroku-shugosha":["記録の防壁","partyShieldStart",65],
+"kiroku-shugosha":["記録の防壁","partyShieldStart",50],
 "pien-king":["王の宣告","enemySpdDown",70],
 "tengai-shitennagami":["天界総軍","partyAtk",60],
 "jigoku-fuku":["瘴気の秩序","lifesteal",50],
@@ -6385,7 +6395,7 @@ const TIER_BOOST={
 const TIER_FX={LR:{value:.60,ultValue:.90,dur:12,ultDur:18,chance:.95,ultChance:1,skillMul:6,ultMul:9},
 UR:{value:.40,ultValue:.65,dur:10,ultDur:15,chance:.90,ultChance:.98,skillMul:4,ultMul:6},
 SSR:{value:.28,ultValue:.45,dur:8,ultDur:12,chance:.82,ultChance:.92,skillMul:2.5,ultMul:3.5}};
-function tierOfId(id){return TIER_BOOST[id]||null;}
+function tierOfId(id){if(TIER_BOOST[id])return TIER_BOOST[id];const cd=(typeof CODEX!=="undefined")?CODEX.find(c=>c.id===id):null;return (cd&&cd.rarity==="SSR")?"SSR":null;} /* balance-fix-20261214: SSR全員へ拡張 */
 function tierFxMul(u){const t=u&&tierOfId(u.sgCodexId);if(!t)return 1;const f=TIER_FX[t].skillMul;return u.side==="enemy"?1+(f-1)*.35:f;}
 function fxFor(c,ult){
 const pool=(ult?ULT_POOL:SKILL_POOL)[c.role]||SKILL_POOL.attacker;
@@ -6595,9 +6605,9 @@ let hit=false;
 if(fx.k==="buff"||fx.k==="status"||fx.k==="hot"||fx.k==="reflect"||fx.k==="invuln"){
 targets.forEach(t=>{if(addFx(src,t,fx))hit=true;});
 }else if(fx.k==="heal"){
-targets.forEach(t=>{abHeal(src,t,(ult?1.05:.55)*fxMul);hit=true;});
+targets.forEach(t=>{abHeal(src,t,(ult?1.05:.55)*fxMul,ult?.40:.15);hit=true;});
 }else if(fx.k==="shield"){
-targets.forEach(t=>{t.shield=Math.min(t.maxhp*1.5,t.shield+t.maxhp*(ult?.15:.08)*fxMul);abNum(t,"🔷 シールド","buff");hit=true;});
+targets.forEach(t=>{t.shield=Math.min(t.maxhp*.5,t.shield+t.maxhp*(ult?.15:.08)*fxMul);abNum(t,"🔷 シールド","buff");hit=true;});
 }else if(fx.k==="cleanse"){
 targets.forEach(t=>{cleanseUnit(t,ult);hit=true;});
 }else if(fx.k==="gauge"){
@@ -6609,7 +6619,7 @@ abNum(t,fx.icon,fx.neg?"debuff":"buff");hit=true;
 addFx(src,src,Object.assign({},fx,{value:(ult?.22:.13)*fxMul}));hit=true;
 }else if(fx.k==="revive"){
 hit=reviveUnit(src,ult);
-if(!hit)mates.forEach(t=>abHeal(src,t,.8*fxMul));
+if(!hit)mates.forEach(t=>abHeal(src,t,.8*fxMul,ult?.40:.15));
 }
 if(hit)labels.push(fx.icon+fx.label);
 });
@@ -6636,8 +6646,8 @@ else if(p.type==="enemySpdDown")buff(foes,"spd",p.value,true,"速度ダウン","
 else if(p.type==="openingSpd")buff([u],"spd",p.value,false,"速度アップ","💨⬆");
 else if(p.type==="openingDef")buff([u],"def",p.value,false,"防御アップ","🛡️⬆");
 else if(p.type==="openingDodge")buff([u],"dodge",p.value,false,"回避アップ","🌪️⬆");
-else if(p.type==="shieldStart")u.shield=Math.max(u.shield,u.maxhp*p.value/100);
-else if(p.type==="partyShieldStart")mates.forEach(t=>t.shield=Math.max(t.shield,t.maxhp*p.value/100));
+else if(p.type==="shieldStart")u.shield=Math.min(u.maxhp*.5,Math.max(u.shield,u.maxhp*p.value/100));
+else if(p.type==="partyShieldStart")mates.forEach(t=>t.shield=Math.min(t.maxhp*.5,Math.max(t.shield,t.maxhp*p.value/100)));
 abNum(u,"🌟 "+p.name,"buff");
 });
 abLog("全キャラ固有パッシブ発動！");
@@ -6738,12 +6748,12 @@ abUpdateBars();
 return r;
 };
 const _abHeal=abHeal;
-abHeal=function(src,dst,mult){
+abHeal=function(src,dst,mult,capFrac){
 initUnit(src);
 if(dst&&dst.frogSpirit)return; /* frog-possess-20261214 */
 const p=src.sgProfile.passive;
 const m=mult*(p.type==="healBoost"?1+p.value/100:1);
-return _abHeal(src,dst,m);
+return _abHeal(src,dst,m,capFrac);
 };
 
 /* ---------- スキル・必殺技へ追加効果 ---------- */
@@ -6771,7 +6781,7 @@ if(!u.alive){if(u.frogSpirit){u.frogSpirit=false;if(u.frogHost)u.frogHost.frogHo
 if(frogTick(u,dt))return; /* frog-possess-20261214 */
 const st=u.sgPassiveState,p=u.sgProfile.passive;
 st.timer+=dt;st.cleanseT+=dt;st.shieldT+=dt;
-if(p.type==="gauge")u.ultGauge=Math.min(100,u.ultGauge+dt*4.6*p.value/100);
+if(p.type==="gauge")u.ultGauge=Math.min(100,u.ultGauge+dt*4.6*Math.min(50,p.value)/100);
 if(p.type==="growth"&&st.timer>=2){st.timer=0;st.growth=Math.min(400,(st.growth||0)+p.value);}
 const regenScale=(u.side==="enemy"?.5:1)*.45;
 if(p.type==="regenSelf")u.hp=Math.min(u.maxhp,u.hp+u.maxhp*p.value/100*dt*regenScale);
@@ -6782,7 +6792,7 @@ st.cleanseT=0;abAlive(u.side).forEach(t=>cleanseUnit(t,false));
 if((p.type==="shieldRegen"||p.type==="partyShieldRegen")&&st.shieldT>=5){
 st.shieldT=0;
 const targets=p.type==="partyShieldRegen"?abAlive(u.side):[u];
-targets.forEach(t=>t.shield=Math.min(t.maxhp*1.5,t.shield+t.maxhp*p.value/100*.55));
+targets.forEach(t=>t.shield=Math.min(t.maxhp*.5,t.shield+t.maxhp*p.value/100*.55));
 }
 const keep=[];
 u.sgFx.forEach(fx=>{
@@ -11470,7 +11480,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.50,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.60,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(14.7,Math.max(4.8,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank")u.maxHp=Math.round((u.maxHp||u.hp||1)*1.01);
+if(u.side==="ally"){if(u.kind==="tank")u.maxhp=Math.round((u.maxhp||u.hp||1)*1.01);
 if(u.kind==="healer")u.atk=+(u.atk*1.01).toFixed(3);
 if(u.kind==="ranged")u.gauge=Math.min(100,(u.gauge||0)+2);}
 else{u.atk=+(u.atk*.990).toFixed(3);}});
@@ -11817,7 +11827,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.48,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.58,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(14.5,Math.max(5,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank"){u.maxHp=Math.round((u.maxHp||u.hp)*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round((u.maxhp||u.hp)*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.atk=+(u.atk*1.01).toFixed(3);
 if(u.kind==="ranged")u.gauge=Math.min(100,(u.gauge||0)+2);}
 else{u.atk=+(u.atk*.988).toFixed(3);}});
@@ -12169,7 +12179,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.46,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.56,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(14.3,Math.max(5.2,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.atk=+(u.atk*1.01).toFixed(3);
 if(u.kind==="ranged")u.gauge=Math.min(100,(u.gauge||0)+2);}
 else{u.atk=+(u.atk*.986).toFixed(3);}});
@@ -12523,7 +12533,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.44,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.54,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(14.1,Math.max(5.4,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.atk=+(u.atk*1.01).toFixed(3);
 if(u.kind==="ranged")u.gauge=Math.min(100,(u.gauge||0)+2);}
 else{u.atk=+(u.atk*.984).toFixed(3);}});
@@ -12888,7 +12898,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.42,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.52,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(13.9,Math.max(5.6,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.atk=+(u.atk*1.01).toFixed(3);
 if(u.kind==="ranged")u.gauge=Math.min(100,(u.gauge||0)+2);}
 else{u.atk=+(u.atk*.982).toFixed(3);}});
@@ -13071,7 +13081,7 @@ u.dodge=Math.min(u.side==="ally"?.75:.51,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(13.8,Math.max(5.7,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
-if(u.kind==="healer"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="melee")u.gauge=Math.min(100,(u.gauge||0)+2);}
 else{u.atk=+(u.atk*1.004).toFixed(3);}});
 if(typeof abUpdateBars==="function")abUpdateBars();}catch(e){}};
@@ -13253,7 +13263,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.40,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.50,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(13.7,Math.max(5.8,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.003).toFixed(3);}});
@@ -13620,7 +13630,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.38,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.48,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(13.5,Math.max(6,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.001).toFixed(3);}});
@@ -13802,7 +13812,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.37,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.47,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(13.4,Math.max(6.1,u.spd||8));
-if(u.side==="ally"){if(u.kind==="healer"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="buffer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="melee")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0012).toFixed(3);}});
@@ -13984,7 +13994,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.36,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.46,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(13.3,Math.max(6.2,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0011).toFixed(3);}});
@@ -14351,7 +14361,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.34,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.44,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(13.1,Math.max(6.4,u.spd||8));
-if(u.side==="ally"){if(u.kind==="healer"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="melee")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0009).toFixed(3);}});
@@ -14717,7 +14727,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.32,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.42,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(12.9,Math.max(6.6,u.spd||8));
-if(u.side==="ally"){if(u.kind==="healer"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="debuffer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0007).toFixed(3);}});
@@ -14900,7 +14910,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.31,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.41,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(12.8,Math.max(6.7,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="attacker")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="melee")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0006).toFixed(3);}});
@@ -15083,7 +15093,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.30,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.40,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(12.7,Math.max(6.8,u.spd||8));
-if(u.side==="ally"){if(u.kind==="healer"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="buffer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0005).toFixed(3);}});
@@ -15266,7 +15276,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.29,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.39,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(12.6,Math.max(6.9,u.spd||8));
-if(u.side==="ally"){if(u.kind==="debuffer"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="debuffer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="tank")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="melee")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0004).toFixed(3);}});
@@ -15449,7 +15459,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.28,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.38,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(12.5,Math.max(7.0,u.spd||8));
-if(u.side==="ally"){if(u.kind==="attacker"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="attacker"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0003).toFixed(3);}});
@@ -15632,7 +15642,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.27,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.37,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(12.4,Math.max(7.1,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="buffer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="melee")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0002).toFixed(3);}});
@@ -15815,7 +15825,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.26,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.36,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(12.3,Math.max(7.2,u.spd||8));
-if(u.side==="ally"){if(u.kind==="healer"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="debuffer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0004).toFixed(3);}});
@@ -15998,7 +16008,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.26,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.36,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(12.3,Math.max(7.2,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="buffer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="melee")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0003).toFixed(3);}});
@@ -16181,7 +16191,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.26,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.36,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(12.3,Math.max(7.2,u.spd||8));
-if(u.side==="ally"){if(u.kind==="debuffer"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="debuffer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="tank")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.00025).toFixed(3);}});
@@ -16364,7 +16374,7 @@ AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.26,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.36,u.dodge||0);
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(12.3,Math.max(7.2,u.spd||8));
-if(u.side==="ally"){if(u.kind==="attacker"){u.maxHp=Math.round(u.maxHp*1.01);u.hp=Math.min(u.maxHp,Math.round(u.hp*1.01));}
+if(u.side==="ally"){if(u.kind==="attacker"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="melee")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0002).toFixed(3);}});
@@ -16641,7 +16651,7 @@ u.crit=Math.min(u.side==="ally"?.85:.26,Math.max(0,u.crit||0));
 u.dodge=Math.min(u.side==="ally"?.75:.36,Math.max(0,u.dodge||0));
 u.def=Math.min(.75,Math.max(0,u.def||0));
 u.spd=Math.min(12.3,Math.max(7.2,u.spd||8));
-if(u.side==="ally"&&u.maxHp>0&&u.hp/u.maxHp<=.3&&!u.__u43comeback){
+if(u.side==="ally"&&u.maxhp>0&&u.hp/u.maxhp<=.3&&!u.__u43comeback){
 u.__u43comeback=1;u.gauge=Math.min(100,(u.gauge||0)+6);}
 return u;}
 try{var _init=window.initAutoBattle;
@@ -19872,6 +19882,10 @@ if(__faBody&&window.MutationObserver)
 #sg-formation-body .fa-power{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;
   font-size:17px;font-weight:800;color:#ffd94d;padding:2px 2px 12px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:16px}
 #sg-formation-body .fa-power b{font-size:24px;color:#ffd94d;letter-spacing:.02em}
+/* bulk-equip-restore-20261214 */
+#sg-formation-body .fa-power{justify-content:space-between;flex-wrap:wrap}
+#sg-formation-body .fa-bulk-btns{display:flex;gap:8px;flex-wrap:wrap}
+#sg-formation-body .fa-bulk{min-height:42px;padding:8px 14px;font-size:14px;font-weight:800;border-radius:12px}
 /* 編成中5人: 3+2で大きく */
 #sg-formation-body .fa-party{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:22px}
 #sg-formation-body .fa-slot{grid-column:span 2}
@@ -20543,6 +20557,390 @@ document.addEventListener("click",function(e){
 },true);
 run();
 }catch(e){}})();
+</script>
+
+<script>
+/* balance-fix-20261214: SSR強化をSSR全員へ（後段追加キャラ含む） */
+(function(){try{
+  var CODEX=(window.SG&&SG.CODEX)||[], PROF=(window.SG_PASSIVES&&SG_PASSIVES.PROFILE)||{};
+  CODEX.forEach(function(c){
+    if(c.rarity!=="SSR")return;
+    var pr=PROF[c.id];if(!pr)return;
+    [["skillFx",.28,8,.82],["ultFx",.45,12,.92]].forEach(function(cfg){
+      (pr[cfg[0]]||[]).forEach(function(f){
+        if(f.value<cfg[1])f.value=cfg[1];
+        if(f.dur<cfg[2])f.dur=cfg[2];
+        if(f.chance<cfg[3])f.chance=cfg[3];
+      });
+    });
+    function desc(list){return (list||[]).map(function(f){
+      var who=f.target==="enemies"?"敵全員":f.target==="self"?"自身":"味方全員";
+      if(f.k==="buff")return who+"の"+f.label+"（"+Math.round(f.value*100)+"%・"+f.dur+"秒）";
+      if(f.k==="status")return "敵全員に"+Math.round(f.chance*100)+"%で"+f.label+"（"+f.dur+"秒）";
+      if(f.k==="hot")return who+"に"+f.label+"（"+f.dur+"秒）";
+      if(f.k==="heal")return who+"を"+f.label;
+      if(f.k==="shield")return who+"に"+f.label+"付与";
+      if(f.k==="cleanse")return who+"の"+f.label;
+      if(f.k==="gauge")return who+"の"+f.label;
+      if(f.k==="lifesteal")return "与ダメージの一部を吸収して回復";
+      if(f.k==="reflect")return who+"に"+f.label+"（"+f.dur+"秒）";
+      if(f.k==="invuln")return who+"が"+f.dur+"秒間"+f.label;
+      if(f.k==="revive")return "倒れた味方1体をHP40%で"+f.label;
+      return f.label;}).join("＋");}
+    if(pr.skillDesc&&pr.skillDesc.indexOf("爆発強化")<0)
+      pr.skillDesc="【爆発強化】技威力×2.5。"+desc(pr.skillFx);
+    if(pr.ultDesc&&pr.ultDesc.indexOf("爆発強化")<0)
+      pr.ultDesc="【爆発強化】必殺威力×3.5。"+desc(pr.ultFx);
+    (c.skills||[]).forEach(function(sk,i,arr){
+      if(!sk.pow)return;
+      var m=sk.pow.match(/^威力 ×([0-9.]+)$/);
+      if(m&&parseFloat(m[1])<10.5)sk.pow="威力 ×10.5";
+      if(i===arr.length-1&&sk.pow==="必殺")sk.pow="必殺 ×11";
+    });
+  });
+}catch(e){}})();
+</script>
+<!-- mugen-castle-20261214: 無限城（1〜10000階・全オート放置・圧勝スキップ） -->
+<style>
+#scr-mugen .mg-floor{font-size:64px;font-weight:900;line-height:1.05;text-align:center;letter-spacing:.02em}
+#scr-mugen .mg-sub{text-align:center;opacity:.85;margin:4px 0 14px}
+#scr-mugen .mg-enemies{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+#scr-mugen .mg-enemy{min-width:56px;text-align:center;padding:8px 6px;border:1px solid rgba(255,255,255,.18);border-radius:12px}
+#scr-mugen .mg-enemy .ic{font-size:28px;display:block}
+#scr-mugen .mg-enemy small{display:block;opacity:.8;font-size:11px;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr-mugen .mg-start{width:100%;min-height:56px;margin-top:10px;font-size:18px}
+#scr-mugen .mg-row{display:flex;gap:10px}#scr-mugen .mg-row>*{flex:1}
+#ab-btn-mugen-stop{border-color:#e83e6b;color:#ffb3c2}
+@media (prefers-reduced-motion:reduce){#scr-mugen *{animation:none!important;transition:none!important}}
+</style>
+<script>
+"use strict";
+/* ============================================================
+   無限城 mugen-castle-20261214
+   1階から10000階。全オート放置。敵戦力は1階ごとに+5%（複利）。
+   9000階からLR出現。圧勝時は階をスキップ。負けたらその階で停止。
+   ============================================================ */
+(function(){
+try{
+var MAXF=10000;
+var state={active:false,floor:1,enemyTotalHp:0,lastSkip:0,pendingNext:0,sessionReward:{mats:0,coins:0,gems:0,exp:0},timer:0};
+function save(){return (window.SG&&SG.save)||null;}
+function mg(){
+  var s=save();if(!s)return{best:0,floor:1,cleared:false};
+  if(!s.mugen||typeof s.mugen!=="object")s.mugen={best:0,floor:1,cleared:false};
+  return s.mugen;
+}
+function persist(){
+  var s=save();if(!s)return;
+  try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}
+  try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fmt(n){n=Math.abs(Number(n)||0);
+  if(n>=1e15)return (n/Math.pow(10,Math.floor(Math.log10(n)))).toFixed(2)+"e"+Math.floor(Math.log10(n));
+  return Math.floor(n).toLocaleString("ja-JP");}
+function codex(){return (window.SG&&SG.CODEX)||[];}
+function rarityOf(c){return (window.SG&&SG.GACHA_RARITY&&SG.GACHA_RARITY[c.id])||c.rarity||"R";}
+/* 階ごとの敵レアリティ帯：1階はN〜R級の弱い雑魚→SR→SSR→UR→9000〜LR */
+function band(f){
+  if(f>=9000)return{boss:"LR",minion:"UR",label:"LRボス＋UR4体"};
+  if(f>=3000)return{boss:"UR",minion:"SSR",label:"URボス＋SSR4体"};
+  if(f>=500)return{boss:"SSR",minion:"SR",label:"SSRボス＋SR4体"};
+  if(f>=100)return{boss:"SR",minion:"R",label:"SRボス＋R4体"};
+  return{boss:"R",minion:"N",label:"Rボス＋N4体"};
+}
+function pool(r){return codex().filter(function(c){return rarityOf(c)===r;});}
+function pick(r,used){
+  var p=pool(r).filter(function(c){return !used[c.id];});
+  if(!p.length)p=pool(r);
+  if(!p.length)p=codex();
+  var c=p[Math.floor(Math.random()*p.length)];
+  used[c.id]=1;return c;
+}
+function rollEnemies(f){
+  var b=band(f),used={},out=[pick(b.boss,used)];
+  for(var i=0;i<4;i++)out.push(pick(b.minion,used));
+  return out;
+}
+/* CODEXキャラを戦闘ユニット定義へ（既存AB_CHARSがあればそれを使う） */
+var BASE={N:{hp:30,atk:3.4,def:.08},R:{hp:36,atk:4.2,def:.10},SR:{hp:46,atk:5.6,def:.15},
+  SSR:{hp:58,atk:6.6,def:.22},UR:{hp:72,atk:7.6,def:.30},LR:{hp:96,atk:9.4,def:.40}};
+function abIdFor(c){
+  var map=window.__AB_ID||{};
+  if(map[c.id]&&typeof AB_CHARS!=="undefined"&&AB_CHARS[map[c.id]])return map[c.id];
+  var id="x-"+c.id;
+  if(typeof AB_CHARS!=="undefined"&&!AB_CHARS[id]){
+    var r=rarityOf(c),b=BASE[r]||BASE.R;
+    var role=String(c.role||"attacker");
+    var kind=role==="healer"?"healer":role==="tank"?"tank":(role==="buffer"||role==="debuffer"||role==="god")?"ranged":"melee";
+    var sk=(c.skills&&c.skills[0]&&c.skills[0].n)||"一撃";
+    var ult=(c.skills&&c.skills[1]&&c.skills[1].n)||"必殺の一撃";
+    AB_CHARS[id]={name:c.name,emoji:c.emoji||"❓",
+      color:r==="LR"?"#ff2020":r==="UR"?"#ffd700":r==="SSR"?"#c8a0ff":r==="SR"?"#5d9eff":"#5dca8a",
+      role:c.form||r,hp:b.hp,atk:b.atk,def:b.def,spd:8.4,range:kind==="melee"||kind==="tank"?15:30,
+      crit:.16,dodge:.14,skill:sk,ult:ult,kind:kind,boss:r==="UR"||r==="LR"};
+  }
+  return id;
+}
+function reward(f){
+  return{mats:80+f*12,coins:200+f*30,
+    gems:(f%10===0?20+Math.floor(f/10):2)+(f%1000===0?1000:0),
+    exp:10+Math.floor(f/5)};
+}
+function grant(fromF,toF){
+  var s=save(),tot={mats:0,coins:0,gems:0,exp:0};
+  for(var f=fromF;f<=toF;f++){var r=reward(f);tot.mats+=r.mats;tot.coins+=r.coins;tot.gems+=r.gems;tot.exp+=r.exp;}
+  if(s){s.mats=(s.mats||0)+tot.mats;s.coins=(s.coins||0)+tot.coins;s.gems=(s.gems||0)+tot.gems;
+    s.exp=(s.exp||0)+tot.exp;s.playerLv=s.playerLv||1;
+    while(s.exp>=s.playerLv*100){s.exp-=s.playerLv*100;s.playerLv++;}}
+  state.sessionReward.mats+=tot.mats;state.sessionReward.coins+=tot.coins;
+  state.sessionReward.gems+=tot.gems;state.sessionReward.exp+=tot.exp;
+  return tot;
+}
+/* 圧勝スキップ幅：速さとオーバーキルで決める */
+function skipFor(elapsed,overkill,allyHpFrac,allyAlive){
+  if(elapsed<=2||overkill>=10)return 50;
+  if(elapsed<=5||overkill>=5)return 25;
+  if(elapsed<=10)return 10;
+  if(elapsed<=20&&allyHpFrac>=.9&&allyAlive>=5)return 5;
+  return 1;
+}
+function ensureScreen(){
+  if(document.getElementById("scr-mugen"))return;
+  var sec=document.createElement("section");
+  sec.id="scr-mugen";sec.className="screen sg-screen";
+  sec.innerHTML='<div class="sg-head"><button class="sg-back" id="mg-back" aria-label="メインへ戻る">←</button>'
+    +'<div><div class="sg-title">🏯 無限城</div><div class="sg-sub">全オート放置で10000階を目指す</div></div>'
+    +'<div class="sg-wallet" data-wallet></div></div>'
+    +'<div class="sg-scroll" id="sg-mugen-body"></div>';
+  var free=document.getElementById("scr-free");
+  if(free&&free.parentNode)free.parentNode.insertBefore(sec,free.nextSibling);
+  else document.body.appendChild(sec);
+  sec.querySelector("#mg-back").addEventListener("click",function(){
+    state.active=false;
+    if(window.SG&&SG.goScreen)SG.goScreen("scr-main");
+    else if(typeof showScreen==="function")showScreen("scr-main");
+  });
+}
+function renderMugen(){
+  ensureScreen();
+  var m=mg(),body=document.getElementById("sg-mugen-body");
+  var nextF=Math.min(MAXF,Math.max(1,m.floor||1));
+  var b=band(nextF),r=reward(nextF);
+  var party=(save()&&save().party)||[];
+  var power=(window.SG&&SG.partyPower)?SG.partyPower():0;
+  body.innerHTML=
+    '<div class="sg-card"><div class="mg-sub">最高到達</div>'
+    +'<div class="mg-floor">'+fmt(m.best||0)+'<small style="font-size:24px"> 階</small></div>'
+    +'<div class="mg-sub">'+(m.cleared?"🏆 10000階制覇済み":"全10000階 ／ 9000階からLR出現")+'</div>'
+    +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+fmt(nextF)+'階</b>（'+b.label+'）<br>'
+    +'敵戦力は1階ごとに+5%。圧勝すると階をスキップします。<br>'
+    +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
+    +'<p class="sg-note" style="text-align:center">編成戦力 '+fmt(power)+' ／ '
+    +party.map(function(id){var c=codex().find(function(x){return x.id===id;});return esc(c?c.emoji+" "+c.name:id);}).join(" ／ ")+'</p>'
+    +'<button type="button" class="sg-btn primary mg-start" id="mg-start-next">▶ '+fmt(nextF)+'階から挑戦（全オート）</button>'
+    +'<div class="mg-row">'
+    +'<button type="button" class="sg-btn mg-start" id="mg-start-1">1階から</button>'
+    +((m.best||0)>1?'<button type="button" class="sg-btn mg-start" id="mg-start-best">最高到達 '+fmt(m.best)+'階から</button>':"")
+    +'</div>'
+    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ自動で進みます。負けたらその階で停止し、到達記録が保存されます。戦闘中の「やめる」でいつでも止められます。</p>'
+    +'</div>';
+  document.getElementById("mg-start-next").addEventListener("click",function(){startRun(nextF);});
+  document.getElementById("mg-start-1").addEventListener("click",function(){startRun(1);});
+  var bb=document.getElementById("mg-start-best");
+  if(bb)bb.addEventListener("click",function(){startRun(Math.min(MAXF,m.best||1));});
+  try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+function openMugen(){
+  renderMugen();
+  if(typeof showScreen==="function")showScreen("scr-mugen");
+}
+function startRun(f){
+  state.active=true;
+  state.sessionReward={mats:0,coins:0,gems:0,exp:0};
+  startFloor(Math.max(1,Math.min(MAXF,f)));
+}
+function startFloor(f){
+  if(!state.active)return;
+  state.floor=f;
+  var enemies=rollEnemies(f),b=band(f);
+  var party=(save()&&save().party)||[];
+  AB_CONFIGS["MUGEN"]={stage:"🏯 無限城 "+fmt(f)+"階 / 10000",mode:"win",scale:.5,
+    allies:party.map(function(id){var c=codex().find(function(x){return x.id===id;});return c?abIdFor(c):"dev";}),
+    enemies:enemies.map(abIdFor),
+    enemyNames:enemies.map(function(c){return c.name;}),
+    note:"無限城"+fmt(f)+"階（"+b.label+"）。敵戦力は1階ごとに+5%。",
+    winSub:fmt(f)+"階を突破した！",loseSub:fmt(f)+"階で力尽きた……。"};
+  try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
+  initAutoBattle({id:"MUGEN",title:"無限城 "+f+"階",pre:[],post:[],ending:null},false);
+  AB.demo=true; /* ストーリー報酬の誤付与を防ぐ */
+  /* 敵戦力 +5%/階（複利）。1階基準：ボスHP約10,000／取り巻き約3,000
+     （338階でボスHP約140B＝フリーバトルLRボス114B超え。後半は天文学的数値で指数表記） */
+  var mul=Math.pow(1.05,f-1);
+  state.enemyTotalHp=0;
+  AB.units.filter(function(u){return u.side==="enemy";}).forEach(function(u,i){
+    u.boss=(i===0);
+    var target=(i===0?10000:3000)*mul;
+    var k=u.maxhp>0?target/u.maxhp:1;
+    u.maxhp=target;u.atk*=k;u.hp=u.maxhp;
+    u.sgCodexId=enemies[i].id;
+    state.enemyTotalHp+=u.maxhp;
+    /* %回復・%シールドで無敵化しないよう上限（フリーバトルと同方式） */
+    var cap=u.maxhp*(i===0?.10:.15),sh=Math.min(u.shield||0,cap);
+    try{Object.defineProperty(u,"shield",{get:function(){return sh;},
+      set:function(v){sh=Math.max(0,Math.min(cap,v||0));},configurable:true});
+    var hp=u.hp,budget=u.maxhp*.02,lastT=0;
+    Object.defineProperty(u,"hp",{get:function(){return hp;},set:function(v){
+      if(v>hp){var now=AB.elapsed||0;
+        budget=Math.min(u.maxhp*.02,budget+u.maxhp*.001*Math.max(0,now-lastT));lastT=now;
+        var heal=Math.min(v-hp,budget);budget-=heal;hp+=heal;}
+      else hp=v;
+    },configurable:true});}catch(e){}
+  });
+  try{abRenderUnits();abUpdatePower();}catch(e){}
+  addStopButton();
+  if(typeof abLog==="function")abLog("🏯 無限城 "+fmt(f)+"階 ― "+b.label);
+  /* 全オート：準備画面を飛ばして即開始、放置向けに×2 */
+  setTimeout(function(){
+    if(!state.active||AB.over)return;
+    try{abStart();}catch(e){}
+    setTimeout(function(){
+      if(state.active&&AB.running&&AB.speed===1){
+        AB.speed=2;
+        var sp=document.getElementById("ab-btn-speed");
+        if(sp){sp.innerHTML="×2<small>加速</small>";sp.classList.add("on");}
+      }
+    },1400);
+  },60);
+}
+function addStopButton(){
+  var row=document.querySelector(".ab-ctrls");
+  if(!row||document.getElementById("ab-btn-mugen-stop"))return;
+  var btn=document.createElement("button");
+  btn.type="button";btn.className="ab-ctrl";btn.id="ab-btn-mugen-stop";
+  btn.innerHTML="🏯<small>やめる</small>";
+  btn.addEventListener("click",function(){
+    state.active=false;clearTimeout(state.timer);
+    AB.running=false;AB.over=true;cancelAnimationFrame(AB.raf);
+    var res=document.getElementById("ab-result");if(res)res.classList.remove("on");
+    var field=document.getElementById("ab-field");if(field)field.classList.remove("sg-battling");
+    try{if(typeof BGM!=="undefined")BGM.setMode("story");}catch(e){}
+    openMugen();
+  });
+  row.appendChild(btn);
+}
+function removeStopButton(){
+  var btn=document.getElementById("ab-btn-mugen-stop");
+  if(btn)btn.remove();
+}
+/* 戦闘終了フック：勝ったら自動で次階、負けたら停止して記録 */
+if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
+  var origFinish=abFinish;
+  var wrappedFinish=function(result){
+    var isMugen=state.active&&AB.ep&&AB.ep.id==="MUGEN";
+    if(!isMugen)return origFinish(result);
+    var f=state.floor,m=mg();
+    var elapsed=AB.elapsed||0;
+    var allies=AB.units.filter(function(u){return u.side==="ally";});
+    var allyAlive=allies.filter(function(u){return u.alive;}).length;
+    var allyHpFrac=allies.length?allies.reduce(function(a,u){return a+Math.max(0,u.hp)/u.maxhp;},0)/allies.length:0;
+    var overkill=state.enemyTotalHp>0?(AB.dmgDealt||0)/state.enemyTotalHp:0;
+    origFinish(result);
+    var btn=document.getElementById("ab-result-btn");
+    var retry=document.getElementById("ab-result-retry");
+    var sub=document.getElementById("ab-result-sub");
+    if(result==="win"){
+      var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
+      var clearedTo=Math.min(MAXF,f+skip-1);
+      var tot=grant(f,clearedTo);
+      m.best=Math.max(m.best||0,clearedTo);
+      if(clearedTo>=MAXF){m.cleared=true;m.floor=MAXF;}
+      else m.floor=clearedTo+1;
+      persist();
+      state.lastSkip=skip;
+      if(sub)sub.innerHTML=fmt(f)+"階突破！"
+        +(skip>1?" 圧勝のため <b>"+fmt(clearedTo)+"階までスキップ</b>！":"")
+        +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
+        +(clearedTo>=MAXF?"<br><b>🏆 無限城10000階、制覇！</b>":"");
+      if(btn){btn.textContent=clearedTo>=MAXF?"無限城へ戻る":"次の階へ ▶";
+        btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
+          if(clearedTo>=MAXF){state.active=false;removeStopButton();openMugen();}
+          else startFloor(clearedTo+1);};}
+      if(retry)retry.style.display="none";
+      if(clearedTo<MAXF){
+        /* 放置継続：結果を一瞬見せて自動で次の階へ */
+        state.pendingNext=clearedTo+1;
+        clearTimeout(state.timer);
+        state.timer=setTimeout(function(){
+          if(!state.active||!state.pendingNext)return;
+          var nf=state.pendingNext;state.pendingNext=0;
+          var res=document.getElementById("ab-result");if(res)res.classList.remove("on");
+          startFloor(nf);
+        },1600);
+      }else{
+        state.active=false;removeStopButton();
+      }
+    }else{
+      m.floor=f;persist();
+      state.active=false;removeStopButton();
+      if(sub)sub.innerHTML=fmt(f)+"階で敗北。最高到達 <b>"+fmt(m.best||0)+"階</b>"
+        +"<br>今回の報酬合計：🔩"+fmt(state.sessionReward.mats)
+        +" 🪙"+fmt(state.sessionReward.coins)+" 💎"+fmt(state.sessionReward.gems);
+      if(btn){btn.textContent="無限城へ戻る";
+        btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");openMugen();};}
+      if(retry){retry.style.display="";retry.textContent="もう一度挑戦 ↻";
+        retry.onclick=function(){document.getElementById("ab-result").classList.remove("on");startRun(f);};}
+    }
+  };
+  wrappedFinish.__mugenWrapped=true;
+  abFinish=wrappedFinish;window.abFinish=wrappedFinish;
+}
+/* ホーム／メインに導線タイルを追加（再描画のたびに補う） */
+function addTiles(){
+  [["sg-home-body","無限城","1〜10000階。全オート放置で登る。"],
+   ["sg-main-body","無限城","全10000階。圧勝でスキップ、9000階からLR。"]].forEach(function(cfg){
+    var body=document.getElementById(cfg[0]);if(!body)return;
+    var grid=body.querySelector(".sg-grid");if(!grid)return;
+    if(grid.querySelector("[data-mugen-tile]"))return;
+    var m=mg();
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="sg-tile";btn.dataset.mugenTile="1";
+    btn.innerHTML='<span class="ic">🏯</span><b>'+cfg[1]+'</b><small>'+cfg[2]
+      +((m.best||0)>0?" 最高到達 "+fmt(m.best)+"階。":"")+'</small><span class="sg-badge">NEW</span>';
+    btn.addEventListener("click",openMugen);
+    grid.appendChild(btn);
+  });
+}
+var tilePending=false;
+new MutationObserver(function(){
+  if(tilePending)return;tilePending=true;
+  setTimeout(function(){tilePending=false;addTiles();},80);
+}).observe(document.body,{childList:true,subtree:true});
+setInterval(addTiles,1000);
+/* 放置中の発熱対策：タブ非表示では自動進行タイマーを止める（戦闘rAFはブラウザが自動停止） */
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){clearTimeout(state.timer);return;}
+  if(state.active&&state.pendingNext){
+    var nf=state.pendingNext;state.pendingNext=0;
+    var res=document.getElementById("ab-result");if(res)res.classList.remove("on");
+    startFloor(nf);
+  }
+});
+/* 巨大数値（高階層）の表示を指数表記に（ダメージ数字の桁溢れ防止） */
+if(typeof abFmt==="function"&&!abFmt.__mugenWrapped){
+  var origFmt=abFmt;
+  var wrappedFmt=function(n){
+    n=Math.abs(Number(n)||0);
+    if(n>=1e15&&isFinite(n)){var e=Math.floor(Math.log10(n));return (n/Math.pow(10,e)).toFixed(2)+"e"+e;}
+    return origFmt(n);
+  };
+  wrappedFmt.__mugenWrapped=true;abFmt=wrappedFmt;window.abFmt=wrappedFmt;
+}
+ensureScreen();addTiles();
+window.__MUGEN={open:openMugen,start:startRun,band:band,reward:reward,skipFor:skipFor,
+  state:state,mg:mg,MAXF:MAXF};
+}catch(e){if(window.console)console.warn("mugen-castle",e);}
+})();
 </script>
 
 </body>
