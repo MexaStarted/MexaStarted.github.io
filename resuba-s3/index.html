@@ -20167,6 +20167,8 @@ scan();
 </script>
 
 
+
+
 <!-- detail-art-equip-20261214: 詳細モーダル画像表示＋編成詳細から武器装備 -->
 <style id="detail-art-equip-style">
 .fdeq-art{width:100%;height:260px;object-fit:cover;object-position:center 16%;border-radius:16px;background:radial-gradient(ellipse at 50% 35%,#3a4066,#14172a 75%);filter:brightness(1.12);display:block}
@@ -20177,6 +20179,17 @@ scan();
 .fdeq-btn small{display:block;color:#c9d2e4;font-weight:400;font-size:12px}
 .fdeq-btn:active{transform:scale(.98)}
 .fdeq-hint{color:#c9d2e4;font-size:12px;margin:6px 0 0}
+/* HITS/コンボ/記録ピルは完全に出さない（たろ指示） */
+#c47-ledger,#c47-milestone,#c49-combo,#c48-total,.c45-hit,#c53-combo,.c44-combo,.c46-total,#c56-card,#c55-card{display:none!important}
+/* 画像があるカードでは絵文字を出さない */
+.cdx-card:has(img.tier-art) .emo,.cdx-card:has(img.lr9-art) .emo,.cdx-card:has(img.neko-art) .emo,
+.sg-mini:has(img) .fc,.sg-slot:has(img) .fc{display:none!important}
+/* 所持ピルは肩書き・BPと重ならない上部配置 */
+.cdx-card .sg-own{top:38px!important;bottom:auto!important;left:6px!important;z-index:6!important;background:rgba(0,0,0,.85)!important}
+/* 戦闘中画像：円形クロップ廃止・大きく明るく（敵味方共通） */
+.ab-face img.tier-battle,.ab-face img.lr-battle,.ab-face img.fdeq-battle{width:84px!important;height:94px!important;object-fit:cover!important;object-position:center 14%!important;border-radius:16px!important;border:2px solid rgba(255,217,77,.85);background:radial-gradient(ellipse at 50% 35%,#3a4066,#14172a 75%);filter:brightness(1.28) saturate(1.12) drop-shadow(0 6px 10px rgba(0,0,0,.65))!important}
+.boss .ab-face img.tier-battle,.boss .ab-face img.lr-battle,.boss .ab-face img.fdeq-battle{width:132px!important;height:146px!important}
+.ab-card .cf img{width:44px!important;height:44px!important;object-fit:cover!important;border-radius:12px!important;filter:brightness(1.25)!important}
 </style>
 <script id="detail-art-equip-js">
 (function(){try{
@@ -20270,6 +20283,7 @@ function fixSgDialog(){
     }
     bindEquip(dlg);
   }
+  addSwapButton(dlg,id);
 }
 function fixCodex(){
   var wrap=document.getElementById("cdx-detail-wrap");if(!wrap)return;
@@ -20278,15 +20292,110 @@ function fixCodex(){
   var id=idByName(nameEl.textContent);
   if(id&&ART[id])emo.innerHTML='<img class="fd-codex-art" src="'+ART[id]+'" alt="">';
 }
+function sweepHits(){
+  document.querySelectorAll("#c47-ledger,#c47-milestone,#c49-combo,#c48-total,.c45-hit,#c53-combo,.c44-combo,.c46-total").forEach(function(e){e.remove();});
+}
+function fixCards(){
+  document.querySelectorAll(".cdx-card,.sg-mini,.sg-slot").forEach(function(el){
+    if(el.querySelector("img.tier-art,img.lr9-art,img.neko-art")){
+      el.querySelectorAll(".emo,.fc").forEach(function(e){e.remove();});
+    }
+  });
+}
+function idByUnitName(name){
+  var list=(window.SG&&SG.CODEX)||[],n=norm(name),best=null,bestLen=0;
+  for(var i=0;i<list.length;i++){
+    var cn=norm(list[i].name);
+    if(cn&&ART[list[i].id]&&(n===cn||n.indexOf(cn)>=0)&&cn.length>bestLen){best=list[i].id;bestLen=cn.length;}
+  }
+  return best;
+}
+function fixBattle(){
+  document.querySelectorAll(".ab-unit").forEach(function(el){
+    var face=el.querySelector(".ab-face"),nm=el.querySelector(".ab-name");
+    if(!face||!nm)return;
+    var img=face.querySelector("img");
+    if(img){img.classList.add("fdeq-battle");return;}
+    var id=idByUnitName(nm.textContent);
+    if(id&&ART[id])face.innerHTML='<img class="fdeq-battle" src="'+ART[id]+'" alt="">';
+  });
+  document.querySelectorAll(".ab-card").forEach(function(el){
+    var cf=el.querySelector(".cf"),nm=el.querySelector(".cn");
+    if(!cf||!nm||cf.querySelector("img"))return;
+    var id=idByUnitName(nm.textContent);
+    if(id&&ART[id])cf.innerHTML='<img class="fdeq-battle" src="'+ART[id]+'" alt="">';
+  });
+}
+function fixCodexCount(){
+  var grid=document.getElementById("cdx-grid");if(!grid)return;
+  var cards=grid.querySelectorAll(".cdx-card");if(!cards.length)return;
+  var chip=document.querySelector(".cdx-chip.on");
+  var r=chip?chip.dataset.r:"ALL";
+  var total=(window.SG&&SG.CODEX)?SG.CODEX.length:cards.length;
+  var cnt=document.getElementById("cdx-count");
+  if(cnt){
+    var want=(r&&r!=="ALL")?(r+" "+cards.length+"体 ／ 収録 "+total+" 体"):("収録 "+total+" 体 ／ 所持 "+((window.SG&&SG.ownedChars)?SG.ownedChars().length:total)+" 体");
+    if(cnt.textContent!==want)cnt.textContent=want;
+  }
+  var bar=document.querySelector("[data-upg2-bar='codex'] .upg2-count");
+  var more=document.querySelector("[data-upg2-more='codex']");
+  var input=document.querySelector("[data-upg2-bar='codex'] input");
+  var q=input?input.value.trim():"";
+  var matched=0,visible=0;
+  cards.forEach(function(c){
+    if(!q||c.textContent.includes(q))matched++;
+    if(c.style.display!=="none")visible++;
+  });
+  if(bar){
+    var t="表示 "+visible+" / "+matched+" 件（全"+cards.length+"件）";
+    if(bar.textContent!==t)bar.textContent=t;
+  }
+  if(more){
+    var disp=matched>visible?"":"none";
+    if(more.style.display!==disp)more.style.display=disp;
+    var mt="もっと見る（残り"+Math.max(0,matched-visible)+"件）";
+    if(more.textContent!==mt)more.textContent=mt;
+  }
+}
+function addSwapButton(dlg,id){
+  var actions=dlg.querySelector(".actions");
+  if(!actions||actions.querySelector("[data-fdeq-swap]"))return;
+  var b=document.createElement("button");
+  b.type="button";b.className="sg-btn";b.dataset.fdeqSwap="1";b.textContent="選択中の枠に編成";
+  b.addEventListener("click",function(){
+    try{
+      var party=SG.save.party,cur=party.indexOf(id);
+      if(cur>=0&&cur!==formationSlot){var tmp=party[formationSlot];party[formationSlot]=id;party[cur]=tmp;}
+      else party[formationSlot]=id;
+      equipChar=id;
+      if(typeof saveGame==="function")saveGame();
+      if(typeof toast==="function")toast(SG.charName(id)+" を"+(formationSlot+1)+"枠目に編成");
+    }catch(e){}
+    var modal=document.getElementById("sg-modal");if(modal)modal.classList.remove("on");
+    if(window.SG&&SG.renderFormation)SG.renderFormation();
+  });
+  actions.insertBefore(b,actions.firstChild);
+}
 var pending=false;
 function run(){
   if(pending)return;pending=true;
   requestAnimationFrame(function(){pending=false;try{
-    scanArt();fixFd();fixSgDialog();fixCodex();
+    sweepHits();scanArt();fixCards();fixBattle();fixFd();fixSgDialog();fixCodex();fixCodexCount();
   }catch(e){}});
 }
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
-document.addEventListener("click",function(){setTimeout(run,60);},true);
+document.addEventListener("click",function(e){
+  setTimeout(run,60);
+  var card=e.target.closest&&e.target.closest("#sg-formation-body [data-card]");
+  var slot=e.target.closest&&e.target.closest("#sg-formation-body [data-slot]");
+  if(!card&&!slot)return;
+  var id=card?card.dataset.card:((window.SG&&SG.save)?SG.save.party[Number(slot.dataset.slot)]:null);
+  if(!id)return;
+  setTimeout(function(){
+    var fd=document.getElementById("fd-modal");
+    if((!fd||!fd.classList.contains("on"))&&window.openCharDialog)openCharDialog(id);
+  },120);
+},true);
 run();
 }catch(e){}})();
 </script>
