@@ -1258,9 +1258,8 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
 </section>
 <!-- SOSHAGE: FORMATION -->
 <section id="scr-formation" class="screen sg-screen">
-  <div class="sg-head"><button class="sg-back" data-go="scr-main" aria-label="メインへ戻る">←</button>
-    <div><div class="sg-title">👥 編成</div><div class="sg-sub">5体まで出陣・装備もここで変更</div></div>
-    <div class="sg-wallet" data-wallet></div></div>
+  <div class="sg-head fa-head"><button class="sg-back" data-go="scr-main" aria-label="メインへ戻る">←</button>
+    <div class="sg-title fa-title">編成</div></div>
   <div class="sg-scroll" id="sg-formation-body"></div>
   <nav class="sg-bottomnav" data-nav="formation"></nav>
 </section>
@@ -5630,43 +5629,27 @@ function confirmBulkUnequip(){
 }
 function renderFormation(){
   if(!equipChar||!S.chars[equipChar])equipChar=S.party[0];
+  if(formationSlot<0||formationSlot>=S.party.length)formationSlot=0;
   const slots=S.party.map((id,i)=>{
     const r=charRarity(id);
-    return '<button class="sg-slot rar rar-'+r+(i===formationSlot?" sel":"")+'" data-slot="'+i+'"><span class="pos">'+(i<2?"前衛":"後衛")+(i+1)+'</span>'
+    return '<button class="sg-slot fa-slot rar rar-'+r+(i===formationSlot?" sel":"")+'" data-slot="'+i+'" aria-label="'+esc(charName(id))+'（'+(i+1)+'枠目）">'
      +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
-     +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(awakeLv(id)?' 🌟'+awakeLv(id):"")+'<br>戦力 '+fmtPower(charPower(id))+'</div>'+(((S.equipped[id]||{}).weapon&&EQUIP[(S.equipped[id]||{}).weapon]&&EQUIP[(S.equipped[id]||{}).weapon].rarity==="LR")?'<span class="sg-lr-badge">⚡LR武器</span>':"")+'</button>';
+     +'<div class="meta"><b class="r-'+r+'">'+r+'</b> '+fmtPower(charPower(id))+'</div></button>';
   }).join("");
   const cards=ownedChars().sort((a,b)=>RARITIES.indexOf(charRarity(b))-RARITIES.indexOf(charRarity(a))||charPower(b)-charPower(a))
    .map(id=>{
      const r=charRarity(id),inParty=S.party.includes(id);
-     return '<button class="sg-mini rar rar-'+r+(inParty?" inparty":"")+(id===equipChar?" sel":"")+'" data-card="'+id+'">'
+     return '<button class="sg-mini fa-mini rar rar-'+r+(inParty?" inparty":"")+(id===equipChar?" sel":"")+'" data-card="'+id+'" aria-label="'+esc(charName(id))+(inParty?"（編成中）":"")+'">'
       +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
-      +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(inParty?"<br>出陣中":"")+'</div></button>';
+      +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(inParty?' <span class="fa-inparty">編成中</span>':"")+'</div></button>';
    }).join("");
-  const eq=S.equipped[equipChar]||{};
-  const eqSlots=SLOTS.map(slot=>{
-    const eid=eq[slot.id],e=eid?EQUIP[eid]:null;
-    return '<button class="sg-eqslot'+(e?" rar rar-"+e.rarity:"")+'" data-eqslot="'+slot.id+'"><span class="ic">'+(e?esc(e.icon):slot.icon)+'</span>'
-     +'<b>'+(e?esc(e.name):slot.name+"：なし")+'</b><small>'+(e?('<b class="r-'+e.rarity+'">'+e.rarity+'</b> Lv'+equipLv(eid)):"タップで装備")+'</small></button>';
-  }).join("");
   $s("#sg-formation-body").innerHTML=
-   '<div class="sg-card"><b>出陣メンバー（5体）</b> <span class="sg-note">枠をタップしてから、下のカードをタップすると入れ替わります。</span>'
-   +'<div class="sg-party" style="margin-top:10px">'+slots+'</div>'
-   +'<div class="sg-note">編成戦力 <b style="color:#fff">'+fmtPower(partyPower())+'</b> ／ 選択中：'+(formationSlot+1)+'枠目（'+esc(charName(S.party[formationSlot]))+'）</div>'
-   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px">'
-   +'<button class="sg-btn primary" id="sg-bulk-equip">⚔️ 一括装備（最適）</button>'
-   +'<button class="sg-btn" id="sg-bulk-unequip">🧹 一括外し</button></div>'
-   +'<div class="sg-note" style="margin-top:6px">一括装備は編成中の全キャラに戦力最大の組み合わせを装備します。同じ装備は1人だけが付けられます（装備中は付け替え）。</div></div>'
-   +'<p class="sg-note">所持キャラ（スクロールして選択）</p><div class="sg-list">'+cards+'</div>'
-   +'<div class="sg-card" style="margin-top:14px"><div class="sg-row"><div style="font-size:44px">'+esc(charEmoji(equipChar))+'</div>'
-   +'<div class="sg-grow"><b>'+esc(charName(equipChar))+'</b> <span class="sg-tag">Lv'+charLv(equipChar)+'</span>'
-   +'<div class="sg-note">武器1＋防具5種を装備可能。部位をタップして装備を変更。</div></div></div>'
-   +'<div class="sg-eqslots">'+eqSlots+'</div>'
-   +'<button class="sg-btn" id="sg-form-enhance">🔨 このキャラを強化</button></div>';
-  $s("#sg-bulk-equip").addEventListener("click",bulkEquipOptimal);
-  $s("#sg-bulk-unequip").addEventListener("click",confirmBulkUnequip);
-  $$s("[data-slot]").forEach(b=>b.addEventListener("click",()=>{formationSlot=Number(b.dataset.slot);equipChar=S.party[formationSlot];renderFormation();}));
-  $$s("[data-card]").forEach(b=>b.addEventListener("click",()=>{
+   '<div class="fa-power">合計戦力 <b>'+fmtPower(partyPower())+'</b></div>'
+   +'<div class="fa-party">'+slots+'</div>'
+   +'<div class="sg-list fa-owned">'+cards+'</div>'
+   +'<button class="fa-battle" id="fa-battle-start" type="button">バトル開始</button>';
+  $$s("#sg-formation-body [data-slot]").forEach(b=>b.addEventListener("click",()=>{formationSlot=Number(b.dataset.slot);equipChar=S.party[formationSlot];renderFormation();}));
+  $$s("#sg-formation-body [data-card]").forEach(b=>b.addEventListener("click",()=>{
     const id=b.dataset.card,cur=S.party.indexOf(id);
     if(cur===formationSlot){equipChar=id;renderFormation();return;}
     if(cur>=0){const tmp=S.party[formationSlot];S.party[formationSlot]=id;S.party[cur]=tmp;}
@@ -5675,8 +5658,7 @@ function renderFormation(){
     toast(charName(id)+" を"+(formationSlot+1)+"枠目に編成");
     renderFormation();
   }));
-  $$s("[data-eqslot]").forEach(b=>b.addEventListener("click",()=>openEquipPicker(equipChar,b.dataset.eqslot)));
-  $s("#sg-form-enhance").addEventListener("click",()=>{enhanceTab="char";enhanceSel=equipChar;goScreen("scr-enhance");});
+  $s("#fa-battle-start").addEventListener("click",()=>{try{sfx.select();}catch(e){}goScreen("scr-quest");});
   renderWallets();
 }
 function openEquipPicker(charId,slotId){
@@ -19751,6 +19733,12 @@ function wrap(name,after){
 wrap("renderCodex",decorateCodex);
 wrap("renderFormation",decorateFormation);
 try{decorateCodex();decorateFormation();}catch(e){}
+var __faPending=false;
+function __faSchedule(){if(__faPending)return;__faPending=true;
+ setTimeout(function(){__faPending=false;try{decorateFormation();}catch(e){}},0);}
+var __faBody=document.getElementById("sg-formation-body");
+if(__faBody&&window.MutationObserver)
+ new MutationObserver(__faSchedule).observe(__faBody,{childList:true});
 })();
 </script>
 
@@ -19834,8 +19822,81 @@ function wrap(name,after){
 wrap("renderCodex",decorateCodex);
 wrap("renderFormation",decorateFormation);
 try{decorateCodex();decorateFormation();}catch(e){}
+var __faPending=false;
+function __faSchedule(){if(__faPending)return;__faPending=true;
+ setTimeout(function(){__faPending=false;try{decorateFormation();}catch(e){}},0);}
+var __faBody=document.getElementById("sg-formation-body");
+if(__faBody&&window.MutationObserver)
+ new MutationObserver(__faSchedule).observe(__faBody,{childList:true});
 })();
 </script>
+
+
+<style id="formation-a-style">
+/* ===== 編成画面 案Aシンプル化（2026-12-13 たろ選択） =====
+   主役はカード。候補セクションなし。補助パネル・チップ・検索バーは編成画面に出さない。
+   発熱対策: box-shadowアニメーション禁止、画面外カードは既存.neko-pausedで停止、
+   contain:layout paint、content-visibility、prefers-reduced-motion全停止。 */
+#scr-formation .fa-head{padding:12px 14px}
+#scr-formation .fa-title{font-size:26px;font-weight:900;letter-spacing:.06em}
+#sg-formation-body{padding:14px 14px 96px}
+#sg-formation-body .fa-power{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;
+  font-size:17px;font-weight:800;color:#ffd94d;padding:2px 2px 12px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:16px}
+#sg-formation-body .fa-power b{font-size:24px;color:#ffd94d;letter-spacing:.02em}
+/* 編成中5人: 3+2で大きく */
+#sg-formation-body .fa-party{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:22px}
+#sg-formation-body .fa-slot{grid-column:span 2}
+#sg-formation-body .fa-slot:nth-child(4){grid-column:2/span 2}
+#sg-formation-body .fa-slot:nth-child(5){grid-column:4/span 2}
+/* カード共通（編成中・所持） */
+#sg-formation-body .fa-slot,#sg-formation-body .fa-mini{
+  position:relative;overflow:hidden;aspect-ratio:5/7;min-height:0;padding:0;color:#fff;text-align:center;
+  display:flex;flex-direction:column;justify-content:flex-end;contain:layout paint;
+  border-radius:6px;background:linear-gradient(180deg,#1d2138,#0d0f1e);cursor:pointer}
+#sg-formation-body .fa-slot .fc,#sg-formation-body .fa-mini .fc{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1;z-index:1}
+#sg-formation-body .fa-slot .fc{font-size:64px}
+#sg-formation-body .fa-mini .fc{font-size:46px}
+#sg-formation-body .fa-slot .nm,#sg-formation-body .fa-mini .nm{
+  position:relative;z-index:7;width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(42,2,7,.75));border-top:1px solid rgba(212,175,55,.55);
+  font-weight:900;padding:5px 4px 1px;margin:0}
+#sg-formation-body .fa-slot .nm{font-size:14px}
+#sg-formation-body .fa-mini .nm{font-size:12.5px}
+#sg-formation-body .fa-slot .meta,#sg-formation-body .fa-mini .meta{
+  position:relative;z-index:7;width:100%;box-sizing:border-box;background:rgba(0,0,0,.82);
+  color:#ffb3ba;padding:1px 4px 6px;margin:0}
+#sg-formation-body .fa-slot .meta{font-size:12.5px}
+#sg-formation-body .fa-mini .meta{font-size:11.5px;color:#cfd6ea}
+/* 選択中の枠・編成中表示（シンプルに枠だけ） */
+#sg-formation-body .fa-slot.sel{outline:3px solid #ffd94d;outline-offset:2px}
+#sg-formation-body .fa-mini.inparty{outline:3px solid #5dca8a;outline-offset:-3px}
+#sg-formation-body .fa-mini .fa-inparty{color:#5dca8a;font-weight:900}
+/* 所持キャラ: カードでズラっと */
+#sg-formation-body .fa-owned{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#sg-formation-body .fa-mini{content-visibility:auto;contain-intrinsic-size:auto 150px}
+/* LR完成形装飾との整合: 名前バーの余白をカード下部に合わせる */
+#sg-formation-body .neko-lr.fa-slot .nm,#sg-formation-body .neko-lr.fa-mini .nm{margin-top:0}
+#sg-formation-body .neko-lr .lr9-art{height:100%;padding:4px 4px 34px}
+#sg-formation-body .neko-lr .neko-art{object-position:center 38%}
+/* レアリティのbox-shadowアニメーションは編成画面では止める（発熱対策） */
+#sg-formation-body .fa-slot,#sg-formation-body .fa-mini{animation:none!important}
+#sg-formation-body .neko-lr{box-shadow:0 0 14px rgba(225,29,46,.55),inset 0 0 14px rgba(42,2,7,.9)!important}
+/* 補助パネル・ヒント・検索バーは編成画面に出さない（他画面はそのまま） */
+#sg-formation-body .sg-profile,#sg-formation-body .sg-longpress-hint,
+#sg-formation-body [data-upg-formation],#sg-formation-body [data-upg2-bar="formation"]{display:none!important}
+#sg-formation-body [data-upg2-more="formation"]{width:100%;margin-top:14px;padding:14px;font-size:16px;font-weight:900}
+/* 大きなバトル開始ボタン（スクロールしても下部に見える） */
+#sg-formation-body .fa-battle{position:sticky;bottom:10px;z-index:30;display:block;width:100%;
+  margin-top:20px;padding:18px 12px;border:0;border-radius:16px;cursor:pointer;
+  background:linear-gradient(180deg,#ff3b47,#d91425);color:#fff;font-size:21px;font-weight:900;letter-spacing:.08em;
+  box-shadow:0 10px 26px rgba(217,20,37,.45)}
+#sg-formation-body .fa-battle:active{transform:scale(.98)}
+@media (prefers-reduced-motion: reduce){
+  #sg-formation-body .fa-battle{transition:none}
+  #sg-formation-body .fa-battle:active{transform:none}
+}
+</style>
 
 </body>
 </html>
