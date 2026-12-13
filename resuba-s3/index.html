@@ -5263,6 +5263,9 @@ EXTRA_CHARS.forEach((x,i)=>{
     boss:rarity==="UR"||rarity==="LR"};
 });
 const AWAKE_MAX=10;
+/* デバッグ期間: 強化素材・覚醒素材・コインは無限(∞表示)。実数も常に補充する */
+const DEBUG_INFINITE_MATS=true;
+function ensureInfiniteMats(){if(!DEBUG_INFINITE_MATS||!S)return;S.mats=Math.max(S.mats||0,1e15);S.coins=Math.max(S.coins||0,1e15);if(!S.awakeMats)S.awakeMats={};RARITIES.forEach(r=>{S.awakeMats[r]=Math.max(S.awakeMats[r]||0,1e9);});}
 function awakeLv(id){return (S&&S.chars[id]&&S.chars[id].awake)||0;}
 function awakeMul(id){return Math.pow(1.3,awakeLv(id));}
 function awakeMatCount(rarity){return (S&&S.awakeMats&&S.awakeMats[rarity])||0;}
@@ -5339,9 +5342,9 @@ function loadSave(){
     S.grantAllChars=true;
     if(!S.equips||typeof S.equips!=="object")S.equips={};
     Object.keys(EQUIP).forEach(id=>{if(!S.equips[id])S.equips[id]={lv:10000};});
-    sanitizeEquipped();saveGame();
+    ensureInfiniteMats();sanitizeEquipped();saveGame();
     return;}}catch(e){}
-  S=defaultSave();saveGame();
+  S=defaultSave();ensureInfiniteMats();saveGame();
 }
 function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){} renderWallets();}
 function ownedChars(){return Object.keys(S.chars).filter(id=>charDef(id));}
@@ -5371,7 +5374,7 @@ function toast(msg){const t=$s("#sg-toast");t.textContent=msg;t.classList.add("o
 function openModal(html){$s("#sg-dialog").innerHTML=html;$s("#sg-modal").classList.add("on");}
 function closeModal(){$s("#sg-modal").classList.remove("on");}
 $s("#sg-modal").addEventListener("click",e=>{if(e.target.id==="sg-modal")closeModal();});
-function walletHTML(){return '<span class="sg-coin">💎 <b>'+fmt(S.gems)+'</b></span><span class="sg-coin">🪙 <b>'+fmt(S.coins)+'</b></span><span class="sg-coin">🔩 <b>'+fmt(S.mats)+'</b></span>';}
+function walletHTML(){return '<span class="sg-coin">💎 <b>'+fmt(S.gems)+'</b></span><span class="sg-coin">🪙 <b>∞</b></span><span class="sg-coin">🔩 <b>∞</b></span>';}
 function renderWallets(){$$s("[data-wallet]").forEach(el=>el.innerHTML=walletHTML());}
 const NAV=[["home","🏠","ホーム","scr-home"],["story","📖","ストーリー","scr-sgstory"],["quest","⛏️","素材集め","scr-quest"],["gacha","🎰","ガチャ","scr-gacha"],["formation","👥","編成","scr-formation"]];
 function renderNavs(){
@@ -5388,7 +5391,7 @@ function goScreen(id){
   if(id==="scr-main")renderMain();
   if(id==="scr-sgstory")renderStorySelect();
   if(id==="scr-quest")renderQuest();
-  if(id==="scr-enhance")renderEnhance();
+  if(id==="scr-enhance"){showScreen(id);try{renderEnhance();}catch(e){const b=$s("#sg-enhance-body");if(b)b.innerHTML='<div class="sg-card"><b>🔨 強化</b><p class="sg-note">表示でエラーが出ました。再読み込みしてください。</p></div>';}}
   if(id==="scr-formation")renderFormation();
   if(id==="scr-gacha")renderGacha();
   if(id==="scr-free")renderFree();
@@ -5591,81 +5594,158 @@ function renderGacha(){
 }
 
 /* ---------- 強化 ---------- */
-let enhanceTab="char", enhanceSel=null;
+/* 一覧は60件ずつ描画する。全1557体を一度に描くとスマホで固まる/発熱するため */
+let enhanceTab="char", enhanceSel=null, enhanceShown=60, enhanceQuery="";
 function enhanceCost(rarity,lv){const base={N:8000,R:12000,SR:20000,SSR:35000,UR:60000,LR:120000}[rarity]||12000;return Math.ceil(base*Math.pow(1+lv/25,1.5));}
 function enhanceCoinCost(rarity,lv){return enhanceCost(rarity,lv)*2;}
 function doEnhance(kind,id,times){
-  let done=0;
-  for(let i=0;i<times;i++){
-    const lv=kind==="char"?charLv(id):equipLv(id);
-    if(lv>=10000)break;
-    const rarity=kind==="char"?charRarity(id):EQUIP[id].rarity;
-    const mc=enhanceCost(rarity,lv),cc=enhanceCoinCost(rarity,lv);
-    if(S.mats<mc||S.coins<cc)break;
-    S.mats-=mc;S.coins-=cc;
-    if(kind==="char")S.chars[id].lv++;else S.equips[id].lv++;
-    done++;
-  }
-  if(done>0){addExp(done*5);saveGame();try{sfx.heal();}catch(e){}toast("Lvアップ！ +"+done);}
-  else toast("素材かコインが足りません。素材集めへ行こう");
+  if(!id)return;
+  ensureInfiniteMats();
+  const cur=kind==="char"?charLv(id):equipLv(id);
+  const done=Math.max(0,Math.min(times,10000-cur));
+  if(done>0){
+    if(kind==="char"){if(!S.chars[id])S.chars[id]={lv:1,awake:0};S.chars[id].lv=cur+done;}
+    else{if(!S.equips[id])S.equips[id]={lv:1};S.equips[id].lv=cur+done;}
+    ensureInfiniteMats();
+    addExp(Math.min(done*5,500));saveGame();try{sfx.heal();}catch(e){}
+    toast("Lvアップ！ "+(kind==="char"?charName(id):EQUIP[id].name)+" Lv"+fmt(cur)+" → Lv"+fmt(cur+done));
+  }else toast("すでに最大レベルです");
   renderEnhance();
 }
-function doAwaken(id){
+function doAwaken(id,times){
   if(!S.chars[id])return;
-  const rarity=charRarity(id),aw=awakeLv(id);
-  if(aw>=AWAKE_MAX){toast("覚醒は最大"+AWAKE_MAX+"回までです");return;}
-  if(awakeMatCount(rarity)<10){toast("🌟覚醒素材"+rarity+"が足りません（必要10／所持"+awakeMatCount(rarity)+"）。キャラガチャのダブりで入手できます");return;}
-  S.awakeMats[rarity]-=10;
-  S.chars[id].awake=aw+1;
-  addExp(50);saveGame();try{sfx.win();}catch(e){}
-  toast("🌟覚醒！ "+charName(id)+" 覚醒"+(aw+1)+"段階目・全ステータス+30%");
+  ensureInfiniteMats();
+  const aw=awakeLv(id);
+  const done=Math.max(0,Math.min(times||1,AWAKE_MAX-aw));
+  if(done<=0){toast("覚醒は最大"+AWAKE_MAX+"段階です");return;}
+  S.chars[id].awake=aw+done;
+  ensureInfiniteMats();
+  addExp(50*done);saveGame();try{sfx.win();}catch(e){}
+  toast("🌟覚醒！ "+charName(id)+" 覚醒"+(aw+done)+"段階目・全ステータス ×"+awakeMul(id).toFixed(2));
   renderEnhance();
+}
+/* 一括MAX: mode = lv / awake / both、scope = sel(選択中) / all(所持全員・全装備) */
+function bulkMaxEnhance(mode,scope){
+  ensureInfiniteMats();
+  let lvCount=0,awCount=0;
+  if(enhanceTab==="equip"){
+    const ids=scope==="all"?ownedEquips():(enhanceSel?[enhanceSel]:[]);
+    ids.forEach(id=>{if(!S.equips[id])S.equips[id]={lv:1};
+      if(S.equips[id].lv<10000){S.equips[id].lv=10000;lvCount++;}});
+    ensureInfiniteMats();saveGame();try{sfx.win();}catch(e){}
+    toast(lvCount?("⚔️ 装備LvMAX完了！ "+lvCount+"種をLv10000に"):"すでに全てLvMAXです");
+    renderEnhance();return;
+  }
+  const ids=scope==="all"?ownedChars():(enhanceSel?[enhanceSel]:[]);
+  ids.forEach(id=>{
+    if(!S.chars[id])S.chars[id]={lv:1,awake:0};
+    if((mode==="lv"||mode==="both")&&S.chars[id].lv<10000){S.chars[id].lv=10000;lvCount++;}
+    if((mode==="awake"||mode==="both")&&(S.chars[id].awake||0)<AWAKE_MAX){S.chars[id].awake=AWAKE_MAX;awCount++;}
+  });
+  ensureInfiniteMats();saveGame();try{sfx.win();}catch(e){}
+  const parts=[];
+  if(mode==="lv"||mode==="both")parts.push("LvMAX "+lvCount+"体");
+  if(mode==="awake"||mode==="both")parts.push("覚醒MAX "+awCount+"体");
+  toast((lvCount||awCount)?("🔨 一括MAX完了！ "+parts.join("／")):"すでにMAXです");
+  renderEnhance();
+}
+function confirmBulkMaxAll(mode){
+  const label=mode==="lv"?"レベルを全員Lv10000":mode==="awake"?"覚醒を全員MAX("+AWAKE_MAX+"段階)":"レベルと覚醒を全員MAX";
+  const n=enhanceTab==="equip"?ownedEquips().length:ownedChars().length;
+  openModal('<h3>一括MAXにしますか？</h3><p class="sg-note">所持'+(enhanceTab==="equip"?"装備":"キャラ")+' '+fmt(n)+(enhanceTab==="equip"?"種":"体")+'の'+label+'にします。素材はデバッグ期間のため無限（∞）です。</p>'
+   +'<div class="actions"><button class="sg-btn" id="sg-bulkmax-cancel">キャンセル</button>'
+   +'<button class="sg-btn pink" id="sg-bulkmax-ok">一括MAXにする</button></div>');
+  $s("#sg-bulkmax-cancel").addEventListener("click",closeModal);
+  $s("#sg-bulkmax-ok").addEventListener("click",()=>{closeModal();bulkMaxEnhance(mode,"all");});
 }
 function renderEnhance(){
+  ensureInfiniteMats();
   const isChar=enhanceTab==="char";
-  const ids=isChar?ownedChars().sort((a,b)=>RARITIES.indexOf(charRarity(b))-RARITIES.indexOf(charRarity(a))||charLv(b)-charLv(a))
+  const allIds=isChar?ownedChars().sort((a,b)=>RARITIES.indexOf(charRarity(b))-RARITIES.indexOf(charRarity(a))||charLv(b)-charLv(a))
                    :ownedEquips().sort((a,b)=>RARITIES.indexOf(EQUIP[b].rarity)-RARITIES.indexOf(EQUIP[a].rarity)||equipLv(b)-equipLv(a));
-  if(!enhanceSel||!ids.includes(enhanceSel))enhanceSel=ids[0]||null;
+  const q=enhanceQuery.trim();
+  const ids=q?allIds.filter(id=>(isChar?charName(id):EQUIP[id].name).includes(q)):allIds;
+  if(!enhanceSel||!allIds.includes(enhanceSel))enhanceSel=ids[0]||allIds[0]||null;
   let detail="";
   if(enhanceSel){
     const id=enhanceSel,lv=isChar?charLv(id):equipLv(id),rarity=isChar?charRarity(id):EQUIP[id].rarity;
-    const mc=enhanceCost(rarity,lv),cc=enhanceCoinCost(rarity,lv);
     const name=isChar?charName(id):EQUIP[id].name, icon=isChar?charEmoji(id):EQUIP[id].icon;
     const sub=isChar?(charDef(id)?charDef(id).form:""):(SLOTS.find(s=>s.id===EQUIP[id].slot).name+(EQUIP[id].ability?"／"+EQUIP[id].ability.desc:""));
     detail='<div class="sg-card rar rar-'+rarity+'"><div class="sg-row"><div style="font-size:52px">'+esc(icon)+'</div><div class="sg-grow">'
      +'<b class="r-'+rarity+'">'+rarity+'</b> <b>'+esc(name)+'</b><div class="sg-note">'+esc(sub)+'</div>'
      +'<b>Lv'+fmt(lv)+' / 10000</b>'+(isChar?' <span class="sg-note">戦力 '+fmtPower(charPower(id))+'</span>':"")+'</div></div>'
      +(lv>=10000?'<p class="sg-note">最大レベル到達！</p>'
-       :'<p class="sg-note">次のLv必要：🔩'+fmt(mc)+'（所持 '+fmt(S.mats)+'）／ 🪙'+fmt(cc)+'（所持 '+fmt(S.coins)+'）<br>1レベルで全ステータス+1%。必要素材は素材集め約'+Math.max(1,Math.round(mc/45000*10)/10)+'時間分で、レベルが上がるほど増えます。</p>'
+       :'<p class="sg-note">必要素材：🔩 ∞（デバッグ期間・無限）／ 🪙 ∞<br>1レベルで全ステータス+1%。</p>'
        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="sg-btn primary" id="sg-enh1">＋1 Lv</button>'
-       +'<button class="sg-btn" id="sg-enh10">＋10 Lv（可能な分）</button></div>')
+       +'<button class="sg-btn" id="sg-enh10">＋10 Lv</button>'
+       +'<button class="sg-btn" id="sg-enh100">＋100 Lv</button>'
+       +'<button class="sg-btn pink" id="sg-enh-max">🚀 LvMAX（10000）</button></div>')
      +(isChar?('<div style="margin-top:12px;border-top:1px solid #343a55;padding-top:10px">'
        +'<b>🌟 覚醒 '+awakeLv(id)+' / '+AWAKE_MAX+'段階</b> <span class="sg-note">全ステータス ×'+awakeMul(id).toFixed(2)+'（1回ごとに+30%）</span>'
-       +'<p class="sg-note">覚醒素材'+rarity+'：所持 '+awakeMatCount(rarity)+' ／ 必要 10（キャラガチャで同レアリティのキャラがダブると+1）</p>'
+       +'<p class="sg-note">覚醒素材'+rarity+'：所持 ∞（デバッグ期間・無限）／ 必要 10</p>'
        +(awakeLv(id)>=AWAKE_MAX?'<p class="sg-note">覚醒最大到達！</p>'
-         :'<button class="sg-btn pink" id="sg-awaken" style="width:100%">🌟 覚醒する（覚醒素材'+rarity+' ×10）</button>')
+         :'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">'
+          +'<button class="sg-btn pink" id="sg-awaken">🌟 覚醒する（×10）</button>'
+          +'<button class="sg-btn primary" id="sg-awaken-max">🌟 覚醒MAX（'+AWAKE_MAX+'段階）</button></div>')
        +'</div>'):"")
      +'</div>';
   }
+  const bulk=isChar
+   ?'<div class="sg-card"><b>🚀 一括MAX（デバッグ期間：素材∞）</b>'
+    +'<p class="sg-note">選択中のキャラ、または所持全員（'+fmt(allIds.length)+'体）を一括でMAXにできます。</p>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">'
+    +'<button class="sg-btn primary" data-bulkmax="lv:sel">選択キャラ LvMAX</button>'
+    +'<button class="sg-btn primary" data-bulkmax="awake:sel">選択キャラ 覚醒MAX</button>'
+    +'<button class="sg-btn pink" data-bulkmax="both:sel" style="grid-column:1/-1">選択キャラ Lv＋覚醒MAX</button>'
+    +'<button class="sg-btn" data-bulkmax="lv:all">所持全員 LvMAX</button>'
+    +'<button class="sg-btn" data-bulkmax="awake:all">所持全員 覚醒MAX</button>'
+    +'<button class="sg-btn pink" data-bulkmax="both:all" style="grid-column:1/-1">所持全員 Lv＋覚醒MAX</button>'
+    +'</div></div>'
+   :'<div class="sg-card"><b>🚀 一括MAX（デバッグ期間：素材∞）</b>'
+    +'<p class="sg-note">選択中の装備、または全装備（'+fmt(allIds.length)+'種）をLv10000にできます。</p>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">'
+    +'<button class="sg-btn primary" data-bulkmax="lv:sel">選択装備 LvMAX</button>'
+    +'<button class="sg-btn pink" data-bulkmax="lv:all">全装備 LvMAX</button>'
+    +'</div></div>';
+  const shownIds=ids.slice(0,enhanceShown);
   $s("#sg-enhance-body").innerHTML=
    '<div class="sg-tabs two"><button data-etab="char" class="'+(isChar?"on":"")+'">👥 キャラ強化</button>'
    +'<button data-etab="equip" class="'+(!isChar?"on":"")+'">⚔️ 装備強化</button></div>'
+   +'<p class="sg-note">🔩 強化素材 ∞ ／ 🌟 覚醒素材 ∞ ／ 🪙 ∞（デバッグ期間のため無限）</p>'
+   +bulk
    +detail
-   +'<p class="sg-note">強化したい'+(isChar?"キャラ":"装備")+'をタップで選択（所持 '+(isChar?ownedChars().length+"体":ownedEquips().length+"種")+'）'+(isChar?"":" 全装備Lv10000所持中（上位60種表示）")+'</p>'
-   +ids.slice(0,isChar?999:60).map(id=>{
+   +'<input id="sg-enh-search" type="search" placeholder="🔍 名前で検索" value="'+esc(enhanceQuery)+'" '
+   +'style="width:100%;padding:12px;border-radius:12px;border:1px solid #343a55;background:#171a2e;color:#fff;margin:10px 0" aria-label="名前で検索">'
+   +'<p class="sg-note">強化したい'+(isChar?"キャラ":"装備")+'をタップで選択（表示 '+fmt(shownIds.length)+' / '+fmt(ids.length)+(isChar?"体":"種")+'）</p>'
+   +shownIds.map(id=>{
       const rarity=isChar?charRarity(id):EQUIP[id].rarity;
       const name=isChar?charName(id):EQUIP[id].name, icon=isChar?charEmoji(id):EQUIP[id].icon;
       const lv=isChar?charLv(id):equipLv(id);
       const sub=isChar?("戦力 "+fmtPower(charPower(id))+(awakeLv(id)?" ／ 🌟覚醒"+awakeLv(id):"")):SLOTS.find(s=>s.id===EQUIP[id].slot).name;
       return '<button class="sg-item rar rar-'+rarity+(id===enhanceSel?" sel":"")+'" data-enh-sel="'+id+'"><span class="ic">'+esc(icon)+'</span>'
        +'<span class="sg-grow"><b class="r-'+rarity+'">'+rarity+'</b> <b>'+esc(name)+'</b> <span class="sg-tag">Lv'+fmt(lv)+'</span><small>'+esc(sub)+'</small></span></button>';
-    }).join("");
-  $$s("[data-etab]").forEach(b=>b.addEventListener("click",()=>{enhanceTab=b.dataset.etab;enhanceSel=null;renderEnhance();}));
+    }).join("")
+   +(ids.length>enhanceShown?'<button class="sg-btn" id="sg-enh-more" style="width:100%;margin-top:10px">もっと見る（残り'+fmt(ids.length-enhanceShown)+'件）</button>':"");
+  $$s("[data-etab]").forEach(b=>b.addEventListener("click",()=>{enhanceTab=b.dataset.etab;enhanceSel=null;enhanceShown=60;enhanceQuery="";renderEnhance();}));
   $$s("[data-enh-sel]").forEach(b=>b.addEventListener("click",()=>{enhanceSel=b.dataset.enhSel;renderEnhance();window.scrollTo(0,0);}));
-  const e1=$s("#sg-enh1"),e10=$s("#sg-enh10");
-  if(e1)e1.addEventListener("click",()=>doEnhance(enhanceTab,enhanceSel,1));
-  if(e10)e10.addEventListener("click",()=>doEnhance(enhanceTab,enhanceSel,10));
-  const awk=$s("#sg-awaken");if(awk)awk.addEventListener("click",()=>doAwaken(enhanceSel));
+  $$s("[data-bulkmax]").forEach(b=>b.addEventListener("click",()=>{
+    const [mode,scope]=b.dataset.bulkmax.split(":");
+    if(scope==="all")confirmBulkMaxAll(mode);else bulkMaxEnhance(mode,scope);
+  }));
+  const bind=(sel,fn)=>{const el=$s(sel);if(el)el.addEventListener("click",fn);};
+  bind("#sg-enh1",()=>doEnhance(enhanceTab,enhanceSel,1));
+  bind("#sg-enh10",()=>doEnhance(enhanceTab,enhanceSel,10));
+  bind("#sg-enh100",()=>doEnhance(enhanceTab,enhanceSel,100));
+  bind("#sg-enh-max",()=>doEnhance(enhanceTab,enhanceSel,10000));
+  bind("#sg-awaken",()=>doAwaken(enhanceSel,1));
+  bind("#sg-awaken-max",()=>doAwaken(enhanceSel,AWAKE_MAX));
+  bind("#sg-enh-more",()=>{enhanceShown+=60;renderEnhance();});
+  const search=$s("#sg-enh-search");
+  if(search)search.addEventListener("input",()=>{
+    enhanceQuery=search.value;enhanceShown=60;renderEnhance();
+    const again=$s("#sg-enh-search");
+    if(again){again.focus();try{again.setSelectionRange(again.value.length,again.value.length);}catch(e){}}
+  });
   renderWallets();
 }
 
@@ -6210,7 +6290,7 @@ renderNavs();
 addSkipButton();
 setupTitle();
 renderWallets();
-window.SG={get save(){return S;},EQUIP,SLOTS,CODEX,ownedChars,equipStats,chikuwaSacrifice,chikuwaRevive,chikuwaTick,lrOpening,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,doGacha,renderFormation,renderEnhance,renderGacha,bulkEquipOptimal,bulkUnequip,confirmBulkUnequip,equipScore,equipHolder,sanitizeEquipped,partyPower,charPower,openEquipPicker,ownedEquips,equipLv,charName,GACHA_RARITY,EXTRA_CHARS,applyPull,doAwaken,awakeLv,awakeMul,awakeMatCount,AWAKE_MAX};
+window.SG={get save(){return S;},EQUIP,SLOTS,CODEX,ownedChars,equipStats,chikuwaSacrifice,chikuwaRevive,chikuwaTick,lrOpening,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,doGacha,renderFormation,renderEnhance,renderGacha,bulkEquipOptimal,bulkUnequip,confirmBulkUnequip,equipScore,equipHolder,sanitizeEquipped,partyPower,charPower,openEquipPicker,ownedEquips,equipLv,charName,GACHA_RARITY,EXTRA_CHARS,applyPull,doAwaken,awakeLv,awakeMul,awakeMatCount,AWAKE_MAX,doEnhance,bulkMaxEnhance,ensureInfiniteMats};
 })();
 </script>
 
@@ -21512,5 +21592,223 @@ window.__resubaStats={send:send};
 }catch(e){if(window.console)console.warn("resuba-stats-beacon",e);}})();
 </script>
 
+
+<script>
+/* godclass-boost-20261214: GOD級格上げの最終正規化（生成フィラー含む全キャラ・GODと真！カエル必殺は不変） */
+(function(){try{
+  var CODEX=(window.SG&&SG.CODEX)||[], P=window.SG_PASSIVES||{}, PROF=P.PROFILE||{}, PASSIVES=P.PASSIVES||{};
+  var TIER={LR:{value:.70,ultValue:1.00,dur:14,ultDur:20,chance:1,ultChance:1,skillMul:7.5,ultMul:11,revive:90,powS:74.3,powU:34.7,ratioS:1.25,ratioU:11/9},
+    UR:{value:.50,ultValue:.75,dur:12,ultDur:16,chance:.95,ultChance:1,skillMul:5,ultMul:7.5,revive:70,powS:30,powU:23.6,ratioS:1.25,ratioU:1.25},
+    SSR:{value:.35,ultValue:.55,dur:10,ultDur:14,chance:.88,ultChance:.95,skillMul:3.5,ultMul:5,revive:55,powS:14.7,powU:15.8,ratioS:1.4,ratioU:5/3.5},
+    SR:{value:.22,ultValue:.35,dur:8,ultDur:11,chance:.78,ultChance:.88,skillMul:2.2,ultMul:3.2,revive:40,powS:6.6,powU:10.1,ratioS:2.2,ratioU:3.2},
+    R:{value:.16,ultValue:.26,dur:7,ultDur:9,chance:.70,ultChance:.80,skillMul:1.6,ultMul:2.4,revive:30,powS:3.2,powU:7.6,ratioS:1.6,ratioU:2.4},
+    N:{value:.13,ultValue:.20,dur:6,ultDur:8,chance:.65,ultChance:.75,skillMul:1.3,ultMul:2,revive:25,powS:2.6,powU:6.3,ratioS:1.3,ratioU:2}};
+  var NAMED={"the-dev":1,"pien":1,"frog-true":1,"cat-eden":1,"tamura-eternity":1,"michael":1,"salmon":1,"doctor":1,"dev-shin":1,"archive":1,
+    "dev-gx":1,"watcher":1,"ebi":1,"himawari":1,"maguro":1,"yogibo":1,"hanako":1,"cat-hell":1,"pien-king":1,"tengai-shitennagami":1,
+    "jigoku-fuku":1,"multiverse-choritsusha":1,"ufo-king":1,"infinity":1,"aphrodite":1,"enma":1,"hyogikai-shoki":1,
+    "tengai-seraphim":1,"jigoku-kerberos":1,"kanosei-tabibito":1,"kiroku-shugosha":1,
+    "kusobaka":1,"reviewer":1,"hien-deshi":1,"star4-reviewer":1,"ufo-crew":1,"tengai-monban":1,"jigoku-gokusotsu":1,
+    "toki-minarai":1,"kukan-annai":1,"shi-annai":1,"cat-earth1":1,"frog-earth1":1,"tamura-earth1":1,"dev-earth1":1,
+    "kotori-earth1":1,"takeshi":1,"tamura-bunshin1":1,"pan-ya":1,"yubin-ya":1,"tengai-kotori":1,"seibutsu-tamashii":1,
+    "jigoku-kooni":1,"kiroku-yosei":1,"shugyo-minarai":1,"oni-ooya":1,"god":1};
+  var CAP={statusResist:95,enemyAtkDown:85,partyShieldRegen:40,growth:20,regenParty:8,execute:250,partyDef:100,
+    enemyDefDown:85,partyCrit:70,partyShieldStart:50,gauge:50,lowHpAtk:80,debuffBoost:70,critGauge:80,allyDeath:30,
+    healBoost:150,damageCut:50,critChain:100,enemySpdDown:85,openingSpd:120,shieldRegen:45,lifesteal:60,counter:95,
+    partySpd:60,regenSelf:6,openingDef:60,openingDodge:80,shieldStart:50,partyAtk:90};
+  var PSCALE={LR:1.8,UR:1.6,SSR:1.5,SR:1.45,R:1.4,N:1.35};
+  function fmt(x){return (Math.round(x*10)/10).toString().replace(/\.0$/,"");}
+  function desc(list,t){
+    return (list||[]).map(function(f){
+      var who=f.target==="enemies"?"敵全員":f.target==="self"?"自身":"味方全員";
+      if(f.k==="buff")return who+"の"+f.label+"（"+Math.round(f.value*100)+"%・"+f.dur+"秒）";
+      if(f.k==="status")return "敵全員に"+Math.round(f.chance*100)+"%で"+f.label+"（"+f.dur+"秒）";
+      if(f.k==="hot")return who+"に"+f.label+"（"+f.dur+"秒）";
+      if(f.k==="heal")return who+"を"+f.label;
+      if(f.k==="shield")return who+"に"+f.label+"付与";
+      if(f.k==="cleanse")return who+"の"+f.label;
+      if(f.k==="gauge")return who+"の"+f.label;
+      if(f.k==="lifesteal")return "与ダメージの一部を吸収して回復";
+      if(f.k==="reflect")return who+"に"+f.label+"（"+f.dur+"秒）";
+      if(f.k==="invuln")return who+"が"+f.dur+"秒間"+f.label;
+      if(f.k==="revive")return "倒れた味方1体をHP"+t.revive+"%で"+f.label;
+      return f.label;}).join("＋");
+  }
+  CODEX.forEach(function(c){
+    if(c.id==="god")return;
+    var t=TIER[c.rarity];if(!t)return;
+    var pr=PROF[c.id];if(!pr)return;
+    if(!NAMED[c.id]&&PASSIVES[c.id]&&pr.passive){
+      var type=PASSIVES[c.id][1],v=PASSIVES[c.id][2];
+      if(type==="firstGuard"){}
+      else if(type==="cleanse"){v=Math.max(2,Math.round(v/PSCALE[c.rarity]*10)/10);}
+      else{v=Math.round(v*PSCALE[c.rarity]*10)/10;if(CAP[type]!=null)v=Math.min(CAP[type],v);}
+      PASSIVES[c.id][2]=v;
+      var np=P.passiveOf(c.id);
+      if(np){pr.passive=np;
+        var tail="";var m=(c.passive||"").match(/<br>[\s\S]*$/);if(m)tail=m[0];
+        c.passive="固有パッシブ「"+np.name+"」："+np.desc+tail;}
+    }
+    [["skillFx",t.value,t.dur,t.chance],["ultFx",t.ultValue,t.ultDur,t.ultChance]].forEach(function(cfg){
+      if(cfg[0]==="ultFx"&&c.id==="frog-true")return;
+      (pr[cfg[0]]||[]).forEach(function(f){
+        if(f.value<cfg[1])f.value=cfg[1];
+        if(f.dur<cfg[2])f.dur=cfg[2];
+        if(f.chance<cfg[3])f.chance=cfg[3];
+      });
+    });
+    pr.skillDesc="【GOD級格上げ】技威力×"+t.skillMul+"。"+desc(pr.skillFx,t);
+    if(c.id!=="frog-true")pr.ultDesc="【GOD級格上げ】必殺威力×"+t.ultMul+"。"+desc(pr.ultFx,t);
+    var skills=c.skills||[];
+    skills.forEach(function(sk,i){
+      var isUlt=(i===skills.length-1&&skills.length>1);
+      if(isUlt&&c.id==="frog-true")return;
+      if(sk.pow){
+        var m1=sk.pow.match(/^威力 ×([0-9.]+)$/),m2=sk.pow.match(/^必殺 ×([0-9.]+)$/);
+        if(m1)sk.pow="威力 ×"+fmt(Math.max(parseFloat(m1[1])*(isUlt?t.ratioU:t.ratioS),isUlt?t.powU:t.powS));
+        else if(m2)sk.pow="必殺 ×"+fmt(Math.max(parseFloat(m2[1])*t.ratioU,t.powU));
+        else if(sk.pow==="必殺")sk.pow="必殺 ×"+fmt(t.powU);
+        else{var m3=sk.pow.match(/^(回復|威力) ([0-9.]+)%$/);
+          if(m3)sk.pow=m3[1]+" "+fmt(Math.min(999,parseFloat(m3[2])*(isUlt?t.ratioU:t.ratioS)))+"%";}
+      }
+      if(sk.d&&sk.d.indexOf("追加効果：")>=0){
+        var add=(i===0)?pr.skillDesc:(isUlt&&c.id!=="frog-true")?pr.ultDesc:null;
+        if(add)sk.d=sk.d.replace(/追加効果：[\s\S]*$/,"追加効果："+add+"。");
+      }
+    });
+  });
+  window.__GODCLASS_TIER=TIER;
+}catch(e){if(window.console)console.warn("godclass-boost",e);}})();
+</script>
+<!-- gacha-movie-20261214: ガチャ動画演出19種（LR確定4/UR確定5/熱い5/通常5） -->
+<style>
+#gacha-movie{position:fixed;inset:0;z-index:99990;background:#000;display:none;align-items:center;justify-content:center}
+#gacha-movie.on{display:flex}
+#gacha-movie video{width:100%;height:100%;object-fit:cover}
+#gacha-movie .gm-label{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:26px;letter-spacing:.12em;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 26px rgba(255,60,60,.55);pointer-events:none}
+#gacha-movie .gm-skip{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.55);color:#fff;font-size:15px;font-weight:700}
+#gacha-movie .gm-load{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#fff;font-size:15px;background:rgba(0,0,0,.55)}
+#gacha-movie .gm-load.on{display:flex}
+#gacha-movie .gm-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
+#gacha-movie .gm-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3b3b,#ffd700,#7dffb0)}
+body.gm-hiding #sg-modal{opacity:0!important;pointer-events:none!important}
+.gm-toggle{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #343a55;background:#171b2e;color:#dfe6ff;font-size:14px;font-weight:700}
+</style>
+<script>
+(function(){try{
+if(window.__gachaMovie)return;
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var SET_KEY='resubaGachaMovie';
+function enabled(){try{var v=localStorage.getItem(SET_KEY);return v==null?!RM:v==='1'}catch(e){return !RM}}
+var POOLS={
+ lr:['lr-1','lr-2','lr-3','lr-4'],
+ ur:['ur-1','ur-2','ur-3','ur-4','ur-5'],
+ hot:['hot-1','hot-2','hot-3','hot-4','hot-5'],
+ normal:['normal-1','normal-2','normal-3','normal-4','normal-5']
+};
+var LABELS={lr:'LR確定！！',ur:'UR確定！',hot:'…！？',normal:''};
+function pick(rarities){
+ var has=function(r){return rarities.indexOf(r)>=0};
+ var kind;
+ if(has('LR'))kind='lr';
+ else if(has('UR'))kind='ur';
+ else if(has('SSR'))kind=Math.random()<0.6?'hot':'normal';
+ else if(has('SR'))kind=Math.random()<0.25?'hot':'normal';
+ else kind=Math.random()<0.12?'hot':'normal';
+ var pool=POOLS[kind];
+ return{kind:kind,name:pool[Math.floor(Math.random()*pool.length)]};
+}
+var cache={},order=[],pending={};
+function fetchMovie(name){
+ if(cache[name])return Promise.resolve(cache[name]);
+ if(pending[name])return pending[name];
+ pending[name]=fetch('gacha/'+name+'.txt',{cache:'force-cache'}).then(function(r){
+  if(!r.ok)throw new Error('http '+r.status);return r.text()}).then(function(txt){
+  var b64=txt.replace(/\s+/g,''),bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+  cache[name]=url;order.push(name);
+  while(order.length>2){var old=order.shift();
+   if(old!==name&&cache[old]){URL.revokeObjectURL(cache[old]);delete cache[old]}}
+  delete pending[name];return url}).catch(function(e){delete pending[name];throw e});
+ return pending[name]}
+var el=null,video=null,labelEl=null,loadEl=null,barEl=null,playing=false;
+function build(){if(el)return;
+ el=document.createElement('div');el.id='gacha-movie';el.setAttribute('aria-hidden','true');
+ el.innerHTML='<video playsinline webkit-playsinline preload="auto"></video>'+
+  '<div class="gm-label"></div>'+
+  '<div class="gm-load">🎰 演出読込中…</div>'+
+  '<button class="gm-skip" type="button">スキップ ≫</button>'+
+  '<div class="gm-bar"><i></i></div>';
+ document.body.appendChild(el);
+ video=el.querySelector('video');labelEl=el.querySelector('.gm-label');
+ loadEl=el.querySelector('.gm-load');barEl=el.querySelector('.gm-bar i')}
+function play(rarities){
+ if(playing||!enabled()||typeof fetch!=='function'||typeof atob!=='function')return Promise.resolve(false);
+ playing=true;build();
+ var sel=pick(rarities);
+ labelEl.textContent=LABELS[sel.kind];
+ document.body.classList.add('gm-hiding');
+ el.classList.add('on');el.setAttribute('aria-hidden','false');
+ loadEl.classList.add('on');barEl.style.width='0';
+ if(navigator.vibrate)try{navigator.vibrate(sel.kind==='lr'?[60,40,120]:40)}catch(e){}
+ return new Promise(function(resolve){
+  var done=false,timer=0;
+  function finish(ok){if(done)return;done=true;playing=false;clearTimeout(timer);
+   try{video.pause()}catch(e){}
+   el.classList.remove('on');el.setAttribute('aria-hidden','true');
+   loadEl.classList.remove('on');
+   video.removeAttribute('src');try{video.load()}catch(e){}
+   document.body.classList.remove('gm-hiding');
+   resolve(ok)}
+  el.querySelector('.gm-skip').onclick=function(){finish(true)};
+  video.onclick=function(){finish(true)};
+  video.onended=function(){finish(true)};
+  video.onerror=function(){finish(false)};
+  video.ontimeupdate=function(){if(video.duration>0)
+   barEl.style.width=Math.min(100,video.currentTime/video.duration*100)+'%';};
+  timer=setTimeout(function(){finish(true)},16000);
+  fetchMovie(sel.name).then(function(url){if(done)return;
+   loadEl.classList.remove('on');video.src=url;video.muted=false;video.volume=1;
+   var p=video.play();
+   if(p&&p.catch)p.catch(function(){video.muted=true;
+    var p2=video.play();if(p2&&p2.catch)p2.catch(function(){finish(false)})});
+  }).catch(function(){finish(false)});
+ })}
+var lastToken='';
+function checkModal(){
+ var modal=document.getElementById('sg-modal');
+ var dialog=document.getElementById('sg-dialog');
+ if(!modal||!dialog)return;
+ if(!modal.classList.contains('on')){lastToken='';return}
+ var result=dialog.querySelector('.sg-gacha-result');
+ if(!result)return;
+ var pulls=result.querySelectorAll('.sg-pull');
+ if(!pulls.length)return;
+ var rarities=[];
+ pulls.forEach(function(p){
+  ['LR','UR','SSR','SR','R'].forEach(function(r){
+   if(p.classList.contains('rar-'+r))rarities.push(r)})});
+ if(!rarities.length)return;
+ var token=dialog.innerHTML.length+'|'+rarities.join(',')+'|'+dialog.textContent.slice(0,80);
+ if(token===lastToken)return;
+ lastToken=token;
+ play(rarities);
+}
+function injectToggle(){
+ var body=document.getElementById('sg-gacha-body');
+ if(!body||body.querySelector('.gm-toggle'))return;
+ var b=document.createElement('button');
+ b.type='button';b.className='gm-toggle';
+ function label(){b.textContent='🎬 ガチャ演出動画：'+(enabled()?'ON（タップでOFF）':'OFF（タップでON）')}
+ label();
+ b.onclick=function(){try{localStorage.setItem(SET_KEY,enabled()?'0':'1')}catch(e){}label()};
+ body.appendChild(b);
+}
+var mo=new MutationObserver(function(){checkModal();injectToggle()});
+mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+injectToggle();
+window.__gachaMovie={play:play,pick:pick,pools:POOLS,enabled:enabled};
+}catch(e){if(window.console)console.warn('gacha-movie',e)}})();
+</script>
 </body>
 </html>
