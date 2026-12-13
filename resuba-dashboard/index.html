@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レスバSeason 3 ダッシュボード</title>
+<meta name="description" content="レスバSeason 3のプレイ統計ダッシュボード。よく使われるキャラ、最高ダメージ、無限城最高到達などを集計表示。">
+<style>
+:root{--bg:#0b0e1a;--card:#151a2e;--card2:#1b2140;--text:#e8ecff;--muted:#9aa3c7;--accent:#e83e6b;--gold:#d4af37;--line:#2a3160}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1100px;margin:12px auto 0;padding:0 16px}
+nav.tabs button{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+nav.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card .label{color:var(--muted);font-size:12px;margin-bottom:6px}
+.card .value{font-size:24px;font-weight:800;word-break:break-all}
+.card .note{color:var(--muted);font-size:12px;margin-top:4px}
+h2{font-size:17px;margin:22px 0 10px;border-left:4px solid var(--accent);padding-left:8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--card2);color:var(--muted);font-weight:600}
+.wrap{overflow-x:auto;border-radius:12px}
+.bar{height:8px;background:var(--card2);border-radius:4px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.rar{font-weight:800}
+.rar-LR{color:#ff5b7f}.rar-UR{color:var(--gold)}.rar-SSR{color:#c39bff}.rar-SR{color:#6fc3ff}.rar-R{color:#9aa3c7}
+.empty{color:var(--muted);padding:24px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:12px}
+footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;color:var(--muted);font-size:12px}
+a{color:#ffb3c2}
+.badge{display:inline-block;background:var(--gold);color:#221a00;font-weight:700;border-radius:6px;padding:1px 8px;font-size:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📊 レスバSeason 3 ダッシュボード</h1>
+  <div class="sub">全プレイヤーのプレイ統計を自動集計 <span id="demo-badge"></span><br>
+  <span id="updated">読み込み中…</span> ・ 集計項目数 <b id="item-count">-</b> 項目 ・
+  <a href="https://mexastarted.github.io/resuba-s3/">ゲームを開く</a></div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"><div class="empty">集計データを取得中…</div></main>
+<footer>
+  計測は戦闘終了・ガチャ実行時に匿名IDのみで送信されます（個人情報は含みません）。
+  項目数は実際に集計されたデータ項目の数です（キャラ別・モード別などの内訳を含む）。
+</footer>
+<script>
+"use strict";
+var GAS="https://script.google.com/macros/s/AKfycbz4dCDM5yLAYSSGuX0jO3QjGcPPBMYN1N1PdhulF8LbnV9tCrfLfLMdY2UsNBrJVzSP8w/exec";
+var TABS=[["overview","概要"],["chars","キャラ"],["modes","モード"],["mugen","無限城"],["story","ストーリー"],["gacha","ガチャ・編成"],["history","履歴"]];
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fmt(n){n=Number(n)||0;if(Math.abs(n)>=1e15)return n.toExponential(2).replace("e+","e");return Math.round(n).toLocaleString("ja-JP");}
+function pct(a,b){return b?Math.round(a/b*1000)/10+"%":"-";}
+function card(label,value,note){return '<div class="card"><div class="label">'+esc(label)+'</div><div class="value">'+esc(value)+'</div>'+(note?'<div class="note">'+esc(note)+'</div>':"")+"</div>";}
+function bar(v,max){var w=max>0?Math.max(2,Math.min(100,v/max*100)):0;return '<div class="bar"><i style="width:'+w+'%"></i></div>';}
+function countItems(d){
+  var n=0;
+  n+=Object.keys(d.totals||{}).length;
+  n+=1; /* player_count */
+  Object.keys(d.chars||{}).forEach(function(k){n+=Object.keys(d.chars[k]).length;});
+  Object.keys(d.modes||{}).forEach(function(k){n+=Object.keys(d.modes[k]).length;});
+  Object.keys(d.story||{}).forEach(function(k){n+=Object.keys(d.story[k]).length;});
+  n+=Object.keys(d.mugen||{}).length;
+  n+=1+Object.keys((d.gacha||{}).by_rarity||{}).length;
+  Object.keys(d.party||{}).forEach(function(k){n+=Object.keys(d.party[k]).length;});
+  Object.keys(d.daily||{}).forEach(function(k){n+=Object.keys(d.daily[k]).length;});
+  return n;
+}
+function modeName(id){
+  var map={MUGEN:"🏯 無限城",S3E1:"S3 第1話",S3E2:"S3 第2話",S3E3:"S3 第3話",S3E4:"S3 第4話",S3E5:"S3 第5話"};
+  if(map[id])return map[id];
+  if(/^FREE-/.test(id))return "フリーバトル "+id.replace("FREE-","");
+  if(/^S1/.test(id))return "S1 "+id;
+  if(/^S2/.test(id))return "S2 "+id;
+  return id;
+}
+function render(d){
+  document.getElementById("updated").textContent="最終更新 "+(d.updated_at||"まだデータなし")+"（集計開始 "+(d.started_at||"-")+"）";
+  document.getElementById("item-count").textContent=countItems(d).toLocaleString("ja-JP");
+  var t=d.totals||{},mg=d.mugen||{};
+  var chars=Object.keys(d.chars||{}).map(function(k){var c=d.chars[k];c.name=k;return c;});
+  var byUse=chars.slice().sort(function(a,b){return b.use-a.use;});
+  var byDealt=chars.slice().sort(function(a,b){return b.dealt-a.dealt;});
+  var byUlt=chars.slice().sort(function(a,b){return b.ult-a.ult;});
+  var html="";
+
+  /* 概要 */
+  html+='<section class="tab" data-tab="overview"><div class="grid">'
+    +card("総戦闘回数",fmt(t.battles),"勝率 "+pct(t.wins,t.battles))
+    +card("勝利 / 敗北",fmt(t.wins)+" / "+fmt(t.losses))
+    +card("最高ダメージ（1撃）",fmt(t.max_hit))
+    +card("累計ダメージ",fmt(t.dmg))
+    +card("無限城 最高到達",fmt(mg.best)+"階","挑戦 "+fmt(mg.plays)+"回")
+    +card("よく使われるキャラ",byUse.length?byUse[0].name:"-",byUse.length?fmt(byUse[0].use)+"回出撃":"")
+    +card("必殺技 総発動",fmt(t.ults),"技 "+fmt(t.skills)+"回")
+    +card("総回復量",fmt(t.heals))
+    +card("総戦闘時間",fmt(Math.round((t.time_sec||0)/60))+"分","平均 "+(t.battles?Math.round(t.time_sec/t.battles):0)+"秒/戦")
+    +card("プレイヤー数",fmt(d.player_count),"セッション "+fmt(t.sessions))
+    +card("ガチャ総回数",fmt((d.gacha||{}).pulls))
+    +card("集計項目数",fmt(countItems(d))+"項目","キャラ"+chars.length+"体・モード"+Object.keys(d.modes||{}).length+"種")
+    +'</div>';
+  if(byUse.length){
+    html+="<h2>よく使われるキャラ TOP10</h2>"+charTable(byUse.slice(0,10));
+    html+="<h2>累計ダメージ TOP10</h2>"+charTable(byDealt.slice(0,10));
+  }else{
+    html+='<div class="empty" style="margin-top:16px">まだ戦闘データがありません。ゲームで戦闘すると自動で集計されます。</div>';
+  }
+  var days=Object.keys(d.daily||{}).sort().slice(-14);
+  if(days.length){
+    var maxB=Math.max.apply(null,days.map(function(k){return d.daily[k].battles;}));
+    html+="<h2>直近14日の戦闘回数</h2><div class='wrap'><table><tr><th>日付</th><th>戦闘</th><th>勝利</th><th></th></tr>"
+      +days.map(function(k){var v=d.daily[k];return "<tr><td>"+esc(k)+"</td><td>"+fmt(v.battles)+"</td><td>"+fmt(v.wins)+"</td><td>"+bar(v.battles,maxB)+"</td></tr>";}).join("")
+      +"</table></div>";
+  }
+  html+="</section>";
+
+  /* キャラ */
+  html+='<section class="tab" data-tab="chars">';
+  if(chars.length){
+    html+="<h2>全キャラ統計（出撃回数順・"+chars.length+"体）</h2>"+charTable(byUse);
+    html+="<h2>必殺技発動回数 TOP10</h2>"+charTable(byUlt.slice(0,10));
+    var rarCount={};
+    chars.forEach(function(c){var r=c.rarity||"不明";rarCount[r]=(rarCount[r]||0)+c.use;});
+    html+="<h2>レアリティ別 出撃回数</h2><div class='grid'>"
+      +["LR","UR","SSR","SR","R","N","不明"].filter(function(r){return rarCount[r];})
+        .map(function(r){return card(r,fmt(rarCount[r])+"回");}).join("")+"</div>";
+  }else html+='<div class="empty">まだキャラデータがありません。</div>';
+  html+="</section>";
+
+  /* モード */
+  html+='<section class="tab" data-tab="modes">';
+  var modes=Object.keys(d.modes||{});
+  if(modes.length){
+    html+="<h2>モード別統計</h2><div class='wrap'><table><tr><th>モード</th><th>挑戦</th><th>勝利</th><th>勝率</th><th>平均時間</th><th>累計ダメージ</th><th>最高ダメージ</th><th>必殺</th></tr>"
+      +modes.sort(function(a,b){return d.modes[b].plays-d.modes[a].plays;}).map(function(k){var m=d.modes[k];
+        return "<tr><td>"+esc(modeName(k))+"</td><td>"+fmt(m.plays)+"</td><td>"+fmt(m.wins)+"</td><td>"+pct(m.wins,m.plays)+"</td><td>"+(m.plays?Math.round(m.time_sec/m.plays):0)+"秒</td><td>"+fmt(m.dmg)+"</td><td>"+fmt(m.max_hit)+"</td><td>"+fmt(m.ults)+"</td></tr>";}).join("")
+      +"</table></div>";
+  }else html+='<div class="empty">まだモードデータがありません。</div>';
+  html+="</section>";
+
+  /* 無限城 */
+  html+='<section class="tab" data-tab="mugen"><div class="grid">'
+    +card("最高到達階",fmt(mg.best)+"階","全1000階")
+    +card("到達率",pct(mg.best,1000))
+    +card("挑戦回数（階）",fmt(mg.plays))
+    +card("勝利 / 敗北",fmt(mg.wins)+" / "+fmt(mg.losses),"勝率 "+pct(mg.wins,mg.plays))
+    +card("圧勝スキップ回数",fmt(mg.skips),"スキップ合計 "+fmt(mg.skip_floors)+"階")
+    +card("到達した最高階（挑戦）",fmt(mg.max_floor_seen)+"階")
+    +'</div><h2>進行バー</h2><div class="card">'+bar(mg.best,1000)
+    +'<div class="note">最高到達 '+fmt(mg.best)+' / 1000階（800階からLRボス出現）</div></div></section>';
+
+  /* ストーリー */
+  html+='<section class="tab" data-tab="story">';
+  var eps=Object.keys(d.story||{}).sort();
+  if(eps.length){
+    html+="<h2>ストーリー進行</h2><div class='wrap'><table><tr><th>話</th><th>挑戦</th><th>クリア</th><th>クリア率</th></tr>"
+      +eps.map(function(k){var v=d.story[k];return "<tr><td>"+esc(modeName(k))+"</td><td>"+fmt(v.plays)+"</td><td>"+fmt(v.clears)+"</td><td>"+pct(v.clears,v.plays)+"</td></tr>";}).join("")
+      +"</table></div>";
+  }else html+='<div class="empty">まだストーリーデータがありません。</div>';
+  html+="</section>";
+
+  /* ガチャ・編成 */
+  html+='<section class="tab" data-tab="gacha"><div class="grid">'
+    +card("ガチャ総回数",fmt((d.gacha||{}).pulls))+"</div>";
+  var byR=(d.gacha||{}).by_rarity||{};
+  var rkeys=Object.keys(byR);
+  if(rkeys.length){
+    html+="<h2>レアリティ別 排出</h2><div class='grid'>"
+      +["LR","UR","SSR","SR","R","N"].filter(function(r){return byR[r];})
+        .map(function(r){return card(r,fmt(byR[r])+"体",pct(byR[r],(d.gacha||{}).pulls));}).join("")+"</div>";
+  }
+  var parties=Object.keys(d.party||{}).sort(function(a,b){return d.party[b].use-d.party[a].use;}).slice(0,20);
+  if(parties.length){
+    html+="<h2>よく使われる編成 TOP20</h2><div class='wrap'><table><tr><th>編成</th><th>使用</th><th>勝利</th><th>勝率</th></tr>"
+      +parties.map(function(k){var v=d.party[k];return "<tr><td>"+esc(k)+"</td><td>"+fmt(v.use)+"</td><td>"+fmt(v.win)+"</td><td>"+pct(v.win,v.use)+"</td></tr>";}).join("")
+      +"</table></div>";
+  }
+  html+="</section>";
+
+  /* 履歴 */
+  html+='<section class="tab" data-tab="history">';
+  var rec=d.recent||[];
+  if(rec.length){
+    html+="<h2>最近の戦闘（直近"+rec.length+"件）</h2><div class='wrap'><table><tr><th>時刻</th><th>モード</th><th>結果</th><th>時間</th><th>ダメージ</th><th>最高ダメージ</th><th>MVP</th></tr>"
+      +rec.map(function(r){return "<tr><td>"+esc(r.at)+"</td><td>"+esc(modeName(r.mode))+(r.floor?" "+fmt(r.floor)+"階":"")+"</td><td>"+(r.result==="win"?"勝利":"敗北")+"</td><td>"+fmt(r.elapsed)+"秒</td><td>"+fmt(r.dmg)+"</td><td>"+fmt(r.max_hit)+"</td><td>"+esc(r.mvp||"-")+"</td></tr>";}).join("")
+      +"</table></div>";
+  }else html+='<div class="empty">まだ戦闘履歴がありません。</div>';
+  html+="</section>";
+
+  document.getElementById("main").innerHTML=html;
+  activate(currentTab);
+}
+function charTable(list){
+  var maxUse=Math.max.apply(null,list.map(function(c){return c.use;}).concat([1]));
+  return "<div class='wrap'><table><tr><th>キャラ</th><th>レア</th><th>出撃</th><th></th><th>勝率</th><th>必殺</th><th>技</th><th>累計ダメージ</th><th>最高ダメージ</th><th>回復量</th><th>MVP</th><th>生存率</th></tr>"
+    +list.map(function(c){
+      return "<tr><td>"+esc(c.name)+"</td><td class='rar rar-"+esc(c.rarity||"")+"'>"+esc(c.rarity||"-")+"</td><td>"+fmt(c.use)+"</td><td>"+bar(c.use,maxUse)+"</td><td>"+pct(c.win,c.use)+"</td><td>"+fmt(c.ult)+"</td><td>"+fmt(c.skill)+"</td><td>"+fmt(c.dealt)+"</td><td>"+fmt(c.max_hit)+"</td><td>"+fmt(c.heal)+"</td><td>"+fmt(c.mvp)+"</td><td>"+pct(c.alive_end,c.use)+"</td></tr>";
+    }).join("")+"</table></div>";
+}
+var currentTab="overview";
+function activate(tab){
+  currentTab=tab;
+  document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab);});
+  document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.dataset.tab===tab);});
+}
+document.getElementById("tabs").innerHTML=TABS.map(function(t){
+  return '<button data-tab="'+t[0]+'">'+t[1]+"</button>";
+}).join("");
+document.querySelectorAll("#tabs button").forEach(function(b){
+  b.addEventListener("click",function(){activate(b.dataset.tab);});
+});
+function demoData(){
+  var chars={};
+  [["GOD（悪の側面）","LR",42],["THE開発者","LR",38],["ねこ（EDEN融合）","LR",35],["真！カエル","LR",30],
+   ["ピエンターズ","LR",28],["マグロ","UR",25],["ヒマワリ","UR",22],["エビ","UR",20],["博士","LR",18],["サーモン握り","LR",15]
+  ].forEach(function(x,i){
+    chars[x[0]]={rarity:x[1],use:x[2],win:Math.round(x[2]*.8),ult:x[2]*2,skill:x[2]*5,
+      dealt:(10-i)*123456789,max_hit:(10-i)*9876543,heal:i===2?55555555:123456,mvp:10-i,alive_end:Math.round(x[2]*.7),deaths:Math.round(x[2]*.3)};
+  });
+  return {updated_at:"デモ",started_at:"デモ",player_count:3,
+    totals:{battles:120,wins:96,losses:24,time_sec:5400,dmg:9876543210,max_hit:87654321,ults:340,skills:1500,heals:123456789,sessions:15},
+    chars:chars,
+    modes:{MUGEN:{plays:60,wins:55,losses:5,time_sec:1800,dmg:5e9,max_hit:87654321,ults:150},
+           S3E1:{plays:20,wins:19,losses:1,time_sec:600,dmg:1e9,max_hit:12345678,ults:40},
+           "FREE-LR":{plays:40,wins:22,losses:18,time_sec:3000,dmg:3.8e9,max_hit:76543210,ults:150}},
+    story:{S3E1:{plays:20,clears:19},S3E2:{plays:15,clears:12},S3E3:{plays:10,clears:9}},
+    mugen:{best:210,plays:60,wins:55,losses:5,skips:12,skip_floors:180,max_floor_seen:211},
+    gacha:{pulls:300,by_rarity:{LR:3,UR:12,SSR:45,SR:90,R:150}},
+    party:{"GOD（悪の側面）＋THE開発者＋ねこ（EDEN融合）＋真！カエル＋ピエンターズ":{use:30,win:27}},
+    daily:{"2026-12-14":{battles:120,wins:96}},
+    recent:[{at:"12-14 01:00",mode:"MUGEN",result:"win",floor:210,dmg:123456789,max_hit:87654321,mvp:"GOD（悪の側面）",elapsed:45}]};
+}
+if(/[?&]demo=1/.test(location.search)){
+  document.getElementById("demo-badge").innerHTML='<span class="badge">デモ表示（サンプルデータ）</span>';
+  render(demoData());
+}else{
+  fetch(GAS).then(function(r){return r.json();}).then(render).catch(function(){
+    document.getElementById("main").innerHTML='<div class="empty">集計データを取得できませんでした。時間をおいて再読み込みしてください。</div>';
+    document.getElementById("updated").textContent="取得失敗";
+  });
+  setInterval(function(){
+    if(document.hidden)return;
+    fetch(GAS).then(function(r){return r.json();}).then(render).catch(function(){});
+  },60000);
+}
+</script>
+</body>
+</html>

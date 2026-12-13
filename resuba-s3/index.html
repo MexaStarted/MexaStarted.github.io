@@ -21108,6 +21108,7 @@ window.__BATTLE_BG={apply:apply,keyFor:keyFor};
 </script>
 
 
+
 <!-- season-remake-20261214: Season1・2完全リメイク（全43話） -->
 <style>
 .sr-season-grid{display:grid;gap:12px}
@@ -21203,11 +21204,11 @@ function startRemake(d){
 var currentSeason=0; /* 0=シーズン選択 */
 function clearedCount(season){
   var list=season===3?["S3E1","S3E2","S3E3","S3E4","S3E5"]:DATA.filter(function(d){return d.season===season;}).map(function(d){return d.id;});
-  var n=0;list.forEach(function(id){if(typeof S!=="undefined"&&S.cleared&&S.cleared[id])n++;});
+  var n=0;list.forEach(function(id){var sv=(window.SG&&SG.save)||null;if(sv&&sv.cleared&&sv.cleared[id])n++;});
   return n+"/"+list.length;
 }
 function renderSeasonSelect(body){
-  body.innerHTML='<p class="sg-note">シーズンを選んでください。Season 1・2は完全リメイク版（会話劇＋全オート戦闘）。会話劇は右下の「⏭ スキップ」で戦闘へ飛ばせます。クリア報酬：初回 💎300＋素材、再クリア 💎30。</p>'
+  body.innerHTML='<p class="sg-note" data-sr-root="1">シーズンを選んでください。Season 1・2は完全リメイク版（会話劇＋全オート戦闘）。会話劇は右下の「⏭ スキップ」で戦闘へ飛ばせます。クリア報酬：初回 💎300＋素材、再クリア 💎30。</p>'
    +'<div class="sr-season-grid">'
    +[[1,"Season 1","鬼大家からウォッチャーまで。言葉の勝負、レスバの始まり。全10話。","👹"],
      [2,"Season 2","タコパの夜から死者の国まで。本編・RESUBA編・死者の国編、全33話。","🧟"],
@@ -21222,23 +21223,30 @@ function renderSeasonSelect(body){
   });
 }
 function epCard(d){
-  var cleared=(typeof S!=="undefined"&&S.cleared&&S.cleared[d.id]);
+  var sv=(window.SG&&SG.save)||null;var cleared=!!(sv&&sv.cleared&&sv.cleared[d.id]);
   return '<div class="sg-card"><div class="sg-row"><div style="font-size:40px">'+d.emoji+'</div><div class="sg-grow">'
    +'<b>'+escHtml(d.label)+'</b> '+(cleared?'<span class="sg-tag" style="color:#7dffb0">CLEAR</span>':"")
    +'<div class="sg-note">'+escHtml(d.desc)+'<br>ボス：'+escHtml(d.boss)+'</div></div>'
    +'<button type="button" class="sg-btn primary" data-sr-ep="'+d.id+'">▶ 開始</button></div></div>';
 }
 function renderEpisodeList(body){
-  var html='<button type="button" class="sg-btn" data-sr-back="1" style="margin-bottom:11px">← シーズン選択へ戻る</button>';
+  var html='<button type="button" class="sg-btn" data-sr-root="1" data-sr-back="1" style="margin-bottom:11px">← シーズン選択へ戻る</button>';
   if(currentSeason===3){
+    var S3META=[
+      {no:1,id:"S3E1",title:"強すぎて、寂しい",desc:"田村くんを倒した日の夕方。最強の男の、小さな寂しさ。",icon:"🧑‍💻",ep:function(){return EPISODE;}},
+      {no:2,id:"S3E2",title:"止まった世界",desc:"時が止まる。理が書き換わる。勝てない敵、ピエンターズ。",icon:"🌀",ep:function(){return EPISODE2;}},
+      {no:3,id:"S3E3",title:"玉座のねこ",desc:"敵は大天使ミカエル。癒しの力で天国を創る。",icon:"👼",ep:function(){return EPISODE3;}},
+      {no:4,id:"S3E4",title:"ガーディアンズ",desc:"死のエビ、時のヒマワリ。二つの危機。",icon:"🌻",ep:function(){return EPISODE4;}},
+      {no:5,id:"S3E5",title:"地獄のねこ",desc:"地獄の再建、サーモンの正体。ねことの永遠の別れ。",icon:"🐈‍⬛",ep:function(){return EPISODE5;}}];
     html+='<p class="sg-note">Season 3 全5話。編成した5体で戦闘に出陣します。</p>'
-     +(typeof EPISODES_META!=="undefined"?EPISODES_META.map(function(m){
-        var ep=m.ep(),cleared=(typeof S!=="undefined"&&S.cleared&&S.cleared[ep.id]);
+     +S3META.map(function(m){
+        var sv=(window.SG&&SG.save)||null;var cleared=!!(sv&&sv.cleared&&sv.cleared[m.id]);
         return '<div class="sg-card"><div class="sg-row"><div style="font-size:44px">'+m.icon+'</div><div class="sg-grow">'
          +'<b>第'+m.no+'話「'+escHtml(m.title)+'」</b> '+(cleared?'<span class="sg-tag" style="color:#7dffb0">CLEAR</span>':"")
          +'<div class="sg-note">'+escHtml(m.desc)+'</div></div>'
          +'<button type="button" class="sg-btn primary" data-sr-s3="'+m.no+'">▶ 開始</button></div></div>';
-      }).join(""):"");
+      }).join("");
+    window.__srS3Meta=S3META;
   }else{
     var lastGroup="";
     DATA.filter(function(d){return d.season===currentSeason;}).forEach(function(d){
@@ -21254,7 +21262,7 @@ function renderEpisodeList(body){
   });
   body.querySelectorAll("[data-sr-s3]").forEach(function(b){
     b.addEventListener("click",function(){
-      var m=EPISODES_META[Number(b.dataset.srS3)-1];
+      var m=(window.__srS3Meta||[])[Number(b.dataset.srS3)-1];
       if(m&&typeof startEpisode==="function")startEpisode(m.ep());
     });
   });
@@ -21268,6 +21276,21 @@ renderStorySelect=function(){
   if(currentSeason===0)renderSeasonSelect(body);else renderEpisodeList(body);
 };
 window.renderStorySelect=renderStorySelect;
+/* 既存goScreen(内部関数)が元の話選択を描画したら、シーズン選択へ差し替える */
+(function(){
+  var body=document.getElementById("sg-story-body");
+  if(!body||typeof MutationObserver==="undefined")return;
+  var busy=false;
+  var mo=new MutationObserver(function(){
+    if(busy)return;
+    if(body.querySelector("[data-sr-root]"))return;
+    if(!body.querySelector("[data-ep]"))return;
+    busy=true;
+    try{renderStorySelect();}catch(e){}
+    busy=false;
+  });
+  mo.observe(body,{childList:true});
+})();
 /* エンディング「次の話へ」を全シーズン対応に差し替え */
 var nb=document.getElementById("btn-next-ep");
 if(nb&&!nb.__srWrapped){
@@ -21277,8 +21300,9 @@ if(nb&&!nb.__srWrapped){
     var nid=(typeof END_EP!=="undefined"&&END_EP&&END_EP.ending&&END_EP.ending.nextId)||"S3E1";
     if(byId[nid]){startRemake(byId[nid]);return;}
     var map={S3E1:0,S3E2:1,S3E3:2,S3E4:3,S3E5:4};
-    if(typeof EPISODES_META!=="undefined"&&map[nid]!=null&&typeof startEpisode==="function"){
-      startEpisode(EPISODES_META[map[nid]].ep());return;
+    var s3eps=[typeof EPISODE!=="undefined"?EPISODE:null,typeof EPISODE2!=="undefined"?EPISODE2:null,typeof EPISODE3!=="undefined"?EPISODE3:null,typeof EPISODE4!=="undefined"?EPISODE4:null,typeof EPISODE5!=="undefined"?EPISODE5:null];
+    if(map[nid]!=null&&s3eps[map[nid]]&&typeof startEpisode==="function"){
+      startEpisode(s3eps[map[nid]]);return;
     }
     if(typeof startEpisode==="function"&&typeof EPISODE!=="undefined")startEpisode(EPISODE);
   });
@@ -21286,6 +21310,171 @@ if(nb&&!nb.__srWrapped){
 window.__seasonRemake={data:DATA,byId:byId,buildEp:buildEp,start:startRemake,
   openSeason:function(n){currentSeason=n;renderStorySelect();}};
 }catch(e){if(window.console)console.warn("season-remake",e);}})();
+</script>
+
+<!-- resuba-stats-beacon: 統計計測（ダッシュボード用） -->
+<script>
+/* resuba-stats-beacon 2026-12-14
+   戦闘終了時にサマリーを GAS ResubaStats へ送る。個人を特定する情報は送らない
+   （匿名IDのみ）。送信失敗は握りつぶし、ゲーム動作に影響しない。 */
+(function(){try{
+var URL_="https://script.google.com/macros/s/AKfycbz4dCDM5yLAYSSGuX0jO3QjGcPPBMYN1N1PdhulF8LbnV9tCrfLfLMdY2UsNBrJVzSP8w/exec";
+var pid="";
+try{pid=localStorage.getItem("resubaStatsPid")||"";
+  if(!pid){pid="p"+Math.random().toString(36).slice(2)+Date.now().toString(36);
+    localStorage.setItem("resubaStatsPid",pid);}}catch(e){}
+function send(obj){
+  try{
+    obj.pid=pid;
+    var body=JSON.stringify(obj);
+    if(navigator.sendBeacon){
+      navigator.sendBeacon(URL_,new Blob([body],{type:"text/plain"}));
+    }else if(window.fetch){
+      fetch(URL_,{method:"POST",body:body,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});
+    }
+  }catch(e){}
+}
+send({type:"session"});
+/* 無限城の最高到達をセーブから同期（過去分も反映） */
+try{
+  var sv=window.SG&&SG.save;
+  if(sv&&sv.mugen&&sv.mugen.best>0)send({type:"mugen_best",best:sv.mugen.best});
+}catch(e){}
+
+var cur=null; /* 現在の戦闘の集計 */
+function rarityOf(name){
+  try{
+    var c=(window.SG&&SG.CODEX||[]).find(function(x){return x.name===name;});
+    return c?c.rarity:"";
+  }catch(e){return "";}
+}
+function unitRec(u){
+  if(!cur)return null;
+  var k=u.side+":"+u.name;
+  if(!cur.units[k])cur.units[k]={name:u.name,side:u.side,ult:0,skill:0,heal:0,max_hit:0};
+  return cur.units[k];
+}
+/* 最高ダメージ・回復量の記録（軽量ラッパー） */
+if(typeof abDamage==="function"&&!abDamage.__statsWrapped){
+  var origDmg=abDamage;
+  var wrappedDmg=function(src,dst,mult,opts){
+    var d=origDmg(src,dst,mult,opts);
+    try{
+      if(cur&&d>0&&src&&src.side==="ally"){
+        if(d>cur.max_hit)cur.max_hit=d;
+        var r=unitRec(src);if(r&&d>r.max_hit)r.max_hit=d;
+      }
+    }catch(e){}
+    return d;
+  };
+  wrappedDmg.__statsWrapped=true;
+  abDamage=wrappedDmg;window.abDamage=wrappedDmg;
+}
+if(typeof abHeal==="function"&&!abHeal.__statsWrapped){
+  var origHeal=abHeal;
+  var wrappedHeal=function(src,dst,mult,cap){
+    var before=dst?dst.hp:0;
+    var r=origHeal(src,dst,mult,cap);
+    try{
+      if(cur&&src&&src.side==="ally"&&dst){
+        var amt=Math.max(0,(dst.hp||0)-before);
+        var rec=unitRec(src);if(rec)rec.heal+=amt;
+      }
+    }catch(e){}
+    return r;
+  };
+  wrappedHeal.__statsWrapped=true;
+  abHeal=wrappedHeal;window.abHeal=wrappedHeal;
+}
+if(typeof abUlt==="function"&&!abUlt.__statsWrapped){
+  var origUlt=abUlt;
+  var wrappedUlt=function(u,f){
+    try{if(cur&&u&&u.side==="ally"){var r=unitRec(u);if(r)r.ult++;}}catch(e){}
+    return origUlt(u,f);
+  };
+  wrappedUlt.__statsWrapped=true;
+  abUlt=wrappedUlt;window.abUlt=wrappedUlt;
+}
+if(typeof abSkill==="function"&&!abSkill.__statsWrapped){
+  var origSkill=abSkill;
+  var wrappedSkill=function(u,f){
+    try{if(cur&&u&&u.side==="ally"){var r=unitRec(u);if(r)r.skill++;}}catch(e){}
+    return origSkill(u,f);
+  };
+  wrappedSkill.__statsWrapped=true;
+  abSkill=wrappedSkill;window.abSkill=wrappedSkill;
+}
+/* 戦闘開始で集計リセット */
+if(typeof initAutoBattle==="function"&&!initAutoBattle.__statsWrapped){
+  var origInit=initAutoBattle;
+  var wrappedInit=function(ep,demo){
+    cur={mode:(ep&&ep.id)||"unknown",max_hit:0,units:{}};
+    return origInit(ep,demo);
+  };
+  wrappedInit.__statsWrapped=true;
+  initAutoBattle=wrappedInit;window.initAutoBattle=wrappedInit;
+}
+/* 戦闘終了でサマリー送信（無限城ラッパーの外側で先に捕捉） */
+if(typeof abFinish==="function"&&!abFinish.__statsWrapped){
+  var origFinish=abFinish;
+  var wrappedFinish=function(result){
+    try{
+      if(cur&&typeof AB!=="undefined"&&AB.units){
+        var allies=AB.units.filter(function(u){return u.side==="ally";}).map(function(u){
+          var r=(cur.units["ally:"+u.name])||{};
+          return {name:u.name,rarity:rarityOf(u.name),dealt:Math.round(u.dealt||0),
+            ult:r.ult||0,skill:r.skill||0,heal:Math.round(r.heal||0),
+            max_hit:Math.round(r.max_hit||0),alive:!!u.alive};
+        });
+        var floor=0;
+        if(cur.mode==="MUGEN"){
+          var m=String((AB.cfg&&AB.cfg.stage)||"").match(/([0-9,]+)階/);
+          if(m)floor=parseInt(m[1].replace(/,/g,""),10)||0;
+        }
+        send({type:"battle",battle:{
+          mode:cur.mode,result:result,elapsed:Math.round(AB.elapsed||0),
+          dmg:Math.round(AB.dmgDealt||0),max_hit:Math.round(cur.max_hit||0),
+          floor:floor,allies:allies
+        }});
+      }
+    }catch(e){}
+    cur=null;
+    return origFinish(result);
+  };
+  wrappedFinish.__statsWrapped=true;
+  abFinish=wrappedFinish;window.abFinish=wrappedFinish;
+}
+/* ガチャ回数・レアリティ内訳の記録 */
+try{
+  var pullRarities={};
+  if(window.SG&&typeof SG.applyPull==="function"&&!SG.applyPull.__statsWrapped){
+    var origPull=SG.applyPull;
+    var wrappedPull=function(){
+      var r=origPull.apply(this,arguments);
+      try{if(r&&r.rarity)pullRarities[r.rarity]=(pullRarities[r.rarity]||0)+1;}catch(e){}
+      return r;
+    };
+    wrappedPull.__statsWrapped=true;
+    SG.applyPull=wrappedPull;
+  }
+  if(window.SG&&typeof SG.doGacha==="function"&&!SG.doGacha.__statsWrapped){
+    var origGacha=SG.doGacha;
+    var wrappedGacha=function(){
+      pullRarities={};
+      var before=(SG.save&&SG.save.gachaCount)||0;
+      var r=origGacha.apply(this,arguments);
+      try{
+        var after=(SG.save&&SG.save.gachaCount)||0;
+        if(after>before)send({type:"gacha",pulls:after-before,by_rarity:pullRarities});
+      }catch(e){}
+      return r;
+    };
+    wrappedGacha.__statsWrapped=true;
+    SG.doGacha=wrappedGacha;
+  }
+}catch(e){}
+window.__resubaStats={send:send};
+}catch(e){if(window.console)console.warn("resuba-stats-beacon",e);}})();
 </script>
 
 </body>
