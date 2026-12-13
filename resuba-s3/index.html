@@ -20649,7 +20649,12 @@ function band(f){
   if(f>=100)return{boss:"SR",minion:"R",label:"SRボス＋R4体"};
   return{boss:"R",minion:"N",label:"Rボス＋N4体"};
 }
-function pool(r){return codex().filter(function(c){return rarityOf(c)===r;});}
+function pool(r){
+  var p=codex().filter(function(c){return rarityOf(c)===r;});
+  if(!p.length)p=codex().filter(function(c){return c.rarity===r;});
+  if(!p.length&&r==="N")p=codex().filter(function(c){return rarityOf(c)==="R";});
+  return p;
+}
 function pick(r,used){
   var p=pool(r).filter(function(c){return !used[c.id];});
   if(!p.length)p=pool(r);
