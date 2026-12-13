@@ -21927,5 +21927,37 @@ window.__gachaMovie={play:play,pick:pick,pools:POOLS,enabled:enabled};
 }catch(e){}})();
 </script>
 
+
+<!-- heat-loop-20261214-2: 編成画面アイドル省電力(無操作15秒/非表示で装飾停止)+一覧sweep間引き+will-change解除 -->
+<style id="heat-loop2-style">
+#sg-formation-body.heat-idle .neko-lr *,
+#sg-formation-body.heat-idle .tier-card .tier-embers i{animation-play-state:paused!important}
+#sg-formation-body .fa-mini .neko-sweep i{animation-duration:7.5s}
+#sg-formation-body .fa-mini *{will-change:auto!important}
+</style>
+<script id="heat-loop2-js">
+(function(){try{
+ var body=document.getElementById("sg-formation-body");if(!body)return;
+ var timer=0;
+ function arm(){
+   clearTimeout(timer);
+   timer=setTimeout(function(){
+     var scr=document.getElementById("scr-formation");
+     if(scr&&scr.classList.contains("active")&&!document.hidden)
+       body.classList.add("heat-idle");
+   },15000);
+ }
+ function wake(){body.classList.remove("heat-idle");arm();}
+ ["pointerdown","touchstart","keydown","wheel"].forEach(function(ev){
+   document.addEventListener(ev,wake,{passive:true});
+ });
+ document.addEventListener("visibilitychange",function(){
+   if(document.hidden){body.classList.add("heat-idle");clearTimeout(timer);}
+   else wake();
+ });
+ arm();
+}catch(e){}})();
+</script>
+
 </body>
 </html>
