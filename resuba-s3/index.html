@@ -21886,5 +21886,46 @@ injectToggle();
 window.__gachaMovie={play:play,pick:pick,pools:POOLS,enabled:enabled};
 }catch(e){if(window.console)console.warn('gacha-movie',e)}})();
 </script>
+
+<!-- heat-loop-20261214-1: 編成画面の発熱対策(再描画アニメーションの静止化+火の粉削減+スクロール中停止)。図鑑・詳細はフル演出維持 -->
+<style id="heat-loop1-style">
+/* ホロ: background-positionアニメーション(毎フレームpaint)を止め、静止した虹の照りに */
+#sg-formation-body .neko-lr .neko-holo{animation:none!important;background-position:30% 50%}
+/* 周囲雷: stroke-dashoffsetアニメーション(SVG再描画)を止める。雷と明滅は残る */
+#sg-formation-body .neko-lr .neko-bolt .b-peri{animation:none!important}
+/* 火の粉: 個数削減+box-shadow除去。編成中(主役5枚)は16個、所持一覧は10個 */
+#sg-formation-body .neko-lr .neko-embers i{box-shadow:none!important;background:#ff5a66}
+#sg-formation-body .fa-slot .neko-embers i:nth-child(n+17){display:none!important}
+#sg-formation-body .fa-mini .neko-embers i:nth-child(n+11){display:none!important}
+#sg-formation-body .tier-card .tier-embers i:nth-child(n+9){display:none!important}
+/* スクロール中は編成画面の装飾アニメーションを全停止(止まれば再開) */
+#sg-formation-body.heat-scrolling .neko-lr *,
+#sg-formation-body.heat-scrolling .tier-card .tier-embers i{animation-play-state:paused!important}
+</style>
+<script id="heat-loop1-js">
+(function(){try{
+ var body=document.getElementById("sg-formation-body");if(!body)return;
+ var timer=0;
+ document.addEventListener("scroll",function(e){
+   var scr=document.getElementById("scr-formation");
+   if(!scr||!scr.classList.contains("active"))return;
+   if(!body.classList.contains("heat-scrolling"))body.classList.add("heat-scrolling");
+   clearTimeout(timer);
+   timer=setTimeout(function(){body.classList.remove("heat-scrolling");},180);
+ },{capture:true,passive:true});
+ function tuneImgs(){
+   body.querySelectorAll("img:not([data-heat])").forEach(function(img){
+     img.dataset.heat="1";img.decoding="async";
+   });
+ }
+ tuneImgs();
+ var pending=false;
+ new MutationObserver(function(){
+   if(pending)return;pending=true;
+   requestAnimationFrame(function(){pending=false;try{tuneImgs();}catch(e){}});
+ }).observe(body,{childList:true,subtree:true});
+}catch(e){}})();
+</script>
+
 </body>
 </html>
