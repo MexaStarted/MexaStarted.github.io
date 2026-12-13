@@ -1155,8 +1155,8 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
       </div>
     </div>
     <div id="ab-field">
-      <span class="ab-side-label ally">ALLY</span>
-      <span class="ab-side-label enemy">ENEMY</span>
+      
+      
       <div class="ab-support" id="ab-support" aria-hidden="true"></div>
       <div id="ab-units"></div>
       <div id="ab-projs"></div>
@@ -1202,7 +1202,7 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
             <button class="ab-ctrl" id="ab-btn-home" aria-label="タイトルへ戻る">⌂<small>ホーム</small></button>
           </div>
           <span class="ab-auto-badge">AUTO ●</span>
-          <div class="ab-cards" id="ab-cards"></div>
+          
         </div>
         <div class="ab-log" id="ab-log">全自動で戦闘中…</div>
       </div>
@@ -4672,12 +4672,12 @@ function abRenderUnits(){
     u.shieldEl=d.querySelector(".ab-shield");u.ultEl=d.querySelector(".ab-ultbar");
     abPlace(u);
   });
-  const cards=document.getElementById("ab-cards");cards.innerHTML="";
+  const cards=document.getElementById("ab-cards");if(cards)cards.innerHTML="";
   AB.units.filter(u=>u.side==="ally").forEach(u=>{
     const c=document.createElement("div");c.className="ab-card";
     c.innerHTML='<div class="cf">'+u.emoji+'</div><div class="cn">'+u.name+'</div>'+
       '<div class="chp"><i></i></div><div class="cult"><i></i></div>';
-    cards.appendChild(c);u.cardEl=c;u.cardHp=c.querySelector(".chp i");u.cardUlt=c.querySelector(".cult i");
+    if(cards)cards.appendChild(c);u.cardEl=c;u.cardHp=c.querySelector(".chp i");u.cardUlt=c.querySelector(".cult i");
   });
   const sup=document.getElementById("ab-support");
   const ally0=AB.units.find(u=>u.side==="ally");
@@ -8362,7 +8362,7 @@ function onBattleFinish(result){const win=["win","seal","eden"].includes(result)
   div.innerHTML=(win&&U.settings.fx>0?'<div class="upg-mvp-crown">👑</div>':"")
    +'<p class="sg-note" style="color:#dfe5f0">ダメージランキング<br>'
    +ranking.map((u,i)=>(i+1)+". "+u.emoji+" "+esc(u.name)+" "+fmt(u.dealt)).join("<br>")
-   +'<br>最高コンボ '+U.battle.comboBest+'</p>'
+   +'</p>'
    +'<button class="sg-btn" id="upg-result-share">📤 結果をシェア</button>';
   const btn=$("#ab-result-btn");if(btn&&btn.parentNode)btn.parentNode.insertBefore(div,btn);else res.appendChild(div);
   if(win&&U.settings.fx>=2){const colors=["#ffd94d","#ff7ad9","#4db8ff","#5dca8a","#ff5470"];
@@ -18959,7 +18959,7 @@ function playHakase(btn){
   }).then(function(ok){if(btn)btn.disabled=false;return ok;});
 }
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
-function render(){
+function render(){return; /* battle-minimal-fix: コンボランク＆編成レーダー廃止 */
   if(document.getElementById('c56-card'))return;
   var card=el('section');card.id='c56-card';card.setAttribute('aria-label','バトルランクと編成レーダー');
   card.appendChild(el('div','c56-kick','BATTLE RANK'));
@@ -19779,6 +19779,34 @@ var mo=new MutationObserver(function(){try{codex();formation();battle();}catch(e
 mo.observe(document.body,{childList:true,subtree:true});
 try{codex();formation();battle();}catch(e){}
 })();
+</script>
+
+
+<!-- battle-minimal-fix-20261214: バトル中は最小要素のみ（無条件削除） -->
+<style id="battle-minimal-fix-style">
+#c55-card,#c56-card,.c45-hit,#c47-ledger,#c47-milestone,#c48-total,
+#c49-progress,#c49-combo,#c50-storybar,#c50-timer,#c51-edge,#c51-vignette,
+#c52-chip,#c53-combo,#c54-hud,#upg-battle-hud,.c44-combo,.c44-top,
+#c44-toast,#c48-toast,#c49-toast,#c50-toast,#c51-toast,#c52-toast,
+#c53-toast,#c55-toast,#c56-toast,.sg-toast,
+#scr-auto .ab-side-label,#scr-auto .ab-support,#scr-auto .ab-power-row,
+#scr-auto .ab-vs,#scr-auto .ab-auto-badge,#scr-auto .ab-log,
+#scr-auto .ab-cards,#scr-auto .ab-role,#scr-auto .ab-power-num,
+#bf-enemy-plate-sub{display:none!important}
+</style>
+<script id="battle-minimal-fix-js">
+(function(){try{
+var SEL='#c55-card,#c56-card,.c45-hit,#ab-cards,.ab-side-label';
+function sweep(){document.querySelectorAll(SEL).forEach(function(e){e.remove()});}
+sweep();
+if(window.MutationObserver){
+  var pending=false;
+  new MutationObserver(function(){
+    if(pending)return;pending=true;
+    requestAnimationFrame(function(){pending=false;sweep();});
+  }).observe(document.body,{childList:true,subtree:true});
+}
+}catch(e){}})();
 </script>
 
 </body>
