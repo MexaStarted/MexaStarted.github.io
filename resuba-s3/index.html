@@ -5334,6 +5334,25 @@ EXTRA_CHARS.forEach((x,i)=>{
     spd:b.spd,range:(r.kind==="melee"||r.kind==="tank")?15:30,crit:b.crit,dodge:b.dodge,skill,ult,kind:r.kind,
     boss:rarity==="UR"||rarity==="LR"};
 });
+
+/* s12-characters-20261214: Season1・2全キャラ48体をカード・図鑑に追加(たろ指示01:56) */
+const S12_CHARS=[["dev-1995", "開発者", "アース1995", "💻", "SR", "attacker", "アース1995", 7600000, "レスバ連打", "バグ修正パッチ", "Season1の主人公。貧乏で無名のアプリ開発者。スマホのゲーム世界に吸い込まれ、ねことかえると共に戦った。", "俺はまだ、終わってない"], ["cat-1995", "ねこ", "アース1995", "🐱", "SR", "healer", "アース1995", 7500000, "親分の絆創膏", "命の張り方", "Season1のねこ。元ヤクザで荒い口調のヒーラー。親分を亡くした過去を持ち、仲間の命を何より重んじる。", "来い。ここがお前らの、帰る場所じゃ"], ["frog-1995", "かえる", "アース1995", "🐸", "SR", "tank", "アース1995", 7550000, "敬語の盾", "絶対防衛の構え", "Season1のかえる。臆病で敬語のタンク。震えながらも仲間の前に立ち続ける。", "ぼ、僕が守ります…！"], ["ufo-ver2", "UFO乗組員", "ver.2／巨人の王と融合", "🛸", "SSR", "buffer", "アース1995", 8600000, "英語で交渉", "王の継承", "巨人の王と融合し、英語を話すようになったUFO乗組員。バッファーとして仲間を支える。", "OK, let's go!"], ["oyabun", "ねこの親分", "宇宙船墓場で散る", "🐈‍⬛", "SR", "attacker", "アース1995", 7450000, "親分の極意", "最後の仁義", "ねこの親分。宇宙船墓場で何かと戦って消えた。ねこの生き方を決めた存在。", "命は、張るもんじゃ"], ["mudan", "無断転載マン", "ジョーク王", "👑", "R", "debuffer", "Season1", 5800000, "ネタ泥棒", "丸パクリ宣言", "他人のネタを盗んでジョーク王を名乗る男。Season1初期のボス。", "そのネタ、俺のな"], ["claimer", "クレーマー", "怒号の客", "📢", "R", "debuffer", "Season1", 5750000, "怒号のクレーム", "店長を呼べ", "怒鳴り散らすクレーマー。声の圧力で場を支配する。", "店長を呼べぇ！"], ["bug", "バグの化身", "コードの海の意思", "🐛", "SR", "threat", "Season1", 7400000, "グリッチ崩壊", "仕様です", "コードの海から生まれた意思を持つバグ。世界そのものを書き換えようとする。", "バグではない、仕様だ"], ["kakin-demon", "課金圧力デーモン", "セールの悪魔", "😈", "SR", "debuffer", "Season1", 7350000, "期間限定セール", "今だけお得", "課金への圧力をかける悪魔。財布を狙うSeason1のボス。", "今だけ！お得ですよ！"], ["enjou", "炎上の精霊", "SNSの炎", "🔥", "SR", "attacker", "Season1", 7420000, "炎上拡散", "大炎上", "SNSの炎から生まれた精霊。拡散するほど燃え上がる。", "燃えろ、もっと燃えろ"], ["shounin-maou", "承認欲求の魔王", "いいねの王", "👍", "SSR", "debuffer", "Season1", 8450000, "いいねの雨", "承認の渇望", "承認欲求を糧にする魔王。いいねと王冠に囲まれ、認められることだけを求める。", "もっと、俺を見ろ"], ["kyomu-shisha", "虚無の使者", "空白の使者", "🌑", "SSR", "threat", "Season1", 8500000, "空白の宣告", "無への帰還", "虚無から来た使者。Season1終盤、世界の終わりを告げる。", "全ては、無に還る"], ["kako-jibun", "過去の自分", "鏡の向こう", "🪞", "SSR", "attacker", "Season1隠し", 8550000, "同一ステータス", "過去の清算", "開発者とステータスが完全同一の隠しボス。自分自身を乗り越える戦い。", "お前に、俺は超えられない"], ["muryo-borei", "無料の亡霊", "無料への執着", "👻", "SSR", "debuffer", "Season1隠し", 8420000, "無料の呪い", "タダより高いもの", "無料アプリへの執着から生まれた亡霊。隠しボス。", "無料で、いいじゃないか…"], ["star11", "☆11の審判者", "星の審判", "⚖️", "SSR", "debuffer", "Season1隠し", 8580000, "星の天秤", "最終審判", "評価の上限を超えた☆11を裁く審判者。隠しボス。", "評価は、ここで終わる"], ["kakin-maou", "課金悪魔王", "契約の王", "💰", "SSR", "threat", "Season1隠し", 8620000, "悪魔の契約", "全財産徴収", "課金圧力デーモンの上位、悪魔の王。隠しボス。", "契約は、絶対だ"], ["kansoku", "観測されざる者", "観測不能", "👁️", "SSR", "threat", "Season1隠し", 8850000, "観測不能の一撃", "存在の否定", "誰にも観測できない隠しボス。ストーリー格はUR級だが、UR上限20体ルールのためSSR。", "（観測できない）"], ["zombie-oniooya", "ゾンビ化した鬼大家", "感染した大家", "🧟", "R", "threat", "Season2", 5700000, "家賃の亡霊", "取り立て再来", "ウイルスでゾンビ化した鬼大家。Season2序盤の敵。", "家賃…払え…"], ["monster-frog", "怪物化したかえる", "ウイルスの怪物", "🐸", "SSR", "tank", "Season2", 8480000, "怪物の咆哮", "悲しき怪物化", "ウイルスで怪物化したかえる。仲間を襲う悲しい姿。", "ぐ、ぐるる…"], ["chihuahua3", "三つ首の巨大チワワ", "変異体", "🐶", "SR", "attacker", "Season2", 7380000, "三つ首の牙", "群れの咆哮", "首が三つある変異した巨大チワワ。博士を殺した存在。", "ワン！ワン！ワン！"], ["kyojin-king", "巨人の王", "UFO THE KING", "👑", "SSR", "tank", "Season2", 9000000, "王の威圧", "超巨大宇宙船", "超巨大宇宙船UFO THE KINGの王。UFO乗組員ver.2と融合した。ストーリー格はUR級だが上限ルールのためSSR。", "我が船に、逆らうな"], ["bousou", "暴走実験体", "研究所の実験体", "🧪", "SR", "threat", "Season2", 7300000, "暴走する腕", "実験の失敗", "複数の腕と目を持つ研究所の実験体。暴走して襲いかかる。", "ギギギ…"], ["furoshiki", "風呂将軍ふろしき", "湯気の将軍", "♨️", "SR", "tank", "Season2", 7320000, "湯気の結界", "熱湯の陣", "風呂場を支配する将軍。湯気を操り、フンドシ将軍の形態も持つ。", "湯加減は、戦場だ"], ["yugami", "歪みの番人", "空のヒビの影", "🌀", "SSR", "threat", "Season2", 8520000, "空間歪曲", "世界のヒビ", "空のヒビから這い出た、空間を歪める影。", "歪め、世界よ"], ["hyouryu", "漂流物", "衛星残骸", "🛰️", "SR", "threat", "Season2", 7280000, "残骸の群れ", "軌道落下", "星の海を漂う衛星残骸の化け物。", "（信号音）"], ["tamura-fusion", "田村くん", "地球融合／紅き星", "🌍", "SSR", "god", "Season2", 9200000, "紅き星の重力", "地球の核", "地球と融合し紅き星となった田村くん。完成形マルチバーサルエターニティ(LR)の前形態のためSSR。", "地球ごと、俺だ"], ["tamura-jr", "田村くんJr", "小さな分身", "👦", "R", "attacker", "Season2", 5650000, "分身の一撃", "小さな野望", "田村くんの小さな分身。", "僕だって、やれる"], ["zetsu-dev", "絶！開発者", "金色の覚醒", "✨", "SSR", "attacker", "Season2", 8900000, "絶・レスバ", "絶対のコード", "金色に覚醒した開発者。絶！形態。", "絶対に、負けない"], ["zetsu-cat", "絶！ねこ", "金色の覚醒", "🐱", "SSR", "healer", "Season2", 8880000, "絶・回復", "命の絶対防衛", "金色に覚醒したねこ。絶！形態のヒーラー。", "絶対に、死なせん"], ["zetsu-salmon", "絶！サーモン握り", "金色の覚醒", "🍣", "SSR", "attacker", "Season2", 8920000, "絶・米粒弾", "絶対の寿司", "金色に覚醒したサーモン握り。丸いシャリの体にサーモンの身と海苔の帯。", "絶！"], ["hades", "ハデス", "冥界の神", "💀", "SSR", "god", "Season2", 9100000, "闇の注入", "冥界の門", "闇のエネルギーを注いだ冥界の神。ストーリー格はUR級だが上限ルールのためSSR。", "闇は、力だ"], ["zeus", "ゼウス", "神々の王", "⚡", "SSR", "god", "Season2", 9120000, "雷霆", "神罰の雷", "雷をまとう神々の王。ストーリー格はUR級だが上限ルールのためSSR。", "神罰を、下す"], ["kamigami", "天界の神々", "神々の集合", "🌟", "SSR", "god", "Season2", 9080000, "神々の合唱", "天界の裁き", "天界の神々の集合体。ストーリー格はUR級だが上限ルールのためSSR。", "我らは、神々なり"], ["eternity-god", "エターニティ", "神々の頂点", "💎", "SSR", "god", "Season2", 9150000, "永遠の水晶", "概念の収束", "神々の頂点に立つエターニティ。水晶と宇宙の概念。ストーリー格はUR級だが上限ルールのためSSR。", "永遠とは、我なり"], ["zombie-niki", "ゾンビニキ", "感染者", "🧟", "R", "threat", "Season2", 5680000, "感染の一撃", "ウイルス拡散", "ウイルスに感染したゾンビの男。", "うぅ…"], ["memory-frog", "記憶のかえる", "仲間の記憶", "🐸", "SR", "healer", "Season2", 7480000, "記憶の回復", "蘇生の記憶", "仲間の記憶でできた半透明のかえるの幻影。蘇生の力を持つ。", "僕は、ここにいます"], ["shield-frog", "真・かえる", "盾の王", "🛡️", "SSR", "tank", "Season2 if", 8950000, "盾の王の構え", "絶対防衛・全身全霊", "覚醒したかえる、盾の王。if形態の真・かえる。", "僕が、壁になります"], ["yami-kaeru", "闇カエル", "闇の魂", "🌑", "SSR", "threat", "死者の国編", 9250000, "闇の宣告", "魂の収穫", "閻魔を殺した闇の魂のかえる。紳士的な微笑みを浮かべる。ストーリー格はLR級だが、LR上限11体ルールのためSSR。", "おや、死にに来ましたか"], ["kyomu", "虚無", "扉の向こう", "⚫", "SSR", "threat", "死者の国編", 9180000, "無の波動", "存在消去", "天国の扉の向こうにいる虚無そのもの。ストーリー格はUR級だが上限ルールのためSSR。", "（無）"], ["reviewer-miren", "☆1レビュアーの未練", "酷評の雨", "⭐", "SR", "debuffer", "死者の国編", 7250000, "酷評の雨", "未練の星1", "☆1レビュアーの未練が形になった影。酷評の雨を降らせる。", "星1だ、星1…"], ["vampire-angel", "吸血鬼天使", "人を喰らう天使", "🦇", "SR", "threat", "死者の国編", 7220000, "吸血の牙", "堕天の宴", "人を喰らう天使。クソバカ級の強さ。", "血を、ください"], ["oni-king", "鬼の王", "千年の鬼", "👹", "SSR", "attacker", "死者の国編", 9050000, "鬼の太刀", "千年の怒り", "千年を生きた赤い瞳の鬼の王。柱の剣士を全滅させた。ストーリー格はUR級だが上限ルールのためSSR。", "千年、待っていた"], ["hashira", "柱の剣士", "天国の守護者", "⚔️", "SR", "attacker", "死者の国編", 7440000, "柱の剣", "天国の守り", "天国を守る柱の剣士。鬼の王に敗れた。", "天国は、守る"], ["tenshi-guide", "天使", "死者の案内人", "👼", "R", "healer", "死者の国編", 5900000, "案内の光", "天国への道", "死者を天国へ案内する優しい天使。", "こちらへ、どうぞ"], ["saikoi-tenshi", "最高位の天使", "天界最上位", "🪽", "SSR", "healer", "死者の国編", 9020000, "最高位の祝福", "天界の光", "天界の神々に仕える最上位の天使。ストーリー格はUR級だが上限ルールのためSSR。", "神の御心のままに"], ["ichimatsu", "市松模様の羽織の少年", "他世界の剣士", "🗡️", "R", "attacker", "評議会", 5850000, "市松の剣", "鬼狩りの一閃", "評議会エピソードに現れた他世界の少年剣士。", "鬼は、斬る"], ["oni-imouto", "鬼になった妹", "他世界の少女", "👧", "R", "tank", "評議会", 5820000, "鬼の力", "妹の守り", "評議会エピソードに現れた、鬼になった妹。", "お兄ちゃん…"], ["watcher-shin", "真・観測者", "ウォッチャー第2形態", "👁️", "SSR", "god", "Season1隠し", 8980000, "宇宙の眼", "全観測", "ウォッチャーの真の形態、真・観測者。宇宙の眼で全てを見る。ストーリー格はUR級だが上限ルールのためSSR。", "全て、見えている"]];
+S12_CHARS.forEach(x=>{
+const[id,name,form,emoji,rarity,role,affil,bp,skill,ult,bio,quote]=x;
+const base={SSR:[92,88,84,80,80],SR:[76,72,70,66,66],R:[60,56,54,52,50]}[rarity];
+const rb={attacker:[0,14,-4,4,-8],tank:[16,-4,16,-8,0],healer:[2,-10,2,0,18],buffer:[-2,-4,0,8,16],debuffer:[-2,4,0,10,8],god:[8,12,10,8,10],threat:[6,12,2,6,-4]}[role];
+const st=base.map((v,i)=>Math.max(5,Math.min(99,v+rb[i])));
+const pow={SSR:"技威力×14.7",SR:"技威力×6.6",R:"技威力×3.2"}[rarity];
+const upow={SSR:"必殺威力×15.8",SR:"必殺威力×10.1",R:"必殺威力×7.6"}[rarity];
+CODEX.push({id,name,form,emoji,rarity,role,affil,bp,quote,
+stats:{hp:st[0],atk:st[1],def:st[2],spd:st[3],sup:st[4]},
+skills:[{n:skill,i:emoji,pow,cls:"",d:skill+"。"+pow+"。"},
+{n:ult,i:"✨",pow:"必殺",cls:"",d:ult+"。"+upow+"。"}],
+passive:bio,bio:[bio]});
+GACHA_RARITY[id]=rarity;AB_ID[id]="x-"+id;
+AB_CHARS["x-"+id]={name,emoji,role,sgCodexId:id,
+hp:Math.round(bp/95),atk:Math.round(bp/135),def:st[2]/220,spd:st[3]};
+});
 const AWAKE_MAX=10;
 /* デバッグ期間: 強化素材・覚醒素材・コインは無限(∞表示)。実数も常に補充する */
 const DEBUG_INFINITE_MATS=true;
@@ -5905,8 +5924,7 @@ function renderFormation(){
      +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
      +'<div class="meta"><b class="r-'+r+'">'+r+'</b> '+fmtPower(charPower(id))+'</div></button>';
   }).join("");
-  const cards=ownedChars().sort((a,b)=>RARITIES.indexOf(charRarity(b))-RARITIES.indexOf(charRarity(a))||charPower(b)-charPower(a))
-   .map(id=>{
+  const __faOwned=ownedChars();const __faKey={};__faOwned.forEach(id=>{__faKey[id]=[RARITIES.indexOf(charRarity(id)),charPower(id)]});const __faSorted=__faOwned.sort((a,b)=>__faKey[b][0]-__faKey[a][0]||__faKey[b][1]-__faKey[a][1]);window.__faAll=__faSorted;window.__faShown=Math.min(window.__faShown||60,240);const cards=__faSorted.slice(0,window.__faShown).map(id=>{
      const r=charRarity(id),inParty=S.party.includes(id);
      return '<button class="sg-mini fa-mini rar rar-'+r+(inParty?" inparty":"")+(id===equipChar?" sel":"")+'" data-card="'+id+'" aria-label="'+esc(charName(id))+(inParty?"（編成中）":"")+'">'
       +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
@@ -5918,7 +5936,7 @@ function renderFormation(){
    +'<button class="sg-btn fa-bulk" id="sg-bulk-unequip">🧹 一括外し</button></span>'
    +'<span>合計戦力 <b>'+fmtPower(partyPower())+'</b></span></div>'
    +'<div class="fa-party">'+slots+'</div>'
-   +'<div class="sg-list fa-owned">'+cards+'</div>';
+   +'<div class="sg-list fa-owned">'+cards+'</div>'+(__faSorted.length>window.__faShown?'<button class="sg-btn fa-more" id="fa-more-btn">もっと見る（残り'+(__faSorted.length-window.__faShown)+'件）</button>':"");
   $$s("#sg-formation-body [data-slot]").forEach(b=>b.addEventListener("click",()=>{formationSlot=Number(b.dataset.slot);equipChar=S.party[formationSlot];renderFormation();}));
   $$s("#sg-formation-body [data-card]").forEach(b=>b.addEventListener("click",()=>{
     const id=b.dataset.card,cur=S.party.indexOf(id);
@@ -6461,7 +6479,7 @@ const PASSIVES={
 "multiverse-choritsusha":["世界の調律","cleanse",2],
 "dev-shin":["星5の宇宙","critChain",100],
 "archive":["全記録の保管","statusResist",98],
-"god":["無の理 ― 虚無の加護","godVoid",50]
+"dev-1995":["貧乏人の意地","growth",35],"cat-1995":["親分肌の回復","healBoost",40],"frog-1995":["震える盾","damageCut",35],"ufo-ver2":["王の言葉","partyAtk",55],"oyabun":["親分の背中","allyDeath",45],"mudan":["盗作の才","critChain",25],"claimer":["圧力の声","enemyAtkDown",22],"bug":["仕様外の存在","debuffBoost",40],"kakin-demon":["課金の誘惑","gauge",35],"enjou":["燃え広がる噂","critChain",42],"shounin-maou":["渇望の王冠","partyCrit",55],"kyomu-shisha":["空白の加護","damageCut",55],"kako-jibun":["鏡像の意地","counter",60],"muryo-borei":["執着の霊圧","enemySpdDown",55],"star11":["審判の眼","debuffBoost",60],"kakin-maou":["契約の鎖","lifesteal",60],"kansoku":["観測不能","openingDodge",70],"zombie-oniooya":["亡霊の執念","regenSelf",25],"monster-frog":["怪物の体躯","damageCut",58],"chihuahua3":["三つの首","critChain",45],"kyojin-king":["王の威厳","partyDef",65],"bousou":["暴走する肉体","lowHpAtk",45],"furoshiki":["湯気の守り","shieldRegen",40],"yugami":["歪みの体","enemyDefDown",58],"hyouryu":["漂流する残骸","shieldStart",42],"tamura-fusion":["地球の核","growth",70],"tamura-jr":["分身の意地","openingSpd",28],"zetsu-dev":["絶の覚醒","critGauge",65],"zetsu-cat":["絶の癒し","regenParty",65],"zetsu-salmon":["絶の米粒","partySpd",65],"hades":["冥界の加護","lifesteal",68],"zeus":["神々の王座","partyAtk",68],"kamigami":["神々の合唱","partyShieldRegen",65],"eternity-god":["永遠の概念","statusResist",75],"zombie-niki":["感染の牙","debuffBoost",25],"memory-frog":["記憶の絆","firstGuard",1],"shield-frog":["盾の王","partyShieldStart",70],"yami-kaeru":["闇の魂","execute",80],"kyomu":["無そのもの","damageCut",70],"reviewer-miren":["未練の雨","enemyAtkDown",42],"vampire-angel":["吸血の翼","lifesteal",45],"oni-king":["千年の鬼気","lowHpAtk",72],"hashira":["柱の誇り","counter",48],"tenshi-guide":["案内の光","cleanse",30],"saikoi-tenshi":["最高位の祝福","healBoost",70],"ichimatsu":["鬼狩りの心","critChain",30],"oni-imouto":["鬼の血","regenSelf",30],"watcher-shin":["全観測の眼","enemyDefDown",68],"god":["無の理 ― 虚無の加護","godVoid",50]
 };
 const P_DESC={
 statusResist:v=>"状態異常を受ける確率と持続時間が"+v+"%軽減される。",
@@ -9137,7 +9155,7 @@ function scanLists(){
  try{
   enhanceList("codex",$("#cdx-grid"),".cdx-card");
   const form=$("#sg-formation-body .sg-list");
-  enhanceList("formation",form,".sg-mini");
+  /* heat-loop-20261214-3: formationは段階表示のため全件走査しない */
   enhanceList("free",$("#sg-free-body"),"[data-free]");
   enhanceList("enhance",$("#sg-enhance-body"),"[data-enh-sel]");
  }catch(e){}
@@ -21956,6 +21974,137 @@ window.__gachaMovie={play:play,pick:pick,pools:POOLS,enabled:enabled};
    else wake();
  });
  arm();
+}catch(e){}})();
+</script>
+
+
+<!-- heat-loop-20261214-3: 編成画面 所持一覧の段階表示(60件ずつ)+ソート事前計算+全件走査停止 -->
+<style id="heat-loop3-style">
+#sg-formation-body .fa-more{width:100%;margin-top:14px;padding:14px;font-size:16px;font-weight:900;min-height:52px}
+</style>
+<script id="heat-loop3-js">
+(function(){try{
+ function cardHTML(id){
+  var r=charRarity(id),inParty=S.party.includes(id);
+  return '<button class="sg-mini fa-mini rar rar-'+r+(inParty?" inparty":"")+(id===equipChar?" sel":"")+'" data-card="'+id+'" aria-label="'+esc(charName(id))+(inParty?"（編成中）":"")+'">'
+   +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
+   +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(inParty?' <span class="fa-inparty">編成中</span>':"")+'</div></button>';
+ }
+ function bindCard(b){
+  b.addEventListener("click",function(){
+   var id=b.dataset.card,cur=S.party.indexOf(id);
+   if(cur===formationSlot){equipChar=id;renderFormation();return;}
+   if(cur>=0){var tmp=S.party[formationSlot];S.party[formationSlot]=id;S.party[cur]=tmp;}
+   else S.party[formationSlot]=id;
+   equipChar=id;saveGame();try{sfx.select();}catch(e){}
+   toast(charName(id)+" を"+(formationSlot+1)+"枠目に編成");
+   renderFormation();
+  });
+ }
+ document.addEventListener("click",function(e){
+  var btn=e.target.closest?e.target.closest("#fa-more-btn"):null;
+  if(!btn)return;
+  try{
+   var all=window.__faAll||[],from=window.__faShown||60,to=Math.min(all.length,from+60);
+   var list=document.querySelector("#sg-formation-body .fa-owned");
+   if(!list||to<=from)return;
+   var tmp=document.createElement("div");
+   tmp.innerHTML=all.slice(from,to).map(cardHTML).join("");
+   var nodes=Array.prototype.slice.call(tmp.children);
+   nodes.forEach(function(n){list.appendChild(n);bindCard(n);});
+   window.__faShown=to;
+   if(to>=all.length)btn.remove();
+   else btn.textContent="もっと見る（残り"+(all.length-to)+"件）";
+  }catch(err){}
+ });
+}catch(e){}})();
+</script>
+
+
+<!-- s12-art-20261214: Season1・2キャラのカード画像(遅延読み込み・静止画) -->
+<style id="s12-art-style">
+.cdx-card .s12-art,.sg-mini .s12-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:1;pointer-events:none}
+.cdx-card:has(.s12-art) .emo,.sg-mini:has(.s12-art) .emo{display:none}
+.sg-mini{position:relative;overflow:hidden}
+.sg-mini .s12-art{z-index:0}
+.sg-mini .nm,.sg-mini .meta,.sg-mini .rar,.sg-mini .lv{position:relative;z-index:2;text-shadow:0 1px 4px #000}
+.ab-unit .ab-face img.s12-art{width:84px;height:94px;object-fit:cover;object-position:top center;border-radius:10px}
+</style>
+<script id="s12-art-js">
+(function(){try{
+var NAMES={"dev-1995": "開発者", "cat-1995": "ねこ", "frog-1995": "かえる", "ufo-ver2": "UFO乗組員", "oyabun": "ねこの親分", "mudan": "無断転載マン", "claimer": "クレーマー", "bug": "バグの化身", "kakin-demon": "課金圧力デーモン", "enjou": "炎上の精霊", "shounin-maou": "承認欲求の魔王", "kyomu-shisha": "虚無の使者", "kako-jibun": "過去の自分", "muryo-borei": "無料の亡霊", "star11": "☆11の審判者", "kakin-maou": "課金悪魔王", "kansoku": "観測されざる者", "zombie-oniooya": "ゾンビ化した鬼大家", "monster-frog": "怪物化したかえる", "chihuahua3": "三つ首の巨大チワワ", "kyojin-king": "巨人の王", "bousou": "暴走実験体", "furoshiki": "風呂将軍ふろしき", "yugami": "歪みの番人", "hyouryu": "漂流物", "tamura-fusion": "田村くん", "tamura-jr": "田村くんJr", "zetsu-dev": "絶！開発者", "zetsu-cat": "絶！ねこ", "zetsu-salmon": "絶！サーモン握り", "hades": "ハデス", "zeus": "ゼウス", "kamigami": "天界の神々", "eternity-god": "エターニティ", "zombie-niki": "ゾンビニキ", "memory-frog": "記憶のかえる", "shield-frog": "真・かえる", "yami-kaeru": "闇カエル", "kyomu": "虚無", "reviewer-miren": "☆1レビュアーの未練", "vampire-angel": "吸血鬼天使", "oni-king": "鬼の王", "hashira": "柱の剣士", "tenshi-guide": "天使", "saikoi-tenshi": "最高位の天使", "ichimatsu": "市松模様の羽織の少年", "oni-imouto": "鬼になった妹", "watcher-shin": "真・観測者"};
+var cache={};
+function load(id){
+ if(!cache[id])cache[id]=fetch("s12/"+id+".txt").then(function(r){return r.ok?r.text():"";})
+  .then(function(t){return t?"data:image/webp;base64,"+t.trim():"";}).catch(function(){return "";});
+ return cache[id];
+}
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);fill(e.target);}});
+},{rootMargin:"200px"}):null;
+function fill(el){
+ var id=el.dataset.s12;if(!id||el.querySelector(".s12-art"))return;
+ load(id).then(function(src){
+  if(!src||el.querySelector(".s12-art"))return;
+  var img=document.createElement("img");img.className="tier-art s12-art";img.alt="";img.loading="lazy";img.src=src;
+  el.insertBefore(img,el.firstChild);
+ });
+}
+function watch(el,id){el.dataset.s12=id;if(io)io.observe(el);else fill(el);}
+function scan(){
+ document.querySelectorAll(".cdx-card[data-id],.sg-mini[data-card]").forEach(function(el){
+  var id=el.dataset.id||el.dataset.card;
+  if(NAMES[id]&&!el.dataset.s12)watch(el,id);
+ });
+ document.querySelectorAll(".ab-unit").forEach(function(el){
+  if(el.dataset.s12done)return;
+  var nm=el.querySelector(".ab-name");if(!nm)return;
+  var text=nm.textContent.trim();
+  for(var id in NAMES){if(text.indexOf(NAMES[id])===0){
+   el.dataset.s12done="1";
+   load(id).then(function(src){
+    if(!src)return;var face=el.querySelector(".ab-face");if(!face)return;
+    var img=document.createElement("img");img.className="s12-art";img.alt="";img.src=src;
+    face.textContent="";face.appendChild(img);
+   });break;
+  }}
+ });
+}
+var pending=false;
+new MutationObserver(function(){
+ if(pending)return;pending=true;
+ setTimeout(function(){pending=false;scan();},300);
+}).observe(document.body,{childList:true,subtree:true});
+setInterval(function(){
+ if(document.hidden)return;
+ var act=document.querySelector(".scr.active");
+ if(act&&/codex|formation|battle|gacha|enhance/.test(act.id||""))scan();
+},1500);
+document.addEventListener("click",function(){setTimeout(scan,400);},true);
+scan();
+}catch(e){}})();
+</script>
+
+
+<!-- heat-loop-20261214-4: 編成画面 全装飾のスクロール/アイドル停止拡大+低性能端末で一覧を静止サムネイル化 -->
+<style id="heat-loop4-style">
+#sg-formation-body.heat-scrolling *,
+#sg-formation-body.heat-idle *{animation-play-state:paused!important}
+#sg-formation-body.heat-low .fa-mini .neko-embers,
+#sg-formation-body.heat-low .fa-mini .tier-embers,
+#sg-formation-body.heat-low .fa-mini .neko-sweep{display:none!important}
+#sg-formation-body.heat-low .fa-slot .neko-embers i:nth-child(n+9){display:none!important}
+</style>
+<script id="heat-loop4-js">
+(function(){try{
+ var body=document.getElementById("sg-formation-body");if(!body)return;
+ var low=false;
+ try{
+  if(navigator.connection&&navigator.connection.saveData)low=true;
+  if(navigator.deviceMemory&&navigator.deviceMemory<=4)low=true;
+  if(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)low=true;
+ }catch(e){}
+ if(low)body.classList.add("heat-low");
 }catch(e){}})();
 </script>
 
