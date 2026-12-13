@@ -3760,7 +3760,7 @@ bio:["臆病で敬語のタンク。その敬語は、過去の後悔から身�
 skills:[
 {n:"無限宇宙創造",i:"🌠",pow:"生成 ∞",cls:"util",d:"無から宇宙を生み続ける。ピエンターズの目を引きつけ、仲間がケリをつけるまでの時間を稼ぐ、最後の砦の権能。"},
 {n:"現実書き換え",i:"🐸✨",pow:"回復 全快",cls:"heal",d:"消滅したアース1995を創り直し、死んだ博士・ねこ・UFO乗組員・サーモン・クソバカを呼び戻した。味方全員全回復＋致死無効に相当。"},
-{n:"絶対防衛・全身全霊",i:"🛡️",pow:"回復 100%",cls:"heal",d:"盾の王の真髄。味方全員のHPを全回復し、全員に致死ダメージ無効を1回付与する。"}],
+{n:"絶対防衛・全身全霊",i:"🐸👻",pow:"憑依",cls:"util",d:"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。"}],
 passive:"味方全体への致死ダメージを常にHP1で防ぐ。闇を殺さず抱きしめた者だけが持つ、創造の神と対をなす根源の格。",
 quote:"「ぼくがぼくでいるうちに、殺して」――その願いを越えて、彼は全てを受け止めた。",
 reason:"LR（最高ランク）― 創造の神と対をなす根源の格。ピエンターズ一体を凌ぐ個の力と、無限宇宙創造の権能を持つため赤黒の最高位に置く。"},
@@ -4574,7 +4574,7 @@ const AB_CHARS = {
   neko:   {name:"ねこ", emoji:"🐱", color:"#ffd97a", role:"ヒーラー", hp:42, atk:3.2, def:.12, spd:8.5, range:30, crit:.08, dodge:.18, skill:"癒しの光", ult:"THE EDEN ― 天国創造", kind:"healer"},
   kusobaka:{name:"クソバカ", emoji:"⚔️", color:"#ff8a5c", role:"アタッカー", hp:46, atk:6.8, def:.12, spd:9.8, range:14, crit:.24, dodge:.12, skill:"緋焔斬", ult:"緋焔・絶炎剣", kind:"melee"},
   takeshi:{name:"タケシ", emoji:"👧", color:"#ffb3d9", role:"サポーター", hp:34, atk:3.6, def:.10, spd:9.0, range:30, crit:.10, dodge:.18, skill:"兄への声援", ult:"家族の絆", kind:"ranged"},
-  kaeru:  {name:"真！カエル", emoji:"🐸", color:"#7ad5ff", role:"アタッカー", hp:66, atk:7.6, def:.24, spd:7.4, range:16, crit:.16, dodge:.10, skill:"宇宙創造の掌", ult:"世界を創り直す手", kind:"melee"},
+  kaeru:  {name:"真！カエル", emoji:"🐸", color:"#7ad5ff", role:"アタッカー", hp:66, atk:7.6, def:.24, spd:7.4, range:16, crit:.16, dodge:.10, skill:"宇宙創造の掌", ult:"絶対防衛・全身全霊", kind:"melee"},
   salmon: {name:"サーモン", emoji:"🍣", color:"#ff9db1", role:"ヒーラー", hp:44, atk:3.8, def:.14, spd:8.0, range:30, crit:.10, dodge:.14, skill:"無限の握り", ult:"記録の固定", kind:"healer"},
   michael:{name:"ミカエル", emoji:"👼", color:"#ffe9a8", role:"大天使", hp:150, atk:5.4, def:.42, spd:6.4, range:20, crit:.14, dodge:.12, skill:"裁きの光", ult:"天界の審判", kind:"melee", boss:true},
   aphro:  {name:"アフロディーテ", emoji:"🗽", color:"#9be7ff", role:"女神", hp:58, atk:5.6, def:.22, spd:7.2, range:32, crit:.12, dodge:.14, skill:"女神の微笑み", ult:"地球の加護", kind:"ranged"},
@@ -5042,6 +5042,7 @@ function abUlt(u,f){
     const foes=abAlive(u.side==="ally"?"enemy":"ally");
     const mates=abAlive(u.side);
     if(abIsGod(u)){abGodUltDamage(u);}
+    else if(u.id==="kaeru"||u.sgCharId==="frog-true"||u.id==="x-frog-true"){if(window.__frogPossess)window.__frogPossess(u);} /* frog-possess-20261214 */
     else if(u.kind==="healer"){mates.forEach(m=>abHeal(u,m,3.9*abTierMul(u,true)));}
     else foes.forEach(t=>abDamage(u,t,(u.boss?2.5:3.15)*abTierMul(u,true),{skill:true,critBonus:.18,noDodge:u.boss}));
     if(AB.cfg.mode==="eden"&&u.side==="ally")AB.edenGauge=Math.min(100,AB.edenGauge+10);
@@ -6029,10 +6030,11 @@ abFinish=function(result){
     btn.onclick=()=>{document.getElementById("ab-result").classList.remove("on");try{BGM.setMode("story");}catch(e){}goScreen("scr-main");};
   }else if(epId&&String(epId).startsWith("FREE-")&&currentFree){
     if(result==="win"){
-      const cid=currentFree;
+      const cid=currentFree,fr=charRarity(cid),ft=FREE_TIER[fr]||FREE_TIER.R;
+      const m=dupMats(fr)*10;S.mats+=m;S.gems+=ft.gems;
       if(!S.chars[cid]){S.chars[cid]={lv:1,awake:0};sub.innerHTML+=" <br><b>🎉 "+esc(charName(cid))+" を獲得！ 編成・強化で使えます</b>";}
-      else{const m=dupMats(charRarity(cid))*3;S.mats+=m;sub.innerHTML+=" <br><b>再戦報酬：🔩"+fmt(m)+"</b>";}
-      addExp(50);saveGame();
+      sub.innerHTML+=" <br><b>報酬：🔩"+fmt(m)+" 💎"+ft.gems+"</b>";
+      addExp(ft.exp);saveGame();
     }
     btn.textContent="フリー対戦へ戻る";
     btn.onclick=()=>{document.getElementById("ab-result").classList.remove("on");try{BGM.setMode("story");}catch(e){}goScreen("scr-free");};
@@ -6089,8 +6091,26 @@ function setupTitle(){
 
 
 /* ---------- フリー対戦：過去作の敵を倒して獲得 ---------- */
-const FREE_TIER={N:{stars:1,scale:.45,mul:.55},R:{stars:2,scale:.6,mul:.7},SR:{stars:4,scale:.95,mul:1},
- SSR:{stars:6,scale:1.5,mul:1.5},UR:{stars:8,scale:2.3,mul:2.3},LR:{stars:10,scale:3.8,mul:3.6}};
+/* free-battle-boost-20261214: ボス規格外（HP・防御中心、攻撃は耐えられる水準） */
+const FREE_TIER={N:{stars:1,scale:.45,mul:3.5,atk:.7,def:.05,party:"ボス＋ことり4体",gems:5,exp:30},
+ R:{stars:2,scale:.6,mul:6,atk:.9,def:.08,party:"ボス＋R4体",gems:15,exp:60},
+ SR:{stars:4,scale:.95,mul:10,atk:1.3,def:.12,party:"ボス＋R4体",gems:40,exp:120},
+ SSR:{stars:6,scale:1.5,mul:22,atk:2,def:.15,party:"ボス＋SR4体",gems:80,exp:250},
+ UR:{stars:8,scale:2.3,mul:30,atk:3,def:.18,party:"ボス＋SSR4体",gems:150,exp:500},
+ LR:{stars:10,scale:3.8,mul:9,atk:4.5,def:.20,party:"ボス＋UR4体",gems:300,exp:1000}};
+const FREE_MINIONS={
+ LR:[["maguro","マグロ"],["ebi","エビ"],["himawari","ヒマワリ"],["yogibo","ヨギボー"],["hanako","山田花子"],["watcher","ウォッチャー"],["gx","開発者GX"],["darkcat","地獄のねこ"]],
+ UR:[["ufo","UFOきんぐ"],["infinity","インフィニティ"],["aphro","アフロディーテ"],["enma","閻魔大王"]],
+ SSR:[["kusobaka","クソバカ"],["reviewer","☆1レビュアー"],["oniooya","鬼大家"],["takeshi","タケシ"]],
+ SR:[["tamura2","田村くん分身"],["bird","ことり"],["takeshi","タケシ"],["reviewer","☆1レビュアー"]],
+ R:[["tamura2","田村くん分身"],["bird","ことり"],["tamura2","田村くん分身"],["bird","ことり"]],
+ N:[["bird","ことり"],["bird","ことり"],["bird","ことり"],["bird","ことり"]]};
+function freeMinions(r,charId){
+  const pool=(FREE_MINIONS[r]||FREE_MINIONS.R).filter(m=>m[0]!==(AB_ID[charId]||""));
+  let h=0;for(const ch of String(charId))h=(h*31+ch.charCodeAt(0))>>>0;
+  const out=[];for(let i=0;i<4;i++)out.push(pool[(h+i)%pool.length]);
+  return out;
+}
 let currentFree=null;
 function freeEnemies(){
   return CODEX.slice().sort((a,b)=>a.bp-b.bp);
@@ -6113,7 +6133,7 @@ function renderFree(){
   delete body.dataset.upg2Key;
   const scr=document.getElementById("scr-free");
   if(scr)scr.querySelectorAll("[data-upg2-bar='free'],[data-upg2-more='free']").forEach(el=>el.remove());
-  body.innerHTML='<p class="sg-note">敵は全'+all.length+'体（全レアリティ）。レアリティで絞り込めます。所持 '+got+'/'+all.length+'体。再戦報酬は🔩素材。</p>'
+  body.innerHTML='<p class="sg-note">敵は全'+all.length+'体（全レアリティ）。ボスは規格外のHP・防御で、LRはボス＋UR4体編成。勝てば🔩素材大量＋💎ジェム。所持 '+got+'/'+all.length+'体。</p>'
    +'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">'+chips+'</div>'
    +'<p class="sg-note">'+(freeFilter==="ALL"?"全レアリティ":freeFilter)+'：'+total+'体中 '+list.length+'体を表示（強い順）</p>'
    +list.map(c=>{
@@ -6121,7 +6141,7 @@ function renderFree(){
      return '<button class="sg-item rar rar-'+r+'" data-free="'+c.id+'"><span class="ic">'+esc(c.emoji)+'</span>'
       +'<span class="sg-grow"><b class="r-'+r+'">'+r+'</b> <b>'+esc(c.name)+'</b> '
       +(owned?'<span class="sg-tag" style="color:#7dffb0">獲得済み Lv'+charLv(c.id)+'</span>':'<span class="sg-tag" style="color:#ffb3c2">未獲得</span>')
-      +'<small>'+esc(c.form)+'<br>難易度 '+'★'.repeat(t.stars)+'☆'.repeat(10-t.stars)+' ／ 戦力目安 '+fmtPower(c.bp)+'</small></span>'
+      +'<small>'+esc(c.form)+'<br>難易度 '+'★'.repeat(t.stars)+'☆'.repeat(10-t.stars)+' ／ '+t.party+' ／ 報酬 🔩'+fmt(dupMats(r)*10)+' 💎'+t.gems+'</small></span>'
       +'<span class="sg-btn '+(owned?"":"pink")+'" style="pointer-events:none">対戦</span></button>';
    }).join("")
    +(total>list.length?'<button type="button" class="sg-btn primary" id="free-more" style="width:100%;min-height:52px;margin-top:12px">もっと見る（残り'+(total-list.length)+'体）</button>':"");
@@ -6136,13 +6156,13 @@ function startFree(charId){
   const c=charDef(charId);if(!c)return;
   currentFree=charId;
   const r=charRarity(charId),t=FREE_TIER[r]||FREE_TIER.R;
-  const minion=t.stars>=8?"pien95":t.stars>=6?"oniooya":t.stars>=4?"tamura2":"bird";
+  const mins=freeMinions(r,charId);
   const fakeEp={id:"FREE-"+charId,title:"フリー対戦 "+c.name,pre:[],post:[],ending:null};
   AB_CONFIGS[fakeEp.id]={stage:"フリー対戦 ― "+c.name,mode:"win",scale:t.scale,
     allies:S.party.map(id=>AB_ID[id]||"dev"),
-    enemies:[AB_ID[charId]||"tamura",minion,minion,minion,minion],
-    enemyNames:[c.name,"取り巻き・壱","取り巻き・弐","取り巻き・参","取り巻き・四"],
-    note:"難易度 "+"★".repeat(t.stars)+"。「"+c.name+"」との再戦！勝てば🔩素材。",
+    enemies:[AB_ID[charId]||"tamura"].concat(mins.map(m=>m[0])),
+    enemyNames:[c.name].concat(mins.map(m=>m[1])),
+    note:"難易度 "+"★".repeat(t.stars)+"（"+t.party+"）。ボスは規格外のHP・防御。勝てば🔩"+fmt(dupMats(r)*10)+" 💎"+t.gems+"。",
     winSub:c.name+" を倒した！",loseSub:c.name+" には届かなかった……。強化して再戦しよう。"};
   try{ac();BGM.start("battle");}catch(e){}
   initAutoBattle(fakeEp,false);
@@ -6151,8 +6171,24 @@ function startFree(charId){
   if(boss){
     boss.boss=true;boss.name=c.name;boss.emoji=c.emoji;
     const rm=RARITY_MUL[r];
-    boss.maxhp*=rm*.55*t.mul;boss.atk*=rm*.5*t.mul;boss.hp=boss.maxhp;
-    AB.units.filter(u=>u.side==="enemy"&&u.idx>0).forEach(u=>{u.maxhp*=t.mul;u.atk*=t.mul;u.hp=u.maxhp;});
+    /* free-battle-boost-20261214: HP・防御は規格外、攻撃は長期戦で耐えられる水準 */
+    boss.maxhp*=rm*.55*t.mul;boss.atk*=rm*.5*t.atk;boss.hp=boss.maxhp;
+    boss.def=Math.min(.72,boss.def+t.def);boss.crit=Math.min(.6,boss.crit+.10);boss.spd*=1.15;
+    AB.units.filter(u=>u.side==="enemy"&&u.idx>0).forEach(u=>{
+      u.maxhp*=t.mul*.5;u.atk*=t.atk;u.hp=u.maxhp;
+      u.def=Math.min(.65,u.def+t.def*.6);u.crit=Math.min(.55,u.crit+.06);
+    });
+    /* 規格外HPに比例する%シールド・%回復で無敵化しないよう上限を付ける（削り合い成立のため） */
+    AB.units.filter(u=>u.side==="enemy").forEach(u=>{
+      const cap=u.maxhp*(u.idx===0?.10:.15);let sh=Math.min(u.shield||0,cap);
+      Object.defineProperty(u,"shield",{get:()=>sh,set:v=>{sh=Math.max(0,Math.min(cap,v||0));},configurable:true});
+      let hp=u.hp,budget=u.maxhp*.02,lastT=0;
+      Object.defineProperty(u,"hp",{get:()=>hp,set:v=>{
+        if(v>hp){const now=AB.elapsed||0;budget=Math.min(u.maxhp*.02,budget+u.maxhp*.001*Math.max(0,now-lastT));lastT=now;
+          const heal=Math.min(v-hp,budget);budget-=heal;hp+=heal;}
+        else hp=v;
+      },configurable:true});
+    });
     abPositions();abRenderUnits();abUpdatePower();
   }
 }
@@ -6387,17 +6423,17 @@ return f.label;
 const PROFILE={};
 CODEX.forEach(c=>{
 const isGod=c.id==="god"; /* GODは固有技のみ。役割プールの追加効果を付けない */
-const skillFx=isGod?[]:fxFor(c,false),ultFx=isGod?[]:fxFor(c,true);
+const skillFx=isGod?[]:fxFor(c,false),ultFx=(isGod||c.id==="frog-true")?[]:fxFor(c,true); /* frog-possess-20261214 */
 PROFILE[c.id]={passive:passiveOf(c.id),skillFx,ultFx,
 skillDesc:isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【爆発強化】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
-ultDesc:isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":(tierOfId(c.id)&&c.id!=="frog-true"?"【爆発強化】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
+ultDesc:isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【爆発強化】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
 if(c.passive&&c.passive.indexOf("固有パッシブ")<0){
 const p=PROFILE[c.id].passive;
 c.passive="固有パッシブ「"+p.name+"」："+p.desc+"<br><span style=\"opacity:.82\">設定："+c.passive+"</span>";
 }
 if(!isGod&&c.skills&&c.skills[0]&&c.skills[0].d.indexOf("追加効果：")<0)
 c.skills[0].d+=" 追加効果："+PROFILE[c.id].skillDesc+"。";
-if(!isGod&&c.skills&&c.skills[1]&&c.skills[1].d.indexOf("追加効果：")<0)
+if(!isGod&&c.id!=="frog-true"&&c.skills&&c.skills[1]&&c.skills[1].d.indexOf("追加効果：")<0)
 c.skills[1].d+=" 追加効果："+PROFILE[c.id].ultDesc+"。";
 if(c.skills&&c.skills.length<2){
 const ultNames={infinity:"全可能性の収束","tamura-earth1":"対・開発者スーツ"};
@@ -6624,6 +6660,8 @@ abDamage=function(src,dst,mult,opts){
 opts=opts||{};
 if(!src||!dst||!dst.alive)return 0;
 initUnit(src);initUnit(dst);
+if(dst.frogSpirit){if(!opts.dot)abNum(dst,"👻 霊体","immune");return 0;} /* frog-possess-20261214 */
+if(src.frogSpirit)return 0;
 if(fxOf(dst,"invuln").length&&!opts.dot){abNum(dst,"👑 無敵","immune");return 0;}
 if(fxOf(src,"status").some(f=>f.status==="blind")&&!opts.dot&&Math.random()<.32){
 abNum(dst,"🌑 ミス","dodge");return 0;
@@ -6633,7 +6671,8 @@ const save={atk:src.atk,crit:src.crit,def:dst.def,dodge:dst.dodge};
 let m=mult;
 const sp=src.sgProfile.passive,dp=dst.sgProfile.passive;
 if(sp.type==="execute"&&dst.hp<dst.maxhp*.35)m*=1+sp.value/100*(src.side==="enemy"?.55:1);
-if(dp.type==="godVoid"&&src.side!==dst.side)m*=1-dp.value/100; /* god-passive-20261214: GOD被ダメージ常時50%軽減 */
+if(dp.type==="godVoid"&&src.side!==dst.side)m*=1-dp.value/100;
+if(dst.frogHostBy&&dst.frogHostBy.alive&&src.side!==dst.side)m*=.5; /* frog-possess-20261214: 憑依先の被ダメージ50%軽減 */ /* god-passive-20261214: GOD被ダメージ常時50%軽減 */
 src.atk*=statMul(src,"atk");
 src.crit=Math.max(0,Math.min(.95,src.crit+(statMul(src,"crit")-1)*.55));
 dst.def=Math.max(0,Math.min(.82,dst.def+(statMul(dst,"def")-1)*.55));
@@ -6694,12 +6733,14 @@ abNum(u,"🌟 "+p.name+" 攻撃アップ","buff");
 });
 }
 }
+if(wasAlive&&!dst.alive&&dst.frogHostBy)frogHostDied(dst); /* frog-possess-20261214 */
 abUpdateBars();
 return r;
 };
 const _abHeal=abHeal;
 abHeal=function(src,dst,mult){
 initUnit(src);
+if(dst&&dst.frogSpirit)return; /* frog-possess-20261214 */
 const p=src.sgProfile.passive;
 const m=mult*(p.type==="healBoost"?1+p.value/100:1);
 return _abHeal(src,dst,m);
@@ -6709,21 +6750,25 @@ return _abHeal(src,dst,m);
 const _abSkill=abSkill;
 abSkill=function(u,f){
 initUnit(u);
+if(u.frogSpirit)return; /* frog-possess-20261214 */
 _abSkill(u,f);
 if(u.alive)applyFxList(u,u.sgProfile.skillFx,false);
 };
 const _abUlt=abUlt;
 abUlt=function(u,f){
 initUnit(u);
+if(u.frogSpirit)return; /* frog-possess-20261214 */
+if(isFrogUnit(u))u.ult="絶対防衛・全身全霊";
 _abUlt(u,f);
-setTimeout(()=>{if(u.alive&&!AB.over)applyFxList(u,u.sgProfile.ultFx,true);},RM?400:940);
+setTimeout(()=>{if(u.alive&&!AB.over&&!isFrogUnit(u))applyFxList(u,u.sgProfile.ultFx,true);},RM?400:940);
 };
 
 /* ---------- 時間経過：継続効果・パッシブ周期 ---------- */
 function tickEffects(dt){
 AB.units.forEach(u=>{
 initUnit(u);
-if(!u.alive){u.sgFx=[];return;}
+if(!u.alive){if(u.frogSpirit){u.frogSpirit=false;if(u.frogHost)u.frogHost.frogHostBy=null;u.frogHost=null;if(u.el)u.el.style.opacity="";}u.sgFx=[];return;}
+if(frogTick(u,dt))return; /* frog-possess-20261214 */
 const st=u.sgPassiveState,p=u.sgProfile.passive;
 st.timer+=dt;st.cleanseT+=dt;st.shieldT+=dt;
 if(p.type==="gauge")u.ultGauge=Math.min(100,u.ultGauge+dt*4.6*p.value/100);
@@ -6769,14 +6814,78 @@ if(frozen){u.cd+=dt;u.skillCd+=dt;}
 else if(para){u.cd+=dt*.55;u.skillCd+=dt*.55;}
 return old;
 });
+const spiritSaved=AB.units.map(u=>{const a=u.alive;if(u.frogSpirit)u.alive=false;return a;}); /* frog-possess-20261214 */
 try{_abStep(dt);}finally{
-AB.units.forEach((u,i)=>{u.spd=saved[i].spd;});
+AB.units.forEach((u,i)=>{u.spd=saved[i].spd;u.alive=spiritSaved[i]&&u.alive!==false?spiritSaved[i]:u.alive;if(u.frogSpirit)u.alive=spiritSaved[i];});
 }
 if(AB.running&&!AB.over)tickEffects(dt);
 abUpdateBars();
 };
 
-window.SG_PASSIVES={PASSIVES,PROFILE,passiveOf,profileHTML,openPassives,applyFxList,tickEffects,unitCodexId};
+/* ---------- 真！カエル必殺「絶対防衛・全身全霊」憑依 frog-possess-20261214 ---------- */
+function isFrogUnit(u){return !!u&&(u.sgCodexId==="frog-true"||u.sgCharId==="frog-true"||u.id==="kaeru"||u.id==="x-frog-true");}
+function frogPossess(u){
+if(!u||!u.alive||u.frogSpirit)return false;
+initUnit(u);
+const mates=abAlive(u.side).filter(m=>m!==u&&!m.frogSpirit);
+if(!mates.length){
+abNum(u,"憑依先なし","immune");
+abLog(u.name+" の必殺技は憑依できる味方がいないため不発！");
+return false;
+}
+const host=mates.slice().sort((a,b)=>(b.atk*statMul(b,"atk"))-(a.atk*statMul(a,"atk")))[0];
+u.frogSpirit=true;u.frogHost=host;u.frogStunT=10;host.frogHostBy=u;
+const hpGain=u.maxhp*.4;host.maxhp+=hpGain;host.hp+=hpGain;
+host.atk+=u.atk*.4;
+host.def=Math.min(.82,host.def+u.def*.4);
+host.spd+=u.spd*.4;
+host.crit=Math.min(.95,host.crit+u.crit*.4);
+host.dodge=Math.min(.82,host.dodge+u.dodge*.4);
+u.x=host.x;u.y=Math.max(15,host.y-9);abPlace(u);
+if(u.el)u.el.style.opacity=".45";
+abNum(host,"🐸 真！カエル憑依！","buff");
+abNum(u,"👻 霊体化","buff");
+abLog(u.name+" は霊体となり、"+host.name+" に憑依した！ 全ステータス40%付与・被ダメージ50%軽減");
+try{abFx("defense","frog-possess|"+AB.elapsed.toFixed(0));}catch(e){}
+abUpdateBars();
+return true;
+}
+window.__frogPossess=frogPossess;
+function frogHostDied(host){
+const frog=host&&host.frogHostBy;
+if(!frog)return;
+host.frogHostBy=null;
+if(frog.frogSpirit){
+frog.frogSpirit=false;frog.frogHost=null;frog.hp=0;frog.alive=false;frog.shield=0;
+if(frog.el)frog.el.style.opacity="";
+abNum(frog,"👻 憑依先と共に倒れた","immune");
+abLog(frog.name+" は憑依している味方の死亡により倒れた！");
+}
+abUpdateBars();
+}
+function frogTick(u,dt){
+if(!u.frogSpirit)return false;
+const host=u.frogHost;
+if(!host||!host.alive){
+if(host)frogHostDied(host);
+else{u.frogSpirit=false;u.hp=0;u.alive=false;if(u.el)u.el.style.opacity="";}
+return true;
+}
+u.x=host.x;u.y=Math.max(15,host.y-9);abPlace(u);
+u.frogStunT-=dt;
+if(u.frogStunT<=0){
+u.frogStunT+=10;
+const foes=abAlive(u.side==="ally"?"enemy":"ally");
+foes.forEach(t=>{
+t.sgFx=(t.sgFx||[]).filter(f=>f.key!=="frog-stun");
+t.sgFx.push({k:"status",status:"freeze",key:"frog-stun",left:1,icon:"💫",label:"スタン",src:u,value:0});
+abNum(t,"💫 スタン","debuff");
+});
+if(foes.length)abLog(u.name+" の憑依効果：敵全体を1秒間スタン！");
+}
+return true;
+}
+window.SG_PASSIVES={PASSIVES,PROFILE,passiveOf,profileHTML,openPassives,applyFxList,tickEffects,unitCodexId,frogPossess,isFrogUnit};
 injectProfile();
 })();
 </script>
