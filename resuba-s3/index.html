@@ -5646,8 +5646,7 @@ function renderFormation(){
   $s("#sg-formation-body").innerHTML=
    '<div class="fa-power">合計戦力 <b>'+fmtPower(partyPower())+'</b></div>'
    +'<div class="fa-party">'+slots+'</div>'
-   +'<div class="sg-list fa-owned">'+cards+'</div>'
-   +'<button class="fa-battle" id="fa-battle-start" type="button">バトル開始</button>';
+   +'<div class="sg-list fa-owned">'+cards+'</div>';
   $$s("#sg-formation-body [data-slot]").forEach(b=>b.addEventListener("click",()=>{formationSlot=Number(b.dataset.slot);equipChar=S.party[formationSlot];renderFormation();}));
   $$s("#sg-formation-body [data-card]").forEach(b=>b.addEventListener("click",()=>{
     const id=b.dataset.card,cur=S.party.indexOf(id);
@@ -5658,7 +5657,6 @@ function renderFormation(){
     toast(charName(id)+" を"+(formationSlot+1)+"枠目に編成");
     renderFormation();
   }));
-  $s("#fa-battle-start").addEventListener("click",()=>{try{sfx.select();}catch(e){}goScreen("scr-quest");});
   renderWallets();
 }
 function openEquipPicker(charId,slotId){
@@ -19630,7 +19628,7 @@ state();
 .neko-lr{border-radius:0!important;border:3px double #e11d2e!important;box-shadow:0 0 21px rgba(225,29,46,.75),inset 0 0 18px rgba(42,2,7,.9)!important;overflow:hidden;position:relative;transition:transform .25s ease}
 .neko-lr:active{transform:rotate(-1.2deg) scale(1.03)}
 .neko-lr .neko-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;transform:scale(1.08);z-index:1}
-.neko-lr .neko-band{position:absolute;inset:0;z-index:5;pointer-events:none;border:3px solid transparent;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0)) padding-box,linear-gradient(135deg,#e11d2e,#2a0207) border-box}
+.neko-lr .neko-band{position:absolute;inset:0;z-index:5;pointer-events:none;background:none;border:3px solid #e11d2e;border-image:linear-gradient(135deg,#e11d2e,#2a0207) 1}
 .neko-lr .neko-innerline{position:absolute;inset:5px;z-index:5;pointer-events:none;border:1px solid #d4af37}
 .neko-lr .neko-holo{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.24;mix-blend-mode:screen;background:linear-gradient(115deg,#ff5f6d,#ffc371,#8affc1,#7ad0ff,#c39bff,#ff5f6d);background-size:300% 300%;animation:nekoHolo 6s linear infinite}
 @keyframes nekoHolo{0%{background-position:0% 50%}100%{background-position:300% 50%}}
@@ -19839,7 +19837,7 @@ if(__faBody&&window.MutationObserver)
    contain:layout paint、content-visibility、prefers-reduced-motion全停止。 */
 #scr-formation .fa-head{padding:12px 14px}
 #scr-formation .fa-title{font-size:26px;font-weight:900;letter-spacing:.06em}
-#sg-formation-body{padding:14px 14px 96px}
+#sg-formation-body{padding:14px 14px 28px}
 #sg-formation-body .fa-power{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;
   font-size:17px;font-weight:800;color:#ffd94d;padding:2px 2px 12px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:16px}
 #sg-formation-body .fa-power b{font-size:24px;color:#ffd94d;letter-spacing:.02em}
@@ -19886,17 +19884,10 @@ if(__faBody&&window.MutationObserver)
 #sg-formation-body .sg-profile,#sg-formation-body .sg-longpress-hint,
 #sg-formation-body [data-upg-formation],#sg-formation-body [data-upg2-bar="formation"]{display:none!important}
 #sg-formation-body [data-upg2-more="formation"]{width:100%;margin-top:14px;padding:14px;font-size:16px;font-weight:900}
-/* 大きなバトル開始ボタン（スクロールしても下部に見える） */
-#sg-formation-body .fa-battle{position:sticky;bottom:10px;z-index:30;display:block;width:100%;
-  margin-top:20px;padding:18px 12px;border:0;border-radius:16px;cursor:pointer;
-  background:linear-gradient(180deg,#ff3b47,#d91425);color:#fff;font-size:21px;font-weight:900;letter-spacing:.08em;
-  box-shadow:0 10px 26px rgba(217,20,37,.45)}
-#sg-formation-body .fa-battle:active{transform:scale(.98)}
-@media (prefers-reduced-motion: reduce){
-  #sg-formation-body .fa-battle{transition:none}
-  #sg-formation-body .fa-battle:active{transform:none}
-}
 </style>
 
+<style id="cardfix-20261213">/* たろ指摘対応: ボイス浮遊ピルは全画面で出さない（音声機能・設定は維持） */
+#c52-chip{display:none!important}
+</style>
 </body>
 </html>
