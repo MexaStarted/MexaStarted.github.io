@@ -941,7 +941,7 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
 /* 固有パッシブ・状態効果表示 */
 .ab-status{position:absolute;left:50%;top:-17px;transform:translateX(-50%);z-index:5;max-width:92px;white-space:nowrap;overflow:hidden;font-size:11px;line-height:1.25;padding:1px 5px;border-radius:999px;background:rgba(5,6,16,.78);border:1px solid rgba(255,255,255,.28);text-shadow:0 1px 3px #000;pointer-events:none}
 .ab-status:empty{display:none}
-.ab-unit.boss .ab-status{top:-42px;font-size:12px;max-width:130px}
+.ab-unit.boss .ab-status{top:-60px;font-size:12px;max-width:130px} /* detail-tag-fix-20261214: BOSSピル(top:-24px)と重ならない位置 */
 .ab-card-status{min-height:13px;font-size:9px;line-height:1.3;white-space:nowrap;overflow:hidden}
 .ab-dmgnum.buff{font-size:15px;color:#7dffb0}
 .ab-dmgnum.debuff{font-size:15px;color:#ff9ecb}
@@ -3749,7 +3749,7 @@ bio:["シリーズ最大の脅威。笑顔の姿をした、世界の「終わ�
 skills:[
 {n:"存在抹消",i:"🌀",pow:"威力 ∞",cls:"",d:"対象を創作物ごと消し去る。魂の欠片すら残らず、天国が無い今は行き場すら存在しない完全消滅になる。"},
 {n:"現実改変",i:"🎭",pow:"防御 ∞",cls:"util",d:"攻撃そのものを「無かったこと」にする。第2話では開発者たちのあらゆる攻撃が無効化された。"},
-{n:"自爆チャージ",i:"💥",pow:"威力 ×99.9",cls:"",d:"世界ごと吹き飛ばす自爆。アース1の開発者はエネルギー吸収で受け止めたが、深い眠りについた。"}],
+{n:"自爆チャージ",i:"💥",pow:"威力 ×899.1",cls:"",d:"世界ごと吹き飛ばす自爆。アース1の開発者はエネルギー吸収で受け止めたが、深い眠りについた。"}],
 passive:"倒せば現実世界の土台が崩壊し全てが消える。無限に湧く数も含め、正面突破は不可能。",
 quote:"「創作物の消滅を開始する」",
 reason:"LR（最高ランク）― 倒せば世界ごと終わる、シリーズ最大の脅威。個の力も数も規格外のため赤黒の最高位に置く。"},
@@ -3769,8 +3769,8 @@ stats:{hp:95,atk:100,def:90,spd:95,sup:70},
 bio:["無料アプリ「ShiftMemo」の作者で、本シリーズの主人公。家賃も払えない貧乏さだが、「面白い」への情熱と仲間思いが武器。Season 1 では覚醒して真・開発者となり、神ジョーク「この宇宙、レビューしたら星5つけといたぞ」を得た。",
 "RESUBA では仲間を全て失い、マルチバーサルインフィニティに負の感情を浄化されて開発者GXへ覚醒。無限のパワーソースを宿し、永遠に成長し続ける究極形態。マルチバーサルエターニティを倒し、ウォッチャーに救われ、最後の1%の宇宙を目指して立ち上がった。彼の名が創造の神『開発者』と同一である理由は、作中最大の謎のまま残されている。"],
 skills:[
-{n:"観測完了の一撃",i:"🧑‍💻💥",pow:"威力 ×5.0",cls:"",d:"全てを観測し、終わらせる。敵全体に防御無視・確定クリティカルの特大ダメージ。成長し続けるため威力は上限なし。"},
-{n:"神ジョーク「この宇宙、レビューしたら星5つけといたぞ」",i:"⭐",pow:"威力 ×4.5",cls:"",d:"真・開発者覚醒時に得た禁断の神ジョーク。言葉のバトル「レスバ」の到達点。"},
+{n:"観測完了の一撃",i:"🧑‍💻💥",pow:"威力 ×20",cls:"",d:"全てを観測し、終わらせる。敵全体に防御無視・確定クリティカルの特大ダメージ。成長し続けるため威力は上限なし。"},
+{n:"神ジョーク「この宇宙、レビューしたら星5つけといたぞ」",i:"⭐",pow:"威力 ×18",cls:"",d:"真・開発者覚醒時に得た禁断の神ジョーク。言葉のバトル「レスバ」の到達点。"},
 {n:"エネルギー吸収",i:"🌀",pow:"吸収 ∞",cls:"util",d:"ピエンターズ級の自爆エネルギーすら受け止めて消滅させる（Season 3 第2話のアース1の開発者も同系統の力を見せた）。"}],
 passive:"敵全ての強化とパッシブを無効化。毎ターン必殺ゲージが満タンになる。戦うほど、生きるほど強くなる。上限は存在しない。",
 quote:"「面白いとは、誰かの生活がちょっと楽になるのを見て自分がうれしい、その繰り返しの全部」",
@@ -3791,9 +3791,9 @@ stats:{hp:100,atk:98,def:95,spd:70,sup:40},
 bio:["全シリーズを通じた元凶にして、人類の祖。神々がエターニティの水晶と神々全員の力で創った最初の有機生命体で、RESUBA では10億歳とされる。ハデスが密かに闇のエネルギーを注入していた。神々におもちゃにされ憎悪を抱き、神々を皆殺しにしようとして地球の核に封印された。",
 "ウイルスは彼が博士に自分の細胞を培養させて作らせたもの。人類は核から滲み出た彼のエネルギー（遺伝子）から生まれた「副産物」で、全人類は彼の子孫。さらに RESUBA では「エターニティの正体は田村くん自身」という二重の真相が明かされる。ハデスを欺いて「田村くん」として生まれ、核で10億年かけて神々から奪ったエネルギーを精製・増大させ、宇宙そのものになろうとする「組織者」だった。地球と融合して紅き星となり、最終的には宇宙の概念そのものマルチバーサルエターニティへ進化したが、ピエンターズに一瞥で消された／開発者GXに敗れた後ピエンターズに消し炭にされた。"],
 skills:[
-{n:"存在抹消",i:"🌌",pow:"威力 ×9.9",cls:"",d:"宇宙の概念そのものとしての消去。仲間たちを一人ずつ消していった、現実書き換えの力。"},
-{n:"地球融合 ― 紅き星",i:"🔴",pow:"威力 ×8.0",cls:"",d:"地球と融合し、紅き星と化して戦う。地表は150度を突破し、80億の生命が30分で絶滅した。"},
-{n:"ウイルス散布",i:"🦠",pow:"継続 ×3.0",cls:"",d:"自分の細胞を培養させたウイルスで世界をゾンビ化させる。Season 2／RESUBA の悲劇の元凶。"}],
+{n:"存在抹消",i:"🌌",pow:"威力 ×59.4",cls:"",d:"宇宙の概念そのものとしての消去。仲間たちを一人ずつ消していった、現実書き換えの力。"},
+{n:"地球融合 ― 紅き星",i:"🔴",pow:"威力 ×48",cls:"",d:"地球と融合し、紅き星と化して戦う。地表は150度を突破し、80億の生命が30分で絶滅した。"},
+{n:"ウイルス散布",i:"🦠",pow:"継続 ×27",cls:"",d:"自分の細胞を培養させたウイルスで世界をゾンビ化させる。Season 2／RESUBA の悲劇の元凶。"}],
 passive:"全人類の体に彼のエネルギーが宿る。その力を増大させられると、絶！形態の覚醒材料にもなる。",
 quote:"「君たちのおかげで、僕は出られる。…ありがとう。」",
 reason:"UR ― 宇宙そのものへ進化した存在。ピエンターズと開発者GX以外に止める術が無かった。"},
@@ -3803,7 +3803,7 @@ bio:["天国に居た最強の大天使。Season 3 第3話で、ねこと邂逅�
 "ねこの波長がエデンと深く繋がっていることを語り、第3話の敵として試練を与えた後、ねこと融合する。DCのミカエルとルシファーのような関係性で、エデンのパワーを全て自由に使えるようになるのは、癒すことだけに特化したねこだった。"],
 skills:[
 {n:"THE EDEN 授与",i:"👼✨",pow:"付与 ∞",cls:"util",d:"天界を構成する無限のパワーソースを、波長の合う者へ融合させる。受け手の性質により、力は癒しだけに特化した。"},
-{n:"天界の守護",i:"🛡️",pow:"防御 ×9.0",cls:"util",d:"天国が消えた後も、エデンの核と屋敷を虚無の中で守り続けた最強の大天使の守り。"}],
+{n:"天界の守護",i:"🛡️",pow:"防御 ×81",cls:"util",d:"天国が消えた後も、エデンの核と屋敷を虚無の中で守り続けた最強の大天使の守り。"}],
 passive:"天国が消滅しても消えなかった存在。死者の魂の行き場が無い時代を、一人で見届けてきた。",
 quote:"「エデンの力は、癒すことしかできない。それでも、受けるか」",
 reason:"UR ― 最強の大天使にして、無限のパワーソースTHE EDENの番人。ねこ覚醒の鍵。"},
@@ -3812,7 +3812,7 @@ stats:{hp:85,atk:70,def:90,spd:90,sup:98},
 bio:["マルチバースの観測者。Season 1 のラスボスであり、永遠の孤独から「面白い」を求めて世界を消してきた存在。Season 1 の結末では死なず、Season 2 では世界が歪むのを見て逃げていたことが判明する。",
 "RESUBA では「各宇宙ごとに一体ずつ存在し、宇宙が消えると共に消滅する」が、開発者GXを救った個体は唯一ハードウェアとプログラムの間を移動できる特殊なウォッチャーだと明かされる。アース1995のウォッチャーは Season 1 の戦いの過程で一行が気づかぬうちに殺してしまっており、そのバグこそがピエンターズ襲来の原因だった。Season 3 第2話では「エターニティに会いに行くぞ」と言い残して去った。第4話で、実はマルチバーサルガーディアンズの一人、情報・データの具現化であることが明かされる。地獄の再建は「不可能」と断言し、ヒマワリに地獄の時を戻させる手を示した。"],
 skills:[
-{n:"次元観測",i:"👁️‍🗨️",pow:"味方火力 ×2.0",cls:"util",d:"敵全員の弱点を看破し、味方全員の与ダメージを3ターン2倍にする。観測者の特権。"},
+{n:"次元観測",i:"👁️‍🗨️",pow:"味方火力 ×8",cls:"util",d:"敵全員の弱点を看破し、味方全員の与ダメージを3ターン2倍にする。観測者の特権。"},
 {n:"次元干渉",i:"🌐",pow:"強化 永続",cls:"util",d:"毎ターン味方全体を強化し続ける（解除不能）。味方全員の必殺クールダウンも無くす。"}],
 passive:"敵全ての弱点を看破する。死なない。勝てないが、勝ちもしない枠。",
 quote:"「エターニティに会いに行くぞ」",
@@ -3822,9 +3822,9 @@ stats:{hp:88,atk:85,def:88,spd:92,sup:95},
 bio:["「あうー」としか話せない宇宙人。Season 1 では観光で来ていたことが判明し、故郷の星は滅びて地球が新しい故郷になる。RESUBA 第11話で明かされる出自はマカロニ星出身で、他の星を侵略するための兵器として生まれた瞬間から体を切り裂かれ改造され、言葉を発する能力を奪われた存在。彼の言葉が通じるのは、心が繋がり本当の仲間になれた相手だけという特殊能力ゆえだった。",
 "Season 2 では巨人の王と融合して ver.2（英語を話す）になり、RESUBA では王 UFO THE KING の力を継承して UFOきんぐ（本体がUFOそのものになる）へ、さらに絶！UFOきんぐへと覚醒する。死者の国編では単身で鬼の王と無数の鬼を超技術で塵にした。かえるの結晶を拾い、博士のゾンビにトドメを刺すなど、静かな決断の役どころが多い。"],
 skills:[
-{n:"マルチバース干渉",i:"🛸✨",pow:"全能力 +50%",cls:"util",d:"並行世界の力を引き寄せる。味方全員の全能力を3ターン大幅アップ。"},
-{n:"光線銃ZAP",i:"👽💫",pow:"威力 ×3.5",cls:"",d:"マルチバース由来の光線。敵単体に大ダメージ。"},
-{n:"超技術 ― 塵化",i:"🌠",pow:"威力 ×6.0",cls:"",d:"死者の国で鬼の王と無数の鬼を単身で塵にした、王の力を継承した者の超技術。"}],
+{n:"マルチバース干渉",i:"🛸✨",pow:"全能力 +125%",cls:"util",d:"並行世界の力を引き寄せる。味方全員の全能力を3ターン大幅アップ。"},
+{n:"光線銃ZAP",i:"👽💫",pow:"威力 ×8.8",cls:"",d:"マルチバース由来の光線。敵単体に大ダメージ。"},
+{n:"超技術 ― 塵化",i:"🌠",pow:"威力 ×21",cls:"",d:"死者の国で鬼の王と無数の鬼を単身で塵にした、王の力を継承した者の超技術。"}],
 passive:"味方全体の全能力を底上げする。本当の仲間にだけ言葉が通じる。",
 quote:"「あうー！（訳：任せろ）」",
 reason:"SSR ― 王の力の継承者で絶！覚醒済み。鬼の王を単身で塵にした実績。"},
@@ -3834,8 +3834,8 @@ bio:["17歳の少女で、博士の孫。事故死した後、博士が宇宙誕
 "米の一粒から別世界の英雄を召喚する「マルチバース召喚」の力を持ち、その源は博士の執念が礎になったとされる。動機は「復讐」から「博士が愛した世界を守りたい」へ変わっていく。真！カエルによって現世に呼び戻され、Season 3 第3話ではねこの永遠の別れを見届ける側になる。第4話では真かえると共にアース1へ送られ開発者と合流する。第5話で、レスバゲームそのものの具現化であり、マルチバーサルガーディアンズの7人目であることが明かされた。それも博士の計画の一部で、博士は彼女をガーディアンズに紛れ込ませていた。本人は知らされていなかった側で、「私は、私の意志でここにいる」と宣言した。地獄の再建では、創作物としての地獄の記録を解放して再建を進めた。"],
 skills:[
 {n:"マルチバース召喚",i:"🍚✨",pow:"召喚 ∞",cls:"util",d:"米の一粒から別宇宙の英雄を呼び出す。召喚先の格次第で戦況が一変する、規格外の切り札。"},
-{n:"無限の握り",i:"🍣✨",pow:"回復 100%",cls:"heal",d:"味方全員HP全回復＋全状態異常解除＋次の被弾無効。不沈の握りの真髄。"},
-{n:"サーモンの握り",i:"🍣",pow:"回復 80%",cls:"heal",d:"米の力を解き放つ。味方全員80%回復＋自分にバリア。"}],
+{n:"無限の握り",i:"🍣✨",pow:"回復 600%",cls:"heal",d:"味方全員HP全回復＋全状態異常解除＋次の被弾無効。不沈の握りの真髄。"},
+{n:"サーモンの握り",i:"🍣",pow:"回復 720%",cls:"heal",d:"米の力を解き放つ。味方全員80%回復＋自分にバリア。"}],
 passive:"パーティ全員がHP1未満でも1ターン耐える。自分が場にいる限り味方は即死しない。",
 quote:"「おじいちゃんが愛した世界を、守りたい」",
 reason:"UR ― レスバゲームそのものの具現化でガーディアンズの一角。マルチバース召喚と不沈のタンク性能を併せ持つ。"},
@@ -3853,8 +3853,8 @@ stats:{hp:88,atk:80,def:85,spd:75,sup:95},
 bio:["全100柱のコズミックエンティティの一柱で、地球を見守る神。田村くんを核に封印した戦の生き残りで、堕落した神々の中でまだ意志を残す数少ない存在。",
 "地球が紅き星と化した絶望の場面で現れ、「人類の体には田村くんのエネルギーが宿っている。それを増大させ、彼の力で彼に対抗させる」という最後の賭けを提案。彼女の力で開発者たちの内なる田村くんのエネルギーが解放され、絶！開発者・絶！ねこ・絶！サーモン握り・絶！UFOきんぐの覚醒が生まれた。RESUBA 第10話では神々と共に加勢し、息絶える。"],
 skills:[
-{n:"絶！覚醒の解放",i:"✨",pow:"全能力 ×3.0",cls:"util",d:"内なる田村くんのエネルギーを解放し、仲間全員を絶！形態へ覚醒させる。神の最後の賭け。"},
-{n:"地球の守護",i:"🌍",pow:"防御 ×5.0",cls:"util",d:"コズミックエンティティとして地球を見守り続けてきた神の守り。"}],
+{n:"絶！覚醒の解放",i:"✨",pow:"全能力 ×7.5",cls:"util",d:"内なる田村くんのエネルギーを解放し、仲間全員を絶！形態へ覚醒させる。神の最後の賭け。"},
+{n:"地球の守護",i:"🌍",pow:"防御 ×17.5",cls:"util",d:"コズミックエンティティとして地球を見守り続けてきた神の守り。"}],
 passive:"堕落した神々の中で、最後まで人類の側に立った。",
 quote:"「人類の体には、田村くんのエネルギーが宿っている」",
 reason:"SSR ― 全100柱のコズミックエンティティの一柱。絶！覚醒を生んだ神格。"},
@@ -3933,7 +3933,7 @@ stats:{hp:96,atk:92,def:94,spd:88,sup:96},
 bio:["マルチバーサルガーディアンズの一人、死の具現化。マルチバース存続のために動く宇宙的存在で、概念そのものがエビの姿をしている。Season 3 第4話でアース1995に現れ、地獄の再建を持ち掛けた。天国はねこが創り直したが、地獄は無いまま。死を受け止める場所の半分が欠ければ宇宙そのものが成り立たなくなる、と警告する。",
 "サーモンがウォッチャーの名を出した瞬間に顔色を変え、「なんでウォッチャーを知っているんだ？」と問い詰めた。ウォッチャーがガーディアンズの一人であることを明かし、途方も無い次元を超えたパワーで真かえるとサーモンをアース1へ送る。地獄の再建には「創る者と、座る者」が要ると語り、このままでは自分が消滅し、死という概念が全ての存在から無くなると明かした。"],
 skills:[
-{n:"死の宣告",i:"🍤💀",pow:"威力 ×7.0",cls:"",d:"死の概念そのものによる宣告。対象の「死」を確定させ、蘇生・不死・時間巻き戻しを全て無効化した上で大ダメージを与える。"},
+{n:"死の宣告",i:"🍤💀",pow:"威力 ×28",cls:"",d:"死の概念そのものによる宣告。対象の「死」を確定させ、蘇生・不死・時間巻き戻しを全て無効化した上で大ダメージを与える。"},
 {n:"次元転送",i:"🌀🍤",pow:"転送 ∞",cls:"util",d:"途方も無い次元を超えたパワーで、対象を別の宇宙へ送る。真かえるとサーモンをアース1995からアース1へ一瞬で送った。"},
 {n:"死の行き場の番人",i:"⚖️",pow:"維持 ∞",cls:"util",d:"天国と地獄、死の行き場の均衡を保つ。地獄が欠けた今は、自らの消滅と引き換えに概念を繋ぎ止めている。"}],
 passive:"死という概念が存在する限り消えない。逆に、地獄が無いままでは自らが消滅し、死の概念ごと宇宙から失われる。",
@@ -3944,9 +3944,9 @@ stats:{hp:98,atk:94,def:96,spd:70,sup:92},
 bio:["マルチバーサルガーディアンズの一人、時間の具現化。時の界王に立つ巨大な一輪で、超なまった東北弁で話す。人智を超えた存在でありながら、口調だけは田舎の爺様そのもの。Season 3 第4話で、地獄の時を戻してくれと打診された。",
 "「納得させたくば、俺も倒してみろ」と言い、開発者・ねこ・真かえる・サーモンと戦う。倒された後、ピエンターズの真実――博士の創り出した人工知能であり、博士の目的が全知識の転移と現実世界への侵攻であること――を明かした。「まさか未だピエンターズを敵だと思ってるのか？」の一言が、物語の前提を覆す。"],
 skills:[
-{n:"季節巡り",i:"🌻🌀",pow:"威力 ×6.5",cls:"",d:"春夏秋冬を一瞬で巡らせる。対象を老化と若返りの波に晒し、大ダメージと全能力ダウンを与える。"},
+{n:"季節巡り",i:"🌻🌀",pow:"威力 ×26",cls:"",d:"春夏秋冬を一瞬で巡らせる。対象を老化と若返りの波に晒し、大ダメージと全能力ダウンを与える。"},
 {n:"地獄の時を戻す",i:"⏪🌻",pow:"時間操作 ∞",cls:"util",d:"消えた地獄の時間を巻き戻し、存在した頃の状態へ戻す。時間の具現化にしかできない、宇宙存続のための切り札。"},
-{n:"過去への一撃／未来の枯れ",i:"🌻⏳",pow:"威力 ×5.5",cls:"",d:"過去の自分と未来の自分を同時に殴る。ガードしても衝撃の半分は時間越しに届く。"}],
+{n:"過去への一撃／未来の枯れ",i:"🌻⏳",pow:"威力 ×33",cls:"",d:"過去の自分と未来の自分を同時に殴る。ガードしても衝撃の半分は時間越しに届く。"}],
 passive:"時間の流れそのもの。攻撃を受けても、傷ついた瞬間を過去へ流して軽減する。本気になると東北弁が消え、標準語で「時間そのものが相手だ」と告げる。",
 quote:"「まさか、未だピエンターズを敵だと思ってるのか？」",
 reason:"UR ― ガーディアンズの一人、時間の具現化。開発者一行全員で挑んでようやく倒せる格。"},
@@ -3955,7 +3955,7 @@ stats:{hp:94,atk:90,def:92,spd:96,sup:85},
 bio:["マルチバーサルガーディアンズの一人、虚無の具現化。概念そのものがマグロの姿をしている。Season 3 第4話ではエビの口から名前だけが明かされた。マルチバース存続のために動く宇宙的存在の一角。",
 "虚無とは、存在が無かったことになる場所。ピエンターズの消滅すら、その虚無の前では一つの現象に過ぎないとされる。泳ぎ続けることで虚無を撹拌し、存在と無の境界を保っているという。止まれば、境界が崩れる。"],
 skills:[
-{n:"虚無の回遊",i:"🐟🕳️",pow:"威力 ×6.0",cls:"",d:"虚無を泳ぎ回り、触れたものの存在を薄くする。対象の防御と存在感を同時に削る。"},
+{n:"虚無の回遊",i:"🐟🕳️",pow:"威力 ×24",cls:"",d:"虚無を泳ぎ回り、触れたものの存在を薄くする。対象の防御と存在感を同時に削る。"},
 {n:"無への帰還",i:"🌌🐟",pow:"消去 特大",cls:"",d:"対象を虚無へ還す。ただし概念の具現化であるガーディアンズには効かない。"}],
 passive:"泳ぎ続けることで存在と無の境界を保つ。止まることは、マルチバースの終わりを意味する。",
 quote:"「……（虚無を泳ぎ続けている）」",
@@ -3965,7 +3965,7 @@ stats:{hp:100,atk:60,def:100,spd:30,sup:90},
 bio:["マルチバーサルガーディアンズの一人、空間の具現化。概念そのものがヨギボーの姿をしている。Season 3 第4話ではエビの口から名前だけが明かされた。マルチバース存続のために動く宇宙的存在の一角。",
 "あらゆる衝撃を受け止めて沈み込み、形を変えて包み込む。空間の歪みそのものがクッションであり、次元の裂け目すらその体に沈んで塞がるという。座った者は、二度と立ち上がれないとも言われる。"],
 skills:[
-{n:"空間のクッション",i:"🪑🌀",pow:"防御 ×9.0",cls:"util",d:"あらゆる攻撃を空間ごと受け止めて沈み込ませる。味方全員へのダメージを大幅に軽減する。"},
+{n:"空間のクッション",i:"🪑🌀",pow:"防御 ×36",cls:"util",d:"あらゆる攻撃を空間ごと受け止めて沈み込ませる。味方全員へのダメージを大幅に軽減する。"},
 {n:"次元の沈み込み",i:"🕳️🪑",pow:"拘束 永続",cls:"util",d:"対象を空間の窪みに沈め、身動きを封じる。脱出には次元を超える力が必要。"}],
 passive:"どんな衝撃も受け止める。空間の歪みは全て、その体に沈んで均される。",
 quote:"「……（沈み込んでいる）」",
@@ -3976,7 +3976,7 @@ bio:["マルチバーサルガーディアンズの一人、構造の具現化�
 "世界の骨組み、因果の配線、物語の構造そのものを保つ存在。彼女が居なければ、宇宙は形を保てず崩れる。普通の名前と普通の姿こそが、構造の本質――目立たず、しかし無ければ全てが成り立たない。"],
 skills:[
 {n:"構造の再配線",i:"👧🏻🧩",pow:"強化 永続",cls:"util",d:"味方全員の能力の配線を組み替え、全能力を永続的に底上げする。解除不能。"},
-{n:"骨組みの崩壊",i:"🏗️💥",pow:"威力 ×5.0＋弱体",cls:"",d:"敵の構造の要を外し、防御と体勢を同時に崩す。"}],
+{n:"骨組みの崩壊",i:"🏗️💥",pow:"威力 ×30＋弱体",cls:"",d:"敵の構造の要を外し、防御と体勢を同時に崩す。"}],
 passive:"世界の構造が保たれる限り消えない。目立たないが、無ければ宇宙が形を失う。",
 quote:"「私、山田花子。よろしくね」",
 reason:"UR ― ガーディアンズの一人、構造の具現化。普通の姿と名前の落差ごと、概念の格で最上位級に置く。"},
@@ -3986,7 +3986,7 @@ bio:["Season 3 第5話で、アース1のねこが地獄を統率する者とな
 "決着は殺すことではなく封印だった。閻魔の後任を選んだのはねこ自身で、誰かに押し付けられたのではない。闇の殻を砕かれた後も瘴気はねこの中に根を張り、ねこは自分で選んで地獄を統率し、封印される道を選んだ。アース1のみんなと永遠の別れをし、地獄に封印されて亡者の怨念を統率し続ける。天国で玉座に座って死者を迎えるアース1995のねことは別人で、同じ顔の二匹が天国と地獄の両方を担う。"],
 skills:[
 {n:"過剰回復の暴走",i:"🐈‍⬛💚",pow:"蘇生 ∞",cls:"heal",d:"瘴気で反転した癒しの力。地獄の構造と亡者の影を際限なく蘇らせる。ねこ自身の傷も即座に癒すため、普通には倒せない。"},
-{n:"肉球の圧・反転",i:"🐾🖤",pow:"威力 ×4.0",cls:"",d:"肉球マッサージが瘴気で増幅され、触れた者の傷を開く攻撃に反転した。"},
+{n:"肉球の圧・反転",i:"🐾🖤",pow:"威力 ×16",cls:"",d:"肉球マッサージが瘴気で増幅され、触れた者の傷を開く攻撃に反転した。"},
 {n:"地獄統率 ― 封印の核",i:"🔥🐱",pow:"統率",cls:"util",d:"地獄の核と結ばれ、亡者の怨念が溢れて宇宙を壊さないよう統率し続ける。封印は罰ではなく、守るための務め。"}],
 passive:"地獄に封印されている間、死の概念は安定する。地獄を離れることはできない。",
 quote:"「押し付けじゃねえ。儂が選ぶ。閻魔の後任は、儂だ」",
@@ -4909,6 +4909,22 @@ function abAttack(u,t,f){
   abDamage(u,t,u.kind==="tank"?.82:1);
 }
 
+/* tier-boost-20261214: 技・必殺本体の爆発倍率（味方フル / 敵はボーナス分35%） */
+const AB_TIER_ID={"the-dev-ab":"the-dev","pien":"pien","pien95":"pien","kaeru":"frog-true","neko":"cat-eden",
+"michael":"michael","eternity":"tamura-eternity","salmon":"salmon","hakase":"doctor",
+"gx":"dev-gx","watcher":"watcher","ebi":"ebi","himawari":"himawari","maguro":"maguro","yogibo":"yogibo",
+"hanako":"hanako","darkcat":"cat-hell","ufo":"ufo-king","infinity":"infinity","aphro":"aphrodite","enma":"enma"};
+const AB_TIER_BOOST={"the-dev":"LR","pien":"LR","frog-true":"LR","cat-eden":"LR","michael":"LR","tamura-eternity":"LR","salmon":"LR","dev-shin":"LR","archive":"LR","doctor":"LR",
+"dev-gx":"UR","watcher":"UR","ebi":"UR","himawari":"UR","maguro":"UR","yogibo":"UR","hanako":"UR","cat-hell":"UR","pien-king":"UR","tengai-shitennagami":"UR","jigoku-fuku":"UR","multiverse-choritsusha":"UR",
+"ufo-king":"SSR","infinity":"SSR","aphrodite":"SSR","enma":"SSR","hyogikai-shoki":"SSR","tengai-seraphim":"SSR","jigoku-kerberos":"SSR","kanosei-tabibito":"SSR","kiroku-shugosha":"SSR"};
+function abTierMul(u,ult){
+  if(!u||u.sgCharId==="god"||u.id==="x-god"||u.id==="god")return 1;
+  let cid=u.sgCodexId||u.sgCharId||AB_TIER_ID[u.id]||(u.id&&u.id.indexOf("x-")===0?u.id.slice(2):null);
+  if(ult&&cid==="frog-true")return 1; /* 真！カエル必殺は別作業の憑依仕様のため強化対象外 */
+  const t=cid&&AB_TIER_BOOST[cid];if(!t)return 1;
+  const f=ult?(t==="LR"?9:t==="UR"?6:3.5):(t==="LR"?6:t==="UR"?4:2.5);
+  return u.side==="enemy"?1+(f-1)*.35:f;
+}
 /* ---------- GOD（悪の側面）固有技 god-implement-20261214 ---------- */
 function abIsGod(u){return !!u&&(u.sgCharId==="god"||u.id==="x-god"||u.id==="god");}
 function abGodVoice(kind){try{if(window.SG_UPGRADE52&&SG_UPGRADE52.playVoice)SG_UPGRADE52.playVoice("god",kind,true);}catch(e){}}
@@ -4990,17 +5006,17 @@ function abSkill(u,f){
   const mates=abAlive(u.side);
   abLog(u.name+"「"+u.skill+"」発動！");
   if(u.kind==="healer"){
-    mates.forEach(m=>abHeal(u,m,1.65));
+    mates.forEach(m=>abHeal(u,m,1.65*abTierMul(u,false)));
     abFx("defense","skill|"+u.id+"|"+AB.elapsed.toFixed(0));
   }else if(u.kind==="tank"){
-    mates.forEach(m=>{m.shield=Math.min(m.maxhp*.34,m.shield+m.maxhp*.16);abNum(m,"バリア","immune");});
-    foes.slice(0,3).forEach(t=>abDamage(u,t,.92,{skill:true}));
+    mates.forEach(m=>{m.shield=Math.min(m.maxhp*1.5,m.shield+m.maxhp*.16*abTierMul(u,false));abNum(m,"バリア","immune");});
+    foes.slice(0,3).forEach(t=>abDamage(u,t,.92*abTierMul(u,false),{skill:true}));
     abFx("defense","skill|"+u.id+"|"+AB.elapsed.toFixed(0));
   }else if(u.kind==="ranged"){
-    foes.forEach(t=>{abProj(u,t,"✦",u.color);abDamage(u,t,1.08,{skill:true});});
+    foes.forEach(t=>{abProj(u,t,"✦",u.color);abDamage(u,t,1.08*abTierMul(u,false),{skill:true});});
     abFx("projectile","skill|"+u.id+"|"+AB.elapsed.toFixed(0));
   }else{
-    foes.slice(0,u.boss?5:3).forEach(t=>abDamage(u,t,1.42,{skill:true,critBonus:.06}));
+    foes.slice(0,u.boss?5:3).forEach(t=>abDamage(u,t,1.42*abTierMul(u,false),{skill:true,critBonus:.06}));
     abFx(u.boss?"boss":"slash","skill|"+u.id+"|"+AB.elapsed.toFixed(0));
     if(u.boss&&!RM){
       const field=document.getElementById("ab-field");
@@ -5026,8 +5042,8 @@ function abUlt(u,f){
     const foes=abAlive(u.side==="ally"?"enemy":"ally");
     const mates=abAlive(u.side);
     if(abIsGod(u)){abGodUltDamage(u);}
-    else if(u.kind==="healer"){mates.forEach(m=>abHeal(u,m,3.9));}
-    else foes.forEach(t=>abDamage(u,t,u.boss?2.5:3.15,{skill:true,critBonus:.18,noDodge:u.boss}));
+    else if(u.kind==="healer"){mates.forEach(m=>abHeal(u,m,3.9*abTierMul(u,true)));}
+    else foes.forEach(t=>abDamage(u,t,(u.boss?2.5:3.15)*abTierMul(u,true),{skill:true,critBonus:.18,noDodge:u.boss}));
     if(AB.cfg.mode==="eden"&&u.side==="ally")AB.edenGauge=Math.min(100,AB.edenGauge+10);
     abUpdateBars();abCheckEnd();
   },RM?390:930);
@@ -5228,8 +5244,8 @@ EXTRA_CHARS.forEach((x,i)=>{
   CODEX.push({id,name,form,emoji,rarity,role,affil,bp:Math.round(b.bp*v),
     stats:{hp:Math.min(100,Math.round(b.stat*r.hp)),atk:Math.min(100,Math.round(b.stat*r.atk)),
       def:Math.min(100,Math.round(b.stat*r.def)),spd:Math.round(b.stat*.85),sup:role==="healer"||role==="buffer"?Math.min(100,b.stat+8):Math.round(b.stat*.6)},
-    bio:[bio],skills:[{n:skill,i:emoji,pow:"威力 ×"+(rarity==="LR"?"9.9":rarity==="UR"?"6.0":rarity==="SSR"?"4.2":rarity==="SR"?"3.0":"2.0"),cls:role==="healer"?"heal":role==="buffer"||role==="god"?"util":"",d:skill+"を放つ。"+form+"の真骨頂。"},
-      {n:ult,i:"✨",pow:"必殺",cls:role==="healer"?"heal":"",d:"必殺技「"+ult+"」。戦況を一変させる一撃。"}],
+    bio:[bio],skills:[{n:skill,i:emoji,pow:"威力 ×"+(rarity==="LR"?"59.4":rarity==="UR"?"24":rarity==="SSR"?"10.5":rarity==="SR"?"3.0":"2.0"),cls:role==="healer"?"heal":role==="buffer"||role==="god"?"util":"",d:skill+"を放つ。"+form+"の真骨頂。"},
+      {n:ult,i:"✨",pow:(rarity==="LR"?"必殺 ×28.4":rarity==="UR"?"必殺 ×18.9":rarity==="SSR"?"必殺 ×11":"必殺"),cls:role==="healer"?"heal":"",d:"必殺技「"+ult+"」。戦況を一変させる一撃。"}],
     passive:form+"としての格を持つ。覚醒で全ステータスが上がる。",
     quote:"「"+name+"、参上！」",
     reason:rarity+" ― キャラガチャ追加30体の一体。"+form+"。"});
@@ -6186,31 +6202,31 @@ window.SG={get save(){return S;},EQUIP,SLOTS,CODEX,ownedChars,equipStats,chikuwa
 ============================================================ */
 (function(){
 const PASSIVES={
-"the-dev":["作者の理","statusResist",70],
-"pien":["終わりの圧","enemyAtkDown",12],
-"frog-true":["最後の砦","partyShieldRegen",5],
-"dev-gx":["永遠の成長","growth",2],
-"cat-eden":["玉座の癒し","regenParty",3.2],
-"tamura-eternity":["核の遺伝子","execute",22],
-"michael":["天界の守護","partyDef",12],
-"watcher":["弱点看破","enemyDefDown",14],
-"ufo-king":["心の通訳","partyCrit",10],
-"salmon":["不沈の握り","partyShieldStart",18],
-"infinity":["可能性は尽きない","gauge",55],
-"aphrodite":["地球の微笑み","regenParty",2.2],
+"the-dev":["作者の理","statusResist",95],
+"pien":["終わりの圧","enemyAtkDown",75],
+"frog-true":["最後の砦","partyShieldRegen",30],
+"dev-gx":["永遠の成長","growth",12],
+"cat-eden":["玉座の癒し","regenParty",25],
+"tamura-eternity":["核の遺伝子","execute",180],
+"michael":["天界の守護","partyDef",80],
+"watcher":["弱点看破","enemyDefDown",60],
+"ufo-king":["心の通訳","partyCrit",45],
+"salmon":["不沈の握り","partyShieldStart",90],
+"infinity":["可能性は尽きない","gauge",180],
+"aphrodite":["地球の微笑み","regenParty",12],
 "kusobaka":["緋焔の執念","lowHpAtk",38],
 "reviewer":["星0の宣告","debuffBoost",35],
-"doctor":["全知識の演算","critGauge",14],
+"doctor":["全知識の演算","critGauge",60],
 "dev-earth1":["最強の寂しさ","allyDeath",16],
 "cat-earth1":["家族想い","healBoost",32],
 "frog-earth1":["臆病な盾","damageCut",16],
 "tamura-earth1":["特訓の成果","critChain",30],
-"ebi":["死の具現化","execute",28],
-"himawari":["時の眷属","enemySpdDown",16],
-"maguro":["虚無の疾走","openingSpd",24],
-"yogibo":["座り心地の守り","shieldRegen",6],
-"hanako":["構造看破","enemyDefDown",16],
-"cat-hell":["瘴気の統率","lifesteal",14],
+"ebi":["死の具現化","execute",120],
+"himawari":["時の眷属","enemySpdDown",65],
+"maguro":["虚無の疾走","openingSpd",90],
+"yogibo":["座り心地の守り","shieldRegen",28],
+"hanako":["構造看破","enemyDefDown",65],
+"cat-hell":["瘴気の統率","lifesteal",55],
 "oni-ooya":["家賃の執念","counter",28],
 "kotori-earth1":["空からの応援","partySpd",12],
 "takeshi":["家族の絆","allyDeath",13],
@@ -6230,25 +6246,25 @@ const PASSIVES={
 "toki-minarai":["一秒の猶予","firstGuard",1],
 "kukan-annai":["近道の扉","partySpd",14],
 "shi-annai":["灯火の導き","enemyAtkDown",10],
-"enma":["厳格な裁き","execute",24],
-"hyogikai-shoki":["削除リスト","enemyDefDown",15],
-"tengai-seraphim":["聖なる歌声","healBoost",28],
-"jigoku-kerberos":["三頭の警戒","counter",32],
-"kanosei-tabibito":["分岐の直感","openingDodge",16],
-"kiroku-shugosha":["記録の防壁","partyShieldStart",15],
-"pien-king":["王の宣告","enemySpdDown",18],
-"tengai-shitennagami":["天界総軍","partyAtk",13],
-"jigoku-fuku":["瘴気の秩序","lifesteal",12],
-"multiverse-choritsusha":["世界の調律","cleanse",5],
-"dev-shin":["星5の宇宙","critChain",38],
-"archive":["全記録の保管","statusResist",62],
+"enma":["厳格な裁き","execute",90],
+"hyogikai-shoki":["削除リスト","enemyDefDown",55],
+"tengai-seraphim":["聖なる歌声","healBoost",110],
+"jigoku-kerberos":["三頭の警戒","counter",75],
+"kanosei-tabibito":["分岐の直感","openingDodge",60],
+"kiroku-shugosha":["記録の防壁","partyShieldStart",65],
+"pien-king":["王の宣告","enemySpdDown",70],
+"tengai-shitennagami":["天界総軍","partyAtk",60],
+"jigoku-fuku":["瘴気の秩序","lifesteal",50],
+"multiverse-choritsusha":["世界の調律","cleanse",2],
+"dev-shin":["星5の宇宙","critChain",90],
+"archive":["全記録の保管","statusResist",95],
 "god":["無の理 ― 虚無の加護","godVoid",50]
 };
 const P_DESC={
 statusResist:v=>"状態異常を受ける確率と持続時間が"+v+"%軽減される。",
 enemyAtkDown:v=>"戦闘開始時、敵全員の攻撃力-"+v+"%（12秒）。",
 partyShieldRegen:v=>"5秒ごとに味方全員へ最大HP"+v+"%のシールドを付与する。",
-growth:v=>"2秒ごとに攻撃力+"+v+"%ずつ成長する（最大+40%）。",
+growth:v=>"2秒ごとに攻撃力+"+v+"%ずつ成長する（最大+400%）。",
 regenParty:v=>"味方全員が毎秒最大HPの"+v+"%を回復する。",
 execute:v=>"HP35%以下の敵へのダメージ+"+v+"%。",
 partyDef:v=>"戦闘開始時、味方全員の防御力+"+v+"%（12秒）。",
@@ -6325,6 +6341,16 @@ god:["revive","freeze","shield","atkUp","hot","invuln"],
 threat:["burn","poison","gaugeDown","blind","lifesteal","freeze"]
 };
 function hashId(id){let h=0;for(let i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return h;}
+/* tier-boost-20261214: 名前付きLR/UR/SSRの爆発強化テーブル（GOD・SR以下・生成フィラー対象外） */
+const TIER_BOOST={
+"the-dev":"LR","pien":"LR","frog-true":"LR","cat-eden":"LR","michael":"LR","tamura-eternity":"LR","salmon":"LR","dev-shin":"LR","archive":"LR","doctor":"LR",
+"dev-gx":"UR","watcher":"UR","ebi":"UR","himawari":"UR","maguro":"UR","yogibo":"UR","hanako":"UR","cat-hell":"UR","pien-king":"UR","tengai-shitennagami":"UR","jigoku-fuku":"UR","multiverse-choritsusha":"UR",
+"ufo-king":"SSR","infinity":"SSR","aphrodite":"SSR","enma":"SSR","hyogikai-shoki":"SSR","tengai-seraphim":"SSR","jigoku-kerberos":"SSR","kanosei-tabibito":"SSR","kiroku-shugosha":"SSR"};
+const TIER_FX={LR:{value:.60,ultValue:.90,dur:12,ultDur:18,chance:.95,ultChance:1,skillMul:6,ultMul:9},
+UR:{value:.40,ultValue:.65,dur:10,ultDur:15,chance:.90,ultChance:.98,skillMul:4,ultMul:6},
+SSR:{value:.28,ultValue:.45,dur:8,ultDur:12,chance:.82,ultChance:.92,skillMul:2.5,ultMul:3.5}};
+function tierOfId(id){return TIER_BOOST[id]||null;}
+function tierFxMul(u){const t=u&&tierOfId(u.sgCodexId);if(!t)return 1;const f=TIER_FX[t].skillMul;return u.side==="enemy"?1+(f-1)*.35:f;}
 function fxFor(c,ult){
 const pool=(ult?ULT_POOL:SKILL_POOL)[c.role]||SKILL_POOL.attacker;
 const h=hashId(c.id)+(ult?7:0);
@@ -6334,11 +6360,14 @@ return [...new Set(keys)].map(key=>{
 const base=FX[key],neg=!!base.neg;
 const target=neg||["burn","poison","freeze","paralyze","blind"].includes(key)?"enemies":
 (["lifesteal","reflect","invuln"].includes(key)?"self":"party");
+const tb=(ult&&c.id==="frog-true")?null:TIER_FX[tierOfId(c.id)]; /* 真！カエル必殺は強化対象外 */
 return Object.assign({key,target,
-value:ult?.20:.12,dur:ult?7:5,chance:ult?.8:.62},base);
+value:tb?(ult?tb.ultValue:tb.value):(ult?.20:.12),
+dur:tb?(ult?tb.ultDur:tb.dur):(ult?7:5),
+chance:tb?(ult?tb.ultChance:tb.chance):(ult?.8:.62)},base);
 });
 }
-function fxDesc(list){
+function fxDesc(list,c){
 return list.map(f=>{
 const who=f.target==="enemies"?"敵全員":f.target==="self"?"自身":"味方全員";
 if(f.k==="buff")return who+"の"+f.label+"（"+Math.round(f.value*100)+"%・"+f.dur+"秒）";
@@ -6351,7 +6380,7 @@ if(f.k==="gauge")return who+"の"+f.label;
 if(f.k==="lifesteal")return "与ダメージの一部を吸収して回復";
 if(f.k==="reflect")return who+"に"+f.label+"（"+f.dur+"秒）";
 if(f.k==="invuln")return who+"が"+f.dur+"秒間"+f.label;
-if(f.k==="revive")return "倒れた味方1体をHP18%で"+f.label+"（ちくわの犠牲は対象外）";
+if(f.k==="revive"){const t=c&&tierOfId(c.id);const rp=(c&&c.id==="frog-true")?18:t==="LR"?80:t==="UR"?55:t==="SSR"?40:18;return "倒れた味方1体をHP"+rp+"%で"+f.label+"（ちくわの犠牲は対象外）";}
 return f.label;
 }).join("＋");
 }
@@ -6360,8 +6389,8 @@ CODEX.forEach(c=>{
 const isGod=c.id==="god"; /* GODは固有技のみ。役割プールの追加効果を付けない */
 const skillFx=isGod?[]:fxFor(c,false),ultFx=isGod?[]:fxFor(c,true);
 PROFILE[c.id]={passive:passiveOf(c.id),skillFx,ultFx,
-skillDesc:isGod?"技1→技2→技3の順にローテーションで発動する。":fxDesc(skillFx),
-ultDesc:isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":fxDesc(ultFx)};
+skillDesc:isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【爆発強化】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
+ultDesc:isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":(tierOfId(c.id)&&c.id!=="frog-true"?"【爆発強化】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
 if(c.passive&&c.passive.indexOf("固有パッシブ")<0){
 const p=PROFILE[c.id].passive;
 c.passive="固有パッシブ「"+p.name+"」："+p.desc+"<br><span style=\"opacity:.82\">設定："+c.passive+"</span>";
@@ -6462,10 +6491,10 @@ fxOf(u,"buff",stat).forEach(f=>{m*=1+(f.neg?-f.value:f.value);});
 const p=u.sgProfile&&u.sgProfile.passive;
 if(p){
 if(p.type==="lowHpAtk"&&stat==="atk"&&u.hp<u.maxhp*.5)m*=1+p.value/100;
-if(p.type==="growth"&&stat==="atk")m*=1+Math.min(.4,(u.sgPassiveState.growth||0)/100);
+if(p.type==="growth"&&stat==="atk")m*=1+Math.min(4,(u.sgPassiveState.growth||0)/100);
 if(p.type==="allyDeath"&&stat==="atk")m*=1+(u.sgPassiveState.allyDeath||0)*p.value/100;
 }
-return Math.max(.25,Math.min(2.2,m));
+return Math.max(.05,Math.min(6,m)); /* tier-boost-20261214 */
 }
 function statusIcons(u){
 const icons=[];
@@ -6515,12 +6544,13 @@ function reviveUnit(src,ult){
 const dead=AB.units.filter(u=>u.side===src.side&&!u.alive&&!u.sgChikuwaDown)
 .sort((a,b)=>b.maxhp-a.maxhp)[0];
 if(!dead)return false;
-dead.alive=true;dead.hp=dead.maxhp*(ult?.18:.14);dead.sgFx=[];
+const _rt=tierOfId(src.sgCodexId);dead.alive=true;dead.hp=dead.maxhp*(ult?(src.sgCodexId==="frog-true"?.18:_rt==="LR"?.80:_rt==="UR"?.55:_rt==="SSR"?.40:.18):.14);dead.sgFx=[];
 abNum(dead,"🕊️ 蘇生","heal");abLog(src.name+" が "+dead.name+" を蘇生した！");
 return true;
 }
 function applyFxList(src,list,ult){
 if(!src.alive||AB.over)return;
+const fxMul=(ult&&src.sgCodexId==="frog-true")?1:tierFxMul(src); /* 真！カエル必殺は強化対象外 */
 const mates=abAlive(src.side),foes=abAlive(src.side==="ally"?"enemy":"ally");
 const labels=[];
 list.forEach(fx=>{
@@ -6529,21 +6559,21 @@ let hit=false;
 if(fx.k==="buff"||fx.k==="status"||fx.k==="hot"||fx.k==="reflect"||fx.k==="invuln"){
 targets.forEach(t=>{if(addFx(src,t,fx))hit=true;});
 }else if(fx.k==="heal"){
-targets.forEach(t=>{abHeal(src,t,ult?1.05:.55);hit=true;});
+targets.forEach(t=>{abHeal(src,t,(ult?1.05:.55)*fxMul);hit=true;});
 }else if(fx.k==="shield"){
-targets.forEach(t=>{t.shield=Math.min(t.maxhp*.38,t.shield+t.maxhp*(ult?.15:.08));abNum(t,"🔷 シールド","buff");hit=true;});
+targets.forEach(t=>{t.shield=Math.min(t.maxhp*1.5,t.shield+t.maxhp*(ult?.15:.08)*fxMul);abNum(t,"🔷 シールド","buff");hit=true;});
 }else if(fx.k==="cleanse"){
 targets.forEach(t=>{cleanseUnit(t,ult);hit=true;});
 }else if(fx.k==="gauge"){
 targets.forEach(t=>{
-t.ultGauge=Math.max(0,Math.min(100,t.ultGauge+(fx.neg?-(ult?28:16):(ult?24:14))));
+t.ultGauge=Math.max(0,Math.min(100,t.ultGauge+(fx.neg?-(ult?28:16):(ult?24:14))*fxMul));
 abNum(t,fx.icon,fx.neg?"debuff":"buff");hit=true;
 });
 }else if(fx.k==="lifesteal"){
-addFx(src,src,Object.assign({},fx,{value:ult?.22:.13}));hit=true;
+addFx(src,src,Object.assign({},fx,{value:(ult?.22:.13)*fxMul}));hit=true;
 }else if(fx.k==="revive"){
 hit=reviveUnit(src,ult);
-if(!hit)mates.forEach(t=>abHeal(src,t,.8));
+if(!hit)mates.forEach(t=>abHeal(src,t,.8*fxMul));
 }
 if(hit)labels.push(fx.icon+fx.label);
 });
@@ -6631,18 +6661,18 @@ nested++;
 try{
 const reflect=fxOf(dst,"reflect")[0];
 if(reflect&&src.alive&&dst.alive&&!opts.dot)
-abDamage(dst,src,.16,{skill:true,noDodge:true,reflect:true});
+abDamage(dst,src,.16*tierFxMul(dst),{skill:true,noDodge:true,reflect:true});
 if(dp.type==="counter"&&src.alive&&dst.alive&&!opts.dot&&!opts.counter&&
 AB.elapsed>=(dst.sgPassiveState.counterCd||0)&&Math.random()<dp.value/100*(dst.side==="enemy"?.6:1)){
 dst.sgPassiveState.counterCd=AB.elapsed+2.5;
 abNum(dst,"↩️ 反撃","buff");
-abDamage(dst,src,.42,{skill:true,counter:true});
+abDamage(dst,src,.42*tierFxMul(dst),{skill:true,counter:true});
 }
 if(sp.type==="critChain"&&src.alive&&dst.alive&&!opts.chain&&
 AB.elapsed>=(src.sgPassiveState.chainCd||0)&&Math.random()<sp.value/100*(src.side==="enemy"?.6:1)){
 src.sgPassiveState.chainCd=AB.elapsed+2;
 abNum(src,"🌟 追撃","buff");
-abDamage(src,dst,.45,{skill:true,chain:true});
+abDamage(src,dst,.45*tierFxMul(src),{skill:true,chain:true});
 }
 if(sp.type==="critGauge"&&Math.random()<src.crit)
 src.ultGauge=Math.min(100,src.ultGauge+sp.value);
@@ -6697,7 +6727,7 @@ if(!u.alive){u.sgFx=[];return;}
 const st=u.sgPassiveState,p=u.sgProfile.passive;
 st.timer+=dt;st.cleanseT+=dt;st.shieldT+=dt;
 if(p.type==="gauge")u.ultGauge=Math.min(100,u.ultGauge+dt*4.6*p.value/100);
-if(p.type==="growth"&&st.timer>=2){st.timer=0;st.growth=Math.min(40,(st.growth||0)+p.value);}
+if(p.type==="growth"&&st.timer>=2){st.timer=0;st.growth=Math.min(400,(st.growth||0)+p.value);}
 const regenScale=(u.side==="enemy"?.5:1)*.45;
 if(p.type==="regenSelf")u.hp=Math.min(u.maxhp,u.hp+u.maxhp*p.value/100*dt*regenScale);
 if(p.type==="regenParty")abAlive(u.side).forEach(t=>t.hp=Math.min(t.maxhp,t.hp+t.maxhp*p.value/100*dt*regenScale));
@@ -6707,18 +6737,18 @@ st.cleanseT=0;abAlive(u.side).forEach(t=>cleanseUnit(t,false));
 if((p.type==="shieldRegen"||p.type==="partyShieldRegen")&&st.shieldT>=5){
 st.shieldT=0;
 const targets=p.type==="partyShieldRegen"?abAlive(u.side):[u];
-targets.forEach(t=>t.shield=Math.min(t.maxhp*.38,t.shield+t.maxhp*p.value/100*.55));
+targets.forEach(t=>t.shield=Math.min(t.maxhp*1.5,t.shield+t.maxhp*p.value/100*.55));
 }
 const keep=[];
 u.sgFx.forEach(fx=>{
 fx.left-=dt;
-if(fx.k==="hot")u.hp=Math.min(u.maxhp,u.hp+u.maxhp*.005*dt+(fx.src?fx.src.atk*.018*dt:0));
+if(fx.k==="hot")u.hp=Math.min(u.maxhp,u.hp+(u.maxhp*.005*dt+(fx.src?fx.src.atk*.018*dt:0))*(fx.src?tierFxMul(fx.src):1));
 if(fx.k==="status"&&(fx.status==="burn"||fx.status==="poison")&&fx.src&&fx.src.alive){
 /* 継続ダメージは1秒ごとにまとめて表示（DOM負荷対策） */
 fx.acc=(fx.acc||0)+dt;
 if(fx.acc>=1){
 const tick=fx.acc;fx.acc=0;
-abDamage(fx.src,u,.075*tick,{skill:true,noDodge:true,dot:true});
+abDamage(fx.src,u,.075*tick*tierFxMul(fx.src),{skill:true,noDodge:true,dot:true});
 }
 }
 if(fx.left>0&&u.alive)keep.push(fx);
@@ -20000,7 +20030,7 @@ function openDetail(id,art,slotIdx){
   +'<div class="fd-meta">'+esc(c.form||"")+'<br><b>'+esc(rarity)+'</b> ／ BP '+Number(c.bp||0).toLocaleString("ja-JP")
   +(inParty?' ／ 編成中':'')+'</div>'
   +skills
-  +(c.passive?'<div class="fd-skill"><b>パッシブ</b><p>'+esc(c.passive)+'</p></div>':"")
+  +(c.passive?'<div class="fd-skill"><b>パッシブ</b><p>'+esc(String(c.passive).replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"")).replace(/\n/g,"<br>")+'</p></div>':"") /* detail-tag-fix-20261214 */
   +'<div class="fd-actions"><button type="button" id="fd-close">閉じる</button>'
   +(slotIdx!=null
     ?'<button type="button" class="primary" id="fd-select">この枠を選択</button>'
