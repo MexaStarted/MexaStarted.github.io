@@ -4923,11 +4923,11 @@ function abTierMul(u,ult){
   let cid=u.sgCodexId||u.sgCharId||AB_TIER_ID[u.id]||(u.id&&u.id.indexOf("x-")===0?u.id.slice(2):null);
   if(ult&&cid==="frog-true")return 1; /* 真！カエル必殺は別作業の憑依仕様のため強化対象外 */
   let t=cid&&AB_TIER_BOOST[cid];
-  if(!t&&cid){const cd=(typeof CODEX!=="undefined")?CODEX.find(c=>c.id===cid):null;
-    if(cd&&cd.rarity==="SSR")t="SSR";} /* balance-fix-20261214: SSR全員へ拡張 */
+  if(cid){const cd=(typeof CODEX!=="undefined")?CODEX.find(c=>c.id===cid):null;
+    if(cd&&cd.rarity)t=cd.rarity;} /* godclass-boost-20261214: 全レアリティ・実レアリティ判定 */
   if(!t)return 1;
-  const f=ult?(t==="LR"?9:t==="UR"?6:3.5):(t==="LR"?6:t==="UR"?4:2.5);
-  return u.side==="enemy"?1+(f-1)*.35:f;
+  const f=ult?({LR:11,UR:7.5,SSR:5,SR:3.2,R:2.4,N:2}[t]||1):({LR:7.5,UR:5,SSR:3.5,SR:2.2,R:1.6,N:1.3}[t]||1);
+  return u.side==="enemy"?1+(f-1)*.30:f; /* 敵側はボーナス分30%に減衰 */
 }
 /* ---------- GOD（悪の側面）固有技 god-implement-20261214 ---------- */
 function abIsGod(u){return !!u&&(u.sgCharId==="god"||u.id==="x-god"||u.id==="god");}
@@ -5085,8 +5085,9 @@ function abFinish(result){
   const m=map[result]||map.win;
   title.textContent=m[0];title.classList.toggle("lose",m[2]);sub.textContent=m[1];
   document.getElementById("ab-stat-time").textContent=Math.round(AB.elapsed)+"秒";
-  document.getElementById("ab-stat-dmg").textContent=abFmt(AB.dmgDealt);
-  const mvp=AB.units.filter(u=>u.side==="ally").sort((a,b)=>b.dealt-a.dealt)[0];
+  const _allies=AB.units.filter(u=>u.side==="ally");
+  document.getElementById("ab-stat-dmg").textContent=abFmt(_allies.reduce((a,u)=>a+(u.dealt||0),0));
+  const mvp=_allies.slice().sort((a,b)=>b.dealt-a.dealt)[0];
   document.getElementById("ab-stat-mvp").textContent=mvp?mvp.emoji+" "+mvp.name:"―";
   const btn=document.getElementById("ab-result-btn");
   btn.textContent=AB.demo?"タイトルへ戻る":"戦闘後の物語へ ▶";
@@ -5249,8 +5250,8 @@ EXTRA_CHARS.forEach((x,i)=>{
   CODEX.push({id,name,form,emoji,rarity,role,affil,bp:Math.round(b.bp*v),
     stats:{hp:Math.min(100,Math.round(b.stat*r.hp)),atk:Math.min(100,Math.round(b.stat*r.atk)),
       def:Math.min(100,Math.round(b.stat*r.def)),spd:Math.round(b.stat*.85),sup:role==="healer"||role==="buffer"?Math.min(100,b.stat+8):Math.round(b.stat*.6)},
-    bio:[bio],skills:[{n:skill,i:emoji,pow:"威力 ×"+(rarity==="LR"?"59.4":rarity==="UR"?"24":rarity==="SSR"?"10.5":rarity==="SR"?"3.0":"2.0"),cls:role==="healer"?"heal":role==="buffer"||role==="god"?"util":"",d:skill+"を放つ。"+form+"の真骨頂。"},
-      {n:ult,i:"✨",pow:(rarity==="LR"?"必殺 ×28.4":rarity==="UR"?"必殺 ×18.9":rarity==="SSR"?"必殺 ×11":"必殺"),cls:role==="healer"?"heal":"",d:"必殺技「"+ult+"」。戦況を一変させる一撃。"}],
+    bio:[bio],skills:[{n:skill,i:emoji,pow:"威力 ×"+(rarity==="LR"?"74.3":rarity==="UR"?"30":rarity==="SSR"?"14.7":rarity==="SR"?"6.6":"3.2") /* godclass-boost-20261214 */,cls:role==="healer"?"heal":role==="buffer"||role==="god"?"util":"",d:skill+"を放つ。"+form+"の真骨頂。"},
+      {n:ult,i:"✨",pow:(rarity==="LR"?"必殺 ×34.7":rarity==="UR"?"必殺 ×23.6":rarity==="SSR"?"必殺 ×15.8":rarity==="SR"?"必殺 ×10.1":"必殺 ×7.6") /* godclass-boost-20261214 */,cls:role==="healer"?"heal":"",d:"必殺技「"+ult+"」。戦況を一変させる一撃。"}],
     passive:form+"としての格を持つ。覚醒で全ステータスが上がる。",
     quote:"「"+name+"、参上！」",
     reason:rarity+" ― キャラガチャ追加30体の一体。"+form+"。"});
@@ -6248,62 +6249,62 @@ window.SG={get save(){return S;},EQUIP,SLOTS,CODEX,ownedChars,equipStats,chikuwa
 ============================================================ */
 (function(){
 const PASSIVES={
-"the-dev":["作者の理","statusResist",95],
-"pien":["終わりの圧","enemyAtkDown",75],
-"frog-true":["最後の砦","partyShieldRegen",30],
-"dev-gx":["永遠の成長","growth",12],
-"cat-eden":["玉座の癒し","regenParty",6],
-"tamura-eternity":["核の遺伝子","execute",180],
-"michael":["天界の守護","partyDef",80],
-"watcher":["弱点看破","enemyDefDown",60],
-"ufo-king":["心の通訳","partyCrit",45],
+"the-dev":["作者の理","statusResist",98],
+"pien":["終わりの圧","enemyAtkDown",85],
+"frog-true":["最後の砦","partyShieldRegen",40],
+"dev-gx":["永遠の成長","growth",16],
+"cat-eden":["玉座の癒し","regenParty",8],
+"tamura-eternity":["核の遺伝子","execute",250],
+"michael":["天界の守護","partyDef",100],
+"watcher":["弱点看破","enemyDefDown",75],
+"ufo-king":["心の通訳","partyCrit",60],
 "salmon":["不沈の握り","partyShieldStart",50],
 "infinity":["可能性は尽きない","gauge",50],
 "aphrodite":["地球の微笑み","regenParty",12],
-"kusobaka":["緋焔の執念","lowHpAtk",38],
-"reviewer":["星0の宣告","debuffBoost",35],
-"doctor":["全知識の演算","critGauge",60],
-"dev-earth1":["最強の寂しさ","allyDeath",16],
-"cat-earth1":["家族想い","healBoost",32],
-"frog-earth1":["臆病な盾","damageCut",16],
-"tamura-earth1":["特訓の成果","critChain",30],
-"ebi":["死の具現化","execute",120],
-"himawari":["時の眷属","enemySpdDown",65],
-"maguro":["虚無の疾走","openingSpd",90],
-"yogibo":["座り心地の守り","shieldRegen",28],
-"hanako":["構造看破","enemyDefDown",65],
-"cat-hell":["瘴気の統率","lifesteal",55],
-"oni-ooya":["家賃の執念","counter",28],
-"kotori-earth1":["空からの応援","partySpd",12],
-"takeshi":["家族の絆","allyDeath",13],
-"tamura-bunshin1":["分身の連携","critChain",24],
-"pan-ya":["焼きたての香り","regenParty",1.5],
-"yubin-ya":["必ず届ける","gauge",42],
-"tengai-kotori":["光の羽ばたき","regenSelf",3],
-"seibutsu-tamashii":["静かな祈り","cleanse",6],
-"jigoku-kooni":["真面目な仕事","openingDef",18],
-"kiroku-yosei":["記録の羽ペン","partyCrit",7],
-"shugyo-minarai":["心頭滅却","statusResist",48],
-"hien-deshi":["師匠の背中","lowHpAtk",30],
-"star4-reviewer":["公正な評価","debuffBoost",28],
-"ufo-crew":["円盤の連携","partyAtk",8],
-"tengai-monban":["門前の不動","shieldStart",24],
-"jigoku-gokusotsu":["鎖の番人","counter",24],
+"kusobaka":["緋焔の執念","lowHpAtk",50],
+"reviewer":["星0の宣告","debuffBoost",45],
+"doctor":["全知識の演算","critGauge",80],
+"dev-earth1":["最強の寂しさ","allyDeath",24],
+"cat-earth1":["家族想い","healBoost",45],
+"frog-earth1":["臆病な盾","damageCut",25],
+"tamura-earth1":["特訓の成果","critChain",42],
+"ebi":["死の具現化","execute",170],
+"himawari":["時の眷属","enemySpdDown",80],
+"maguro":["虚無の疾走","openingSpd",110],
+"yogibo":["座り心地の守り","shieldRegen",40],
+"hanako":["構造看破","enemyDefDown",80],
+"cat-hell":["瘴気の統率","lifesteal",60],
+"oni-ooya":["家賃の執念","counter",38],
+"kotori-earth1":["空からの応援","partySpd",20],
+"takeshi":["家族の絆","allyDeath",20],
+"tamura-bunshin1":["分身の連携","critChain",34],
+"pan-ya":["焼きたての香り","regenParty",2.5],
+"yubin-ya":["必ず届ける","gauge",50],
+"tengai-kotori":["光の羽ばたき","regenSelf",4.5],
+"seibutsu-tamashii":["静かな祈り","cleanse",5],
+"jigoku-kooni":["真面目な仕事","openingDef",28],
+"kiroku-yosei":["記録の羽ペン","partyCrit",16],
+"shugyo-minarai":["心頭滅却","statusResist",60],
+"hien-deshi":["師匠の背中","lowHpAtk",42],
+"star4-reviewer":["公正な評価","debuffBoost",38],
+"ufo-crew":["円盤の連携","partyAtk",18],
+"tengai-monban":["門前の不動","shieldStart",35],
+"jigoku-gokusotsu":["鎖の番人","counter",35],
 "toki-minarai":["一秒の猶予","firstGuard",1],
-"kukan-annai":["近道の扉","partySpd",14],
-"shi-annai":["灯火の導き","enemyAtkDown",10],
-"enma":["厳格な裁き","execute",90],
-"hyogikai-shoki":["削除リスト","enemyDefDown",55],
-"tengai-seraphim":["聖なる歌声","healBoost",110],
-"jigoku-kerberos":["三頭の警戒","counter",75],
-"kanosei-tabibito":["分岐の直感","openingDodge",60],
+"kukan-annai":["近道の扉","partySpd",25],
+"shi-annai":["灯火の導き","enemyAtkDown",22],
+"enma":["厳格な裁き","execute",140],
+"hyogikai-shoki":["削除リスト","enemyDefDown",70],
+"tengai-seraphim":["聖なる歌声","healBoost",140],
+"jigoku-kerberos":["三頭の警戒","counter",90],
+"kanosei-tabibito":["分岐の直感","openingDodge",75],
 "kiroku-shugosha":["記録の防壁","partyShieldStart",50],
-"pien-king":["王の宣告","enemySpdDown",70],
-"tengai-shitennagami":["天界総軍","partyAtk",60],
-"jigoku-fuku":["瘴気の秩序","lifesteal",50],
+"pien-king":["王の宣告","enemySpdDown",85],
+"tengai-shitennagami":["天界総軍","partyAtk",80],
+"jigoku-fuku":["瘴気の秩序","lifesteal",55],
 "multiverse-choritsusha":["世界の調律","cleanse",2],
-"dev-shin":["星5の宇宙","critChain",90],
-"archive":["全記録の保管","statusResist",95],
+"dev-shin":["星5の宇宙","critChain",100],
+"archive":["全記録の保管","statusResist",98],
 "god":["無の理 ― 虚無の加護","godVoid",50]
 };
 const P_DESC={
@@ -6392,11 +6393,14 @@ const TIER_BOOST={
 "the-dev":"LR","pien":"LR","frog-true":"LR","cat-eden":"LR","michael":"LR","tamura-eternity":"LR","salmon":"LR","dev-shin":"LR","archive":"LR","doctor":"LR",
 "dev-gx":"UR","watcher":"UR","ebi":"UR","himawari":"UR","maguro":"UR","yogibo":"UR","hanako":"UR","cat-hell":"UR","pien-king":"UR","tengai-shitennagami":"UR","jigoku-fuku":"UR","multiverse-choritsusha":"UR",
 "ufo-king":"SSR","infinity":"SSR","aphrodite":"SSR","enma":"SSR","hyogikai-shoki":"SSR","tengai-seraphim":"SSR","jigoku-kerberos":"SSR","kanosei-tabibito":"SSR","kiroku-shugosha":"SSR"};
-const TIER_FX={LR:{value:.60,ultValue:.90,dur:12,ultDur:18,chance:.95,ultChance:1,skillMul:6,ultMul:9},
-UR:{value:.40,ultValue:.65,dur:10,ultDur:15,chance:.90,ultChance:.98,skillMul:4,ultMul:6},
-SSR:{value:.28,ultValue:.45,dur:8,ultDur:12,chance:.82,ultChance:.92,skillMul:2.5,ultMul:3.5}};
-function tierOfId(id){if(TIER_BOOST[id])return TIER_BOOST[id];const cd=(typeof CODEX!=="undefined")?CODEX.find(c=>c.id===id):null;return (cd&&cd.rarity==="SSR")?"SSR":null;} /* balance-fix-20261214: SSR全員へ拡張 */
-function tierFxMul(u){const t=u&&tierOfId(u.sgCodexId);if(!t)return 1;const f=TIER_FX[t].skillMul;return u.side==="enemy"?1+(f-1)*.35:f;}
+const TIER_FX={LR:{value:.70,ultValue:1.00,dur:14,ultDur:20,chance:1,ultChance:1,skillMul:7.5,ultMul:11},
+UR:{value:.50,ultValue:.75,dur:12,ultDur:16,chance:.95,ultChance:1,skillMul:5,ultMul:7.5},
+SSR:{value:.35,ultValue:.55,dur:10,ultDur:14,chance:.88,ultChance:.95,skillMul:3.5,ultMul:5},
+SR:{value:.22,ultValue:.35,dur:8,ultDur:11,chance:.78,ultChance:.88,skillMul:2.2,ultMul:3.2},
+R:{value:.16,ultValue:.26,dur:7,ultDur:9,chance:.70,ultChance:.80,skillMul:1.6,ultMul:2.4},
+N:{value:.13,ultValue:.20,dur:6,ultDur:8,chance:.65,ultChance:.75,skillMul:1.3,ultMul:2}}; /* godclass-boost-20261214 */
+function tierOfId(id){const cd=(typeof CODEX!=="undefined")?CODEX.find(c=>c.id===id):null;if(cd&&cd.rarity)return cd.rarity;return TIER_BOOST[id]||null;} /* godclass-boost-20261214: 全レアリティ・実レアリティ判定 */
+function tierFxMul(u){if(!u||u.sgCodexId==="god")return 1;const t=tierOfId(u.sgCodexId);if(!t||!TIER_FX[t])return 1;const f=TIER_FX[t].skillMul;return u.side==="enemy"?1+(f-1)*.30:f;} /* godclass-boost-20261214 */
 function fxFor(c,ult){
 const pool=(ult?ULT_POOL:SKILL_POOL)[c.role]||SKILL_POOL.attacker;
 const h=hashId(c.id)+(ult?7:0);
@@ -6426,7 +6430,7 @@ if(f.k==="gauge")return who+"の"+f.label;
 if(f.k==="lifesteal")return "与ダメージの一部を吸収して回復";
 if(f.k==="reflect")return who+"に"+f.label+"（"+f.dur+"秒）";
 if(f.k==="invuln")return who+"が"+f.dur+"秒間"+f.label;
-if(f.k==="revive"){const t=c&&tierOfId(c.id);const rp=(c&&c.id==="frog-true")?18:t==="LR"?80:t==="UR"?55:t==="SSR"?40:18;return "倒れた味方1体をHP"+rp+"%で"+f.label+"（ちくわの犠牲は対象外）";}
+if(f.k==="revive"){const t=c&&tierOfId(c.id);const rp=(c&&c.id==="frog-true")?18:({LR:90,UR:70,SSR:55,SR:40,R:30,N:25}[t]||18); /* godclass-boost-20261214 */return "倒れた味方1体をHP"+rp+"%で"+f.label+"（ちくわの犠牲は対象外）";}
 return f.label;
 }).join("＋");
 }
@@ -6435,8 +6439,8 @@ CODEX.forEach(c=>{
 const isGod=c.id==="god"; /* GODは固有技のみ。役割プールの追加効果を付けない */
 const skillFx=isGod?[]:fxFor(c,false),ultFx=(isGod||c.id==="frog-true")?[]:fxFor(c,true); /* frog-possess-20261214 */
 PROFILE[c.id]={passive:passiveOf(c.id),skillFx,ultFx,
-skillDesc:isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【爆発強化】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
-ultDesc:isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【爆発強化】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
+skillDesc:isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【GOD級格上げ】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
+ultDesc:isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【GOD級格上げ】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
 if(c.passive&&c.passive.indexOf("固有パッシブ")<0){
 const p=PROFILE[c.id].passive;
 c.passive="固有パッシブ「"+p.name+"」："+p.desc+"<br><span style=\"opacity:.82\">設定："+c.passive+"</span>";
@@ -6590,7 +6594,7 @@ function reviveUnit(src,ult){
 const dead=AB.units.filter(u=>u.side===src.side&&!u.alive&&!u.sgChikuwaDown)
 .sort((a,b)=>b.maxhp-a.maxhp)[0];
 if(!dead)return false;
-const _rt=tierOfId(src.sgCodexId);dead.alive=true;dead.hp=dead.maxhp*(ult?(src.sgCodexId==="frog-true"?.18:_rt==="LR"?.80:_rt==="UR"?.55:_rt==="SSR"?.40:.18):.14);dead.sgFx=[];
+const _rt=tierOfId(src.sgCodexId);dead.alive=true;dead.hp=dead.maxhp*(ult?(src.sgCodexId==="frog-true"?.18:({LR:.90,UR:.70,SSR:.55,SR:.40,R:.30,N:.25}[_rt]||.18)):.20); /* godclass-boost-20261214 */dead.sgFx=[];
 abNum(dead,"🕊️ 蘇生","heal");abLog(src.name+" が "+dead.name+" を蘇生した！");
 return true;
 }
@@ -8612,8 +8616,10 @@ function onBattleFinish(result){const win=["win","seal","eden"].includes(result)
   else if(btn){btn.textContent="メインへ戻る";btn.onclick=()=>{
    $("#ab-result").classList.remove("on");SG.goScreen("scr-main");};}}
  persist();checkAchievements();
- /* MVP演出強化＋結果カード */
- setTimeout(()=>{const res=$("#ab-result");if(!res||res.querySelector("[data-upg-result]"))return;
+ /* MVP演出強化＋結果カード（戦闘ごとに作り直す。古いランキングを残さない） */
+ const _upgSeq=(window.__upgResultSeq=(window.__upgResultSeq||0)+1);
+ const _oldUpg=document.querySelector("#ab-result [data-upg-result]");if(_oldUpg)_oldUpg.remove();
+ setTimeout(()=>{if(window.__upgResultSeq!==_upgSeq)return;const res=$("#ab-result");if(!res)return;const _ex=res.querySelector("[data-upg-result]");if(_ex)_ex.remove();
   const div=document.createElement("div");div.setAttribute("data-upg-result","1");
   div.innerHTML=(win&&U.settings.fx>0?'<div class="upg-mvp-crown">👑</div>':"")
    +'<p class="sg-note" style="color:#dfe5f0">ダメージランキング<br>'
@@ -20766,15 +20772,34 @@ function reward(f){
     gems:(f%10===0?20+Math.floor(f/10):2)+(f%1000===0?1000:0),
     exp:10+Math.floor(f/5)};
 }
+/* 今回の挑戦の報酬合計はセーブに永続化する（再開・リロードで0に戻らない）。
+   続きの階（前回クリア階+1）から再開した場合は同じ挑戦として積み上げる */
+function runReward(){
+  var m=mg();
+  if(!m.runReward||typeof m.runReward!=="object")
+    m.runReward={mats:0,coins:0,gems:0,exp:0,start:0,clearedTo:0};
+  return m.runReward;
+}
 function grant(fromF,toF){
   var s=save(),tot={mats:0,coins:0,gems:0,exp:0};
   for(var f=fromF;f<=toF;f++){var r=reward(f);tot.mats+=r.mats;tot.coins+=r.coins;tot.gems+=r.gems;tot.exp+=r.exp;}
   if(s){s.mats=(s.mats||0)+tot.mats;s.coins=(s.coins||0)+tot.coins;s.gems=(s.gems||0)+tot.gems;
     s.exp=(s.exp||0)+tot.exp;s.playerLv=s.playerLv||1;
     while(s.exp>=s.playerLv*100){s.exp-=s.playerLv*100;s.playerLv++;}}
-  state.sessionReward.mats+=tot.mats;state.sessionReward.coins+=tot.coins;
-  state.sessionReward.gems+=tot.gems;state.sessionReward.exp+=tot.exp;
+  var rr=runReward();
+  if(!rr.start)rr.start=fromF;
+  rr.clearedTo=Math.max(rr.clearedTo||0,toF);
+  rr.mats+=tot.mats;rr.coins+=tot.coins;rr.gems+=tot.gems;rr.exp+=tot.exp;
+  state.sessionReward={mats:rr.mats,coins:rr.coins,gems:rr.gems,exp:rr.exp};
   return tot;
+}
+function runRewardText(){
+  var rr=runReward();
+  var total=rr.mats+rr.coins+rr.gems;
+  if(total>0&&rr.clearedTo>0)
+    return "今回（"+fmt(rr.start||1)+"階〜"+fmt(rr.clearedTo)+"階クリア）の報酬合計：🔩"+fmt(rr.mats)
+      +" 🪙"+fmt(rr.coins)+" 💎"+fmt(rr.gems);
+  return "今回の報酬合計：🔩0 🪙0 💎0（未クリアの階は報酬なし）";
 }
 /* 圧勝スキップ幅：速さとオーバーキルで決める */
 function skipFor(elapsed,overkill,allyHpFrac,allyAlive){
@@ -20858,8 +20883,18 @@ function openMugen(){
 }
 function startRun(f){
   state.active=true;
-  state.sessionReward={mats:0,coins:0,gems:0,exp:0};
-  startFloor(Math.max(1,Math.min(MAXF,f)));
+  f=Math.max(1,Math.min(MAXF,f));
+  var m=mg(),rr=runReward();
+  /* 前回クリア階の次から再開する場合は同じ挑戦として報酬合計を引き継ぐ。
+     1階から／最高到達階からなど登り直しの場合はリセットする */
+  var continuing=(rr.clearedTo>0&&f===rr.clearedTo+1);
+  if(!continuing){
+    m.runReward={mats:0,coins:0,gems:0,exp:0,start:f,clearedTo:0};
+    rr=m.runReward;
+  }
+  state.sessionReward={mats:rr.mats,coins:rr.coins,gems:rr.gems,exp:rr.exp};
+  persist();
+  startFloor(f);
 }
 function startFloor(f){
   if(!state.active)return;
@@ -20963,7 +20998,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
       if(sub)sub.innerHTML=fmt(f)+"階突破！"
         +(skip>1?" 圧勝のため <b>"+fmt(clearedTo)+"階までスキップ</b>！":"")
         +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
-        +(clearedTo>=MAXF?"<br><b>🏆 無限城1000階、制覇！</b>":"");
+        +(clearedTo>=MAXF?"<br><b>🏆 無限城1000階、制覇！</b><br>"+runRewardText():"");
       if(btn){btn.textContent=clearedTo>=MAXF?"無限城へ戻る":"次の階へ ▶";
         btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
           if(clearedTo>=MAXF){state.active=false;removeStopButton();openMugen();}
@@ -20987,8 +21022,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
       m.floor=f;persist();
       state.active=false;removeStopButton();
       if(sub)sub.innerHTML=fmt(f)+"階で敗北。最高到達 <b>"+fmt(m.best||0)+"階</b>"
-        +"<br>今回の報酬合計：🔩"+fmt(state.sessionReward.mats)
-        +" 🪙"+fmt(state.sessionReward.coins)+" 💎"+fmt(state.sessionReward.gems);
+        +"<br>"+runRewardText();
       if(btn){btn.textContent="無限城へ戻る";
         btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");openMugen();};}
       if(retry){retry.style.display="";retry.textContent="もう一度挑戦 ↻";
@@ -21040,7 +21074,7 @@ if(typeof abFmt==="function"&&!abFmt.__mugenWrapped){
   wrappedFmt.__mugenWrapped=true;abFmt=wrappedFmt;window.abFmt=wrappedFmt;
 }
 ensureScreen();addTiles();
-window.__MUGEN={open:openMugen,start:startRun,band:band,reward:reward,skipFor:skipFor,
+window.__MUGEN={open:openMugen,start:startRun,band:band,reward:reward,skipFor:skipFor,runReward:runReward,runRewardText:runRewardText,
   previewEnemies:previewEnemies,enemyStats:enemyStats,openEnemyDetail:openEnemyDetail,
   state:state,mg:mg,MAXF:MAXF};
 }catch(e){if(window.console)console.warn("mugen-castle",e);}
@@ -21106,6 +21140,7 @@ if(typeof initAutoBattle==="function"&&!initAutoBattle.__bgWrapped){
 window.__BATTLE_BG={apply:apply,keyFor:keyFor};
 }catch(e){if(window.console)console.warn("battle-bg",e);}})();
 </script>
+
 
 
 
@@ -21310,171 +21345,6 @@ if(nb&&!nb.__srWrapped){
 window.__seasonRemake={data:DATA,byId:byId,buildEp:buildEp,start:startRemake,
   openSeason:function(n){currentSeason=n;renderStorySelect();}};
 }catch(e){if(window.console)console.warn("season-remake",e);}})();
-</script>
-
-<!-- resuba-stats-beacon: 統計計測（ダッシュボード用） -->
-<script>
-/* resuba-stats-beacon 2026-12-14
-   戦闘終了時にサマリーを GAS ResubaStats へ送る。個人を特定する情報は送らない
-   （匿名IDのみ）。送信失敗は握りつぶし、ゲーム動作に影響しない。 */
-(function(){try{
-var URL_="https://script.google.com/macros/s/AKfycbz4dCDM5yLAYSSGuX0jO3QjGcPPBMYN1N1PdhulF8LbnV9tCrfLfLMdY2UsNBrJVzSP8w/exec";
-var pid="";
-try{pid=localStorage.getItem("resubaStatsPid")||"";
-  if(!pid){pid="p"+Math.random().toString(36).slice(2)+Date.now().toString(36);
-    localStorage.setItem("resubaStatsPid",pid);}}catch(e){}
-function send(obj){
-  try{
-    obj.pid=pid;
-    var body=JSON.stringify(obj);
-    if(navigator.sendBeacon){
-      navigator.sendBeacon(URL_,new Blob([body],{type:"text/plain"}));
-    }else if(window.fetch){
-      fetch(URL_,{method:"POST",body:body,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});
-    }
-  }catch(e){}
-}
-send({type:"session"});
-/* 無限城の最高到達をセーブから同期（過去分も反映） */
-try{
-  var sv=window.SG&&SG.save;
-  if(sv&&sv.mugen&&sv.mugen.best>0)send({type:"mugen_best",best:sv.mugen.best});
-}catch(e){}
-
-var cur=null; /* 現在の戦闘の集計 */
-function rarityOf(name){
-  try{
-    var c=(window.SG&&SG.CODEX||[]).find(function(x){return x.name===name;});
-    return c?c.rarity:"";
-  }catch(e){return "";}
-}
-function unitRec(u){
-  if(!cur)return null;
-  var k=u.side+":"+u.name;
-  if(!cur.units[k])cur.units[k]={name:u.name,side:u.side,ult:0,skill:0,heal:0,max_hit:0};
-  return cur.units[k];
-}
-/* 最高ダメージ・回復量の記録（軽量ラッパー） */
-if(typeof abDamage==="function"&&!abDamage.__statsWrapped){
-  var origDmg=abDamage;
-  var wrappedDmg=function(src,dst,mult,opts){
-    var d=origDmg(src,dst,mult,opts);
-    try{
-      if(cur&&d>0&&src&&src.side==="ally"){
-        if(d>cur.max_hit)cur.max_hit=d;
-        var r=unitRec(src);if(r&&d>r.max_hit)r.max_hit=d;
-      }
-    }catch(e){}
-    return d;
-  };
-  wrappedDmg.__statsWrapped=true;
-  abDamage=wrappedDmg;window.abDamage=wrappedDmg;
-}
-if(typeof abHeal==="function"&&!abHeal.__statsWrapped){
-  var origHeal=abHeal;
-  var wrappedHeal=function(src,dst,mult,cap){
-    var before=dst?dst.hp:0;
-    var r=origHeal(src,dst,mult,cap);
-    try{
-      if(cur&&src&&src.side==="ally"&&dst){
-        var amt=Math.max(0,(dst.hp||0)-before);
-        var rec=unitRec(src);if(rec)rec.heal+=amt;
-      }
-    }catch(e){}
-    return r;
-  };
-  wrappedHeal.__statsWrapped=true;
-  abHeal=wrappedHeal;window.abHeal=wrappedHeal;
-}
-if(typeof abUlt==="function"&&!abUlt.__statsWrapped){
-  var origUlt=abUlt;
-  var wrappedUlt=function(u,f){
-    try{if(cur&&u&&u.side==="ally"){var r=unitRec(u);if(r)r.ult++;}}catch(e){}
-    return origUlt(u,f);
-  };
-  wrappedUlt.__statsWrapped=true;
-  abUlt=wrappedUlt;window.abUlt=wrappedUlt;
-}
-if(typeof abSkill==="function"&&!abSkill.__statsWrapped){
-  var origSkill=abSkill;
-  var wrappedSkill=function(u,f){
-    try{if(cur&&u&&u.side==="ally"){var r=unitRec(u);if(r)r.skill++;}}catch(e){}
-    return origSkill(u,f);
-  };
-  wrappedSkill.__statsWrapped=true;
-  abSkill=wrappedSkill;window.abSkill=wrappedSkill;
-}
-/* 戦闘開始で集計リセット */
-if(typeof initAutoBattle==="function"&&!initAutoBattle.__statsWrapped){
-  var origInit=initAutoBattle;
-  var wrappedInit=function(ep,demo){
-    cur={mode:(ep&&ep.id)||"unknown",max_hit:0,units:{}};
-    return origInit(ep,demo);
-  };
-  wrappedInit.__statsWrapped=true;
-  initAutoBattle=wrappedInit;window.initAutoBattle=wrappedInit;
-}
-/* 戦闘終了でサマリー送信（無限城ラッパーの外側で先に捕捉） */
-if(typeof abFinish==="function"&&!abFinish.__statsWrapped){
-  var origFinish=abFinish;
-  var wrappedFinish=function(result){
-    try{
-      if(cur&&typeof AB!=="undefined"&&AB.units){
-        var allies=AB.units.filter(function(u){return u.side==="ally";}).map(function(u){
-          var r=(cur.units["ally:"+u.name])||{};
-          return {name:u.name,rarity:rarityOf(u.name),dealt:Math.round(u.dealt||0),
-            ult:r.ult||0,skill:r.skill||0,heal:Math.round(r.heal||0),
-            max_hit:Math.round(r.max_hit||0),alive:!!u.alive};
-        });
-        var floor=0;
-        if(cur.mode==="MUGEN"){
-          var m=String((AB.cfg&&AB.cfg.stage)||"").match(/([0-9,]+)階/);
-          if(m)floor=parseInt(m[1].replace(/,/g,""),10)||0;
-        }
-        send({type:"battle",battle:{
-          mode:cur.mode,result:result,elapsed:Math.round(AB.elapsed||0),
-          dmg:Math.round(AB.dmgDealt||0),max_hit:Math.round(cur.max_hit||0),
-          floor:floor,allies:allies
-        }});
-      }
-    }catch(e){}
-    cur=null;
-    return origFinish(result);
-  };
-  wrappedFinish.__statsWrapped=true;
-  abFinish=wrappedFinish;window.abFinish=wrappedFinish;
-}
-/* ガチャ回数・レアリティ内訳の記録 */
-try{
-  var pullRarities={};
-  if(window.SG&&typeof SG.applyPull==="function"&&!SG.applyPull.__statsWrapped){
-    var origPull=SG.applyPull;
-    var wrappedPull=function(){
-      var r=origPull.apply(this,arguments);
-      try{if(r&&r.rarity)pullRarities[r.rarity]=(pullRarities[r.rarity]||0)+1;}catch(e){}
-      return r;
-    };
-    wrappedPull.__statsWrapped=true;
-    SG.applyPull=wrappedPull;
-  }
-  if(window.SG&&typeof SG.doGacha==="function"&&!SG.doGacha.__statsWrapped){
-    var origGacha=SG.doGacha;
-    var wrappedGacha=function(){
-      pullRarities={};
-      var before=(SG.save&&SG.save.gachaCount)||0;
-      var r=origGacha.apply(this,arguments);
-      try{
-        var after=(SG.save&&SG.save.gachaCount)||0;
-        if(after>before)send({type:"gacha",pulls:after-before,by_rarity:pullRarities});
-      }catch(e){}
-      return r;
-    };
-    wrappedGacha.__statsWrapped=true;
-    SG.doGacha=wrappedGacha;
-  }
-}catch(e){}
-window.__resubaStats={send:send};
-}catch(e){if(window.console)console.warn("resuba-stats-beacon",e);}})();
 </script>
 
 </body>
