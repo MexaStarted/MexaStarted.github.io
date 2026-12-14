@@ -5563,6 +5563,7 @@ function abSS3Ult(u){
   });
   abLog("味方全員は30秒間、ダメージを受けなくなった！");
   abUchiShake(true);
+  const afterMovie=()=>{
   /* 2) 味方全員の必殺ゲージ+100%（本人は再発動不可のため0） */
   setTimeout(()=>{
     if(AB.over)return;
@@ -5591,6 +5592,14 @@ function abSS3Ult(u){
     try{sfx.ult();}catch(e){}
     abUpdateBars();abCheckEnd();
   },1040);
+  };
+  /* 必殺ムービー（v2雷増量版）：再生中は戦闘停止、終了後にゲージ上昇→ボスHP消滅 */
+  if(!window.__ultMovieOff&&typeof window.__lrUltPlay==="function"){
+    AB.cutinUntil=performance.now()+120000;
+    window.__lrUltPlay("uchichin-ss3","僕がみんなを守るから…！").then(()=>{
+      AB.cutinUntil=0;afterMovie();
+    }).catch(()=>{AB.cutinUntil=0;afterMovie();});
+  }else afterMovie();
   abUpdateBars();
 }
 /* 強化状態・パッシブ解除（10秒） */
@@ -9137,7 +9146,7 @@ function tabCodex(body){const total=(SG.CODEX||[]).length,owned=SG.ownedChars().
   $$("#upg-cdx-list [data-cdx]").forEach(b=>b.onclick=()=>{const c=charOf(b.dataset.cdx);if(!c)return;
    if(!U.codexSeen.includes(c.id)){U.codexSeen.push(c.id);persist();}
    modal((c.id==="uchichin-ss3"&&window.__UCHICHIN_SS3 /* uchichin-ss3-implement-20261214 */
-    ?'<div style="text-align:center"><div class="uchi-upg-card"><img src="'+window.__UCHICHIN_SS3.cardArt+'" onload="window.__UCHICHIN_SS3&&window.__UCHICHIN_SS3.loadGif(this)" alt="覚醒した才能！ウチチン（雷の波動）"><img class="xr-frame-overlay" alt="" onload="window.__UCHICHIN_SS3&&window.__UCHICHIN_SS3.loadFrame(this)" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span class="uchi-upg-bar xr-bar">🐄 覚醒ウチチン　9,999,999　XR</span></div>'
+    ?'<div style="text-align:center"><div class="uchi-upg-card"><img src="'+window.__UCHICHIN_SS3.cardArt+'" onload="window.__UCHICHIN_SS3&&(window.__UCHICHIN_SS3.loadGif(this),window.__UCHICHIN_SS3.loadFrame())" alt="覚醒した才能！ウチチン（雷の波動）"><video class="xr-frame-video" muted loop playsinline preload="none" oncanplay="this.play&&this.play().catch(function(){})" data-xr-video="1"></video><span class="uchi-upg-bar xr-bar">🐄 覚醒ウチチン　9,999,999　XR</span></div>'
     :(c.id==="kaeruchan"&&window.__KAERUCHAN /* kaeruchan-implement-20261214 */
     ?'<div style="text-align:center"><div class="uchi-upg-card"><img src="'+window.__KAERUCHAN.cardArt+'" alt="かえるちゃん"><span class="uchi-upg-bar">🐸 かえるちゃん　9,800,000　LR</span></div>'
     :(c.id==="uchichin"&&window.__UCHICHIN /* uchichin-fix-ult-20261214 */
@@ -19344,9 +19353,10 @@ function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.i
 /* ---- LR ult real movie ---- */
 var MOVIES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt'};
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt'};
 function mapMovie(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts.face||'');
  if(opts.movie&&MOVIES[opts.movie])return opts.movie;
+ if(/みんなを守る/.test(t))return 'uchichin-ss3';
  if(/輪廻眼|かえるちゃん/.test(t))return 'kaeruchan'; /* kaeruchan-implement-20261214 */
  if(/元気玉/.test(t))return 'uchichin-genki';
  if(/スーパーサイヤ人|ウチチン/.test(t))return 'uchichin';
@@ -19626,6 +19636,7 @@ function voicePath(c,k){return 'voice/'+c+'-'+k+'.txt'}
 function mapVoice(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts.face||'');
  if(opts.movie&&CHARS.indexOf(opts.movie)>=0)return opts.movie;
  if(/オメガかめはめ波|超 大玉螺旋丸|みんなを守る|覚醒した才能/.test(t))return 'uchichin-ss3'; /* uchichin-ss3-implement-20261214 */
+ if(/みんなを守る/.test(t))return 'uchichin-ss3';
  if(/輪廻眼|かえるちゃん/.test(t))return 'kaeruchan'; /* kaeruchan-implement-20261214 */
  if(/元気玉/.test(t))return 'uchichin-genki';
  if(/スーパーサイヤ人|ウチチン/.test(t))return 'uchichin';
@@ -20495,13 +20506,14 @@ details.dbg-fold{display:none!important}
 if(window.__lrUltFix)return;window.__lrUltFix=true;
 var FILES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt'};
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt'};
 var BY_ID={'the-dev':'the-dev','x-the-dev':'the-dev',pien:'pienters','x-pien':'pienters',pienters:'pienters','x-pienters':'pienters',
  kaeru:'kaeru','frog-true':'kaeru','x-frog-true':'kaeru',neko:'neko','cat-eden':'neko','x-cat-eden':'neko',
  michael:'michael','x-michael':'michael',tamura:'tamura','x-tamura':'tamura',salmon:'salmon','x-salmon':'salmon',
  'dev-shin':'shin-dev','shin-dev':'shin-dev','x-dev-shin':'shin-dev',archive:'archive','x-archive':'archive',
- hakase:'hakase','x-hakase':'hakase',god:'god','x-god':'god',uchichin:'uchichin','x-uchichin':'uchichin',kaeruchan:'kaeruchan','x-kaeruchan':'kaeruchan'};
+ hakase:'hakase','x-hakase':'hakase',god:'god','x-god':'god',uchichin:'uchichin','x-uchichin':'uchichin',kaeruchan:'kaeruchan','x-kaeruchan':'kaeruchan','uchichin-ss3':'uchichin-ss3','x-uchichin-ss3':'uchichin-ss3'};
 function movieForUnit(u){if(!u)return null;
+ if(u.id==="uchichin-ss3"||u.id==="x-uchichin-ss3"||u.sgCharId==="uchichin-ss3")return 'uchichin-ss3';
  if(u.id==="uchichin"||u.id==="x-uchichin"||u.sgCharId==="uchichin")return u.uchiTransformed?'uchichin-genki':'uchichin'; /* uchichin-fix-ult-20261214 */
  if(BY_ID[u.id])return BY_ID[u.id];
  var n=String(u.name||''),ult=String(u.ult||'');
@@ -20522,6 +20534,7 @@ function movieForOpts(opts){opts=opts||{};
  if(opts.movie&&FILES[opts.movie])return opts.movie;
  if(opts.unit)return movieForUnit(opts.unit);
  var t=String(opts.title||''),f=String(opts.face||'');
+ if(/みんなを守る/.test(t))return 'uchichin-ss3';
  if(/輪廻眼|かえるちゃん/.test(t))return 'kaeruchan'; /* kaeruchan-implement-20261214 */
  if(/元気玉/.test(t))return 'uchichin-genki';
  if(/スーパーサイヤ人|ウチチン/.test(t))return 'uchichin';
@@ -23618,7 +23631,7 @@ scan();
 <script id="ext-img-loader">
 (function(){try{
 if(window.__extImgLoader)return;window.__extImgLoader=true;
-var FILES=["img/god-card.txt", "img/god-sprite.txt", "img/kaeruchan-card.txt", "img/kaeruchan-chidori-1.txt", "img/kaeruchan-chidori-2.txt", "img/kaeruchan-chidori-3.txt", "img/kaeruchan-sprite.txt", "img/kaeruchan-susanoo-summon.txt", "img/kaeruchan-susanoo.txt", "img/neko-card.txt", "img/neko-sprite.txt", "img/uchichin-card.txt", "img/uchichin-sprite.txt", "img/uchichin-super.txt", "img/uchichin-ss3-card.txt", "img/uchichin-ss3-sprite.txt"];
+var FILES=["img/god-card.txt", "img/god-sprite.txt", "img/kaeruchan-card.txt", "img/kaeruchan-chidori-1.txt", "img/kaeruchan-chidori-2.txt", "img/kaeruchan-chidori-3.txt", "img/kaeruchan-sprite.txt", "img/kaeruchan-susanoo-summon.txt", "img/kaeruchan-susanoo.txt", "img/neko-card.txt", "img/neko-sprite.txt", "img/uchichin-card.txt", "img/uchichin-sprite.txt", "img/uchichin-super.txt", "img/uchichin-ss3-card.txt", "img/uchichin-ss3-sprite.txt", "img/xr-frame-ai.txt"];
 var cache={};
 function load(p){if(!cache[p]){try{cache[p]=fetch(p).then(function(r){return r.text();}).then(function(t){return "data:image/webp;base64,"+t.trim();}).catch(function(){return p;});}catch(e){cache[p]=Promise.resolve(p);}}return cache[p];}
 /* heat-loop-20261214-26: 先読みをアイドル時へ遅延(省データ時は無効) */(function(){try{if(navigator.connection&&navigator.connection.saveData)return;var go=function(){FILES.forEach(load);};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,3000);}catch(e){}})();
@@ -23739,9 +23752,9 @@ body:has(#fd-modal.on) #sg-formation-body .fa-slot *::after{will-change:auto!imp
 .neko-lr.ss3-lr .neko-bolt .b-fork{stroke:#ffd94d}
 .neko-lr.ss3-lr .neko-bolt .b-peri{stroke:#7a5cff}
 /* 虹エネルギーが雷のように枠を回る（図鑑カードのみ・画面外はneko-pausedで停止） */
-.cdx-card.ss3-lr .neko-bolt polyline{stroke-dasharray:26 18;animation:xrBoltRun 1.1s linear infinite}
+.cdx-card.ss3-lr .neko-bolt polyline{stroke-dasharray:34 22;stroke-width:5.2;filter:drop-shadow(0 0 8px rgba(255,77,255,1)) drop-shadow(0 0 16px rgba(77,201,255,.9)) drop-shadow(0 0 26px rgba(255,217,77,.7));animation:xrBoltRun .8s linear infinite}
 .cdx-card.ss3-lr.neko-paused .neko-bolt polyline{animation-play-state:paused}
-@keyframes xrBoltRun{to{stroke-dashoffset:-88}}
+@keyframes xrBoltRun{to{stroke-dashoffset:-112}}
 /* 編成一覧など大量表示は静止化（発熱対策） */
 .sg-mini.ss3-lr *,.sg-slot.ss3-lr *{animation:none!important}
 .xr-tag{font-weight:900;letter-spacing:.14em;color:#fff;text-align:center;
@@ -23751,7 +23764,30 @@ body:has(#fd-modal.on) #sg-formation-body .fa-slot *::after{will-change:auto!imp
 .xr-bar{background:linear-gradient(90deg,#ff3b30,#ff9500,#ffd94d,#3ddc84,#4dc9ff,#7a5cff,#ff4dff)!important;color:#fff!important}
 .uchi-upg-card{position:relative}
 .xr-frame-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;mix-blend-mode:screen;z-index:5}
+.xr-ai-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;mix-blend-mode:screen;pointer-events:none;z-index:3}
+.xr-frame-video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;mix-blend-mode:screen;pointer-events:none;z-index:5}
+
 @media (prefers-reduced-motion: reduce){.cdx-card.ss3-lr .neko-bolt polyline{animation:none!important}}
+.ss3-lr .xr-cosmos{position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;
+ background:
+  radial-gradient(ellipse 70% 42% at 22% 18%,rgba(122,92,255,.5),transparent 70%),
+  radial-gradient(ellipse 60% 38% at 82% 30%,rgba(77,201,255,.42),transparent 70%),
+  radial-gradient(ellipse 66% 40% at 55% 88%,rgba(255,77,255,.4),transparent 72%),
+  radial-gradient(circle 14px at 84% 14%,rgba(255,217,150,.95),rgba(255,150,80,.45) 55%,transparent 72%)}
+.ss3-lr .xr-stars{position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;
+ background-image:
+  radial-gradient(circle 2px at 12% 22%,#fff 98%,transparent),radial-gradient(circle 1.6px at 30% 8%,#cfe9ff 98%,transparent),
+  radial-gradient(circle 2.2px at 48% 16%,#fff 98%,transparent),radial-gradient(circle 1.5px at 66% 6%,#ffe9ff 98%,transparent),
+  radial-gradient(circle 2px at 88% 42%,#fff 98%,transparent),radial-gradient(circle 1.6px at 8% 58%,#d8f4ff 98%,transparent),
+  radial-gradient(circle 2.2px at 24% 82%,#fff 98%,transparent),radial-gradient(circle 1.5px at 52% 92%,#ffe9c9 98%,transparent),
+  radial-gradient(circle 2px at 76% 78%,#fff 98%,transparent),radial-gradient(circle 1.6px at 94% 88%,#cfe9ff 98%,transparent);
+ background-size:100% 100%}
+.cdx-card.ss3-lr .xr-stars{animation:xrTwinkle 1.6s ease-in-out infinite alternate}
+.cdx-card.ss3-lr.neko-paused .xr-stars{animation-play-state:paused}
+@keyframes xrTwinkle{from{opacity:.45}to{opacity:1}}
+.sg-mini.ss3-lr .xr-stars,.sg-slot.ss3-lr .xr-stars{animation:none!important;opacity:.7}
+@media (prefers-reduced-motion: reduce){.cdx-card.ss3-lr .xr-stars{animation:none!important}}
+
 </style>
 <script id="uchichin-ss3-card-js">
 (function(){try{
@@ -23786,6 +23822,8 @@ function decorate(el,emberCount){
  if(ss3IO)ss3IO.observe(el);
  el.insertAdjacentHTML("afterbegin",
    '<img class="neko-art ss3-art" src="'+CARD_ART+'" alt="">'
+  +'<img class="xr-ai-frame" src="img/xr-frame-ai.txt" alt="">'
+  +'<span class="xr-cosmos"></span><span class="xr-stars"></span>'
   +'<span class="neko-holo"></span>'+embers(emberCount)
   +'<span class="neko-sweep"><i></i></span>'+BOLT
   +'<span class="neko-band"></span><span class="neko-innerline"></span>');
@@ -23794,6 +23832,8 @@ function decorateCodex(){
  var el=document.querySelector('.cdx-card[data-id="uchichin-ss3"]');
  if(!el)return;
  decorate(el,60);
+ var art=el.querySelector(".ss3-art");
+ if(art&&window.__UCHICHIN_SS3)window.__UCHICHIN_SS3.loadGif(art); /* XR枠の下に雷GIFウチチン（図鑑の主役1枚） */
  var foot=el.querySelector(".foot");
  if(foot&&!foot.dataset.ss3Bar){
   foot.dataset.ss3Bar="1";
@@ -23801,10 +23841,12 @@ function decorateCodex(){
  }
 }
 function decorateFormation(){
- document.querySelectorAll('.sg-mini[data-card="uchichin-ss3"]').forEach(function(el){decorate(el,30);});
+ document.querySelectorAll('.sg-mini[data-card="uchichin-ss3"]').forEach(function(el){decorate(el,30);
+  if(!el.querySelector(".xr-tag"))el.insertAdjacentHTML("beforeend",'<div class="xr-tag">XR　9,999,999</div>');});
  document.querySelectorAll(".sg-slot").forEach(function(el){
   var nm=el.querySelector(".nm");
-  if(nm&&nm.textContent.trim().indexOf("覚醒した才能")===0)decorate(el,30);
+  if(nm&&nm.textContent.trim().indexOf("覚醒した才能")===0){decorate(el,30);
+   if(!el.querySelector(".xr-tag"))el.insertAdjacentHTML("beforeend",'<div class="xr-tag">XR　9,999,999</div>');}
  });
 }
 function battleSprite(){
@@ -23835,26 +23877,35 @@ if(typeof window.renderCodex==="function"&&!window.renderCodex.__ss3Wrapped){
  wrappedRC.__ss3Wrapped=true;window.renderCodex=wrappedRC;
 }
 window.__UCHICHIN_SS3={cardArt:CARD_ART,spriteArt:SPRITE_ART,scan:scan,
- loadGif:function(img){ /* 雷GIFは詳細画面の主役1枚のみ・開いた時だけ読み込む（発熱対策） */
+ loadGif:function(img){ /* 雷GIFウチチン：図鑑・詳細の主役1枚のみ、枠の下レイヤー */
   if(!img||img.dataset.ss3Gif||typeof fetch!=="function")return;
   img.dataset.ss3Gif="1";
-  fetch("img/uchichin-ss3-lightning.txt",{cache:"force-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
-  .then(function(txt){
-   var bin=atob(txt.replace(/\s/g,"")),arr=new Uint8Array(bin.length);
-   for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
-   var url=URL.createObjectURL(new Blob([arr],{type:"image/gif"}));
-   if(document.body.contains(img))img.src=url; else URL.revokeObjectURL(url);
+  if(window.__UCHICHIN_SS3.gifUrl){img.src=window.__UCHICHIN_SS3.gifUrl;return;}
+  if(!window.__UCHICHIN_SS3.gifPromise){
+   window.__UCHICHIN_SS3.gifPromise=fetch("img/uchichin-ss3-lightning.txt",{cache:"force-cache"})
+   .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+   .then(function(txt){
+    var bin=atob(txt.replace(/\s/g,"")),arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    window.__UCHICHIN_SS3.gifUrl=URL.createObjectURL(new Blob([arr],{type:"image/gif"}));
+    return window.__UCHICHIN_SS3.gifUrl;
+   });
+  }
+  window.__UCHICHIN_SS3.gifPromise.then(function(url){
+   if(document.body.contains(img))img.src=url;
   }).catch(function(){});
  },
- loadFrame:function(img){ /* XR枠GIF案10は詳細画面の主役1枚のみ */
-  if(!img||img.dataset.xrFrame||typeof fetch!=="function")return;
-  img.dataset.xrFrame="1";
-  fetch("img/xr-frame-10.txt",{cache:"force-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+ loadFrame:function(){ /* AI XR枠動画は詳細画面の主役1枚のみ */
+  var v=document.querySelector("video[data-xr-video]");
+  if(!v||v.dataset.xrLoaded||typeof fetch!=="function")return;
+  v.dataset.xrLoaded="1";
+  fetch("img/xr-frame-video.txt",{cache:"force-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
   .then(function(txt){
    var bin=atob(txt.replace(/\s/g,"")),arr=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
-   var url=URL.createObjectURL(new Blob([arr],{type:"image/gif"}));
-   if(document.body.contains(img))img.src=url; else URL.revokeObjectURL(url);
+   var url=URL.createObjectURL(new Blob([arr],{type:"video/mp4"}));
+   if(document.body.contains(v)){v.src=url;v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
+   else URL.revokeObjectURL(url);
   }).catch(function(){});
  }};
 scan();
