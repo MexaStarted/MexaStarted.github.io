@@ -22251,5 +22251,19 @@ body:has(#fd-modal.on) #scr-formation *,body:has(#fd-modal.on) #scr-formation *:
 #sg-formation-body .fa-mini .neko-bolt .b-fork{animation:none!important;opacity:.8}
 </style>
 
+
+<!-- heat-loop-20261214-11: 画面外停止中カード装飾を合成から外す+編成中5枚sweep位相ずらし -->
+<style id="heat-loop11-style">
+#sg-formation-body .fa-mini.neko-paused .neko-embers,
+#sg-formation-body .fa-mini.neko-paused .neko-sweep,
+#sg-formation-body .fa-mini.neko-paused .neko-holo,
+#sg-formation-body .fa-mini.neko-paused .neko-bolt,
+#sg-formation-body .fa-mini.tier-paused .tier-embers{visibility:hidden!important}
+#sg-formation-body .fa-party .fa-slot:nth-child(2) .neko-sweep i{animation-delay:-.66s}
+#sg-formation-body .fa-party .fa-slot:nth-child(3) .neko-sweep i{animation-delay:-1.32s}
+#sg-formation-body .fa-party .fa-slot:nth-child(4) .neko-sweep i{animation-delay:-1.98s}
+#sg-formation-body .fa-party .fa-slot:nth-child(5) .neko-sweep i{animation-delay:-2.64s}
+</style>
+
 </body>
 </html>
