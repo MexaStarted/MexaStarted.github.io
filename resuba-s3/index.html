@@ -25283,5 +25283,22 @@ scan();
 <!-- heat-loop-20261215-57: body監視MutationObserverのコールバックを編成表示中は次フレームへ集約+かえるちゃんカード画像decoding=async -->
 <!-- yggdrasil-hp100-fixed-20261215: 世界樹HP100固定・全ダメージ1・封印返還1%/被弾・回復仕様削除 -->
 <!-- kaeruchan-ult-tree-exists-20261215: 必殺条件を世界樹存在のみに変更（30秒・HP100%条件廃止） -->
+
+<!-- heat-loop-20261215-58: 新規XR3体(jogen-lr)の巨大グロー影を編成画面で縮小し紫グロー維持(一覧6/10px・編成中14/24px) -->
+<style id="heat-loop58-style">
+#sg-formation-body .fa-mini.jogen-lr,#sg-formation-body .sg-mini.jogen-lr{box-shadow:0 0 6px rgba(255,77,255,.85),0 0 10px rgba(122,92,255,.6),inset 0 0 8px rgba(255,77,255,.4)!important}
+#sg-formation-body .fa-slot.jogen-lr,#sg-formation-body .sg-slot.jogen-lr{box-shadow:0 0 14px rgba(255,77,255,.85),0 0 24px rgba(122,92,255,.6),inset 0 0 14px rgba(255,77,255,.4)!important}
+#sg-formation-body .fa-mini.jogen-lr .neko-innerline{box-shadow:inset 0 0 0 1px rgba(255,77,255,.8),0 0 6px rgba(122,92,255,.8)!important}
+#sg-formation-body .fa-slot.jogen-lr .neko-innerline,#sg-formation-body .sg-slot.jogen-lr .neko-innerline{box-shadow:inset 0 0 0 1px rgba(255,77,255,.8),0 0 10px rgba(122,92,255,.8)!important}
+#sg-formation-body.heat-scrolling .jogen-lr,
+#sg-formation-body.heat-idle .jogen-lr,
+body:has(.sg-modal.on) #sg-formation-body .jogen-lr,
+body:has(#fd-modal.on) #sg-formation-body .jogen-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}
+#sg-formation-body.heat-low .fa-mini.jogen-lr,#sg-formation-body.heat-low .sg-mini.jogen-lr,
+#sg-formation-body.heat-lowbatt .fa-mini.jogen-lr,#sg-formation-body.heat-lowbatt .sg-mini.jogen-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}
+@media (prefers-reduced-data: reduce){
+#sg-formation-body .fa-mini.jogen-lr,#sg-formation-body .sg-mini.jogen-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}
+}
+</style>
 </body>
 </html>
