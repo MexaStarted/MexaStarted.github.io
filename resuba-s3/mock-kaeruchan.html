@@ -54,13 +54,21 @@ body{background:#07070d;color:#fff;font-family:system-ui,-apple-system,"Hiragino
 .ab-ctrl small{display:block;font-size:8px;color:#aeb8d8;letter-spacing:.06em}
 #bc-ult-toggle{flex:0 0 auto;min-height:48px;padding:8px 12px;border-radius:999px;border:2px solid #ffd76a;background:rgba(120,80,0,.55);color:#ffe9a8;font:900 13px/1.2 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 #bc-ult-toggle small{display:block;font-size:10px;font-weight:800;opacity:.85}
-.skill-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:9px}
+.skill-row{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;gap:8px;margin-top:9px}
 .ab-btn{min-height:50px;border-radius:15px;border:1px solid #343a5e;background:linear-gradient(180deg,#1c1f3d,#12142a);color:#fff;font-size:14px;font-weight:900;cursor:pointer}
 .ab-btn small{display:block;font-size:9.5px;color:#aeb8d8;margin-top:2px;font-weight:800}
 .ab-btn:active{transform:scale(.97)}
 .ab-btn.challenge{background:linear-gradient(180deg,#ffe97a,#e8b90f);color:#1a1402;border-color:#ffe97a;box-shadow:0 8px 28px rgba(255,217,77,.38)}
 .ab-btn.challenge small{color:#5c4300}
 .ab-btn:disabled{opacity:.45}
+#evade-badge{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:27;display:none;background:rgba(30,10,60,.9);border:1px solid #c9a0ff;border-radius:99px;padding:5px 14px;font-size:12px;font-weight:900;color:#e6d4ff;white-space:nowrap}
+#evade-badge.on{display:block}
+.clone-unit{position:absolute;z-index:9;width:56px;margin-left:-28px;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.clone-unit.on{opacity:.92}
+.clone-unit img{width:48px;height:54px;object-fit:cover;object-position:center 14%;border-radius:12px;border:2px solid rgba(201,160,255,.9);filter:brightness(1.2) drop-shadow(0 0 12px rgba(170,110,255,.8))}
+.clone-unit .ab-name{font-size:10px}
+#cutin-eye{position:absolute;right:12%;top:20%;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(220,190,255,.95) 0%,rgba(150,90,255,.55) 38%,transparent 68%);opacity:0;pointer-events:none}
+#ab-cutin.ult #cutin-eye{opacity:1}
 #log{margin-top:7px;min-height:19px;font-size:12px;font-weight:800;color:#c9d2e4;text-align:center}
 @media (max-width:420px){.ab-unit{width:68px;margin-left:-34px;margin-top:-52px}.ab-unit .ab-face{font-size:40px}.ab-unit .ab-hpwrap{width:56px}.ab-face img.lr-battle{width:74px;height:84px}.ab-ctrl{width:47px;height:50px}}
 </style></head><body>
@@ -75,8 +83,9 @@ body{background:#07070d;color:#fff;font-family:system-ui,-apple-system,"Hiragino
   <div id="barrier"></div>
   <div id="units"></div>
   <div id="dmg" class="ab-dmgnum crit"></div>
+  <div id="evade-badge">👁 輪廻眼 ― 全回避 <span id="evade-sec">10</span>秒</div>
   <div id="susbar"><span class="lab">須佐之男 HP</span><div class="wrap"><div class="fill"></div></div></div>
-  <div id="ab-cutin"><img id="cutin-img" alt=""><div class="ab-cutin-text"><div class="ab-cutin-skill" id="cutin-skill"></div><div class="ab-cutin-by">― かえるちゃん(ウチチンウォーズより) ―</div></div></div>
+  <div id="ab-cutin"><div id="cutin-eye"></div><img id="cutin-img" alt=""><div class="ab-cutin-text"><div class="ab-cutin-skill" id="cutin-skill"></div><div class="ab-cutin-by">― かえるちゃん(ウチチンウォーズより) ―</div></div></div>
  </div>
  <div class="ab-bottom">
   <div class="ab-ctrl-row">
@@ -91,6 +100,7 @@ body{background:#07070d;color:#fff;font-family:system-ui,-apple-system,"Hiragino
    <button class="ab-btn challenge" id="btn-chidori">⚡ 千鳥<small>全てを貫く一線</small></button>
    <button class="ab-btn" id="btn-susanoo">🛡 須佐之男<small>絶対防御</small></button>
    <button class="ab-btn" id="btn-enemy">敵の攻撃<small>攻撃力0</small></button>
+   <button class="ab-btn challenge" id="btn-ult">👁 必殺技<small>輪廻眼 開眼</small></button>
   </div>
   <div id="log">仮ステージ ― 敵HP∞・攻撃力0</div>
  </div>
@@ -115,7 +125,7 @@ allies.forEach(function(u,i){unit(u,"ally",i)});enemies.forEach(function(u,i){un
 var busy=false,susOn=false,timers=[];
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 document.addEventListener("visibilitychange",function(){if(document.hidden){clearTimers();document.getElementById("ab-cutin").classList.remove("on");busy=false;setBtns(false)}});
-function setBtns(dis){["btn-chidori","btn-susanoo","btn-enemy"].forEach(function(id){document.getElementById(id).disabled=dis})}
+function setBtns(dis){["btn-chidori","btn-susanoo","btn-enemy","btn-ult"].forEach(function(id){document.getElementById(id).disabled=dis})}
 function log(t){document.getElementById("log").textContent=t}
 function dmgNum(text,cls,x,y){var d=document.getElementById("dmg");d.textContent=text;d.className="ab-dmgnum "+cls;d.style.left=x+"%";d.style.top=y+"%";requestAnimationFrame(function(){d.classList.add("show")});timers.push(setTimeout(function(){d.classList.remove("show")},1100))}
 function playCutin(frames,skill,durs,done){
@@ -151,9 +161,39 @@ document.getElementById("btn-susanoo").addEventListener("click",function(){
 document.getElementById("btn-enemy").addEventListener("click",function(){
  if(busy)return;
  var b=document.getElementById("barrier");
- if(susOn){b.classList.add("flash");timers.push(setTimeout(function(){b.classList.remove("flash")},450));
+ if(evading){dmgNum("回避！","immune",30,40);log("輪廻眼で敵の攻撃を全回避！");}
+ else if(susOn){b.classList.add("flash");timers.push(setTimeout(function(){b.classList.remove("flash")},450));
   dmgNum("ダメージ0","immune",30,40);log("巨人が攻撃を受けた。ダメージ0、味方は無傷");}
  else{dmgNum("ダメージ0","immune",30,50);log("敵の攻撃！攻撃力0のためダメージ0");}
+});
+var evading=false,clones=[];
+function spawnClones(){
+ var field=document.getElementById("ab-field");
+ var pos=[[16,18],[24,82],[8,50],[36,24]];
+ pos.forEach(function(p){
+  var d=document.createElement("div");d.className="clone-unit";
+  d.style.left=p[0]+"%";d.style.top=p[1]+"%";
+  d.innerHTML='<img src="'+allies[0].img+'" alt=""><div class="ab-name">分身</div>';
+  field.appendChild(d);clones.push(d);
+  requestAnimationFrame(function(){d.classList.add("on")});
+ });
+}
+document.getElementById("btn-ult").addEventListener("click",function(){
+ if(busy||evading)return;
+ var cut=document.getElementById("ab-cutin");cut.classList.add("ult");
+ playCutin([allies[0].img,allies[0].img,allies[0].img],"究極の瞳術！輪廻眼 開眼",[700,700,900],function(){
+  cut.classList.remove("ult");
+  evading=true;spawnClones();
+  var badge=document.getElementById("evade-badge"),sec=document.getElementById("evade-sec");
+  badge.classList.add("on");log("輪廻眼開眼！分身4体召喚・10秒間全回避");
+  var left=10;sec.textContent=left;
+  var iv=setInterval(function(){left--;sec.textContent=Math.max(0,left);
+   if(left<=0){clearInterval(iv);evading=false;badge.classList.remove("on");
+    clones.forEach(function(c){c.classList.remove("on");setTimeout(function(){c.remove()},450)});clones=[];
+    dmgNum("分身の力を吸収！","crit",30,42);
+    log("分身全滅――分身全てのステータス合計を本体が得た！");
+   }},1000);
+ });
 });
 document.getElementById("btn-pause").addEventListener("click",function(){log("仮ステージのため停止は演出のみ")});
 document.getElementById("btn-speed").addEventListener("click",function(){log("仮ステージのため加速は演出のみ")});
