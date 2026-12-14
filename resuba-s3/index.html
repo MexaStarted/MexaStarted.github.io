@@ -5324,7 +5324,7 @@ function abKaeruChidori(u){
     const sx=u.x,sy=u.y;
     const ex=Math.max(6,Math.min(94,target.x+(u.side==="ally"?-6:6)));
     const ey=Math.max(15,Math.min(84,target.y));
-    const t0=performance.now(),dur=(typeof RM!=="undefined"&&RM)?60:320;
+    const t0=performance.now(),dur=(typeof RM!=="undefined"&&RM)?60:460; /* kaeru-chidori-visibility-20261214 */
     let impacted=false;
     const impact=()=>{
       if(impacted)return;impacted=true;
@@ -5332,10 +5332,11 @@ function abKaeruChidori(u){
       if(AB.over||!u.alive){abKaeruFace(u,"sprite");return;}
       abKaeruFace(u,"chidori2");
       try{sfx.ult();}catch(e2){}
+      abNum(target,"⚡ 千鳥！","debuff"); /* kaeru-chidori-visibility-20261214 */
       const dealt=abDamage(u,target,15.0,{skill:true})||0; /* 攻撃力の1500% */
       if(dealt>0&&target.alive)abKaeruStun(target,2);
       abLog(u.name+" の「全てを貫く一線！千鳥」が貫いた！攻撃力1500%ダメージ"+(dealt>0?"＋2秒スタン":"（回避された）"));
-      setTimeout(()=>{abKaeruFace(u,"sprite");if(u.el)u.el.classList.remove("kaeru-dashing");},650); /* kaeru-fx-fix-20261214 */
+      setTimeout(()=>{abKaeruFace(u,"sprite");if(u.el)u.el.classList.remove("kaeru-dashing");},1150); /* kaeru-chidori-visibility-20261214 */
       abUpdateBars();abCheckEnd();
     };
     const stepFn=(t)=>{
