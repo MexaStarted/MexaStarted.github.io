@@ -24417,5 +24417,24 @@ scan();
 }catch(e){}})();
 </script>
 
+
+<!-- heat-loop-20261214-38: 詳細モーダルを閉じたらXR枠動画を止め裏のデコードを防ぐ -->
+<script id="heat-loop38-script">
+(function(){try{
+var modals=["sg-modal","fd-modal"].map(function(id){return document.getElementById(id)}).filter(Boolean);
+function sync(){
+  var visible=document.visibilityState!=="hidden";
+  modals.forEach(function(m){
+    var open=visible&&m.classList.contains("on");
+    m.querySelectorAll("video").forEach(function(v){
+      if(open&&v.classList.contains("xr-frame-video")&&v.src){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
+      else if(!v.paused){v.pause();}
+    });
+  });
+}
+modals.forEach(function(m){new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:["class"]});});
+document.addEventListener("visibilitychange",sync);
+}catch(e){}})();
+</script>
 </body>
 </html>
