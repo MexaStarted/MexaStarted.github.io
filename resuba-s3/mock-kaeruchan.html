@@ -23,14 +23,14 @@ body{background:#07070d;color:#fff;font-family:system-ui,-apple-system,"Hiragino
 .ab-unit .ab-shadow{position:absolute;left:50%;bottom:-7px;width:58px;height:15px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.72),transparent 68%)}
 .ab-unit .ab-ring{position:absolute;left:50%;bottom:-9px;width:62px;height:19px;transform:translateX(-50%);border-radius:50%;background:conic-gradient(from 0deg,#ff5470,#ffd94d,#5dca8a,#5d9eff,#c8a0ff,#ff5470);-webkit-mask:radial-gradient(ellipse,transparent 52%,#000 56%,#000 78%,transparent 82%);mask:radial-gradient(ellipse,transparent 52%,#000 56%,#000 78%,transparent 82%);opacity:.95}
 .ab-unit.enemy .ab-ring{filter:hue-rotate(52deg) saturate(1.25)}
-.ab-unit .ab-face{display:block;font-size:46px;line-height:1.08;filter:drop-shadow(0 7px 10px rgba(0,0,0,.62))}
+.ab-unit .ab-face{display:block;font-size:38px;line-height:1.08;filter:drop-shadow(0 7px 10px rgba(0,0,0,.62))}
 .ab-unit.enemy .ab-face{transform:scaleX(-1)}
-.ab-face img.lr-battle{display:block;width:84px;height:94px;margin:0 auto;object-fit:cover;object-position:center 14%;border-radius:16px;border:2px solid rgba(255,217,77,.85);background:radial-gradient(ellipse at 50% 35%,#3a4066,#14172a 75%);filter:brightness(1.15) drop-shadow(0 6px 10px rgba(0,0,0,.65)) drop-shadow(0 0 12px rgba(255,60,60,.5))}
-.ab-unit .ab-name{margin-top:1px;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 5px #000,0 0 8px rgba(0,0,0,.8);white-space:nowrap}
-.ab-unit .ab-hpwrap{width:64px;height:9px;margin:3px auto 0;border-radius:99px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.42);overflow:hidden;position:relative}
+.ab-face img.lr-battle{display:block;width:72px;height:80px;margin:0 auto;object-fit:cover;object-position:center 14%;border-radius:16px;border:2px solid rgba(255,217,77,.85);background:radial-gradient(ellipse at 50% 35%,#3a4066,#14172a 75%);filter:brightness(1.15) drop-shadow(0 6px 10px rgba(0,0,0,.65)) drop-shadow(0 0 12px rgba(255,60,60,.5))}
+.ab-unit .ab-name{margin-top:0;font-size:11px;line-height:1.15;font-weight:900;color:#fff;text-shadow:0 1px 5px #000,0 0 8px rgba(0,0,0,.8);white-space:nowrap}
+.ab-unit .ab-hpwrap{width:52px;height:8px;margin:2px auto 0;border-radius:99px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.42);overflow:hidden;position:relative}
 .ab-unit .ab-hp{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#37e08b,#b6ff5e)}
 .ab-unit.enemy .ab-hp{background:linear-gradient(90deg,#ff5470,#ffb066)}
-.ab-unit .ab-ultwrap{width:52px;height:6px;margin:2px auto 0;border-radius:99px;background:rgba(0,0,0,.66);overflow:hidden}
+.ab-unit .ab-ultwrap{width:44px;height:5px;margin:1px auto 0;border-radius:99px;background:rgba(0,0,0,.66);overflow:hidden}
 .ab-unit .ab-ultbar{height:100%;width:60%;background:linear-gradient(90deg,#ffd94d,#fff3c4)}
 .ab-dmgnum{position:absolute;z-index:28;transform:translate(-50%,-50%);font-weight:900;pointer-events:none;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.65);opacity:0;transition:opacity .2s ease,transform .7s ease}
 .ab-dmgnum.show{opacity:1;transform:translate(-50%,-130%)}
@@ -44,9 +44,9 @@ body{background:#07070d;color:#fff;font-family:system-ui,-apple-system,"Hiragino
 #ab-cutin{position:absolute;inset:0;z-index:42;display:none;overflow:hidden;background:linear-gradient(105deg,rgba(5,6,14,.18) 0 38%,rgba(5,6,14,.88) 39% 72%,rgba(5,6,14,.2) 73%);pointer-events:none}
 #ab-cutin.on{display:block}
 #ab-cutin img{position:absolute;right:0;top:8%;height:72%;max-width:96%;object-fit:contain;filter:drop-shadow(0 16px 28px rgba(0,0,0,.8))}
-.ab-cutin-text{position:absolute;left:6%;bottom:12%;max-width:82%;z-index:2}
-.ab-cutin-skill{font-size:clamp(26px,8vw,40px);font-weight:900;line-height:1.18;color:#fff;text-shadow:3px 3px 0 rgba(0,0,0,.72),0 0 24px rgba(170,110,255,.8)}
-.ab-cutin-by{margin-top:6px;font-size:12px;font-weight:900;letter-spacing:.18em;color:#ffe97a;text-shadow:0 2px 8px #000}
+.ab-cutin-text{position:absolute;left:5%;bottom:12%;max-width:92%;z-index:2}
+.ab-cutin-skill{white-space:nowrap;font-size:clamp(20px,6.4vw,34px);font-weight:900;line-height:1.18;color:#fff;text-shadow:3px 3px 0 rgba(0,0,0,.72),0 0 24px rgba(170,110,255,.8)}
+.ab-cutin-by{white-space:nowrap;margin-top:6px;font-size:11px;font-weight:900;letter-spacing:.18em;color:#ffe97a;text-shadow:0 2px 8px #000}
 .ab-bottom{flex:0 0 auto;padding:9px 12px calc(11px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(10,10,24,.88),#080814);z-index:30}
 .ab-ctrl-row{display:flex;align-items:center;justify-content:center;gap:10px}
 .ab-ctrls{display:flex;gap:7px;flex:0 0 auto}
@@ -66,7 +66,7 @@ body{background:#07070d;color:#fff;font-family:system-ui,-apple-system,"Hiragino
 </style></head><body>
 <section id="scr-auto">
  <div class="ab-top"><div class="ab-stage-row">
-  <div class="ab-stage">フリーバトル ― かえるちゃん(ウチチンウォーズより)仮ステージ</div>
+  <div class="ab-stage">フリーバトル ― 仮ステージ</div>
   <div class="ab-timer"><small>TIME</small><span id="timer">180</span></div>
  </div></div>
  <div id="ab-field">
@@ -106,8 +106,9 @@ function unit(u,side,i){
  d.style.left=(side==="ally"?allyX[i]:enemyX[i])+"%";d.style.top=rows[i]+"%";
  d.style.zIndex=10+Math.round(rows[i]/10);
  var face=u.img?'<img class="lr-battle" src="'+u.img+'" alt="'+u.n+'">':u.e;
- var hp=side==="enemy"?'<div class="ab-name" style="color:#ff9db1">HP ∞</div>':"";
- d.innerHTML='<span class="ab-shadow"></span><span class="ab-ring"></span><span class="ab-face">'+face+'</span><div class="ab-name">'+u.n+'</div>'+hp+'<div class="ab-hpwrap"><div class="ab-hp"></div></div><div class="ab-ultwrap"><div class="ab-ultbar"></div></div>';
+ var hp=side==="enemy"?' <span style="color:#ff9db1">∞</span>':"";
+ var nmStyle=u.img?' style="font-size:10px;white-space:normal;width:100px;margin-left:-12px"':'';
+ d.innerHTML='<span class="ab-shadow"></span><span class="ab-ring"></span><span class="ab-face">'+face+'</span><div class="ab-name"'+nmStyle+'>'+u.n+hp+'</div><div class="ab-hpwrap"><div class="ab-hp"></div></div><div class="ab-ultwrap"><div class="ab-ultbar"></div></div>';
  units.appendChild(d);
 }
 allies.forEach(function(u,i){unit(u,"ally",i)});enemies.forEach(function(u,i){unit(u,"enemy",i)});
