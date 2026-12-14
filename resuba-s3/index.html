@@ -9624,9 +9624,9 @@ function onBattleFinish(result){const win=["win","seal","eden"].includes(result)
  const mvp=ranking[0];
  const stage=(AB.cfg&&AB.cfg.stage)||"戦闘";
  U.battle.logs.push({date:new Date().toLocaleString("ja-JP"),stage,win,
-  sec:Math.round(AB.elapsed),dmg:String(Math.round(AB.dmgDealt)),
+  sec:Math.round(AB.elapsed),dmg:String((isFinite(AB.dmgDealt)&&Math.abs(AB.dmgDealt)>=1e15?(AB.dmgDealt<0?"-":"")+(Math.abs(AB.dmgDealt)/Math.pow(10,Math.floor(Math.log10(Math.abs(AB.dmgDealt))))).toFixed(2)+"e"+Math.floor(Math.log10(Math.abs(AB.dmgDealt))):Math.round(AB.dmgDealt))),
   mvp:mvp?mvp.emoji+" "+mvp.name:"―",
-  ranking:ranking.map(u=>u.emoji+u.name+" "+Math.round(u.dealt)).join("／")});
+  ranking:ranking.map(u=>u.emoji+u.name+" "+(isFinite(u.dealt)&&Math.abs(u.dealt)>=1e15?(u.dealt<0?"-":"")+(Math.abs(u.dealt)/Math.pow(10,Math.floor(Math.log10(Math.abs(u.dealt))))).toFixed(2)+"e"+Math.floor(Math.log10(Math.abs(u.dealt))):Math.round(u.dealt))).join("／")});
  if(U.battle.logs.length>30)U.battle.logs.shift();
  U.daily.battle++;U.weekly.battle++;
  const equipped=window.SG_BADGES?SG_BADGES.equippedId():"";
@@ -9661,7 +9661,7 @@ function onBattleFinish(result){const win=["win","seal","eden"].includes(result)
   const div=document.createElement("div");div.setAttribute("data-upg-result","1");
   div.innerHTML=(win&&U.settings.fx>0?'<div class="upg-mvp-crown">👑</div>':"")
    +'<p class="sg-note" style="color:#dfe5f0">ダメージランキング<br>'
-   +ranking.map((u,i)=>(i+1)+". "+u.emoji+" "+esc(u.name)+" "+fmt(u.dealt)).join("<br>")
+   +ranking.map((u,i)=>(i+1)+". "+u.emoji+" "+esc(u.name)+" "+(isFinite(u.dealt)&&Math.abs(u.dealt)>=1e15?(u.dealt<0?"-":"")+(Math.abs(u.dealt)/Math.pow(10,Math.floor(Math.log10(Math.abs(u.dealt))))).toFixed(2)+"e"+Math.floor(Math.log10(Math.abs(u.dealt))):fmt(u.dealt))).join("<br>")
    +'</p>'
    +'<button class="sg-btn" id="upg-result-share">📤 結果をシェア</button>';
   const btn=$("#ab-result-btn");if(btn&&btn.parentNode)btn.parentNode.insertBefore(div,btn);else res.appendChild(div);
@@ -24025,6 +24025,17 @@ body:has(#fd-modal.on) #sg-formation-body .xr-ai-frame{visibility:hidden!importa
 @media (prefers-reduced-data: reduce){
 #sg-formation-body .fa-mini .xr-ai-frame{display:none!important}
 }
+</style>
+
+<!-- result-fix-20261214: 結果画面の数値指数表記統一とMVP名の読みやすさ -->
+<style id="result-fix-20261214-style">
+.ab-result-stats{grid-template-columns:1fr 1fr!important;gap:10px!important}
+.ab-result-stats>div:nth-child(3){grid-column:1/-1;padding:12px 10px!important}
+#ab-stat-time,#ab-stat-dmg{font-size:18px!important;line-height:1.5;overflow-wrap:anywhere}
+#ab-stat-mvp{font-size:17px!important;line-height:1.55;overflow-wrap:anywhere}
+.ab-result-sub{overflow-wrap:anywhere}
+#ab-result [data-upg-result] .sg-note{font-size:15px!important;line-height:1.9!important;overflow-wrap:anywhere}
+.upg-item small{overflow-wrap:anywhere}
 </style>
 </body>
 </html>
