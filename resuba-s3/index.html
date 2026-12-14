@@ -1027,8 +1027,13 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
   }
   function runParked54(e){
     if(e.cancelled)return;
-    if(formationActive54()){document.body.dataset.screen="scr-formation";if(parkedTimers.indexOf(e)<0)parkedTimers.push(e);ensureParkedChecker54();return;}
+    if(formationActive54()){
+      /* heat-loop-20261215-56: parkRun付き(画面遷移検知)は駐車する瞬間に
+         1回だけ実行し、編成に入った検知を取りこぼさない */
+      if(e.parkRun){e.parkRun=false;try{e.fn.apply(window,e.args);}catch(err){}}
+      document.body.dataset.screen="scr-formation";if(parkedTimers.indexOf(e)<0)parkedTimers.push(e);ensureParkedChecker54();return;}
     try{e.fn.apply(window,e.args);}catch(err){}
+    if(e.parkRun!==undefined)e.parkRun=true;
     if(!e.cancelled)e.timer=nativeSetTimeout(function(){runParked54(e);},e.delay);
   }
   window.clearInterval=function(id){
@@ -1060,6 +1065,15 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
        スキップ(戦闘/ホーム/ガチャ専用のDOM走査。離脱後の実行で追いつく)。
        画面遷移検知など他用途の匿名タイマーは対象外 */
     var anonScan=typeof fn==="function"&&!fn.name&&/\b(scan|ultScan|buildCard|scanBattle|updateChip)\s*\(/.test(String(fn));
+    /* heat-loop-20261215-56: 画面遷移検知タイマー(.screen.active走査+
+       injectAll)も編成表示中は駐車。入場検知はparkRunで1回実行してから
+       止め、離脱は共有見張りが検知して再開する */
+    if(typeof fn==="function"&&!fn.name&&/\.screen\.active/.test(String(fn))&&/injectAll\s*\(/.test(String(fn))){
+      var entry56={id:900000000+(++parkedSeq),fn:fn,delay:(typeof args[1]==="number"&&args[1]>0?args[1]:1000),args:args.slice(2),cancelled:false,timer:null,parkRun:true};
+      parkedAll.push(entry56);
+      entry56.timer=nativeSetTimeout(function(){runParked54(entry56);},entry56.delay);
+      return entry56.id;
+    }
     /* heat-loop-20261214-54: 戦闘専用匿名タイマーは駐車方式へ(上記参照) */
     if(typeof fn==="function"&&!fn.name&&typeof args[1]==="number"&&args[1]>=200&&/(scr-auto|ab-nums|ab-cutin)/.test(String(fn))){
       var entry={id:900000000+(++parkedSeq),fn:fn,delay:args[1],args:args.slice(2),cancelled:false,timer:null};
@@ -21956,7 +21970,7 @@ function openDetail(id,art,slotIdx){
  }).join("");
  var inParty=window.SG&&SG.save&&SG.save.party.indexOf(id)>=0;
  var card=document.getElementById("fd-card");
- card.innerHTML=(art?'<img class="fd-art" src="'+art+'" alt="">':'<div class="fd-emo">'+esc(c.emoji)+'</div>')
+ card.innerHTML=(art?'<img decoding="async" class="fd-art" src="'+art+'" alt="">':'<div class="fd-emo">'+esc(c.emoji)+'</div>')
   +'<h3>'+esc(c.name)+'</h3>'
   +'<div class="fd-meta">'+esc(c.form||"")+'<br><b>'+esc(rarity)+'</b> ／ BP '+Number(c.bp||0).toLocaleString("ja-JP")
   +(inParty?' ／ 編成中':'')+'</div>'
@@ -22020,7 +22034,7 @@ function codexDetailFix(){
      var nm=cards[i].querySelector(".foot .nm");
      if(nm&&nm.textContent.indexOf(name)>=0){
        var art=artOf(cards[i]);
-       if(art){emo.innerHTML='<img class="fd-codex-art" src="'+art+'" alt="">';}
+       if(art){emo.innerHTML='<img decoding="async" class="fd-codex-art" src="'+art+'" alt="">';}
        break;
      }
    }
@@ -22218,7 +22232,7 @@ function fixFd(){
   var h3=card.querySelector("h3");if(!h3)return;
   var id=idByName(h3.textContent);if(!id)return;
   var emo=card.querySelector(".fd-emo");
-  if(emo&&ART[id])emo.outerHTML='<img class="fdeq-art" src="'+ART[id]+'" alt="">';
+  if(emo&&ART[id])emo.outerHTML='<img decoding="async" class="fdeq-art" src="'+ART[id]+'" alt="">';
   if(!card.querySelector("[data-fdeq-sec]")){
     var actions=card.querySelector(".fd-actions");
     if(actions){actions.insertAdjacentHTML("beforebegin",equipHtml(id));bindEquip(card);}
@@ -22235,7 +22249,7 @@ function fixSgDialog(){
     var divs=dlg.querySelectorAll("div");
     for(var i=0;i<divs.length;i++){
       if((divs[i].getAttribute("style")||"").indexOf("font-size:64px")>=0){
-        divs[i].outerHTML='<img class="fdeq-art" src="'+ART[id]+'" alt="">';
+        divs[i].outerHTML='<img decoding="async" class="fdeq-art" src="'+ART[id]+'" alt="">';
         break;
       }
     }
@@ -22263,7 +22277,7 @@ function fixCodex(){
   var emo=wrap.querySelector(".cdx-d-emo");if(!emo||emo.querySelector("img"))return;
   var nameEl=wrap.querySelector(".cdx-d-name");if(!nameEl)return;
   var id=idByName(nameEl.textContent);
-  if(id&&ART[id])emo.innerHTML='<img class="fd-codex-art" src="'+ART[id]+'" alt="">';
+  if(id&&ART[id])emo.innerHTML='<img decoding="async" class="fd-codex-art" src="'+ART[id]+'" alt="">';
 }
 function sweepHits(){
   document.querySelectorAll("#c47-ledger,#c47-milestone,#c49-combo,#c48-total,.c45-hit,#c53-combo,.c44-combo,.c46-total").forEach(function(e){e.remove();});
@@ -23789,7 +23803,7 @@ function fill(el){
  var id=el.dataset.s12;if(!id||el.querySelector(".s12-art"))return;
  load(id).then(function(src){
   if(!src||el.querySelector(".s12-art"))return;
-  var img=document.createElement("img");img.className="tier-art s12-art";img.alt="";img.loading="lazy";img.src=src;
+  var img=document.createElement("img");img.className="tier-art s12-art";img.alt="";img.loading="lazy";img.decoding="async";img.src=src;
   el.insertBefore(img,el.firstChild);
  });
 }
@@ -23807,7 +23821,7 @@ function scan(){
    el.dataset.s12done="1";
    load(id).then(function(src){
     if(!src)return;var face=el.querySelector(".ab-face");if(!face)return;
-    var img=document.createElement("img");img.className="s12-art";img.alt="";img.src=src;
+    var img=document.createElement("img");img.className="s12-art";img.alt="";img.decoding="async";img.src=src;
     face.textContent="";face.appendChild(img);
    });break;
   }}
@@ -25219,5 +25233,6 @@ scan();
 </script>
 
 <!-- heat-loop-20261214-55: スキップ対象タイマー18本も駐車方式へ統合し編成表示中の起床を共有見張り1本に集約 -->
+<!-- heat-loop-20261215-56: 画面遷移検知タイマーも編成表示中は駐車(入場検知は1回実行)+詳細/一覧画像decoding=async -->
 </body>
 </html>
