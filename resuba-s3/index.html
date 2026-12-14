@@ -23764,8 +23764,12 @@ body:has(#fd-modal.on) #sg-formation-body .fa-slot *::after{will-change:auto!imp
 .xr-bar{background:linear-gradient(90deg,#ff3b30,#ff9500,#ffd94d,#3ddc84,#4dc9ff,#7a5cff,#ff4dff)!important;color:#fff!important}
 .uchi-upg-card{position:relative}
 .xr-frame-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;mix-blend-mode:screen;z-index:5}
-.xr-ai-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;mix-blend-mode:screen;pointer-events:none;z-index:3}
-.xr-frame-video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;mix-blend-mode:screen;pointer-events:none;z-index:5}
+/* ウチチンGIF小さめ中央（高さ78%）＋XR枠輝き強め（たろ確定 2026-12-14 18:18） */
+.cdx-card.ss3-lr .ss3-art{inset:auto!important;left:50%!important;top:46%!important;width:auto!important;height:78%!important;object-fit:contain!important;transform:translate(-50%,-50%)!important}
+.uchi-upg-card img:first-child{height:78%;object-fit:contain}
+.xr-ai-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;mix-blend-mode:screen;pointer-events:none;z-index:3;
+ filter:brightness(1.35) saturate(1.5) drop-shadow(0 0 10px rgba(255,77,255,.95)) drop-shadow(0 0 22px rgba(77,201,255,.8))}
+.xr-frame-video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;mix-blend-mode:screen;pointer-events:none;z-index:5;filter:brightness(1.35) saturate(1.5) drop-shadow(0 0 12px rgba(255,77,255,.95))}
 
 @media (prefers-reduced-motion: reduce){.cdx-card.ss3-lr .neko-bolt polyline{animation:none!important}}
 .ss3-lr .xr-cosmos{position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;
