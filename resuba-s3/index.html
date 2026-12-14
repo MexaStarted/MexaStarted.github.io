@@ -3835,6 +3835,17 @@ skills:[
 passive:"最強の血統！血継限界かえる一族",
 quote:"「ウチチン…お前を超えるために、この瞳を開いた」",
 reason:"LR（最高ランク）― ウチチンウォーズより参戦した、ウチチンの永遠のライバル。BP 9,800,000。"},
+{ id:"uchichin-ss3", name:"覚醒した才能！ウチチン(ウチチンウォーズより)", form:"ウチチンウォーズより", emoji:"🐄", rarity:"XR", role:"attacker", affil:"ウチチンウォーズ", bp:9999999,
+stats:{hp:100,atk:100,def:100,spd:90,sup:70},
+bio:["牛のぬいぐるみの歴戦の勇者ウチチンが、才能を覚醒させた姿。金色の髪は腰まで伸び、眉は無く、金色のオーラと稲妻を纏う。最強のスーパーサイヤ人3。",
+"その力は規格外。全ステータス200倍、受けるダメージは99%軽減され、与えたダメージの分だけ攻撃力が増え、HPも回復する。だが、その力の使い道は一つだけ。みんなを守ること。"],
+skills:[
+{n:"破壊の象徴！超 大玉螺旋丸！",i:"🌀",pow:"攻撃力600000%",cls:"",d:"ウチチンの螺旋丸を6倍のサイズにした超大玉。火力は既存螺旋丸（攻撃力3000%）の200倍＝攻撃力600,000%。触れた相手の強化状態とパッシブを10秒間全て解除する。クールタイム5秒。"},
+{n:"世界を断つ攻撃！オメガかめはめ波",i:"🌊",pow:"攻撃力2000000%×50",cls:"",d:"ウチチンのかめはめ波を6倍のサイズにした光線。1秒間に5回、10秒間続く（合計50ヒット）。火力は既存かめはめ波（1ヒット攻撃力1000%）の2000倍＝1ヒット攻撃力2,000,000%。クールタイム5秒（光線終了後から数える）。"},
+{n:"僕がみんなを守るから…！",i:"🌟",pow:"味方無敵30秒＋ゲージ100%＋ボスHP80%消滅",cls:"util",d:"必殺技。バトル開始時に強制発動し、その後は発動できない。味方全員は30秒間ダメージを受けなくなる。その後、味方全員の必殺技ゲージが100%上昇する。その後、敵ボスのHPを80%消滅させ、回復不可（解除不可）のデバフを与える。"}],
+passive:"最強のスーパーサイヤ人3",
+quote:"「僕がみんなを守るから…！」",
+reason:"XR（LRの上の新レアリティ）― ウチチンウォーズより、覚醒した才能。BP 9,999,999（既存LR最上位と同値）。"},
 { id:"pien", name:"ピエンターズ", form:"評議会／世界の終わり", emoji:"🌀", rarity:"LR", role:"threat", affil:"評議会", bp:9999998,
 stats:{hp:100,atk:100,def:100,spd:100,sup:0},
 bio:["シリーズ最大の脅威。笑顔の姿をした、世界の「終わり」そのもの。Season 2 では「あらゆる可能性が固まって生まれたエントロピー（秩序の崩壊の流れ）」、RESUBA では「現実世界とデバイスの狭間に存在する、全生命の想い・思想・願いの具現化」とされる。",
@@ -4096,7 +4107,7 @@ quote:"「おい開発者ァ！今月の家賃、まだもらっとらんぞ！�
 reason:"N ― 最初のボスにして普通の人間。レア度は最低でも、物語の原点としての価値は別格。"}
 ];
 
-function cdxBG(r){if(r==="LR")return"radial-gradient(ellipse at 50% 30%,#2b0208,#120005 55%,#000000 78%)";if(r==="UR")return"radial-gradient(ellipse at 50% 30%,#2a2008,#0a0802 70%,#040301)";if(r==="SSR")return"radial-gradient(ellipse at 50% 30%,#1f1430,#0c0818 75%)";if(r==="SR")return"radial-gradient(ellipse at 50% 30%,#0a1830,#060e1a 75%)";if(r==="R")return"radial-gradient(ellipse at 50% 30%,#0a2018,#060f0a 75%)";return"linear-gradient(160deg,#15151c,#0c0c12)";}
+function cdxBG(r){if(r==="XR")return"radial-gradient(ellipse at 50% 30%,#241033,#0d0518 55%,#000000 80%)";if(r==="LR")return"radial-gradient(ellipse at 50% 30%,#2b0208,#120005 55%,#000000 78%)";if(r==="UR")return"radial-gradient(ellipse at 50% 30%,#2a2008,#0a0802 70%,#040301)";if(r==="SSR")return"radial-gradient(ellipse at 50% 30%,#1f1430,#0c0818 75%)";if(r==="SR")return"radial-gradient(ellipse at 50% 30%,#0a1830,#060e1a 75%)";if(r==="R")return"radial-gradient(ellipse at 50% 30%,#0a2018,#060f0a 75%)";return"linear-gradient(160deg,#15151c,#0c0c12)";}
 function cdxFX(r){var col=CDX_RC[r];var h='<div class="cdxfx">';
   if(r==="LR"){h+='<div class="sa" style="background:conic-gradient(from 0deg,transparent,'+col+'55,transparent,#000000cc,transparent,'+col+'55,transparent);animation:cdxSpin 10s linear infinite"></div><div class="sa" style="width:120%;border-radius:50%;border:1px solid '+col+'88;animation:cdxSpinR 7s linear infinite"></div><div class="sa" style="width:88%;border-radius:50%;border:1px dashed #000000;box-shadow:0 0 18px '+col+'88 inset;animation:cdxSpin 16s linear infinite"></div><div class="pl" style="background:linear-gradient('+col+'66,transparent)"></div><div class="tw" style="left:22%;top:22%;color:'+col+'">✦</div><div class="tw" style="right:20%;top:34%;color:#fff;animation-delay:.6s">✦</div><div class="tw" style="left:28%;top:56%;color:'+col+';animation-delay:1.1s">✦</div><div class="sw" style="background:linear-gradient(90deg,transparent,'+col+'55,transparent)"></div>';}
   else if(r==="UR"){h+='<div class="sa" style="background:conic-gradient(from 0deg,transparent,'+col+'33,transparent,#fff2,transparent,'+col+'33,transparent);animation:cdxSpin 14s linear infinite"></div><div class="sa" style="width:120%;border-radius:50%;border:1px solid '+col+'66;animation:cdxSpinR 9s linear infinite"></div><div class="pl" style="background:linear-gradient('+col+'55,transparent)"></div><div class="tw" style="left:22%;top:22%;color:'+col+'">✦</div><div class="tw" style="right:20%;top:34%;color:#fff;animation-delay:.6s">✦</div><div class="sw"></div>';}
@@ -4112,7 +4123,7 @@ function renderCodex(){
   $("#cdx-count").textContent="収録 "+CODEX.length+" 体";
   $("#cdx-grid").innerHTML=list.map((c,i)=>{
     const col=CDX_RC[c.rarity];
-    return '<div class="cdx-card rar rar-'+c.rarity+' r-'+c.rarity+'" data-id="'+c.id+'" style="--c:'+col+';background:'+cdxBG(c.rarity)+';animation-delay:'+(i*0.02)+'s'+((c.rarity==='LR'||c.rarity==='UR'||c.rarity==='SSR')?';box-shadow:0 0 10px '+col+'66':'')+'" role="button" aria-label="'+c.name+'">'
+    return '<div class="cdx-card rar rar-'+c.rarity+' r-'+c.rarity+'" data-id="'+c.id+'" style="--c:'+col+';background:'+cdxBG(c.rarity)+';animation-delay:'+(i*0.02)+'s'+((c.rarity==='XR'||c.rarity==='LR'||c.rarity==='UR'||c.rarity==='SSR')?';box-shadow:0 0 14px '+col+'88':'')+'" role="button" aria-label="'+c.name+'">'
       +cdxFX(c.rarity)
       +'<div class="top" style="color:'+col+'">'+c.rarity+'</div>'
       +'<div class="role">'+CDX_ROLE[c.role].split(" ")[0]+'</div>'
@@ -4126,7 +4137,7 @@ function renderCodex(){
 function renderCodexFilters(){
   const counts={ALL:CODEX.length};
   CODEX.forEach(c=>counts[c.rarity]=(counts[c.rarity]||0)+1);
-  $("#cdx-filters").innerHTML=["ALL","LR","UR","SSR","SR","R","N"].map(r=>{
+  $("#cdx-filters").innerHTML=["ALL","XR","LR","UR","SSR","SR","R","N"].map(r=>{
     const col=r==="ALL"?"#ffd94d":CDX_RC[r];
     return '<button class="cdx-chip'+(cdxFilter===r?" on":"")+'" data-r="'+r+'" style="--cc:'+col+'">'+r+' '+(counts[r]||0)+'</button>';
   }).join("");
@@ -4168,11 +4179,11 @@ function openCodexDetail(id){
   $("#cdx-close").addEventListener("click",closeCodexDetail);
   if(!RM){
     const burst=$("#cdx-burst"); burst.innerHTML="";
-    const n=c.rarity==="LR"?56:c.rarity==="UR"?40:c.rarity==="SSR"?26:c.rarity==="SR"?16:9;
+    const n=c.rarity==="XR"?56:c.rarity==="LR"?56:c.rarity==="UR"?40:c.rarity==="SSR"?26:c.rarity==="SR"?16:9;
     for(let i=0;i<n;i++){
       const p=document.createElement("i");
       const ang=Math.random()*360, dist=60+Math.random()*120;
-      p.textContent=(c.rarity==="LR"||c.rarity==="UR"||c.rarity==="SSR")?"✦":"・";
+      p.textContent=(c.rarity==="XR"||c.rarity==="LR"||c.rarity==="UR"||c.rarity==="SSR")?"✦":"・";
       p.style.color=col;
       p.style.fontSize=(10+Math.random()*14)+"px";
       p.style.setProperty("--bx",Math.cos(ang*Math.PI/180)*dist+"px");
@@ -4181,7 +4192,7 @@ function openCodexDetail(id){
     }
     const fl=$("#cdx-flash");
     fl.style.background=col;
-    fl.style.setProperty("--fa",c.rarity==="LR"?.95:c.rarity==="UR"?.9:c.rarity==="SSR"?.7:c.rarity==="SR"?.5:.25);
+    fl.style.setProperty("--fa",c.rarity==="XR"?.95:c.rarity==="LR"?.95:c.rarity==="UR"?.9:c.rarity==="SSR"?.7:c.rarity==="SR"?.5:.25);
     fl.style.animation="none"; void fl.offsetWidth; fl.style.animation="cdxFlash .6s ease-out both";
     setTimeout(()=>{burst.innerHTML="";},800);
   }
@@ -4899,9 +4910,10 @@ function abStep(dt){ /* balance-fix-20261214 */
       u.y+=(u.homeY-u.y)*Math.min(1,dt*.55);
       if(u.cd<=0){abAttack(u,t,f);u.cd=rnd(.82,1.28)/(u.kind==="melee"?1.12:.92);}
     }
-    if(u.skillCd<=0&&AB.elapsed>1.2){abSkill(u,f);u.skillCd=rnd(5.4,8.6)*(u.kaeruClone?.5:1);} /* kaeruchan: 分身はスキルクールタイム50%短縮 */
+    if(u.skillCd<=0&&AB.elapsed>1.2){abSkill(u,f);u.skillCd=(typeof abIsSS3==="function"&&abIsSS3(u))?.5:rnd(5.4,8.6)*(u.kaeruClone?.5:1);} /* kaeruchan分身CT半分／覚醒ウチチンは技別CT5秒を内部管理 */
     if(u.ultGauge>=100&&AB.elapsed>3&&AB.elapsed>=(u.ultCdUntil||0)
       &&!u.kaeruClone /* 分身は必殺技を使えない */
+      &&!(typeof abIsSS3==="function"&&abIsSS3(u)) /* 覚醒ウチチンの必殺は開始時強制発動のみ */
       &&!(typeof abIsKaeruchan==="function"&&abIsKaeruchan(u)&&AB.units.some(c=>c.kaeruClone&&c.alive&&c.kaeruOwner===u)) /* 分身中は本体の必殺技が発動できない */
     ){u.ultCdUntil=AB.elapsed+14;abUlt(u,f);}
     abPlace(u);
@@ -5506,8 +5518,227 @@ function abKaeruTick(u,dt){
     u.kaeruUltDodgeUntil=0;u.el.classList.remove("kaeru-rinnegan");
   }
 }
+
+/* ---------- 覚醒した才能！ウチチン固有技 uchichin-ss3-implement-20261214 ---------- */
+function abIsSS3(u){return !!u&&(u.sgCharId==="uchichin-ss3"||u.id==="x-uchichin-ss3"||u.id==="uchichin-ss3");}
+function abSS3Voice(kind){try{if(window.SG_UPGRADE52&&SG_UPGRADE52.playVoice)SG_UPGRADE52.playVoice("uchichin-ss3",kind,true);}catch(e){}}
+function abSS3Dispelled(u){return !!u&&(u.ss3DispelUntil||0)>(AB.elapsed||0);}
+/* パッシブ「最強のスーパーサイヤ人3」：全ステータス200倍（開幕に1回） */
+function abSS3ApplyPassive(u){
+  if(u.ss3PassiveApplied)return;
+  u.ss3PassiveApplied=true;
+  u.atk*=200;u.maxhp*=200;u.hp*=200;u.spd*=200;
+  u.crit=Math.min(.95,(u.crit||0)*200);u.dodge=Math.min(.95,(u.dodge||0)*200);
+  u.def=Math.min(.82,1-(1-(u.def||0))/200);
+  u.range=Math.min(40,(u.range||0)*2);
+  if(u.el){const face=u.el.querySelector(".ab-face");if(face)face.classList.add("uchi-aura");}
+  abNum(u,"🌟 全ステータス200倍！","buff",{keep:true});
+  abLog(u.name+"「最強のスーパーサイヤ人3」― 全ステータス200倍、受けるダメージ99%軽減！");
+  abUchiShake(true);
+  abUpdateBars();abUpdatePower();
+}
+/* 必殺「僕がみんなを守るから…！」：バトル開始時に強制発動、その後は発動不可 */
+function abSS3Ult(u){
+  if(u.ss3UltUsed||!u.alive||AB.over)return;
+  u.ss3UltUsed=true;u.ultGauge=0;
+  abSS3Voice("ult");
+  const cut=document.getElementById("ab-cutin");
+  if(cut){
+    cut.className=u.boss?"on boss":"on";
+    document.getElementById("ab-cutin-face").textContent=u.emoji;
+    const sk=document.getElementById("ab-cutin-skill");sk.textContent="僕がみんなを守るから…！";sk.style.color=u.color;
+    document.getElementById("ab-cutin-by").textContent="― "+u.name+" ―";
+    AB.cutinUntil=performance.now()+((typeof RM!=="undefined"&&RM)?380:920);
+    setTimeout(()=>cut.classList.remove("on"),(typeof RM!=="undefined"&&RM)?390:930);
+  }
+  try{sfx.ult();}catch(e){}
+  abLog(u.name+" 必殺技「僕がみんなを守るから…！」！！（バトル開始時強制発動）");
+  /* 1) 味方全員30秒間ダメージを受けない */
+  const mates=abAlive(u.side);
+  mates.forEach(m=>{
+    if(!m.sgFx)m.sgFx=[];
+    m.sgFx=m.sgFx.filter(f=>f.key!=="ss3-guard");
+    m.sgFx.push({k:"invuln",key:"ss3-guard",left:30,icon:"🛡️",label:"無敵（守護）",src:u,value:0});
+    abNum(m,"🛡️ 30秒間 無敵","buff",{keep:true});
+  });
+  abLog("味方全員は30秒間、ダメージを受けなくなった！");
+  abUchiShake(true);
+  /* 2) 味方全員の必殺ゲージ+100%（本人は再発動不可のため0） */
+  setTimeout(()=>{
+    if(AB.over)return;
+    abAlive(u.side).forEach(m=>{
+      if(m===u){m.ultGauge=0;return;}
+      m.ultGauge=Math.min(100,(m.ultGauge||0)+100);
+      abNum(m,"🔥 必殺ゲージ+100%","buff");
+    });
+    abLog("味方全員の必殺技ゲージが100%上昇した！");
+    abUpdateBars();
+  },520);
+  /* 3) 敵ボスのHP80%消滅＋回復不可（解除不可） */
+  setTimeout(()=>{
+    if(AB.over||!u.alive)return;
+    const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo);
+    if(!foes.length)return;
+    const boss=foes.find(t=>t.boss)||foes.slice().sort((a,b)=>b.maxhp-a.maxhp)[0];
+    const amount=boss.hp*.8;
+    boss.hp-=amount;
+    boss.ss3NoHeal=true; /* 回復不可・解除不可（cleanse対象外のフラグ） */
+    u.atk+=amount;
+    if(!u.ss3NoHeal)u.hp=Math.min(u.maxhp,u.hp+amount);
+    abNum(boss,"🌟 HP80%消滅！回復不可","crit",{keep:true});
+    abLog(u.name+" の守護の光が "+boss.name+" のHPを80%消滅させ、回復不可（解除不可）のデバフを与えた！（"+abFmt(amount)+"）");
+    abUchiShake(true);abUchiShake(true);
+    try{sfx.ult();}catch(e){}
+    abUpdateBars();abCheckEnd();
+  },1040);
+  abUpdateBars();
+}
+/* 強化状態・パッシブ解除（10秒） */
+function abSS3Dispel(t){
+  if(!t.sgFx)t.sgFx=[];
+  t.sgFx=t.sgFx.filter(f=>!((f.k==="buff"&&!f.neg)||f.k==="invuln"||f.k==="lifesteal"||f.k==="hot"||f.k==="reflect"));
+  t.shield=0;
+  t.ss3DispelUntil=(AB.elapsed||0)+10;
+  abNum(t,"🌀 強化・パッシブ解除（10秒）","debuff",{keep:true});
+}
+/* 技1「破壊の象徴！超 大玉螺旋丸！」6倍サイズ・攻撃力600,000%・解除・CT5秒 */
+function abSS3Rasengan(u){
+  const foes=abAlive(u.side==="ally"?"enemy":"ally");
+  if(!foes.length)return;
+  u.ss3RasenganAt=AB.elapsed||0;
+  abSS3Voice("skill1");
+  const target=foes.slice().sort((a,b)=>Math.hypot(a.x-u.x,(a.y-u.y)*1.35)-Math.hypot(b.x-u.x,(b.y-u.y)*1.35))[0];
+  abLog(u.name+"「破壊の象徴！超 大玉螺旋丸！」発動！");
+  abNum(u,"🌀 超 大玉螺旋丸！","crit",{keep:true});
+  const field=abUchiField();
+  const reduced=(typeof RM!=="undefined"&&RM);
+  const impact=()=>{
+    if(AB.over||!u.alive)return;
+    abUchiShake(true);abUchiShake(true);
+    try{sfx.ult();}catch(e){}
+    const hit=abAlive(u.side==="ally"?"enemy":"ally")
+      .filter(t=>Math.hypot(t.x-target.x,(t.y-target.y)*1.35)<=60); /* 6倍サイズの広範囲 */
+    (hit.length?hit:[target]).forEach(t=>{
+      if(!t.alive)return;
+      abSS3Dispel(t); /* 触れた相手の強化状態・パッシブを10秒間全て解除 */
+      abDamage(u,t,6000.0,{skill:true,noDodge:true}); /* 3000%×200倍 */
+      if(t.alive){abUchiStun(t,2);t.ultGauge=0;}
+    });
+    abLog(u.name+" の超 大玉螺旋丸が炸裂！攻撃力600,000%ダメージ＋強化・パッシブ10秒解除！");
+    abUpdateBars();abCheckEnd();
+  };
+  if(!field||reduced){impact();return;}
+  const orb=document.createElement("div");
+  orb.className="uchi-rasengan ss3-rasengan";orb.setAttribute("aria-hidden","true");
+  orb.innerHTML='<i></i><i></i><i></i>';
+  orb.style.left=u.x+"%";orb.style.top=(u.y-16)+"%";
+  field.appendChild(orb);
+  const dx=(target.x-u.x)/100*field.clientWidth;
+  const dy=(target.y-(u.y-16))/100*field.clientHeight;
+  const anim=orb.animate([
+    {transform:"translate(-50%,-50%) scale(.08)",opacity:0},
+    {transform:"translate(-50%,-50%) scale(.32)",opacity:1,offset:.3},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(.55)",opacity:1,offset:.82},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(1.15)",opacity:0}
+  ],{duration:820,easing:"cubic-bezier(.3,.7,.4,1)"});
+  let done=false;
+  const finish=()=>{if(done)return;done=true;orb.remove();impact();};
+  anim.onfinish=finish;
+  setTimeout(finish,900);
+}
+/* 技2「世界を断つ攻撃！オメガかめはめ波」6倍サイズ・1秒5回×10秒=50ヒット・1ヒット攻撃力2,000,000%・CT5秒（終了後） */
+function abSS3Kamehameha(u){
+  const foes0=abAlive(u.side==="ally"?"enemy":"ally");
+  if(!foes0.length||u.ss3KameActive)return;
+  u.ss3KameActive=true;
+  abSS3Voice("skill2");
+  u.x=u.side==="ally"?8:92;u.y=80;abPlace(u);abNum(u,"🐄 ワープ","buff");
+  let target=foes0.slice().sort((a,b)=>Math.hypot(b.x-u.x,(b.y-u.y)*1.35)-Math.hypot(a.x-u.x,(a.y-u.y)*1.35))[0];
+  abLog(u.name+"「世界を断つ攻撃！オメガかめはめ波」発動！10秒間、1秒5回の超光線！");
+  abNum(u,"🌊 オメガかめはめ波！","crit",{keep:true});
+  try{sfx.ult();}catch(e){}
+  const field=abUchiField();
+  const reduced=(typeof RM!=="undefined"&&RM);
+  let beam=null,orb=null,impactEl=null,rafId=0,beamDone=false;
+  if(field&&!reduced){
+    beam=document.createElement("div");beam.className="uchi-beam ss3-beam";beam.setAttribute("aria-hidden","true");
+    beam.innerHTML='<i></i>';
+    field.appendChild(beam);
+    orb=document.createElement("div");orb.className="uchi-charge ss3-charge";orb.setAttribute("aria-hidden","true");
+    orb.style.left=u.x+"%";orb.style.top=u.y+"%";
+    field.appendChild(orb);
+    impactEl=document.createElement("div");impactEl.className="uchi-impact ss3-impact";impactEl.setAttribute("aria-hidden","true");
+    field.appendChild(impactEl);
+  }
+  const savedSpd=u.spd;u.spd=0;u.cd=Math.max(u.cd,10.4);
+  let ticks=0,total=0;
+  const retarget=()=>{
+    if(target&&target.alive)return;
+    const alive=abAlive(u.side==="ally"?"enemy":"ally");
+    if(alive.length)target=alive.slice().sort((a,b)=>Math.hypot(b.x-u.x,(b.y-u.y)*1.35)-Math.hypot(a.x-u.x,(a.y-u.y)*1.35))[0];
+  };
+  const placeBeam=()=>{
+    retarget();
+    if(impactEl&&target){impactEl.style.left=target.x+"%";impactEl.style.top=target.y+"%";}
+    if(orb){orb.style.left=u.x+"%";orb.style.top=u.y+"%";}
+    if(!beam||!field||!target)return;
+    const W=field.clientWidth,H=field.clientHeight;
+    const sx=u.x/100*W,sy=u.y/100*H,tx=target.x/100*W,ty=target.y/100*H;
+    const len=Math.hypot(tx-sx,ty-sy),ang=Math.atan2(ty-sy,tx-sx)*180/Math.PI;
+    beam.style.left=u.x+"%";beam.style.top=u.y+"%";
+    beam.style.width=len+"px";
+    beam.style.transform="translateY(-50%) rotate("+ang+"deg)";
+  };
+  placeBeam();abUchiShake(true);
+  const trackLoop=()=>{
+    if(beamDone||AB.over||!u.alive)return;
+    if(!document.hidden)placeBeam();
+    rafId=requestAnimationFrame(trackLoop);
+  };
+  if(beam)rafId=requestAnimationFrame(trackLoop);
+  const iv=setInterval(()=>{
+    if(AB.over||!u.alive||ticks>=50){
+      clearInterval(iv);beamDone=true;cancelAnimationFrame(rafId);
+      if(beam)beam.remove();if(orb)orb.remove();if(impactEl)impactEl.remove();
+      u.spd=savedSpd;u.ss3KameActive=false;
+      u.ss3KameReadyAt=(AB.elapsed||0)+5; /* クールタイム5秒（光線終了後から） */
+      if(ticks>0)abLog(u.name+" のオメガかめはめ波終了（"+ticks+"ヒット・合計 "+abFmt(total)+" ダメージ）");
+      abUpdateBars();abCheckEnd();
+      return;
+    }
+    if(document.hidden||AB.paused)return;
+    ticks++;
+    retarget();placeBeam();
+    if(!target)return;
+    const ax=u.x,ay=u.y,bx=target.x,by=target.y;
+    const vx=bx-ax,vy=(by-ay)*1.35,vv=vx*vx+vy*vy||1;
+    abAlive(u.side==="ally"?"enemy":"ally").forEach(t=>{
+      const wx=t.x-ax,wy=(t.y-ay)*1.35;
+      const k=Math.max(0,Math.min(1,(wx*vx+wy*vy)/vv));
+      const dist=Math.hypot(wx-vx*k,wy-vy*k);
+      if(dist<=48){ /* 6倍サイズの光線接触判定 */
+        const dealt=abDamage(u,t,20000.0,{skill:true,noDodge:true,noGauge:true,quiet:ticks%5!==0})||0; /* 1000%×2000倍 */
+        total+=dealt;
+      }
+    });
+    if(ticks%10===0)abUchiShake(false);
+    abUpdateBars();abCheckEnd();
+  },200); /* 1秒間に5回 */
+}
+function abSS3Skill(u){
+  const now=AB.elapsed||0;
+  const rReady=u.ss3RasenganAt==null||now>=u.ss3RasenganAt+5;
+  const kReady=!u.ss3KameActive&&(u.ss3KameReadyAt==null||now>=u.ss3KameReadyAt);
+  const prefer=u.ss3SkillIdx||0;
+  if(rReady&&kReady){
+    if(prefer===0){u.ss3SkillIdx=1;abSS3Rasengan(u);}else{u.ss3SkillIdx=0;abSS3Kamehameha(u);}
+  }else if(rReady){u.ss3SkillIdx=1;abSS3Rasengan(u);}
+  else if(kReady){u.ss3SkillIdx=0;abSS3Kamehameha(u);}
+  abUpdateBars();
+}
 function abSkill(u,f){
   if(abIsGod(u)){abGodSkill(u);return;}
+  if(abIsSS3(u)){abSS3Skill(u);return;}
   if(abIsUchichin(u)){abUchichinSkill(u);return;}
   if(abIsKaeruchan(u)){abKaeruSkill(u);return;}
   const foes=abAlive(u.side==="ally"?"enemy":"ally");
@@ -5625,7 +5856,8 @@ function abUlt(u,f){
     if(AB.over)return;
     const foes=abAlive(u.side==="ally"?"enemy":"ally");
     const mates=abAlive(u.side);
-    if(abIsUchichin(u)){abUchichinUlt(u);} /* uchichin-fix-ult-20261214 */
+    if(abIsSS3(u)){abLog(u.name+" の必殺技はバトル開始時に発動済みで、もう発動できない。");} /* uchichin-ss3-implement-20261214 */
+    else if(abIsUchichin(u)){abUchichinUlt(u);} /* uchichin-fix-ult-20261214 */
     else if(abIsKaeruchan(u)){abKaeruUlt(u);} /* kaeruchan-implement-20261214 */
     else if(abIsGod(u)){abGodUltDamage(u);}
     else if(u.id==="kaeru"||u.sgCharId==="frog-true"||u.id==="x-frog-true"){if(window.__frogPossess)window.__frogPossess(u);} /* frog-possess-20261214 */
@@ -5749,9 +5981,9 @@ const $s=s=>document.querySelector(s), $$s=s=>Array.from(document.querySelectorA
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Math.floor(n).toLocaleString("ja-JP");
 const fmtPower=n=>{n=Math.abs(Number(n)||0);const u=[[1e15,"Qa"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]];for(const [v,x] of u){if(n>=v){const y=n/v;return (y>=100?String(Math.round(y)):y.toFixed(1).replace(/\.0$/,""))+x;}}return String(Math.round(n));};
-const RARITIES=["R","SR","SSR","UR","LR"];
-const RARITY_MUL={N:.7,R:1,SR:1.8,SSR:3.2,UR:6,LR:12}; /* balance-fix-20261214: 格上戦の崖を緩める */
-const GACHA_RATES={R:79.88,SR:17,SSR:3,UR:0.1,LR:0.02}; /* 合計100% */
+const RARITIES=["R","SR","SSR","UR","LR","XR"];
+const RARITY_MUL={N:.7,R:1,SR:1.8,SSR:3.2,UR:6,LR:12,XR:24}; /* uchichin-ss3-xr-20261214 */ /* balance-fix-20261214: 格上戦の崖を緩める */
+const GACHA_RATES={R:79.875,SR:17,SSR:3,UR:0.1,LR:0.02,XR:0.005}; /* XR 0.005% */ /* 合計100% */
 const ARMOR_RATES={R:79.90,SR:17,SSR:3,UR:0.1}; /* 防具にLRなし */
 const SLOTS=[{id:"weapon",name:"武器",icon:"⚔️"},{id:"head",name:"頭",icon:"⛑️"},{id:"body",name:"胴",icon:"🥋"},{id:"arms",name:"腕",icon:"🧤"},{id:"legs",name:"脚",icon:"🥾"},{id:"accessory",name:"アクセサリー",icon:"💎"}];
 const ARMOR_SLOTS=SLOTS.slice(1);
@@ -5761,11 +5993,11 @@ const GACHA_RARITY={"cat-earth1":"R","frog-earth1":"R","tamura-earth1":"R","oni-
  "dev-earth1":"SR","kusobaka":"SR","reviewer":"SR",
  "ufo-king":"SSR","infinity":"SSR","aphrodite":"SSR",
  "dev-gx":"UR","watcher":"UR","ebi":"UR","himawari":"UR","maguro":"UR","yogibo":"UR","hanako":"UR","cat-hell":"UR","doctor":"UR",
- "pien":"LR","frog-true":"LR","cat-eden":"LR","michael":"LR","tamura-eternity":"LR","salmon":"LR","god":"LR","uchichin":"LR","kaeruchan":"LR"};
+ "pien":"LR","frog-true":"LR","cat-eden":"LR","michael":"LR","tamura-eternity":"LR","salmon":"LR","god":"LR","uchichin":"LR","kaeruchan":"LR","uchichin-ss3":"XR"};
 const AB_ID={"dev-earth1":"dev","cat-earth1":"cat","frog-earth1":"frog","tamura-earth1":"tamura","oni-ooya":"oniooya",
  "kusobaka":"kusobaka","reviewer":"reviewer","ufo-king":"ufo","aphrodite":"aphro","dev-gx":"gx","watcher":"watcher",
  "ebi":"ebi","himawari":"himawari","maguro":"maguro","yogibo":"yogibo","hanako":"hanako","cat-hell":"darkcat",
- "doctor":"hakase","pien":"pien","frog-true":"kaeru","cat-eden":"neko","michael":"michael","salmon":"salmon","god":"x-god","uchichin":"x-uchichin","kaeruchan":"x-kaeruchan"};
+ "doctor":"hakase","pien":"pien","frog-true":"kaeru","cat-eden":"neko","michael":"michael","salmon":"salmon","god":"x-god","uchichin":"x-uchichin","kaeruchan":"x-kaeruchan","uchichin-ss3":"x-uchichin-ss3"};
 /* 図鑑に無い戦闘用ステータスを補う */
 Object.assign(AB_CHARS,{
  "eternity":{name:"マルチバーサルエターニティ",emoji:"🕴️",color:"#ffb066",role:"宇宙の核",hp:96,atk:9.6,def:.38,spd:8.6,range:18,crit:.24,dodge:.16,skill:"宇宙の重圧",ult:"マルチバーサル・クラッシュ",kind:"melee"},
@@ -5773,7 +6005,8 @@ Object.assign(AB_CHARS,{
  "the-dev-ab":{name:"THE 開発者",emoji:"👨‍💻",color:"#ff2020",role:"神格",hp:120,atk:11,def:.45,spd:8,range:22,crit:.25,dodge:.18,skill:"世界の記述",ult:"全消去",kind:"ranged"},
  "x-god":{name:"GOD",emoji:"🕳️",color:"#ff2020",role:"神格",hp:120,atk:11,def:.45,spd:9,range:22,crit:.25,dodge:.18,skill:"虚無喰らい ― 存在簒奪",ult:"無の境地",kind:"ranged",boss:true},
  "x-uchichin":{name:"ウチチン",emoji:"🐄",color:"#ffd94d",role:"歴戦の勇者",hp:120,atk:11,def:.45,spd:7,range:22,crit:.2,dodge:.12,skill:"勇気の証！螺旋丸",ult:"変身！伝説のスーパーサイヤ人",kind:"ranged"},
- "x-kaeruchan":{name:"かえるちゃん(ウチチンウォーズより)",emoji:"🐸",color:"#8aff5e",role:"血継限界かえる一族",hp:120,atk:11,def:.45,spd:8,range:16,crit:.2,dodge:.12,skill:"全てを貫く一線！千鳥",ult:"究極の瞳術！輪廻眼 開眼",kind:"melee"}
+ "x-kaeruchan":{name:"かえるちゃん(ウチチンウォーズより)",emoji:"🐸",color:"#8aff5e",role:"血継限界かえる一族",hp:120,atk:11,def:.45,spd:8,range:16,crit:.2,dodge:.12,skill:"全てを貫く一線！千鳥",ult:"究極の瞳術！輪廻眼 開眼",kind:"melee"},
+ "x-uchichin-ss3":{name:"覚醒した才能！ウチチン(ウチチンウォーズより)",emoji:"🐄",color:"#ffd94d",role:"最強のスーパーサイヤ人3",hp:120,atk:11,def:.45,spd:9,range:22,crit:.25,dodge:.18,skill:"破壊の象徴！超 大玉螺旋丸！",ult:"僕がみんなを守るから…！",kind:"ranged",boss:true}
 });
 window.__AB_ID=AB_ID;AB_ID["tamura-eternity"]="eternity"; AB_ID["infinity"]="infinity"; AB_ID["the-dev"]="the-dev-ab";
 function charDef(id){return CODEX.find(c=>c.id===id);}
@@ -5900,7 +6133,7 @@ const A_NAMES={
  accessory:["木のペンダント","銅の指輪","銀の指輪","金の首飾り","炎の宝石","氷の宝石","雷の宝石","星の宝石","天界の宝玉","地獄の宝玉"]};
 const R_PREFIX={R:"",SR:"上質な",SSR:"輝く",UR:"神話の"};
 const EQUIP={};
-RARITIES.forEach(r=>{W_NAMES[r].forEach((n,i)=>{
+RARITIES.forEach(r=>{(W_NAMES[r]||[]).forEach((n,i)=>{ /* XR武器なし */
   const id="w-"+r+"-"+i;
   EQUIP[id]={id,slot:"weapon",rarity:r,name:n,icon:W_ICONS[i],ability:r==="LR"?LR_ABILITIES[i]:null};
 });});
@@ -6118,7 +6351,7 @@ const GACHA_COST=300;
 function rollRarity(tab){
   const rates=tab==="armor"?ARMOR_RATES:GACHA_RATES;
   let r=Math.random()*100;
-  for(const k of ["LR","UR","SSR","SR","R"]){if(rates[k]==null)continue;if(r<rates[k])return k;r-=rates[k];}
+  for(const k of ["XR","LR","UR","SSR","SR","R"]){if(rates[k]==null)continue;if(r<rates[k])return k;r-=rates[k];}
   return "R";
 }
 function pickOne(tab){
@@ -6148,7 +6381,7 @@ function pullHTML(p,i){
   const name=isChar?charName(p.id):EQUIP[p.id].name;
   const sub=isChar?(charDef(p.id)?charDef(p.id).form:""):(SLOTS.find(s=>s.id===EQUIP[p.id].slot).name+(EQUIP[p.id].ability?"／"+EQUIP[p.id].ability.desc:""));
   const icon=isChar?charEmoji(p.id):EQUIP[p.id].icon;
-  return '<div class="sg-pull rar rar-'+p.rarity+'" style="animation-delay:'+(i*0.09)+'s;border-color:'+(p.rarity==="LR"?"#ff2020":p.rarity==="UR"?"#ffd700":"#343a55")+'">'
+  return '<div class="sg-pull rar rar-'+p.rarity+'" style="animation-delay:'+(i*0.09)+'s;border-color:'+(p.rarity==="XR"?"#ff4dff":p.rarity==="LR"?"#ff2020":p.rarity==="UR"?"#ffd700":"#343a55")+'">'
    +'<b class="r-'+p.rarity+'">'+p.rarity+'</b><span class="fc">'+esc(icon)+'</span><div class="nm">'+esc(name)+'</div>'
    +'<small>'+esc(sub)+'</small><small style="color:'+(p.dup?"#aeb6c9":"#7dffb0")+'">'+esc(p.msg)+'</small></div>';
 }
@@ -6160,7 +6393,7 @@ function doGacha(count){
   for(let i=0;i<count;i++)results.push(applyPull(pickOne(gachaTab)));
   saveGame();
   try{sfx.win();if(typeof fxPlay==="function")fxPlay(fxPick("climax","gacha|"+Date.now()),{host:document.getElementById("scr-gacha"),chip:false});}catch(e){}
-  const best=results.some(r=>r.rarity==="LR")?"LR出現！！":results.some(r=>r.rarity==="UR")?"UR出現！":"ガチャ結果";
+  const best=results.some(r=>r.rarity==="XR")?"XR出現！！！":results.some(r=>r.rarity==="LR")?"LR出現！！":results.some(r=>r.rarity==="UR")?"UR出現！":"ガチャ結果";
   openModal('<h3>🎰 '+best+'</h3><p class="sg-note">キャラのダブりは同レアリティの🌟覚醒素材+1、装備のダブりは強化素材🔩に変換されます。</p>'
    +'<div class="sg-gacha-result'+(count===1?" one":"")+'">'+results.map(pullHTML).join("")+'</div>'
    +'<div class="actions"><button class="sg-btn" id="sg-gacha-close">閉じる</button>'
@@ -6181,7 +6414,7 @@ function renderGacha(){
    +'<p>'+(gachaTab==="char"?"LR："+lrChars.map(id=>esc(charEmoji(id))+esc(charName(id))).join("・")
         :gachaTab==="weapon"?"LR武器は10種＋特殊LR武器「ちくわ🍢」（所持中・ガチャ対象外）。ゲーム破壊級の特殊能力付き。"
         :"頭・胴・腕・脚・アクセサリー。各部位×各レア10種。LRは武器のみ。")+'</p>'
-   +'<div class="sg-rates">'+["R","SR","SSR","UR","LR"].map(r=>'<div><b class="r-'+r+'">'+r+'</b>'+(rates[r]!=null?rates[r]+"%":"なし")+'</div>').join("")+'</div>'
+   +'<div class="sg-rates">'+["R","SR","SSR","UR","LR","XR"].map(r=>'<div><b class="r-'+r+'">'+r+'</b>'+(rates[r]!=null?rates[r]+"%":"なし")+'</div>').join("")+'</div>'
    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px">'
    +'<button class="sg-btn" id="sg-pull1">単発<br>💎'+GACHA_COST+'</button>'
    +'<button class="sg-btn pink" id="sg-pull10">10連<br>💎'+fmt(GACHA_COST*10)+'</button></div>'
@@ -6200,7 +6433,7 @@ function renderGacha(){
 /* ---------- 強化 ---------- */
 /* 一覧は60件ずつ描画する。全1557体を一度に描くとスマホで固まる/発熱するため */
 let enhanceTab="char", enhanceSel=null, enhanceShown=30, enhanceQuery="";
-function enhanceCost(rarity,lv){const base={N:8000,R:12000,SR:20000,SSR:35000,UR:60000,LR:120000}[rarity]||12000;return Math.ceil(base*Math.pow(1+lv/25,1.5));}
+function enhanceCost(rarity,lv){const base={N:8000,R:12000,SR:20000,SSR:35000,UR:60000,LR:120000,XR:240000}[rarity]||12000;return Math.ceil(base*Math.pow(1+lv/25,1.5));}
 function enhanceCoinCost(rarity,lv){return enhanceCost(rarity,lv)*2;}
 function doEnhance(kind,id,times){
   if(!id)return;
@@ -6824,7 +7057,7 @@ function renderFree(){
   list.sort((a,b)=>(order[charRarity(b.id)]||0)-(order[charRarity(a.id)]||0)||b.bp-a.bp);
   const total=list.length;
   list=list.slice(0,freeShown);
-  const chips=["ALL","LR","UR","SSR","SR","R"].filter(r=>counts[r]).map(r=>
+  const chips=["ALL","XR","LR","UR","SSR","SR","R"].filter(r=>counts[r]).map(r=>
     '<button type="button" class="sg-btn free-chip'+(freeFilter===r?" pink":"")+'" data-free-filter="'+r+'" style="min-height:44px;padding:8px 14px">'+(r==="ALL"?"全て":r)+' '+(counts[r]||0)+'</button>').join(" ");
   const body=$s("#sg-free-body");
   /* 旧ページング拡張の残骸（古いDOM参照）を除去 */
@@ -6994,7 +7227,8 @@ const PASSIVES={
 "archive":["全記録の保管","statusResist",98],
 "dev-1995":["貧乏人の意地","growth",35],"cat-1995":["親分肌の回復","healBoost",40],"frog-1995":["震える盾","damageCut",35],"ufo-ver2":["王の言葉","partyAtk",55],"oyabun":["親分の背中","allyDeath",45],"mudan":["盗作の才","critChain",25],"claimer":["圧力の声","enemyAtkDown",22],"bug":["仕様外の存在","debuffBoost",40],"kakin-demon":["課金の誘惑","gauge",35],"enjou":["燃え広がる噂","critChain",42],"shounin-maou":["渇望の王冠","partyCrit",55],"kyomu-shisha":["空白の加護","damageCut",55],"kako-jibun":["鏡像の意地","counter",60],"muryo-borei":["執着の霊圧","enemySpdDown",55],"star11":["審判の眼","debuffBoost",60],"kakin-maou":["契約の鎖","lifesteal",60],"kansoku":["観測不能","openingDodge",70],"zombie-oniooya":["亡霊の執念","regenSelf",25],"monster-frog":["怪物の体躯","damageCut",58],"chihuahua3":["三つの首","critChain",45],"kyojin-king":["王の威厳","partyDef",65],"bousou":["暴走する肉体","lowHpAtk",45],"furoshiki":["湯気の守り","shieldRegen",40],"yugami":["歪みの体","enemyDefDown",58],"hyouryu":["漂流する残骸","shieldStart",42],"tamura-fusion":["地球の核","growth",70],"tamura-jr":["分身の意地","openingSpd",28],"zetsu-dev":["絶の覚醒","critGauge",65],"zetsu-cat":["絶の癒し","regenParty",65],"zetsu-salmon":["絶の米粒","partySpd",65],"hades":["冥界の加護","lifesteal",68],"zeus":["神々の王座","partyAtk",68],"kamigami":["神々の合唱","partyShieldRegen",65],"eternity-god":["永遠の概念","statusResist",75],"zombie-niki":["感染の牙","debuffBoost",25],"memory-frog":["記憶の絆","firstGuard",1],"shield-frog":["盾の王","partyShieldStart",70],"yami-kaeru":["闇の魂","execute",80],"kyomu":["無そのもの","damageCut",70],"reviewer-miren":["未練の雨","enemyAtkDown",42],"vampire-angel":["吸血の翼","lifesteal",45],"oni-king":["千年の鬼気","lowHpAtk",72],"hashira":["柱の誇り","counter",48],"tenshi-guide":["案内の光","cleanse",30],"saikoi-tenshi":["最高位の祝福","healBoost",70],"ichimatsu":["鬼狩りの心","critChain",30],"oni-imouto":["鬼の血","regenSelf",30],"watcher-shin":["全観測の眼","enemyDefDown",68],"god":["無の理 ― 虚無の加護","godVoid",50],
 "uchichin":["歴戦の勇者","uchichinHero",90],
-"kaeruchan":["最強の血統！血継限界かえる一族","kaeruBlood",99]
+"kaeruchan":["最強の血統！血継限界かえる一族","kaeruBlood",99],
+"uchichin-ss3":["最強のスーパーサイヤ人3","uchichinSS3",99]
 };
 const P_DESC={
 statusResist:v=>"状態異常を受ける確率と持続時間が"+v+"%軽減される。",
@@ -7029,6 +7263,7 @@ shieldStart:v=>"戦闘開始時、自身に最大HP"+v+"%のシールドを付�
 firstGuard:()=>"戦闘中1回だけ、致死ダメージをHP1で耐える（ちくわの犠牲は対象外）。",
 partyAtk:v=>"戦闘開始時、味方全員の攻撃力+"+v+"%（12秒）。",
 godVoid:v=>"敵から受けるダメージを常に"+v+"%軽減し、自身が敵にダメージを与えた時、その30%を回復する。状態異常を受ける確率と持続時間も70%軽減される。",
+uchichinSS3:v=>"自身の受けるダメージを"+v+"%軽減する。自身の全ステータスを200倍にする。敵にダメージを与えた時、その数値分を攻撃力に加算し、HPを回復する。",
 kaeruBlood:v=>"敵の攻撃を"+v+"%回避する。攻撃を受けた時、その90%を反射する（回避した攻撃には反射なし）。被ダメージ90%減。戦闘中10秒ごとに与ダメージ+100%（累積）。",
 uchichinHero:v=>"戦闘中、被ダメージを"+v+"%減らし、自身の与えるダメージを"+v+"%上昇させる。敵を倒した時に追加で攻撃力が50%上昇する（累積）。戦闘中1度のみ、自身のHPが50%を下回った時に即座にHPを100%回復し、防御力が100%上昇する。"
 };
@@ -7127,11 +7362,11 @@ return f.label;
 }
 const PROFILE={};
 CODEX.forEach(c=>{
-const isGod=c.id==="god"||c.id==="uchichin"||c.id==="kaeruchan"; /* GOD・ウチチン・かえるちゃんは固有技のみ。役割プールの追加効果を付けない */
+const isGod=c.id==="god"||c.id==="uchichin"||c.id==="kaeruchan"||c.id==="uchichin-ss3"; /* GOD・ウチチン・かえるちゃん・覚醒ウチチンは固有技のみ */
 const skillFx=isGod?[]:fxFor(c,false),ultFx=(isGod||c.id==="frog-true")?[]:fxFor(c,true); /* frog-possess-20261214 */
 PROFILE[c.id]={passive:passiveOf(c.id),skillFx,ultFx,
-skillDesc:c.id==="kaeruchan"?"技1「全てを貫く一線！千鳥」（3秒溜め→最もHPの高い敵へ突撃・攻撃力1500%・2秒スタン・10秒に1度）→技2「絶対防御！須佐之男」（巨人HPは自身の10000倍・味方への攻撃を全て巨人が受ける・被ダメージ80%軽減・バトル中1回・かえるちゃんと一緒に移動）の順にローテーションで発動する。":c.id==="uchichin"?"技1「勇気の証！螺旋丸」（広範囲・攻撃力3000%・2秒スタン・必殺ゲージ0）→技2「究極の奥義！かめはめ波」（左下ワープ・最遠の敵へ10秒間・秒間5回・攻撃力1000%・敵追従）の順にローテーションで発動する。":isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【GOD級格上げ】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
-ultDesc:c.id==="kaeruchan"?"「究極の瞳術！輪廻眼 開眼」：10秒間、敵の攻撃を全て回避し、本体と全く同じスキル・ステータスの分身を4体召喚する。分身が全て死亡した時、分身全てのステータス合計分の攻撃力とHPを本体が得る。分身は半透明でスキルクールタイム50%短縮、分身は必殺技不可・分身中は本体も必殺技不可。":c.id==="uchichin"?"「変身！伝説のスーパーサイヤ人」：全ステータスを戦闘中永続で5000%上昇、金色の光のオーラを纏い、必殺ゲージ速度+50%。以降の必殺は「元気玉」（敵全体に味方全員の全ステータス合計値×11ダメージ＋画面端へ吹き飛ばし）に変わる。":isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【GOD級格上げ】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
+skillDesc:c.id==="uchichin-ss3"?"技1「破壊の象徴！超 大玉螺旋丸！」（6倍サイズ・攻撃力600,000%・触れた相手の強化状態とパッシブを10秒間全て解除・クールタイム5秒）と技2「世界を断つ攻撃！オメガかめはめ波」（6倍サイズ・1秒5回×10秒＝50ヒット・1ヒット攻撃力2,000,000%・クールタイム5秒）を、クールタイムが明けた方から発動する。":c.id==="kaeruchan"?"技1「全てを貫く一線！千鳥」（3秒溜め→最もHPの高い敵へ突撃・攻撃力1500%・2秒スタン・10秒に1度）→技2「絶対防御！須佐之男」（巨人HPは自身の10000倍・味方への攻撃を全て巨人が受ける・被ダメージ80%軽減・バトル中1回・かえるちゃんと一緒に移動）の順にローテーションで発動する。":c.id==="uchichin"?"技1「勇気の証！螺旋丸」（広範囲・攻撃力3000%・2秒スタン・必殺ゲージ0）→技2「究極の奥義！かめはめ波」（左下ワープ・最遠の敵へ10秒間・秒間5回・攻撃力1000%・敵追従）の順にローテーションで発動する。":isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【GOD級格上げ】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
+ultDesc:c.id==="uchichin-ss3"?"「僕がみんなを守るから…！」：バトル開始時に強制発動し、その後は発動できない。味方全員30秒間ダメージを受けなくなり、味方全員の必殺技ゲージが100%上昇し、敵ボスのHPを80%消滅させて回復不可（解除不可）デバフを与える。":c.id==="kaeruchan"?"「究極の瞳術！輪廻眼 開眼」：10秒間、敵の攻撃を全て回避し、本体と全く同じスキル・ステータスの分身を4体召喚する。分身が全て死亡した時、分身全てのステータス合計分の攻撃力とHPを本体が得る。分身は半透明でスキルクールタイム50%短縮、分身は必殺技不可・分身中は本体も必殺技不可。":c.id==="uchichin"?"「変身！伝説のスーパーサイヤ人」：全ステータスを戦闘中永続で5000%上昇、金色の光のオーラを纏い、必殺ゲージ速度+50%。以降の必殺は「元気玉」（敵全体に味方全員の全ステータス合計値×11ダメージ＋画面端へ吹き飛ばし）に変わる。":isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【GOD級格上げ】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
 if(c.passive&&c.passive.indexOf("固有パッシブ")<0){
 const p=PROFILE[c.id].passive;
 c.passive="固有パッシブ「"+p.name+"」："+p.desc+"<br><span style=\"opacity:.82\">設定："+c.passive+"</span>";
@@ -7349,6 +7584,7 @@ else if(p.type==="openingDef")buff([u],"def",p.value,false,"防御アップ","�
 else if(p.type==="openingDodge")buff([u],"dodge",p.value,false,"回避アップ","🌪️⬆");
 else if(p.type==="shieldStart")u.shield=Math.min(u.maxhp*.5,Math.max(u.shield,u.maxhp*p.value/100));
 else if(p.type==="partyShieldStart")mates.forEach(t=>t.shield=Math.min(t.maxhp*.5,Math.max(t.shield,t.maxhp*p.value/100)));
+else if(p.type==="uchichinSS3"&&typeof abSS3ApplyPassive==="function"){abSS3ApplyPassive(u);abSS3Ult(u);} /* uchichin-ss3-implement-20261214 */
 abNum(u,"🌟 "+p.name,"buff");
 });
 abLog("全キャラ固有パッシブ発動！");
@@ -7374,7 +7610,8 @@ initUnit(src);initUnit(dst);
 /* kaeru-passive-fix-20261214: かえるちゃん本人への攻撃は写輪眼で見切るのが先。
    避けられなかった分だけ須佐之男が受ける（須佐之男展開後もパッシブが発動して見える） */
 const kaeruDst=dst.sgProfile&&dst.sgProfile.passive&&dst.sgProfile.passive.type==="kaeruBlood"
-&&src.side!==dst.side&&!dst.kaeruSusanoo&&!opts.dot;
+&&src.side!==dst.side&&!dst.kaeruSusanoo&&!opts.dot
+&&!(typeof abSS3Dispelled==="function"&&abSS3Dispelled(dst)); /* uchichin-ss3: 解除中はパッシブ無効 */
 if(kaeruDst){
 if((dst.kaeruUltDodgeUntil||0)>(AB.elapsed||0)){abNum(dst,"👁️ 全回避！","dodge");return 0;}
 if(Math.random()<.99){abNum(dst,"👁️ 回避！（写輪眼）","dodge");return 0;}
@@ -7397,11 +7634,15 @@ abNum(dst,"🌑 ミス","dodge");return 0;
 const wasAlive=dst.alive,beforeHp=dst.hp;
 const save={atk:src.atk,crit:src.crit,def:dst.def,dodge:dst.dodge};
 let m=mult;
-const sp=src.sgProfile.passive,dp=dst.sgProfile.passive;
+let sp=src.sgProfile.passive,dp=dst.sgProfile.passive;
+/* uchichin-ss3-implement-20261214: 超 大玉螺旋丸の解除中はパッシブ無効 */
+if(typeof abSS3Dispelled==="function"&&abSS3Dispelled(src))sp={type:"none",value:0};
+if(typeof abSS3Dispelled==="function"&&abSS3Dispelled(dst))dp={type:"none",value:0};
 if(sp.type==="execute"&&dst.hp<dst.maxhp*.35)m*=1+sp.value/100*(src.side==="enemy"?.55:1);
 if(dp.type==="godVoid"&&src.side!==dst.side)m*=1-dp.value/100;
 if(sp.type==="uchichinHero"&&src.side!==dst.side)m*=1.9; /* uchichin-implement-20261214: 与ダメージ+90% */
 if(dp.type==="uchichinHero"&&src.side!==dst.side)m*=.1; /* uchichin-implement-20261214: 被ダメージ-90% */
+if(dp.type==="uchichinSS3"&&src.side!==dst.side)m*=.01; /* uchichin-ss3-implement-20261214: 被ダメージ99%軽減 */
 if(kaeruDst)m*=.1; /* kaeruchan-implement-20261214: 被ダメージ90%減 */
 if(sp.type==="kaeruBlood"&&src.side!==dst.side&&!src.kaeruSusanoo)m*=1+(src.kaeruDmgBonus||0); /* kaeruchan-implement-20261214: 10秒毎に与ダメージ+100%累積 */
 if(dst.kaeruSusanoo&&src.side!==dst.side)m*=.2; /* kaeruchan-implement-20261214: 須佐之男 被ダメージ80%軽減 */
@@ -7431,16 +7672,22 @@ dst.kaeruHitTimer=setTimeout(()=>{if(dst.el)dst.el.classList.remove("kaeru-sus-h
 }
 if(r>0&&dealt>0){
 const critShown=dst.el&&false; /* 会心判定は元処理内。追撃は確率で別途判定 */
-if(sp.type==="lifesteal"&&src.alive){
+/* uchichin-ss3-implement-20261214: 与ダメージ分を攻撃力に加算しHP回復 */
+if(sp.type==="uchichinSS3"&&src.alive&&src.side!==dst.side){
+src.atk+=dealt;
+if(!src.ss3NoHeal)src.hp=Math.min(src.maxhp,src.hp+dealt);
+if(!opts.quiet)abNum(src,"🌟 攻撃力+"+abFmt(dealt),"buff");
+}
+if(sp.type==="lifesteal"&&src.alive&&!src.ss3NoHeal){ /* uchichin-ss3: 回復不可 */
 const amt=dealt*sp.value/100*(src.side==="enemy"?.5:1);src.hp=Math.min(src.maxhp,src.hp+amt);
 abNum(src,"🩸 +"+abFmt(amt),"heal");
 }
-if(sp.type==="godVoid"&&src.alive&&src.side!==dst.side){ /* god-passive-20261214: GOD与ダメージ30%回復 */
+if(sp.type==="godVoid"&&src.alive&&src.side!==dst.side&&!src.ss3NoHeal){ /* god-passive-20261214: GOD与ダメージ30%回復 */
 const amt=dealt*.3;src.hp=Math.min(src.maxhp,src.hp+amt);
 abNum(src,"🕳️ +"+abFmt(amt),"heal");
 }
 fxOf(src,"lifesteal").forEach(f=>{
-if(src.alive){const amt=dealt*f.value;src.hp=Math.min(src.maxhp,src.hp+amt);abNum(src,"🩸 +"+abFmt(amt),"heal");}
+if(src.alive&&!src.ss3NoHeal){ /* uchichin-ss3: 回復不可 */const amt=dealt*f.value;src.hp=Math.min(src.maxhp,src.hp+amt);abNum(src,"🩸 +"+abFmt(amt),"heal");}
 });
 if(nested<2){
 nested++;
@@ -7494,6 +7741,7 @@ return r;
 const _abHeal=abHeal;
 abHeal=function(src,dst,mult,capFrac){
 initUnit(src);
+if(dst&&dst.ss3NoHeal){abNum(dst,"🚫 回復不可","debuff");return 0;} /* uchichin-ss3-implement-20261214 */
 if(dst&&dst.frogSpirit)return; /* frog-possess-20261214 */
 const p=src.sgProfile.passive;
 const m=mult*(p.type==="healBoost"?1+p.value/100:1);
@@ -7523,7 +7771,8 @@ AB.units.forEach(u=>{
 initUnit(u);
 if(!u.alive){if(u.frogSpirit){u.frogSpirit=false;if(u.frogHost)u.frogHost.frogHostBy=null;u.frogHost=null;if(u.el)u.el.style.opacity="";}u.sgFx=[];return;}
 if(frogTick(u,dt))return; /* frog-possess-20261214 */
-const st=u.sgPassiveState,p=u.sgProfile.passive;
+const st=u.sgPassiveState;
+const p=(typeof abSS3Dispelled==="function"&&abSS3Dispelled(u))?{type:"none",value:0}:u.sgProfile.passive; /* uchichin-ss3: 解除中はパッシブ周期も無効 */
 st.timer+=dt;st.cleanseT+=dt;st.shieldT+=dt;
 if(typeof abKaeruTick==="function")abKaeruTick(u,dt); /* kaeruchan-implement-20261214 */
 if(p.type==="kaeruBlood"&&!u.kaeruSusanoo){ /* kaeruchan-implement-20261214: 10秒毎に与ダメージ+100% */
@@ -7534,8 +7783,8 @@ abNum(u,"🐸 与ダメージ+100%（累計+"+(u.kaeruDmgBonus*100)+"%）","buff
 if(p.type==="gauge")u.ultGauge=Math.min(100,u.ultGauge+dt*4.6*Math.min(50,p.value)/100);
 if(p.type==="growth"&&st.timer>=2){st.timer=0;st.growth=Math.min(400,(st.growth||0)+p.value);}
 const regenScale=(u.side==="enemy"?.5:1)*.45;
-if(p.type==="regenSelf")u.hp=Math.min(u.maxhp,u.hp+u.maxhp*p.value/100*dt*regenScale);
-if(p.type==="regenParty")abAlive(u.side).forEach(t=>t.hp=Math.min(t.maxhp,t.hp+t.maxhp*p.value/100*dt*regenScale));
+if(p.type==="regenSelf"&&!u.ss3NoHeal)u.hp=Math.min(u.maxhp,u.hp+u.maxhp*p.value/100*dt*regenScale); /* uchichin-ss3: 回復不可 */
+if(p.type==="regenParty")abAlive(u.side).forEach(t=>{if(!t.ss3NoHeal)t.hp=Math.min(t.maxhp,t.hp+t.maxhp*p.value/100*dt*regenScale);}); /* uchichin-ss3: 回復不可 */
 if(p.type==="cleanse"&&st.cleanseT>=p.value){
 st.cleanseT=0;abAlive(u.side).forEach(t=>cleanseUnit(t,false));
 }
@@ -8588,8 +8837,8 @@ function roleWarning(){const roles=S.party.map(id=>(charOf(id)||{}).role);
  return w;}
 function setBonus(){const counts={};S.party.forEach(cid=>{Object.values(S.equipped[cid]||{}).forEach(eid=>{
  const e=SG.EQUIP[eid];if(e)counts[e.rarity]=(counts[e.rarity]||0)+1;});});
- let pct=0;Object.entries(counts).forEach(([r,n])=>{if(n>=6)pct+=r==="LR"?12:r==="UR"?9:r==="SSR"?6:3;
- else if(n>=3)pct+=r==="LR"?6:r==="UR"?4:r==="SSR"?3:1;});
+ let pct=0;Object.entries(counts).forEach(([r,n])=>{if(n>=6)pct+=r==="XR"?15:r==="LR"?12:r==="UR"?9:r==="SSR"?6:3;
+ else if(n>=3)pct+=r==="XR"?8:r==="LR"?6:r==="UR"?4:r==="SSR"?3:1;});
  return {counts,pct:Math.min(20,pct)};}
 function tabParty(body){
  const st=partyStats(),warn=roleWarning(),sb=setBonus(),lead=S.party[0];
@@ -8612,7 +8861,7 @@ function tabParty(body){
  +card("🔍 キャラ検索・絞り込み・ソート・お気に入り",
    '<input class="upg-input" id="upg-char-q" placeholder="名前で検索">'
    +'<div class="upg-grid3" style="margin-top:8px"><select class="upg-select" id="upg-char-rar"><option value="">全レア</option>'
-   +["R","SR","SSR","UR","LR"].map(r=>'<option>'+r+'</option>').join("")+'</select>'
+   +["R","SR","SSR","UR","LR","XR"].map(r=>'<option>'+r+'</option>').join("")+'</select>'
    +'<select class="upg-select" id="upg-char-sort"><option value="power">戦力順</option><option value="lv">Lv順</option><option value="name">名前順</option><option value="rarity">レア順</option></select>'
    +'<select class="upg-select" id="upg-char-fav"><option value="">全員</option><option value="fav">お気に入りのみ</option></select></div>'
    +'<div id="upg-char-list"></div><p class="sg-note">タップでリーダー（1枠目）に編成。☆でお気に入り登録。</p>')
@@ -8628,7 +8877,7 @@ function tabParty(body){
    sort=$("#upg-char-sort").value,fav=$("#upg-char-fav").value;
   let list=SG.ownedChars().filter(id=>(!q||charName(id).includes(q))&&(!rar||rarityOf(id)===rar)
    &&(!fav||U.favorites.includes(id)));
-  const ri=r=>["R","SR","SSR","UR","LR"].indexOf(r);
+  const ri=r=>["R","SR","SSR","UR","LR","XR"].indexOf(r);
   list.sort((a,b)=>sort==="lv"?((S.chars[b].lv||1)-(S.chars[a].lv||1))
    :sort==="name"?charName(a).localeCompare(charName(b),"ja")
    :sort==="rarity"?ri(rarityOf(b))-ri(rarityOf(a)):SG.charPower(b)-SG.charPower(a));
@@ -8660,7 +8909,7 @@ function equipCardHTML(){const sb=setBonus();
   +'<div class="upg-grid2" style="margin-top:8px"><select class="upg-select" id="upg-eq-slot"><option value="">全部位</option>'
   +SG.SLOTS.map(s=>'<option value="'+s.id+'">'+s.icon+" "+s.name+'</option>').join("")+'</select>'
   +'<select class="upg-select" id="upg-eq-rar"><option value="">全レア</option>'
-  +["R","SR","SSR","UR","LR"].map(r=>'<option>'+r+'</option>').join("")+'</select></div>'
+  +["R","SR","SSR","UR","LR","XR"].map(r=>'<option>'+r+'</option>').join("")+'</select></div>'
   +'<div id="upg-eq-list"></div>'
   +'<p class="sg-note" style="margin-top:10px"><b>比較表示</b>（2つ選んで比べる）</p>'
   +'<div class="upg-grid2"><select class="upg-select" id="upg-eq-a"></select><select class="upg-select" id="upg-eq-b"></select></div>'
@@ -8728,7 +8977,7 @@ function bindEquip(body){
   $("#upg-lr-close").onclick=closeModal;};
 }
 function tabGacha(body){const g=U.gacha;
- const pickupPool=Object.keys(SG.GACHA_RARITY).filter(id=>["UR","LR","SSR"].includes(SG.GACHA_RARITY[id]));
+ const pickupPool=Object.keys(SG.GACHA_RARITY).filter(id=>["XR","UR","LR","SSR"].includes(SG.GACHA_RARITY[id]));
  body.innerHTML=card("🎰 ガチャ拡張",
    '<p class="sg-note"><b>天井</b>：あと '+(100-g.pity)+' 回でUR以上確定ボーナス（現在 '+g.pity+'/100）</p>'
    +'<div class="upg-bar"><i style="width:'+g.pity+'%"></i></div>'
@@ -8763,7 +9012,7 @@ function shareText(text){if(navigator.share){navigator.share({title:"レスバ S
  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>toast("📋 シェア文をコピーしました"));}
  else toast(text);}
 
-function enhanceCost(rarity,lv){const base={N:8000,R:12000,SR:20000,SSR:35000,UR:60000,LR:120000}[rarity]||12000;
+function enhanceCost(rarity,lv){const base={N:8000,R:12000,SR:20000,SSR:35000,UR:60000,LR:120000,XR:240000}[rarity]||12000;
  return Math.ceil(base*Math.pow(1+lv/25,1.5));}
 function tabEnhance(body){
  body.innerHTML=card("🔨 強化拡張",
@@ -8787,7 +9036,7 @@ function tabEnhance(body){
    +'<p class="sg-note" style="margin-top:9px"><b>スキップチケット</b>所持 '+U.quest.skipTickets+'枚（クリア済みクエストを即時完了）</p>'
    +'<button class="sg-btn" id="upg-skip-run" style="width:100%">⏩ スキップチケットで即時クリア</button>')
   +card("🌟 覚醒素材交換所・素材売却/変換",
-   '<p class="sg-note">覚醒素材所持：'+["R","SR","SSR","UR","LR"].map(r=>r+" "+SG.awakeMatCount(r)).join("／")+'</p>'
+   '<p class="sg-note">覚醒素材所持：'+["R","SR","SSR","UR","LR","XR"].map(r=>r+" "+SG.awakeMatCount(r)).join("／")+'</p>'
    +'<div class="upg-grid2"><select class="upg-select" id="upg-ex-from">'+["R","SR","SSR","UR"].map(r=>'<option>'+r+'</option>').join("")+'</select>'
    +'<button class="sg-btn" id="upg-ex-run">3個 → 上位1個に交換</button></div>'
    +'<div class="upg-grid2" style="margin-top:8px"><button class="sg-btn" id="upg-sell-mats">🔩5,000売却<br><small>→🪙8,000</small></button>'
@@ -8848,7 +9097,7 @@ function tabCodex(body){const total=(SG.CODEX||[]).length,owned=SG.ownedChars().
    +'<p class="sg-note">未入手キャラはシルエット表示。新規入手時は図鑑登録演出が出ます。</p>'
    +'<input class="upg-input" id="upg-cdx-q" placeholder="名前・所属で検索">'
    +'<div class="upg-grid2" style="margin-top:8px"><select class="upg-select" id="upg-cdx-rar"><option value="">全レア</option>'
-   +["R","SR","SSR","UR","LR"].map(r=>'<option>'+r+'</option>').join("")+'</select>'
+   +["R","SR","SSR","UR","LR","XR"].map(r=>'<option>'+r+'</option>').join("")+'</select>'
    +'<select class="upg-select" id="upg-cdx-sort"><option value="bp">強さ順</option><option value="name">名前順</option></select></div>'
    +'<div id="upg-cdx-list"></div>')
   +card("🕸️ 相性・関係図（所属グループ）",(()=>{const g={};
@@ -8870,6 +9119,10 @@ function tabCodex(body){const total=(SG.CODEX||[]).length,owned=SG.ownedChars().
   list.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name,"ja"):b.bp-a.bp);
   $("#upg-cdx-list").innerHTML='<div class="upg-list">'+list.slice(0,30).map(c=>{
    const own=!!S.chars[c.id];
+   if(c.id==="uchichin-ss3"&&window.__UCHICHIN_SS3){ /* uchichin-ss3-implement-20261214 */
+    return '<button class="upg-item uchi-upg-row" data-cdx="'+c.id+'"><span class="uchi-upg-thumb xr-thumb"><img src="'+window.__UCHICHIN_SS3.cardArt+'" alt="覚醒した才能！ウチチン"><i>XR</i></span>'
+    +'<span style="flex:1"><b>'+esc(c.name)+'</b><small>'+c.rarity+'／'+esc(c.form)+'／'+esc(c.affil)
+    +'／BP '+Number(c.bp||0).toLocaleString("ja-JP")+(own?"／所持 Lv"+((S.chars[c.id]||{}).lv||1):"")+'</small></span></button>';}
    if(c.id==="kaeruchan"&&window.__KAERUCHAN){ /* kaeruchan-implement-20261214 */
     return '<button class="upg-item uchi-upg-row" data-cdx="'+c.id+'"><span class="uchi-upg-thumb"><img src="'+window.__KAERUCHAN.cardArt+'" alt="かえるちゃん"><i>LR</i></span>'
     +'<span style="flex:1"><b>'+esc(c.name)+'</b><small>'+c.rarity+'／'+esc(c.form)+'／'+esc(c.affil)
@@ -8883,15 +9136,22 @@ function tabCodex(body){const total=(SG.CODEX||[]).length,owned=SG.ownedChars().
    +(own?"／所持 Lv"+((S.chars[c.id]||{}).lv||1):"／未入手（シルエット）")+'</small></span></button>';}).join("")+'</div>';
   $$("#upg-cdx-list [data-cdx]").forEach(b=>b.onclick=()=>{const c=charOf(b.dataset.cdx);if(!c)return;
    if(!U.codexSeen.includes(c.id)){U.codexSeen.push(c.id);persist();}
-   modal((c.id==="kaeruchan"&&window.__KAERUCHAN /* kaeruchan-implement-20261214 */
+   modal((c.id==="uchichin-ss3"&&window.__UCHICHIN_SS3 /* uchichin-ss3-implement-20261214 */
+    ?'<div style="text-align:center"><div class="uchi-upg-card"><img src="'+window.__UCHICHIN_SS3.cardArt+'" onload="window.__UCHICHIN_SS3&&window.__UCHICHIN_SS3.loadGif(this)" alt="覚醒した才能！ウチチン（雷の波動）"><img class="xr-frame-overlay" alt="" onload="window.__UCHICHIN_SS3&&window.__UCHICHIN_SS3.loadFrame(this)" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span class="uchi-upg-bar xr-bar">🐄 覚醒ウチチン　9,999,999　XR</span></div>'
+    :(c.id==="kaeruchan"&&window.__KAERUCHAN /* kaeruchan-implement-20261214 */
     ?'<div style="text-align:center"><div class="uchi-upg-card"><img src="'+window.__KAERUCHAN.cardArt+'" alt="かえるちゃん"><span class="uchi-upg-bar">🐸 かえるちゃん　9,800,000　LR</span></div>'
     :(c.id==="uchichin"&&window.__UCHICHIN /* uchichin-fix-ult-20261214 */
     ?'<div style="text-align:center"><div class="uchi-upg-card"><img src="'+window.__UCHICHIN.cardArt+'" alt="ウチチン"><span class="uchi-upg-bar">🐄 ウチチン　9,800,000　LR</span></div>'
-    :'<div style="text-align:center"><div style="font-size:84px">'+c.emoji+'</div>'))
+    :'<div style="text-align:center"><div style="font-size:84px">'+c.emoji+'</div>')))
     +'<h3>'+esc(c.name)+'</h3><p class="sg-note">'+c.rarity+'／'+esc(c.form)+'／'+esc(c.affil)+'</p></div>'
     +'<p class="sg-note"><b>生い立ち読み物</b></p>'+(c.bio||[]).map(p=>'<p class="sg-note">'+esc(p)+'</p>').join("")
     +'<p class="sg-note">'+esc(c.quote||"")+'</p>'
-    +(c.id==="kaeruchan" /* kaeruchan-implement-20261214 */
+    +(c.id==="uchichin-ss3" /* uchichin-ss3-implement-20261214 */
+     ?'<p class="sg-note"><b>BP '+Number(c.bp||0).toLocaleString("ja-JP")+'</b></p>'
+      +(c.skills||[]).map(function(sk,i,arr){var label=(i===arr.length-1&&arr.length>1)?"必殺技":"技"+(i+1);
+        return '<p class="sg-note"><b>'+label+'「'+esc(sk.n)+'」</b>（'+esc(sk.pow||"")+'）<br>'+esc(sk.d||"")+'</p>';}).join("")
+      +'<p class="sg-note"><b>パッシブ「最強のスーパーサイヤ人3」</b><br>自身の受けるダメージを99%軽減する。自身の全ステータスを200倍にする。敵にダメージを与えた時、その数値分を攻撃力に加算し、HPを回復する。</p>'
+     :(c.id==="kaeruchan" /* kaeruchan-implement-20261214 */
      ?'<p class="sg-note"><b>BP '+Number(c.bp||0).toLocaleString("ja-JP")+'</b></p>'
       +(c.skills||[]).map(function(sk,i,arr){var label=(i===arr.length-1&&arr.length>1)?"必殺技":"技"+(i+1);
         return '<p class="sg-note"><b>'+label+'「'+esc(sk.n)+'」</b>（'+esc(sk.pow||"")+'）<br>'+esc(sk.d||"")+'</p>';}).join("")
@@ -8901,7 +9161,7 @@ function tabCodex(body){const total=(SG.CODEX||[]).length,owned=SG.ownedChars().
        +(c.skills||[]).map(function(sk,i,arr){var label=(i===arr.length-1&&arr.length>1)?"必殺技":"技"+(i+1);
          return '<p class="sg-note"><b>'+label+'「'+esc(sk.n)+'」</b>（'+esc(sk.pow||"")+'）<br>'+esc(sk.d||"")+'</p>';}).join("")
        +'<p class="sg-note"><b>パッシブ「歴戦の勇者」</b><br>戦闘中、被ダメージを90%減らし、自身の与えるダメージを90%上昇させる。敵を倒した時に追加で攻撃力が50%上昇する（累積）。戦闘中1度のみ、自身のHPが50%を下回った時に即座にHPを100%回復し、防御力が100%上昇する。</p>'
-      :""))
+      :"")))
     +'<div class="actions"><button class="sg-btn primary" id="upg-cdx-close">閉じる</button></div>');
    $("#upg-cdx-close").onclick=closeModal;});};
  ["upg-cdx-q","upg-cdx-rar","upg-cdx-sort"].forEach(id=>{const el=document.getElementById(id);
@@ -17464,11 +17724,12 @@ window.SG_UPGRADE43={version:43,images:["home-hero","battle-bg","gacha-banner","
 (function(){
  try{
   if(!window.SG||!SG.CODEX||!SG.GACHA_RARITY)return;
-  var LR={"the-dev":1,"pien":1,"frog-true":1,"cat-eden":1,"michael":1,"tamura-eternity":1,"salmon":1,"dev-shin":1,"archive":1,"doctor":1,"god":1,"uchichin":1,"kaeruchan":1};
+  var LR={"the-dev":1,"pien":1,"frog-true":1,"cat-eden":1,"michael":1,"tamura-eternity":1,"salmon":1,"dev-shin":1,"archive":1,"doctor":1,"god":1,"uchichin":1,"kaeruchan":1}; /* uchichin-ss3はXR */
   var UR={"dev-gx":1,"watcher":1,"ebi":1,"himawari":1,"maguro":1,"yogibo":1,"hanako":1,"cat-hell":1,"pien-king":1,"tengai-shitennagami":1,"jigoku-fuku":1,"multiverse-choritsusha":1,"infinity":1,"ufo-king":1,"aphrodite":1,"enma":1,"hyogikai-shoki":1,"tengai-seraphim":1,"jigoku-kerberos":1,"kanosei-tabibito":1};
   var demoted=0;
   function setR(c,r){c.rarity=r;SG.GACHA_RARITY[c.id]=r;}
   SG.CODEX.forEach(function(c){
+   if(c.id==="uchichin-ss3"){setR(c,"XR");return;}
    var r=SG.GACHA_RARITY[c.id]||c.rarity;
    if(LR[c.id]){setR(c,"LR");return;}
    if(UR[c.id]){setR(c,"UR");return;}
@@ -17480,7 +17741,8 @@ window.SG_UPGRADE43={version:43,images:["home-hero","battle-bg","gacha-banner","
    }
   });
   Object.keys(SG.GACHA_RARITY).forEach(function(id){
-   if(LR[id])SG.GACHA_RARITY[id]="LR";
+   if(id==="uchichin-ss3")SG.GACHA_RARITY[id]="XR";
+   else if(LR[id])SG.GACHA_RARITY[id]="LR";
    else if(UR[id])SG.GACHA_RARITY[id]="UR";
    else if(SG.GACHA_RARITY[id]==="LR"||SG.GACHA_RARITY[id]==="UR"){SG.GACHA_RARITY[id]="SSR";demoted++;}
   });
@@ -19355,14 +19617,15 @@ try{var raw=localStorage.getItem(LS);if(raw){var p=JSON.parse(raw);
  ['bgm','voice','muted'].forEach(function(k){if(typeof p[k]==='boolean')set[k]=p[k]});
  ['bgmVol','voiceVol'].forEach(function(k){if(typeof p[k]==='number')set[k]=Math.min(1,Math.max(0,p[k]))})}}catch(e){}
 function save(){try{localStorage.setItem(LS,JSON.stringify(set))}catch(e){}}
-var CHARS=['neko','kaeru','michael','salmon','tamura','hakase','archive','shin-dev','the-dev','pienters','god','kaeruchan']; /* kaeruchan-implement-20261214 */
+var CHARS=['neko','kaeru','michael','salmon','tamura','hakase','archive','shin-dev','the-dev','pienters','god','kaeruchan','uchichin-ss3']; /* uchichin-ss3-implement-20261214 */
 var LABEL={neko:'ねこ',kaeru:'かえる',michael:'ミカエル',salmon:'サーモン',tamura:'田村くん',
- hakase:'博士',archive:'アーカイブ','shin-dev':'真・開発者','the-dev':'開発者',pienters:'ピエンターズ',god:'GOD',kaeruchan:'かえるちゃん'};
+ hakase:'博士',archive:'アーカイブ','shin-dev':'真・開発者','the-dev':'開発者',pienters:'ピエンターズ',god:'GOD',kaeruchan:'かえるちゃん','uchichin-ss3':'覚醒ウチチン'};
 var BGM={field:'bgm/field.txt',battle:'bgm/battle.txt'};
 var BGM_LABEL={field:'♪ フィールド',battle:'♪ バトル'};
 function voicePath(c,k){return 'voice/'+c+'-'+k+'.txt'}
 function mapVoice(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts.face||'');
  if(opts.movie&&CHARS.indexOf(opts.movie)>=0)return opts.movie;
+ if(/オメガかめはめ波|超 大玉螺旋丸|みんなを守る|覚醒した才能/.test(t))return 'uchichin-ss3'; /* uchichin-ss3-implement-20261214 */
  if(/輪廻眼|かえるちゃん/.test(t))return 'kaeruchan'; /* kaeruchan-implement-20261214 */
  if(/元気玉/.test(t))return 'uchichin-genki';
  if(/スーパーサイヤ人|ウチチン/.test(t))return 'uchichin';
@@ -19388,6 +19651,7 @@ function charFromText(t){t=String(t||'');
  if(/田村/.test(t))return 'tamura';
  if(/博士/.test(t))return 'hakase';
  if(/ねこ/.test(t))return 'neko';
+ if(/覚醒した才能|オメガかめはめ波|超 大玉螺旋丸/.test(t))return 'uchichin-ss3'; /* uchichin-ss3-implement-20261214 */
  if(/かえるちゃん|千鳥|須佐之男|輪廻眼/.test(t))return 'kaeruchan'; /* kaeruchan-implement-20261214 */
  if(/かえる/.test(t))return 'kaeru';
  if(/開発者/.test(t))return 'the-dev';
@@ -21470,16 +21734,16 @@ function band(f){
   return{boss:"R",minion:"N",label:"Rボス＋N4体"};
 }
 function pool(r){
-  /* kaeruchan-implement-20261214: ウチチン・かえるちゃんは無限城の敵として出さない（たろ指示） */
-  var p=codex().filter(function(c){return rarityOf(c)===r&&c.id!=="uchichin"&&c.id!=="kaeruchan";});
-  if(!p.length)p=codex().filter(function(c){return c.rarity===r;});
+  /* ウチチン・かえるちゃん・覚醒ウチチンは無限城の敵として出さない（たろ指示） */
+  var p=codex().filter(function(c){return rarityOf(c)===r&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3";});
+  if(!p.length)p=codex().filter(function(c){return c.rarity===r&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3";});
   if(!p.length&&r==="N")p=codex().filter(function(c){return rarityOf(c)==="R";});
   return p;
 }
 function pick(r,used){
   var p=pool(r).filter(function(c){return !used[c.id];});
   if(!p.length)p=pool(r);
-  if(!p.length)p=codex().filter(function(c){return c.id!=="uchichin"&&c.id!=="kaeruchan";});
+  if(!p.length)p=codex().filter(function(c){return c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3";});
   var c=p[Math.floor(Math.random()*p.length)];
   used[c.id]=1;return c;
 }
@@ -21497,8 +21761,8 @@ function previewEnemies(f){
   if(state.preview.floor===f&&state.preview.ids.length===5){
     var found=state.preview.ids.map(function(id){
       return codex().find(function(c){return c.id===id;});});
-    /* 旧プレビューにウチチン・かえるちゃんが残っていたら抽選し直す */
-    if(found.every(function(c){return !!c&&c.id!=="uchichin"&&c.id!=="kaeruchan";}))return found;
+    /* 旧プレビューに除外キャラが残っていたら抽選し直す */
+    if(found.every(function(c){return !!c&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3";}))return found;
   }
   var out=rollEnemies(f);
   state.preview={floor:f,ids:out.map(function(c){return c.id;})};
@@ -22363,7 +22627,7 @@ window.__resubaStats={send:send};
       return f.label;}).join("＋");
   }
   CODEX.forEach(function(c){
-    if(c.id==="god"||c.id==="uchichin"||c.id==="kaeruchan")return; /* kaeruchan-implement-20261214: 指定数値を上書きしない */
+    if(c.id==="god"||c.id==="uchichin"||c.id==="kaeruchan"||c.id==="uchichin-ss3")return; /* 指定数値を上書きしない */
     var t=TIER[c.rarity];if(!t)return;
     var pr=PROF[c.id];if(!pr)return;
     if(!NAMED[c.id]&&PASSIVES[c.id]&&pr.passive){
@@ -23354,7 +23618,7 @@ scan();
 <script id="ext-img-loader">
 (function(){try{
 if(window.__extImgLoader)return;window.__extImgLoader=true;
-var FILES=["img/god-card.txt", "img/god-sprite.txt", "img/kaeruchan-card.txt", "img/kaeruchan-chidori-1.txt", "img/kaeruchan-chidori-2.txt", "img/kaeruchan-chidori-3.txt", "img/kaeruchan-sprite.txt", "img/kaeruchan-susanoo-summon.txt", "img/kaeruchan-susanoo.txt", "img/neko-card.txt", "img/neko-sprite.txt", "img/uchichin-card.txt", "img/uchichin-sprite.txt", "img/uchichin-super.txt"];
+var FILES=["img/god-card.txt", "img/god-sprite.txt", "img/kaeruchan-card.txt", "img/kaeruchan-chidori-1.txt", "img/kaeruchan-chidori-2.txt", "img/kaeruchan-chidori-3.txt", "img/kaeruchan-sprite.txt", "img/kaeruchan-susanoo-summon.txt", "img/kaeruchan-susanoo.txt", "img/neko-card.txt", "img/neko-sprite.txt", "img/uchichin-card.txt", "img/uchichin-sprite.txt", "img/uchichin-super.txt", "img/uchichin-ss3-card.txt", "img/uchichin-ss3-sprite.txt"];
 var cache={};
 function load(p){if(!cache[p]){try{cache[p]=fetch(p).then(function(r){return r.text();}).then(function(t){return "data:image/webp;base64,"+t.trim();}).catch(function(){return p;});}catch(e){cache[p]=Promise.resolve(p);}}return cache[p];}
 /* heat-loop-20261214-26: 先読みをアイドル時へ遅延(省データ時は無効) */(function(){try{if(navigator.connection&&navigator.connection.saveData)return;var go=function(){FILES.forEach(load);};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,3000);}catch(e){}})();
@@ -23438,6 +23702,170 @@ body:has(#fd-modal.on) #sg-formation-body .fa-slot::before,
 body:has(#fd-modal.on) #sg-formation-body .fa-slot::after,
 body:has(#fd-modal.on) #sg-formation-body .fa-slot *::before,
 body:has(#fd-modal.on) #sg-formation-body .fa-slot *::after{will-change:auto!important}
+</style>
+
+<!-- uchichin-ss3-implement-20261214: LR 覚醒した才能！ウチチン カード装飾・バトルスプライト・技アニメ -->
+<style id="uchichin-ss3-style">
+.neko-lr.ss3-lr{background:#140d02!important}
+.neko-lr .ss3-art{object-position:center 30%}
+/* 超 大玉螺旋丸：既存螺旋丸220pxの6倍サイズ指定（画面内に収まるよう表示は上限付き・発動時だけ） */
+.uchi-rasengan.ss3-rasengan{width:1320px!important;height:1320px!important;max-width:180vw;max-height:180vw;z-index:44;
+ background:radial-gradient(circle at 42% 40%,rgba(255,255,255,.98),rgba(255,236,170,.85) 30%,rgba(255,200,60,.55) 52%,rgba(255,150,0,.18) 74%,transparent 82%);
+ box-shadow:0 0 140px 50px rgba(255,205,60,.65),inset 0 0 90px rgba(255,255,255,.9)}
+/* オメガかめはめ波：既存光線162pxの6倍サイズ指定（表示上限付き・発動中だけ） */
+.uchi-beam.ss3-beam{height:972px!important;max-height:120vh;z-index:43;
+ background:linear-gradient(180deg,transparent,rgba(255,200,60,.35) 18%,rgba(255,240,190,.92) 38%,#fff 50%,rgba(255,240,190,.92) 62%,rgba(255,200,60,.35) 82%,transparent);
+ filter:drop-shadow(0 0 60px rgba(255,205,60,.9))}
+.uchi-charge.ss3-charge{width:1020px!important;height:1020px!important;max-width:170vw;max-height:170vw;z-index:44;
+ background:radial-gradient(circle,rgba(255,255,255,.98),rgba(255,236,170,.85) 42%,rgba(255,180,0,.28) 72%,transparent 80%);
+ box-shadow:0 0 60px 20px rgba(255,205,60,.7)}
+.uchi-impact.ss3-impact{width:1980px!important;height:1980px!important;max-width:220vw;max-height:220vw;z-index:44;
+ background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,236,170,.7) 40%,rgba(255,170,0,.22) 68%,transparent 78%);
+ box-shadow:0 0 120px 42px rgba(255,205,60,.65)}
+@media (prefers-reduced-motion: reduce){
+ .uchi-rasengan.ss3-rasengan i,.uchi-beam.ss3-beam,.uchi-charge.ss3-charge,.uchi-impact.ss3-impact{animation:none!important}
+}
+
+/* uchichin-ss3-xr-20261214: XR虹色グロー枠（LR赤雷の上） */
+.r-XR{color:#ff8aff;text-shadow:0 0 10px rgba(255,77,255,.9),0 0 18px rgba(77,201,255,.7)}
+.rar-XR{border:3px solid #ff4dff!important;color:#fff;background:radial-gradient(ellipse at 50% 0%,rgba(255,77,255,.4),transparent 60%),linear-gradient(160deg,#241033,#0d0518 55%,#000);
+ box-shadow:0 0 26px rgba(255,77,255,.8),0 0 52px rgba(77,201,255,.55),inset 0 0 28px rgba(255,217,77,.35)}
+.neko-lr.ss3-lr{background:#0d0518!important;border-color:#ff4dff!important;
+ box-shadow:0 0 26px rgba(255,77,255,.85),0 0 54px rgba(77,201,255,.6),0 0 80px rgba(255,217,77,.35),inset 0 0 30px rgba(255,77,255,.4)!important}
+.neko-lr.ss3-lr .neko-band{background:linear-gradient(90deg,#ff3b30,#ff9500,#ffd94d,#3ddc84,#4dc9ff,#7a5cff,#ff4dff)!important}
+.neko-lr.ss3-lr .neko-innerline{border-color:rgba(255,255,255,.85)!important;box-shadow:inset 0 0 0 1px rgba(255,77,255,.8),0 0 14px rgba(77,201,255,.8)}
+.neko-lr.ss3-lr .neko-bolt .b-crimson{stroke:#ff4dff}
+.neko-lr.ss3-lr .neko-bolt .b-thin{stroke:#4dc9ff}
+.neko-lr.ss3-lr .neko-bolt .b-fork{stroke:#ffd94d}
+.neko-lr.ss3-lr .neko-bolt .b-peri{stroke:#7a5cff}
+/* 虹エネルギーが雷のように枠を回る（図鑑カードのみ・画面外はneko-pausedで停止） */
+.cdx-card.ss3-lr .neko-bolt polyline{stroke-dasharray:26 18;animation:xrBoltRun 1.1s linear infinite}
+.cdx-card.ss3-lr.neko-paused .neko-bolt polyline{animation-play-state:paused}
+@keyframes xrBoltRun{to{stroke-dashoffset:-88}}
+/* 編成一覧など大量表示は静止化（発熱対策） */
+.sg-mini.ss3-lr *,.sg-slot.ss3-lr *{animation:none!important}
+.xr-tag{font-weight:900;letter-spacing:.14em;color:#fff;text-align:center;
+ background:linear-gradient(90deg,#ff3b30,#ff9500,#ffd94d,#3ddc84,#4dc9ff,#7a5cff,#ff4dff);border-radius:6px;padding:1px 0;margin-top:2px}
+.xr-thumb{box-shadow:0 0 0 2px #ff4dff,0 0 16px rgba(255,77,255,.8),0 0 28px rgba(77,201,255,.5)}
+.xr-thumb i{background:linear-gradient(90deg,#ff3b30,#ffd94d,#3ddc84,#4dc9ff,#ff4dff)!important;color:#fff!important}
+.xr-bar{background:linear-gradient(90deg,#ff3b30,#ff9500,#ffd94d,#3ddc84,#4dc9ff,#7a5cff,#ff4dff)!important;color:#fff!important}
+.uchi-upg-card{position:relative}
+.xr-frame-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;mix-blend-mode:screen;z-index:5}
+@media (prefers-reduced-motion: reduce){.cdx-card.ss3-lr .neko-bolt polyline{animation:none!important}}
+</style>
+<script id="uchichin-ss3-card-js">
+(function(){try{
+if(window.__uchichinSS3Card)return;window.__uchichinSS3Card=true;
+var CARD_ART="img/uchichin-ss3-card.txt";
+var SPRITE_ART="img/uchichin-ss3-sprite.txt";
+var BOLT='<svg class="neko-bolt" viewBox="0 0 100 152" preserveAspectRatio="none" aria-hidden="true">'
+ +'<polyline class="b-peri" points="1,1 99,1 99,151 1,151 1,1"/>'
+ +'<polyline class="b-crimson" points="2,14 6,34 3,52 7,74 3,96 6,118 2,140"/>'
+ +'<polyline class="b-crimson" points="98,12 94,32 97,54 93,76 97,98 94,120 98,142"/>'
+ +'<polyline class="b-thin" points="14,2 32,6 50,3 68,6 86,2"/>'
+ +'<polyline class="b-thin" points="14,150 34,146 52,149 70,146 88,150"/>'
+ +'<polyline class="b-fork" points="3,30 14,44 10,44 20,58"/>'
+ +'<polyline class="b-fork" points="97,34 86,48 90,48 80,62"/>'
+ +'<polyline class="b-fork" points="4,122 15,110 11,110 21,98"/>'
+ +'<polyline class="b-fork" points="96,118 85,106 89,106 79,94"/>'
+ +'</svg>';
+function embers(n){
+ var s='<span class="neko-embers" aria-hidden="true">';
+ for(var i=0;i<n;i++){
+  var x=(i*37)%96+2,sz=2+(i%3),dur=(2.6+(i%7)*0.55)/0.7,delay=-((i*0.37)%4);
+  s+='<i style="left:'+x+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+dur.toFixed(2)+'s;animation-delay:'+delay.toFixed(2)+'s"></i>';
+ }
+ return s+'</span>';
+}
+var ss3IO=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){e.target.classList.toggle("neko-paused",!e.isIntersecting||document.hidden);});
+},{rootMargin:"40px"}):null;
+function decorate(el,emberCount){
+ if(!el||el.classList.contains("neko-lr"))return;
+ el.classList.add("neko-lr");el.classList.add("ss3-lr");
+ if(ss3IO)ss3IO.observe(el);
+ el.insertAdjacentHTML("afterbegin",
+   '<img class="neko-art ss3-art" src="'+CARD_ART+'" alt="">'
+  +'<span class="neko-holo"></span>'+embers(emberCount)
+  +'<span class="neko-sweep"><i></i></span>'+BOLT
+  +'<span class="neko-band"></span><span class="neko-innerline"></span>');
+}
+function decorateCodex(){
+ var el=document.querySelector('.cdx-card[data-id="uchichin-ss3"]');
+ if(!el)return;
+ decorate(el,60);
+ var foot=el.querySelector(".foot");
+ if(foot&&!foot.dataset.ss3Bar){
+  foot.dataset.ss3Bar="1";
+  foot.innerHTML='<div class="nm">🐄 覚醒ウチチン</div><div class="pw">9,999,999</div><div class="xr-tag">XR</div>';
+ }
+}
+function decorateFormation(){
+ document.querySelectorAll('.sg-mini[data-card="uchichin-ss3"]').forEach(function(el){decorate(el,30);});
+ document.querySelectorAll(".sg-slot").forEach(function(el){
+  var nm=el.querySelector(".nm");
+  if(nm&&nm.textContent.trim().indexOf("覚醒した才能")===0)decorate(el,30);
+ });
+}
+function battleSprite(){
+ document.querySelectorAll(".ab-unit").forEach(function(el){
+  var nm=el.querySelector(".ab-name"),face=el.querySelector(".ab-face");
+  if(!nm||!face||face.querySelector("img"))return;
+  if(nm.textContent.trim().indexOf("覚醒した才能")===0)
+   face.innerHTML='<img class="lr-battle" src="'+SPRITE_ART+'" alt="覚醒した才能！ウチチン">';
+ });
+ document.querySelectorAll(".ab-card").forEach(function(el){
+  var nm=el.querySelector(".cn"),cf=el.querySelector(".cf");
+  if(!nm||!cf||cf.querySelector("img"))return;
+  if(nm.textContent.trim().indexOf("覚醒した才能")===0)
+   cf.innerHTML='<img class="kaeru-card-img" src="'+SPRITE_ART+'" alt="">';
+ });
+}
+function scan(){try{decorateCodex();decorateFormation();battleSprite();}catch(e){}}
+var pending=false;
+function schedule(){if(pending)return;pending=true;
+ requestAnimationFrame(function(){pending=false;scan();});}
+["cdx-grid","sg-formation-body","ab-units","ab-cards"].forEach(function(id){
+ var el=document.getElementById(id);
+ if(el&&window.MutationObserver)new MutationObserver(schedule).observe(el,{childList:true,subtree:true});
+});
+if(typeof window.renderCodex==="function"&&!window.renderCodex.__ss3Wrapped){
+ var origRC=window.renderCodex;
+ var wrappedRC=function(){var r=origRC.apply(this,arguments);schedule();return r;};
+ wrappedRC.__ss3Wrapped=true;window.renderCodex=wrappedRC;
+}
+window.__UCHICHIN_SS3={cardArt:CARD_ART,spriteArt:SPRITE_ART,scan:scan,
+ loadGif:function(img){ /* 雷GIFは詳細画面の主役1枚のみ・開いた時だけ読み込む（発熱対策） */
+  if(!img||img.dataset.ss3Gif||typeof fetch!=="function")return;
+  img.dataset.ss3Gif="1";
+  fetch("img/uchichin-ss3-lightning.txt",{cache:"force-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+  .then(function(txt){
+   var bin=atob(txt.replace(/\s/g,"")),arr=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+   var url=URL.createObjectURL(new Blob([arr],{type:"image/gif"}));
+   if(document.body.contains(img))img.src=url; else URL.revokeObjectURL(url);
+  }).catch(function(){});
+ },
+ loadFrame:function(img){ /* XR枠GIF案10は詳細画面の主役1枚のみ */
+  if(!img||img.dataset.xrFrame||typeof fetch!=="function")return;
+  img.dataset.xrFrame="1";
+  fetch("img/xr-frame-10.txt",{cache:"force-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+  .then(function(txt){
+   var bin=atob(txt.replace(/\s/g,"")),arr=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+   var url=URL.createObjectURL(new Blob([arr],{type:"image/gif"}));
+   if(document.body.contains(img))img.src=url; else URL.revokeObjectURL(url);
+  }).catch(function(){});
+ }};
+scan();
+}catch(e){}})();
+</script>
+
+
+<!-- heat-loop-20261214-31: 編成画面ボタン照りを7s周期・帯幅30%に間引き常時合成を削減 -->
+<style id="heat-loop31-style">
+#scr-formation .sg-bigbtn::after,
+#scr-formation .sg-btn.primary::after{animation-duration:7s!important;width:30%}
 </style>
 </body>
 </html>
