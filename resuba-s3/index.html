@@ -23413,5 +23413,25 @@ body:has(#fd-modal.on) #sg-formation-body .rar::after{visibility:hidden!importan
 #sg-formation-body.heat-scrolling .fa-slot.rar::after,
 #sg-formation-body.heat-idle .fa-slot.rar::after{visibility:hidden!important}
 </style>
+
+<!-- heat-loop-20261214-30: スクロール中/アイドル時/モーダル表示中は編成中5枚の疑似要素will-changeも解除しGPUレイヤーを解放 -->
+<style id="heat-loop30-style">
+#sg-formation-body.heat-scrolling .fa-slot::before,
+#sg-formation-body.heat-scrolling .fa-slot::after,
+#sg-formation-body.heat-scrolling .fa-slot *::before,
+#sg-formation-body.heat-scrolling .fa-slot *::after,
+#sg-formation-body.heat-idle .fa-slot::before,
+#sg-formation-body.heat-idle .fa-slot::after,
+#sg-formation-body.heat-idle .fa-slot *::before,
+#sg-formation-body.heat-idle .fa-slot *::after,
+body:has(.sg-modal.on) #sg-formation-body .fa-slot::before,
+body:has(.sg-modal.on) #sg-formation-body .fa-slot::after,
+body:has(.sg-modal.on) #sg-formation-body .fa-slot *::before,
+body:has(.sg-modal.on) #sg-formation-body .fa-slot *::after,
+body:has(#fd-modal.on) #sg-formation-body .fa-slot::before,
+body:has(#fd-modal.on) #sg-formation-body .fa-slot::after,
+body:has(#fd-modal.on) #sg-formation-body .fa-slot *::before,
+body:has(#fd-modal.on) #sg-formation-body .fa-slot *::after{will-change:auto!important}
+</style>
 </body>
 </html>
