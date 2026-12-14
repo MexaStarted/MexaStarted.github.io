@@ -23969,5 +23969,11 @@ scan();
 #sg-formation-body.heat-lowbatt .sg-bigbtn::after,
 #sg-formation-body.heat-lowbatt .sg-btn.primary::after{animation-play-state:paused!important;visibility:hidden!important}
 </style>
+
+<!-- heat-loop-20261214-33: 低バッテリー時は一覧疑似要素(粒子層/照り)も非表示にし合成から外す(低性能時と同等化) -->
+<style id="heat-loop33-style">
+#sg-formation-body.heat-lowbatt .fa-mini::before,
+#sg-formation-body.heat-lowbatt .fa-mini::after{display:none!important}
+</style>
 </body>
 </html>
