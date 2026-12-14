@@ -1027,7 +1027,12 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
        (HUD読み取り・ホーム注入・ガチャ記録innerHTML書き換え)も編成表示中は
        スキップ。innerHTML書き換えはbody監視Observer群を起こすため特に止める。
        編成を離れた後の次回実行で追いつく */
-    if(typeof fn==="function"&&(fn.name==="battleTick"||fn.name==="watch"||fn.name==="scanBattle"||fn.name==="addTiles"||fn.name==="gachaPoll"||fn.name==="cleanup"||fn.name==="scan")){
+    /* heat-loop-20261214-53: 匿名ラッパー経由のscan/ultScan/buildCard/
+       scanBattle/updateChip定期実行6本+有限リトライ2本も編成表示中は
+       スキップ(戦闘/ホーム/ガチャ専用のDOM走査。離脱後の実行で追いつく)。
+       画面遷移検知など他用途の匿名タイマーは対象外 */
+    var anonScan=typeof fn==="function"&&!fn.name&&/\b(scan|ultScan|buildCard|scanBattle|updateChip)\s*\(/.test(String(fn));
+    if(typeof fn==="function"&&(anonScan||fn.name==="battleTick"||fn.name==="watch"||fn.name==="scanBattle"||fn.name==="addTiles"||fn.name==="gachaPoll"||fn.name==="cleanup"||fn.name==="scan")){
       var orig=fn;
       args[0]=function(){
         var f=document.getElementById("scr-formation");
@@ -24733,5 +24738,6 @@ body:has(#scr-formation.active),body[data-screen="scr-formation"]{filter:none!im
 <!-- heat-loop-20261214-50: 編成表示中はaddTiles/gachaPollもスキップ(毎秒のホームDOM走査停止) -->
 <!-- heat-loop-20261214-51: 編成表示中はcleanup定期実行もスキップ(全画面DOM走査停止、dataset.screenのみ維持) -->
 <!-- heat-loop-20261214-52: 編成表示中はscan定期実行2本もスキップ(戦闘/ホーム/ガチャ専用、innerHTML書き換え停止) -->
+<!-- heat-loop-20261214-53: 匿名ラッパー経由のscan系定期実行も編成表示中スキップ -->
 </body>
 </html>
