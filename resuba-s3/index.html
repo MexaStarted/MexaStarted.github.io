@@ -1008,6 +1008,47 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
     window.MutationObserver=GovernedMO;
   }
   var nativeSetInterval=window.setInterval;
+  /* heat-loop-20261215-57: body subtree監視のMutationObserver(57個)は
+     編成の再描画などタスクをまたぐDOM変更のたびに全DOM走査を繰り返す。
+     編成表示中だけコールバックを次フレームへ集約し(描画前に届くので
+     装飾の見た目は不変)、1フレーム内の複数走査を1回にまとめる。
+     編成以外・body以外の監視は従来通り即時 */
+  if(window.MutationObserver&&!window.__heatMO57){
+    window.__heatMO57=1;
+    var NativeMO57=window.MutationObserver;
+    window.MutationObserver=function(cb){
+      var pending57=[],scheduled57=false,bodyObs57=false,dead57=false;
+      function flush57(){
+        scheduled57=false;
+        if(dead57||!pending57.length){pending57=[];return;}
+        var recs=pending57;pending57=[];
+        try{cb(recs,obs57);}catch(err){}
+      }
+      var obs57=new NativeMO57(function(recs){
+        if(!bodyObs57||dead57){try{cb(recs,obs57);}catch(err){}return;}
+        var f=document.getElementById("scr-formation");
+        if(!(f&&f.classList.contains("active"))){try{cb(recs,obs57);}catch(err){}return;}
+        for(var i=0;i<recs.length;i++)pending57.push(recs[i]);
+        if(pending57.length>5000){flush57();return;}
+        if(!scheduled57){scheduled57=true;
+          if(window.requestAnimationFrame)requestAnimationFrame(flush57);
+          else nativeSetTimeout(flush57,16);}
+      });
+      var nativeObserve57=obs57.observe.bind(obs57);
+      var nativeDisconnect57=obs57.disconnect.bind(obs57);
+      var nativeTake57=obs57.takeRecords.bind(obs57);
+      obs57.observe=function(target,opts){
+        if(target===document.body)bodyObs57=true;
+        return nativeObserve57(target,opts);
+      };
+      obs57.disconnect=function(){dead57=true;pending57=[];return nativeDisconnect57();};
+      obs57.takeRecords=function(){
+        var recs=pending57.concat(nativeTake57());pending57=[];return recs;
+      };
+      return obs57;
+    };
+    window.MutationObserver.prototype=NativeMO57.prototype;
+  }
   /* heat-loop-20261214-54: 戦闘専用の匿名定期実行44本(scr-autoガード42本+
      ab-nums掃除+ab-cutin監視)は編成表示中も各自起きてquerySelectorで
      戻るだけだった。起床回数自体を減らすため、編成表示中は個別タイマーを
@@ -24442,7 +24483,7 @@ function battleSprite(){
   var nm=el.querySelector(".cn"),cf=el.querySelector(".cf");
   if(!nm||!cf||cf.querySelector("img"))return;
   if(nm.textContent.trim().indexOf("かえるちゃん")===0)
-   cf.innerHTML='<img class="kaeru-card-img" src="'+SPRITE_ART+'" alt="">';
+   cf.innerHTML='<img decoding="async" class="kaeru-card-img" src="'+SPRITE_ART+'" alt="">';
  });
 }
 function scan(){try{decorateCodex();decorateFormation();battleSprite();}catch(e){}}
@@ -24709,7 +24750,7 @@ function battleSprite(){
   var nm=el.querySelector(".cn"),cf=el.querySelector(".cf");
   if(!nm||!cf||cf.querySelector("img"))return;
   if(nm.textContent.trim().indexOf("覚醒した才能")===0)
-   cf.innerHTML='<img class="kaeru-card-img" src="'+SPRITE_ART+'" alt="">';
+   cf.innerHTML='<img decoding="async" class="kaeru-card-img" src="'+SPRITE_ART+'" alt="">';
  });
 }
 function scan(){try{decorateCodex();decorateFormation();battleSprite();}catch(e){}}
@@ -25004,7 +25045,7 @@ function battleSprite(){
   var nm=el.querySelector(".cn"),cf=el.querySelector(".cf");
   if(!nm||!cf||cf.querySelector("img"))return;
   if(nm.textContent.trim().indexOf("覚醒かえるちゃん")===0)
-   cf.innerHTML='<img class="kaeru-card-img" src="'+SPRITE_ART+'" alt="">';
+   cf.innerHTML='<img decoding="async" class="kaeru-card-img" src="'+SPRITE_ART+'" alt="">';
  });
  /* バトル終了・再戦で世界樹を残さない */
  var field=document.getElementById("ab-field");
@@ -25234,5 +25275,6 @@ scan();
 
 <!-- heat-loop-20261214-55: スキップ対象タイマー18本も駐車方式へ統合し編成表示中の起床を共有見張り1本に集約 -->
 <!-- heat-loop-20261215-56: 画面遷移検知タイマーも編成表示中は駐車(入場検知は1回実行)+詳細/一覧画像decoding=async -->
+<!-- heat-loop-20261215-57: body監視MutationObserverのコールバックを編成表示中は次フレームへ集約+かえるちゃんカード画像decoding=async -->
 </body>
 </html>
