@@ -1008,6 +1008,32 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
     window.MutationObserver=GovernedMO;
   }
   var nativeSetInterval=window.setInterval;
+  /* heat-loop-20261214-54: 戦闘専用の匿名定期実行44本(scr-autoガード42本+
+     ab-nums掃除+ab-cutin監視)は編成表示中も各自起きてquerySelectorで
+     戻るだけだった。起床回数自体を減らすため、編成表示中は個別タイマーを
+     止めて駐車し、共有見張り1本(1秒)で離脱を検知してずらして再開する。
+     編成以外では従来周期で実行。clearIntervalは駐車IDにも対応 */
+  var nativeSetTimeout=window.setTimeout,nativeClearInterval=window.clearInterval;
+  var parkedTimers=[],parkedSeq=0,parkedChecker=null,parkedAll=[];
+  function formationActive54(){var f=document.getElementById("scr-formation");return !!(f&&f.classList.contains("active"));}
+  function ensureParkedChecker54(){if(!parkedChecker)parkedChecker=nativeSetInterval(parkCheck54,1000);}
+  function parkCheck54(){
+    if(formationActive54())return;
+    var list=parkedTimers.splice(0);
+    if(parkedChecker){nativeClearInterval(parkedChecker);parkedChecker=null;}
+    list.forEach(function(e,i){if(!e.cancelled)e.timer=nativeSetTimeout(function(){runParked54(e);},i*40);});
+  }
+  function runParked54(e){
+    if(e.cancelled)return;
+    if(formationActive54()){if(parkedTimers.indexOf(e)<0)parkedTimers.push(e);ensureParkedChecker54();return;}
+    try{e.fn.apply(window,e.args);}catch(err){}
+    if(!e.cancelled)e.timer=nativeSetTimeout(function(){runParked54(e);},e.delay);
+  }
+  window.clearInterval=function(id){
+    for(var i=0;i<parkedAll.length;i++){var e=parkedAll[i];
+      if(e.id===id){e.cancelled=true;if(e.timer)nativeClearInterval(e.timer);return;}}
+    return nativeClearInterval(id);
+  };
   var slowNames={cleanup:1,scan:1,scanBattle:1,gachaPoll:1,watch:1,addTiles:1,ultScan:1,buildCard:1};
   window.setInterval=function(fn,delay){
     var args=[].slice.call(arguments);
@@ -1032,6 +1058,13 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
        スキップ(戦闘/ホーム/ガチャ専用のDOM走査。離脱後の実行で追いつく)。
        画面遷移検知など他用途の匿名タイマーは対象外 */
     var anonScan=typeof fn==="function"&&!fn.name&&/\b(scan|ultScan|buildCard|scanBattle|updateChip)\s*\(/.test(String(fn));
+    /* heat-loop-20261214-54: 戦闘専用匿名タイマーは駐車方式へ(上記参照) */
+    if(typeof fn==="function"&&!fn.name&&typeof args[1]==="number"&&args[1]>=200&&/(scr-auto|ab-nums|ab-cutin)/.test(String(fn))){
+      var entry={id:900000000+(++parkedSeq),fn:fn,delay:args[1],args:args.slice(2),cancelled:false,timer:null};
+      parkedAll.push(entry);
+      entry.timer=nativeSetTimeout(function(){runParked54(entry);},entry.delay);
+      return entry.id;
+    }
     if(typeof fn==="function"&&(anonScan||fn.name==="battleTick"||fn.name==="watch"||fn.name==="scanBattle"||fn.name==="addTiles"||fn.name==="gachaPoll"||fn.name==="cleanup"||fn.name==="scan")){
       var orig=fn;
       args[0]=function(){
@@ -24739,5 +24772,6 @@ body:has(#scr-formation.active),body[data-screen="scr-formation"]{filter:none!im
 <!-- heat-loop-20261214-51: 編成表示中はcleanup定期実行もスキップ(全画面DOM走査停止、dataset.screenのみ維持) -->
 <!-- heat-loop-20261214-52: 編成表示中はscan定期実行2本もスキップ(戦闘/ホーム/ガチャ専用、innerHTML書き換え停止) -->
 <!-- heat-loop-20261214-53: 匿名ラッパー経由のscan系定期実行も編成表示中スキップ -->
+<!-- heat-loop-20261214-54: 戦闘専用匿名タイマー44本を編成表示中は駐車し共有見張り1本に集約 -->
 </body>
 </html>
