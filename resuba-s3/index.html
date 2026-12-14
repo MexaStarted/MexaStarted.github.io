@@ -24436,5 +24436,22 @@ modals.forEach(function(m){new MutationObserver(sync).observe(m,{attributes:true
 document.addEventListener("visibilitychange",sync);
 }catch(e){}})();
 </script>
+
+<!-- heat-loop-20261214-39: 覚醒かえるちゃん巨大グロー影と下部ナビ影のぼかし縮小 -->
+<style id="heat-loop39-style">
+#sg-formation-body .fa-mini.awkaeru-lr,#sg-formation-body .sg-mini.awkaeru-lr{box-shadow:0 0 6px rgba(255,77,255,.85),0 0 10px rgba(122,92,255,.6),inset 0 0 8px rgba(255,77,255,.4)!important}
+#sg-formation-body .fa-slot.awkaeru-lr,#sg-formation-body .sg-slot.awkaeru-lr{box-shadow:0 0 14px rgba(255,77,255,.85),0 0 24px rgba(122,92,255,.6),inset 0 0 14px rgba(255,77,255,.4)!important}
+#sg-formation-body.heat-scrolling .awkaeru-lr,
+#sg-formation-body.heat-idle .awkaeru-lr,
+body:has(.sg-modal.on) #sg-formation-body .awkaeru-lr,
+body:has(#fd-modal.on) #sg-formation-body .awkaeru-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}
+#sg-formation-body.heat-low .fa-mini.awkaeru-lr,#sg-formation-body.heat-low .sg-mini.awkaeru-lr,
+#sg-formation-body.heat-lowbatt .fa-mini.awkaeru-lr,#sg-formation-body.heat-lowbatt .sg-mini.awkaeru-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}
+@media (prefers-reduced-data: reduce){
+#sg-formation-body .fa-mini.awkaeru-lr,#sg-formation-body .sg-mini.awkaeru-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}
+}
+#scr-formation .sg-bottomnav{box-shadow:0 -6px 12px rgba(0,0,0,.45)}
+#scr-formation .sg-bottomnav button.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(91,61,240,.45)}
+</style>
 </body>
 </html>
