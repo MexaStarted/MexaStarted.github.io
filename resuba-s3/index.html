@@ -22719,5 +22719,13 @@ document.addEventListener("visibilitychange",function(){
 }catch(e){}})();
 </script>
 
+
+<!-- heat-loop-20261214-14: タップ即応(touch-action)+タップ/長押し再描画削減 -->
+<style id="heat-loop14-style">
+#sg-formation-body{-webkit-tap-highlight-color:transparent}
+#sg-formation-body .fa-mini,#sg-formation-body .fa-slot,#sg-formation-body .fa-more,#sg-formation-body .fa-bulk{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#sg-formation-body .fa-mini img,#sg-formation-body .fa-slot img{-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+</style>
+
 </body>
 </html>
