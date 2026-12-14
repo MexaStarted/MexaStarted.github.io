@@ -21469,20 +21469,26 @@ function openDetail(id,art,slotIdx){
  if(sel)sel.addEventListener("click",function(){
    try{formationSlot=slotIdx;equipChar=id;}catch(e){}
    modal.classList.remove("on");
-   if(window.SG&&SG.renderFormation)SG.renderFormation();
+   /* heat-loop-20261214-41b: 枠選択は全再構築せず.sel付け替えのみ */
+   document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(x){x.classList.toggle("sel",Number(x.dataset.slot)===slotIdx);});
+   document.querySelectorAll("#sg-formation-body [data-card]").forEach(function(x){x.classList.toggle("sel",x.dataset.card===id);});
  });
  var sw=document.getElementById("fd-swap");
  if(sw)sw.addEventListener("click",function(){
+   var __heatNoChange=false;
    try{
      var party=SG.save.party,cur=party.indexOf(id);
-     if(cur===formationSlot){equipChar=id;}
+     if(cur===formationSlot){equipChar=id;__heatNoChange=true;}
      else if(cur>=0){var tmp=party[formationSlot];party[formationSlot]=id;party[cur]=tmp;equipChar=id;}
      else{party[formationSlot]=id;equipChar=id;}
      if(typeof saveGame==="function")saveGame();
      if(typeof toast==="function")toast(c.name+" を"+(formationSlot+1)+"枠目に編成");
    }catch(e){}
    modal.classList.remove("on");
-   if(window.SG&&SG.renderFormation)SG.renderFormation();
+   /* heat-loop-20261214-41b: 編成変更なしの場合は.sel付け替えのみ */
+   if(__heatNoChange){
+     document.querySelectorAll("#sg-formation-body [data-card]").forEach(function(x){x.classList.toggle("sel",x.dataset.card===id);});
+   }else if(window.SG&&SG.renderFormation)SG.renderFormation();
  });
 }
 document.addEventListener("click",function(e){
