@@ -20557,7 +20557,7 @@ function fetchMovie(name){
    if(old!==name&&cache[old]){URL.revokeObjectURL(cache[old]);delete cache[old]}}
   delete pending[name];return url}).catch(function(e){delete pending[name];throw e});
  return pending[name]}
-var el=null,video=null,titleEl=null,loadEl=null,tapEl=null,barEl=null,playing=false,unlocked=false;
+var el=null,video=null,titleEl=null,loadEl=null,tapEl=null,barEl=null,playing=false,unlocked=false,playQueueResolve=null;
 function build(){if(el)return;
  el=document.createElement('div');el.id='lrult-movie';el.setAttribute('aria-hidden','true');
  el.innerHTML='<video id="lrult-video" playsinline webkit-playsinline preload="auto"></video>'+
@@ -20584,8 +20584,11 @@ document.addEventListener('pointerdown',function(){
 function prefetchFromBattle(){
  if(typeof AB==='undefined'||!AB||!AB.units)return;
  AB.units.forEach(function(u){var m=movieForUnit(u);if(m)fetchMovie(m).catch(function(){})})}
+var playQueue=Promise.resolve();
 function playLR(name,title){
- if(playing||!FILES[name])return Promise.resolve(false);
+ if(!FILES[name])return Promise.resolve(false);
+ if(playing){playQueue=playQueue.then(function(){return playLR(name,title)});return playQueue;}
+ playQueue=new Promise(function(res){playQueueResolve=res});
  playing=true;build();
  titleEl.textContent=title||'必殺技';
  el.classList.add('on');el.setAttribute('aria-hidden','false');
@@ -20593,6 +20596,7 @@ function playLR(name,title){
  return new Promise(function(resolve){
   var done=false,timer=0;
   function finish(ok){if(done)return;done=true;playing=false;clearTimeout(timer);
+   if(playQueueResolve){var qr=playQueueResolve;playQueueResolve=null;setTimeout(function(){qr(ok)},0);}
    try{video.pause()}catch(e){}
    el.classList.remove('on');el.setAttribute('aria-hidden','true');
    tapEl.classList.remove('on');loadEl.classList.remove('on');
@@ -20608,12 +20612,14 @@ function playLR(name,title){
    video.muted=false;video.volume=1;
    var p=video.play();
    if(p&&p.catch)p.catch(function(){
-    /* 音付き再生がブロックされたら、タップで音声付き再生（音は外さない） */
-    tapEl.classList.add('on');
-    tapEl.onclick=function(){tapEl.classList.remove('on');
-     video.muted=false;video.volume=1;
-     var p2=video.play();
-     if(p2&&p2.catch)p2.catch(function(){finish(false)});};
+    /* ultmovie-fix-20261214b: 音付き自動再生がブロックされたらミュートで即再生し、再生後に音を戻す試行。
+       従来はタップ待ちで止まり、開幕（タップ直後）の覚醒ウチチン以外が流れない不具合になっていた */
+    video.muted=true;
+    var p2=video.play();
+    if(p2&&p2.then)p2.then(function(){
+     setTimeout(function(){try{video.muted=false;video.volume=1}catch(e){}},300);
+    }).catch(function(){finish(false)});
+    else if(p2&&p2.catch)p2.catch(function(){finish(false)});
    });}
   fetchMovie(name).then(function(url){if(done)return;
    loadEl.classList.remove('on');video.src=url;tryPlay();
@@ -20633,7 +20639,7 @@ if(typeof abUlt==='function'&&!abUlt.__lrUlt){
  var wrapped=function(u,f){
   if(window.__ultMovieOff){origAbUlt(u,f);return;}
   var name=movieForUnit(u);
-  if(!name||playing||(typeof AB!=='undefined'&&AB&&AB.over)){origAbUlt(u,f);return;}
+  if(!name||(typeof AB!=='undefined'&&AB&&AB.over)){origAbUlt(u,f);return;} /* ultmovie-fix-20261214b: 同時発動はキューで順番に再生 */
   u.ultGauge=0;
   var title=(name==='pienters')?'マルチバース消滅の波動':(u.ult||'必殺技');
   if(typeof AB!=='undefined'&&AB)AB.cutinUntil=performance.now()+120000;
@@ -22760,6 +22766,7 @@ function play(rarities){
  return new Promise(function(resolve){
   var done=false,timer=0;
   function finish(ok){if(done)return;done=true;playing=false;clearTimeout(timer);
+   if(playQueueResolve){var qr=playQueueResolve;playQueueResolve=null;setTimeout(function(){qr(ok)},0);}
    try{video.pause()}catch(e){}
    el.classList.remove('on');el.setAttribute('aria-hidden','true');
    loadEl.classList.remove('on');
