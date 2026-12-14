@@ -22830,5 +22830,17 @@ document.addEventListener("visibilitychange",function(){
 #sg-formation-body .fa-mini.rar-R::before{animation-duration:9s}
 </style>
 
+
+<!-- heat-loop-20261214-23: 一覧LR影ぼかし縮小+25件目以降/低性能時の雷静止+メタ帯不透明化(overdraw削減) -->
+<style id="heat-loop23-style">
+#sg-formation-body .fa-mini.rar-LR{box-shadow:0 0 7px rgba(255,32,32,.7),inset 0 0 9px rgba(255,32,32,.3)!important}
+#sg-formation-body .fa-mini:nth-child(n+25) .neko-bolt polyline{animation:none!important}
+#sg-formation-body.heat-low .fa-mini .neko-bolt,
+#sg-formation-body.heat-low .fa-mini .neko-holo,
+#sg-formation-body.heat-lowbatt .fa-mini .neko-bolt,
+#sg-formation-body.heat-lowbatt .fa-mini .neko-holo{display:none!important}
+#sg-formation-body .fa-mini .meta{background:#05060d}
+</style>
+
 </body>
 </html>
