@@ -22131,5 +22131,43 @@ body:has(.sg-modal.on) #scr-formation *,body:has(.sg-modal.on) #scr-formation *:
 body:has(#fd-modal.on) #scr-formation *,body:has(#fd-modal.on) #scr-formation *::before,body:has(#fd-modal.on) #scr-formation *::after{animation-play-state:paused!important}
 </style>
 
+
+<!-- heat-loop-20261214-6c: 編成詳細モーダルを本文スクロール+操作フッター固定の構造に変更(sticky末尾方式が初期表示で効かなかったため) -->
+<style id="heat-loop6c-style">
+#fd-card{display:flex;flex-direction:column;overflow:hidden}
+#fd-card .fd-scroll{overflow-y:auto;min-height:0;flex:1 1 auto}
+#fd-card .fd-actions{position:static;flex:0 0 auto;padding-top:10px;background:linear-gradient(180deg,rgba(13,16,36,0),#0d1024 38%)}
+</style>
+<script id="heat-loop6c-js">
+(function(){
+  var card=document.getElementById("fd-card");
+  if(!card)return;
+  var busy=false;
+  function wrap(){
+    if(busy)return;
+    var actions=card.querySelector(":scope > .fd-actions");
+    if(!actions)return;
+    busy=true;
+    try{
+      var scroll=card.querySelector(":scope > .fd-scroll");
+      if(!scroll){
+        scroll=document.createElement("div");
+        scroll.className="fd-scroll";
+        card.insertBefore(scroll,card.firstChild);
+      }
+      var node=card.firstChild;
+      while(node&&node!==actions){
+        var next=node.nextSibling;
+        if(node!==scroll)scroll.appendChild(node);
+        node=next;
+      }
+      if(actions.previousSibling!==scroll)card.insertBefore(scroll,actions);
+    }finally{busy=false;}
+  }
+  new MutationObserver(wrap).observe(card,{childList:true});
+  wrap();
+})();
+</script>
+
 </body>
 </html>
