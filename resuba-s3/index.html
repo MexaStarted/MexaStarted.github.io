@@ -1014,6 +1014,16 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
     if(typeof fn==="function"&&typeof delay==="number"&&delay>=250&&delay<1000){
       if(slowNames[fn.name]||!fn.name)args[1]=2500;
     }
+    /* heat-loop-20261214-48: 戦闘HUD用battleTickは編成画面表示中スキップ
+       (HUDは戦闘専用で編成では不可視。DOM走査の常時実行を止める) */
+    if(typeof fn==="function"&&fn.name==="battleTick"){
+      var orig=fn;
+      args[0]=function(){
+        var f=document.getElementById("scr-formation");
+        if(f&&f.classList.contains("active"))return;
+        return orig.apply(this,arguments);
+      };
+    }
     return nativeSetInterval.apply(window,args);
   };
 })();
@@ -24549,5 +24559,6 @@ body:has(#scr-formation.active),body[data-screen="scr-formation"]{filter:none!im
 @media (prefers-reduced-data: reduce){#sg-formation-body .fa-mini.ss3-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}}
 </style>
 <!-- heat-loop-20261214-47: 特殊カード画像/XR枠imgにdecoding=async(デコードをメインスレッド外へ) -->
+<!-- heat-loop-20261214-48: 編成画面表示中は戦闘HUD用battleTickをスキップ(DOM走査の常時実行停止) -->
 </body>
 </html>
