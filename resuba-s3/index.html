@@ -25340,5 +25340,11 @@ body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-for
 #sg-formation-body .fa-slot.sel.rar-LR{animation-duration:2.4s!important;animation-timing-function:steps(24,end)!important}
 #sg-formation-body .fa-slot.sel.rar-UR{animation-duration:3.6s!important;animation-timing-function:steps(36,end)!important}
 </style>
+
+<!-- heat-loop-20261215-63: 編成画面ボタン照りをleftアニメーション(layout+paint)からtransform(合成のみ)へ変換、見た目不変 -->
+<style id="heat-loop63-style">
+@keyframes heat63Shine{0%,55%{transform:translateX(-200%) skewX(-18deg)}85%,100%{transform:translateX(433%) skewX(-18deg)}}
+#scr-formation .sg-bigbtn::after,#scr-formation .sg-btn.primary::after{left:0!important;animation-name:heat63Shine!important}
+</style>
 </body>
 </html>
