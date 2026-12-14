@@ -25346,5 +25346,15 @@ body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-for
 @keyframes heat63Shine{0%,55%{transform:translateX(-200%) skewX(-18deg)}85%,100%{transform:translateX(433%) skewX(-18deg)}}
 #scr-formation .sg-bigbtn::after,#scr-formation .sg-btn.primary::after{left:0!important;animation-name:heat63Shine!important}
 </style>
+
+<!-- heat-loop-20261215-64: 編成中5枚のLR雷3本明滅を間引き(非選択は主雷のみ1.8s、選択は主雷1.1s+細雷1.8s、枝雷静止) -->
+<style id="heat-loop64-style">
+#sg-formation-body .fa-slot:not(.sel) .neko-bolt .b-crimson{animation-duration:1.8s!important}
+#sg-formation-body .fa-slot:not(.sel) .neko-bolt .b-thin{animation:none!important;opacity:.7}
+#sg-formation-body .fa-slot:not(.sel) .neko-bolt .b-fork{animation:none!important;opacity:.8}
+#sg-formation-body .fa-slot.sel .neko-bolt .b-crimson{animation-duration:1.1s!important}
+#sg-formation-body .fa-slot.sel .neko-bolt .b-thin{animation-duration:1.8s!important}
+#sg-formation-body .fa-slot.sel .neko-bolt .b-fork{animation:none!important;opacity:.8}
+</style>
 </body>
 </html>
