@@ -5093,6 +5093,7 @@ function abStep(dt){ /* balance-fix-20261214 */
     }
     if(u.skillCd<=0&&AB.elapsed>1.2){abSkill(u,f);u.skillCd=((typeof abIsSS3==="function"&&abIsSS3(u))||(typeof abIsAwKaeru==="function"&&abIsAwKaeru(u))||(typeof abJogenId==="function"&&["jogen-oni-ooya","jogen-star1","jogen-kusobaka","god-developer"].includes(abJogenId(u))))?.5: /* jogen-xr-implement-20261214 */rnd(5.4,8.6)*(u.kaeruClone?.5:1);} /* kaeruchan分身CT半分／覚醒ウチチンは技別CT5秒を内部管理 */
     if(u.ultGauge>=100&&AB.elapsed>3&&AB.elapsed>=(u.ultCdUntil||0)
+      &&!(typeof abIsJogen==="function"&&abIsJogen(u,"jogen-star1")&&abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.yggTree&&!t.kaeruSusanoo).length>1) /* god-developer-implement-20261215: 星1必殺は自身も即死するため、敵が残っている間は温存して星1付け替えを続ける */
       &&!(typeof abIsAwKaeru==="function"&&abIsAwKaeru(u)&&!abAwKaeruUltReady(u)) /* kaeruchan-ult-tree-exists-20261215: 世界樹が壊れている間は必殺温存 */
       &&!u.kaeruClone /* 分身は必殺技を使えない */
       &&!(typeof abIsSS3==="function"&&abIsSS3(u)) /* 覚醒ウチチンの必殺は開始時強制発動のみ */
@@ -5710,6 +5711,7 @@ function abSS3ApplyPassive(u){
   if(u.ss3PassiveApplied)return;
   u.ss3PassiveApplied=true;
   u.atk*=200;u.maxhp*=200;u.hp*=200;u.spd*=200;
+  if(u.godDevReality){u.godDevReality.atkBefore*=200;u.godDevReality.hpBefore*=200;u.hp=1;} /* god-developer-implement-20261215 */
   u.crit=Math.min(.95,(u.crit||0)*200);u.dodge=Math.min(.95,(u.dodge||0)*200);
   u.def=Math.min(.82,1-(1-(u.def||0))/200);
   u.range=Math.min(40,(u.range||0)*2);
@@ -6308,7 +6310,7 @@ function abStar1Apply(u,t){
   if(typeof abDebuffImmune==="function"&&abDebuffImmune(t)){abNum(t,"🛡️ デバフ無効（星1を受けない）","buff");return false;}
   t.star1By=u;
   t.star1Saved={atk:t.atk,maxhp:t.maxhp,hp:t.hp,def:t.def,spd:t.spd,crit:t.crit,dodge:t.dodge,range:t.range};
-  t.atk=1;t.maxhp=1;t.hp=1;t.def=0;t.spd=1;t.crit=0;t.dodge=0;t.range=1;
+  t.atk=1;t.maxhp=1;t.hp=1;t.def=0;t.spd=1;t.crit=0;t.dodge=0;t.range=1;t.shield=0; /* god-developer-implement-20261215: 星1はシールドも消える */
   abNum(t,"⭐ 星1（全ステータス1）","debuff",{keep:true});
   abLog(u.name+" が "+t.name+" に星1デバフを付与した！全ステータスが1になった！");
   abUpdateBars();abUpdatePower();
@@ -18750,7 +18752,8 @@ window.SG_UPGRADE43={version:43,images:["home-hero","battle-bg","gacha-banner","
   var demoted=0;
   function setR(c,r){c.rarity=r;SG.GACHA_RARITY[c.id]=r;}
   SG.CODEX.forEach(function(c){
-   if(c.id==="uchichin-ss3"||c.id==="kaeruchan-awakened"||c.id==="jogen-oni-ooya"||c.id==="jogen-star1"||c.id==="jogen-kusobaka"||c.id==="god-developer"){setR(c,"XR");return;} /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */
+   if(c.id==="god-developer"){c.rarity="XR";delete SG.GACHA_RARITY[c.id];return;} /* god-developer-implement-20261215: 敵専用・ガチャ対象外 */
+   if(c.id==="uchichin-ss3"||c.id==="kaeruchan-awakened"||c.id==="jogen-oni-ooya"||c.id==="jogen-star1"||c.id==="jogen-kusobaka"){setR(c,"XR");return;} /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */
    var r=SG.GACHA_RARITY[c.id]||c.rarity;
    if(LR[c.id]){setR(c,"LR");return;}
    if(UR[c.id]){setR(c,"UR");return;}
@@ -25626,6 +25629,12 @@ body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-for
 <!-- heat-loop-20261215-66: 編成画面の火の粉コンテナをoverflow:clip化(スクロール容器生成を回避、見た目不変) -->
 <style id="heat-loop66-style">
 #sg-formation-body .neko-embers,#sg-formation-body .tier-embers{overflow:clip}
+</style>
+
+<!-- heat-loop-20261215-67: 素の編成中枠(R等)と編成画面内ボタンもoverflow:clip化(スクロール容器生成を回避、見た目不変) -->
+<style id="heat-loop67-style">
+#sg-formation-body .fa-slot{overflow:clip}
+#sg-formation-body .sg-btn,#sg-formation-body .sg-bigbtn{overflow:clip}
 </style>
 </body>
 </html>
