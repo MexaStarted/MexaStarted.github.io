@@ -22770,5 +22770,21 @@ document.addEventListener("visibilitychange",function(){
 }
 </style>
 
+
+<!-- heat-loop-20261214-17: 疑似要素(レアリティ照り)の停止漏れ修正+同時アニメーション上限へ統合 -->
+<style id="heat-loop17-style">
+#sg-formation-body.heat-scrolling *::before,#sg-formation-body.heat-scrolling *::after,
+#sg-formation-body.heat-idle *::before,#sg-formation-body.heat-idle *::after{animation-play-state:paused!important}
+#sg-formation-body .fa-mini:nth-child(n+25)::before,
+#sg-formation-body .fa-mini:nth-child(n+25)::after{display:none!important}
+#sg-formation-body .fa-mini::before,#sg-formation-body .fa-mini::after{transition:none!important}
+#sg-formation-body.heat-low .fa-mini::before,
+#sg-formation-body.heat-low .fa-mini::after{display:none!important}
+@media (prefers-reduced-data: reduce){
+#sg-formation-body .fa-mini::before,
+#sg-formation-body .fa-mini::after{display:none!important}
+}
+</style>
+
 </body>
 </html>
