@@ -22786,5 +22786,13 @@ document.addEventListener("visibilitychange",function(){
 }
 </style>
 
+
+<!-- heat-loop-20261214-18: 一覧UR虹枠の回転paint停止+疑似要素filter解除+SSR/SR sweep間引き -->
+<style id="heat-loop18-style">
+#sg-formation-body .fa-mini.rar-UR::after{animation:none!important}
+#sg-formation-body .fa-mini::before,#sg-formation-body .fa-mini::after{filter:none!important}
+#sg-formation-body .fa-mini.rar-SSR::after,#sg-formation-body .fa-mini.rar-SR::after{animation-duration:7.5s}
+</style>
+
 </body>
 </html>
