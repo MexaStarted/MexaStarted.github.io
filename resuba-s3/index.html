@@ -24013,5 +24013,18 @@ body:has(#fd-modal.on) #sg-formation-body .xr-stars{visibility:hidden!important}
 #sg-formation-body .fa-mini .xr-stars{display:none!important}
 }
 </style>
+
+<!-- heat-loop-20261214-36: XR枠画像(blend全面レイヤー)の省電力時合成除外 -->
+<style id="heat-loop36-style">
+#sg-formation-body.heat-scrolling .xr-ai-frame,
+#sg-formation-body.heat-idle .xr-ai-frame,
+body:has(.sg-modal.on) #sg-formation-body .xr-ai-frame,
+body:has(#fd-modal.on) #sg-formation-body .xr-ai-frame{visibility:hidden!important}
+#sg-formation-body.heat-low .fa-mini .xr-ai-frame,
+#sg-formation-body.heat-lowbatt .fa-mini .xr-ai-frame{display:none!important}
+@media (prefers-reduced-data: reduce){
+#sg-formation-body .fa-mini .xr-ai-frame{display:none!important}
+}
+</style>
 </body>
 </html>
