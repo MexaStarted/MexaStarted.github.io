@@ -3871,9 +3871,9 @@ stats:{hp:100,atk:100,def:100,spd:95,sup:70},
 bio:["緑のカエルぬいぐるみ、かえるちゃんが輪廻眼の先へ到達した姿。両目に紫の輪廻眼を宿し、背後には完成体の須佐之男と、惑星を根に抱く世界樹ユグドラシルがそびえる。",
 "無限月読は敵全員のパッシブを書き換え、世界樹は敵の攻撃力の99%を永久に封印する。封印された力は、光の剣と惑星を切り裂く須佐之男の一閃となって返ってくる。"],
 skills:[
-{n:"仙法 ユグドラシル",i:"🌳",pow:"敵攻撃力99%封印",cls:"util",d:"開幕強制発動。画面中央に巨大な世界樹を出現させ、敵全員の攻撃力の99%を吸い取り、世界樹に永久に封印する（敵の攻撃力は残り1%になる）。封印した攻撃力の総量は技2と必殺技の威力になる。世界樹は味方全員のHP合計分のHPを持ち、敵の攻撃で壊せる。ダメージを受けるたび、受けた割合に応じて蓄えた封印攻撃力が敵へ戻り、敵の攻撃力が回復していく（封印総量は減る）。壊れたら残りの封印攻撃力は全て敵に戻って攻撃力は完全回復し、クールタイム30秒後に再発動して再び敵全員の攻撃力を99%封印できる。世界樹はキャラクターではないため、覚醒ウチチンの無敵・デバフ無効では守れない。"},
+{n:"仙法 ユグドラシル",i:"🌳",pow:"敵攻撃力99%封印",cls:"util",d:"開幕強制発動。画面中央に巨大な世界樹を出現させ、敵全員の攻撃力の99%を吸い取り、世界樹に永久に封印する（敵の攻撃力は残り1%になる）。封印した攻撃力の総量は技2と必殺技の威力になる。世界樹は敵全員のHP総量分のHPを持ち、敵の攻撃で壊せる。ダメージを受けるたび、受けた割合に応じて蓄えた封印攻撃力が敵へ戻り、敵の攻撃力が回復していく（封印総量は減る）。壊れたら残りの封印攻撃力は全て敵に戻って攻撃力は完全回復し、クールタイム30秒後に再発動して再び敵全員の攻撃力を99%封印できる。世界樹はキャラクターではないため、覚醒ウチチンの無敵・デバフ無効では守れない。"},
 {n:"真 オーディンソード",i:"🗡️",pow:"封印攻撃力200%×10",cls:"",d:"画面の左上へ瞬間移動し、最もHPの多い敵へ光の剣で突撃して切り刻む。世界樹が吸収した全攻撃力の200%のダメージを10回与える。クールタイム5秒。"},
-{n:"完成体！須佐之男 輪廻天界蹂躙拳",i:"👁️",pow:"封印攻撃力×6000 リアルダメージ",cls:"util",d:"必殺技。惑星よりも遥かに巨大な須佐之男を纏い、次元すら切り裂く刀を抜刀して、数多の惑星をバラバラに切り裂いて破壊する。世界樹に封印された攻撃力の総数に6000倍した数値のリアルダメージ（防御無視・回避/軽減/反射/無敵も無視して確定で入る）を敵全てに与える。"}],
+{n:"完成体！須佐之男 輪廻天界蹂躙拳",i:"👁️",pow:"封印攻撃力×6000 リアルダメージ",cls:"util",d:"必殺技。惑星よりも遥かに巨大な須佐之男を纏い、次元すら切り裂く刀を抜刀して、数多の惑星をバラバラに切り裂いて破壊する。世界樹に封印された攻撃力の総数に6000倍した数値のリアルダメージ（防御無視・回避/軽減/反射/無敵も無視して確定で入る）を敵全てに与える。発動条件：世界樹ユグドラシルのHPが100%（無傷）で、かつ戦闘開始から30秒が経過していること。条件を満たさない間は必殺ゲージがMAXでも発動できず、条件が揃うまで温存される。ただし必殺では敵のHPが最大HPの10%残り、トドメは刺せない。"}],
 passive:"無限月読",
 quote:"「無限月読。――もう、目覚めることはない」",
 reason:"XR（LRの上）― ウチチンウォーズより、輪廻眼の先へ到達した覚醒かえるちゃん。BP 9,999,999（覚醒ウチチンと同格）。"},
@@ -4948,6 +4948,7 @@ function abStep(dt){ /* balance-fix-20261214 */
     }
     if(u.skillCd<=0&&AB.elapsed>1.2){abSkill(u,f);u.skillCd=((typeof abIsSS3==="function"&&abIsSS3(u))||(typeof abIsAwKaeru==="function"&&abIsAwKaeru(u)))?.5:rnd(5.4,8.6)*(u.kaeruClone?.5:1);} /* kaeruchan分身CT半分／覚醒ウチチンは技別CT5秒を内部管理 */
     if(u.ultGauge>=100&&AB.elapsed>3&&AB.elapsed>=(u.ultCdUntil||0)
+      &&!(typeof abIsAwKaeru==="function"&&abIsAwKaeru(u)&&!abAwKaeruUltReady(u)) /* kaeruchan-ult-condition-20261214: 世界樹HP100%＋開始30秒後まで必殺温存 */
       &&!u.kaeruClone /* 分身は必殺技を使えない */
       &&!(typeof abIsSS3==="function"&&abIsSS3(u)) /* 覚醒ウチチンの必殺は開始時強制発動のみ */
       &&!(typeof abIsKaeruchan==="function"&&abIsKaeruchan(u)&&AB.units.some(c=>c.kaeruClone&&c.alive&&c.kaeruOwner===u)) /* 分身中は本体の必殺技が発動できない */
@@ -5824,11 +5825,12 @@ function abAwKaeruTreeLabel(u){ /* yggdrasil-tree-hp-20261214: 世界樹HPバー
     if(barEl)barEl.style.width="0%";
   }
 }
-/* yggdrasil-tree-hp-20261214: 世界樹をHP持ちユニットとして立てる。
-   HP＝発動時点の味方全員の現在HP合計（須佐之男巨人・世界樹自身は除外） */
+/* yggdrasil-tree-hp-20261214 / kaeruchan-ult-condition-20261214:
+   世界樹をHP持ちユニットとして立てる。
+   HP＝発動時点の敵全員の現在HP総量（須佐之男巨人・世界樹自身は除外） */
 function abAwKaeruSpawnTree(u){
-  const mates=AB.units.filter(m=>m.side===u.side&&m.alive&&!m.kaeruSusanoo&&!m.yggTree);
-  const hpSum=Math.max(1,mates.reduce((a,m)=>a+Math.max(0,m.hp),0));
+  const foes=AB.units.filter(m=>m.side!==u.side&&m.alive&&!m.kaeruSusanoo&&!m.yggTree);
+  const hpSum=Math.max(1,foes.reduce((a,m)=>a+Math.max(0,m.hp),0));
   const tree={id:"x-yggdrasil-tree",side:u.side,idx:30+AB.units.length,
     name:"世界樹ユグドラシル",emoji:"🌳",color:"#8aff5e",role:"世界樹",kind:"yggtree",boss:false,
     maxhp:hpSum,hp:hpSum,atk:0,def:0,spd:0,range:0,crit:0,dodge:0,
@@ -5925,7 +5927,7 @@ function abAwKaeruOpening(u){
   });
   abLog(u.name+"「仙法 ユグドラシル」―― 画面中央に巨大な世界樹が出現した！");
   abNum(u,"🌳 仙法 ユグドラシル","crit",{keep:true});
-  abAwKaeruSpawnTree(u); /* yggdrasil-tree-hp-20261214: HP＝味方全員の現在HP合計 */
+  abAwKaeruSpawnTree(u); /* kaeruchan-ult-condition-20261214: HP＝敵全員の現在HP総量 */
   foes.forEach(t=>{
     if(abDebuffImmune(t)){t.yggPendingBy=u; /* デバフ無効が切れた時点で封印される */
       abNum(t,"🛡️ デバフ無効（封印を受けない）","buff");}
@@ -6000,22 +6002,28 @@ function abAwKaeruOdin(u){
   };
   setTimeout(dash,reduced?60:420);
 }
-/* 必殺「完成体！須佐之男 輪廻天界蹂躙拳」：封印攻撃力×6000 リアルダメージ（全無視・確定） */
+/* kaeruchan-ult-condition-20261214: 必殺の発動条件
+   世界樹HP100%（無傷）かつ戦闘開始から30秒経過。未達ならゲージMAXでも温存 */
+function abAwKaeruUltReady(u){
+  const tree=u.yggTreeUnit;
+  return !!tree&&tree.alive&&tree.hp>=tree.maxhp&&(AB.elapsed||0)>=30;
+}
+/* 必殺「完成体！須佐之男 輪廻天界蹂躙拳」：封印攻撃力×6000 リアルダメージ（全無視・確定）。
+   kaeruchan-ult-condition-20261214: 火力はそのまま。ただし敵HPは最大HPの10%残る */
 function abAwKaeruUlt(u){
   const sealed=u.yggSealed||0;
   const dmg=sealed*6000;
   abAwKaeruVoice("ult");
-  abLog(u.name+"「完成体！須佐之男 輪廻天界蹂躙拳」！！封印攻撃力"+abFmt(sealed)+"×6000＝"+abFmt(dmg)+" のリアルダメージを敵全てへ！");
+  abLog(u.name+"「完成体！須佐之男 輪廻天界蹂躙拳」！！封印攻撃力"+abFmt(sealed)+"×6000＝"+abFmt(dmg)+" のリアルダメージを敵全てへ！（敵HPは10%残る）");
   abUchiShake(true);abUchiShake(true);
   try{sfx.ult();}catch(e){}
   abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.yggTree).forEach(t=>{ /* yggdrasil-tree-hp-20261214 */
     if(!t.alive)return;
-    const dealt=Math.min(t.hp,dmg);
-    t.hp-=dmg;u.dealt=(u.dealt||0)+dealt;
+    const floor=t.maxhp*.10; /* kaeruchan-ult-condition-20261214: 必殺ではHP10%残る */
+    const dealt=Math.min(dmg,Math.max(0,t.hp-floor));
+    t.hp-=dealt;u.dealt=(u.dealt||0)+dealt;
     if(u.side==="ally")AB.dmgDealt=(AB.dmgDealt||0)+dealt;
-    abNum(t,"👁️ "+abFmt(dmg),"crit",{keep:true});
-    if(t.hp<=0){t.hp=0;t.alive=false;abNum(t,"戦闘不能","immune");abLog(t.name+" 戦闘不能");
-      if(typeof abKaeruOnDeath==="function")abKaeruOnDeath(t);}
+    abNum(t,"👁️ "+abFmt(dealt),"crit",{keep:true});
   });
   abUpdateBars();abCheckEnd();
 }
@@ -6050,7 +6058,7 @@ function abAwKaeruTick(u,dt){
     }
   }
 }
-window.__AWKAERU={opening:abAwKaeruOpening,odin:abAwKaeruOdin,ult:abAwKaeruUlt,mugenActive:abMugenActive,debuffImmune:abDebuffImmune,tick:abAwKaeruTick,seal:abAwKaeruSeal,treeHit:abAwKaeruTreeHit,recast:abAwKaeruRecast,spawnTree:abAwKaeruSpawnTree}; /* yggdrasil-tree-hp-20261214 */ /* kaeruchan-awakened-implement-20261214: 検証用フック */
+window.__AWKAERU={opening:abAwKaeruOpening,odin:abAwKaeruOdin,ult:abAwKaeruUlt,ultReady:abAwKaeruUltReady, /* kaeruchan-ult-condition-20261214 */mugenActive:abMugenActive,debuffImmune:abDebuffImmune,tick:abAwKaeruTick,seal:abAwKaeruSeal,treeHit:abAwKaeruTreeHit,recast:abAwKaeruRecast,spawnTree:abAwKaeruSpawnTree}; /* yggdrasil-tree-hp-20261214 */ /* kaeruchan-awakened-implement-20261214: 検証用フック */
 function abSkill(u,f){
   if(abIsAwKaeru(u)){abAwKaeruOdin(u);return;} /* kaeruchan-awakened-implement-20261214 */
   if(abIsGod(u)){abGodSkill(u);return;}
@@ -6157,6 +6165,7 @@ function abUchichinUlt(u){
   abUpdateBars();abCheckEnd();
 }
 function abUlt(u,f){
+  if(typeof abIsAwKaeru==="function"&&abIsAwKaeru(u)&&!abAwKaeruUltReady(u)){u.ultGauge=100;return;} /* kaeruchan-ult-condition-20261214: 条件未達なら必殺温存（ゲージ維持） */
   u.ultGauge=0;u.ultCdUntil=(AB.elapsed||0)+14; /* balance-fix-20261214: 必殺クールダウン14秒 */
   const cut=document.getElementById("ab-cutin");
   cut.className=u.boss?"on boss":"on";
@@ -7584,7 +7593,7 @@ shieldStart:v=>"戦闘開始時、自身に最大HP"+v+"%のシールドを付�
 firstGuard:()=>"戦闘中1回だけ、致死ダメージをHP1で耐える（ちくわの犠牲は対象外）。",
 partyAtk:v=>"戦闘開始時、味方全員の攻撃力+"+v+"%（12秒）。",
 godVoid:v=>"敵から受けるダメージを常に"+v+"%軽減し、自身が敵にダメージを与えた時、その30%を回復する。状態異常を受ける確率と持続時間も70%軽減される。",
-mugenTsukuyomi:v=>"戦闘開始時、敵全員のパッシブを無効化し、"+v+"秒間書き換える。書き換え中は毎秒、自身の最大HPの1%が消滅し、技と必殺技が使用不可になり、覚醒かえるちゃんに対して攻撃できない。開幕に「仙法 ユグドラシル」で敵全員の攻撃力の99%を世界樹に永久封印する。", /* kaeruchan-awakened-implement-20261214 */
+mugenTsukuyomi:v=>"戦闘開始時、敵全員のパッシブを無効化し、"+v+"秒間書き換える。書き換え中は毎秒、自身の最大HPの1%が消滅し、技と必殺技が使用不可になり、覚醒かえるちゃんに対して攻撃できない。開幕に「仙法 ユグドラシル」で敵全員の攻撃力の99%を世界樹に永久封印する。自身が攻撃して与えたダメージの数値分、世界樹ユグドラシルのHPを回復する（上限は最大HP。世界樹が壊れている間は回復しない）。", /* kaeruchan-ult-condition-20261214 */
 uchichinSS3:v=>"自身の受けるダメージを"+v+"%軽減する。自身の全ステータスを200倍にする。敵にダメージを与えた時、その数値分を攻撃力に加算し、HPを回復する。",
 kaeruBlood:v=>"敵の攻撃を"+v+"%回避する。攻撃を受けた時、その90%を反射する（回避した攻撃には反射なし）。被ダメージ90%減。戦闘中10秒ごとに与ダメージ+100%（累積）。",
 uchichinHero:v=>"戦闘中、被ダメージを"+v+"%減らし、自身の与えるダメージを"+v+"%上昇させる。敵を倒した時に追加で攻撃力が50%上昇する（累積）。戦闘中1度のみ、自身のHPが50%を下回った時に即座にHPを100%回復し、防御力が100%上昇する。"
@@ -7688,7 +7697,7 @@ const isGod=c.id==="god"||c.id==="uchichin"||c.id==="kaeruchan"||c.id==="uchichi
 const skillFx=isGod?[]:fxFor(c,false),ultFx=(isGod||c.id==="frog-true")?[]:fxFor(c,true); /* frog-possess-20261214 */
 PROFILE[c.id]={passive:passiveOf(c.id),skillFx,ultFx,
 skillDesc:c.id==="kaeruchan-awakened"?"技1「仙法 ユグドラシル」（開幕強制発動・画面中央に世界樹出現・敵全員の攻撃力99%を吸い取り永久封印）と技2「真 オーディンソード」（左上へ瞬間移動→最もHPの多い敵へ突撃・世界樹が吸収した全攻撃力の200%ダメージを10回・クールタイム5秒）。":c.id==="uchichin-ss3"?"技1「破壊の象徴！超 大玉螺旋丸！」（6倍サイズ・攻撃力600,000%・触れた相手の強化状態とパッシブを10秒間全て解除・クールタイム5秒）と技2「世界を断つ攻撃！オメガかめはめ波」（6倍サイズ・1秒5回×10秒＝50ヒット・1ヒット攻撃力2,000,000%・クールタイム5秒）を、クールタイムが明けた方から発動する。":c.id==="kaeruchan"?"技1「全てを貫く一線！千鳥」（3秒溜め→最もHPの高い敵へ突撃・攻撃力1500%・2秒スタン・10秒に1度）→技2「絶対防御！須佐之男」（巨人HPは自身の10000倍・味方への攻撃を全て巨人が受ける・被ダメージ80%軽減・バトル中1回・かえるちゃんと一緒に移動）の順にローテーションで発動する。":c.id==="uchichin"?"技1「勇気の証！螺旋丸」（広範囲・攻撃力3000%・2秒スタン・必殺ゲージ0）→技2「究極の奥義！かめはめ波」（左下ワープ・最遠の敵へ10秒間・秒間5回・攻撃力1000%・敵追従）の順にローテーションで発動する。":isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【GOD級格上げ】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
-ultDesc:c.id==="kaeruchan-awakened"?"「完成体！須佐之男 輪廻天界蹂躙拳」：世界樹に封印された攻撃力の総数×6000のリアルダメージ（防御無視・回避/軽減/反射/無敵も無視して確定）を敵全てに与える。":c.id==="uchichin-ss3"?"「僕がみんなを守るから…！」：バトル開始時に強制発動し、その後は発動できない。味方全員30秒間ダメージを受けなくなり、敵の如何なるデバフも受けなくなる。味方全員の必殺技ゲージが100%上昇し、敵ボスのHPを80%消滅させて回復不可（解除不可）デバフを与える。":c.id==="kaeruchan"?"「究極の瞳術！輪廻眼 開眼」：10秒間、敵の攻撃を全て回避し、本体と全く同じスキル・ステータスの分身を4体召喚する。分身が全て死亡した時、分身全てのステータス合計分の攻撃力とHPを本体が得る。分身は半透明でスキルクールタイム50%短縮、分身は必殺技不可・分身中は本体も必殺技不可。":c.id==="uchichin"?"「変身！伝説のスーパーサイヤ人」：全ステータスを戦闘中永続で5000%上昇、金色の光のオーラを纏い、必殺ゲージ速度+50%。以降の必殺は「元気玉」（敵全体に味方全員の全ステータス合計値×11ダメージ＋画面端へ吹き飛ばし）に変わる。":isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【GOD級格上げ】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
+ultDesc:c.id==="kaeruchan-awakened"?"「完成体！須佐之男 輪廻天界蹂躙拳」：世界樹に封印された攻撃力の総数×6000のリアルダメージ（防御無視・回避/軽減/反射/無敵も無視して確定）を敵全てに与える。発動条件は世界樹HP100%（無傷）かつ戦闘開始から30秒経過（未達の間はゲージMAXでも温存）。必殺では敵HPが最大HPの10%残る。":c.id==="uchichin-ss3"?"「僕がみんなを守るから…！」：バトル開始時に強制発動し、その後は発動できない。味方全員30秒間ダメージを受けなくなり、敵の如何なるデバフも受けなくなる。味方全員の必殺技ゲージが100%上昇し、敵ボスのHPを80%消滅させて回復不可（解除不可）デバフを与える。":c.id==="kaeruchan"?"「究極の瞳術！輪廻眼 開眼」：10秒間、敵の攻撃を全て回避し、本体と全く同じスキル・ステータスの分身を4体召喚する。分身が全て死亡した時、分身全てのステータス合計分の攻撃力とHPを本体が得る。分身は半透明でスキルクールタイム50%短縮、分身は必殺技不可・分身中は本体も必殺技不可。":c.id==="uchichin"?"「変身！伝説のスーパーサイヤ人」：全ステータスを戦闘中永続で5000%上昇、金色の光のオーラを纏い、必殺ゲージ速度+50%。以降の必殺は「元気玉」（敵全体に味方全員の全ステータス合計値×11ダメージ＋画面端へ吹き飛ばし）に変わる。":isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【GOD級格上げ】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
 if(c.passive&&c.passive.indexOf("固有パッシブ")<0){
 const p=PROFILE[c.id].passive;
 c.passive="固有パッシブ「"+p.name+"」："+p.desc+"<br><span style=\"opacity:.82\">設定："+c.passive+"</span>";
@@ -8001,6 +8010,15 @@ src.atk=save.atk;src.crit=save.crit;dst.def=save.def;dst.dodge=save.dodge;
 const dealt=Math.max(0,beforeHp-dst.hp);
 /* yggdrasil-tree-hp-20261214: 世界樹がダメージを受けるたび封印攻撃力が敵へ変換されて返る */
 if(dst.yggTree&&dealt>0&&src.side!==dst.side&&typeof abAwKaeruTreeHit==="function")abAwKaeruTreeHit(dst,dealt,src);
+/* kaeruchan-ult-condition-20261214: 無限月読追加効果。覚醒かえるちゃん自身が
+   攻撃して与えたダメージの数値分、世界樹HPを回復する（上限は最大HP。
+   壊れている間は回復しない。必殺はabDamageを通らないため回復対象外） */
+if(dealt>0&&src.side!==dst.side&&!dst.yggTree&&typeof abIsAwKaeru==="function"&&abIsAwKaeru(src)
+  &&src.yggTreeUnit&&src.yggTreeUnit.alive&&src.yggTreeUnit.hp<src.yggTreeUnit.maxhp){
+  const tree=src.yggTreeUnit;
+  tree.hp=Math.min(tree.maxhp,tree.hp+dealt);
+  if(typeof abAwKaeruTreeLabel==="function")abAwKaeruTreeLabel(src);
+}
 /* kaeruchan-implement-20261214: 攻撃を受けた時、その90%を反射 */
 if(kaeruDst&&dealt>0&&src.alive&&!opts.kaeruReflect){
 const refl=dealt*9;
