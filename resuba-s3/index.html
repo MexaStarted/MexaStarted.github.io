@@ -5545,7 +5545,7 @@ function abSS3Ult(u){
   const cut=document.getElementById("ab-cutin");
   if(cut){
     cut.className=u.boss?"on boss":"on";
-    document.getElementById("ab-cutin-face").textContent=u.emoji;
+    document.getElementById("ab-cutin-face").innerHTML='<img src="img/uchichin-ss3-sprite.txt" alt="覚醒した才能！ウチチン" style="width:min(52vw,300px);height:auto;object-fit:contain;filter:drop-shadow(0 0 24px rgba(255,217,77,.95))">';
     const sk=document.getElementById("ab-cutin-skill");sk.textContent="僕がみんなを守るから…！";sk.style.color=u.color;
     document.getElementById("ab-cutin-by").textContent="― "+u.name+" ―";
     AB.cutinUntil=performance.now()+((typeof RM!=="undefined"&&RM)?380:920);
@@ -21973,7 +21973,7 @@ function startRun(f){
   var m=mg(),rr=runReward();
   /* 前回クリア階の次から再開する場合は同じ挑戦として報酬合計を引き継ぐ。
      1階から／最高到達階からなど登り直しの場合はリセットする */
-  var continuing=(rr.clearedTo>0&&f===rr.clearedTo+1);
+  var continuing=false; /* xr-display-fix: 今回の挑戦開始階を起点にする */
   if(!continuing){
     m.runReward={mats:0,coins:0,gems:0,exp:0,start:f,clearedTo:0};
     rr=m.runReward;
@@ -23922,5 +23922,40 @@ scan();
 #scr-formation .sg-bigbtn::after,
 #scr-formation .sg-btn.primary::after{animation-duration:7s!important;width:30%}
 </style>
+
+<!-- xr-display-fix-20261214: XR小カード可視化・カットインXR・バッジ折り返し・無限城起点 -->
+<style id="xr-display-fix-style">
+/* 虹帯が全面を覆わないよう縁だけに */
+.neko-lr.ss3-lr .neko-band{background:none!important;border:3px solid transparent!important;border-image:linear-gradient(90deg,#ff3b30,#ff9500,#ffd94d,#3ddc84,#4dc9ff,#7a5cff,#ff4dff) 1!important;z-index:6}
+/* 小カード：ウチチンをはっきり、枠は縁装飾 */
+.sg-mini.ss3-lr .ss3-art,.sg-slot.ss3-lr .ss3-art,.cdx-card.ss3-lr .ss3-art{z-index:2!important}
+.sg-mini.ss3-lr .ss3-art,.sg-slot.ss3-lr .ss3-art{inset:auto!important;left:50%!important;top:44%!important;width:auto!important;height:72%!important;object-fit:contain!important;transform:translate(-50%,-50%)!important}
+.sg-mini.ss3-lr .xr-ai-frame,.sg-slot.ss3-lr .xr-ai-frame{opacity:.5;z-index:3}
+.sg-mini.ss3-lr .xr-cosmos,.sg-slot.ss3-lr .xr-cosmos{opacity:.35}
+.sg-mini.ss3-lr .neko-holo,.sg-slot.ss3-lr .neko-holo,.sg-mini.ss3-lr .neko-embers,.sg-slot.ss3-lr .neko-embers{display:none!important}
+.sg-mini.ss3-lr>*:not(.ss3-art):not(.xr-ai-frame):not(.xr-cosmos):not(.xr-stars):not(.neko-band):not(.neko-bolt):not(.neko-innerline),
+.sg-slot.ss3-lr>*:not(.ss3-art):not(.xr-ai-frame):not(.xr-cosmos):not(.xr-stars):not(.neko-band):not(.neko-bolt):not(.neko-innerline){position:relative;z-index:7}
+.sg-mini.ss3-lr .xr-tag,.sg-slot.ss3-lr .xr-tag{position:relative;z-index:8;font-size:11px}
+/* 詳細バッジ折り返し防止 */
+[class*="badge"],.fd-badge,.sk-badge{white-space:nowrap!important;flex:none!important;min-width:max-content}
+.sg-modal .sg-card b,.fd-modal .sg-card b{white-space:nowrap}
+@media(max-width:430px){.sg-modal .sg-card b,.fd-modal .sg-card b{white-space:normal;word-break:keep-all}}
+#ab-cutin.xr-cutin .c45-lrtag{border-color:#ff4dff;background:linear-gradient(90deg,rgba(255,59,48,.85),rgba(122,92,255,.85),rgba(255,77,255,.85));color:#fff}
+</style>
+<script id="xr-display-fix-js">
+(function(){try{
+ setInterval(function(){
+  var cut=document.getElementById("ab-cutin");if(!cut||!cut.classList.contains("on"))return;
+  var by=(document.getElementById("ab-cutin-by")||{}).textContent||"";
+  var sk=(document.getElementById("ab-cutin-skill")||{}).textContent||"";
+  if(by.indexOf("覚醒した才能")===-1&&sk.indexOf("みんなを守る")===-1)return;
+  cut.classList.add("xr-cutin","c45-cinema");
+  var face=document.getElementById("ab-cutin-face");
+  if(face&&!face.querySelector("img"))face.innerHTML='<img src="img/uchichin-ss3-sprite.txt" alt="覚醒した才能！ウチチン" style="width:min(52vw,300px);height:auto;object-fit:contain;filter:drop-shadow(0 0 24px rgba(255,217,77,.95))">';
+  var tag=cut.querySelector(".c45-lrtag");if(tag)tag.textContent="XR ULTIMATE";
+  var sub=document.getElementById("lrult-sub");if(sub)sub.textContent="XR ULTIMATE";
+ },200);
+}catch(e){}})();
+</script>
 </body>
 </html>
