@@ -25333,5 +25333,12 @@ body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-for
 #sg-formation-body .fa-slot.sel.rar-UR::after{animation-duration:7.2s!important;animation-timing-function:steps(36,end)!important}
 #sg-formation-body .fa-slot.sel.rar-LR::after{animation-duration:1.1s!important;filter:drop-shadow(0 0 4px rgba(255,32,32,1))!important}
 </style>
+
+<!-- heat-loop-20261215-62: 一覧LR/UR本体グローアニメーション停止(影は静止済みで見た目不変)+選択枠グローsteps化で再描画間引き -->
+<style id="heat-loop62-style">
+#sg-formation-body .fa-mini.rar-LR,#sg-formation-body .fa-mini.rar-UR{animation-play-state:paused!important}
+#sg-formation-body .fa-slot.sel.rar-LR{animation-duration:2.4s!important;animation-timing-function:steps(24,end)!important}
+#sg-formation-body .fa-slot.sel.rar-UR{animation-duration:3.6s!important;animation-timing-function:steps(36,end)!important}
+</style>
 </body>
 </html>
