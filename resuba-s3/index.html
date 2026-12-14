@@ -22766,7 +22766,6 @@ function play(rarities){
  return new Promise(function(resolve){
   var done=false,timer=0;
   function finish(ok){if(done)return;done=true;playing=false;clearTimeout(timer);
-   if(playQueueResolve){var qr=playQueueResolve;playQueueResolve=null;setTimeout(function(){qr(ok)},0);}
    try{video.pause()}catch(e){}
    el.classList.remove('on');el.setAttribute('aria-hidden','true');
    loadEl.classList.remove('on');
@@ -23990,6 +23989,28 @@ scan();
 #sg-formation-body .fa-mini .neko-holo{display:none!important}
 #sg-formation-body .sg-bigbtn::after,
 #sg-formation-body .sg-btn.primary::after{animation-play-state:paused!important;visibility:hidden!important}
+}
+</style>
+
+<!-- heat-loop-20261214-35: 一覧XR宇宙/星レイヤーのblend解除+省電力時の合成除外 -->
+<style id="heat-loop35-style">
+#sg-formation-body .fa-mini .xr-cosmos,
+#sg-formation-body .fa-mini .xr-stars{mix-blend-mode:normal!important}
+#sg-formation-body.heat-scrolling .xr-cosmos,
+#sg-formation-body.heat-scrolling .xr-stars,
+#sg-formation-body.heat-idle .xr-cosmos,
+#sg-formation-body.heat-idle .xr-stars,
+body:has(.sg-modal.on) #sg-formation-body .xr-cosmos,
+body:has(.sg-modal.on) #sg-formation-body .xr-stars,
+body:has(#fd-modal.on) #sg-formation-body .xr-cosmos,
+body:has(#fd-modal.on) #sg-formation-body .xr-stars{visibility:hidden!important}
+#sg-formation-body.heat-low .fa-mini .xr-cosmos,
+#sg-formation-body.heat-low .fa-mini .xr-stars,
+#sg-formation-body.heat-lowbatt .fa-mini .xr-cosmos,
+#sg-formation-body.heat-lowbatt .fa-mini .xr-stars{display:none!important}
+@media (prefers-reduced-data: reduce){
+#sg-formation-body .fa-mini .xr-cosmos,
+#sg-formation-body .fa-mini .xr-stars{display:none!important}
 }
 </style>
 </body>
