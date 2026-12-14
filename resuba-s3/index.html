@@ -22474,7 +22474,7 @@ run();
   });
 }catch(e){}})();
 </script>
-<!-- mugen-castle-20261214 + mugen-hell-20261214 + mugen-10000-20261214 + mugen-hell60000-20261214: 無限城（1〜5000階＋難易度Hell1〜300000階＝通算305000階・敵全員LR・Hellは+10%/階・圧勝スキップ最大2000階） -->
+<!-- mugen-castle-20261214 + mugen-hell-20261214 + mugen-10000-20261214 + mugen-hell60000-20261214: 無限城（1〜5000階＋難易度Hell1〜1000000階＝通算1005000階・敵全員LR・Hellは+10%/階・圧勝スキップ最大2000階） -->
 <style>
 #scr-mugen .mg-floor{font-size:64px;font-weight:900;line-height:1.05;text-align:center;letter-spacing:.02em}
 #scr-mugen .mg-sub{text-align:center;opacity:.85;margin:4px 0 14px}
@@ -22500,23 +22500,23 @@ run();
 <script>
 "use strict";
 /* ============================================================
-   無限城 mugen-castle-20261214 + mugen-hell-20261214 + mugen-10000-20261214 + mugen-hell60000-20261214 + mugen-hell300000-20261214（たろ指示 2026-12-14 21:26/21:27/21:42/22:08/22:58）
+   無限城 mugen-castle-20261214 + mugen-hell-20261214 + mugen-10000-20261214 + mugen-hell60000-20261214 + mugen-hell300000-20261214 + mugen-hell1000000-20261215（たろ指示 2026-12-14 21:26/21:27/21:42/22:08/22:58、2026-12-15 00:46）
    1階から5000階。全オート放置。敵戦力は1000階まで1階ごとに+5%、1000階以降は+0.5%（複利、5000階まで同率）。
    800階からLR出現、1000階からLR2体、2000階からLR3体、3000階からLR4体、4000階からLR5体。圧勝時は最大2000階スキップ。負けたらその階で停止。
    5000階を突破したら難易度Hellに突入しHell1階からスタート（通算5001階相当の敵ステータスから、
-   Hell内は1階ごとに+10%複利、敵パーティーは全員LR、Hellは300000階まで＝通算305000階が最終階）。
-   内部階数は通算1〜305000で保持し、表示だけ「Hell ○階」に変換する（既存セーブ互換）。
+   Hell内は1階ごとに+10%複利、敵パーティーは全員LR、Hellは1000000階まで＝通算1005000階が最終階）。
+   内部階数は通算1〜1005000で保持し、表示だけ「Hell ○階」に変換する（既存セーブ互換）。
    ウチチン・かえるちゃん・覚醒ウチチン・覚醒かえるちゃんは敵プールから除外。
    ============================================================ */
 (function(){
 try{
-var MAXF=305000; /* 通算最終階（Hell300000階） mugen-hell300000-20261214 */
+var MAXF=1005000; /* 通算最終階（Hell1000000階） mugen-hell1000000-20261215 */
 var NORM_F=11000; /* 正規化基準階（Hell6000階）。これより深い階は内部数値をこの階相当へ正規化し、表示で上限突破換算する */
 var NORMAL_MAX=5000; /* 通常区間の最終階。超えたらHell */
 function isHell(f){return f>NORMAL_MAX;}
 function hellFloor(f){return f-NORMAL_MAX;}
 function floorLabel(f){f=Math.max(1,Math.floor(Number(f)||1));return isHell(f)?"Hell "+fmt(hellFloor(f))+"階":fmt(f)+"階";}
-function floorCapLabel(f){return isHell(f)?"Hell "+fmt(hellFloor(f))+"階 / Hell 300,000":fmt(f)+"階 / 5,000";}
+function floorCapLabel(f){return isHell(f)?"Hell "+fmt(hellFloor(f))+"階 / Hell 1,000,000":fmt(f)+"階 / 5,000";}
 var state={active:false,floor:1,enemyTotalHp:0,lastSkip:0,pendingNext:0,sessionReward:{mats:0,coins:0,gems:0,exp:0},timer:0,preview:{floor:0,ids:[]}};
 function save(){return (window.SG&&SG.save)||null;}
 function mg(){
@@ -22528,7 +22528,7 @@ function mg(){
   if((s.mugen.best||0)>=MAXF){s.mugen.cleared=true;s.mugen.cleared5000=true;s.mugen.floor=MAXF;}
   else if(s.mugen.cleared&&(s.mugen.best||0)>=NORMAL_MAX){
     /* mugen-hell/10000/hell60000: 旧「5000階制覇」「Hell1000階制覇」「Hell5000階制覇」セーブは続きへ移行。
-       clearedはHell300000階（通算305000階）制覇の意味になる。旧Hell60000階制覇セーブはHell60001階から継続（mugen-hell300000-20261214） */
+       clearedはHell1000000階（通算1005000階）制覇の意味になる。旧Hell300000階制覇セーブはHell300001階から継続（mugen-hell1000000-20261215） */
     s.mugen.cleared5000=true;
     s.mugen.cleared=false;
     if((s.mugen.floor||1)<=(s.mugen.best||0))s.mugen.floor=Math.min(MAXF,(s.mugen.best||0)+1);
@@ -22763,7 +22763,7 @@ function ensureScreen(){
   var sec=document.createElement("section");
   sec.id="scr-mugen";sec.className="screen sg-screen";
   sec.innerHTML='<div class="sg-head"><button class="sg-back" id="mg-back" aria-label="メインへ戻る">←</button>'
-    +'<div><div class="sg-title">🏯 無限城</div><div class="sg-sub">全オート放置で5000階→難易度Hell300000階（通算305000階）を目指す</div></div>'
+    +'<div><div class="sg-title">🏯 無限城</div><div class="sg-sub">全オート放置で5000階→難易度Hell1000000階（通算1005000階）を目指す</div></div>'
     +'<div class="sg-wallet" data-wallet></div></div>'
     +'<div class="sg-scroll" id="sg-mugen-body"></div>';
   var free=document.getElementById("scr-free");
@@ -22799,13 +22799,13 @@ function renderMugen(){
     +'。表示の敵がそのまま出現します。</p></details>';
   var bestF=Math.min(MAXF,m.best||0); /* 旧上限超え記録は表示のみ上限に丸める */
   var bestHtml=isHell(bestF)?'Hell '+fmt(hellFloor(bestF))+'<small style="font-size:24px"> 階</small>':fmt(bestF)+'<small style="font-size:24px"> 階</small>';
-  var statusText=m.cleared?"🏆 Hell300000階制覇済み ― 無限城完全制覇（通算305000階）！"
-    :(isHell(bestF)?"🔥 難易度Hell挑戦中 ／ Hell全300000階・敵は全員LR・1階ごとに+10%・上限突破表記"
+  var statusText=m.cleared?"🏆 Hell1000000階制覇済み ― 無限城完全制覇（通算1005000階）！"
+    :(isHell(bestF)?"🔥 難易度Hell挑戦中 ／ Hell全1000000階・敵は全員LR・1階ごとに+10%・上限突破表記"
     :(m.cleared5000?"🏆 5000階制覇済み ／ 次は難易度Hell1階から（敵全員LR・+10%/階）"
-    :(m.cleared3000?"🏆 3000階制覇済み ／ 全5000階＋Hell300000階・3000階からLR4体・4000階からLR5体"
-    :(m.cleared2000?"🏆 2000階制覇済み ／ 全5000階＋Hell300000階・2000階からLR3体・3000階からLR4体・4000階からLR5体"
-    :(m.cleared1000?"🏆 1000階制覇済み ／ 全5000階＋Hell300000階・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体"
-    :"全5000階＋難易度Hell300000階（通算305000階） ／ 800階からLR・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体")))));
+    :(m.cleared3000?"🏆 3000階制覇済み ／ 全5000階＋Hell1000000階・3000階からLR4体・4000階からLR5体"
+    :(m.cleared2000?"🏆 2000階制覇済み ／ 全5000階＋Hell1000000階・2000階からLR3体・3000階からLR4体・4000階からLR5体"
+    :(m.cleared1000?"🏆 1000階制覇済み ／ 全5000階＋Hell1000000階・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体"
+    :"全5000階＋難易度Hell1000000階（通算1005000階） ／ 800階からLR・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体")))));
   body.innerHTML=
     '<div class="sg-card"><div class="mg-sub">最高到達</div>'
     +'<div class="mg-floor">'+bestHtml+'</div>'
@@ -22951,7 +22951,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
       clearPreview(f);
       var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
       /* スキップ上限は通常/Hellとも2000階。ただし5000階で一度止めてHell1階から必ず突入し、
-         Hell300000階（通算305000）を超えてスキップしない */
+         Hell1000000階（通算1005000）を超えてスキップしない */
       var cap=isHell(f)?MAXF:NORMAL_MAX;
       var clearedTo=Math.min(cap,f+skip-1);
       var tot=grant(f,clearedTo);
@@ -22964,7 +22964,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
       if(sub)sub.innerHTML=floorLabel(f)+"突破！"
         +(clearedTo>f?" 圧勝のため <b>"+floorLabel(clearedTo)+"までスキップ</b>！":"")
         +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
-        +(clearedTo>=MAXF?"<br><b>🏆 Hell300000階制覇！無限城、完全制覇（通算305000階）！</b><br>"+runRewardText()
+        +(clearedTo>=MAXF?"<br><b>🏆 Hell1000000階制覇！無限城、完全制覇（通算1005000階）！</b><br>"+runRewardText()
           :(clearedTo===NORMAL_MAX?"<br><b>🔥 5000階制覇！難易度Hellに突入する！</b><br>次はHell 1階 ― 敵は全員LR、戦力は1階ごとに+10%。":""));
       if(btn){btn.textContent=clearedTo>=MAXF?"無限城へ戻る":"次の階へ ▶";
         btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
@@ -23001,8 +23001,8 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
 }
 /* ホーム／メインに導線タイルを追加（再描画のたびに補う） */
 function addTiles(){
-  [["sg-home-body","無限城","1〜5000階＋難易度Hell300000階（通算305000階）。全オート放置で登る。"],
-   ["sg-main-body","無限城","全5000階＋Hell300000階。圧勝で最大2000階スキップ、Hellは敵全員LR・+10%/階・上限突破表記。"]].forEach(function(cfg){
+  [["sg-home-body","無限城","1〜5000階＋難易度Hell1000000階（通算1005000階）。全オート放置で登る。"],
+   ["sg-main-body","無限城","全5000階＋Hell1000000階。圧勝で最大2000階スキップ、Hellは敵全員LR・+10%/階・上限突破表記。"]].forEach(function(cfg){
     var body=document.getElementById(cfg[0]);if(!body)return;
     var grid=body.querySelector(".sg-grid");if(!grid)return;
     if(grid.querySelector("[data-mugen-tile]"))return;
@@ -25298,6 +25298,24 @@ body:has(#fd-modal.on) #sg-formation-body .jogen-lr{box-shadow:inset 0 0 8px rgb
 #sg-formation-body.heat-lowbatt .fa-mini.jogen-lr,#sg-formation-body.heat-lowbatt .sg-mini.jogen-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}
 @media (prefers-reduced-data: reduce){
 #sg-formation-body .fa-mini.jogen-lr,#sg-formation-body .sg-mini.jogen-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}
+}
+</style>
+
+<!-- heat-loop-20261215-59: c49-lr虹フィルター無限アニメーションを編成画面で停止し金グロー維持+c51影縮小(一覧6/10px・編成中14/24px) -->
+<style id="heat-loop59-style">
+#sg-formation-body .c49-lr{animation:none!important;filter:none!important}
+#sg-formation-body .fa-mini.c49-lr,#sg-formation-body .sg-mini.c49-lr{box-shadow:0 0 6px rgba(255,200,60,.9),0 0 10px rgba(255,160,40,.55)!important}
+#sg-formation-body .fa-slot.c49-lr,#sg-formation-body .sg-slot.c49-lr{box-shadow:0 0 14px rgba(255,200,60,.9),0 0 24px rgba(255,160,40,.55)!important}
+#sg-formation-body .fa-mini.c51-rarity-lr,#sg-formation-body .sg-mini.c51-rarity-lr{box-shadow:0 0 6px rgba(255,200,60,.85),inset 0 0 8px rgba(255,200,60,.35)!important}
+#sg-formation-body .fa-slot.c51-rarity-lr,#sg-formation-body .sg-slot.c51-rarity-lr{box-shadow:0 0 14px rgba(255,200,60,.85),inset 0 0 12px rgba(255,200,60,.35)!important}
+#sg-formation-body.heat-scrolling .c49-lr,#sg-formation-body.heat-scrolling .c51-rarity-lr,
+#sg-formation-body.heat-idle .c49-lr,#sg-formation-body.heat-idle .c51-rarity-lr,
+body:has(.sg-modal.on) #sg-formation-body .c49-lr,body:has(.sg-modal.on) #sg-formation-body .c51-rarity-lr,
+body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-formation-body .c51-rarity-lr{box-shadow:inset 0 0 8px rgba(255,200,60,.35)!important}
+#sg-formation-body.heat-low .fa-mini.c49-lr,#sg-formation-body.heat-low .fa-mini.c51-rarity-lr,
+#sg-formation-body.heat-lowbatt .fa-mini.c49-lr,#sg-formation-body.heat-lowbatt .fa-mini.c51-rarity-lr{box-shadow:inset 0 0 8px rgba(255,200,60,.35)!important}
+@media (prefers-reduced-data: reduce){
+#sg-formation-body .fa-mini.c49-lr,#sg-formation-body .fa-mini.c51-rarity-lr{box-shadow:inset 0 0 8px rgba(255,200,60,.35)!important}
 }
 </style>
 </body>
