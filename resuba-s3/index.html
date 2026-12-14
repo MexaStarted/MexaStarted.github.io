@@ -23341,8 +23341,8 @@ if(window.__extImgLoader)return;window.__extImgLoader=true;
 var FILES=["img/god-card.txt", "img/god-sprite.txt", "img/kaeruchan-card.txt", "img/kaeruchan-chidori-1.txt", "img/kaeruchan-chidori-2.txt", "img/kaeruchan-chidori-3.txt", "img/kaeruchan-sprite.txt", "img/kaeruchan-susanoo-summon.txt", "img/kaeruchan-susanoo.txt", "img/neko-card.txt", "img/neko-sprite.txt", "img/uchichin-card.txt", "img/uchichin-sprite.txt", "img/uchichin-super.txt"];
 var cache={};
 function load(p){if(!cache[p]){try{cache[p]=fetch(p).then(function(r){return r.text();}).then(function(t){return "data:image/webp;base64,"+t.trim();}).catch(function(){return p;});}catch(e){cache[p]=Promise.resolve(p);}}return cache[p];}
-FILES.forEach(load);
-function fix(img){var src=img.getAttribute&&img.getAttribute("src")||"";if(src.indexOf("img/")===0&&/\.txt$/.test(src)){load(src).then(function(u){if(img.getAttribute("src")===src)img.src=u;});}}
+/* heat-loop-20261214-26: 先読みをアイドル時へ遅延(省データ時は無効) */(function(){try{if(navigator.connection&&navigator.connection.saveData)return;var go=function(){FILES.forEach(load);};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,3000);}catch(e){}})();
+function fix(img){var src=img.getAttribute&&img.getAttribute("src")||"";if(src.indexOf("img/")===0&&/\.txt$/.test(src)){try{img.decoding="async";}catch(e){}load(src).then(function(u){if(img.getAttribute("src")===src)img.src=u;});}}
 function scan(root){if(root.tagName==="IMG")fix(root);if(root.querySelectorAll)root.querySelectorAll('img[src^="img/"]').forEach(fix);}
 scan(document);
 new MutationObserver(function(muts){muts.forEach(function(m){if(m.type==="attributes")fix(m.target);if(m.addedNodes)m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});
