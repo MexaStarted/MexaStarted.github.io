@@ -22265,5 +22265,32 @@ body:has(#fd-modal.on) #scr-formation *,body:has(#fd-modal.on) #scr-formation *:
 #sg-formation-body .fa-party .fa-slot:nth-child(5) .neko-sweep i{animation-delay:-2.64s}
 </style>
 
+
+<!-- heat-loop-20261214-12: 一覧グラデーション単色化+sweep帯細化+低バッテリー時一覧静止化 -->
+<style id="heat-loop12-style">
+#sg-formation-body .fa-mini{background:#12152a}
+#sg-formation-body .fa-mini .nm{background:rgba(0,0,0,.88)}
+#sg-formation-body .fa-mini .neko-sweep i{width:28%}
+#sg-formation-body.heat-lowbatt .fa-mini .neko-embers,
+#sg-formation-body.heat-lowbatt .fa-mini .tier-embers,
+#sg-formation-body.heat-lowbatt .fa-mini .neko-sweep{display:none!important}
+#sg-formation-body.heat-lowbatt .fa-slot .neko-embers i:nth-child(n+9){display:none!important}
+</style>
+<script id="heat-loop12-js">
+(function(){try{
+ var body=document.getElementById("sg-formation-body");if(!body)return;
+ if(!navigator.getBattery)return;
+ navigator.getBattery().then(function(b){
+  function apply(){
+   var low=(b.level<=0.2&&!b.charging);
+   body.classList.toggle("heat-lowbatt",!!low);
+  }
+  apply();
+  b.addEventListener("levelchange",apply);
+  b.addEventListener("chargingchange",apply);
+ }).catch(function(){});
+}catch(e){}})();
+</script>
+
 </body>
 </html>
