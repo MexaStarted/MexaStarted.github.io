@@ -23359,5 +23359,17 @@ new MutationObserver(function(muts){muts.forEach(function(m){if(m.type==="attrib
 #sg-formation-body .fa-mini.rar-R{background:#101e16}
 </style>
 
+
+<!-- heat-loop-20261214-27: スクロール中/アイドル時は編成中5枚の装飾レイヤーも合成から除外 -->
+<style id="heat-loop27-style">
+#sg-formation-body.heat-scrolling .fa-slot .neko-embers,
+#sg-formation-body.heat-scrolling .fa-slot .tier-embers,
+#sg-formation-body.heat-scrolling .fa-slot .neko-sweep,
+#sg-formation-body.heat-scrolling .fa-slot .neko-holo,
+#sg-formation-body.heat-idle .fa-slot .neko-embers,
+#sg-formation-body.heat-idle .fa-slot .tier-embers,
+#sg-formation-body.heat-idle .fa-slot .neko-sweep,
+#sg-formation-body.heat-idle .fa-slot .neko-holo{visibility:hidden!important}
+</style>
 </body>
 </html>
