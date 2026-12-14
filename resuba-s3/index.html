@@ -4753,7 +4753,7 @@ function abFmt(n){
   for(const [v,x] of u){if(n>=v){const y=n/v;return (y>=100?String(Math.round(y)):y.toFixed(1).replace(/\.0$/,""))+x;}}
   return String(Math.round(n));
 }
-function abPower(u){return Math.round((u.maxhp/1e6)*8200+(u.atk/1e6)*46000+u.def*90000+u.crit*60000);}
+function abPower(u){return Math.round((u.maxhp/10)*8200+(u.atk/10)*46000+u.def*90000+u.crit*60000);} /* numeric-scale-5t */
 function abLog(t){const el=document.getElementById("ab-log");if(el)el.textContent=t;}
 function abMakeUnit(id,side,idx,cfg){
   const base=AB_CHARS[id]||AB_CHARS.dev;
@@ -4763,7 +4763,7 @@ function abMakeUnit(id,side,idx,cfg){
   const atkMul=side==="enemy"?(isBoss?.84:.56)*(cfg.mode==="lose"?3.6:(cfg.mode==="eden"?.55:1)):1.25;
   const u={id,side,idx,name:(side==="enemy"&&cfg.enemyNames&&cfg.enemyNames[idx])||base.name,
     emoji:base.emoji,color:base.color,role:base.role,kind:base.kind,boss:isBoss,
-    maxhp:base.hp*1e6*scale*hpMul,atk:base.atk*1e6*scale*atkMul,def:base.def,spd:base.spd,
+    maxhp:base.hp*10*scale*hpMul,atk:base.atk*10*scale*atkMul, /* numeric-scale-5t */def:base.def,spd:base.spd,
     range:base.range,crit:base.crit,dodge:base.dodge,skill:base.skill,ult:base.ult,
     x:0,y:0,homeX:0,homeY:0,cd:rnd(.25,1.05),skillCd:rnd(3.2,6.5),ultGauge:rnd(0,18),
     shield:0,alive:true,dealt:0,el:null,faceEl:null,hpEl:null,shieldEl:null,ultEl:null,cardEl:null,cardHp:null,cardUlt:null};
@@ -6304,7 +6304,9 @@ const AWAKE_MAX=10;
 const DEBUG_INFINITE_MATS=true;
 function ensureInfiniteMats(){if(!DEBUG_INFINITE_MATS||!S)return;S.mats=Math.max(S.mats||0,1e15);S.coins=Math.max(S.coins||0,1e15);if(!S.awakeMats)S.awakeMats={};RARITIES.forEach(r=>{S.awakeMats[r]=Math.max(S.awakeMats[r]||0,1e9);});}
 function awakeLv(id){return (S&&S.chars[id]&&S.chars[id].awake)||0;}
-function awakeMul(id){return Math.pow(1.3,awakeLv(id));}
+/* numeric-scale-5t-20261214: 基礎成長の指数を0.03倍に圧縮（技倍率は不変） */
+const SCALE_EXP=.03;
+function awakeMul(id){return Math.pow(1.3,awakeLv(id)*SCALE_EXP);}
 function awakeMatCount(rarity){return (S&&S.awakeMats&&S.awakeMats[rarity])||0;}
 
 /* ---------- 装備カタログ：武器 各レア10種 / 防具 部位×各レア10種 ---------- */
@@ -6353,7 +6355,7 @@ function equipBase(e){
   return{atk:Math.round(9*m),hp:Math.round(150*m),def:Math.min(.34,.012*m)};
 }
 function equipStats(e,lv){
-  const b=equipBase(e),k=1+(lv-1)*.01;
+  const b=equipBase(e),k=Math.pow(1+(lv-1)*.01,SCALE_EXP); /* numeric-scale-5t */
   return{atk:b.atk*k,hp:b.hp*k,def:Math.min(.6,b.def*(1+(lv-1)*.012))};
 }
 
@@ -6443,7 +6445,7 @@ function partyPower(){
 }
 function charPower(id){
   const base=AB_CHARS[AB_ID[id]]||AB_CHARS.dev, lv=charLv(id), rm=RARITY_MUL[charRarity(id)];
-  let p=(base.hp*8200+base.atk*46000)*rm*Math.min(1e12,Math.pow(1.01,lv-1))*awakeMul(id);
+  let p=(base.hp*8200+base.atk*46000)*rm*Math.pow(Math.min(1e12,Math.pow(1.01,lv-1)),SCALE_EXP)*awakeMul(id); /* numeric-scale-5t */
   const eq=S.equipped[id]||{};
   Object.values(eq).forEach(eid=>{if(EQUIP[eid]){const st=equipStats(EQUIP[eid],equipLv(eid));p+=st.atk*9+st.hp*1.4+st.def*90000;}});
   return Math.round(p);
@@ -6620,7 +6622,7 @@ function renderGacha(){
    +'<button class="sg-btn" id="sg-pull1">単発<br>💎'+GACHA_COST+'</button>'
    +'<button class="sg-btn pink" id="sg-pull10">10連<br>💎'+fmt(GACHA_COST*10)+'</button></div>'
    +'<p class="sg-note" style="text-align:center;margin-top:9px">所持 💎'+fmt(S.gems)+' ／ 累計 '+fmt(S.gachaCount)+'回 ／ キャラのダブりは🌟覚醒素材+1</p>'
-   +(gachaTab==="char"?'<p class="sg-note" style="text-align:center">🌟覚醒素材所持：'+RARITIES.map(r=>'<b class="r-'+r+'">'+r+'</b> '+awakeMatCount(r)).join(" ／ ")+'<br>強化画面で同レアリティ素材10個を使うと覚醒（全ステータス+30%）</p>':"")+'</div>'
+   +(gachaTab==="char"?'<p class="sg-note" style="text-align:center">🌟覚醒素材所持：'+RARITIES.map(r=>'<b class="r-'+r+'">'+r+'</b> '+awakeMatCount(r)).join(" ／ ")+'<br>強化画面で同レアリティ素材10個を使うと覚醒（全ステータス約+0.79%）</p>':"")+'</div>'
    +'<div class="sg-card" style="margin-top:12px"><b>排出率</b><p class="sg-note">'
    +(gachaTab==="armor"?"R 79.90% ／ SR 17% ／ SSR 3% ／ UR 0.1% ／ LRなし（防具にLRはありません）"
                         :"R 79.88% ／ SR 17% ／ SSR 3% ／ UR 0.1% ／ LR 0.02%")
@@ -6713,13 +6715,13 @@ function renderEnhance(){
      +'<b class="r-'+rarity+'">'+rarity+'</b> <b>'+esc(name)+'</b><div class="sg-note">'+esc(sub)+'</div>'
      +'<b>Lv'+fmt(lv)+' / 10000</b>'+(isChar?' <span class="sg-note">戦力 '+fmtPower(charPower(id))+'</span>':"")+'</div></div>'
      +(lv>=10000?'<p class="sg-note">最大レベル到達！</p>'
-       :'<p class="sg-note">必要素材：🔩 ∞（デバッグ期間・無限）／ 🪙 ∞<br>1レベルで全ステータス+1%。</p>'
+       :'<p class="sg-note">必要素材：🔩 ∞（デバッグ期間・無限）／ 🪙 ∞<br>1レベルで全ステータス約+0.03%。</p>'
        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="sg-btn primary" id="sg-enh1">＋1 Lv</button>'
        +'<button class="sg-btn" id="sg-enh10">＋10 Lv</button>'
        +'<button class="sg-btn" id="sg-enh100">＋100 Lv</button>'
        +'<button class="sg-btn pink" id="sg-enh-max">🚀 LvMAX（10000）</button></div>')
      +(isChar?('<div style="margin-top:12px;border-top:1px solid #343a55;padding-top:10px">'
-       +'<b>🌟 覚醒 '+awakeLv(id)+' / '+AWAKE_MAX+'段階</b> <span class="sg-note">全ステータス ×'+awakeMul(id).toFixed(2)+'（1回ごとに+30%）</span>'
+       +'<b>🌟 覚醒 '+awakeLv(id)+' / '+AWAKE_MAX+'段階</b> <span class="sg-note">全ステータス ×'+awakeMul(id).toFixed(3)+'（1回ごとに約+0.79%）</span>'
        +'<p class="sg-note">覚醒素材'+rarity+'：所持 ∞（デバッグ期間・無限）／ 必要 10</p>'
        +(awakeLv(id)>=AWAKE_MAX?'<p class="sg-note">覚醒最大到達！</p>'
          :'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">'
@@ -6800,7 +6802,7 @@ function equipScore(cid,eid){
   let score=st.atk*9+st.hp*1.4+st.def*90000; /* charPowerと同じ換算 */
   if(e.ability){
     const base=AB_CHARS[AB_ID[cid]]||AB_CHARS.dev;
-    const atkApprox=base.atk*(.85+RARITY_MUL[charRarity(cid)]*.35)*Math.min(1e9,Math.pow(1.01,charLv(cid)-1));
+    const atkApprox=base.atk*(.85+RARITY_MUL[charRarity(cid)]*.35)*Math.pow(Math.min(1e9,Math.pow(1.01,charLv(cid)-1)),SCALE_EXP); /* numeric-scale-5t */
     const ab=e.ability;
     if(ab.type==="opening")score+=ab.mult*atkApprox*900;
     else if(ab.type==="openingHeal")score+=ab.mult*atkApprox*900+400000;
@@ -6968,7 +6970,7 @@ function applyPartyToBattle(isQuest){
     const c=charDef(cid),lv=charLv(cid),rm=RARITY_MUL[charRarity(cid)];
     u.sgCharId=cid;
     if(c){u.name=c.name;u.emoji=c.emoji;}
-    const lvMul=Math.min(1e12,Math.pow(1.01,lv-1));
+    const lvMul=Math.pow(Math.min(1e12,Math.pow(1.01,lv-1)),SCALE_EXP); /* numeric-scale-5t */
     const rmMul=.85+rm*.35,awMul=awakeMul(cid);
     u.maxhp*=rmMul*lvMul*awMul;u.atk*=rmMul*lvMul*awMul;
     if(awakeLv(cid)>0){u.def=Math.min(.75,u.def+.02*awakeLv(cid));u.crit=Math.min(.95,u.crit+.015*awakeLv(cid));u.dodge=Math.min(.7,u.dodge+.01*awakeLv(cid));u.spd*=1+.03*awakeLv(cid);}
@@ -6978,7 +6980,7 @@ function applyPartyToBattle(isQuest){
     Object.values(eq).forEach(eid=>{
       const e=EQUIP[eid];if(!e)return;
       const st=equipStats(e,equipLv(eid));
-      u.atk+=st.atk*100;u.maxhp+=st.hp*100;u.def=Math.min(.72,u.def+st.def);
+      u.atk+=st.atk*.01;u.maxhp+=st.hp*.01; /* numeric-scale-5t */u.def=Math.min(.72,u.def+st.def);
       if(e.ability)u.sgAbilities.push(e.ability);
     });
     u.hp=u.maxhp;
@@ -9494,7 +9496,7 @@ function tabSystem(body){checkAchievements();
    '<button class="sg-btn primary" id="upg-tutorial" style="width:100%">🎓 チュートリアルを見る</button>'
    +'<div class="upg-list" style="margin-top:8px">'
    +[["戦力","編成5体の強さの目安。Lv・覚醒・装備で上がります。"],
-     ["覚醒","同レアリティの覚醒素材10個で全ステータス+30%（最大10段階）。"],
+     ["覚醒","同レアリティの覚醒素材10個で全ステータス約+0.79%（最大10段階）。"],
      ["天井","ガチャ100回でUR以上確定ボーナス。"],
      ["ちくわ","特殊LR武器。味方を犠牲に攻撃力+1000%。一括装備では選ばれません。"],
      ["決着モード","第2話は負け、第3話は癒し、第5話は封印で決着します。"],
@@ -21992,13 +21994,16 @@ function fmt(n){n=Math.abs(Number(n)||0);
   return Math.floor(n).toLocaleString("ja-JP");}
 function codex(){return (window.SG&&SG.CODEX)||[];}
 function rarityOf(c){return (window.SG&&SG.GACHA_RARITY&&SG.GACHA_RARITY[c.id])||c.rarity||"R";}
-/* 敵戦力倍率（mugen-growth05-20261214）：1000階まで+5%/階、1000階以降は5000階まで+0.5%/階。
-   1000階時点の強さは従来と同一で、1000階ごとに約147倍（2000階は1000階の約147倍、3000階は約2.1万倍、5000階は約4.7億倍） */
+/* 敵戦力倍率（numeric-scale-5t-20261214）：成長指数を0.03倍に圧縮。
+   実効レートは1000階まで約+0.146%/階、1000〜5000階約+0.015%/階、Hell約+0.286%/階。
+   Hell6000階の敵合計HPは約4.9T（与ダメージ5T級）、Hell60000階でも約1e80で有限。
+   旧レート（+5%/+0.5%/Hell+10%）のままではHell6631階で数値上限を超えていた。 */
 function growthMul(f){
-  if(f<=1000)return Math.pow(1.05,f-1);
-  if(f<=NORMAL_MAX)return Math.pow(1.05,999)*Math.pow(1.005,f-1000);
-  /* Hell1階＝通算5001階相当（+0.5%を5001まで延長した値）から、Hell内は1階ごとに+10%複利 */
-  return Math.pow(1.05,999)*Math.pow(1.005,4001)*Math.pow(1.10,f-(NORMAL_MAX+1));
+  var E=.03;
+  if(f<=1000)return Math.pow(1.05,(f-1)*E);
+  if(f<=NORMAL_MAX)return Math.pow(1.05,999*E)*Math.pow(1.005,(f-1000)*E);
+  /* Hell1階＝通算5001階相当から、Hell内は圧縮後レートで複利 */
+  return Math.pow(1.05,999*E)*Math.pow(1.005,4001*E)*Math.pow(1.10,(f-(NORMAL_MAX+1))*E);
 }
 /* 階ごとの敵レアリティ帯：1階はN〜R級の弱い雑魚→SR→SSR→UR→800〜LR→1000〜LR2体→2000〜LR3体→3000〜LR4体→4000〜LR5体（5000階MAX） */
 function band(f){
@@ -22093,7 +22098,7 @@ function openEnemyDetail(c,f,i){
     +'防御（ダメージ軽減） '+pct(st.def)+' ／ 速度 '+st.spd+'<br>'
     +'会心 '+pct(st.crit)+' ／ 回避 '+pct(st.dodge)
     +(st.role?'<br>役割：'+esc(st.role):"")+'</p>'
-    +'<p class="sg-note">'+(isHell(f)?"難易度Hell：敵は全員LR、戦力は1階ごとに+10%（Hell1階＝通算5001階相当）。":"敵戦力は1000階まで1階ごとに+5%、1000階以降は+0.5%。")+'上記はパッシブ・バフを除く基礎値です。</p></div>'
+    +'<p class="sg-note">'+(isHell(f)?"難易度Hell：敵は全員LR、戦力は1階ごとに約+0.286%（Hell1階＝通算5001階相当）。":"敵戦力は1000階まで1階ごとに約+0.146%、1000階以降は約+0.015%。")+'上記はパッシブ・バフを除く基礎値です。</p></div>'
     +(pr&&pr.passive?'<div class="sg-card" style="margin:10px 0"><b>🌟 固有パッシブ「'
       +esc(pr.passive.name)+'」</b><p class="sg-note">'+esc(pr.passive.desc)+'</p></div>':"")
     +'<div class="sg-card" style="margin:10px 0">'+skills+'</div>'
@@ -22207,8 +22212,8 @@ function renderMugen(){
   var bestF=m.best||0;
   var bestHtml=isHell(bestF)?'Hell '+fmt(hellFloor(bestF))+'<small style="font-size:24px"> 階</small>':fmt(bestF)+'<small style="font-size:24px"> 階</small>';
   var statusText=m.cleared?"🏆 Hell60000階制覇済み ― 無限城完全制覇（通算65000階）！"
-    :(isHell(bestF)?"🔥 難易度Hell挑戦中 ／ Hell全60000階・敵は全員LR・1階ごとに+10%"
-    :(m.cleared5000?"🏆 5000階制覇済み ／ 次は難易度Hell1階から（敵全員LR・+10%/階）"
+    :(isHell(bestF)?"🔥 難易度Hell挑戦中 ／ Hell全60000階・敵は全員LR・1階ごとに約+0.286%"
+    :(m.cleared5000?"🏆 5000階制覇済み ／ 次は難易度Hell1階から（敵全員LR・約+0.286%/階）"
     :(m.cleared3000?"🏆 3000階制覇済み ／ 全5000階＋Hell60000階・3000階からLR4体・4000階からLR5体"
     :(m.cleared2000?"🏆 2000階制覇済み ／ 全5000階＋Hell60000階・2000階からLR3体・3000階からLR4体・4000階からLR5体"
     :(m.cleared1000?"🏆 1000階制覇済み ／ 全5000階＋Hell60000階・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体"
@@ -22218,8 +22223,8 @@ function renderMugen(){
     +'<div class="mg-floor">'+bestHtml+'</div>'
     +'<div class="mg-sub">'+statusText+'</div>'
     +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+floorLabel(nextF)+'</b>（'+b.label+'）<br>'
-    +(isHell(nextF)?'難易度Hell：敵は全員LR、戦力は1階ごとに+10%。圧勝すると最大2000階スキップします。<br>'
-      :'敵戦力は1000階まで1階ごとに+5%、1000階以降は+0.5%。圧勝すると最大2000階スキップします。5000階突破で難易度Hell突入。<br>')
+    +(isHell(nextF)?'難易度Hell：敵は全員LR、戦力は1階ごとに約+0.286%。圧勝すると最大2000階スキップします。<br>'
+      :'敵戦力は1000階まで1階ごとに約+0.146%、1000階以降は約+0.015%。圧勝すると最大2000階スキップします。5000階突破で難易度Hell突入。<br>')
     +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
     +'<p class="sg-note" style="text-align:center">編成戦力 '+fmt(power)+' ／ '
     +party.map(function(id){var c=codex().find(function(x){return x.id===id;});return esc(c?c.emoji+" "+c.name:id);}).join(" ／ ")+'</p>'
@@ -22274,7 +22279,7 @@ function startFloor(f){
     allies:party.map(function(id){var c=codex().find(function(x){return x.id===id;});return c?abIdFor(c):"dev";}),
     enemies:enemies.map(abIdFor),
     enemyNames:enemies.map(function(c){return c.name;}),
-    note:"無限城"+floorLabel(f)+"（"+b.label+"）。敵戦力は"+(isHell(f)?"1階ごとに+10%":(f>1000?"1階ごとに+0.5%":"1階ごとに+5%"))+"。",
+    note:"無限城"+floorLabel(f)+"（"+b.label+"）。敵戦力は"+(isHell(f)?"1階ごとに約+0.286%":(f>1000?"1階ごとに約+0.015%":"1階ごとに約+0.146%"))+"。",
     winSub:floorLabel(f)+"を突破した！",loseSub:floorLabel(f)+"で力尽きた……。"};
   try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
   initAutoBattle({id:"MUGEN",title:"無限城 "+floorLabel(f),pre:[],post:[],ending:null},false);
@@ -22409,7 +22414,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
 /* ホーム／メインに導線タイルを追加（再描画のたびに補う） */
 function addTiles(){
   [["sg-home-body","無限城","1〜5000階＋難易度Hell60000階（通算65000階）。全オート放置で登る。"],
-   ["sg-main-body","無限城","全5000階＋Hell60000階。圧勝で最大2000階スキップ、Hellは敵全員LR・+10%/階。"]].forEach(function(cfg){
+   ["sg-main-body","無限城","全5000階＋Hell60000階。圧勝で最大2000階スキップ、Hellは敵全員LR・約+0.286%/階。"]].forEach(function(cfg){
     var body=document.getElementById(cfg[0]);if(!body)return;
     var grid=body.querySelector(".sg-grid");if(!grid)return;
     if(grid.querySelector("[data-mugen-tile]"))return;
@@ -24534,6 +24539,16 @@ body:has(#scr-formation.active),body[data-screen="scr-formation"]{filter:none!im
 #sg-formation-body .fa-slot:not(.sel) .neko-embers i:nth-child(n+5),#sg-formation-body .fa-slot:not(.sel) .tier-embers i:nth-child(n+5){display:none!important}
 #sg-formation-body .fa-slot:not(.sel) .neko-sweep i{animation-duration:7.5s!important}
 .fd-skill .pow,#fd-card .fd-skill .pow{float:none!important;display:block;margin-top:2px}
+</style>
+
+<!-- heat-loop-20261214-46: XR覚醒ウチチン(ss3-lr)の巨大影ぼかしを編成画面で縮小(一覧6/10px・編成中14/24px、虹グロー維持) -->
+<style id="heat-loop46-style">
+#sg-formation-body .fa-mini.ss3-lr,#sg-formation-body .sg-mini.ss3-lr{box-shadow:0 0 6px rgba(255,77,255,.85),0 0 10px rgba(77,201,255,.6),inset 0 0 8px rgba(255,77,255,.4)!important}
+#sg-formation-body .fa-slot.ss3-lr,#sg-formation-body .sg-slot.ss3-lr{box-shadow:0 0 14px rgba(255,77,255,.85),0 0 24px rgba(77,201,255,.6),inset 0 0 14px rgba(255,77,255,.4)!important}
+#sg-formation-body .fa-mini.ss3-lr .neko-innerline{box-shadow:inset 0 0 0 1px rgba(255,77,255,.8),0 0 6px rgba(77,201,255,.8)!important}
+#sg-formation-body.heat-scrolling .ss3-lr,#sg-formation-body.heat-idle .ss3-lr,body:has(.sg-modal.on) #sg-formation-body .ss3-lr,body:has(#fd-modal.on) #sg-formation-body .ss3-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}
+#sg-formation-body.heat-low .fa-mini.ss3-lr,#sg-formation-body.heat-low .sg-mini.ss3-lr,#sg-formation-body.heat-lowbatt .fa-mini.ss3-lr,#sg-formation-body.heat-lowbatt .sg-mini.ss3-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}
+@media (prefers-reduced-data: reduce){#sg-formation-body .fa-mini.ss3-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}}
 </style>
 </body>
 </html>
