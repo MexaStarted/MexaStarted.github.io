@@ -23399,5 +23399,19 @@ body:has(#fd-modal.on) #sg-formation-body .neko-bolt{visibility:hidden!important
 #sg-formation-body.heat-scrolling .fa-mini .neko-bolt,
 #sg-formation-body.heat-idle .fa-mini .neko-bolt{visibility:hidden!important}
 </style>
+
+<!-- heat-loop-20261214-29: モーダル表示中/スクロール中/アイドル時は疑似要素装飾レイヤーも合成から除外 -->
+<style id="heat-loop29-style">
+body:has(.sg-modal.on) #sg-formation-body .rar::before,
+body:has(.sg-modal.on) #sg-formation-body .rar::after,
+body:has(#fd-modal.on) #sg-formation-body .rar::before,
+body:has(#fd-modal.on) #sg-formation-body .rar::after{visibility:hidden!important}
+#sg-formation-body.heat-scrolling .fa-mini.rar::after,
+#sg-formation-body.heat-idle .fa-mini.rar::after,
+#sg-formation-body.heat-scrolling .fa-slot.rar::before,
+#sg-formation-body.heat-idle .fa-slot.rar::before,
+#sg-formation-body.heat-scrolling .fa-slot.rar::after,
+#sg-formation-body.heat-idle .fa-slot.rar::after{visibility:hidden!important}
+</style>
 </body>
 </html>
