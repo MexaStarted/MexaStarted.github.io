@@ -22124,5 +22124,12 @@ scan();
 body:has(.sg-modal.on) #scr-formation *,body:has(.sg-modal.on) #scr-formation *::before,body:has(.sg-modal.on) #scr-formation *::after{animation-play-state:paused!important}
 </style>
 
+
+<!-- heat-loop-20261214-6b: 編成詳細モーダル(#fd-card)の操作ボタンをsticky化(第5回は別モーダル向けだった)+表示中は背面アニメーション停止 -->
+<style id="heat-loop6b-style">
+#fd-card .fd-actions{position:sticky;bottom:-18px;padding:10px 0 2px;background:linear-gradient(180deg,rgba(13,16,36,0),#0d1024 38%)}
+body:has(#fd-modal.on) #scr-formation *,body:has(#fd-modal.on) #scr-formation *::before,body:has(#fd-modal.on) #scr-formation *::after{animation-play-state:paused!important}
+</style>
+
 </body>
 </html>
