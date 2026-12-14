@@ -22169,5 +22169,43 @@ body:has(#fd-modal.on) #scr-formation *,body:has(#fd-modal.on) #scr-formation *:
 })();
 </script>
 
+
+<!-- heat-loop-20261214-6d: 詳細モーダルもう一方(#sg-dialog)も本文スクロール+操作フッター固定に -->
+<style id="heat-loop6d-style">
+#sg-dialog{display:flex;flex-direction:column;overflow:hidden}
+#sg-dialog .sg-scrollwrap{overflow-y:auto;min-height:0;flex:1 1 auto}
+#sg-dialog .actions{position:static;flex:0 0 auto;padding-top:10px;background:linear-gradient(180deg,rgba(17,20,38,0),#111426 38%)}
+</style>
+<script id="heat-loop6d-js">
+(function(){
+  var dlg=document.getElementById("sg-dialog");
+  if(!dlg)return;
+  var busy=false;
+  function wrap(){
+    if(busy)return;
+    var actions=dlg.querySelector(":scope > .actions");
+    if(!actions)return;
+    busy=true;
+    try{
+      var scroll=dlg.querySelector(":scope > .sg-scrollwrap");
+      if(!scroll){
+        scroll=document.createElement("div");
+        scroll.className="sg-scrollwrap";
+        dlg.insertBefore(scroll,dlg.firstChild);
+      }
+      var node=dlg.firstChild;
+      while(node&&node!==actions){
+        var next=node.nextSibling;
+        if(node!==scroll)scroll.appendChild(node);
+        node=next;
+      }
+      if(actions.previousSibling!==scroll)dlg.insertBefore(scroll,actions);
+    }finally{busy=false;}
+  }
+  new MutationObserver(wrap).observe(dlg,{childList:true});
+  wrap();
+})();
+</script>
+
 </body>
 </html>
