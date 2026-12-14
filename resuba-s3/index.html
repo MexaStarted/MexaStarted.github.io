@@ -22230,5 +22230,19 @@ body:has(#fd-modal.on) #scr-formation *,body:has(#fd-modal.on) #scr-formation *:
 #sg-formation-body .fa-mini{transition:none!important}
 </style>
 
+
+<!-- heat-loop-20261214-9: 一覧火の粉削減+アニメーション開始分散+contain明示 -->
+<style id="heat-loop9-style">
+#sg-formation-body .fa-mini{contain:layout style}
+#sg-formation-body .fa-mini .neko-embers i:nth-child(n+7){display:none!important}
+#sg-formation-body .fa-mini .tier-embers i:nth-child(n+6){display:none!important}
+#sg-formation-body .fa-mini:nth-child(3n+1) .neko-sweep i{animation-delay:-2.5s}
+#sg-formation-body .fa-mini:nth-child(3n+2) .neko-sweep i{animation-delay:-5s}
+#sg-formation-body .fa-mini:nth-child(3n+1) .neko-embers i,#sg-formation-body .fa-mini:nth-child(3n+1) .tier-embers i{animation-delay:-1.3s}
+#sg-formation-body .fa-mini:nth-child(3n+2) .neko-embers i,#sg-formation-body .fa-mini:nth-child(3n+2) .tier-embers i{animation-delay:-2.6s}
+#sg-formation-body .fa-mini:nth-child(3n+1) .neko-bolt polyline{animation-delay:-.9s}
+#sg-formation-body .fa-mini:nth-child(3n+2) .neko-bolt polyline{animation-delay:-1.8s}
+</style>
+
 </body>
 </html>
