@@ -5276,7 +5276,7 @@ function abKaeruMakeEl(u,art,cls){
   u.shieldEl=d.querySelector(".ab-shield");u.ultEl=d.querySelector(".ab-ultbar");
   u.statusEl=d.querySelector(".ab-status");
   abPlace(u);
-  if(u.kaeruSusanoo)d.style.zIndex=4;
+  if(u.kaeruSusanoo)d.style.zIndex=6; /* kaeru-fx-fix-20261214 */
   if(u.side==="ally"&&!u.kaeruSusanoo){
     const cards=document.getElementById("ab-cards");
     if(cards){
@@ -5316,7 +5316,7 @@ function abKaeruChidori(u){
     if(AB.over||!u.alive){u.spd=savedSpd;if(u.el)u.el.classList.remove("kaeru-charging");abKaeruFace(u,"sprite");return;}
     if(AB.paused||document.hidden){setTimeout(dash,400);return;}
     u.spd=savedSpd;
-    if(u.el)u.el.classList.remove("kaeru-charging");
+    if(u.el){u.el.classList.remove("kaeru-charging");u.el.classList.add("kaeru-dashing");} /* kaeru-fx-fix-20261214 */
     const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo);
     if(!foes.length){abKaeruFace(u,"sprite");return;}
     const target=foes.slice().sort((a,b)=>b.hp-a.hp)[0]; /* 最もHPの高い敵 */
@@ -5335,7 +5335,7 @@ function abKaeruChidori(u){
       const dealt=abDamage(u,target,15.0,{skill:true})||0; /* 攻撃力の1500% */
       if(dealt>0&&target.alive)abKaeruStun(target,2);
       abLog(u.name+" の「全てを貫く一線！千鳥」が貫いた！攻撃力1500%ダメージ"+(dealt>0?"＋2秒スタン":"（回避された）"));
-      setTimeout(()=>abKaeruFace(u,"sprite"),480);
+      setTimeout(()=>{abKaeruFace(u,"sprite");if(u.el)u.el.classList.remove("kaeru-dashing");},650); /* kaeru-fx-fix-20261214 */
       abUpdateBars();abCheckEnd();
     };
     const stepFn=(t)=>{
@@ -5358,7 +5358,7 @@ function abKaeruSusanoo(u){
   const giant={id:"x-kaeruchan-susanoo",side:u.side,idx:20+AB.units.length,
     name:"絶対防御！須佐之男",emoji:"🛡️",color:"#b388ff",role:"絶対防御！須佐之男",kind:"susanoo",boss:false,
     maxhp:u.maxhp*10000,hp:u.maxhp*10000,atk:0,def:0,spd:0,range:0,crit:0,dodge:0,
-    skill:"絶対防御！須佐之男",ult:"",x:u.x+(u.side==="ally"?-4:4),y:Math.max(15,u.y-8),
+    skill:"絶対防御！須佐之男",ult:"",x:u.x+(u.side==="ally"?-7:7),y:Math.max(20,u.y-4), /* kaeru-fx-fix-20261214: 後方にずらして全身が見える位置 */
     homeX:u.x,homeY:u.y,cd:9999,skillCd:9999,ultGauge:0,shield:0,alive:true,dealt:0,
     el:null,faceEl:null,hpEl:null,shieldEl:null,ultEl:null,cardEl:null,cardHp:null,cardUlt:null,
     kaeruSusanoo:true,kaeruOwner:u,sgCharId:"kaeruchan",sgCodexId:"kaeruchan",
@@ -5490,14 +5490,15 @@ function abKaeruTick(u,dt){
       return;
     }
     u.cd=9999;u.skillCd=9999;u.ultGauge=0;u.spd=0;
-    u.x=owner.x+(u.side==="ally"?-4:4);
-    u.y=Math.max(15,owner.y-8);
+    u.x=owner.x+(u.side==="ally"?-7:7); /* kaeru-fx-fix-20261214 */
+    u.y=Math.max(20,owner.y-4);
     u.homeX=u.x;u.homeY=u.y;
     abPlace(u);
-    if(u.el)u.el.style.zIndex=4;
+    if(u.el)u.el.style.zIndex=6; /* kaeru-fx-fix-20261214 */
     return;
   }
   if(u.kaeruClone)u.ultGauge=0; /* 分身は必殺技を使えない */
+  if(abIsKaeruchan(u)&&!u.kaeruClone&&!u.kaeruSkillIdx&&(AB.elapsed||0)<1&&u.skillCd>2.4)u.skillCd=2.4; /* kaeru-fx-fix-20261214: 最初の千鳥を早めに */
   if(u.el&&u.kaeruUltDodgeUntil&&AB.elapsed>=u.kaeruUltDodgeUntil){
     u.kaeruUltDodgeUntil=0;u.el.classList.remove("kaeru-rinnegan");
   }
@@ -23217,10 +23218,10 @@ document.addEventListener("visibilitychange",function(){
 @keyframes kaeru-aura{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.08)}}
 body.uchi-tab-hidden .ab-unit.kaeru-rinnegan .ab-face::after{animation-play-state:paused}
 /* 須佐之男：巨大な霊体の巨人（場に残る・常時アニメーションなし・被弾時だけ光る） */
-.ab-unit.kaeru-susanoo{width:150px;margin-left:-75px;margin-top:-152px;opacity:.94}
+.ab-unit.kaeru-susanoo{width:176px;margin-left:-88px;margin-top:-196px;opacity:.97;z-index:6!important}
 .ab-unit.kaeru-susanoo .ab-face{animation:none}
-.ab-unit.kaeru-susanoo .ab-face img.lr-battle{height:150px;animation:none;
- filter:drop-shadow(0 0 18px rgba(168,85,247,.75)) drop-shadow(0 10px 16px rgba(0,0,0,.6))}
+.ab-unit.kaeru-susanoo .ab-face img.lr-battle{width:158px!important;height:212px!important;object-fit:contain!important;object-position:center bottom!important;border:none!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 62%,rgba(147,51,234,.5),rgba(88,28,135,.22) 55%,transparent 76%)!important;animation:none!important;
+ filter:drop-shadow(0 0 22px rgba(192,132,252,.95)) drop-shadow(0 10px 16px rgba(0,0,0,.6))!important}
 .ab-unit.kaeru-susanoo .ab-ring,.ab-unit.kaeru-susanoo .ab-shadow,.ab-unit.kaeru-susanoo .ab-ultwrap{display:none}
 .ab-unit.kaeru-susanoo .ab-name{background:rgba(42,10,64,.9);border-color:rgba(192,132,252,.85);color:#e9d5ff;max-width:120px}
 .ab-unit.kaeru-susanoo .ab-hpwrap{width:122px;height:11px;border-color:rgba(192,132,252,.8)}
@@ -23231,10 +23232,16 @@ body.uchi-tab-hidden .ab-unit.kaeru-rinnegan .ab-face::after{animation-play-stat
 .kaeru-summon{position:absolute;z-index:38;width:170px;pointer-events:none}
 .kaeru-summon img{width:100%;display:block}
 @media (max-width:430px){
- .ab-unit.kaeru-susanoo{width:128px;margin-left:-64px;margin-top:-132px}
- .ab-unit.kaeru-susanoo .ab-face img.lr-battle{height:128px}
- .ab-unit.kaeru-susanoo .ab-hpwrap{width:104px}
+ .ab-unit.kaeru-susanoo{width:156px;margin-left:-78px;margin-top:-176px}
+ .ab-unit.kaeru-susanoo .ab-face img.lr-battle{width:140px!important;height:188px!important}
+ .ab-unit.kaeru-susanoo .ab-hpwrap{width:118px}
 }
+/* kaeru-fx-fix-20261214: 千鳥フレームは全体を大きく（クロップで雷が切れない）・溜め中は最前面＋雷光 */
+.ab-face img.kaeru-frame{width:136px!important;height:136px!important;object-fit:contain!important;object-position:center!important;border:none!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 55%,rgba(56,189,248,.45),rgba(30,64,175,.18) 55%,transparent 76%)!important;filter:drop-shadow(0 0 20px rgba(125,211,252,1)) drop-shadow(0 6px 10px rgba(0,0,0,.65))!important}
+.ab-unit.kaeru-charging,.ab-unit.kaeru-dashing{z-index:32!important}
+.ab-unit.kaeru-charging .ab-face{position:relative}
+.ab-unit.kaeru-charging .ab-face::after{content:"⚡";position:absolute;right:-16px;top:-22px;font-size:34px;pointer-events:none;text-shadow:0 0 16px rgba(125,211,252,1),0 2px 4px #000}
+.kaeru-summon{width:240px!important;z-index:40!important}
 @media (prefers-reduced-motion: reduce){
  .ab-unit.kaeru-charging .ab-face,.ab-unit.kaeru-rinnegan .ab-face::after{animation:none!important}
 }
