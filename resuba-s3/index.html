@@ -5116,7 +5116,7 @@ function abUchiRasengan(u){
   const reduced=(typeof RM!=="undefined"&&RM);
   const impact=()=>{
     if(AB.over||!u.alive)return;
-    abUchiShake(true);
+    abUchiShake(true);abUchiShake(true);
     try{sfx.ult();}catch(e){}
     const hit=abAlive(u.side==="ally"?"enemy":"ally")
       .filter(t=>Math.hypot(t.x-target.x,(t.y-target.y)*1.35)<=24);
@@ -5139,8 +5139,8 @@ function abUchiRasengan(u){
   const anim=orb.animate([
     {transform:"translate(-50%,-50%) scale(.25)",opacity:0},
     {transform:"translate(-50%,-50%) scale(1)",opacity:1,offset:.3},
-    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(1.25)",opacity:1,offset:.82},
-    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(2.6)",opacity:0}
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(1.6)",opacity:1,offset:.82},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(5.3)",opacity:0}
   ],{duration:820,easing:"cubic-bezier(.3,.7,.4,1)"});
   let done=false;
   const finish=()=>{if(done)return;done=true;orb.remove();impact();};
@@ -5214,7 +5214,7 @@ function abUchiKamehameha(u){
       const wx=t.x-ax,wy=(t.y-ay)*1.35;
       const k=Math.max(0,Math.min(1,(wx*vx+wy*vy)/vv));
       const dist=Math.hypot(wx-vx*k,wy-vy*k);
-      if(dist<=9){
+      if(dist<=16){ /* 光線3倍化に合わせて接触判定も拡大 */
         const dealt=abDamage(u,t,10.0,{skill:true,noDodge:true,noGauge:true,quiet:ticks%5!==0})||0;
         total+=dealt;
       }
@@ -22468,9 +22468,9 @@ body:has(#fd-modal.on) #scr-formation *,body:has(#fd-modal.on) #scr-formation *:
 .neko-lr.uchi-lr{background:#0a1030!important}
 .neko-lr .uchi-art{object-position:center 32%}
 /* 螺旋丸：巨大な空気の塊（発動時だけ・transform/opacityのみ） */
-.uchi-rasengan{position:absolute;z-index:40;width:150px;height:150px;margin:0;border-radius:50%;pointer-events:none;
+.uchi-rasengan{position:absolute;z-index:40;width:220px;height:220px;margin:0;border-radius:50%;pointer-events:none;
  background:radial-gradient(circle at 42% 40%,rgba(255,255,255,.95),rgba(160,220,255,.75) 34%,rgba(70,150,255,.45) 58%,rgba(40,90,255,.12) 78%,transparent 82%);
- box-shadow:0 0 44px 14px rgba(120,200,255,.55),inset 0 0 34px rgba(255,255,255,.8)}
+ box-shadow:0 0 90px 30px rgba(120,200,255,.55),inset 0 0 60px rgba(255,255,255,.8)}
 .uchi-rasengan i{position:absolute;inset:6%;border-radius:50%;border:3px solid transparent;
  border-top-color:rgba(255,255,255,.95);border-right-color:rgba(140,210,255,.7);
  animation:uchi-spin .38s linear infinite}
@@ -22478,20 +22478,20 @@ body:has(#fd-modal.on) #scr-formation *,body:has(#fd-modal.on) #scr-formation *:
 .uchi-rasengan i:nth-child(3){inset:31%;animation-duration:.18s}
 @keyframes uchi-spin{to{transform:rotate(360deg)}}
 /* かめはめ波：巨大な光線（発動中だけ） */
-.uchi-beam{position:absolute;z-index:39;height:54px;pointer-events:none;transform-origin:0 50%;
+.uchi-beam{position:absolute;z-index:39;height:162px;pointer-events:none;transform-origin:0 50%;
  background:linear-gradient(180deg,transparent,rgba(120,200,255,.35) 18%,rgba(190,235,255,.9) 38%,#fff 50%,rgba(190,235,255,.9) 62%,rgba(120,200,255,.35) 82%,transparent);
- filter:drop-shadow(0 0 18px rgba(110,190,255,.85));
+ filter:drop-shadow(0 0 42px rgba(110,190,255,.85));
  animation:uchi-beam-pulse .22s ease-in-out infinite alternate}
 .uchi-beam i{position:absolute;inset:38% 0;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(200,240,255,.75));border-radius:999px}
 @keyframes uchi-beam-pulse{from{opacity:.82}to{opacity:1}}
-.uchi-charge{position:absolute;z-index:40;width:92px;height:92px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+.uchi-charge{position:absolute;z-index:40;width:170px;height:170px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
  background:radial-gradient(circle,rgba(255,255,255,.98),rgba(170,225,255,.8) 42%,rgba(80,160,255,.25) 72%,transparent 80%);
  box-shadow:0 0 36px 12px rgba(130,205,255,.6);
  animation:uchi-charge-pulse .3s ease-in-out infinite alternate}
 @keyframes uchi-charge-pulse{from{opacity:.75}to{opacity:1}}
-.uchi-impact{position:absolute;z-index:40;width:110px;height:110px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+.uchi-impact{position:absolute;z-index:40;width:330px;height:330px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
  background:radial-gradient(circle,rgba(255,255,255,.95),rgba(170,225,255,.65) 40%,rgba(90,170,255,.2) 68%,transparent 78%);
- box-shadow:0 0 34px 12px rgba(130,205,255,.55);
+ box-shadow:0 0 80px 28px rgba(130,205,255,.55);
  animation:uchi-charge-pulse .18s ease-in-out infinite alternate}
 @media (prefers-reduced-motion: reduce){
  .uchi-rasengan i,.uchi-beam,.uchi-charge,.uchi-impact{animation:none!important}
