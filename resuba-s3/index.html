@@ -3865,7 +3865,7 @@ stats:{hp:100,atk:100,def:100,spd:95,sup:70},
 bio:["緑のカエルぬいぐるみ、かえるちゃんが輪廻眼の先へ到達した姿。両目に紫の輪廻眼を宿し、背後には完成体の須佐之男と、惑星を根に抱く世界樹ユグドラシルがそびえる。",
 "無限月読は敵全員のパッシブを書き換え、世界樹は敵の攻撃力の99%を永久に封印する。封印された力は、光の剣と惑星を切り裂く須佐之男の一閃となって返ってくる。"],
 skills:[
-{n:"仙法 ユグドラシル",i:"🌳",pow:"敵攻撃力99%封印",cls:"util",d:"開幕強制発動。画面中央に巨大な世界樹を出現させ、敵全員の攻撃力の99%を吸い取り、世界樹に永久に封印する（敵の攻撃力は残り1%になる）。封印した攻撃力の総量は技2と必殺技の威力になる。"},
+{n:"仙法 ユグドラシル",i:"🌳",pow:"敵攻撃力99%封印",cls:"util",d:"開幕強制発動。画面中央に巨大な世界樹を出現させ、敵全員の攻撃力の99%を吸い取り、世界樹に永久に封印する（敵の攻撃力は残り1%になる）。封印した攻撃力の総量は技2と必殺技の威力になる。世界樹は味方全員のHP合計分のHPを持ち、敵の攻撃で壊せる。ダメージを受けるたび、受けた割合に応じて蓄えた封印攻撃力が敵へ戻り、敵の攻撃力が回復していく（封印総量は減る）。壊れたら残りの封印攻撃力は全て敵に戻って攻撃力は完全回復し、クールタイム30秒後に再発動して再び敵全員の攻撃力を99%封印できる。世界樹はキャラクターではないため、覚醒ウチチンの無敵・デバフ無効では守れない。"},
 {n:"真 オーディンソード",i:"🗡️",pow:"封印攻撃力200%×10",cls:"",d:"画面の左上へ瞬間移動し、最もHPの多い敵へ光の剣で突撃して切り刻む。世界樹が吸収した全攻撃力の200%のダメージを10回与える。クールタイム5秒。"},
 {n:"完成体！須佐之男 輪廻天界蹂躙拳",i:"👁️",pow:"封印攻撃力×6000 リアルダメージ",cls:"util",d:"必殺技。惑星よりも遥かに巨大な須佐之男を纏い、次元すら切り裂く刀を抜刀して、数多の惑星をバラバラに切り裂いて破壊する。世界樹に封印された攻撃力の総数に6000倍した数値のリアルダメージ（防御無視・回避/軽減/反射/無敵も無視して確定で入る）を敵全てに与える。"}],
 passive:"無限月読",
@@ -4843,7 +4843,7 @@ function abUpdateBars(){
   });
 }
 function abUpdatePower(){
-  const sum=side=>AB.units.filter(u=>u.side===side&&!u.kaeruSusanoo).reduce((a,u)=>a+abPower(u),0); /* kaeruchan-implement-20261214 */
+  const sum=side=>AB.units.filter(u=>u.side===side&&!u.kaeruSusanoo&&!u.yggTree) /* yggdrasil-tree-hp-20261214 */.reduce((a,u)=>a+abPower(u),0); /* kaeruchan-implement-20261214 */
   document.getElementById("ab-power-ally").textContent=abFmt(sum("ally"));
   document.getElementById("ab-power-enemy").textContent=abFmt(sum("enemy"));
 }
@@ -4911,7 +4911,7 @@ function abTarget(u){
   }
   if(!foes.length)return null;
   if(u.kind==="healer"&&Math.random()<.45){
-    const hurt=abAlive(u.side).filter(a=>a.hp<a.maxhp*.72).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];
+    const hurt=abAlive(u.side).filter(a=>!a.yggTree&&a.hp<a.maxhp*.72) /* yggdrasil-tree-hp-20261214: 世界樹は回復対象外 */.sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];
     if(hurt&&hurt!==u)return hurt;
   }
   /* ボスを優先しつつ近い敵を狙う */
@@ -4924,7 +4924,7 @@ function abTarget(u){
 function abStep(dt){ /* balance-fix-20261214 */
   const f=AB_FORMATIONS[AB.formation];
   AB.units.forEach(u=>{
-    if(!u.alive)return;
+    if(!u.alive||u.yggTree)return; /* yggdrasil-tree-hp-20261214: 世界樹は行動しない */
     u.cd-=dt;u.skillCd-=dt;
     u.ultGauge=Math.min(100,u.ultGauge+dt*4.6*(u.uchiTransformed?1.5:1)); /* uchichin-fix-ult-20261214 */
     const t=abTarget(u);if(!t)return;
@@ -5028,7 +5028,7 @@ function abDamage(src,dst,mult,opts){
   return dmg;
 }
 function abHeal(src,dst,mult,capFrac){
-  if(!dst.alive)return;
+  if(!dst.alive||dst.yggTree)return; /* yggdrasil-tree-hp-20261214 */
   /* balance-fix-20261214: 回復キャップ（必殺40%／技15%） */
   const amt=Math.min(src.atk*mult*rnd(.9,1.15),dst.maxhp*(capFrac||.15));
   dst.hp=Math.min(dst.maxhp,dst.hp+amt);
@@ -5134,7 +5134,7 @@ function abGodUltDamage(u){
     abLog(u.name+" は与ダメージの50%（"+abFmt(gain)+"）を攻撃力に付与した！");}
   /* 第3話（癒しで天国創造）だけは味方犠牲を行わない（決着モード保護） */
   if(AB.cfg.mode!=="eden"){
-    const mates=abAlive(u.side).filter(m=>m!==u&&!m.kaeruSusanoo); /* kaeruchan-implement-20261214 */
+    const mates=abAlive(u.side).filter(m=>m!==u&&!m.kaeruSusanoo&&!m.yggTree); /* kaeruchan-implement-20261214 */ /* yggdrasil-tree-hp-20261214: GOD必殺の味方犠牲に世界樹を含めない */
     let hpSum=0;
     mates.forEach(m=>{hpSum+=Math.max(0,m.hp);m.hp=0;m.alive=false;m.shield=0;m.sgChikuwaDown=true;
       abNum(m,"🕳️ 無に還る","immune");});
@@ -5584,7 +5584,7 @@ function abSS3Ult(u){
   try{sfx.ult();}catch(e){}
   abLog(u.name+" 必殺技「僕がみんなを守るから…！」！！（バトル開始時強制発動）");
   /* 1) 味方全員30秒間ダメージを受けない */
-  const mates=abAlive(u.side);
+  const mates=abAlive(u.side).filter(m=>!m.yggTree); /* yggdrasil-tree-hp-20261214: 世界樹はキャラクターではないため無敵・デバフ無効の対象外 */
   mates.forEach(m=>{
     if(!m.sgFx)m.sgFx=[];
     m.sgFx=m.sgFx.filter(f=>f.key!=="ss3-guard");
@@ -5598,7 +5598,7 @@ function abSS3Ult(u){
   /* 2) 味方全員の必殺ゲージ+100%（本人は再発動不可のため0） */
   setTimeout(()=>{
     if(AB.over)return;
-    abAlive(u.side).forEach(m=>{
+    abAlive(u.side).filter(m=>!m.yggTree).forEach(m=>{ /* yggdrasil-tree-hp-20261214 */
       if(m===u){m.ultGauge=0;return;}
       m.ultGauge=Math.min(100,(m.ultGauge||0)+100);
       abNum(m,"🔥 必殺ゲージ+100%","buff");
@@ -5782,7 +5782,7 @@ function abSS3Skill(u){
 function abIsAwKaeru(u){return !!u&&(u.sgCharId==="kaeruchan-awakened"||u.id==="x-kaeruchan-awakened"||u.id==="kaeruchan-awakened");}
 function abAwKaeruVoice(kind){try{if(window.SG_UPGRADE52&&SG_UPGRADE52.playVoice)SG_UPGRADE52.playVoice("kaeruchan-awakened",kind,true);}catch(e){}}
 /* デバフ無効（覚醒ウチチン開幕必殺：味方全員30秒） */
-function abDebuffImmune(u){return !!u&&(u.ss3DebuffImmuneUntil||0)>(AB.elapsed||0);}
+function abDebuffImmune(u){return !!u&&!u.yggTree&&(u.ss3DebuffImmuneUntil||0)>(AB.elapsed||0);} /* yggdrasil-tree-hp-20261214: 世界樹はデバフ無効の対象外 */
 /* 無限月読が実際に効いているか（デバフ無効中は効かず、無効が切れたら残り時間分だけ効く） */
 function abMugenActive(u){return !!u&&(u.mugenUntil||0)>(AB.elapsed||0)&&!abDebuffImmune(u);}
 function abAwKaeruTreeEl(u){
@@ -5791,7 +5791,7 @@ function abAwKaeruTreeEl(u){
   if(el)return el;
   el=document.createElement("div");
   el.className="yggdrasil-tree";el.dataset.side=u.side;el.setAttribute("aria-hidden","true");
-  el.innerHTML='<img src="'+((typeof RM!=="undefined"&&RM)?"img/yggdrasil-still.txt":"img/yggdrasil.txt")+'" alt=""><div class="ygg-label">🌳 仙法 ユグドラシル<br><span class="ygg-sealed"></span></div>';
+  el.innerHTML='<img src="'+((typeof RM!=="undefined"&&RM)?"img/yggdrasil-still.txt":"img/yggdrasil.txt")+'" alt=""><div class="ygg-label">🌳 仙法 ユグドラシル<br><span class="ygg-sealed"></span><br><span class="ygg-hptext"></span><div class="ygg-hpwrap"><div class="ygg-hp"></div></div></div>'; /* yggdrasil-tree-hp-20261214 */
   field.appendChild(el);
   if(!(typeof RM!=="undefined"&&RM)){
     try{el.animate([{transform:"translate(-50%,-46%) scale(.4)",opacity:0},
@@ -5800,16 +5800,105 @@ function abAwKaeruTreeEl(u){
   }
   return el;
 }
-function abAwKaeruTreeLabel(u){
+function abAwKaeruTreeLabel(u){ /* yggdrasil-tree-hp-20261214: 世界樹HPバー・数値・再発動カウントダウン */
   const field=document.getElementById("ab-field");if(!field)return;
-  const el=field.querySelector('.yggdrasil-tree[data-side="'+u.side+'"] .ygg-sealed');
-  if(el)el.textContent="封印した攻撃力 "+abFmt(u.yggSealed||0);
+  const root=field.querySelector('.yggdrasil-tree[data-side="'+u.side+'"]');if(!root)return;
+  const tree=u.yggTreeUnit;
+  const sealedEl=root.querySelector(".ygg-sealed");
+  if(sealedEl)sealedEl.textContent="封印した攻撃力 "+abFmt(u.yggSealed||0);
+  const hpEl=root.querySelector(".ygg-hptext"),barEl=root.querySelector(".ygg-hp");
+  if(tree&&tree.alive){
+    root.classList.remove("ygg-broken");
+    if(hpEl)hpEl.textContent="世界樹HP "+abFmt(Math.max(0,tree.hp))+" / "+abFmt(tree.maxhp);
+    if(barEl)barEl.style.width=Math.max(0,Math.min(100,tree.hp/tree.maxhp*100))+"%";
+  }else if(tree){
+    root.classList.add("ygg-broken");
+    const left=Math.max(0,Math.ceil((u.yggReadyAt||0)-(AB.elapsed||0)));
+    if(hpEl)hpEl.textContent="世界樹は壊れた… 再発動まであと"+left+"秒";
+    if(barEl)barEl.style.width="0%";
+  }
+}
+/* yggdrasil-tree-hp-20261214: 世界樹をHP持ちユニットとして立てる。
+   HP＝発動時点の味方全員の現在HP合計（須佐之男巨人・世界樹自身は除外） */
+function abAwKaeruSpawnTree(u){
+  const mates=AB.units.filter(m=>m.side===u.side&&m.alive&&!m.kaeruSusanoo&&!m.yggTree);
+  const hpSum=Math.max(1,mates.reduce((a,m)=>a+Math.max(0,m.hp),0));
+  const tree={id:"x-yggdrasil-tree",side:u.side,idx:30+AB.units.length,
+    name:"世界樹ユグドラシル",emoji:"🌳",color:"#8aff5e",role:"世界樹",kind:"yggtree",boss:false,
+    maxhp:hpSum,hp:hpSum,atk:0,def:0,spd:0,range:0,crit:0,dodge:0,
+    skill:"仙法 ユグドラシル",ult:"",x:50,y:50,homeX:50,homeY:50,
+    cd:9999,skillCd:9999,ultGauge:0,shield:0,alive:true,dealt:0,
+    el:null,faceEl:null,hpEl:null,shieldEl:null,ultEl:null,cardEl:null,cardHp:null,cardUlt:null,
+    yggTree:true,yggOwner:u,yggBroken:false,
+    sgProfile:{passive:{name:"仙法 ユグドラシル",type:"yggTree",value:0},skillFx:[],ultFx:[]},
+    sgFx:[],sgOpened:true,
+    sgPassiveState:{timer:0,cleanseT:0,shieldT:0,growth:0,allyDeath:0,guardUsed:false,reviveUsed:false,chainCd:0,counterCd:0}};
+  u.yggTreeUnit=tree;u.yggReadyAt=null;
+  AB.units.push(tree);
+  abAwKaeruTreeEl(u);
+  abAwKaeruTreeLabel(u);
+  return tree;
+}
+/* yggdrasil-tree-hp-20261214: 世界樹がダメージを受けるたび、受けた割合に応じて
+   蓄えた封印攻撃力が敵へ戻り、敵の攻撃力が回復する（封印総量は減る）。
+   壊れたら残りの封印攻撃力は全て敵に戻り攻撃力は完全回復、30秒後に再発動可能 */
+function abAwKaeruTreeHit(tree,dealt,src){
+  const owner=tree.yggOwner;
+  if(!owner||dealt<=0)return;
+  const hpBefore=tree.hp+dealt; /* 被弾前HP */
+  const sealed=owner.yggSealed||0;
+  const pool=sealed>0?sealed*Math.min(1,dealt/Math.max(1,hpBefore)):0;
+  if(pool>0){
+    owner.yggSealed=Math.max(0,sealed-pool);
+    /* 各敵から封印した量に比例して戻す（死亡した敵の分も含め封印総量と一致させる） */
+    const holders=AB.units.filter(t=>t.yggSealedBy===owner&&(t.yggSealedAmt||0)>0);
+    const amtSum=holders.reduce((a,t)=>a+t.yggSealedAmt,0);
+    holders.forEach(t=>{
+      const back=amtSum>0?pool*t.yggSealedAmt/amtSum:0;
+      if(back<=0)return;
+      t.yggSealedAmt=Math.max(0,t.yggSealedAmt-back);
+      t.atk+=back; /* 封印が解けて攻撃力が回復 */
+      if(t.alive)abNum(t,"🌳 封印解除 攻撃力+"+abFmt(back),"buff");
+    });
+    abLog("世界樹がダメージを受け、蓄えた封印攻撃力 "+abFmt(pool)+" が敵へ戻り攻撃力が回復した！（残り封印 "+abFmt(owner.yggSealed)+"）");
+  }
+  if(!tree.alive&&!tree.yggBroken){
+    tree.yggBroken=true;
+    owner.yggReadyAt=(AB.elapsed||0)+30; /* クールタイム30秒 */
+    AB.units.forEach(t=>{if(t.yggSealedBy===owner){t.yggSealedBy=null;t.yggSealedAmt=0;}}); /* 再発動で再封印できるように */
+    abNum(tree,"🌳 世界樹が壊れた！","crit",{keep:true});
+    abLog("世界樹ユグドラシルが壊れた！ 封印されていた攻撃力は全て敵に戻り、攻撃力は完全回復した。再発動まで30秒…");
+    try{sfx.ult();}catch(e){}
+    abUchiShake(true);
+  }
+  abAwKaeruTreeLabel(owner);
+  abUpdateBars();abCheckEnd();
+}
+/* yggdrasil-tree-hp-20261214: クールタイム30秒後の再発動（再び99%封印＋世界樹HP再設定） */
+function abAwKaeruRecast(u){
+  if(!u.alive||AB.over)return;
+  const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo&&!t.yggTree);
+  abAwKaeruVoice("skill1");
+  abLog(u.name+"「仙法 ユグドラシル」再発動―― 世界樹が再びそびえ、敵全員の攻撃力を再び99%封印する！");
+  abNum(u,"🌳 仙法 ユグドラシル 再発動","crit",{keep:true});
+  abAwKaeruSpawnTree(u);
+  foes.forEach(t=>{
+    if(abDebuffImmune(t)){t.yggPendingBy=u;
+      abNum(t,"🛡️ デバフ無効（封印を受けない）","buff");}
+    else abAwKaeruSeal(u,t);
+  });
+  abAwKaeruTreeLabel(u);
+  try{sfx.ult();}catch(e){}
+  abUchiShake(true);
+  abUpdateBars();abUpdatePower();
 }
 function abAwKaeruSeal(u,t){
-  if(!t||!t.alive||t.yggSealedBy)return;
+  if(!t||!t.alive||t.yggTree||t.yggSealedBy)return; /* yggdrasil-tree-hp-20261214 */
+  if(u.yggTreeUnit&&!u.yggTreeUnit.alive)return; /* 世界樹が壊れている間は封印しない */
   t.yggSealedBy=u;t.yggPendingBy=null;
   const take=t.atk*.99;
   t.atk-=take; /* 残り1% */
+  t.yggSealedAmt=(t.yggSealedAmt||0)+take; /* yggdrasil-tree-hp-20261214: 敵ごとに封印量を記録し、戻す時に比例配分 */
   u.yggSealed=(u.yggSealed||0)+take;
   abNum(t,"🌳 攻撃力99%封印","debuff",{keep:true});
   abLog("世界樹ユグドラシルが "+t.name+" の攻撃力99%（"+abFmt(take)+"）を永久に封印した！");
@@ -5819,7 +5908,7 @@ function abAwKaeruSeal(u,t){
 function abAwKaeruOpening(u){
   if(u.awKaeruOpened||!u.alive||AB.over)return;
   u.awKaeruOpened=true;
-  const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo);
+  const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo&&!t.yggTree); /* yggdrasil-tree-hp-20261214 */
   abAwKaeruVoice("skill1");
   abLog(u.name+"「無限月読」―― 敵全員のパッシブが書き換えられた！（1分間：毎秒最大HP1%消滅／技・必殺技使用不可／覚醒かえるちゃんへ攻撃不可）");
   abNum(u,"👁️ 無限月読","crit",{keep:true});
@@ -5830,7 +5919,7 @@ function abAwKaeruOpening(u){
   });
   abLog(u.name+"「仙法 ユグドラシル」―― 画面中央に巨大な世界樹が出現した！");
   abNum(u,"🌳 仙法 ユグドラシル","crit",{keep:true});
-  abAwKaeruTreeEl(u);
+  abAwKaeruSpawnTree(u); /* yggdrasil-tree-hp-20261214: HP＝味方全員の現在HP合計 */
   foes.forEach(t=>{
     if(abDebuffImmune(t)){t.yggPendingBy=u; /* デバフ無効が切れた時点で封印される */
       abNum(t,"🛡️ デバフ無効（封印を受けない）","buff");}
@@ -5860,7 +5949,7 @@ function abAwKaeruOpeningScheduled(u){
 function abAwKaeruOdin(u){
   const now=AB.elapsed||0;
   if(u.awKaeruOdinAt!=null&&now<u.awKaeruOdinAt+5)return;
-  const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo);
+  const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo&&!t.yggTree); /* yggdrasil-tree-hp-20261214 */
   if(!foes.length)return;
   u.awKaeruOdinAt=now;
   abAwKaeruVoice("skill2");
@@ -5913,7 +6002,7 @@ function abAwKaeruUlt(u){
   abLog(u.name+"「完成体！須佐之男 輪廻天界蹂躙拳」！！封印攻撃力"+abFmt(sealed)+"×6000＝"+abFmt(dmg)+" のリアルダメージを敵全てへ！");
   abUchiShake(true);abUchiShake(true);
   try{sfx.ult();}catch(e){}
-  abAlive(u.side==="ally"?"enemy":"ally").forEach(t=>{
+  abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.yggTree).forEach(t=>{ /* yggdrasil-tree-hp-20261214 */
     if(!t.alive)return;
     const dealt=Math.min(t.hp,dmg);
     t.hp-=dmg;u.dealt=(u.dealt||0)+dealt;
@@ -5926,6 +6015,14 @@ function abAwKaeruUlt(u){
 }
 /* 周期処理：無限月読のHP消滅（最大HP1%/秒）・デバフ無効明けの封印 */
 function abAwKaeruTick(u,dt){
+  /* yggdrasil-tree-hp-20261214: 世界樹が壊れたら30秒後に再発動 */
+  if(abIsAwKaeru(u)&&u.alive&&!AB.over&&u.yggTreeUnit&&!u.yggTreeUnit.alive&&u.yggReadyAt!=null){
+    if((AB.elapsed||0)>=u.yggReadyAt){u.yggReadyAt=null;abAwKaeruRecast(u);}
+    else{
+      const left=Math.ceil(u.yggReadyAt-(AB.elapsed||0));
+      if(u.yggCdShown!==left){u.yggCdShown=left;abAwKaeruTreeLabel(u);}
+    }
+  }
   if(u.yggPendingBy&&u.alive&&!abDebuffImmune(u)){
     const owner=u.yggPendingBy;
     abLog(u.name+" のデバフ無効が切れた――世界樹の封印が発動する！");
@@ -5947,7 +6044,7 @@ function abAwKaeruTick(u,dt){
     }
   }
 }
-window.__AWKAERU={opening:abAwKaeruOpening,odin:abAwKaeruOdin,ult:abAwKaeruUlt,mugenActive:abMugenActive,debuffImmune:abDebuffImmune,tick:abAwKaeruTick,seal:abAwKaeruSeal}; /* kaeruchan-awakened-implement-20261214: 検証用フック */
+window.__AWKAERU={opening:abAwKaeruOpening,odin:abAwKaeruOdin,ult:abAwKaeruUlt,mugenActive:abMugenActive,debuffImmune:abDebuffImmune,tick:abAwKaeruTick,seal:abAwKaeruSeal,treeHit:abAwKaeruTreeHit,recast:abAwKaeruRecast,spawnTree:abAwKaeruSpawnTree}; /* yggdrasil-tree-hp-20261214 */ /* kaeruchan-awakened-implement-20261214: 検証用フック */
 function abSkill(u,f){
   if(abIsAwKaeru(u)){abAwKaeruOdin(u);return;} /* kaeruchan-awakened-implement-20261214 */
   if(abIsGod(u)){abGodSkill(u);return;}
@@ -6083,7 +6180,7 @@ function abUlt(u,f){
 }
 function abCheckEnd(){
   if(AB.over||!AB.running)return;
-  const allies=abAlive("ally"),enemies=abAlive("enemy");
+  const allies=abAlive("ally").filter(u=>!u.yggTree),enemies=abAlive("enemy").filter(u=>!u.yggTree); /* yggdrasil-tree-hp-20261214: 世界樹は勝敗判定に入れない */
   const boss=AB.units.find(u=>u.boss);
   let result=null;
   if(AB.cfg.mode==="eden"&&AB.edenGauge>=100)result="eden";
@@ -6113,7 +6210,7 @@ function abFinish(result){
   const m=map[result]||map.win;
   title.textContent=m[0];title.classList.toggle("lose",m[2]);sub.textContent=m[1];
   document.getElementById("ab-stat-time").textContent=Math.round(AB.elapsed)+"秒";
-  const _allies=AB.units.filter(u=>u.side==="ally");
+  const _allies=AB.units.filter(u=>u.side==="ally"&&!u.yggTree); /* yggdrasil-tree-hp-20261214 */
   document.getElementById("ab-stat-dmg").textContent=abFmt(_allies.reduce((a,u)=>a+(u.dealt||0),0));
   const mvp=_allies.slice().sort((a,b)=>b.dealt-a.dealt)[0];
   document.getElementById("ab-stat-mvp").textContent=mvp?mvp.emoji+" "+mvp.name:"―";
@@ -7142,7 +7239,7 @@ abDamage=function(src,dst,mult,opts){
 };
 setInterval(()=>{
   if(!AB.running||AB.paused||AB.over)return;
-  const us=AB.units.filter(u=>u.alive&&!u.kaeruSusanoo); /* kaeruchan-implement-20261214 */
+  const us=AB.units.filter(u=>u.alive&&!u.kaeruSusanoo&&!u.yggTree); /* kaeruchan-implement-20261214 */ /* yggdrasil-tree-hp-20261214: 重なり緩和で世界樹を動かさない */
   for(let i=0;i<us.length;i++)for(let j=i+1;j<us.length;j++){
     const a=us[i],b=us[j],dx=b.x-a.x,dy=b.y-a.y;
     if(Math.abs(dx)<9&&Math.abs(dy)<11){
@@ -7656,6 +7753,11 @@ if(u.id&&u.id.indexOf("x-")===0&&PROFILE[u.id.slice(2)])return u.id.slice(2);
 return AB_TO_CODEX[u.id]||"dev-earth1";
 }
 function initUnit(u){
+if(u.yggTree){ /* yggdrasil-tree-hp-20261214 */
+if(!u.sgProfile)u.sgProfile={passive:{name:"仙法 ユグドラシル",type:"yggTree",value:0},skillFx:[],ultFx:[]};
+if(!u.sgFx){u.sgFx=[];u.sgPassiveState={timer:0,cleanseT:0,shieldT:0,growth:0,allyDeath:0,guardUsed:false,reviveUsed:false,chainCd:0,counterCd:0};u.sgOpened=true;}
+return;
+}
 if(u.kaeruSusanoo){ /* kaeruchan-implement-20261214 */
 u.sgCodexId="kaeruchan";
 if(!u.sgProfile)u.sgProfile={passive:{name:"絶対防御！須佐之男",type:"kaeruSusanoo",value:80},skillFx:[],ultFx:[]};
@@ -7849,7 +7951,7 @@ if((dst.kaeruUltDodgeUntil||0)>(AB.elapsed||0)){abNum(dst,"👁️ 全回避！"
 if(Math.random()<.99){abNum(dst,"👁️ 回避！（写輪眼）","dodge");return 0;}
 }
 /* kaeruchan-implement-20261214: 絶対防御！須佐之男（味方への敵攻撃を巨人が受ける） */
-if(src.side!==dst.side&&!dst.kaeruSusanoo&&!opts.dot&&!opts.kaeruReflect){
+if(src.side!==dst.side&&!dst.kaeruSusanoo&&!dst.yggTree&&!opts.dot&&!opts.kaeruReflect){ /* yggdrasil-tree-hp-20261214: 世界樹への攻撃は須佐之男が肩代わりしない */
 const giant=AB.units.find(u=>u.kaeruSusanoo&&u.alive&&u.side===dst.side);
 if(giant){
 abNum(dst,"🛡️ 絶対防御！須佐之男が受けた","immune");
@@ -7858,7 +7960,7 @@ return abDamage(src,giant,mult,Object.assign({},opts,{noDodge:true}));
 }
 if(dst.frogSpirit){if(!opts.dot)abNum(dst,"👻 霊体","immune");return 0;} /* frog-possess-20261214 */
 if(src.frogSpirit)return 0;
-if(fxOf(dst,"invuln").length&&!opts.dot){abNum(dst,"👑 無敵","immune");return 0;}
+if(!dst.yggTree&&fxOf(dst,"invuln").length&&!opts.dot){abNum(dst,"👑 無敵","immune");return 0;} /* yggdrasil-tree-hp-20261214: 世界樹は無敵で守れない */
 if(fxOf(src,"status").some(f=>f.status==="blind")&&!opts.dot&&Math.random()<.32){
 abNum(dst,"🌑 ミス","dodge");return 0;
 }
@@ -7891,6 +7993,8 @@ try{r=_abDamage(src,dst,m,opts);}finally{
 src.atk=save.atk;src.crit=save.crit;dst.def=save.def;dst.dodge=save.dodge;
 }
 const dealt=Math.max(0,beforeHp-dst.hp);
+/* yggdrasil-tree-hp-20261214: 世界樹がダメージを受けるたび封印攻撃力が敵へ変換されて返る */
+if(dst.yggTree&&dealt>0&&src.side!==dst.side&&typeof abAwKaeruTreeHit==="function")abAwKaeruTreeHit(dst,dealt,src);
 /* kaeruchan-implement-20261214: 攻撃を受けた時、その90%を反射 */
 if(kaeruDst&&dealt>0&&src.alive&&!opts.kaeruReflect){
 const refl=dealt*9;
@@ -7953,7 +8057,7 @@ if(dp.type==="firstGuard"&&!dst.sgPassiveState.guardUsed&&!dst.sgChikuwaDown){
 dst.sgPassiveState.guardUsed=true;dst.alive=true;dst.hp=1;
 abNum(dst,"🌟 一秒の猶予","buff");abLog(dst.name+" はパッシブでHP1で耐えた！");
 }else{
-AB.units.filter(u=>u.side===dst.side&&u.alive&&u!==dst).forEach(u=>{
+AB.units.filter(u=>u.side===dst.side&&u.alive&&u!==dst&&!dst.yggTree).forEach(u=>{ /* yggdrasil-tree-hp-20261214 */
 const p=u.sgProfile&&u.sgProfile.passive;
 if(p&&p.type==="allyDeath"&&u.sgPassiveState.allyDeath<3){
 u.sgPassiveState.allyDeath++;
@@ -8022,13 +8126,13 @@ if(p.type==="gauge")u.ultGauge=Math.min(100,u.ultGauge+dt*4.6*Math.min(50,p.valu
 if(p.type==="growth"&&st.timer>=2){st.timer=0;st.growth=Math.min(400,(st.growth||0)+p.value);}
 const regenScale=(u.side==="enemy"?.5:1)*.45;
 if(p.type==="regenSelf"&&!u.ss3NoHeal)u.hp=Math.min(u.maxhp,u.hp+u.maxhp*p.value/100*dt*regenScale); /* uchichin-ss3: 回復不可 */
-if(p.type==="regenParty")abAlive(u.side).forEach(t=>{if(!t.ss3NoHeal)t.hp=Math.min(t.maxhp,t.hp+t.maxhp*p.value/100*dt*regenScale);}); /* uchichin-ss3: 回復不可 */
+if(p.type==="regenParty")abAlive(u.side).forEach(t=>{if(!t.ss3NoHeal&&!t.yggTree) /* yggdrasil-tree-hp-20261214 */t.hp=Math.min(t.maxhp,t.hp+t.maxhp*p.value/100*dt*regenScale);}); /* uchichin-ss3: 回復不可 */
 if(p.type==="cleanse"&&st.cleanseT>=p.value){
 st.cleanseT=0;abAlive(u.side).forEach(t=>cleanseUnit(t,false));
 }
 if((p.type==="shieldRegen"||p.type==="partyShieldRegen")&&st.shieldT>=5){
 st.shieldT=0;
-const targets=p.type==="partyShieldRegen"?abAlive(u.side):[u];
+const targets=p.type==="partyShieldRegen"?abAlive(u.side).filter(t=>!t.yggTree):[u]; /* yggdrasil-tree-hp-20261214 */
 targets.forEach(t=>t.shield=Math.min(t.maxhp*.5,t.shield+t.maxhp*p.value/100*.55));
 }
 const keep=[];
@@ -24420,6 +24524,11 @@ body:has(#fd-modal.on) #sg-formation-body .neko-innerline{box-shadow:inset 0 0 0
 .yggdrasil-tree .ygg-label{margin-top:-8px;font-weight:900;font-size:13px;color:#e9d5ff;
  text-shadow:0 2px 6px #000,0 0 14px rgba(199,125,255,.95);line-height:1.35}
 .yggdrasil-tree .ygg-sealed{font-size:11px;color:#ffe9a8}
+.yggdrasil-tree .ygg-hptext{font-size:11px;color:#b6ff5e} /* yggdrasil-tree-hp-20261214 */
+.yggdrasil-tree .ygg-hpwrap{width:78%;height:9px;margin:3px auto 0;border-radius:99px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.42);overflow:hidden}
+.yggdrasil-tree .ygg-hp{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#37e08b,#b6ff5e)}
+.yggdrasil-tree.ygg-broken img{filter:grayscale(1) brightness(.55)!important;opacity:.45}
+.yggdrasil-tree.ygg-broken .ygg-hptext{color:#ff8fa5}
 .odin-slash{position:absolute;width:min(64vw,340px);height:14px;z-index:45;pointer-events:none;border-radius:99px;
  background:linear-gradient(90deg,transparent,#fff 30%,#c77dff 55%,transparent);
  box-shadow:0 0 26px 8px rgba(199,125,255,.85)}
