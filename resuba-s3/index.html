@@ -23982,5 +23982,15 @@ scan();
 #sg-formation-body.heat-lowbatt .fa-mini::before,
 #sg-formation-body.heat-lowbatt .fa-mini::after{display:none!important}
 </style>
+
+<!-- heat-loop-20261214-34: 省データ時は一覧の雷・ホロとボタン照りも停止(低性能/低バッテリー時と同等化) -->
+<style id="heat-loop34-style">
+@media (prefers-reduced-data: reduce){
+#sg-formation-body .fa-mini .neko-bolt,
+#sg-formation-body .fa-mini .neko-holo{display:none!important}
+#sg-formation-body .sg-bigbtn::after,
+#sg-formation-body .sg-btn.primary::after{animation-play-state:paused!important;visibility:hidden!important}
+}
+</style>
 </body>
 </html>
