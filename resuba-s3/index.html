@@ -1020,11 +1020,17 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
        戦闘HUD用scanBattleも編成画面表示中はスキップ(どちらも戦闘専用) */
     /* heat-loop-20261214-50: ホーム用タイル注入addTiles(1秒間隔で間引き対象外)と
        ガチャ専用gachaPollも編成画面表示中はスキップ(離脱後の実行で追いつく) */
-    if(typeof fn==="function"&&(fn.name==="battleTick"||fn.name==="watch"||fn.name==="scanBattle"||fn.name==="addTiles"||fn.name==="gachaPoll")){
+    /* heat-loop-20261214-51: 下部整理cleanup(全画面DOM走査)も編成表示中は
+       スキップ。画面遷移/タップ時はclick経由で直接実行されるため整理は維持。
+       dataset.screenだけは第43回フォールバック用に更新し続ける */
+    if(typeof fn==="function"&&(fn.name==="battleTick"||fn.name==="watch"||fn.name==="scanBattle"||fn.name==="addTiles"||fn.name==="gachaPoll"||fn.name==="cleanup")){
       var orig=fn;
       args[0]=function(){
         var f=document.getElementById("scr-formation");
-        if(f&&f.classList.contains("active"))return;
+        if(f&&f.classList.contains("active")){
+          if(orig.name==="cleanup")document.body.dataset.screen="scr-formation";
+          return;
+        }
         return orig.apply(this,arguments);
       };
     }
@@ -24703,5 +24709,6 @@ body:has(#scr-formation.active),body[data-screen="scr-formation"]{filter:none!im
 <!-- heat-loop-20261214-48: 編成画面表示中は戦闘HUD用battleTickをスキップ(DOM走査の常時実行停止) -->
 <!-- heat-loop-20261214-49: 編成表示中は戦闘専用watch/scanBattleもスキップ(innerText同期レイアウト停止) -->
 <!-- heat-loop-20261214-50: 編成表示中はaddTiles/gachaPollもスキップ(毎秒のホームDOM走査停止) -->
+<!-- heat-loop-20261214-51: 編成表示中はcleanup定期実行もスキップ(全画面DOM走査停止、dataset.screenのみ維持) -->
 </body>
 </html>
