@@ -3975,6 +3975,17 @@ skills:[
 passive:"無限月読",
 quote:"「無限月読。――もう、目覚めることはない」",
 reason:"XR（LRの上）― ウチチンウォーズより、輪廻眼の先へ到達した覚醒かえるちゃん。BP 9,999,999（覚醒ウチチンと同格）。"},
+{ id:"god-developer", name:"GOD (開発者)", form:"全ての現実・全ての創作物の頂点／本物の神（敵専用）", emoji:"🌌", rarity:"XR", role:"god", affil:"無限城・最終階", bp:9999999,
+stats:{hp:100,atk:100,def:100,spd:100,sup:100},
+bio:["全ての現実、全ての創作物の頂点に君臨し、全てを創造した本物の神。無限城の最後の階層、Hell 1,000,000階に敵として登場する。",
+"味方が生存している間は状態異常もダメージも一切受けず、味方全員の被ダメージは全て1になる。必殺技「おぱんちゅうさぎ！」で敵全員をランダムなレアリティRのキャラへ強制的に変更させる。"],
+skills:[
+{n:"無限の現実改変",i:"🌌",pow:"敵全員 攻撃力0＋HP1（10秒）",cls:"util",d:"敵全員の攻撃力を0にし、その後、敵全員のHPを1に変える。10秒後に元に戻る。戦闘開始時に強制発動し、全ての開幕強制発動系の技よりも早く発動する。クールタイム30秒。"},
+{n:"顕現せし神の存在",i:"✨",pow:"味方全員 ステータス1億倍＋継続回復",cls:"util",d:"味方全員のステータスを1億倍に上昇させ、継続回復（1秒で最大HPの10%）を10秒間付与する。クールタイム20秒。"},
+{n:"おぱんちゅうさぎ！",i:"🐰",pow:"敵全員をランダムなRキャラへ強制変更",cls:"util",d:"必殺技。敵全員をランダムなレアリティRのキャラに強制的に変更させる。このスキルに対して、如何なるデバフ無効も通用しない。"}],
+passive:"天地創造",
+quote:"「全ての創作物は、私の掌の上にある」",
+reason:"XR（LRの上）― 無限城最終階の敵専用。BP 9,999,999。味方編成・ガチャには入らない。"},
 { id:"jogen-oni-ooya", name:"上弦の参 鬼大家", form:"上弦の鬼／差し押さえ", emoji:"👹", rarity:"XR", role:"attacker", affil:"上弦", bp:9999999,
 stats:{hp:100,atk:100,def:100,spd:85,sup:80},
 bio:["無限城の上弦の参、鬼大家。巨大な鍵束と賃貸契約書を抱え、滞納者の装備も家も全て差し押さえる。",
@@ -5080,7 +5091,7 @@ function abStep(dt){ /* balance-fix-20261214 */
       u.y+=(u.homeY-u.y)*Math.min(1,dt*.55);
       if(u.cd<=0){abAttack(u,t,f);u.cd=rnd(.82,1.28)/(u.kind==="melee"?1.12:.92);}
     }
-    if(u.skillCd<=0&&AB.elapsed>1.2){abSkill(u,f);u.skillCd=((typeof abIsSS3==="function"&&abIsSS3(u))||(typeof abIsAwKaeru==="function"&&abIsAwKaeru(u))||(typeof abJogenId==="function"&&["jogen-oni-ooya","jogen-star1","jogen-kusobaka"].includes(abJogenId(u))))?.5: /* jogen-xr-implement-20261214 */rnd(5.4,8.6)*(u.kaeruClone?.5:1);} /* kaeruchan分身CT半分／覚醒ウチチンは技別CT5秒を内部管理 */
+    if(u.skillCd<=0&&AB.elapsed>1.2){abSkill(u,f);u.skillCd=((typeof abIsSS3==="function"&&abIsSS3(u))||(typeof abIsAwKaeru==="function"&&abIsAwKaeru(u))||(typeof abJogenId==="function"&&["jogen-oni-ooya","jogen-star1","jogen-kusobaka","god-developer"].includes(abJogenId(u))))?.5: /* jogen-xr-implement-20261214 */rnd(5.4,8.6)*(u.kaeruClone?.5:1);} /* kaeruchan分身CT半分／覚醒ウチチンは技別CT5秒を内部管理 */
     if(u.ultGauge>=100&&AB.elapsed>3&&AB.elapsed>=(u.ultCdUntil||0)
       &&!(typeof abIsAwKaeru==="function"&&abIsAwKaeru(u)&&!abAwKaeruUltReady(u)) /* kaeruchan-ult-tree-exists-20261215: 世界樹が壊れている間は必殺温存 */
       &&!u.kaeruClone /* 分身は必殺技を使えない */
@@ -5277,7 +5288,7 @@ function abGodUltDamage(u){
   if(AB.cfg.mode!=="eden"){
     const mates=abAlive(u.side).filter(m=>m!==u&&!m.kaeruSusanoo&&!m.yggTree); /* kaeruchan-implement-20261214 */ /* yggdrasil-tree-hp-20261214: GOD必殺の味方犠牲に世界樹を含めない */
     let hpSum=0;
-    mates.forEach(m=>{hpSum+=Math.max(0,m.hp);m.hp=0;m.alive=false;m.shield=0;m.sgChikuwaDown=true;
+    mates.forEach(m=>{if(typeof abGodDevShielded==="function"&&abGodDevShielded(m)){abNum(m,"🌌 天地創造（犠牲を受けない）","immune");return;} /* god-developer-implement-20261215 */ hpSum+=Math.max(0,m.hp);m.hp=0;m.alive=false;m.shield=0;m.sgChikuwaDown=true;
       abNum(m,"🕳️ 無に還る","immune");});
     if(hpSum>0){u.maxhp+=hpSum;u.hp+=hpSum;
       abNum(u,"🕳️ HP+"+abFmt(hpSum),"heal");
@@ -5753,9 +5764,9 @@ function abSS3Ult(u){
     const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo&&!t.yggTree); /* yggdrasil-hp100-fixed-20261215: 世界樹は対象外 */
     if(!foes.length)return;
     const boss=foes.find(t=>t.boss)||foes.slice().sort((a,b)=>b.maxhp-a.maxhp)[0];
-    const amount=boss.hp*.8;
+    const amount=(typeof abGodDevCapAmount==="function")?abGodDevCapAmount(boss,boss.hp*.8):boss.hp*.8; /* god-developer-implement-20261215 */
     boss.hp-=amount;
-    boss.ss3NoHeal=true; /* 回復不可・解除不可（cleanse対象外のフラグ） */
+    if(!(typeof abIsGodDev==="function"&&abIsGodDev(boss)))boss.ss3NoHeal=true; /* 回復不可・解除不可（cleanse対象外のフラグ）／GOD (開発者)は状態異常無効 god-developer-implement-20261215 */
     u.atk+=amount;
     if(!u.ss3NoHeal)u.hp=Math.min(u.maxhp,u.hp+amount);
     abNum(boss,"🌟 HP80%消滅！回復不可","crit",{keep:true});
@@ -5776,6 +5787,7 @@ function abSS3Ult(u){
 }
 /* 強化状態・パッシブ解除（10秒） */
 function abSS3Dispel(t){
+  if(typeof abIsGodDev==="function"&&abIsGodDev(t)){abNum(t,"🌌 天地創造（解除を受けない）","immune");return;} /* god-developer-implement-20261215 */
   if(typeof abDebuffImmune==="function"&&abDebuffImmune(t)){abNum(t,"🛡️ デバフ無効（解除を受けない）","buff");return;} /* kaeruchan-awakened-implement-20261214 */
   if(!t.sgFx)t.sgFx=[];
   t.sgFx=t.sgFx.filter(f=>!((f.k==="buff"&&!f.neg)||f.k==="invuln"||f.k==="lifesteal"||f.k==="hot"||f.k==="reflect"));
@@ -5925,7 +5937,7 @@ function abAwKaeruVoice(kind){try{if(window.SG_UPGRADE52&&SG_UPGRADE52.playVoice
 /* デバフ無効（覚醒ウチチン開幕必殺：味方全員30秒） */
 function abDebuffImmune(u){return !!u&&!u.yggTree&&(u.ss3DebuffImmuneUntil||0)>(AB.elapsed||0);} /* yggdrasil-tree-hp-20261214: 世界樹はデバフ無効の対象外 */
 /* 無限月読が実際に効いているか（デバフ無効中は効かず、無効が切れたら残り時間分だけ効く） */
-function abMugenActive(u){return !!u&&(u.mugenUntil||0)>(AB.elapsed||0)&&!abDebuffImmune(u);}
+function abMugenActive(u){if(typeof abIsGodDev==="function"&&abIsGodDev(u))return false; /* god-developer-implement-20261215 */ return !!u&&(u.mugenUntil||0)>(AB.elapsed||0)&&!abDebuffImmune(u);}
 function abAwKaeruTreeEl(u){
   const field=document.getElementById("ab-field");if(!field)return null;
   let el=field.querySelector('.yggdrasil-tree[data-side="'+u.side+'"]');
@@ -6031,7 +6043,7 @@ function abAwKaeruRecast(u){
   abUchiShake(true);
   abUpdateBars();abUpdatePower();
 }
-function abAwKaeruSeal(u,t){
+function abAwKaeruSeal(u,t){ if(typeof abIsGodDev==="function"&&abIsGodDev(t)){abNum(t,"🌌 天地創造（封印を受けない）","immune");return;} /* god-developer-implement-20261215 */
   if(!t||!t.alive||t.yggTree||t.yggSealedBy)return; /* yggdrasil-tree-hp-20261214 */
   if(u.yggTreeUnit&&!u.yggTreeUnit.alive)return; /* 世界樹が壊れている間は封印しない */
   t.yggSealedBy=u;t.yggPendingBy=null;
@@ -6052,6 +6064,7 @@ function abAwKaeruOpening(u){
   abLog(u.name+"「無限月読」―― 敵全員のパッシブが書き換えられた！（1分間：毎秒最大HP1%消滅／技・必殺技使用不可／覚醒かえるちゃんへ攻撃不可）");
   abNum(u,"👁️ 無限月読","crit",{keep:true});
   foes.forEach(t=>{
+    if(typeof abIsGodDev==="function"&&abIsGodDev(t)){abNum(t,"🌌 天地創造（無限月読を受けない）","immune",{keep:true});return;} /* god-developer-implement-20261215 */
     t.mugenBy=u;t.mugenUntil=(AB.elapsed||0)+60;t.mugenTickT=0;
     if(abDebuffImmune(t))abNum(t,"🛡️ デバフ無効（無限月読を受けない）","buff",{keep:true});
     else abNum(t,"👁️ 無限月読","debuff",{keep:true});
@@ -6152,7 +6165,7 @@ function abAwKaeruUlt(u){
   abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.yggTree).forEach(t=>{ /* yggdrasil-tree-hp-20261214 */
     if(!t.alive)return;
     const floor=t.maxhp*.10; /* kaeruchan-ult-condition-20261214: 必殺ではHP10%残る */
-    const dealt=Math.min(dmg,Math.max(0,t.hp-floor));
+    const dealt=(typeof abGodDevCapAmount==="function")?abGodDevCapAmount(t,Math.min(dmg,Math.max(0,t.hp-floor))):Math.min(dmg,Math.max(0,t.hp-floor)); /* god-developer-implement-20261215 */
     t.hp-=dealt;u.dealt=(u.dealt||0)+dealt;
     if(u.side==="ally")AB.dmgDealt=(AB.dmgDealt||0)+dealt;
     abNum(t,"👁️ "+abFmt(dealt),"crit",{keep:true});
@@ -6180,7 +6193,7 @@ function abAwKaeruTick(u,dt){
     u.mugenTickT=(u.mugenTickT||0)+dt;
     while(u.mugenTickT>=1&&u.alive){
       u.mugenTickT-=1;
-      const amount=u.maxhp*.01;
+      const amount=(typeof abGodDevCapAmount==="function")?abGodDevCapAmount(u,u.maxhp*.01):u.maxhp*.01; /* god-developer-implement-20261215 */
       u.hp-=amount;
       if(u.mugenBy)u.mugenBy.dealt=(u.mugenBy.dealt||0)+Math.min(amount,Math.max(0,u.hp+amount));
       abNum(u,"👁️ HP消滅 -"+abFmt(amount),"debuff");
@@ -6200,6 +6213,7 @@ function abJogenVoice(u,kind){try{if(window.SG_UPGRADE52&&SG_UPGRADE52.playVoice
 function abJogenFoes(u){return abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.yggTree&&!t.kaeruSusanoo);}
 function abJogenKill(u,t,label){
   if(!t||!t.alive)return;
+  if(typeof abGodDevShielded==="function"&&abGodDevShielded(t)){abNum(t,"🌌 天地創造（即死を受けない）","immune",{keep:true});return;} /* god-developer-implement-20261215 */
   const dealt=t.hp;t.hp=0;t.alive=false;
   if(u&&u!==t){u.dealt=(u.dealt||0)+dealt;if(u.side==="ally")AB.dmgDealt=(AB.dmgDealt||0)+dealt;}
   abNum(t,label||"即死","crit",{keep:true});abLog(t.name+" 戦闘不能");
@@ -6208,7 +6222,8 @@ function abJogenKill(u,t,label){
 /* 金縛り：攻撃力半分＋必殺ゲージ0にされ続ける */
 function abKanashibari(src,t,dur){
   if(!t||!t.alive)return false;
-  if(abIsKusobaka(t)){abNum(t,"☀️ 日の呼吸（ステータス変更不可）","immune");return false;}
+  if(typeof abIsGodDev==="function"&&abIsGodDev(t)){abNum(t,"🌌 天地創造（金縛りを受けない）","immune");return false;} /* god-developer-implement-20261215 */
+  if(abIsKusobaka(t)&&!(typeof abMugenActive==="function"&&abMugenActive(t))){abNum(t,"☀️ 日の呼吸（ステータス変更不可）","immune");return false;}
   if(typeof abDebuffImmune==="function"&&abDebuffImmune(t)){abNum(t,"🛡️ デバフ無効（金縛りを受けない）","buff");return false;}
   if(!t.kanashibariBy){t.kanashibariAtk=t.atk;t.atk*=.5;}
   t.kanashibariBy=src;t.kanashibariUntil=(AB.elapsed||0)+(dur||10);t.ultGauge=0;
@@ -6232,7 +6247,8 @@ function abOniOpening(u){
   abJogenVoice(u,"skill2");
   let totalAtk=0,totalHp=0;
   foes.forEach(t=>{
-    if(abIsKusobaka(t)){abNum(t,"☀️ 日の呼吸（差し押さえ不可）","immune");return;}
+    if(typeof abIsGodDev==="function"&&abIsGodDev(t)){abNum(t,"🌌 天地創造（差し押さえを受けない）","immune");return;} /* god-developer-implement-20261215 */
+    if(abIsKusobaka(t)&&!(typeof abMugenActive==="function"&&abMugenActive(t))){abNum(t,"☀️ 日の呼吸（差し押さえ不可）","immune");return;}
     if(typeof abDebuffImmune==="function"&&abDebuffImmune(t)){abNum(t,"🛡️ デバフ無効（差し押さえを受けない）","buff");return;}
     const a=t.atk*.30,h=t.maxhp*.30;
     t.atk-=a;t.maxhp-=h;t.hp=Math.min(t.hp,t.maxhp);
@@ -6266,7 +6282,7 @@ function abOniSkill(u){
   if(u.jogenSkill1At!=null&&now<u.jogenSkill1At+15)return;
   u.jogenSkill1At=now;abJogenVoice(u,"skill1");
   const t=foes.slice().sort((a,b)=>b.hp-a.hp)[0];
-  const dmg=u.atk*20; /* 攻撃力2000%・無敵/バリア/防御/回避貫通 */
+  const dmg=(typeof abGodDevCapAmount==="function")?abGodDevCapAmount(t,u.atk*20):u.atk*20; /* 攻撃力2000%・貫通（天地創造のキャップは受ける） god-developer-implement-20261215 */
   abLog(u.name+"「強制退去！差し押さえ執行」―― "+t.name+" へ貫通ダメージ "+abFmt(dmg)+"！");
   abNum(u,"🔑 強制退去！","crit",{keep:true});
   const dealt=Math.min(t.hp,dmg);t.hp-=dmg;u.dealt=(u.dealt||0)+dealt;
@@ -6287,7 +6303,8 @@ function abOniUlt(u){
 function abStar1Target(u){return AB.units.find(t=>t.alive&&t.star1By===u)||null;}
 function abStar1Apply(u,t){
   if(!t||!t.alive)return false;
-  if(abIsKusobaka(t)){abNum(t,"☀️ 日の呼吸（星1不可）","immune");return false;}
+  if(typeof abIsGodDev==="function"&&abIsGodDev(t)){abNum(t,"🌌 天地創造（星1を受けない）","immune");return false;} /* god-developer-implement-20261215 */
+  if(abIsKusobaka(t)&&!(typeof abMugenActive==="function"&&abMugenActive(t))){abNum(t,"☀️ 日の呼吸（星1不可）","immune");return false;}
   if(typeof abDebuffImmune==="function"&&abDebuffImmune(t)){abNum(t,"🛡️ デバフ無効（星1を受けない）","buff");return false;}
   t.star1By=u;
   t.star1Saved={atk:t.atk,maxhp:t.maxhp,hp:t.hp,def:t.def,spd:t.spd,crit:t.crit,dodge:t.dodge,range:t.range};
@@ -6312,7 +6329,7 @@ function abStar1Release(t){
 }
 function abStar1Opening(u){
   if(u.jogenOpened||!u.alive||AB.over)return;u.jogenOpened=true;
-  const foes=abJogenFoes(u).filter(t=>!abIsKusobaka(t));
+  const foes=abJogenFoes(u).filter(t=>!(typeof abIsGodDev==="function"&&abIsGodDev(t))&&(!abIsKusobaka(t)||(typeof abMugenActive==="function"&&abMugenActive(t)))); /* god-developer-implement-20261215: 星1対象はGOD除外・無限月読中のクソバカは対象 */
   if(!foes.length)return;
   abJogenVoice(u,"skill2");
   abNum(u,"⭐ 星1評価","crit",{keep:true});
@@ -6328,8 +6345,9 @@ function abStar1Skill(u){
     abNum(u,"📢 炎上号令！","crit",{keep:true});
     return;
   }
-  if(u.jogenSkill2At!=null&&now<u.jogenSkill2At+10)return;
-  const foes=abJogenFoes(u).filter(t=>!abIsKusobaka(t));
+  const ct0=AB.units.some(m=>m.alive&&m.side===u.side&&typeof abIsKusobaka==="function"&&abIsKusobaka(m)&&m.kusoAlly===u); /* god-developer-implement-20261215: 日の呼吸CT0は星1付け替えの内部CTにも効く */
+  if(!ct0&&u.jogenSkill2At!=null&&now<u.jogenSkill2At+10)return;
+  const foes=abJogenFoes(u).filter(t=>!(typeof abIsGodDev==="function"&&abIsGodDev(t))&&(!abIsKusobaka(t)||(typeof abMugenActive==="function"&&abMugenActive(t)))); /* god-developer-implement-20261215: 星1対象はGOD除外・無限月読中のクソバカは対象 */
   if(!foes.length)return;
   u.jogenSkill2At=now;abJogenVoice(u,"skill2");
   abNum(u,"📱 星1レビュー投稿","crit",{keep:true});
@@ -6339,7 +6357,7 @@ function abStar1Ult(u){
   abJogenVoice(u,"ult");
   let target=abStar1Target(u);
   if(!target){
-    const foes=abJogenFoes(u).filter(t=>!abIsKusobaka(t));
+    const foes=abJogenFoes(u).filter(t=>!(typeof abIsGodDev==="function"&&abIsGodDev(t))&&(!abIsKusobaka(t)||(typeof abMugenActive==="function"&&abMugenActive(t)))); /* god-developer-implement-20261215: 星1対象はGOD除外・無限月読中のクソバカは対象 */
     if(foes.length){abStar1Apply(u,foes[0]);target=foes[0];}
   }
   abLog(u.name+"「星1確定！アカウント削除」！！");
@@ -6415,7 +6433,8 @@ function abJogenTick(u,dt){
     while(AB.lavaT>=1){
       AB.lavaT-=1;
       abJogenFoes(u).forEach(t=>{
-        if(abIsKusobaka(t))return;
+        if(typeof abIsGodDev==="function"&&abIsGodDev(t))return; /* god-developer-implement-20261215 */
+        if(abIsKusobaka(t)&&!(typeof abMugenActive==="function"&&abMugenActive(t)))return;
         if(t.kanashibariBy&&t.kanashibariAtk!=null)t.kanashibariAtk*=.9;
         t.atk*=.9;
       });
@@ -6424,7 +6443,186 @@ function abJogenTick(u,dt){
   }
 }
 window.__JOGEN={oniOpening:abOniOpening,oniSkill:abOniSkill,oniUlt:abOniUlt,star1Opening:abStar1Opening,star1Skill:abStar1Skill,star1Ult:abStar1Ult,star1Apply:abStar1Apply,star1Target:abStar1Target,kusoOpening:abKusoOpening,kusoSkill:abKusoSkill,kusoUlt:abKusoUlt,kanashibari:abKanashibari,tick:abJogenTick,isKusobaka:abIsKusobaka}; /* jogen-xr-implement-20261214: 検証用フック */
+
+/* ---------- XR GOD (開発者) 固有技 god-developer-implement-20261215（敵専用） ---------- */
+function abIsGodDev(u){return !!u&&(u.sgCharId==="god-developer"||u.id==="x-god-developer"||u.id==="god-developer");}
+function abGodDevVoice(kind){try{if(window.SG_UPGRADE52&&SG_UPGRADE52.playVoice)SG_UPGRADE52.playVoice("god-developer",kind,true);}catch(e){}}
+function abGodDevMates(u){return AB.units.filter(m=>m.alive&&m.side===u.side&&m!==u&&!m.yggTree&&!m.kaeruSusanoo&&!m.frogSpirit);}
+function abGodDevShielded(u){return abIsGodDev(u)&&u.alive&&abGodDevMates(u).length>0;}
+function abGodDevOf(side){return AB.units.find(m=>m.alive&&m.side===side&&abIsGodDev(m))||null;}
+/* 天地創造の被ダメージ1キャップ対象（GOD本人の味方） */
+function abGodDevCapped(u){
+  if(!u||!u.alive||u.yggTree||u.kaeruSusanoo||abIsGodDev(u))return false;
+  return !!abGodDevOf(u.side);
+}
+/* 直接HP操作用: 実際に減らしてよい量（0=無効 / 1=キャップ / amount=通常） */
+function abGodDevCapAmount(t,amount){
+  if(abGodDevShielded(t))return 0;
+  if(abGodDevCapped(t))return Math.min(1,amount);
+  return amount;
+}
+function abGodDevFoes(u){return abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.yggTree&&!t.kaeruSusanoo&&!t.frogSpirit);}
+/* 技1 無限の現実改変: 敵全員 攻撃力0 → HP1、10秒後に復元（CT30・開幕最速） */
+function abGodDevReality(u){
+  const now=AB.elapsed||0;
+  if(u.godDevSkill1At!=null&&now<u.godDevSkill1At+30)return false;
+  u.godDevSkill1At=now;
+  abGodDevVoice("skill1");
+  abLog(u.name+"「無限の現実改変」―― 敵全員の攻撃力が0になり、HPが1に変えられた！（10秒後に元に戻る）");
+  abNum(u,"🌌 無限の現実改変","crit",{keep:true});
+  abGodDevFoes(u).forEach(t=>{
+    if(abIsGodDev(t)){abNum(t,"🌌 天地創造（現実改変を受けない）","immune",{keep:true});return;}
+    if(typeof abIsKusobaka==="function"&&abIsKusobaka(t)&&!(typeof abMugenActive==="function"&&abMugenActive(t))){
+      abNum(t,"☀️ 日の呼吸（ステータス変更不可）","immune");return;}
+    if(u.godDevOpened&&typeof abDebuffImmune==="function"&&abDebuffImmune(t)){
+      abNum(t,"🛡️ デバフ無効（現実改変を受けない）","buff");return;}
+    /* 既に改変中なら元の保存値を上書きしない */
+    if(!t.godDevReality){
+      t.godDevReality={atkBefore:t.atk,hpBefore:t.hp,until:now+10,src:u};
+    }else{
+      t.godDevReality.until=now+10;
+    }
+    t.atk=0;
+    t.godDevHpBypass=true;t.hp=1;t.godDevHpBypass=false;
+    abNum(t,"🌌 攻撃力0・HP1","debuff",{keep:true});
+  });
+  try{sfx.ult();}catch(e){}
+  abUpdateBars();abUpdatePower();
+  return true;
+}
+function abGodDevRealityRestore(t){
+  const r=t.godDevReality;if(!r)return;
+  t.godDevReality=null;
+  if(!t.alive)return; /* 死亡した敵は復活しない */
+  const delta=t.hp-1; /* 10秒の間に受けたダメージ・回復を反映 */
+  t.atk=r.atkBefore+Math.max(0,t.atk);
+  t.godDevHpBypass=true;
+  t.hp=Math.max(1,Math.min(t.maxhp,r.hpBefore+delta));
+  t.godDevHpBypass=false;
+  abNum(t,"🌌 現実が元に戻った","buff",{keep:true});
+  abLog(t.name+" の攻撃力とHPが元に戻った。");
+}
+/* 技2 顕現せし神の存在: 味方全員ステータス1億倍＋継続回復10%/秒・10秒（CT20・重ねがけなし） */
+function abGodDevManifest(u){
+  const now=AB.elapsed||0;
+  if(u.godDevSkill2At!=null&&now<u.godDevSkill2At+20)return false;
+  u.godDevSkill2At=now;
+  abGodDevVoice("skill2");
+  abLog(u.name+"「顕現せし神の存在」―― 味方全員のステータスが1億倍になり、継続回復（1秒で最大HP10%）が付与された！");
+  abNum(u,"✨ 顕現せし神の存在","crit",{keep:true});
+  abAlive(u.side).filter(m=>!m.yggTree&&!m.kaeruSusanoo).forEach(m=>{
+    m.godDevRegenUntil=now+10;
+    if(m.godDevBuff){m.godDevBuff.until=now+10;return;} /* 再発動は時間更新のみ */
+    m.godDevBuff={until:now+10,def:m.def,crit:m.crit,dodge:m.dodge};
+    m.atk=Math.min(1e300,m.atk*1e8);
+    m.maxhp=Math.min(1e300,m.maxhp*1e8);
+    m.godDevHpBypass=true;m.hp=Math.min(m.maxhp,m.hp*1e8);m.godDevHpBypass=false;
+    m.spd*=1e8;
+    m.def=Math.min(.82,m.def*1e8);m.crit=Math.min(.95,m.crit*1e8);m.dodge=Math.min(.95,m.dodge*1e8);
+    abNum(m,"✨ ステータス1億倍","buff",{keep:true});
+  });
+  try{sfx.ult();}catch(e){}
+  abUpdateBars();abUpdatePower();
+  return true;
+}
+function abGodDevBuffExpire(m){
+  const b=m.godDevBuff;if(!b)return;
+  m.godDevBuff=null;
+  m.atk/=1e8;m.maxhp/=1e8;m.spd/=1e8;
+  m.def=b.def;m.crit=b.crit;m.dodge=b.dodge;
+  m.godDevHpBypass=true;m.hp=Math.max(m.alive?1:0,Math.min(m.maxhp,m.hp/1e8));m.godDevHpBypass=false;
+  if(m.alive)abNum(m,"✨ 顕現が解けた","buff");
+}
+/* 必殺 おぱんちゅうさぎ！: 敵全員をランダムなRキャラへ強制変更（デバフ無効も通用しない） */
+function abGodDevRPool(){
+  const pool=(typeof CODEX!=="undefined")?CODEX.filter(c=>c.rarity==="R"):[]; 
+  return pool.length?pool:[{id:"cat-earth1",name:"ねこ",emoji:"🐱",form:"アース1",role:"healer",skills:[{n:"肉球マッサージ"},{n:"九生の祝福"}]}];
+}
+function abGodDevTurnR(u,t){
+  if(!t||!t.alive||t.yggTree||t.kaeruSusanoo)return false;
+  const pool=abGodDevRPool();
+  const c=pool[Math.floor(Math.random()*pool.length)];
+  const oldId=t.sgCharId||t.sgCodexId||(t.id&&t.id.indexOf("x-")===0?t.id.slice(2):t.id);
+  const oldC=(typeof CODEX!=="undefined")?CODEX.find(x=>x.id===oldId):null;
+  const oldRarity=oldC?oldC.rarity:"R";
+  const RMUL={N:.7,R:1,SR:1.8,SSR:3.2,UR:6,LR:12,XR:24};
+  const oldBase=(typeof AB_CHARS!=="undefined"&&AB_CHARS[t.id])||{hp:120,atk:11};
+  /* 基礎ステータスとレアリティ倍率をRのものへ（レベル・覚醒・装備・Hell倍率は維持） */
+  const ratio=(36/Math.max(1,oldBase.hp))*((0.85+1*0.35)/(0.85+(RMUL[oldRarity]||1)*0.35));
+  const hpFrac=t.maxhp>0?t.hp/t.maxhp:1;
+  const oldName=t.name;
+  t.maxhp=Math.max(1,t.maxhp*ratio);
+  t.atk=Math.max(0,t.atk*ratio);
+  t.godDevHpBypass=true;t.hp=Math.max(1,t.maxhp*hpFrac);t.godDevHpBypass=false;
+  t.def=.10;t.spd=8.4;t.crit=.16;t.dodge=.14;t.range=(c.role==="healer"||c.role==="buffer"||c.role==="debuffer")?24:15;
+  t.kind=c.role==="healer"?"healer":c.role==="tank"?"tank":(c.role==="buffer"||c.role==="debuffer")?"ranged":"melee";
+  t.id="x-"+c.id;t.sgCharId=c.id;t.sgCodexId=c.id;
+  t.name=c.name;t.emoji=c.emoji||"🐰";t.role=c.form||"R";t.color="#5dca8a";t.boss=false;
+  t.skill=(c.skills&&c.skills[0]&&c.skills[0].n)||"一撃";
+  t.ult=(c.skills&&c.skills[1]&&c.skills[1].n)||"必殺の一撃";
+  /* 旧キャラ固有の状態を解除（パッシブ・技がRのものになるため） */
+  t.star1By=null;t.star1Saved=null;t.kanashibariBy=null;t.kanashibariAtk=null;
+  t.mugenBy=null;t.mugenUntil=0;t.ss3DispelUntil=0;t.godDevReality=null;
+  if(t.el){
+    t.el.classList.remove("boss");
+    const nm=t.el.querySelector(".ab-name");if(nm)nm.textContent=t.name;
+    if(t.faceEl)t.faceEl.innerHTML=t.emoji;
+  }
+  if(t.cardEl){
+    const cn=t.cardEl.querySelector(".cn");if(cn)cn.textContent=t.name;
+    const cf=t.cardEl.querySelector(".cf");if(cf)cf.innerHTML=t.emoji;
+  }
+  if(typeof initUnit==="function"){t.sgFx=t.sgFx||[];try{initUnit(t);}catch(e){}}
+  abNum(t,"🐰 R化！ "+t.name,"crit",{keep:true});
+  abLog(oldName+" はレアリティRの「"+t.name+"」に強制変更された！");
+  return true;
+}
+function abGodDevUlt(u){
+  abGodDevVoice("ult");
+  abLog(u.name+"「おぱんちゅうさぎ！」―― 敵全員がランダムなレアリティRのキャラに強制変更される！");
+  abNum(u,"🐰 おぱんちゅうさぎ！","crit",{keep:true});
+  abGodDevFoes(u).forEach(t=>abGodDevTurnR(u,t));
+  try{sfx.ult();}catch(e){}
+  abUpdateBars();abUpdatePower();abCheckEnd();
+}
+function abGodDevOpening(u){
+  if(u.godDevOpened||!u.alive||AB.over)return;
+  /* 開幕は技1を最速で発動（デバフ無効より先に入る） */
+  abGodDevReality(u);
+  u.godDevOpened=true;
+  abNum(u,"🌟 天地創造","buff",{keep:true});
+  abLog(u.name+"「天地創造」―― 味方が生存している間、状態異常もダメージも受けず、味方全員の被ダメージは全て1になる。");
+}
+function abGodDevSkill(u){
+  const now=AB.elapsed||0;
+  const s1Ready=u.godDevSkill1At==null||now>=u.godDevSkill1At+30;
+  const s2Ready=u.godDevSkill2At==null||now>=u.godDevSkill2At+20;
+  if(s2Ready&&(!s1Ready||u.godDevNextSkill===2)){u.godDevNextSkill=1;abGodDevManifest(u);return;}
+  if(s1Ready){u.godDevNextSkill=2;abGodDevReality(u);return;}
+  if(s2Ready){u.godDevNextSkill=1;abGodDevManifest(u);}
+}
+function abGodDevTick(u,dt){
+  const now=AB.elapsed||0;
+  if(u.godDevReality&&now>=u.godDevReality.until)abGodDevRealityRestore(u);
+  if(u.godDevBuff&&now>=u.godDevBuff.until)abGodDevBuffExpire(u);
+  if(u.alive&&(u.godDevRegenUntil||0)>now&&!u.ss3NoHeal&&!u.yggTree){
+    u.godDevHpBypass=true;
+    u.hp=Math.min(u.maxhp,u.hp+u.maxhp*.10*dt);
+    u.godDevHpBypass=false;
+  }
+  /* 味方全滅でGODがダメージを受けるようになった瞬間を通知 */
+  if(abIsGodDev(u)&&u.alive){
+    const shielded=abGodDevShielded(u);
+    if(u.godDevWasShielded&&!shielded){
+      abNum(u,"🌌 天地創造が解けた（ダメージを受ける）","debuff",{keep:true});
+      abLog(u.name+" の味方が全滅した――天地創造が解け、"+u.name+" はダメージを受けるようになった！");
+    }
+    u.godDevWasShielded=shielded;
+  }
+}
+window.__GODDEV={opening:abGodDevOpening,reality:abGodDevReality,manifest:abGodDevManifest,ult:abGodDevUlt,turnR:abGodDevTurnR,shielded:abGodDevShielded,capped:abGodDevCapped,capAmount:abGodDevCapAmount,isGodDev:abIsGodDev,tick:abGodDevTick}; /* god-developer-implement-20261215: 検証用フック */
 function abSkill(u,f){
+  if(abIsGodDev(u)){abGodDevSkill(u);return;} /* god-developer-implement-20261215 */
   if(abIsJogen(u,"jogen-oni-ooya")){abOniSkill(u);return;} /* jogen-xr-implement-20261214 */
   if(abIsJogen(u,"jogen-star1")){abStar1Skill(u);return;}
   if(abIsJogen(u,"jogen-kusobaka")){abKusoSkill(u);return;}
@@ -6551,6 +6749,7 @@ function abUlt(u,f){
     const mates=abAlive(u.side);
     if(abIsSS3(u)){abLog(u.name+" の必殺技はバトル開始時に発動済みで、もう発動できない。");} /* uchichin-ss3-implement-20261214 */
     else if(abIsUchichin(u)){abUchichinUlt(u);} /* uchichin-fix-ult-20261214 */
+    else if(abIsGodDev(u)){abGodDevUlt(u);} /* god-developer-implement-20261215 */
     else if(abIsJogen(u,"jogen-oni-ooya")){abOniUlt(u);} /* jogen-xr-implement-20261214 */
     else if(abIsJogen(u,"jogen-star1")){abStar1Ult(u);}
     else if(abIsJogen(u,"jogen-kusobaka")){abKusoUlt(u);}
@@ -6694,7 +6893,7 @@ const GACHA_RARITY={"cat-earth1":"R","frog-earth1":"R","tamura-earth1":"R","oni-
 const AB_ID={"dev-earth1":"dev","cat-earth1":"cat","frog-earth1":"frog","tamura-earth1":"tamura","oni-ooya":"oniooya",
  "kusobaka":"kusobaka","reviewer":"reviewer","ufo-king":"ufo","aphrodite":"aphro","dev-gx":"gx","watcher":"watcher",
  "ebi":"ebi","himawari":"himawari","maguro":"maguro","yogibo":"yogibo","hanako":"hanako","cat-hell":"darkcat",
- "doctor":"hakase","pien":"pien","frog-true":"kaeru","cat-eden":"neko","michael":"michael","salmon":"salmon","god":"x-god","uchichin":"x-uchichin","kaeruchan":"x-kaeruchan","uchichin-ss3":"x-uchichin-ss3","kaeruchan-awakened":"x-kaeruchan-awakened","jogen-oni-ooya":"x-jogen-oni-ooya","jogen-star1":"x-jogen-star1","jogen-kusobaka":"x-jogen-kusobaka"} /* jogen-xr-implement-20261214 */;
+ "doctor":"hakase","pien":"pien","frog-true":"kaeru","cat-eden":"neko","michael":"michael","salmon":"salmon","god":"x-god","uchichin":"x-uchichin","kaeruchan":"x-kaeruchan","uchichin-ss3":"x-uchichin-ss3","kaeruchan-awakened":"x-kaeruchan-awakened","jogen-oni-ooya":"x-jogen-oni-ooya","jogen-star1":"x-jogen-star1","jogen-kusobaka":"x-jogen-kusobaka","god-developer":"x-god-developer"} /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */;
 /* 図鑑に無い戦闘用ステータスを補う */
 Object.assign(AB_CHARS,{
  "eternity":{name:"マルチバーサルエターニティ",emoji:"🕴️",color:"#ffb066",role:"宇宙の核",hp:96,atk:9.6,def:.38,spd:8.6,range:18,crit:.24,dodge:.16,skill:"宇宙の重圧",ult:"マルチバーサル・クラッシュ",kind:"melee"},
@@ -6707,7 +6906,8 @@ Object.assign(AB_CHARS,{
  "x-kaeruchan-awakened":{name:"覚醒かえるちゃん",emoji:"🐸",color:"#c77dff",role:"無限月読",hp:120,atk:11,def:.45,spd:9,range:18,crit:.25,dodge:.18,skill:"真 オーディンソード",ult:"完成体！須佐之男 輪廻天界蹂躙拳",kind:"melee",boss:true},
  "x-jogen-oni-ooya":{name:"上弦の参 鬼大家",emoji:"👹",color:"#ff5470",role:"完全なる差し押さえ",hp:120,atk:11,def:.45,spd:8,range:18,crit:.25,dodge:.18,skill:"強制退去！差し押さえ執行",ult:"全物件差し押さえ！鬼大家の最終通告",kind:"melee",boss:true},
  "x-jogen-star1":{name:"上弦の壱 星1レビュアー",emoji:"⭐",color:"#b388ff",role:"星1評価",hp:120,atk:11,def:.45,spd:9,range:22,crit:.25,dodge:.18,skill:"炎上号令！低評価集中砲火",ult:"星1確定！アカウント削除",kind:"ranged",boss:true},
- "x-jogen-kusobaka":{name:"上弦の陸 クソバカ",emoji:"☀️",color:"#ffb066",role:"日の呼吸",hp:120,atk:11,def:.45,spd:10,range:16,crit:.25,dodge:.18,skill:"日の呼吸・拾参連撃「日輪乱舞」",ult:"日の呼吸最終奥義！加具土命",kind:"melee",boss:true} /* jogen-xr-implement-20261214 */
+ "x-jogen-kusobaka":{name:"上弦の陸 クソバカ",emoji:"☀️",color:"#ffb066",role:"日の呼吸",hp:120,atk:11,def:.45,spd:10,range:16,crit:.25,dodge:.18,skill:"日の呼吸・拾参連撃「日輪乱舞」",ult:"日の呼吸最終奥義！加具土命",kind:"melee",boss:true},
+ "x-god-developer":{name:"GOD (開発者)",emoji:"🌌",color:"#ffffff",role:"天地創造",hp:120,atk:11,def:.45,spd:9,range:22,crit:.25,dodge:.18,skill:"無限の現実改変",ult:"おぱんちゅうさぎ！",kind:"ranged",boss:true} /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */
 });
 window.__AB_ID=AB_ID;AB_ID["tamura-eternity"]="eternity"; AB_ID["infinity"]="infinity"; AB_ID["the-dev"]="the-dev-ab";
 function charDef(id){return CODEX.find(c=>c.id===id);}
@@ -6862,7 +7062,7 @@ const SAVE_KEY="resubaS3SoshageV1";
 let S=null;
 function defaultSave(){
   return{ver:1,gems:6000,coins:80000,mats:2500,playerLv:1,exp:0,
-    chars:Object.fromEntries(CODEX.map(c=>[c.id,{lv:1,awake:0}])),grantAllChars:true,
+    chars:Object.fromEntries(CODEX.filter(c=>c.id!=="god-developer").map(c=>[c.id,{lv:1,awake:0}])),grantAllChars:true, /* god-developer-implement-20261215: 敵専用は所持させない */
     equips:Object.fromEntries(Object.keys(EQUIP).map(id=>[id,{lv:10000}])),grantAllEquip:true,
     equipped:{"dev-earth1":{weapon:"w-R-0",head:"a-head-R-0",body:"a-body-R-0"}},
     party:["dev-earth1","cat-earth1","frog-earth1","tamura-earth1","oni-ooya"],
@@ -6875,7 +7075,8 @@ function loadSave(){
     if(!S.grantAllEquip){Object.keys(EQUIP).forEach(id=>{S.equips[id]={lv:10000};});S.grantAllEquip=true;}
     /* キャラ全開放＋新装備（ちくわ等）の自動付与。既存のレベル・覚醒は保持 */
     if(!S.chars||typeof S.chars!=="object")S.chars={};
-    CODEX.forEach(c=>{if(!S.chars[c.id])S.chars[c.id]={lv:1,awake:0};});
+    CODEX.forEach(c=>{if(c.id!=="god-developer"&&!S.chars[c.id])S.chars[c.id]={lv:1,awake:0};}); /* god-developer-implement-20261215 */
+    delete S.chars["god-developer"]; if(Array.isArray(S.party))S.party=S.party.map(id=>id==="god-developer"?"dev-earth1":id);
     S.grantAllChars=true;
     if(!S.equips||typeof S.equips!=="object")S.equips={};
     Object.keys(EQUIP).forEach(id=>{if(!S.equips[id])S.equips[id]={lv:10000};});
@@ -7519,6 +7720,8 @@ initAutoBattle=function(ep,demo){
 window.initAutoBattle=initAutoBattle;
 
 function lrOpening(){
+  /* god-developer-implement-20261215: GOD (開発者)技1はLR武器開幕・ちくわより早く発動 */
+  if(typeof abGodDevOpening==="function")AB.units.filter(u=>u.alive&&typeof abIsGodDev==="function"&&abIsGodDev(u)).forEach(u=>{try{initUnit(u);}catch(e){} abGodDevOpening(u);});
   const allies=AB.units.filter(u=>u.side==="ally"&&u.alive);
   const enemies=AB.units.filter(u=>u.side==="enemy"&&u.alive);
   let fired=false;
@@ -7557,6 +7760,7 @@ function chikuwaSacrifice(u,first){
   const st=u.sgChikuwa;
   st.phase="buff";st.t=0;
   AB.units.filter(m=>m.side==="ally"&&m!==u&&m.alive&&!m.kaeruSusanoo&&!m.yggTree).forEach(m=>{ /* kaeruchan-implement-20261214 */ /* yggdrasil-hp100-fixed-20261215: 世界樹は犠牲対象外 */
+    if(typeof abGodDevShielded==="function"&&abGodDevShielded(m)){abNum(m,"🌌 天地創造（犠牲を受けない）","immune");return;} /* god-developer-implement-20261215 */
     m.hp=0;m.alive=false;m.shield=0;m.sgChikuwaDown=true;
     abNum(m,"🍢 犠牲","immune");
   });
@@ -7935,7 +8139,8 @@ const PASSIVES={
 "kaeruchan-awakened":["無限月読","mugenTsukuyomi",60],
 "jogen-oni-ooya":["完全なる差し押さえ","oniSeize",30],
 "jogen-star1":["星1評価「星ひとつです」","star1Review",1],
-"jogen-kusobaka":["日の呼吸","sunBreath",0] /* jogen-xr-implement-20261214 */
+"jogen-kusobaka":["日の呼吸","sunBreath",0],
+"god-developer":["天地創造","tenchiSouzo",1] /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */
 };
 const P_DESC={
 statusResist:v=>"状態異常を受ける確率と持続時間が"+v+"%軽減される。",
@@ -7970,6 +8175,7 @@ shieldStart:v=>"戦闘開始時、自身に最大HP"+v+"%のシールドを付�
 firstGuard:()=>"戦闘中1回だけ、致死ダメージをHP1で耐える（ちくわの犠牲は対象外）。",
 partyAtk:v=>"戦闘開始時、味方全員の攻撃力+"+v+"%（12秒）。",
 godVoid:v=>"敵から受けるダメージを常に"+v+"%軽減し、自身が敵にダメージを与えた時、その30%を回復する。状態異常を受ける確率と持続時間も70%軽減される。",
+tenchiSouzo:v=>"自身は状態異常及びダメージを受けない。味方全員の被ダメージを全て1にする。自身以外の全ての味方が死亡した時に、自身はダメージを受けるようになる（状態異常無効は維持）。", /* god-developer-implement-20261215 */
 oniSeize:v=>"戦闘開始時、敵全員の装備を消滅させる（敵の攻撃力・最大HPの"+v+"%分を消滅）。消滅した総量は味方全員へ均等に譲渡され、攻撃力・最大HPが上昇する。開幕に「金縛り契約」で敵全員へ金縛り10秒も付与する。", /* jogen-xr-implement-20261214 */
 star1Review:v=>"戦闘開始時、ランダムな敵単体に星1デバフを付与する。星1デバフが付いた者は全ステータスが1になる（HPも1）。星1レビュアーが死亡したらデバフは解ける。味方全員は星1の敵を優先攻撃する。",
 sunBreath:v=>"自身の全ての技はクールタイム0。生存中のみ、ランダムな味方単体の全ての技のクールタイムも0にする。不思議な呼吸法で、自身のステータスは何者にも変更されない（封印・星1・金縛り・能力ダウン・強化も効かない）。",
@@ -8073,11 +8279,11 @@ return f.label;
 }
 const PROFILE={};
 CODEX.forEach(c=>{
-const isGod=c.id==="god"||c.id==="uchichin"||c.id==="kaeruchan"||c.id==="uchichin-ss3"||c.id==="kaeruchan-awakened"||c.id==="jogen-oni-ooya"||c.id==="jogen-star1"||c.id==="jogen-kusobaka"; /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */ /* GOD・ウチチン・かえるちゃん・覚醒ウチチンは固有技のみ */
+const isGod=c.id==="god"||c.id==="uchichin"||c.id==="kaeruchan"||c.id==="uchichin-ss3"||c.id==="kaeruchan-awakened"||c.id==="jogen-oni-ooya"||c.id==="jogen-star1"||c.id==="jogen-kusobaka"||c.id==="god-developer"; /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* kaeruchan-awakened-implement-20261214 */ /* GOD・ウチチン・かえるちゃん・覚醒ウチチンは固有技のみ */
 const skillFx=isGod?[]:fxFor(c,false),ultFx=(isGod||c.id==="frog-true")?[]:fxFor(c,true); /* frog-possess-20261214 */
 PROFILE[c.id]={passive:passiveOf(c.id),skillFx,ultFx,
-skillDesc:c.id==="jogen-oni-ooya"?"技1「強制退去！差し押さえ執行」（敵一体に攻撃力2000%・無敵/バリア貫通・クールタイム15秒）と技2「金縛り契約『退去命令』」（戦闘開始時に発動・敵全員に金縛り10秒：攻撃力半分＋必殺ゲージ0にされ続ける・クールタイム20秒）。":c.id==="jogen-star1"?"技1「炎上号令！低評価集中砲火」（味方全員が星1デバフの敵を優先攻撃）と技2「星1レビュー投稿」（星1の敵がいない時に敵単体へ星1デバフ：全ステータス1・クールタイム10秒）。":c.id==="jogen-kusobaka"?"技1「日の呼吸・拾参連撃『日輪乱舞』」（敵単体に攻撃力1000%×13連撃・クールタイム0）と技2「不思議な舞『陽炎の舞』」（30秒間被ダメージ99%カット・クールタイム0）。":c.id==="kaeruchan-awakened"?"技1「仙法 ユグドラシル」（開幕強制発動・画面中央に世界樹出現・敵全員の攻撃力99%を吸い取り永久封印）と技2「真 オーディンソード」（左上へ瞬間移動→最もHPの多い敵へ突撃・世界樹が吸収した全攻撃力の200%ダメージを10回・クールタイム5秒）。":c.id==="uchichin-ss3"?"技1「破壊の象徴！超 大玉螺旋丸！」（6倍サイズ・攻撃力600,000%・触れた相手の強化状態とパッシブを10秒間全て解除・クールタイム5秒）と技2「世界を断つ攻撃！オメガかめはめ波」（6倍サイズ・1秒5回×10秒＝50ヒット・1ヒット攻撃力2,000,000%・クールタイム5秒）を、クールタイムが明けた方から発動する。":c.id==="kaeruchan"?"技1「全てを貫く一線！千鳥」（3秒溜め→最もHPの高い敵へ突撃・攻撃力1500%・2秒スタン・10秒に1度）→技2「絶対防御！須佐之男」（巨人HPは自身の10000倍・味方への攻撃を全て巨人が受ける・被ダメージ80%軽減・バトル中1回・かえるちゃんと一緒に移動）の順にローテーションで発動する。":c.id==="uchichin"?"技1「勇気の証！螺旋丸」（広範囲・攻撃力3000%・2秒スタン・必殺ゲージ0）→技2「究極の奥義！かめはめ波」（左下ワープ・最遠の敵へ10秒間・秒間5回・攻撃力1000%・敵追従）の順にローテーションで発動する。":isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【GOD級格上げ】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
-ultDesc:c.id==="jogen-oni-ooya"?"「全物件差し押さえ！鬼大家の最終通告」：敵全体に金縛り（10秒：攻撃力半分＋必殺ゲージ0）を付与し、自身の必殺技ゲージを60%上昇させる。":c.id==="jogen-star1"?"「星1確定！アカウント削除」：星1デバフの付いた敵を即死させる。その後、自身も即死する。":c.id==="jogen-kusobaka"?"「日の呼吸最終奥義！加具土命」：敵全体に攻撃力3000%ダメージ＋フィールドに溶岩（永続・1秒毎に敵攻撃力-10%複利）。":c.id==="kaeruchan-awakened"?"「完成体！須佐之男 輪廻天界蹂躙拳」：世界樹に封印された攻撃力の総数×6000のリアルダメージ（防御無視・回避/軽減/反射/無敵も無視して確定）を敵全てに与える。発動条件は世界樹が存在していること（HPが減っていても可・時間条件なし。世界樹が壊れている間はゲージMAXでも温存）。必殺では敵HPが最大HPの10%残る。":c.id==="uchichin-ss3"?"「僕がみんなを守るから…！」：バトル開始時に強制発動し、その後は発動できない。味方全員30秒間ダメージを受けなくなり、敵の如何なるデバフも受けなくなる。味方全員の必殺技ゲージが100%上昇し、敵ボスのHPを80%消滅させて回復不可（解除不可）デバフを与える。":c.id==="kaeruchan"?"「究極の瞳術！輪廻眼 開眼」：10秒間、敵の攻撃を全て回避し、本体と全く同じスキル・ステータスの分身を4体召喚する。分身が全て死亡した時、分身全てのステータス合計分の攻撃力とHPを本体が得る。分身は半透明でスキルクールタイム50%短縮、分身は必殺技不可・分身中は本体も必殺技不可。":c.id==="uchichin"?"「変身！伝説のスーパーサイヤ人」：全ステータスを戦闘中永続で5000%上昇、金色の光のオーラを纏い、必殺ゲージ速度+50%。以降の必殺は「元気玉」（敵全体に味方全員の全ステータス合計値×11ダメージ＋画面端へ吹き飛ばし）に変わる。":isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【GOD級格上げ】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
+skillDesc:c.id==="god-developer"?"技1「無限の現実改変」（敵全員の攻撃力を0にしHPを1に変える・10秒後に元に戻る・戦闘開始時に全ての開幕発動より早く強制発動・クールタイム30秒）と技2「顕現せし神の存在」（味方全員のステータス1億倍＋継続回復1秒で最大HP10%を10秒間・クールタイム20秒）。敵専用キャラ。":c.id==="jogen-oni-ooya"?"技1「強制退去！差し押さえ執行」（敵一体に攻撃力2000%・無敵/バリア貫通・クールタイム15秒）と技2「金縛り契約『退去命令』」（戦闘開始時に発動・敵全員に金縛り10秒：攻撃力半分＋必殺ゲージ0にされ続ける・クールタイム20秒）。":c.id==="jogen-star1"?"技1「炎上号令！低評価集中砲火」（味方全員が星1デバフの敵を優先攻撃）と技2「星1レビュー投稿」（星1の敵がいない時に敵単体へ星1デバフ：全ステータス1・クールタイム10秒）。":c.id==="jogen-kusobaka"?"技1「日の呼吸・拾参連撃『日輪乱舞』」（敵単体に攻撃力1000%×13連撃・クールタイム0）と技2「不思議な舞『陽炎の舞』」（30秒間被ダメージ99%カット・クールタイム0）。":c.id==="kaeruchan-awakened"?"技1「仙法 ユグドラシル」（開幕強制発動・画面中央に世界樹出現・敵全員の攻撃力99%を吸い取り永久封印）と技2「真 オーディンソード」（左上へ瞬間移動→最もHPの多い敵へ突撃・世界樹が吸収した全攻撃力の200%ダメージを10回・クールタイム5秒）。":c.id==="uchichin-ss3"?"技1「破壊の象徴！超 大玉螺旋丸！」（6倍サイズ・攻撃力600,000%・触れた相手の強化状態とパッシブを10秒間全て解除・クールタイム5秒）と技2「世界を断つ攻撃！オメガかめはめ波」（6倍サイズ・1秒5回×10秒＝50ヒット・1ヒット攻撃力2,000,000%・クールタイム5秒）を、クールタイムが明けた方から発動する。":c.id==="kaeruchan"?"技1「全てを貫く一線！千鳥」（3秒溜め→最もHPの高い敵へ突撃・攻撃力1500%・2秒スタン・10秒に1度）→技2「絶対防御！須佐之男」（巨人HPは自身の10000倍・味方への攻撃を全て巨人が受ける・被ダメージ80%軽減・バトル中1回・かえるちゃんと一緒に移動）の順にローテーションで発動する。":c.id==="uchichin"?"技1「勇気の証！螺旋丸」（広範囲・攻撃力3000%・2秒スタン・必殺ゲージ0）→技2「究極の奥義！かめはめ波」（左下ワープ・最遠の敵へ10秒間・秒間5回・攻撃力1000%・敵追従）の順にローテーションで発動する。":isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【GOD級格上げ】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
+ultDesc:c.id==="god-developer"?"「おぱんちゅうさぎ！」：敵全員をランダムなレアリティRのキャラに強制的に変更させる。如何なるデバフ無効も通用しない。":c.id==="jogen-oni-ooya"?"「全物件差し押さえ！鬼大家の最終通告」：敵全体に金縛り（10秒：攻撃力半分＋必殺ゲージ0）を付与し、自身の必殺技ゲージを60%上昇させる。":c.id==="jogen-star1"?"「星1確定！アカウント削除」：星1デバフの付いた敵を即死させる。その後、自身も即死する。":c.id==="jogen-kusobaka"?"「日の呼吸最終奥義！加具土命」：敵全体に攻撃力3000%ダメージ＋フィールドに溶岩（永続・1秒毎に敵攻撃力-10%複利）。":c.id==="kaeruchan-awakened"?"「完成体！須佐之男 輪廻天界蹂躙拳」：世界樹に封印された攻撃力の総数×6000のリアルダメージ（防御無視・回避/軽減/反射/無敵も無視して確定）を敵全てに与える。発動条件は世界樹が存在していること（HPが減っていても可・時間条件なし。世界樹が壊れている間はゲージMAXでも温存）。必殺では敵HPが最大HPの10%残る。":c.id==="uchichin-ss3"?"「僕がみんなを守るから…！」：バトル開始時に強制発動し、その後は発動できない。味方全員30秒間ダメージを受けなくなり、敵の如何なるデバフも受けなくなる。味方全員の必殺技ゲージが100%上昇し、敵ボスのHPを80%消滅させて回復不可（解除不可）デバフを与える。":c.id==="kaeruchan"?"「究極の瞳術！輪廻眼 開眼」：10秒間、敵の攻撃を全て回避し、本体と全く同じスキル・ステータスの分身を4体召喚する。分身が全て死亡した時、分身全てのステータス合計分の攻撃力とHPを本体が得る。分身は半透明でスキルクールタイム50%短縮、分身は必殺技不可・分身中は本体も必殺技不可。":c.id==="uchichin"?"「変身！伝説のスーパーサイヤ人」：全ステータスを戦闘中永続で5000%上昇、金色の光のオーラを纏い、必殺ゲージ速度+50%。以降の必殺は「元気玉」（敵全体に味方全員の全ステータス合計値×11ダメージ＋画面端へ吹き飛ばし）に変わる。":isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【GOD級格上げ】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
 if(c.passive&&c.passive.indexOf("固有パッシブ")<0){
 const p=PROFILE[c.id].passive;
 c.passive="固有パッシブ「"+p.name+"」："+p.desc+"<br><span style=\"opacity:.82\">設定："+c.passive+"</span>";
@@ -8213,8 +8419,10 @@ abUpdateBars=function(){_updateBars();updateStatusIcons();};
 
 function addFx(src,dst,fx){
 if(!dst.alive)return false;
-/* jogen-xr-implement-20261214: 日の呼吸（ステータス変更不可：能力ダウンも強化も効かない） */
-if(typeof abIsKusobaka==="function"&&abIsKusobaka(dst)&&(fx.k==="buff"||fx.k==="status"))return false;
+/* god-developer-implement-20261215: 天地創造（状態異常・能力ダウン・ゲージ操作を受けない） */
+if(typeof abIsGodDev==="function"&&abIsGodDev(dst)&&src&&src.side!==dst.side&&(fx.k==="status"||fx.neg))return false;
+/* jogen-xr-implement-20261214: 日の呼吸（ステータス変更不可。無限月読で書き換え中は無効） */
+if(typeof abIsKusobaka==="function"&&abIsKusobaka(dst)&&(fx.k==="buff"||fx.k==="status")&&!(typeof abMugenActive==="function"&&abMugenActive(dst)))return false;
 /* kaeruchan-awakened-implement-20261214: デバフ無効中は敵の状態異常・能力ダウンを受けない */
 if(src&&src.side!==dst.side&&(fx.k==="status"||fx.neg)&&typeof abDebuffImmune==="function"&&abDebuffImmune(dst)){
   abNum(dst,"🛡️ デバフ無効","immune");return false;}
@@ -8288,7 +8496,7 @@ abUpdateBars();
 function openPassives(){
 /* kaeruchan-awakened-implement-20261214: 開幕順序は覚醒ウチチン必殺を優先し、その後に無限月読／ユグドラシル */
 const _order=AB.units.slice().sort((a,b)=>{
-  const pr=x=>(typeof abIsSS3==="function"&&abIsSS3(x))?0:(typeof abIsAwKaeru==="function"&&abIsAwKaeru(x))?1:2;
+  const pr=x=>(typeof abIsGodDev==="function"&&abIsGodDev(x))?0:(typeof abIsSS3==="function"&&abIsSS3(x))?1:(typeof abIsAwKaeru==="function"&&abIsAwKaeru(x))?2:3; /* god-developer-implement-20261215: 開幕順序 GOD技1→覚醒ウチチン必殺→その他 */
   return pr(a)-pr(b);});
 _order.forEach(u=>{
 initUnit(u);
@@ -8312,6 +8520,7 @@ else if(p.type==="shieldStart")u.shield=Math.min(u.maxhp*.5,Math.max(u.shield,u.
 else if(p.type==="partyShieldStart")mates.forEach(t=>t.shield=Math.min(t.maxhp*.5,Math.max(t.shield,t.maxhp*p.value/100)));
 else if(p.type==="uchichinSS3"&&typeof abSS3ApplyPassive==="function"){abSS3ApplyPassive(u);abSS3Ult(u);}
 else if(p.type==="mugenTsukuyomi"&&typeof abAwKaeruOpeningScheduled==="function"){abAwKaeruOpeningScheduled(u);}
+else if(p.type==="tenchiSouzo"&&typeof abGodDevOpening==="function"){abGodDevOpening(u);} /* god-developer-implement-20261215 */
 else if(p.type==="oniSeize"&&typeof abOniOpening==="function"){abOniOpening(u);} /* jogen-xr-implement-20261214 */
 else if(p.type==="star1Review"&&typeof abStar1Opening==="function"){abStar1Opening(u);}
 else if(p.type==="sunBreath"&&typeof abKusoOpening==="function"){abKusoOpening(u);} /* kaeruchan-awakened-implement-20261214 */ /* uchichin-ss3-implement-20261214 */
@@ -8351,6 +8560,38 @@ if(dst.yggTree){
   else if(typeof abAwKaeruTreeLabel==="function"&&dst.yggOwner)abAwKaeruTreeLabel(dst.yggOwner);
   abUpdateBars();
   return 1;
+}
+/* god-developer-implement-20261215: 天地創造
+   味方生存中のGOD (開発者)はあらゆるダメージ・HP消滅を受けない。
+   GODの味方の被ダメージは1回につき必ず1（貫通・リアル・%・継続も含む）。
+   即死・星1化・R化のようなダメージではないルール変更はこの限りではない。 */
+if(typeof abGodDevShielded==="function"&&abGodDevShielded(dst)){
+  if(!opts.quiet)abNum(dst,"🌌 天地創造（ダメージを受けない）","immune");
+  return 0;
+}
+if(typeof abGodDevCapped==="function"&&abGodDevCapped(dst)&&src.side!==dst.side){
+  if(src.atk<=0||mult<=0)return 0;
+  if(typeof abMugenActive==="function"&&abMugenActive(src)&&src.mugenBy===dst){
+    if(!opts.quiet)abNum(dst,"👁️ 攻撃不可（無限月読）","immune");return 0;}
+  if(!opts.dot&&typeof fxOf==="function"&&fxOf(dst,"invuln").length){
+    if(!opts.quiet)abNum(dst,"👑 無敵","immune");return 0;}
+  if(!opts.noDodge&&!opts.dot&&Math.random()<(dst.dodge||0)){
+    if(!opts.quiet)abNum(dst,"回避","dodge");return 0;}
+  let dealt=1;
+  if(dst.shield>0){dst.shield=Math.max(0,dst.shield-1);dealt=0;
+    if(!opts.quiet)abNum(dst,"🌌 -1（天地創造・バリア）","immune");}
+  else{
+    dst.hp-=1;
+    if(!opts.quiet)abNum(dst,"🌌 -1（天地創造）",opts.skill?"skill":"normal");
+  }
+  src.dealt=(src.dealt||0)+dealt;
+  if(src.side==="ally")AB.dmgDealt=(AB.dmgDealt||0)+dealt;
+  if(!opts.noGauge)src.ultGauge=Math.min(100,(src.ultGauge||0)+(src.uchiTransformed?3:2));
+  if(dst.hp<=0&&dst.alive){dst.hp=0;dst.alive=false;abNum(dst,"戦闘不能","immune");
+    abLog(dst.name+" 戦闘不能");
+    if(typeof abKaeruOnDeath==="function")abKaeruOnDeath(dst);}
+  abUpdateBars();
+  return dealt;
 }
 /* jogen-xr-implement-20261214: 陽炎の舞（被ダメージ99%カット） */
 if(typeof abIsKusobaka==="function"&&abIsKusobaka(dst)&&(dst.kusoCutUntil||0)>(AB.elapsed||0)&&src.side!==dst.side&&!opts.kusoCutApplied){
@@ -8536,7 +8777,8 @@ const p=((typeof abSS3Dispelled==="function"&&abSS3Dispelled(u))||(typeof abMuge
 st.timer+=dt;st.cleanseT+=dt;st.shieldT+=dt;
 if(typeof abKaeruTick==="function")abKaeruTick(u,dt);
 if(typeof abAwKaeruTick==="function")abAwKaeruTick(u,dt);
-if(typeof abJogenTick==="function")abJogenTick(u,dt); /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */ /* kaeruchan-implement-20261214 */
+if(typeof abJogenTick==="function")abJogenTick(u,dt); /* jogen-xr-implement-20261214 */
+if(typeof abGodDevTick==="function")abGodDevTick(u,dt); /* god-developer-implement-20261215 */ /* kaeruchan-awakened-implement-20261214 */ /* kaeruchan-implement-20261214 */
 if(p.type==="kaeruBlood"&&!u.kaeruSusanoo){ /* kaeruchan-implement-20261214: 10秒毎に与ダメージ+100% */
 u.kaeruGrowT=(u.kaeruGrowT||0)+dt;
 while(u.kaeruGrowT>=10){u.kaeruGrowT-=10;u.kaeruDmgBonus=(u.kaeruDmgBonus||0)+1;
@@ -18508,7 +18750,7 @@ window.SG_UPGRADE43={version:43,images:["home-hero","battle-bg","gacha-banner","
   var demoted=0;
   function setR(c,r){c.rarity=r;SG.GACHA_RARITY[c.id]=r;}
   SG.CODEX.forEach(function(c){
-   if(c.id==="uchichin-ss3"||c.id==="kaeruchan-awakened"||c.id==="jogen-oni-ooya"||c.id==="jogen-star1"||c.id==="jogen-kusobaka"){setR(c,"XR");return;} /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */
+   if(c.id==="uchichin-ss3"||c.id==="kaeruchan-awakened"||c.id==="jogen-oni-ooya"||c.id==="jogen-star1"||c.id==="jogen-kusobaka"||c.id==="god-developer"){setR(c,"XR");return;} /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */
    var r=SG.GACHA_RARITY[c.id]||c.rarity;
    if(LR[c.id]){setR(c,"LR");return;}
    if(UR[c.id]){setR(c,"UR");return;}
@@ -18520,7 +18762,7 @@ window.SG_UPGRADE43={version:43,images:["home-hero","battle-bg","gacha-banner","
    }
   });
   Object.keys(SG.GACHA_RARITY).forEach(function(id){
-   if(id==="uchichin-ss3"||id==="kaeruchan-awakened"||id==="jogen-oni-ooya"||id==="jogen-star1"||id==="jogen-kusobaka")SG.GACHA_RARITY[id]="XR"; /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */
+   if(id==="uchichin-ss3"||id==="kaeruchan-awakened"||id==="jogen-oni-ooya"||id==="jogen-star1"||id==="jogen-kusobaka")SG.GACHA_RARITY[id]="XR"; /* god-developer-implement-20261215: GOD (開発者)は敵専用のためガチャに入れない */ /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */
    else if(LR[id])SG.GACHA_RARITY[id]="LR";
    else if(UR[id])SG.GACHA_RARITY[id]="UR";
    else if(SG.GACHA_RARITY[id]==="LR"||SG.GACHA_RARITY[id]==="UR"){SG.GACHA_RARITY[id]="SSR";demoted++;}
@@ -20123,10 +20365,11 @@ function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.i
 /* ---- LR ult real movie ---- */
 var MOVIES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt'} /* jogen-xr-implement-20261214 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt','god-developer':'ult/god-developer.txt'} /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */;
 function mapMovie(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts.face||'');
  if(opts.movie&&MOVIES[opts.movie])return opts.movie;
  if(/みんなを守る/.test(t))return 'uchichin-ss3';
+ if(/おぱんちゅうさぎ|無限の現実改変|顕現せし神の存在|天地創造/.test(t))return 'god-developer'; /* god-developer-implement-20261215 */
  if(/全物件差し押さえ|金縛り契約|強制退去|鬼大家の最終通告/.test(t))return 'jogen-oni-ooya'; /* jogen-xr-implement-20261214 */
  if(/星1確定|炎上号令|星1レビュー|アカウント削除/.test(t))return 'jogen-star1';
  if(/加具土命|日輪乱舞|陽炎の舞|日の呼吸/.test(t))return 'jogen-kusobaka';
@@ -20401,9 +20644,9 @@ try{var raw=localStorage.getItem(LS);if(raw){var p=JSON.parse(raw);
  ['bgm','voice','muted'].forEach(function(k){if(typeof p[k]==='boolean')set[k]=p[k]});
  ['bgmVol','voiceVol'].forEach(function(k){if(typeof p[k]==='number')set[k]=Math.min(1,Math.max(0,p[k]))})}}catch(e){}
 function save(){try{localStorage.setItem(LS,JSON.stringify(set))}catch(e){}}
-var CHARS=['neko','kaeru','michael','salmon','tamura','hakase','archive','shin-dev','the-dev','pienters','god','kaeruchan','uchichin-ss3','kaeruchan-awakened','jogen-oni-ooya','jogen-star1','jogen-kusobaka']; /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */ /* uchichin-ss3-implement-20261214 */
+var CHARS=['neko','kaeru','michael','salmon','tamura','hakase','archive','shin-dev','the-dev','pienters','god','kaeruchan','uchichin-ss3','kaeruchan-awakened','jogen-oni-ooya','jogen-star1','jogen-kusobaka','god-developer']; /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* kaeruchan-awakened-implement-20261214 */ /* uchichin-ss3-implement-20261214 */
 var LABEL={neko:'ねこ',kaeru:'かえる',michael:'ミカエル',salmon:'サーモン',tamura:'田村くん',
- hakase:'博士',archive:'アーカイブ','shin-dev':'真・開発者','the-dev':'開発者',pienters:'ピエンターズ',god:'GOD',kaeruchan:'かえるちゃん','uchichin-ss3':'覚醒ウチチン','kaeruchan-awakened':'覚醒かえるちゃん','jogen-oni-ooya':'上弦の参 鬼大家','jogen-star1':'上弦の壱 星1レビュアー','jogen-kusobaka':'上弦の陸 クソバカ'}; /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */
+ hakase:'博士',archive:'アーカイブ','shin-dev':'真・開発者','the-dev':'開発者',pienters:'ピエンターズ',god:'GOD',kaeruchan:'かえるちゃん','uchichin-ss3':'覚醒ウチチン','kaeruchan-awakened':'覚醒かえるちゃん','jogen-oni-ooya':'上弦の参 鬼大家','jogen-star1':'上弦の壱 星1レビュアー','jogen-kusobaka':'上弦の陸 クソバカ','god-developer':'GOD (開発者)'}; /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* kaeruchan-awakened-implement-20261214 */
 var BGM={field:'bgm/field.txt',battle:'bgm/battle.txt'};
 var BGM_LABEL={field:'♪ フィールド',battle:'♪ バトル'};
 function voicePath(c,k){return 'voice/'+c+'-'+k+'.txt'}
@@ -20411,6 +20654,7 @@ function mapVoice(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts
  if(opts.movie&&CHARS.indexOf(opts.movie)>=0)return opts.movie;
  if(/オメガかめはめ波|超 大玉螺旋丸|みんなを守る|覚醒した才能/.test(t))return 'uchichin-ss3'; /* uchichin-ss3-implement-20261214 */
  if(/みんなを守る/.test(t))return 'uchichin-ss3';
+ if(/おぱんちゅうさぎ|無限の現実改変|顕現せし神の存在|天地創造/.test(t))return 'god-developer'; /* god-developer-implement-20261215 */
  if(/全物件差し押さえ|金縛り契約|強制退去|鬼大家の最終通告/.test(t))return 'jogen-oni-ooya'; /* jogen-xr-implement-20261214 */
  if(/星1確定|炎上号令|星1レビュー|アカウント削除/.test(t))return 'jogen-star1';
  if(/加具土命|日輪乱舞|陽炎の舞|日の呼吸/.test(t))return 'jogen-kusobaka';
@@ -20422,6 +20666,7 @@ function mapVoice(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts
  if(/EDEN|天国|ねこ/.test(t)||f.indexOf('👼')>=0)return 'neko';
  if(/双|GX|真・開発者/.test(t))return 'shin-dev';
  if(/ミカエル|天使/.test(t))return 'michael';
+ if(/おぱんちゅうさぎ|無限の現実改変|顕現せし神の存在|天地創造/.test(t))return 'god-developer'; /* god-developer-implement-20261215 */
  if(/全物件差し押さえ|金縛り契約|強制退去|鬼大家の最終通告/.test(t))return 'jogen-oni-ooya'; /* jogen-xr-implement-20261214 */
  if(/星1確定|炎上号令|星1レビュー|アカウント削除/.test(t))return 'jogen-star1';
  if(/加具土命|日輪乱舞|陽炎の舞|日の呼吸/.test(t))return 'jogen-kusobaka';
@@ -20445,6 +20690,7 @@ function charFromText(t){t=String(t||'');
  if(/博士/.test(t))return 'hakase';
  if(/ねこ/.test(t))return 'neko';
  if(/覚醒した才能|オメガかめはめ波|超 大玉螺旋丸/.test(t))return 'uchichin-ss3'; /* uchichin-ss3-implement-20261214 */
+ if(/おぱんちゅうさぎ|無限の現実改変|顕現せし神|天地創造/.test(t))return 'god-developer'; /* god-developer-implement-20261215 */
  if(/鬼大家|差し押さえ|金縛り契約/.test(t))return 'jogen-oni-ooya'; /* jogen-xr-implement-20261214 */
  if(/星1|アカウント削除/.test(t))return 'jogen-star1';
  if(/クソバカ|加具土命|日の呼吸/.test(t))return 'jogen-kusobaka';
@@ -21292,13 +21538,14 @@ details.dbg-fold{display:none!important}
 if(window.__lrUltFix)return;window.__lrUltFix=true;
 var FILES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt'} /* jogen-xr-implement-20261214 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt','god-developer':'ult/god-developer.txt'} /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */;
 var BY_ID={'the-dev':'the-dev','x-the-dev':'the-dev',pien:'pienters','x-pien':'pienters',pienters:'pienters','x-pienters':'pienters',
  kaeru:'kaeru','frog-true':'kaeru','x-frog-true':'kaeru',neko:'neko','cat-eden':'neko','x-cat-eden':'neko',
  michael:'michael','x-michael':'michael',tamura:'tamura','x-tamura':'tamura',salmon:'salmon','x-salmon':'salmon',
  'dev-shin':'shin-dev','shin-dev':'shin-dev','x-dev-shin':'shin-dev',archive:'archive','x-archive':'archive',
- hakase:'hakase','x-hakase':'hakase',god:'god','x-god':'god',uchichin:'uchichin','x-uchichin':'uchichin',kaeruchan:'kaeruchan','x-kaeruchan':'kaeruchan','uchichin-ss3':'uchichin-ss3','x-uchichin-ss3':'uchichin-ss3','kaeruchan-awakened':'kaeruchan-awakened','x-kaeruchan-awakened':'kaeruchan-awakened','jogen-oni-ooya':'jogen-oni-ooya','x-jogen-oni-ooya':'jogen-oni-ooya','jogen-star1':'jogen-star1','x-jogen-star1':'jogen-star1','jogen-kusobaka':'jogen-kusobaka','x-jogen-kusobaka':'jogen-kusobaka'} /* jogen-xr-implement-20261214 */;
+ hakase:'hakase','x-hakase':'hakase',god:'god','x-god':'god',uchichin:'uchichin','x-uchichin':'uchichin',kaeruchan:'kaeruchan','x-kaeruchan':'kaeruchan','uchichin-ss3':'uchichin-ss3','x-uchichin-ss3':'uchichin-ss3','kaeruchan-awakened':'kaeruchan-awakened','x-kaeruchan-awakened':'kaeruchan-awakened','jogen-oni-ooya':'jogen-oni-ooya','x-jogen-oni-ooya':'jogen-oni-ooya','jogen-star1':'jogen-star1','x-jogen-star1':'jogen-star1','jogen-kusobaka':'jogen-kusobaka','x-jogen-kusobaka':'jogen-kusobaka','god-developer':'god-developer','x-god-developer':'god-developer'} /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */;
 function movieForUnit(u){if(!u)return null;
+ if(u.sgCharId==='god-developer'||u.id==='x-god-developer')return 'god-developer'; /* god-developer-implement-20261215 */
  if(u.sgCharId&&u.sgCharId.indexOf('jogen-')===0)return u.sgCharId; /* jogen-xr-implement-20261214 */
  if(u.id&&u.id.indexOf('x-jogen-')===0)return u.id.slice(2);
  if(u.id==="kaeruchan-awakened"||u.id==="x-kaeruchan-awakened"||u.sgCharId==="kaeruchan-awakened")return 'kaeruchan-awakened'; /* kaeruchan-awakened-implement-20261214 */
@@ -21308,6 +21555,7 @@ function movieForUnit(u){if(!u)return null;
  var n=String(u.name||''),ult=String(u.ult||'');
  if(n.indexOf('THE')>=0&&n.indexOf('開発者')>=0)return 'the-dev';
  if(n.indexOf('ピエンターズ')>=0)return 'pienters';
+ if(n.indexOf('GOD (開発者)')>=0)return 'god-developer'; /* god-developer-implement-20261215 */
  if(n.indexOf('鬼大家')>=0)return 'jogen-oni-ooya'; /* jogen-xr-implement-20261214 */
  if(n.indexOf('星1レビュアー')>=0)return 'jogen-star1';
  if(n.indexOf('クソバカ')>=0)return 'jogen-kusobaka';
@@ -21328,6 +21576,7 @@ function movieForOpts(opts){opts=opts||{};
  if(opts.unit)return movieForUnit(opts.unit);
  var t=String(opts.title||''),f=String(opts.face||'');
  if(/みんなを守る/.test(t))return 'uchichin-ss3';
+ if(/おぱんちゅうさぎ|無限の現実改変|顕現せし神の存在|天地創造/.test(t))return 'god-developer'; /* god-developer-implement-20261215 */
  if(/全物件差し押さえ|金縛り契約|強制退去|鬼大家の最終通告/.test(t))return 'jogen-oni-ooya'; /* jogen-xr-implement-20261214 */
  if(/星1確定|炎上号令|星1レビュー|アカウント削除/.test(t))return 'jogen-star1';
  if(/加具土命|日輪乱舞|陽炎の舞|日の呼吸/.test(t))return 'jogen-kusobaka';
@@ -22609,8 +22858,9 @@ function band(f){
 }
 function pool(r){
   /* ウチチン・かえるちゃん・覚醒ウチチン・覚醒かえるちゃんは無限城の敵として出さない（たろ指示）。
-     新規XR3体（鬼大家・星1レビュアー・クソバカ）は無限城の敵で出してよい（2026-12-14 たろ指示）ためLR帯プールに含める */
-  var p=codex().filter(function(c){return (rarityOf(c)===r||(r==="LR"&&["jogen-oni-ooya","jogen-star1","jogen-kusobaka"].includes(c.id)))&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened";}); /* jogen-xr-implement-20261214 */
+     新規XR3体（鬼大家・星1レビュアー・クソバカ）は無限城の敵で出してよい（2026-12-14 たろ指示）ためLR帯プールに含める。
+     GOD (開発者)は最終階専用のため通常プールには入れない（god-developer-implement-20261215） */
+  var p=codex().filter(function(c){return (rarityOf(c)===r||(r==="LR"&&["jogen-oni-ooya","jogen-star1","jogen-kusobaka"].includes(c.id)))&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened"&&c.id!=="god-developer";}); /* jogen-xr-implement-20261214 */
   if(!p.length)p=codex().filter(function(c){return c.rarity===r&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened";});
   if(!p.length&&r==="N")p=codex().filter(function(c){return rarityOf(c)==="R";});
   return p;
@@ -22623,6 +22873,13 @@ function pick(r,used){
   used[c.id]=1;return c;
 }
 function rollEnemies(f){
+  /* god-developer-implement-20261215: 最終階 Hell 1,000,000階は固定編成
+     GOD (開発者)＋上弦の参 鬼大家＋上弦の壱 星1レビュアー＋上弦の陸 クソバカ＋GOD（悪の側面） */
+  if(f>=MAXF){
+    return ["god-developer","jogen-oni-ooya","jogen-star1","jogen-kusobaka","god"]
+      .map(function(id){return codex().find(function(c){return c.id===id;});})
+      .filter(Boolean);
+  }
   var b=band(f),used={},out=[pick(b.boss,used)];
   if(b.second)out.push(pick(b.second,used));
   if(b.third)out.push(pick(b.third,used));
@@ -22637,7 +22894,7 @@ function previewEnemies(f){
     var found=state.preview.ids.map(function(id){
       return codex().find(function(c){return c.id===id;});});
     /* 旧プレビューに除外キャラが残っていたら抽選し直す */
-    if(found.every(function(c){return !!c&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened";}))return found;
+    if(found.every(function(c){return !!c&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened"&&(f>=MAXF||c.id!=="god-developer");}))return found; /* god-developer-implement-20261215 */
   }
   var out=rollEnemies(f);
   state.preview={floor:f,ids:out.map(function(c){return c.id;})};
@@ -22889,6 +23146,8 @@ function startFloor(f){
       set:function(v){sh=Math.max(0,Math.min(cap,v||0));},configurable:true});
     var hp=u.hp,budget=u.maxhp*.02,lastT=0;
     Object.defineProperty(u,"hp",{get:function(){return hp;},set:function(v){
+      /* god-developer-implement-20261215: 顕現の継続回復・現実改変復元・R化は回復上限の対象外 */
+      if(v>hp&&(u.godDevHpBypass||(u.godDevRegenUntil||0)>(AB.elapsed||0))){hp=v;return;}
       if(v>hp){var now=AB.elapsed||0;
         budget=Math.min(u.maxhp*.02,budget+u.maxhp*.001*Math.max(0,now-lastT));lastT=now;
         var heal=Math.min(v-hp,budget);budget-=heal;hp+=heal;}
@@ -22952,7 +23211,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
       var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
       /* スキップ上限は通常/Hellとも10000階。ただし5000階で一度止めてHell1階から必ず突入し、
          Hell1000000階（通算1005000）を超えてスキップしない */
-      var cap=isHell(f)?MAXF:NORMAL_MAX;
+      var cap=isHell(f)?(f>=MAXF?MAXF:MAXF-1):NORMAL_MAX; /* god-developer-implement-20261215: 最終階はスキップで飛び越えず必ず戦う */
       var clearedTo=Math.min(cap,f+skip-1);
       var tot=grant(f,clearedTo);
       m.best=Math.max(m.best||0,clearedTo);
@@ -23524,7 +23783,7 @@ window.__resubaStats={send:send};
       return f.label;}).join("＋");
   }
   CODEX.forEach(function(c){
-    if(c.id==="god"||c.id==="uchichin"||c.id==="kaeruchan"||c.id==="uchichin-ss3"||c.id==="kaeruchan-awakened"||c.id==="jogen-oni-ooya"||c.id==="jogen-star1"||c.id==="jogen-kusobaka")return; /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */ /* 指定数値を上書きしない */
+    if(c.id==="god"||c.id==="uchichin"||c.id==="kaeruchan"||c.id==="uchichin-ss3"||c.id==="kaeruchan-awakened"||c.id==="jogen-oni-ooya"||c.id==="jogen-star1"||c.id==="jogen-kusobaka"||c.id==="god-developer")return; /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* kaeruchan-awakened-implement-20261214 */ /* 指定数値を上書きしない */
     var t=TIER[c.rarity];if(!t)return;
     var pr=PROF[c.id];if(!pr)return;
     if(!NAMED[c.id]&&PASSIVES[c.id]&&pr.passive){
@@ -24522,7 +24781,7 @@ scan();
 <script id="ext-img-loader">
 (function(){try{
 if(window.__extImgLoader)return;window.__extImgLoader=true;
-var FILES=["img/god-card.txt", "img/god-sprite.txt", "img/kaeruchan-card.txt", "img/kaeruchan-chidori-1.txt", "img/kaeruchan-chidori-2.txt", "img/kaeruchan-chidori-3.txt", "img/kaeruchan-sprite.txt", "img/kaeruchan-susanoo-summon.txt", "img/kaeruchan-susanoo.txt", "img/neko-card.txt", "img/neko-sprite.txt", "img/uchichin-card.txt", "img/uchichin-sprite.txt", "img/uchichin-super.txt", "img/uchichin-ss3-card.txt", "img/uchichin-ss3-sprite.txt", "img/xr-frame-ai.txt", "img/kaeruchan-awakened-card.txt", "img/kaeruchan-awakened-sprite.txt", "img/yggdrasil.txt", "img/jogen-oni-ooya-card.txt", "img/jogen-oni-ooya-sprite.txt", "img/jogen-star1-card.txt", "img/jogen-star1-sprite.txt", "img/jogen-kusobaka-card.txt", "img/jogen-kusobaka-sprite.txt"] /* jogen-xr-implement-20261214 */ /* kaeruchan-awakened-implement-20261214 */;
+var FILES=["img/god-card.txt", "img/god-sprite.txt", "img/kaeruchan-card.txt", "img/kaeruchan-chidori-1.txt", "img/kaeruchan-chidori-2.txt", "img/kaeruchan-chidori-3.txt", "img/kaeruchan-sprite.txt", "img/kaeruchan-susanoo-summon.txt", "img/kaeruchan-susanoo.txt", "img/neko-card.txt", "img/neko-sprite.txt", "img/uchichin-card.txt", "img/uchichin-sprite.txt", "img/uchichin-super.txt", "img/uchichin-ss3-card.txt", "img/uchichin-ss3-sprite.txt", "img/xr-frame-ai.txt", "img/kaeruchan-awakened-card.txt", "img/kaeruchan-awakened-sprite.txt", "img/yggdrasil.txt", "img/jogen-oni-ooya-card.txt", "img/jogen-oni-ooya-sprite.txt", "img/jogen-star1-card.txt", "img/jogen-star1-sprite.txt", "img/jogen-kusobaka-card.txt", "img/jogen-kusobaka-sprite.txt", "img/god-developer-card.txt", "img/god-developer-sprite.txt"] /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* kaeruchan-awakened-implement-20261214 */;
 var cache={};
 function load(p){if(!cache[p]){try{cache[p]=fetch(p).then(function(r){return r.text();}).then(function(t){return "data:image/webp;base64,"+t.trim();}).catch(function(){return p;});}catch(e){cache[p]=Promise.resolve(p);}}return cache[p];}
 /* heat-loop-20261214-26: 先読みをアイドル時へ遅延(省データ時は無効) */(function(){try{if(navigator.connection&&navigator.connection.saveData)return;var go=function(){FILES.forEach(load);};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,3000);}catch(e){}})();
@@ -25189,8 +25448,9 @@ if(window.__jogenCard)return;window.__jogenCard=true;
 var CHARS={
  "jogen-oni-ooya":{name:"上弦の参 鬼大家",emoji:"👹",cardArt:"img/jogen-oni-ooya-card.txt",spriteArt:"img/jogen-oni-ooya-sprite.txt"},
  "jogen-star1":{name:"上弦の壱 星1レビュアー",emoji:"⭐",cardArt:"img/jogen-star1-card.txt",spriteArt:"img/jogen-star1-sprite.txt"},
- "jogen-kusobaka":{name:"上弦の陸 クソバカ",emoji:"☀️",cardArt:"img/jogen-kusobaka-card.txt",spriteArt:"img/jogen-kusobaka-sprite.txt"}
-};
+ "jogen-kusobaka":{name:"上弦の陸 クソバカ",emoji:"☀️",cardArt:"img/jogen-kusobaka-card.txt",spriteArt:"img/jogen-kusobaka-sprite.txt"},
+ "god-developer":{name:"GOD (開発者)",emoji:"🌌",cardArt:"img/god-developer-card.txt",spriteArt:"img/god-developer-sprite.txt"}
+}; /* god-developer-implement-20261215 */
 var BOLT='<svg class="neko-bolt" viewBox="0 0 100 152" preserveAspectRatio="none" aria-hidden="true">'
  +'<polyline class="b-peri" points="1,1 99,1 99,151 1,151 1,1"/>'
  +'<polyline class="b-crimson" points="2,14 6,34 3,52 7,74 3,96 6,118 2,140"/>'
@@ -25361,6 +25621,11 @@ body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-for
 <style id="heat-loop65-style">
 #sg-formation-body .fa-slot.neko-lr,#sg-formation-body .fa-slot.tier-card{overflow:clip}
 #sg-formation-body .fa-slot .neko-sweep{overflow:clip}
+</style>
+
+<!-- heat-loop-20261215-66: 編成画面の火の粉コンテナをoverflow:clip化(スクロール容器生成を回避、見た目不変) -->
+<style id="heat-loop66-style">
+#sg-formation-body .neko-embers,#sg-formation-body .tier-embers{overflow:clip}
 </style>
 </body>
 </html>
