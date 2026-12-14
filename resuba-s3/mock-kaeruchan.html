@@ -33,9 +33,9 @@ button:active{transform:scale(.97)}#bChidori{background:#b8860b}#bSus{background
 <div id="stage">
 <h1>レスバ3 仮ステージ（かえるちゃん）</h1>
 <div class="enemies">
-<div class="enemy">敵LR<div class="hp"><i id="e0"></i></div></div>
-<div class="enemy">敵UR<div class="hp"><i></i></div></div>
-<div class="enemy">敵UR<div class="hp"><i></i></div></div>
+<div class="enemy">敵LR<br>HP ∞<div class="hp"><i style="width:100%"></i></div></div>
+<div class="enemy">敵UR<br>HP ∞<div class="hp"><i style="width:100%"></i></div></div>
+<div class="enemy">敵UR<br>HP ∞<div class="hp"><i style="width:100%"></i></div></div>
 </div>
 <div id="susanooWrap"><img id="giant" alt="須佐之男"><div id="barrier"></div></div>
 <div id="susBar">須佐之男 HP<div id="susHp"><i></i></div></div>
@@ -64,8 +64,7 @@ function playFrames(frames,durs,name,done){
 }
 document.getElementById('bChidori').onclick=()=>{
  playFrames(D.chidori,[700,500,350,900],'全てを貫く一線！千鳥',()=>{
-  document.getElementById('e0').style.width='1%';
-  log.textContent='命中！敵LRはHPの99%を失い、2秒スタン';
+  log.textContent='命中！（仮ステージの敵HPは無限のため減らない）2秒スタン';
  });
 };
 document.getElementById('bSus').onclick=()=>{
@@ -77,13 +76,12 @@ document.getElementById('bSus').onclick=()=>{
  });
 };
 document.getElementById('bAtk').onclick=()=>{
- if(!susOn){log.textContent='須佐之男がいない。味方が攻撃を受けた（仮）';return}
+ if(!susOn){log.textContent='敵の攻撃。ダメージ0（攻撃力0）';return}
  const b=document.getElementById('barrier');b.classList.add('flash');
  setTimeout(()=>b.classList.remove('flash'),350);
- susHp=Math.max(0,susHp-12);
+ /* 敵攻撃力0：須佐之男HPは減らない */
  document.querySelector('#susHp i').style.width=susHp+'%';
- log.textContent=susHp>0?'巨人が攻撃を受けた。味方は無傷':'須佐之男のHPが尽きて消滅';
- if(susHp===0){susOn=false;document.getElementById('giant').classList.remove('on')}
+ log.textContent='巨人が攻撃を受けた。ダメージ0、味方は無傷';
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimers();cutin.classList.remove('on');playing=false}});
 </script></body></html>
