@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>車検費用の目安計算｜法定費用＋整備費を内訳で表示</title>
+<meta name="description" content="車の種類・重量・年数を選ぶと、車検の法定費用（重量税・自賠責・検査手数料）と整備費込みの総額目安、毎月の積立額を計算。無料・登録不要。">
+<meta property="og:title" content="車検費用の目安計算｜法定費用＋整備費を内訳で表示">
+<meta property="og:description" content="車の種類・重量・年数を選ぶと、車検の法定費用（重量税・自賠責・検査手数料）と整備費込みの総額目安、毎月の積立額を計算。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/car-shaken-hiyou/">
+<link rel="canonical" href="https://mexastarted.github.io/car-shaken-hiyou/">
+<style>:root{--accent:#334155;--soft:#e8edf3;--bg:#f6f8fa;--ink:#1e293b;--muted:#64748b;--line:#d7dfe9;--card:#fff;--input:#fff;--track:#e8edf3;--hero:linear-gradient(135deg,#0f172a,#334155 55%,#0284c7);--em:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--input);color:var(--ink);font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+button.main{display:block;width:100%;max-width:400px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">SHAKEN COST</span><h1>車検はいくら？<em>内訳</em>で分かります</h1><p class="sub">法定費用は車の種類と重さでほぼ決まります。整備費の見込みを足して総額の目安を出します。</p>
+<a class="cta" href="#tool">無料で計算する</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>内訳表示</b><span>法定費用</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>月積立額</b><span>結果</span></div></div>
+<section class="card" id="tool"><h2>車の条件を選ぶだけ<span class="tag">約1分</span></h2>
+<label for="car">車の種類・車両重量（車検証に記載）</label>
+<select id="car"><option value="kei" selected>軽自動車</option><option value="w1">普通車 1.0トン以下</option><option value="w15">普通車 1.0〜1.5トン</option><option value="w20">普通車 1.5〜2.0トン</option><option value="w25">普通車 2.0〜2.5トン</option></select>
+<label for="age">初度登録からの年数</label>
+<select id="age"><option value="0" selected>13年未満</option><option value="1">13年超〜18年未満</option><option value="2">18年超</option></select>
+<div class="check"><input type="checkbox" id="eco"><span>エコカー減税対象など、環境性能の基準を満たす車（本則税率）</span></div>
+<label for="service">整備費・代行手数料の見込み（円）</label>
+<input type="number" id="service" value="40000" min="0" step="5000">
+<p class="hint" style="text-align:left">部品交換が多いと整備費は増えます。分からなければ4万円のまま計算してください。</p>
+<button class="main" id="mainBtn">車検費用を計算する</button><p class="hint">押すとすぐ下に結果が出ます。入力は送信されません。</p></section>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>車検費用を抑えるポイント</h2><ul class="tips"><li><b>法定費用はどこでも同じ</b>差が出るのは整備費・代行手数料と部品交換の範囲です。見積もりの内訳を比べるのが基本です。</li><li><b>古い車は重量税が上がる</b>初度登録から13年・18年を超えると重量税が増えます（本則税率の車は除く）。</li><li><b>毎月積み立てると慌てない</b>総額を24で割った額を車検用に分けておくと、2年ごとの出費が平準化できます。</li></ul>
+<p class="note">※自家用乗用車・継続車検（2年）の目安です。実際の金額は車両の状態、整備内容、契約月数、地域、減税適用で変わります。見積もりで内訳を確認してください。</p></section>
+<section class="card"><h2>よくある質問</h2><ul class="tips"><li><b>ユーザー車検だと安くなりますか？</b>代行手数料や整備費を抑えられますが、法定費用はほぼ同じで、点検整備は自分で行う前提になります。</li><li><b>車両重量はどこで分かりますか？</b>車検証の「車両重量」欄です。総重量ではなく車両重量で区分します。</li><li><b>自賠責が25か月になる場合は？</b>有効期間をすべてカバーするため25か月契約になることがあり、その分少し高くなります。</li></ul></section>
+<script>
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
+function val(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+document.getElementById('mainBtn').addEventListener('click',function(){
+var car=document.getElementById('car').value,age=+document.getElementById('age').value,eco=document.getElementById('eco').checked,svc=Math.max(0,val('service'));
+var W={kei:[5000,6600,8200,8800],w1:[10000,16400,22800,25200],w15:[15000,24600,34200,37800],w20:[20000,32800,45600,50400],w25:[25000,41000,57000,63000]};
+var weight=eco?W[car][0]:W[car][age+1];
+var jibai=car==='kei'?18660:18560, kensa=2100;
+var legal=weight+jibai+kensa, total=legal+svc;
+document.getElementById('result').innerHTML='<h2>車検費用の目安</h2><p class="big">'+yen(total)+'</p>'
++'<div class="row"><span>自動車重量税（2年分）</span><span class="num">'+yen(weight)+'</span></div>'
++'<div class="row"><span>自賠責保険料（24か月）</span><span class="num">'+yen(jibai)+'</span></div>'
++'<div class="row"><span>検査手数料（指定工場）</span><span class="num">'+yen(kensa)+'</span></div>'
++'<div class="row"><span>法定費用 合計</span><span class="num">'+yen(legal)+'</span></div>'
++'<div class="row"><span>整備費・代行手数料（見込み）</span><span class="num">'+yen(svc)+'</span></div>'
++'<div class="row"><span>次回に向けて毎月積み立てるなら（÷24か月）</span><span class="num">'+yen(total/24)+'</span></div>'
++'<p class="note">自賠責は2026年11月改定後の24か月契約・離島と沖縄県を除く額です。25か月契約やエコカー減税の適用、地域で金額が変わります。</p>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+</script>
+
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../car-ijihi/">車の維持費計算</a><span class="desc">年間いくらかかるか計算</span></li><li><a href="../koteihi-minaoshi/">固定費見直し診断</a><span class="desc">毎月の固定費の無駄をチェック</span></li><li><a href="../subsc-tanaoroshi/">サブスク棚卸しチェッカー</a><span class="desc">使っていない契約を洗い出す</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../car-ijihi/">車の維持費計算</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../car-ijihi/">車の維持費計算</a><span class="desc">年間いくらかかるか計算</span></li><li><a href="../koteihi-minaoshi/">固定費見直し診断</a><span class="desc">毎月の固定費の無駄をチェック</span></li><li><a href="../subsc-tanaoroshi/">サブスク棚卸しチェッカー</a><span class="desc">使っていない契約を洗い出す</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["car-ijihi", "車の維持費計算"], ["koteihi-minaoshi", "固定費見直し診断"], ["subsc-tanaoroshi", "サブスク棚卸しチェッカー"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜結果は目安です</footer>
+</div>
+<div class="sticky"><span class="sum">選択3つ・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で計算する</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='car-shaken-hiyou';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

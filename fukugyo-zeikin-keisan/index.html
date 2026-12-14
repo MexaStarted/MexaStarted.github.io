@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>副業の税金・確定申告要否チェッカー｜20万円ルールを判定</title>
+<meta name="description" content="副業の収入と経費を入れると、所得・確定申告が必要か・住民税申告・増える税金の目安を判定。20万円ルールの誤解も解説、無料・登録不要。">
+<meta property="og:title" content="副業の税金・確定申告要否チェッカー｜20万円ルールを判定">
+<meta property="og:description" content="副業の収入と経費を入れると、所得・確定申告が必要か・住民税申告・増える税金の目安を判定。20万円ルールの誤解も解説、無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/fukugyo-zeikin-keisan/">
+<link rel="canonical" href="https://mexastarted.github.io/fukugyo-zeikin-keisan/">
+<style>:root{--accent:#b45309;--soft:#fdf0e0;--bg:#fffaf3;--ink:#3d2a12;--muted:#8a6f4d;--line:#f3ddba;--card:#fff;--input:#fff;--track:#fdf0e0;--hero:linear-gradient(135deg,#78350f,#b45309 55%,#f59e0b);--em:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--input);color:var(--ink);font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+button.main{display:block;width:100%;max-width:400px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">SIDE JOB TAX</span><h1>副業の確定申告、<em>必要？不要？</em></h1><p class="sub">収入と経費を入れるだけで、20万円ルールの判定と増える税金の目安が分かります。</p>
+<a class="cta" href="#tool">無料で判定する</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>3項目</b><span>入力</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>要否＋税額目安</b><span>結果</span></div></div>
+<section class="card" id="tool"><h2>副業の収入と経費を入れるだけ<span class="tag">約1分</span></h2>
+<div class="grid"><div><label for="rev">副業の年間収入（円）</label><input type="number" id="rev" value="500000" min="0" step="10000"></div>
+<div><label for="exp">必要経費（円）</label><input type="number" id="exp" value="100000" min="0" step="10000"></div></div>
+<label for="type">副業の種類</label>
+<select id="type"><option value="misc" selected>業務委託・フリマ・配信など（雑所得／事業所得）</option><option value="salary">アルバイト・パート（給与）</option></select>
+<label for="rate">本業の所得税率（分からなければ10%）</label>
+<select id="rate"><option value="5">5%</option><option value="10" selected>10%</option><option value="20">20%</option><option value="23">23%</option><option value="33">33%</option></select>
+<p class="hint" style="text-align:left">会社員で本業の給与が年末調整済みの場合の判定です。副業が給与の場合は経費を引けず、収入額で判定します。</p>
+<button class="main" id="mainBtn">申告が必要か判定する</button><p class="hint">押すとすぐ下に結果が出ます。入力は送信されません。</p></section>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>20万円ルールの誤解3つ</h2><ul class="tips"><li><b>20万円は「収入」ではなく「所得」</b>売上から経費を引いた金額で判定します。複数の副業がある場合は合計します。</li><li><b>住民税は別</b>所得税の申告が不要でも、副業所得があれば住民税の申告が必要です。</li><li><b>医療費控除などで申告する場合は全部書く</b>確定申告をする年は、20万円以下の副業所得も申告書に含めます。</li></ul>
+<p class="note">※会社員で本業給与が年末調整済み・年収2,000万円以下の一般的なケースの目安です。給与以外の所得の種類や控除の状況で判定が変わる場合があります。最終確認は国税庁・税務署の公式情報で行ってください。</p></section>
+<section class="card"><h2>よくある質問</h2><ul class="tips"><li><b>経費にできるものは？</b>その収入を得るために直接かかった費用です。領収書や明細を残しておくことが前提になります。私的利用と混ざるものは割合で分けます。</li><li><b>会社に副業が知られますか？</b>住民税の徴収方法（普通徴収の選択など）で変わる場合があります。給与の副業では選べないなど条件があるため、申告時に確認してください。</li><li><b>赤字の場合は？</b>雑所得の赤字は給与所得と相殺できません。事業所得として認められるかどうかで扱いが変わります。</li></ul></section>
+<script>
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
+function val(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+document.getElementById('mainBtn').addEventListener('click',function(){
+var rev=Math.max(0,val('rev')),exp=Math.max(0,val('exp')),type=document.getElementById('type').value,r=val('rate');
+var income=type==='salary'?rev:rev-exp;
+var need=income>200000;
+var tax=income>0?income*(r+10)/100:0;
+var verdict=need?'確定申告が必要です':'所得税の確定申告は不要な見込みです';
+var resident=income>0?(need?'確定申告をすれば住民税の申告は別途不要です。':'所得税の申告が不要でも、住民税の申告は市区町村へ必要です。'):'副業所得がないため、住民税の申告も不要な見込みです。';
+var margin=need?'20万円を '+yen(income-200000)+' 超えています':'20万円まであと '+yen(200000-income)+' です';
+document.getElementById('result').innerHTML='<h2>判定結果</h2><p class="big">'+verdict+'</p>'
++'<div class="row"><span>判定に使う金額（'+(type==='salary'?'副業給与の収入':'所得＝収入−経費')+'）</span><span class="num">'+yen(income)+'</span></div>'
++'<div class="row"><span>20万円ルールとの差</span><span class="num">'+margin+'</span></div>'
++'<div class="row"><span>増える税金の目安（所得税'+r+'%＋住民税10%）</span><span class="num">'+yen(tax)+'</span></div>'
++'<p class="note">'+resident+'</p>'
++'<p class="note">税額は所得に税率を掛けた粗い目安です。基礎控除の増減や源泉徴収分、青色申告特別控除などは含みません。</p>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+</script>
+
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../ideco-setsuzei-sim/">iDeCo節税シミュレーター</a><span class="desc">掛金で税金がいくら減るか計算</span></li><li><a href="../furusato-zanwaku/">ふるさと納税 残枠チェッカー</a><span class="desc">あといくら寄付できるか確認</span></li><li><a href="../koteihi-minaoshi/">固定費見直し診断</a><span class="desc">毎月の固定費の無駄をチェック</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../ideco-setsuzei-sim/">iDeCo節税シミュレーター</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../ideco-setsuzei-sim/">iDeCo節税シミュレーター</a><span class="desc">掛金で税金がいくら減るか計算</span></li><li><a href="../furusato-zanwaku/">ふるさと納税 残枠チェッカー</a><span class="desc">あといくら寄付できるか確認</span></li><li><a href="../koteihi-minaoshi/">固定費見直し診断</a><span class="desc">毎月の固定費の無駄をチェック</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["ideco-setsuzei-sim", "iDeCo節税シミュレーター"], ["furusato-zanwaku", "ふるさと納税 残枠チェッカー"], ["koteihi-minaoshi", "固定費見直し診断"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜結果は目安です。最終確認は税務署・公式情報で</footer>
+</div>
+<div class="sticky"><span class="sum">入力3つ・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で判定する</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='fukugyo-zeikin-keisan';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

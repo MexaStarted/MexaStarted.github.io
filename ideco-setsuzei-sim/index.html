@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iDeCo節税シミュレーター｜掛金で税金がいくら減るか計算</title>
+<meta name="description" content="iDeCoの毎月の掛金・年数・所得税率を入れると、所得税と住民税の軽減額の目安を1年分と積立期間合計で計算。無料・登録不要。">
+<meta property="og:title" content="iDeCo節税シミュレーター｜掛金で税金がいくら減るか計算">
+<meta property="og:description" content="iDeCoの毎月の掛金・年数・所得税率を入れると、所得税と住民税の軽減額の目安を1年分と積立期間合計で計算。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/ideco-setsuzei-sim/">
+<link rel="canonical" href="https://mexastarted.github.io/ideco-setsuzei-sim/">
+<style>:root{--accent:#0f766e;--soft:#e6f4f1;--bg:#f4faf8;--ink:#12312c;--muted:#5b7a72;--line:#cfe8e1;--card:#fff;--input:#fff;--track:#e6f4f1;--hero:linear-gradient(135deg,#134e4a,#0f766e 55%,#0ea5a4);--em:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--input);color:var(--ink);font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+button.main{display:block;width:100%;max-width:400px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">IDECO TAX</span><h1>iDeCoで税金は<em>いくら減る</em>？</h1><p class="sub">毎月の掛金を入れるだけで、所得控除による所得税・住民税の軽減額の目安が分かります。</p>
+<a class="cta" href="#tool">無料で計算する</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>3項目</b><span>入力</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>年額＋累計</b><span>結果</span></div></div>
+<section class="card" id="tool"><h2>掛金と税率を入れるだけ<span class="tag">約1分</span></h2>
+<div class="grid"><div><label for="monthly">毎月の掛金（円）</label><input type="number" id="monthly" value="23000" min="0" step="1000"></div>
+<div><label for="years">積立年数（年）</label><input type="number" id="years" value="20" min="1" max="50"></div></div>
+<label for="rate">あなたの所得税率（課税所得で決まります）</label>
+<select id="rate"><option value="5">5%（課税所得195万円未満）</option><option value="10" selected>10%（195万〜330万円未満）</option><option value="20">20%（330万〜695万円未満）</option><option value="23">23%（695万〜900万円未満）</option><option value="33">33%（900万〜1,800万円未満）</option><option value="40">40%（1,800万〜4,000万円未満）</option><option value="45">45%（4,000万円以上）</option></select>
+<p class="hint" style="text-align:left">住民税は一律10%として計算します。課税所得は年収ではなく、控除を引いた後の金額です。</p>
+<button class="main" id="mainBtn">節税額を計算する</button><p class="hint">押すとすぐ下に結果が出ます。入力は送信されません。</p></section>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>iDeCoの税制メリット3つ</h2><ul class="tips"><li><b>掛金が全額所得控除</b>このページで計算している部分です。年末調整や確定申告で申告すると、所得税はその年分、住民税は翌年度分から軽減されます。</li><li><b>運用益が非課税</b>通常は利益に約20%の税金がかかりますが、iDeCoの中ではかかりません。</li><li><b>受け取り時にも控除</b>一時金なら退職所得控除、年金なら公的年金等控除の対象になります。金額や受け取り方で税額は変わります。</li></ul>
+<p class="note">※概算の目安です。実際の軽減額は課税所得・各種控除・加入区分の掛金上限で変わります。iDeCoは原則60歳まで引き出せません。制度の最新条件は公式情報で確認してください。</p></section>
+<section class="card"><h2>よくある質問</h2><ul class="tips"><li><b>所得税率が分からない場合は？</b>源泉徴収票や給与明細だけでは正確には分かりません。年収400万〜500万円台の会社員は10%のことが多いですが、扶養や控除で変わるため目安として使ってください。</li><li><b>掛金上限はいくらですか？</b>加入区分や企業年金の有無で異なり、制度改正もあります。加入先・公式サイトで自分の区分の上限を確認してください。</li><li><b>専業主婦（夫）でも節税になりますか？</b>本人の所得がなければ所得控除の効果は出ません。配偶者の税金が減る仕組みでもありません。</li></ul></section>
+<script>
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
+function val(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+document.getElementById('mainBtn').addEventListener('click',function(){
+var m=Math.max(0,val('monthly')),y=Math.max(1,val('years')),r=val('rate');
+var annual=m*12, saveY=annual*(r+10)/100, saveT=saveY*y, principal=annual*y;
+var warn=m>62000?'<p class="note">掛金が月6.2万円を超えています。加入区分ごとの上限（企業年金との合計など）を公式情報で確認してください。</p>':'';
+document.getElementById('result').innerHTML='<h2>税金の軽減額の目安</h2><p class="big">年 '+yen(saveY)+'</p>'
++'<div class="row"><span>所得税の軽減（'+r+'%分）</span><span class="num">'+yen(annual*r/100)+'</span></div>'
++'<div class="row"><span>住民税の軽減（10%分）</span><span class="num">'+yen(annual*10/100)+'</span></div>'
++'<div class="row"><span>'+y+'年間の軽減額 合計</span><span class="num">'+yen(saveT)+'</span></div>'
++'<div class="row"><span>'+y+'年間の掛金 合計（元本）</span><span class="num">'+yen(principal)+'</span></div>'+warn
++'<p class="note">計算式：年間掛金 ×（所得税率＋住民税10%）。復興特別所得税や、税率の境目をまたぐ場合の差は含まない概算です。</p>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+</script>
+
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../nisa-mokuhyo-gyakusan/">新NISA積立目標・逆算シミュレーター</a><span class="desc">目標額から毎月の積立額を逆算</span></li><li><a href="../furusato-zanwaku/">ふるさと納税 残枠チェッカー</a><span class="desc">あといくら寄付できるか確認</span></li><li><a href="../koteihi-minaoshi/">固定費見直し診断</a><span class="desc">毎月の固定費の無駄をチェック</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../nisa-mokuhyo-gyakusan/">新NISA積立目標・逆算シミュレーター</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../nisa-mokuhyo-gyakusan/">新NISA積立目標・逆算シミュレーター</a><span class="desc">目標額から毎月の積立額を逆算</span></li><li><a href="../furusato-zanwaku/">ふるさと納税 残枠チェッカー</a><span class="desc">あといくら寄付できるか確認</span></li><li><a href="../koteihi-minaoshi/">固定費見直し診断</a><span class="desc">毎月の固定費の無駄をチェック</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["nisa-mokuhyo-gyakusan", "新NISA積立目標・逆算シミュレーター"], ["furusato-zanwaku", "ふるさと納税 残枠チェッカー"], ["koteihi-minaoshi", "固定費見直し診断"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜結果は概算の目安です</footer>
+</div>
+<div class="sticky"><span class="sum">入力3つ・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で計算する</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='ideco-setsuzei-sim';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>
