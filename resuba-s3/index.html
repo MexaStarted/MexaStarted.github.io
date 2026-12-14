@@ -22474,7 +22474,7 @@ run();
   });
 }catch(e){}})();
 </script>
-<!-- mugen-castle-20261214 + mugen-hell-20261214 + mugen-10000-20261214 + mugen-hell60000-20261214: 無限城（1〜5000階＋難易度Hell1〜1000000階＝通算1005000階・敵全員LR・Hellは+10%/階・圧勝スキップ最大2000階） -->
+<!-- mugen-castle-20261214 + mugen-hell-20261214 + mugen-10000-20261214 + mugen-hell60000-20261214: 無限城（1〜5000階＋難易度Hell1〜1000000階＝通算1005000階・敵全員LR・Hellは+10%/階・圧勝スキップ最大10000階） -->
 <style>
 #scr-mugen .mg-floor{font-size:64px;font-weight:900;line-height:1.05;text-align:center;letter-spacing:.02em}
 #scr-mugen .mg-sub{text-align:center;opacity:.85;margin:4px 0 14px}
@@ -22502,7 +22502,7 @@ run();
 /* ============================================================
    無限城 mugen-castle-20261214 + mugen-hell-20261214 + mugen-10000-20261214 + mugen-hell60000-20261214 + mugen-hell300000-20261214 + mugen-hell1000000-20261215（たろ指示 2026-12-14 21:26/21:27/21:42/22:08/22:58、2026-12-15 00:46）
    1階から5000階。全オート放置。敵戦力は1000階まで1階ごとに+5%、1000階以降は+0.5%（複利、5000階まで同率）。
-   800階からLR出現、1000階からLR2体、2000階からLR3体、3000階からLR4体、4000階からLR5体。圧勝時は最大2000階スキップ。負けたらその階で停止。
+   800階からLR出現、1000階からLR2体、2000階からLR3体、3000階からLR4体、4000階からLR5体。圧勝時は最大10000階スキップ。負けたらその階で停止。
    5000階を突破したら難易度Hellに突入しHell1階からスタート（通算5001階相当の敵ステータスから、
    Hell内は1階ごとに+10%複利、敵パーティーは全員LR、Hellは1000000階まで＝通算1005000階が最終階）。
    内部階数は通算1〜1005000で保持し、表示だけ「Hell ○階」に変換する（既存セーブ互換）。
@@ -22751,11 +22751,11 @@ function runRewardText(){
 }
 /* 圧勝スキップ幅：速さとオーバーキルで決める */
 function skipFor(elapsed,overkill,allyHpFrac,allyAlive){
-  /* 圧勝スキップ最大2000階（たろ指示 2026-12-14 21:42）。通常・Hell共通 */
-  if(elapsed<=2||overkill>=10)return 2000;
-  if(elapsed<=5||overkill>=5)return 1000;
-  if(elapsed<=10)return 500;
-  if(elapsed<=20&&allyHpFrac>=.9&&allyAlive>=5)return 200;
+  /* 圧勝スキップ最大10000階（たろ指示 2026-12-15 02:12）。通常・Hell共通 */
+  if(elapsed<=2||overkill>=10)return 10000;
+  if(elapsed<=5||overkill>=5)return 5000;
+  if(elapsed<=10)return 2500;
+  if(elapsed<=20&&allyHpFrac>=.9&&allyAlive>=5)return 1000;
   return 1;
 }
 function ensureScreen(){
@@ -22811,8 +22811,8 @@ function renderMugen(){
     +'<div class="mg-floor">'+bestHtml+'</div>'
     +'<div class="mg-sub">'+statusText+'</div>'
     +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+floorLabel(nextF)+'</b>（'+b.label+'）<br>'
-    +(isHell(nextF)?'難易度Hell：敵は全員LR、戦力は1階ごとに+10%。圧勝すると最大2000階スキップします。<br>'
-      :'敵戦力は1000階まで1階ごとに+5%、1000階以降は+0.5%。圧勝すると最大2000階スキップします。5000階突破で難易度Hell突入。<br>')
+    +(isHell(nextF)?'難易度Hell：敵は全員LR、戦力は1階ごとに+10%。圧勝すると最大10000階スキップします。<br>'
+      :'敵戦力は1000階まで1階ごとに+5%、1000階以降は+0.5%。圧勝すると最大10000階スキップします。5000階突破で難易度Hell突入。<br>')
     +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
     +'<p class="sg-note" style="text-align:center">編成戦力 '+fmt(power)+' ／ '
     +party.map(function(id){var c=codex().find(function(x){return x.id===id;});return esc(c?c.emoji+" "+c.name:id);}).join(" ／ ")+'</p>'
@@ -22950,7 +22950,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
     if(result==="win"){
       clearPreview(f);
       var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
-      /* スキップ上限は通常/Hellとも2000階。ただし5000階で一度止めてHell1階から必ず突入し、
+      /* スキップ上限は通常/Hellとも10000階。ただし5000階で一度止めてHell1階から必ず突入し、
          Hell1000000階（通算1005000）を超えてスキップしない */
       var cap=isHell(f)?MAXF:NORMAL_MAX;
       var clearedTo=Math.min(cap,f+skip-1);
@@ -23002,7 +23002,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
 /* ホーム／メインに導線タイルを追加（再描画のたびに補う） */
 function addTiles(){
   [["sg-home-body","無限城","1〜5000階＋難易度Hell1000000階（通算1005000階）。全オート放置で登る。"],
-   ["sg-main-body","無限城","全5000階＋Hell1000000階。圧勝で最大2000階スキップ、Hellは敵全員LR・+10%/階・上限突破表記。"]].forEach(function(cfg){
+   ["sg-main-body","無限城","全5000階＋Hell1000000階。圧勝で最大10000階スキップ、Hellは敵全員LR・+10%/階・上限突破表記。"]].forEach(function(cfg){
     var body=document.getElementById(cfg[0]);if(!body)return;
     var grid=body.querySelector(".sg-grid");if(!grid)return;
     if(grid.querySelector("[data-mugen-tile]"))return;
@@ -25317,6 +25317,13 @@ body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-for
 @media (prefers-reduced-data: reduce){
 #sg-formation-body .fa-mini.c49-lr,#sg-formation-body .fa-mini.c51-rarity-lr{box-shadow:inset 0 0 8px rgba(255,200,60,.35)!important}
 }
+</style>
+
+<!-- heat-loop-20261215-60: 編成中カードのパーティクル層をカード内へ縮小+will-change解除、選択枠の上昇を6sに間引き(粒と明滅は維持) -->
+<style id="heat-loop60-style">
+#sg-formation-body .fa-slot.rar::before{inset:0!important;will-change:auto!important}
+#sg-formation-body .fa-slot.sel.rar-LR::before,#sg-formation-body .fa-slot.sel.rar-UR::before{animation-duration:6s,3s!important}
+#sg-formation-body .fa-slot.sel.rar-SSR::before,#sg-formation-body .fa-slot.sel.rar-SR::before,#sg-formation-body .fa-slot.sel.rar-R::before{animation-duration:7s!important}
 </style>
 </body>
 </html>
