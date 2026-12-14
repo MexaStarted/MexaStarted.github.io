@@ -22207,5 +22207,20 @@ body:has(#fd-modal.on) #scr-formation *,body:has(#fd-modal.on) #scr-formation *:
 })();
 </script>
 
+
+<!-- heat-loop-20261214-7: 一覧カードの影ぼかし縮小+スクロール/アイドル時は装飾を合成から除外+一覧雷の明滅間引き -->
+<style id="heat-loop7-style">
+#sg-formation-body .fa-mini.neko-lr{box-shadow:0 0 6px rgba(225,29,46,.55),inset 0 0 8px rgba(42,2,7,.9)!important}
+#sg-formation-body.heat-scrolling .fa-mini .neko-embers,
+#sg-formation-body.heat-scrolling .fa-mini .tier-embers,
+#sg-formation-body.heat-scrolling .fa-mini .neko-sweep,
+#sg-formation-body.heat-scrolling .fa-mini .neko-holo,
+#sg-formation-body.heat-idle .fa-mini .neko-embers,
+#sg-formation-body.heat-idle .fa-mini .tier-embers,
+#sg-formation-body.heat-idle .fa-mini .neko-sweep,
+#sg-formation-body.heat-idle .fa-mini .neko-holo{visibility:hidden!important}
+#sg-formation-body .fa-mini .neko-bolt polyline{animation-duration:2.6s!important}
+</style>
+
 </body>
 </html>
