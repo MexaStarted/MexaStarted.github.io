@@ -4909,14 +4909,16 @@ function abStep(dt){ /* balance-fix-20261214 */
   abUpdateBars();
   abCheckEnd();
 }
-function abNum(u,text,cls){
+function abNum(u,text,cls,opts){ /* kaeru-chidori-label-fix-20261214 */
+  opts=opts||{};
   const wrap=document.getElementById("ab-nums");
-  if(wrap.childElementCount>48)wrap.firstElementChild.remove();
+  if(wrap.childElementCount>48){const old=[...wrap.children].find(e=>!e.dataset.keep)||wrap.firstElementChild;if(old)old.remove();}
   const d=document.createElement("div");
   d.className="ab-dmgnum "+cls;d.textContent=text;
-  d.style.left=(u.x+rnd(-3,3))+"%";d.style.top=(u.y-(u.boss?15:9))+"%";
+  if(opts.keep)d.dataset.keep="1";
+  d.style.left=Math.max(14,Math.min(86,u.x+rnd(-3,3)))+"%";d.style.top=Math.max(6,Math.min(92,u.y-(u.boss?15:9)+(opts.dy||0)))+"%";
   wrap.appendChild(d);
-  const dur=RM?620:1180;
+  const dur=opts.dur||(RM?620:1180);
   d.animate([
     {opacity:0,transform:"translate(-50%,-30%) scale(.72)"},
     {opacity:1,offset:.18,transform:"translate(-50%,-72%) scale(1.14)"},
@@ -5291,7 +5293,7 @@ function abKaeruStun(t,sec){
   if(!t.sgFx)t.sgFx=[];
   t.sgFx=t.sgFx.filter(f=>!(f.k==="status"&&f.key==="kaeruchan-stun"));
   t.sgFx.push({k:"status",status:"freeze",key:"kaeruchan-stun",left:sec,icon:"💫",label:"スタン",src:null,value:0});
-  abNum(t,"💫 スタン","debuff");
+  abNum(t,"💫 スタン","debuff",{dy:7}); /* kaeru-chidori-label-fix-20261214 */
 }
 /* 技1「全てを貫く一線！千鳥」：3秒溜め→最もHPの高い敵へ突撃・攻撃力1500%＋2秒スタン・10秒に1度 */
 function abKaeruChidori(u){
@@ -5308,7 +5310,7 @@ function abKaeruChidori(u){
   u.kaeruChidoriAt=now;
   abKaeruVoice("skill1");
   abLog(u.name+"「全てを貫く一線！千鳥」― 雷を纏い、3秒間溜めている…！");
-  abNum(u,"⚡ 全てを貫く一線！千鳥 溜め","buff");
+  abNum(u,"⚡ 千鳥 溜め…","buff kaeru-chidori-charge",{dur:1900,dy:-7,keep:true}); /* kaeru-chidori-label-fix-20261214 */
   abKaeruFace(u,"chidori0");
   if(u.el)u.el.classList.add("kaeru-charging");
   const savedSpd=u.spd;u.spd=0;u.cd=Math.max(u.cd,3.6);
@@ -5332,8 +5334,8 @@ function abKaeruChidori(u){
       if(AB.over||!u.alive){abKaeruFace(u,"sprite");return;}
       abKaeruFace(u,"chidori2");
       try{sfx.ult();}catch(e2){}
-      abNum(target,"⚡ 千鳥！","debuff"); /* kaeru-chidori-visibility-20261214 */
       const dealt=abDamage(u,target,15.0,{skill:true})||0; /* 攻撃力の1500% */
+      abNum(target,dealt>0?"⚡ 千鳥！":"⚡ 千鳥 回避された","debuff kaeru-chidori-hit",{dur:1750,dy:-15,keep:true}); /* kaeru-chidori-label-fix-20261214 */
       if(dealt>0&&target.alive)abKaeruStun(target,2);
       abLog(u.name+" の「全てを貫く一線！千鳥」が貫いた！攻撃力1500%ダメージ"+(dealt>0?"＋2秒スタン":"（回避された）"));
       setTimeout(()=>{abKaeruFace(u,"sprite");if(u.el)u.el.classList.remove("kaeru-dashing");},1150); /* kaeru-chidori-visibility-20261214 */
@@ -23243,6 +23245,9 @@ body.uchi-tab-hidden .ab-unit.kaeru-rinnegan .ab-face::after{animation-play-stat
 .ab-unit.kaeru-charging .ab-face{position:relative}
 .ab-unit.kaeru-charging .ab-face::after{content:"⚡";position:absolute;right:-16px;top:-22px;font-size:34px;pointer-events:none;text-shadow:0 0 16px rgba(125,211,252,1),0 2px 4px #000}
 .kaeru-summon{width:240px!important;z-index:40!important}
+/* kaeru-chidori-label-fix-20261214: 千鳥ラベルを大きく・最前面・背景ピルで（transform/opacityのみ） */
+.ab-dmgnum.kaeru-chidori-hit{font-size:34px!important;color:#e0f2fe!important;font-weight:900;z-index:60;padding:2px 14px;border-radius:99px;background:rgba(8,47,73,.82);border:2px solid rgba(125,211,252,.95);text-shadow:0 0 14px rgba(56,189,248,1),0 2px 3px #000}
+.ab-dmgnum.kaeru-chidori-charge{font-size:24px!important;color:#bae6fd!important;font-weight:900;z-index:55;padding:2px 12px;border-radius:99px;background:rgba(8,47,73,.78);border:2px solid rgba(125,211,252,.8);text-shadow:0 0 12px rgba(56,189,248,.95),0 2px 3px #000}
 @media (prefers-reduced-motion: reduce){
  .ab-unit.kaeru-charging .ab-face,.ab-unit.kaeru-rinnegan .ab-face::after{animation:none!important}
 }
