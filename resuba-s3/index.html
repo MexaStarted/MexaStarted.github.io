@@ -22584,5 +22584,13 @@ scan();
 #sg-formation-body .fa-mini:focus-visible{outline:2px solid #ffd76a;outline-offset:2px}
 </style>
 
+
+<!-- heat-loop-20261214-13b: 一覧3列目見切れ修正(grid minmax(0,1fr)+min-width:0) -->
+<style id="heat-loop13b-style">
+#sg-formation-body .fa-owned{grid-template-columns:repeat(3,minmax(0,1fr))}
+#sg-formation-body .fa-mini{min-width:0}
+#sg-formation-body .fa-mini img{max-width:100%}
+</style>
+
 </body>
 </html>
