@@ -3827,7 +3827,7 @@ reason:"LR（最高ランク）― ウチチンウォーズより参戦した歴
 { id:"kaeruchan", name:"かえるちゃん(ウチチンウォーズより)", form:"ウチチンウォーズより", emoji:"🐸", rarity:"LR", role:"attacker", affil:"ウチチンウォーズ", bp:9800000,
 stats:{hp:100,atk:98,def:100,spd:85,sup:60},
 bio:["緑のカエルぬいぐるみの姿をした、ウチチンの永遠のライバル。両目に万華鏡写輪眼を宿し、黒い炎を纏う。",
-"その血統は最強。敵の攻撃はほぼ全て見切り、受けた攻撃はそのまま跳ね返る。須佐之男の巨人が味方全員を守り、輪廻眼が開けば分身4体と共に戦場を支配する。"],
+"その血統は最強。敵の攻撃はほぼ全て見切り、受けた攻撃はそのまま跳ね返る。「絶対防御！須佐之男」の巨人が味方全員を守り、輪廻眼が開けば分身4体と共に戦場を支配する。"],
 skills:[
 {n:"全てを貫く一線！千鳥",i:"⚡",pow:"攻撃力1500%",cls:"",d:"雷を纏って3秒間溜めた後、最もHPの高い敵へ一直線に突撃する。攻撃力1500%のダメージを与え、2秒間スタンさせる。10秒に1度発動する。"},
 {n:"絶対防御！須佐之男",i:"🛡️",pow:"巨人HP 自身の10000倍",cls:"util",d:"巨大な霊体の巨人が顕現し、バリアとなって敵の攻撃を全て巨人が受ける（内部の味方への攻撃も巨人へ向かう）。巨人のHPは自身の10000倍、被ダメージ80%軽減。HPが無くなると消滅する。バトル中1回まで。巨人は場に残り続け、かえるちゃんが移動すると一緒に移動する。"},
@@ -5308,7 +5308,7 @@ function abKaeruChidori(u){
   u.kaeruChidoriAt=now;
   abKaeruVoice("skill1");
   abLog(u.name+"「全てを貫く一線！千鳥」― 雷を纏い、3秒間溜めている…！");
-  abNum(u,"⚡ 千鳥 溜め","buff");
+  abNum(u,"⚡ 全てを貫く一線！千鳥 溜め","buff");
   abKaeruFace(u,"chidori0");
   if(u.el)u.el.classList.add("kaeru-charging");
   const savedSpd=u.spd;u.spd=0;u.cd=Math.max(u.cd,3.6);
@@ -5334,7 +5334,7 @@ function abKaeruChidori(u){
       try{sfx.ult();}catch(e2){}
       const dealt=abDamage(u,target,15.0,{skill:true})||0; /* 攻撃力の1500% */
       if(dealt>0&&target.alive)abKaeruStun(target,2);
-      abLog(u.name+" の千鳥が貫いた！攻撃力1500%ダメージ"+(dealt>0?"＋2秒スタン":"（回避された）"));
+      abLog(u.name+" の「全てを貫く一線！千鳥」が貫いた！攻撃力1500%ダメージ"+(dealt>0?"＋2秒スタン":"（回避された）"));
       setTimeout(()=>abKaeruFace(u,"sprite"),480);
       abUpdateBars();abCheckEnd();
     };
@@ -5356,7 +5356,7 @@ function abKaeruSusanoo(u){
   u.kaeruSusanooUsed=true;
   abKaeruVoice("skill2");
   const giant={id:"x-kaeruchan-susanoo",side:u.side,idx:20+AB.units.length,
-    name:"須佐之男",emoji:"🛡️",color:"#b388ff",role:"絶対防御",kind:"susanoo",boss:false,
+    name:"絶対防御！須佐之男",emoji:"🛡️",color:"#b388ff",role:"絶対防御！須佐之男",kind:"susanoo",boss:false,
     maxhp:u.maxhp*10000,hp:u.maxhp*10000,atk:0,def:0,spd:0,range:0,crit:0,dodge:0,
     skill:"絶対防御！須佐之男",ult:"",x:u.x+(u.side==="ally"?-4:4),y:Math.max(15,u.y-8),
     homeX:u.x,homeY:u.y,cd:9999,skillCd:9999,ultGauge:0,shield:0,alive:true,dealt:0,
@@ -5390,7 +5390,7 @@ function abKaeruSusanoo(u){
       {transform:"scale(.6)",opacity:0},{transform:"scale(1)",opacity:1}
     ],{duration:620,easing:"ease-out"});}catch(e){}
   }
-  abNum(u,"🛡️ 須佐之男 顕現","buff");
+  abNum(u,"🛡️ 絶対防御！須佐之男 顕現","buff");
   abLog(u.name+"「絶対防御！須佐之男」― 巨大な霊体の巨人が味方全員を守る！（巨人HP "+abFmt(giant.maxhp)+"）");
   try{sfx.ult();}catch(e){}
   abUpdateBars();
@@ -5454,7 +5454,7 @@ function abKaeruOnDeath(u){
     if(owner&&owner.kaeruSusanooUnit===u)owner.kaeruSusanooUnit=null;
     if(!u.kaeruVanished){
       u.kaeruVanished=true;
-      abLog("須佐之男は消滅した…");
+      abLog("「絶対防御！須佐之男」は消滅した…");
       if(u.el){
         const el=u.el;
         try{el.animate([{opacity:1},{opacity:0}],{duration:520,easing:"ease-out"});}catch(e){}
@@ -7371,7 +7371,7 @@ initUnit(src);initUnit(dst);
 if(src.side!==dst.side&&!dst.kaeruSusanoo&&!opts.dot&&!opts.kaeruReflect){
 const giant=AB.units.find(u=>u.kaeruSusanoo&&u.alive&&u.side===dst.side);
 if(giant){
-abNum(dst,"🛡️ 須佐之男が受けた","immune");
+abNum(dst,"🛡️ 絶対防御！須佐之男が受けた","immune");
 return abDamage(src,giant,mult,Object.assign({},opts,{noDodge:true}));
 }
 }
