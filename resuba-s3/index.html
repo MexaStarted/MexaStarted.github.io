@@ -1018,7 +1018,9 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
        (HUDは戦闘専用で編成では不可視。DOM走査の常時実行を止める) */
     /* heat-loop-20261214-49: コンボ検知watch(body.innerText=同期レイアウト)と
        戦闘HUD用scanBattleも編成画面表示中はスキップ(どちらも戦闘専用) */
-    if(typeof fn==="function"&&(fn.name==="battleTick"||fn.name==="watch"||fn.name==="scanBattle")){
+    /* heat-loop-20261214-50: ホーム用タイル注入addTiles(1秒間隔で間引き対象外)と
+       ガチャ専用gachaPollも編成画面表示中はスキップ(離脱後の実行で追いつく) */
+    if(typeof fn==="function"&&(fn.name==="battleTick"||fn.name==="watch"||fn.name==="scanBattle"||fn.name==="addTiles"||fn.name==="gachaPoll")){
       var orig=fn;
       args[0]=function(){
         var f=document.getElementById("scr-formation");
@@ -24591,5 +24593,6 @@ body:has(#scr-formation.active),body[data-screen="scr-formation"]{filter:none!im
 <!-- heat-loop-20261214-47: 特殊カード画像/XR枠imgにdecoding=async(デコードをメインスレッド外へ) -->
 <!-- heat-loop-20261214-48: 編成画面表示中は戦闘HUD用battleTickをスキップ(DOM走査の常時実行停止) -->
 <!-- heat-loop-20261214-49: 編成表示中は戦闘専用watch/scanBattleもスキップ(innerText同期レイアウト停止) -->
+<!-- heat-loop-20261214-50: 編成表示中はaddTiles/gachaPollもスキップ(毎秒のホームDOM走査停止) -->
 </body>
 </html>
