@@ -24509,5 +24509,13 @@ body:has(#fd-modal.on) #sg-formation-body .awkaeru-lr{box-shadow:inset 0 0 8px r
 #scr-formation .sg-bottomnav{box-shadow:0 -6px 12px rgba(0,0,0,.45)}
 #scr-formation .sg-bottomnav button.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(91,61,240,.45)}
 </style>
+
+<!-- heat-loop-20261214-42: 編成中は選択枠だけグロー脈動/虹枠回転/雷明滅、他は静止グロー -->
+<style id="heat-loop42-style">
+#sg-formation-body .fa-slot.rar-LR:not(.sel){animation:sgPop .45s ease both!important;box-shadow:0 0 16px rgba(255,32,32,.8),0 0 32px rgba(160,0,0,.5),inset 0 0 24px rgba(255,32,32,.32)!important}
+#sg-formation-body .fa-slot.rar-UR:not(.sel){animation:sgPop .45s ease both!important;box-shadow:0 0 16px rgba(255,215,0,.65),0 0 28px rgba(120,90,255,.4),inset 0 0 18px rgba(255,215,0,.18)!important}
+#sg-formation-body .fa-slot.rar-UR:not(.sel)::after{animation:none!important}
+#sg-formation-body .fa-slot.rar-LR:not(.sel)::after{animation:none!important;opacity:.8;filter:none!important}
+</style>
 </body>
 </html>
