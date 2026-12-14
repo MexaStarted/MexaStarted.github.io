@@ -19920,7 +19920,7 @@ function decorate(el,emberCount){
  el.classList.add("neko-lr");
  if(nekoIO)nekoIO.observe(el);
  el.insertAdjacentHTML("afterbegin",
-   '<img class="neko-art" src="'+NEKO_CARD_ART+'" alt="">'
+   '<img class="neko-art" decoding="async" src="'+NEKO_CARD_ART+'" alt="">'
   +'<span class="neko-holo"></span>'+embers(emberCount)
   +'<span class="neko-sweep"><i></i></span>'+BOLT
   +'<span class="neko-band"></span><span class="neko-innerline"></span>');
@@ -20005,7 +20005,7 @@ function decorate(el,c,emberCount){
  el.classList.add("neko-lr");el.classList.add("lr9");
  if(lrIO)lrIO.observe(el);
  el.insertAdjacentHTML("afterbegin",
-   '<img class="lr9-art" src="'+c.art+'" alt="">'
+   '<img class="lr9-art" decoding="async" loading="lazy" src="'+c.art+'" alt="">'
   +'<span class="neko-holo"></span>'+embers(emberCount)
   +'<span class="neko-sweep"><i></i></span>'+BOLT
   +'<span class="neko-band"></span><span class="neko-innerline"></span>');
@@ -20201,7 +20201,7 @@ function embers(n){var s='<span class="tier-embers" aria-hidden="true">';for(var
 function decorate(el,c,mini){
  if(!el||el.classList.contains("tier-card")||el.classList.contains("neko-lr"))return;
  el.classList.add("tier-card");el.classList.add("tier-"+c.tier);
- el.insertAdjacentHTML("afterbegin",'<img class="tier-art" src="'+c.art+'" alt="">'+embers(EMB[c.tier][mini?1:0])+'<span class="tier-band"></span><span class="tier-frame"></span>');
+ el.insertAdjacentHTML("afterbegin",'<img class="tier-art" decoding="async" loading="lazy" src="'+c.art+'" alt="">'+embers(EMB[c.tier][mini?1:0])+'<span class="tier-band"></span><span class="tier-frame"></span>');
  if(io)io.observe(el);
 }
 function codex(){CHARS.forEach(function(c){var el=document.querySelector('.cdx-card[data-id="'+c.id+'"]');if(el)decorate(el,c,false);});}
@@ -22242,6 +22242,13 @@ body:has(#fd-modal.on) #scr-formation *,body:has(#fd-modal.on) #scr-formation *:
 #sg-formation-body .fa-mini:nth-child(3n+2) .neko-embers i,#sg-formation-body .fa-mini:nth-child(3n+2) .tier-embers i{animation-delay:-2.6s}
 #sg-formation-body .fa-mini:nth-child(3n+1) .neko-bolt polyline{animation-delay:-.9s}
 #sg-formation-body .fa-mini:nth-child(3n+2) .neko-bolt polyline{animation-delay:-1.8s}
+</style>
+
+
+<!-- heat-loop-20261214-10: 一覧雷SVG明滅を主雷のみに+カード画像asyncデコード -->
+<style id="heat-loop10-style">
+#sg-formation-body .fa-mini .neko-bolt .b-thin{animation:none!important;opacity:.7}
+#sg-formation-body .fa-mini .neko-bolt .b-fork{animation:none!important;opacity:.8}
 </style>
 
 </body>
