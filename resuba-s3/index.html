@@ -21570,7 +21570,7 @@ function decorate(el,emberCount){
  el.classList.add("neko-lr");el.classList.add("god-lr");
  if(godIO)godIO.observe(el);
  el.insertAdjacentHTML("afterbegin",
-   '<img class="neko-art god-art" src="'+CARD_ART+'" alt="">'
+   '<img class="neko-art god-art" decoding="async" src="'+CARD_ART+'" alt="">'
   +'<span class="neko-holo"></span>'+embers(emberCount)
   +'<span class="neko-sweep"><i></i></span>'+BOLT
   +'<span class="neko-band"></span><span class="neko-innerline"></span>');
@@ -23124,9 +23124,16 @@ window.__gachaMovie={play:play,pick:pick,pools:POOLS,enabled:enabled};
    clearTimeout(timer);
    timer=setTimeout(function(){body.classList.remove("heat-scrolling");},180);
  },{capture:true,passive:true});
- function tuneImgs(){
+ function tuneImgs(){ /* heat-loop-20261214-40: 編成中5枚high/一覧low+lazy */
    body.querySelectorAll("img:not([data-heat])").forEach(function(img){
      img.dataset.heat="1";img.decoding="async";
+     try{
+       if(img.closest(".fa-slot")){img.fetchPriority="high";}
+       else if(img.closest(".fa-mini")){
+         img.fetchPriority="low";
+         if(!img.complete)img.loading="lazy";
+       }
+     }catch(e){}
    });
  }
  tuneImgs();
@@ -23552,7 +23559,7 @@ function decorate(el,emberCount){
  el.classList.add("neko-lr");el.classList.add("uchi-lr");
  if(uchiIO)uchiIO.observe(el);
  el.insertAdjacentHTML("afterbegin",
-   '<img class="neko-art uchi-art" src="'+CARD_ART+'" alt="">'
+   '<img class="neko-art uchi-art" decoding="async" src="'+CARD_ART+'" alt="">'
   +'<span class="neko-holo"></span>'+embers(emberCount)
   +'<span class="neko-sweep"><i></i></span>'+BOLT
   +'<span class="neko-band"></span><span class="neko-innerline"></span>');
@@ -23845,7 +23852,7 @@ function decorate(el,emberCount){
  el.classList.add("neko-lr");el.classList.add("kaeru-lr");
  if(kaeruIO)kaeruIO.observe(el);
  el.insertAdjacentHTML("afterbegin",
-   '<img class="neko-art kaeru-art" src="'+CARD_ART+'" alt="">'
+   '<img class="neko-art kaeru-art" decoding="async" src="'+CARD_ART+'" alt="">'
   +'<span class="neko-holo"></span>'+embers(emberCount)
   +'<span class="neko-sweep"><i></i></span>'+BOLT
   +'<span class="neko-band"></span><span class="neko-innerline"></span>');
@@ -24106,7 +24113,7 @@ function decorate(el,emberCount){
  el.classList.add("neko-lr");el.classList.add("ss3-lr");
  if(ss3IO)ss3IO.observe(el);
  el.insertAdjacentHTML("afterbegin",
-   '<img class="neko-art ss3-art" src="'+CARD_ART+'" alt="">'
+   '<img class="neko-art ss3-art" decoding="async" src="'+CARD_ART+'" alt="">'
   +'<img class="xr-ai-frame" src="img/xr-frame-ai.txt" alt="">'
   +'<span class="xr-cosmos"></span><span class="xr-stars"></span>'
   +'<span class="neko-holo"></span>'+embers(emberCount)
@@ -24399,7 +24406,7 @@ function decorate(el,emberCount){
  el.classList.add("neko-lr");el.classList.add("awkaeru-lr");
  if(awIO)awIO.observe(el);
  el.insertAdjacentHTML("afterbegin",
-   '<img class="neko-art awkaeru-art" src="'+CARD_ART+'" alt="">'
+   '<img class="neko-art awkaeru-art" decoding="async" src="'+CARD_ART+'" alt="">'
   +'<img class="xr-ai-frame" src="img/xr-frame-ai.txt" alt="">'
   +'<span class="neko-holo"></span>'+embers(emberCount)
   +'<span class="neko-sweep"><i></i></span>'+BOLT
