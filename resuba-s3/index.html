@@ -7367,6 +7367,14 @@ abDamage=function(src,dst,mult,opts){
 opts=opts||{};
 if(!src||!dst||!dst.alive)return 0;
 initUnit(src);initUnit(dst);
+/* kaeru-passive-fix-20261214: かえるちゃん本人への攻撃は写輪眼で見切るのが先。
+   避けられなかった分だけ須佐之男が受ける（須佐之男展開後もパッシブが発動して見える） */
+const kaeruDst=dst.sgProfile&&dst.sgProfile.passive&&dst.sgProfile.passive.type==="kaeruBlood"
+&&src.side!==dst.side&&!dst.kaeruSusanoo&&!opts.dot;
+if(kaeruDst){
+if((dst.kaeruUltDodgeUntil||0)>(AB.elapsed||0)){abNum(dst,"👁️ 全回避！","dodge");return 0;}
+if(Math.random()<.99){abNum(dst,"👁️ 回避！（写輪眼）","dodge");return 0;}
+}
 /* kaeruchan-implement-20261214: 絶対防御！須佐之男（味方への敵攻撃を巨人が受ける） */
 if(src.side!==dst.side&&!dst.kaeruSusanoo&&!opts.dot&&!opts.kaeruReflect){
 const giant=AB.units.find(u=>u.kaeruSusanoo&&u.alive&&u.side===dst.side);
@@ -7381,13 +7389,7 @@ if(fxOf(dst,"invuln").length&&!opts.dot){abNum(dst,"👑 無敵","immune");retur
 if(fxOf(src,"status").some(f=>f.status==="blind")&&!opts.dot&&Math.random()<.32){
 abNum(dst,"🌑 ミス","dodge");return 0;
 }
-/* kaeruchan-implement-20261214: 最強の血統（99%回避・輪廻眼10秒全回避。回避時は反射なし） */
-const kaeruDst=dst.sgProfile&&dst.sgProfile.passive&&dst.sgProfile.passive.type==="kaeruBlood"
-&&src.side!==dst.side&&!dst.kaeruSusanoo&&!opts.dot;
-if(kaeruDst){
-if((dst.kaeruUltDodgeUntil||0)>(AB.elapsed||0)){abNum(dst,"👁️ 全回避","dodge");return 0;}
-if(Math.random()<.99){abNum(dst,"回避（写輪眼）","dodge");return 0;}
-}
+/* kaeru-passive-fix-20261214: 回避判定は須佐之男肩代わりより前で実施済み */
 const wasAlive=dst.alive,beforeHp=dst.hp;
 const save={atk:src.atk,crit:src.crit,def:dst.def,dodge:dst.dodge};
 let m=mult;
@@ -7570,7 +7572,7 @@ return old;
 });
 const spiritSaved=AB.units.map(u=>{const a=u.alive;if(u.frogSpirit)u.alive=false;return a;}); /* frog-possess-20261214 */
 try{_abStep(dt);}finally{
-AB.units.forEach((u,i)=>{u.spd=saved[i].spd;u.alive=spiritSaved[i]&&u.alive!==false?spiritSaved[i]:u.alive;if(u.frogSpirit)u.alive=spiritSaved[i];});
+AB.units.forEach((u,i)=>{if(saved[i])u.spd=saved[i].spd;/* kaeru-passive-fix-20261214: 戦闘中に増えたユニット(須佐之男/分身)は復元対象外。例外でバトルループを止めない */if(spiritSaved[i]!=null)u.alive=spiritSaved[i]&&u.alive!==false?spiritSaved[i]:u.alive;if(u.frogSpirit&&spiritSaved[i]!=null)u.alive=spiritSaved[i];});
 }
 if(AB.running&&!AB.over)tickEffects(dt);
 abUpdateBars();
@@ -23195,6 +23197,7 @@ document.addEventListener("visibilitychange",function(){
 
 
 <!-- kaeruchan-implement-20261214: LR かえるちゃん(ウチチンウォーズより) カード装飾・バトルスプライト・技アニメ -->
+<style>/* kaeru-passive-fix-20261214: 回避表示を読みやすく（transform/opacityのみ・常時アニメなし） */.ab-dmgnum.dodge{font-size:21px;color:#bdf1ff;font-weight:900}</style>
 <style id="kaeruchan-style">
 .neko-lr.kaeru-lr{background:#07130a!important}
 .neko-lr .kaeru-art{object-position:center 36%}
@@ -23370,6 +23373,24 @@ new MutationObserver(function(muts){muts.forEach(function(m){if(m.type==="attrib
 #sg-formation-body.heat-idle .fa-slot .tier-embers,
 #sg-formation-body.heat-idle .fa-slot .neko-sweep,
 #sg-formation-body.heat-idle .fa-slot .neko-holo{visibility:hidden!important}
+</style>
+
+<!-- heat-loop-20261214-28: モーダル表示中/スクロール中は背面・一覧の装飾レイヤーを合成から除外 -->
+<style id="heat-loop28-style">
+body:has(.sg-modal.on) #sg-formation-body .neko-embers,
+body:has(.sg-modal.on) #sg-formation-body .tier-embers,
+body:has(.sg-modal.on) #sg-formation-body .neko-sweep,
+body:has(.sg-modal.on) #sg-formation-body .neko-holo,
+body:has(.sg-modal.on) #sg-formation-body .neko-bolt,
+body:has(#fd-modal.on) #sg-formation-body .neko-embers,
+body:has(#fd-modal.on) #sg-formation-body .tier-embers,
+body:has(#fd-modal.on) #sg-formation-body .neko-sweep,
+body:has(#fd-modal.on) #sg-formation-body .neko-holo,
+body:has(#fd-modal.on) #sg-formation-body .neko-bolt{visibility:hidden!important}
+#sg-formation-body.heat-scrolling .fa-mini.rar::before,
+#sg-formation-body.heat-idle .fa-mini.rar::before,
+#sg-formation-body.heat-scrolling .fa-mini .neko-bolt,
+#sg-formation-body.heat-idle .fa-mini .neko-bolt{visibility:hidden!important}
 </style>
 </body>
 </html>
