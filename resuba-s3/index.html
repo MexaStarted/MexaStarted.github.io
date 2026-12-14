@@ -23957,5 +23957,17 @@ scan();
  },200);
 }catch(e){}})();
 </script>
+
+<!-- heat-loop-20261214-32: スクロール中/アイドル時/低性能/低バッテリー時は編成画面ボタン照りを停止し合成から外す -->
+<style id="heat-loop32-style">
+#sg-formation-body.heat-scrolling .sg-bigbtn::after,
+#sg-formation-body.heat-scrolling .sg-btn.primary::after,
+#sg-formation-body.heat-idle .sg-bigbtn::after,
+#sg-formation-body.heat-idle .sg-btn.primary::after,
+#sg-formation-body.heat-low .sg-bigbtn::after,
+#sg-formation-body.heat-low .sg-btn.primary::after,
+#sg-formation-body.heat-lowbatt .sg-bigbtn::after,
+#sg-formation-body.heat-lowbatt .sg-btn.primary::after{animation-play-state:paused!important;visibility:hidden!important}
+</style>
 </body>
 </html>
