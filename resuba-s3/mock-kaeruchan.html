@@ -15,11 +15,11 @@ body{background:#07070d;color:#fff;font-family:system-ui,-apple-system,"Hiragino
 #ab-field .ab-bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,16,.22) 0%,rgba(4,5,16,.14) 38%,rgba(4,5,16,.48) 78%,rgba(3,4,12,.72) 100%)}
 #ab-field::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-12%;height:52%;z-index:1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 1px,transparent 1px 72px),repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 34px),radial-gradient(ellipse 60% 90% at 50% 20%,rgba(255,255,255,.10),transparent 65%);transform:perspective(420px) rotateX(58deg);transform-origin:bottom;pointer-events:none}
 #ab-field::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 92% 78% at 50% 46%,transparent 52%,rgba(0,0,0,.62) 100%);pointer-events:none;z-index:24}
-#susanoo{position:absolute;left:-30%;bottom:8%;height:94%;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%),linear-gradient(90deg,#000 82%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 78%,transparent 99%),linear-gradient(90deg,#000 82%,transparent 99%);mask-composite:intersect;z-index:5;opacity:0;transition:opacity .5s ease;pointer-events:none;filter:drop-shadow(0 0 26px rgba(170,110,255,.55))}
+#susanoo{transition:opacity .5s ease,transform .38s ease;position:absolute;left:-30%;bottom:8%;height:94%;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%),linear-gradient(90deg,#000 82%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 78%,transparent 99%),linear-gradient(90deg,#000 82%,transparent 99%);mask-composite:intersect;z-index:5;opacity:0;pointer-events:none;filter:drop-shadow(0 0 26px rgba(170,110,255,.55))}
 #susanoo.on{opacity:.68}
 #barrier{position:absolute;left:0;top:4%;width:56%;height:92%;z-index:23;border:3px solid rgba(180,140,255,0);border-radius:46% 54% 52% 48%/58% 58% 42% 42%;opacity:0;pointer-events:none;transition:opacity .15s ease}
 #barrier.flash{opacity:1;border-color:rgba(200,160,255,.95);box-shadow:0 0 44px rgba(170,110,255,.85) inset,0 0 30px rgba(170,110,255,.7)}
-.ab-unit{position:absolute;z-index:10;width:76px;margin-left:-38px;margin-top:-58px;text-align:center;pointer-events:none}
+.ab-unit{position:absolute;z-index:10;transition:transform .38s ease;width:76px;margin-left:-38px;margin-top:-58px;text-align:center;pointer-events:none}
 .ab-unit .ab-shadow{position:absolute;left:50%;bottom:-7px;width:58px;height:15px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.72),transparent 68%)}
 .ab-unit .ab-ring{position:absolute;left:50%;bottom:-9px;width:62px;height:19px;transform:translateX(-50%);border-radius:50%;background:conic-gradient(from 0deg,#ff5470,#ffd94d,#5dca8a,#5d9eff,#c8a0ff,#ff5470);-webkit-mask:radial-gradient(ellipse,transparent 52%,#000 56%,#000 78%,transparent 82%);mask:radial-gradient(ellipse,transparent 52%,#000 56%,#000 78%,transparent 82%);opacity:.95}
 .ab-unit.enemy .ab-ring{filter:hue-rotate(52deg) saturate(1.25)}
@@ -102,7 +102,7 @@ var enemies=[{n:"敵LR",e:"👹"},{n:"敵UR",e:"🦖"},{n:"敵UR",e:"🐉"},{n:"
 var allyX=[30,20,13,10,10],enemyX=[70,80,87,90,90],rows=[50,34,66,24,76];
 var units=document.getElementById("units");
 function unit(u,side,i){
- var d=document.createElement("div");d.className="ab-unit "+side;
+ var d=document.createElement("div");d.className="ab-unit "+side;if(u.img)d.id="unit-kaeru";
  d.style.left=(side==="ally"?allyX[i]:enemyX[i])+"%";d.style.top=rows[i]+"%";
  d.style.zIndex=10+Math.round(rows[i]/10);
  var face=u.img?'<img class="lr-battle" src="'+u.img+'" alt="'+u.n+'">':u.e;
@@ -125,9 +125,19 @@ function playCutin(frames,skill,durs,done){
  var t=0;frames.forEach(function(f,i){timers.push(setTimeout(function(){img.src=f},t));t+=durs[i]});
  timers.push(setTimeout(function(){cut.classList.remove("on");busy=false;setBtns(false);if(done)done()},t));
 }
+function moveKaeru(dx,dy){
+ var k=document.getElementById("unit-kaeru"),g=document.getElementById("susanoo");
+ var tr="translate("+dx+"px,"+dy+"px)";
+ if(k)k.style.transform=tr;
+ if(susOn)g.style.transform=tr;
+}
 document.getElementById("btn-chidori").addEventListener("click",function(){
  playCutin(CH,"全てを貫く一線！千鳥",[650,450,350,850],function(){
-  dmgNum("HPの99%！","crit",70,38);log("千鳥が命中！しかし敵は無傷…（HP∞）");
+  moveKaeru(170,-14);
+  timers.push(setTimeout(function(){
+   dmgNum("HPの99%！","crit",70,38);log("千鳥が命中！しかし敵は無傷…（HP∞）");
+   timers.push(setTimeout(function(){moveKaeru(0,0)},520));
+  },400));
  });
 });
 document.getElementById("btn-susanoo").addEventListener("click",function(){
