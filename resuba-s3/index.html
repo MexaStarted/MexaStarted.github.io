@@ -4753,7 +4753,7 @@ function abFmt(n){
   for(const [v,x] of u){if(n>=v){const y=n/v;return (y>=100?String(Math.round(y)):y.toFixed(1).replace(/\.0$/,""))+x;}}
   return String(Math.round(n));
 }
-function abPower(u){return Math.round((u.maxhp/10)*8200+(u.atk/10)*46000+u.def*90000+u.crit*60000);} /* numeric-scale-5t */
+function abPower(u){return Math.round((u.maxhp/.5)*8200+(u.atk/.5)*46000+u.def*90000+u.crit*60000);} /* numeric-scale-5t */
 function abLog(t){const el=document.getElementById("ab-log");if(el)el.textContent=t;}
 function abMakeUnit(id,side,idx,cfg){
   const base=AB_CHARS[id]||AB_CHARS.dev;
@@ -4763,7 +4763,7 @@ function abMakeUnit(id,side,idx,cfg){
   const atkMul=side==="enemy"?(isBoss?.84:.56)*(cfg.mode==="lose"?3.6:(cfg.mode==="eden"?.55:1)):1.25;
   const u={id,side,idx,name:(side==="enemy"&&cfg.enemyNames&&cfg.enemyNames[idx])||base.name,
     emoji:base.emoji,color:base.color,role:base.role,kind:base.kind,boss:isBoss,
-    maxhp:base.hp*10*scale*hpMul,atk:base.atk*10*scale*atkMul, /* numeric-scale-5t */def:base.def,spd:base.spd,
+    maxhp:base.hp*.1*scale*hpMul,atk:base.atk*.1*scale*atkMul, /* numeric-scale-5t */def:base.def,spd:base.spd,
     range:base.range,crit:base.crit,dodge:base.dodge,skill:base.skill,ult:base.ult,
     x:0,y:0,homeX:0,homeY:0,cd:rnd(.25,1.05),skillCd:rnd(3.2,6.5),ultGauge:rnd(0,18),
     shield:0,alive:true,dealt:0,el:null,faceEl:null,hpEl:null,shieldEl:null,ultEl:null,cardEl:null,cardHp:null,cardUlt:null};
@@ -6980,7 +6980,7 @@ function applyPartyToBattle(isQuest){
     Object.values(eq).forEach(eid=>{
       const e=EQUIP[eid];if(!e)return;
       const st=equipStats(e,equipLv(eid));
-      u.atk+=st.atk*.01;u.maxhp+=st.hp*.01; /* numeric-scale-5t */u.def=Math.min(.72,u.def+st.def);
+      u.atk+=st.atk*.001;u.maxhp+=st.hp*.001; /* numeric-scale-5t */u.def=Math.min(.72,u.def+st.def);
       if(e.ability)u.sgAbilities.push(e.ability);
     });
     u.hp=u.maxhp;
@@ -9346,19 +9346,19 @@ function tabCodex(body){const total=(SG.CODEX||[]).length,owned=SG.ownedChars().
   $("#upg-cdx-list").innerHTML='<div class="upg-list">'+list.slice(0,30).map(c=>{
    const own=!!S.chars[c.id];
    if(c.id==="uchichin-ss3"&&window.__UCHICHIN_SS3){ /* uchichin-ss3-implement-20261214 */
-    return '<button class="upg-item uchi-upg-row" data-cdx="'+c.id+'"><span class="uchi-upg-thumb xr-thumb"><img src="'+window.__UCHICHIN_SS3.cardArt+'" alt="覚醒した才能！ウチチン"><i>XR</i></span>'
+    return '<button class="upg-item uchi-upg-row" data-cdx="'+c.id+'"><span class="uchi-upg-thumb xr-thumb"><img decoding="async" src="'+window.__UCHICHIN_SS3.cardArt+'" alt="覚醒した才能！ウチチン"><i>XR</i></span>'
     +'<span style="flex:1"><b>'+esc(c.name)+'</b><small>'+c.rarity+'／'+esc(c.form)+'／'+esc(c.affil)
     +'／BP '+Number(c.bp||0).toLocaleString("ja-JP")+(own?"／所持 Lv"+((S.chars[c.id]||{}).lv||1):"")+'</small></span></button>';}
    if(c.id==="kaeruchan-awakened"&&window.__KAERU_AW){ /* kaeruchan-awakened-implement-20261214 */
-    return '<button class="upg-item uchi-upg-row" data-cdx="'+c.id+'"><span class="uchi-upg-thumb xr-thumb"><img src="'+window.__KAERU_AW.cardArt+'" alt="覚醒かえるちゃん"><i>XR</i></span>'
+    return '<button class="upg-item uchi-upg-row" data-cdx="'+c.id+'"><span class="uchi-upg-thumb xr-thumb"><img decoding="async" src="'+window.__KAERU_AW.cardArt+'" alt="覚醒かえるちゃん"><i>XR</i></span>'
     +'<span style="flex:1"><b>'+esc(c.name)+'</b><small>'+c.rarity+'／'+esc(c.form)+'／'+esc(c.affil)
     +'／BP '+Number(c.bp||0).toLocaleString("ja-JP")+(own?"／所持 Lv"+((S.chars[c.id]||{}).lv||1):"")+'</small></span></button>';}
    if(c.id==="kaeruchan"&&window.__KAERUCHAN){ /* kaeruchan-implement-20261214 */
-    return '<button class="upg-item uchi-upg-row" data-cdx="'+c.id+'"><span class="uchi-upg-thumb"><img src="'+window.__KAERUCHAN.cardArt+'" alt="かえるちゃん"><i>LR</i></span>'
+    return '<button class="upg-item uchi-upg-row" data-cdx="'+c.id+'"><span class="uchi-upg-thumb"><img decoding="async" src="'+window.__KAERUCHAN.cardArt+'" alt="かえるちゃん"><i>LR</i></span>'
     +'<span style="flex:1"><b>'+esc(c.name)+'</b><small>'+c.rarity+'／'+esc(c.form)+'／'+esc(c.affil)
     +'／BP '+Number(c.bp||0).toLocaleString("ja-JP")+(own?"／所持 Lv"+((S.chars[c.id]||{}).lv||1):"")+'</small></span></button>';}
    if(c.id==="uchichin"&&window.__UCHICHIN){ /* uchichin-fix-ult-20261214 */
-    return '<button class="upg-item uchi-upg-row" data-cdx="'+c.id+'"><span class="uchi-upg-thumb"><img src="'+window.__UCHICHIN.cardArt+'" alt="ウチチン"><i>LR</i></span>'
+    return '<button class="upg-item uchi-upg-row" data-cdx="'+c.id+'"><span class="uchi-upg-thumb"><img decoding="async" src="'+window.__UCHICHIN.cardArt+'" alt="ウチチン"><i>LR</i></span>'
     +'<span style="flex:1"><b>'+esc(c.name)+'</b><small>'+c.rarity+'／'+esc(c.form)+'／'+esc(c.affil)
     +'／BP '+Number(c.bp||0).toLocaleString("ja-JP")+(own?"／所持 Lv"+((S.chars[c.id]||{}).lv||1):"")+'</small></span></button>';}
    return '<button class="upg-item'+(own?"":" silhouette")+'" data-cdx="'+c.id+'"><span class="fc">'+c.emoji+'</span>'
@@ -9367,13 +9367,13 @@ function tabCodex(body){const total=(SG.CODEX||[]).length,owned=SG.ownedChars().
   $$("#upg-cdx-list [data-cdx]").forEach(b=>b.onclick=()=>{const c=charOf(b.dataset.cdx);if(!c)return;
    if(!U.codexSeen.includes(c.id)){U.codexSeen.push(c.id);persist();}
    modal((c.id==="uchichin-ss3"&&window.__UCHICHIN_SS3 /* uchichin-ss3-implement-20261214 */
-    ?'<div style="text-align:center"><div class="uchi-upg-card"><img src="'+window.__UCHICHIN_SS3.cardArt+'" onload="window.__UCHICHIN_SS3&&(window.__UCHICHIN_SS3.loadGif(this),window.__UCHICHIN_SS3.loadFrame())" alt="覚醒した才能！ウチチン（雷の波動）"><video class="xr-frame-video" muted loop playsinline preload="none" oncanplay="this.play&&this.play().catch(function(){})" data-xr-video="1"></video><span class="uchi-upg-bar xr-bar">🐄 覚醒ウチチン　9,999,999　XR</span></div>'
+    ?'<div style="text-align:center"><div class="uchi-upg-card"><img decoding="async" src="'+window.__UCHICHIN_SS3.cardArt+'" onload="window.__UCHICHIN_SS3&&(window.__UCHICHIN_SS3.loadGif(this),window.__UCHICHIN_SS3.loadFrame())" alt="覚醒した才能！ウチチン（雷の波動）"><video class="xr-frame-video" muted loop playsinline preload="none" oncanplay="this.play&&this.play().catch(function(){})" data-xr-video="1"></video><span class="uchi-upg-bar xr-bar">🐄 覚醒ウチチン　9,999,999　XR</span></div>'
     :(c.id==="kaeruchan-awakened"&&window.__KAERU_AW /* kaeruchan-awakened-implement-20261214 */
-    ?'<div style="text-align:center"><div class="uchi-upg-card"><img src="'+window.__KAERU_AW.cardArt+'" onload="window.__UCHICHIN_SS3&&window.__UCHICHIN_SS3.loadFrame()" alt="覚醒かえるちゃん"><video class="xr-frame-video" muted loop playsinline preload="none" oncanplay="this.play&&this.play().catch(function(){})" data-xr-video="1"></video><span class="uchi-upg-bar xr-bar">🐸 覚醒かえるちゃん　9,999,999　XR</span></div>'
+    ?'<div style="text-align:center"><div class="uchi-upg-card"><img decoding="async" src="'+window.__KAERU_AW.cardArt+'" onload="window.__UCHICHIN_SS3&&window.__UCHICHIN_SS3.loadFrame()" alt="覚醒かえるちゃん"><video class="xr-frame-video" muted loop playsinline preload="none" oncanplay="this.play&&this.play().catch(function(){})" data-xr-video="1"></video><span class="uchi-upg-bar xr-bar">🐸 覚醒かえるちゃん　9,999,999　XR</span></div>'
     :(c.id==="kaeruchan"&&window.__KAERUCHAN /* kaeruchan-implement-20261214 */
-    ?'<div style="text-align:center"><div class="uchi-upg-card"><img src="'+window.__KAERUCHAN.cardArt+'" alt="かえるちゃん"><span class="uchi-upg-bar">🐸 かえるちゃん　9,800,000　LR</span></div>'
+    ?'<div style="text-align:center"><div class="uchi-upg-card"><img decoding="async" src="'+window.__KAERUCHAN.cardArt+'" alt="かえるちゃん"><span class="uchi-upg-bar">🐸 かえるちゃん　9,800,000　LR</span></div>'
     :(c.id==="uchichin"&&window.__UCHICHIN /* uchichin-fix-ult-20261214 */
-    ?'<div style="text-align:center"><div class="uchi-upg-card"><img src="'+window.__UCHICHIN.cardArt+'" alt="ウチチン"><span class="uchi-upg-bar">🐄 ウチチン　9,800,000　LR</span></div>'
+    ?'<div style="text-align:center"><div class="uchi-upg-card"><img decoding="async" src="'+window.__UCHICHIN.cardArt+'" alt="ウチチン"><span class="uchi-upg-bar">🐄 ウチチン　9,800,000　LR</span></div>'
     :'<div style="text-align:center"><div style="font-size:84px">'+c.emoji+'</div>'))))
     +'<h3>'+esc(c.name)+'</h3><p class="sg-note">'+c.rarity+'／'+esc(c.form)+'／'+esc(c.affil)+'</p></div>'
     +'<p class="sg-note"><b>生い立ち読み物</b></p>'+(c.bio||[]).map(p=>'<p class="sg-note">'+esc(p)+'</p>').join("")
@@ -21912,7 +21912,7 @@ run();
   });
 }catch(e){}})();
 </script>
-<!-- mugen-castle-20261214 + mugen-hell-20261214 + mugen-10000-20261214 + mugen-hell60000-20261214: 無限城（1〜5000階＋難易度Hell1〜60000階＝通算65000階・敵全員LR・Hellは+10%/階・圧勝スキップ最大2000階） -->
+<!-- mugen-castle-20261214 + mugen-hell-20261214 + mugen-10000-20261214 + mugen-hell60000-20261214: 無限城（1〜5000階＋難易度Hell1〜13000階＝通算18000階・敵全員LR・Hellは+10%/階・圧勝スキップ最大2000階） -->
 <style>
 #scr-mugen .mg-floor{font-size:64px;font-weight:900;line-height:1.05;text-align:center;letter-spacing:.02em}
 #scr-mugen .mg-sub{text-align:center;opacity:.85;margin:4px 0 14px}
@@ -21942,18 +21942,18 @@ run();
    1階から5000階。全オート放置。敵戦力は1000階まで1階ごとに+5%、1000階以降は+0.5%（複利、5000階まで同率）。
    800階からLR出現、1000階からLR2体、2000階からLR3体、3000階からLR4体、4000階からLR5体。圧勝時は最大2000階スキップ。負けたらその階で停止。
    5000階を突破したら難易度Hellに突入しHell1階からスタート（通算5001階相当の敵ステータスから、
-   Hell内は1階ごとに+10%複利、敵パーティーは全員LR、Hellは60000階まで＝通算65000階が最終階）。
-   内部階数は通算1〜65000で保持し、表示だけ「Hell ○階」に変換する（既存セーブ互換）。
+   Hell内は1階ごとに+10%複利、敵パーティーは全員LR、Hellは13000階まで＝通算18000階が最終階）。
+   内部階数は通算1〜18000で保持し、表示だけ「Hell ○階」に変換する（既存セーブ互換）。
    ウチチン・かえるちゃん・覚醒ウチチン・覚醒かえるちゃんは敵プールから除外。
    ============================================================ */
 (function(){
 try{
-var MAXF=65000; /* 通算最終階（Hell60000階） */
+var MAXF=18000; /* 通算最終階（Hell13000階） mugen-hell13000-20261214 */
 var NORMAL_MAX=5000; /* 通常区間の最終階。超えたらHell */
 function isHell(f){return f>NORMAL_MAX;}
 function hellFloor(f){return f-NORMAL_MAX;}
 function floorLabel(f){f=Math.max(1,Math.floor(Number(f)||1));return isHell(f)?"Hell "+fmt(hellFloor(f))+"階":fmt(f)+"階";}
-function floorCapLabel(f){return isHell(f)?"Hell "+fmt(hellFloor(f))+"階 / Hell 60,000":fmt(f)+"階 / 5,000";}
+function floorCapLabel(f){return isHell(f)?"Hell "+fmt(hellFloor(f))+"階 / Hell 13,000":fmt(f)+"階 / 5,000";}
 var state={active:false,floor:1,enemyTotalHp:0,lastSkip:0,pendingNext:0,sessionReward:{mats:0,coins:0,gems:0,exp:0},timer:0,preview:{floor:0,ids:[]}};
 function save(){return (window.SG&&SG.save)||null;}
 function mg(){
@@ -21965,7 +21965,7 @@ function mg(){
   if((s.mugen.best||0)>=MAXF){s.mugen.cleared=true;s.mugen.cleared5000=true;s.mugen.floor=MAXF;}
   else if(s.mugen.cleared&&(s.mugen.best||0)>=NORMAL_MAX){
     /* mugen-hell/10000/hell60000: 旧「5000階制覇」「Hell1000階制覇」「Hell5000階制覇」セーブは続きへ移行。
-       clearedはHell60000階（通算65000階）制覇の意味になる */
+       clearedはHell13000階（通算18000階）制覇の意味になる */
     s.mugen.cleared5000=true;
     s.mugen.cleared=false;
     if((s.mugen.floor||1)<=(s.mugen.best||0))s.mugen.floor=Math.min(MAXF,(s.mugen.best||0)+1);
@@ -21994,16 +21994,17 @@ function fmt(n){n=Math.abs(Number(n)||0);
   return Math.floor(n).toLocaleString("ja-JP");}
 function codex(){return (window.SG&&SG.CODEX)||[];}
 function rarityOf(c){return (window.SG&&SG.GACHA_RARITY&&SG.GACHA_RARITY[c.id])||c.rarity||"R";}
-/* 敵戦力倍率（numeric-scale-5t-20261214）：成長指数を0.03倍に圧縮。
-   実効レートは1000階まで約+0.146%/階、1000〜5000階約+0.015%/階、Hell約+0.286%/階。
-   Hell6000階の敵合計HPは約4.9T（与ダメージ5T級）、Hell60000階でも約1e80で有限。
-   旧レート（+5%/+0.5%/Hell+10%）のままではHell6631階で数値上限を超えていた。 */
+/* 敵戦力倍率（numeric-scale-5t + mugen-hell13000-20261214）：
+   通常区間は成長指数を0.03倍に圧縮（約+0.146%/+0.015% per階）。
+   Hellは+10%複利をそのまま維持し、基礎倍率だけを圧縮して
+   Hell6000階（通算11000）の敵合計HPが約2.2T（オーバーキル込み与ダメージ約5T）になる基準点に置く。
+   Hell13000階（通算18000）の敵合計HPは約1.2e302で有限（数値上限1.8e308未満）。 */
 function growthMul(f){
   var E=.03;
   if(f<=1000)return Math.pow(1.05,(f-1)*E);
   if(f<=NORMAL_MAX)return Math.pow(1.05,999*E)*Math.pow(1.005,(f-1000)*E);
-  /* Hell1階＝通算5001階相当から、Hell内は圧縮後レートで複利 */
-  return Math.pow(1.05,999*E)*Math.pow(1.005,4001*E)*Math.pow(1.10,(f-(NORMAL_MAX+1))*E);
+  /* Hell: 1階ごとに正確に1.10倍。Hell6000階で倍率1.0e8 */
+  return 1.0e8*Math.pow(1.10,f-11000);
 }
 /* 階ごとの敵レアリティ帯：1階はN〜R級の弱い雑魚→SR→SSR→UR→800〜LR→1000〜LR2体→2000〜LR3体→3000〜LR4体→4000〜LR5体（5000階MAX） */
 function band(f){
@@ -22098,7 +22099,7 @@ function openEnemyDetail(c,f,i){
     +'防御（ダメージ軽減） '+pct(st.def)+' ／ 速度 '+st.spd+'<br>'
     +'会心 '+pct(st.crit)+' ／ 回避 '+pct(st.dodge)
     +(st.role?'<br>役割：'+esc(st.role):"")+'</p>'
-    +'<p class="sg-note">'+(isHell(f)?"難易度Hell：敵は全員LR、戦力は1階ごとに約+0.286%（Hell1階＝通算5001階相当）。":"敵戦力は1000階まで1階ごとに約+0.146%、1000階以降は約+0.015%。")+'上記はパッシブ・バフを除く基礎値です。</p></div>'
+    +'<p class="sg-note">'+(isHell(f)?"難易度Hell：敵は全員LR、戦力は1階ごとに+10%。":"敵戦力は1000階まで1階ごとに約+0.146%、1000階以降は約+0.015%。")+'上記はパッシブ・バフを除く基礎値です。</p></div>'
     +(pr&&pr.passive?'<div class="sg-card" style="margin:10px 0"><b>🌟 固有パッシブ「'
       +esc(pr.passive.name)+'」</b><p class="sg-note">'+esc(pr.passive.desc)+'</p></div>':"")
     +'<div class="sg-card" style="margin:10px 0">'+skills+'</div>'
@@ -22175,7 +22176,7 @@ function ensureScreen(){
   var sec=document.createElement("section");
   sec.id="scr-mugen";sec.className="screen sg-screen";
   sec.innerHTML='<div class="sg-head"><button class="sg-back" id="mg-back" aria-label="メインへ戻る">←</button>'
-    +'<div><div class="sg-title">🏯 無限城</div><div class="sg-sub">全オート放置で5000階→難易度Hell60000階（通算65000階）を目指す</div></div>'
+    +'<div><div class="sg-title">🏯 無限城</div><div class="sg-sub">全オート放置で5000階→難易度Hell13000階（通算18000階）を目指す</div></div>'
     +'<div class="sg-wallet" data-wallet></div></div>'
     +'<div class="sg-scroll" id="sg-mugen-body"></div>';
   var free=document.getElementById("scr-free");
@@ -22211,19 +22212,19 @@ function renderMugen(){
     +'。表示の敵がそのまま出現します。</p></details>';
   var bestF=m.best||0;
   var bestHtml=isHell(bestF)?'Hell '+fmt(hellFloor(bestF))+'<small style="font-size:24px"> 階</small>':fmt(bestF)+'<small style="font-size:24px"> 階</small>';
-  var statusText=m.cleared?"🏆 Hell60000階制覇済み ― 無限城完全制覇（通算65000階）！"
-    :(isHell(bestF)?"🔥 難易度Hell挑戦中 ／ Hell全60000階・敵は全員LR・1階ごとに約+0.286%"
-    :(m.cleared5000?"🏆 5000階制覇済み ／ 次は難易度Hell1階から（敵全員LR・約+0.286%/階）"
-    :(m.cleared3000?"🏆 3000階制覇済み ／ 全5000階＋Hell60000階・3000階からLR4体・4000階からLR5体"
-    :(m.cleared2000?"🏆 2000階制覇済み ／ 全5000階＋Hell60000階・2000階からLR3体・3000階からLR4体・4000階からLR5体"
-    :(m.cleared1000?"🏆 1000階制覇済み ／ 全5000階＋Hell60000階・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体"
-    :"全5000階＋難易度Hell60000階（通算65000階） ／ 800階からLR・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体")))));
+  var statusText=m.cleared?"🏆 Hell13000階制覇済み ― 無限城完全制覇（通算18000階）！"
+    :(isHell(bestF)?"🔥 難易度Hell挑戦中 ／ Hell全13000階・敵は全員LR・1階ごとに+10%"
+    :(m.cleared5000?"🏆 5000階制覇済み ／ 次は難易度Hell1階から（敵全員LR・+10%/階）"
+    :(m.cleared3000?"🏆 3000階制覇済み ／ 全5000階＋Hell13000階・3000階からLR4体・4000階からLR5体"
+    :(m.cleared2000?"🏆 2000階制覇済み ／ 全5000階＋Hell13000階・2000階からLR3体・3000階からLR4体・4000階からLR5体"
+    :(m.cleared1000?"🏆 1000階制覇済み ／ 全5000階＋Hell13000階・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体"
+    :"全5000階＋難易度Hell13000階（通算18000階） ／ 800階からLR・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体")))));
   body.innerHTML=
     '<div class="sg-card"><div class="mg-sub">最高到達</div>'
     +'<div class="mg-floor">'+bestHtml+'</div>'
     +'<div class="mg-sub">'+statusText+'</div>'
     +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+floorLabel(nextF)+'</b>（'+b.label+'）<br>'
-    +(isHell(nextF)?'難易度Hell：敵は全員LR、戦力は1階ごとに約+0.286%。圧勝すると最大2000階スキップします。<br>'
+    +(isHell(nextF)?'難易度Hell：敵は全員LR、戦力は1階ごとに+10%。圧勝すると最大2000階スキップします。<br>'
       :'敵戦力は1000階まで1階ごとに約+0.146%、1000階以降は約+0.015%。圧勝すると最大2000階スキップします。5000階突破で難易度Hell突入。<br>')
     +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
     +'<p class="sg-note" style="text-align:center">編成戦力 '+fmt(power)+' ／ '
@@ -22279,7 +22280,7 @@ function startFloor(f){
     allies:party.map(function(id){var c=codex().find(function(x){return x.id===id;});return c?abIdFor(c):"dev";}),
     enemies:enemies.map(abIdFor),
     enemyNames:enemies.map(function(c){return c.name;}),
-    note:"無限城"+floorLabel(f)+"（"+b.label+"）。敵戦力は"+(isHell(f)?"1階ごとに約+0.286%":(f>1000?"1階ごとに約+0.015%":"1階ごとに約+0.146%"))+"。",
+    note:"無限城"+floorLabel(f)+"（"+b.label+"）。敵戦力は"+(isHell(f)?"1階ごとに+10%":(f>1000?"1階ごとに約+0.015%":"1階ごとに約+0.146%"))+"。",
     winSub:floorLabel(f)+"を突破した！",loseSub:floorLabel(f)+"で力尽きた……。"};
   try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
   initAutoBattle({id:"MUGEN",title:"無限城 "+floorLabel(f),pre:[],post:[],ending:null},false);
@@ -22363,7 +22364,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
       clearPreview(f);
       var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
       /* スキップ上限は通常/Hellとも2000階。ただし5000階で一度止めてHell1階から必ず突入し、
-         Hell60000階（通算65000）を超えてスキップしない */
+         Hell13000階（通算18000）を超えてスキップしない */
       var cap=isHell(f)?MAXF:NORMAL_MAX;
       var clearedTo=Math.min(cap,f+skip-1);
       var tot=grant(f,clearedTo);
@@ -22376,7 +22377,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
       if(sub)sub.innerHTML=floorLabel(f)+"突破！"
         +(clearedTo>f?" 圧勝のため <b>"+floorLabel(clearedTo)+"までスキップ</b>！":"")
         +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
-        +(clearedTo>=MAXF?"<br><b>🏆 Hell60000階制覇！無限城、完全制覇（通算65000階）！</b><br>"+runRewardText()
+        +(clearedTo>=MAXF?"<br><b>🏆 Hell13000階制覇！無限城、完全制覇（通算18000階）！</b><br>"+runRewardText()
           :(clearedTo===NORMAL_MAX?"<br><b>🔥 5000階制覇！難易度Hellに突入する！</b><br>次はHell 1階 ― 敵は全員LR、戦力は1階ごとに+10%。":""));
       if(btn){btn.textContent=clearedTo>=MAXF?"無限城へ戻る":"次の階へ ▶";
         btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
@@ -22413,8 +22414,8 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
 }
 /* ホーム／メインに導線タイルを追加（再描画のたびに補う） */
 function addTiles(){
-  [["sg-home-body","無限城","1〜5000階＋難易度Hell60000階（通算65000階）。全オート放置で登る。"],
-   ["sg-main-body","無限城","全5000階＋Hell60000階。圧勝で最大2000階スキップ、Hellは敵全員LR・約+0.286%/階。"]].forEach(function(cfg){
+  [["sg-home-body","無限城","1〜5000階＋難易度Hell13000階（通算18000階）。全オート放置で登る。"],
+   ["sg-main-body","無限城","全5000階＋Hell13000階。圧勝で最大2000階スキップ、Hellは敵全員LR・+10%/階。"]].forEach(function(cfg){
     var body=document.getElementById(cfg[0]);if(!body)return;
     var grid=body.querySelector(".sg-grid");if(!grid)return;
     if(grid.querySelector("[data-mugen-tile]"))return;
@@ -24126,7 +24127,7 @@ function decorate(el,emberCount){
  if(ss3IO)ss3IO.observe(el);
  el.insertAdjacentHTML("afterbegin",
    '<img class="neko-art ss3-art" decoding="async" src="'+CARD_ART+'" alt="">'
-  +'<img class="xr-ai-frame" src="img/xr-frame-ai.txt" alt="">'
+  +'<img decoding="async" class="xr-ai-frame" src="img/xr-frame-ai.txt" alt="">'
   +'<span class="xr-cosmos"></span><span class="xr-stars"></span>'
   +'<span class="neko-holo"></span>'+embers(emberCount)
   +'<span class="neko-sweep"><i></i></span>'+BOLT
@@ -24419,7 +24420,7 @@ function decorate(el,emberCount){
  if(awIO)awIO.observe(el);
  el.insertAdjacentHTML("afterbegin",
    '<img class="neko-art awkaeru-art" decoding="async" src="'+CARD_ART+'" alt="">'
-  +'<img class="xr-ai-frame" src="img/xr-frame-ai.txt" alt="">'
+  +'<img decoding="async" class="xr-ai-frame" src="img/xr-frame-ai.txt" alt="">'
   +'<span class="neko-holo"></span>'+embers(emberCount)
   +'<span class="neko-sweep"><i></i></span>'+BOLT
   +'<span class="neko-band"></span><span class="neko-innerline"></span>');
@@ -24550,5 +24551,6 @@ body:has(#scr-formation.active),body[data-screen="scr-formation"]{filter:none!im
 #sg-formation-body.heat-low .fa-mini.ss3-lr,#sg-formation-body.heat-low .sg-mini.ss3-lr,#sg-formation-body.heat-lowbatt .fa-mini.ss3-lr,#sg-formation-body.heat-lowbatt .sg-mini.ss3-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}
 @media (prefers-reduced-data: reduce){#sg-formation-body .fa-mini.ss3-lr{box-shadow:inset 0 0 8px rgba(255,77,255,.4)!important}}
 </style>
+<!-- heat-loop-20261214-47: 特殊カード画像/XR枠imgにdecoding=async(デコードをメインスレッド外へ) -->
 </body>
 </html>
