@@ -22736,5 +22736,20 @@ document.addEventListener("visibilitychange",function(){
 #sg-formation-body .fa-slot{min-width:0}
 </style>
 
+
+<!-- heat-loop-20261214-16: 同時アニメーション上限+省データ対応+文字整形軽量化 -->
+<style id="heat-loop16-style">
+#sg-formation-body .fa-mini:nth-child(n+25) .neko-embers,
+#sg-formation-body .fa-mini:nth-child(n+25) .tier-embers,
+#sg-formation-body .fa-mini:nth-child(n+25) .neko-sweep{display:none!important}
+#sg-formation-body .fa-mini .nm,#sg-formation-body .fa-mini .meta{font-kerning:none;text-rendering:optimizeSpeed}
+@media (prefers-reduced-data: reduce){
+#sg-formation-body .fa-mini .neko-embers,
+#sg-formation-body .fa-mini .tier-embers,
+#sg-formation-body .fa-mini .neko-sweep{display:none!important}
+#sg-formation-body .fa-slot .neko-embers i:nth-child(n+9){display:none!important}
+}
+</style>
+
 </body>
 </html>
