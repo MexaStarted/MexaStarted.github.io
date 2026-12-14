@@ -24037,5 +24037,19 @@ body:has(#fd-modal.on) #sg-formation-body .xr-ai-frame{visibility:hidden!importa
 #ab-result [data-upg-result] .sg-note{font-size:15px!important;line-height:1.9!important;overflow-wrap:anywhere}
 .upg-item small{overflow-wrap:anywhere}
 </style>
+
+<!-- heat-loop-20261214-37: 内側金線グローのぼかし縮小と省電力時解除 -->
+<style id="heat-loop37-style">
+#sg-formation-body .fa-mini .neko-innerline{box-shadow:inset 0 0 0 1px rgba(255,77,255,.8),0 0 6px rgba(77,201,255,.8)!important}
+#sg-formation-body.heat-scrolling .neko-innerline,
+#sg-formation-body.heat-idle .neko-innerline,
+body:has(.sg-modal.on) #sg-formation-body .neko-innerline,
+body:has(#fd-modal.on) #sg-formation-body .neko-innerline{box-shadow:inset 0 0 0 1px rgba(255,77,255,.8)!important}
+#sg-formation-body.heat-low .fa-mini .neko-innerline,
+#sg-formation-body.heat-lowbatt .fa-mini .neko-innerline{box-shadow:inset 0 0 0 1px rgba(255,77,255,.8)!important}
+@media (prefers-reduced-data: reduce){
+#sg-formation-body .fa-mini .neko-innerline{box-shadow:inset 0 0 0 1px rgba(255,77,255,.8)!important}
+}
+</style>
 </body>
 </html>
