@@ -7564,7 +7564,7 @@ function partyPower(){
 }
 function charPower(id){
   const base=AB_CHARS[AB_ID[id]]||AB_CHARS.dev, lv=charLv(id), rm=RARITY_MUL[charRarity(id)];
-  let p=(base.hp*8200+base.atk*46000)*rm*Math.min(1e12,Math.pow(1.01,lv-1))*awakeMul(id);
+  let p=(base.hp*8200+base.atk*46000)*rm*Math.min(1e12,Math.pow(1.01,lv-1))*awakeMul(id)*((S.hatake&&S.hatake.aff&&S.hatake.aff[id]>=100)?2:1); /* hatake-20261215: 好感度100で基礎+100% */
   const eq=S.equipped[id]||{};
   Object.values(eq).forEach(eid=>{if(EQUIP[eid]){const st=equipStats(EQUIP[eid],equipLv(eid));p+=st.atk*9+st.hp*1.4+st.def*90000;}});
   return Math.round(p);
@@ -7597,7 +7597,7 @@ function renderMain(){
    ["scr-sgstory","🎬","ストーリー","第1話〜第5話を選んで開始。",""],
    ["scr-enhance","🔨","強化","レベル上げ・覚醒。一括MAX対応。",""],
    ["scr-quest","⛏️","強化素材集め","EASY〜EXTRA HARD。全オート戦闘。",""],
-   ["scr-farm","🌱","畑","未開放・近日公開。","locked"],
+   ["scr-farm","🌱","畑","たまごっち式育成。XR/LRは会話できる。",""] /* hatake-20261215 */,
    ["scr-formation","👥","編成","5体選択＋武器・防具の装備。",""],
    ["scr-gacha","🎰","ガチャ","キャラ・武器・防具。LRは武器とキャラのみ。",""],
    ["scr-free","🥊","フリー対戦","過去作の敵がズラっと。倒せば仲間になる。",""],
@@ -8091,7 +8091,8 @@ function applyPartyToBattle(isQuest){
     if(c){u.name=c.name;u.emoji=c.emoji;}
     const lvMul=Math.min(1e12,Math.pow(1.01,lv-1));
     const rmMul=.85+rm*.35,awMul=awakeMul(cid);
-    u.maxhp*=rmMul*lvMul*awMul;u.atk*=rmMul*lvMul*awMul;
+    const hkMul=(S.hatake&&S.hatake.aff&&S.hatake.aff[cid]>=100)?2:1; /* hatake-20261215: 好感度100で基礎+100% */
+    u.maxhp*=rmMul*lvMul*awMul*hkMul;u.atk*=rmMul*lvMul*awMul*hkMul;
     if(awakeLv(cid)>0){u.def=Math.min(.75,u.def+.02*awakeLv(cid));u.crit=Math.min(.95,u.crit+.015*awakeLv(cid));u.dodge=Math.min(.7,u.dodge+.01*awakeLv(cid));u.spd*=1+.03*awakeLv(cid);}
     const eq=S.equipped[cid]||{};
     u.sgAbilities=[];
@@ -26674,7 +26675,7 @@ var PANELS=[
  {id:"fx",img:"img/panel-fx.txt",name:"✨ 演出ギャラリー",sub:"全1150演出＋強度設定",act:"fx"},
  {id:"badge",img:"img/panel-badge.txt",name:"🏅 クソダサバッチ",sub:"10種から1つ装備・全戦闘で発動",act:"badge",badge:"NEW"},
  {id:"gradeup",img:"img/panel-gradeup.txt",name:"🚀 グレードアップ",sub:"ミッション・プレゼント・天井",act:"gradeup"},
- {id:"farm",img:"img/panel-farm.txt",name:"🌱 畑",sub:"未開放・近日公開",go:"scr-farm",locked:true}
+ {id:"farm",img:"img/panel-farm.txt",name:"🌱 畑",sub:"たまごっち式育成・XR/LR会話",act:"farm",badge:"NEW"} /* hatake-20261215 */
 ];
 function esc(t){return String(t).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function tokiLocked(){return !(window.__TOKI&&__TOKI.unlocked());}
@@ -26694,6 +26695,7 @@ function act(p){
   if(p.act==="mugen"){if(window.__MUGEN)__MUGEN.open();return;}
   if(p.act==="toki"){if(window.__TOKI)__TOKI.open();return;}
   if(p.act==="budokai"){if(window.__BUDOKAI)__BUDOKAI.open();return;} /* budokai-20261215 */
+  if(p.act==="farm"){if(window.__HATAKE)__HATAKE.open();return;} /* hatake-20261215 */
   if(p.act==="fx"){var b=document.getElementById("btn-fx");if(b)b.click();return;}
   if(p.act==="codex"){var c=document.getElementById("btn-codex");if(c)c.click();return;}
   if(p.act==="badge"||p.act==="gradeup"){
@@ -28095,6 +28097,349 @@ document.querySelectorAll(".screen").forEach(function(el){
 /* 結果オーバーレイは動的生成のため、軽い間隔で確認（静止画のみ・再描画なし） */
 setInterval(scan,3000);
 window.__UI_BG={bg:BG,ui:UI,scan:scan};
+})();
+</script>
+
+<!-- hatake-20261215: 畑（たろ指示 2026-12-15 19:35）
+     たまごっち式育成モード。置けるのは一体だけ。時間経過は現実時間の24倍。
+     放置ペナルティなし（メーターは0で止まり、好感度は下がらない）。
+     XR/LRのみ会話可。会話は手書き100%を分割作成し hatake/talks-<id>.json を遅延読み込み。
+     好感度1〜100、100で基礎ステータス+100%（applyPartyToBattle/charPower側で適用）。 -->
+<style>
+#scr-farm .hk-hero{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.25);min-height:300px;background:#14172a}
+#scr-farm .hk-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+#scr-farm .hk-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,16,.25),rgba(5,6,16,.88))}
+#scr-farm .hk-hero .inner{position:relative;padding:18px;text-align:center}
+#scr-farm .hk-face{font-size:110px;line-height:1.15;text-shadow:0 6px 24px rgba(0,0,0,.8)}
+#scr-farm .hk-face img{width:190px;height:190px;object-fit:cover;border-radius:18px;border:2px solid rgba(255,255,255,.5)}
+#scr-farm .hk-name{font-size:26px;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+#scr-farm .hk-bubble{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.94);color:#1a1220;font-size:16px;font-weight:700;max-width:92%}
+#scr-farm .hk-meters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+#scr-farm .hk-meter{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px}
+#scr-farm .hk-meter b{font-size:15px}
+#scr-farm .hk-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:6px;overflow:hidden}
+#scr-farm .hk-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7ee787,#ffd94d)}
+#scr-farm .hk-aff{font-size:20px;font-weight:900;text-align:center;margin:8px 0}
+#scr-farm .hk-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+#scr-farm .hk-menu button{min-height:64px;font-size:17px;font-weight:900;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:inherit;cursor:pointer}
+#scr-farm .hk-menu button:disabled{opacity:.45;cursor:not-allowed}
+#scr-farm .hk-cands{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+#scr-farm .hk-cand{min-height:96px;padding:10px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:inherit;cursor:pointer;text-align:center}
+#scr-farm .hk-cand .ic{font-size:36px;display:block}
+#scr-farm .hk-cand b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr-farm .hk-cand small{font-size:11px;opacity:.9}
+#scr-farm .hk-say{font-size:19px;line-height:1.8;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;margin:14px 0}
+#scr-farm .hk-choice{display:block;width:100%;min-height:56px;margin:10px 0;font-size:17px;font-weight:700;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.09);color:inherit;cursor:pointer;padding:10px 14px;text-align:left}
+#scr-farm .hk-note{opacity:.88;font-size:14px;line-height:1.7}
+#scr-farm .hk-big{width:100%;min-height:58px;font-size:18px;font-weight:900;margin-top:12px}
+@media (prefers-reduced-motion:reduce){#scr-farm *{animation:none!important;transition:none!important}}
+</style>
+<script>
+"use strict";
+(function(){
+try{
+var TIME_MUL=24; /* 現実時間の24倍 */
+var DECAY={hunger:4,mood:3,energy:2,clean:2}; /* ゲーム内1時間あたり */
+var CARD_ART={"uchichin-ss3":"img/uchichin-ss3-card.txt","kaeruchan-awakened":"img/kaeruchan-awakened-card.txt",
+ "earth1995-developer":"img/earth1995-developer-card.txt","neo":"img/neo-card.txt","god-developer":"img/god-developer-card.txt",
+ "uchichin":"img/uchichin-card.txt","kaeruchan":"img/kaeruchan-card.txt","god":"img/god-card.txt",
+ "jogen-oni-ooya":"img/jogen-oni-ooya-card.txt","jogen-star1":"img/jogen-star1-card.txt","jogen-kusobaka":"img/jogen-kusobaka-card.txt",
+ "cat-eden":"img/neko-card.txt"};
+var view="care", talkCache={}, currentTalk=null, lastReply="";
+function save(){return (window.SG&&SG.save)||null;}
+function hk(){
+  var s=save();if(!s)return null;
+  if(!s.hatake||typeof s.hatake!=="object")s.hatake={};
+  var h=s.hatake;
+  if(!("charId" in h))h.charId=null;
+  if(!h.meters)h.meters={hunger:80,mood:80,energy:80,clean:80};
+  if(!h.aff)h.aff={};
+  if(!h.personality)h.personality={};
+  if(!h.seen)h.seen={};
+  if(!h.lastTick)h.lastTick=Date.now();
+  if(!h.crop)h.crop={stage:0,plantedAt:0};
+  if(typeof h.talkCount!=="number")h.talkCount=0;
+  if(typeof h.careCount!=="number")h.careCount=0;
+  return h;
+}
+function persist(){
+  var s=save();if(!s)return;
+  try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}
+  try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function codex(){return (window.SG&&SG.CODEX)||[];}
+function charOf(id){return codex().find(function(c){return c.id===id;});}
+function rarityOf(id){
+  var g=(window.SG&&SG.GACHA_RARITY)||{};
+  if(g[id])return g[id];
+  var c=charOf(id);return c?c.rarity:"R";
+}
+function canTalk(id){var r=rarityOf(id);return r==="XR"||r==="LR";}
+function affOf(id){var h=hk();if(!h)return 1;var a=h.aff[id];return typeof a==="number"?Math.max(1,Math.min(100,a)):1;}
+function clampAff(a){return Math.max(1,Math.min(100,Math.round(a)));}
+function statMulFor(id){return affOf(id)>=100?2:1;} /* 好感度100で基礎ステータス+100% */
+function gameHoursBetween(fromMs,toMs){return Math.max(0,(toMs-fromMs)/3600000*TIME_MUL);}
+function decayMeters(meters,gameHours){
+  var out={};
+  Object.keys(DECAY).forEach(function(k){
+    var v=(typeof meters[k]==="number"?meters[k]:80)-DECAY[k]*gameHours;
+    out[k]=Math.max(0,Math.min(100,v)); /* 放置ペナルティなし: 0で止まる */
+  });
+  return out;
+}
+function tick(){
+  var h=hk();if(!h||!h.charId)return;
+  var now=Date.now(),gh=gameHoursBetween(h.lastTick,now);
+  if(gh>0){h.meters=decayMeters(h.meters,gh);h.lastTick=now;}
+}
+function gameClock(){
+  var h=hk();var base=h&&h.placedAt?h.placedAt:Date.now();
+  var gh=gameHoursBetween(base,Date.now());
+  var day=Math.floor(gh/24)+1,hour=Math.floor(gh%24);
+  return {day:day,hour:hour,label:"畑の"+day+"日目 "+hour+"時"};
+}
+function bubble(){
+  var h=hk(),m=h.meters;
+  if(m.hunger<=20)return "おなかすいた……";
+  if(m.mood<=20)return "ねえ、遊ぼう？";
+  if(m.energy<=20)return "眠い……少し休みたい";
+  if(m.clean<=20)return "土で汚れちゃった。おていれして？";
+  if(canTalk(h.charId))return "話したいことがあるんだ";
+  return "畑の風、気持ちいいね";
+}
+function pickTalk(list,aff,seenIdx){
+  var seen={};(seenIdx||[]).forEach(function(i){seen[i]=1;});
+  var cand=list.map(function(t,i){return{i:i,t:t};}).filter(function(x){
+    return aff>=(x.t.min||1)&&aff<=(x.t.max||100);
+  });
+  if(!cand.length)cand=list.map(function(t,i){return{i:i,t:t};});
+  var fresh=cand.filter(function(x){return !seen[x.i];});
+  var pool=fresh.length?fresh:cand;
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function loadTalks(id){
+  if(talkCache[id])return Promise.resolve(talkCache[id]);
+  return fetch("hatake/talks-"+id+".json",{cache:"no-cache"}).then(function(r){
+    if(!r.ok)throw new Error("talks "+id);
+    return r.json();
+  }).then(function(list){talkCache[id]=list;return list;});
+}
+function body(){return document.querySelector("#scr-farm .sg-scroll");}
+function setSub(t){var el=document.querySelector("#scr-farm .sg-sub");if(el)el.textContent=t;}
+function faceHTML(id){
+  var c=charOf(id),emoji=c?c.emoji:"❓";
+  if(CARD_ART[id])return '<span class="hk-face"><img alt="" data-hk-art="'+esc(CARD_ART[id])+'"></span>';
+  return '<div class="hk-face">'+esc(emoji)+'</div>';
+}
+function hydrateArt(root){
+  root.querySelectorAll("[data-hk-art]").forEach(function(img){
+    fetch(img.dataset.hkArt,{cache:"force-cache"}).then(function(r){return r.text();}).then(function(t){
+      img.src="data:image/webp;base64,"+t.trim();
+    }).catch(function(){img.remove();});
+  });
+  var bg=root.querySelector("img.bg[data-hk-bg]");
+  if(bg)fetch(bg.dataset.hkBg,{cache:"force-cache"}).then(function(r){return r.text();}).then(function(t){
+    bg.src="data:image/webp;base64,"+t.trim();
+  }).catch(function(){});
+}
+function meterHTML(label,key,val){
+  return '<div class="hk-meter"><b>'+label+' '+Math.round(val)+'</b>'
+    +'<div class="hk-bar"><i style="width:'+Math.round(val)+'%"></i></div></div>';
+}
+function renderSelect(){
+  var h=hk(),s=save(),b=body();if(!b||!s)return;
+  setSub("好きなキャラを1体だけ置ける");
+  var owned=Object.keys(s.chars).filter(function(id){return charOf(id);});
+  owned.sort(function(a,c){
+    var rank={XR:0,LR:1,UR:2,SSR:3,SR:4,R:5};
+    return (rank[rarityOf(a)]||9)-(rank[rarityOf(c)]||9);
+  });
+  b.innerHTML='<div class="sg-card"><b style="font-size:20px">🌱 畑に置くキャラを選んでね</b>'
+    +'<p class="hk-note">置けるのは一体だけ。時間は現実の24倍で進むよ。放置してもペナルティはない。'
+    +'XRとLRは会話できて、好感度100で基礎ステータスが100%上昇する。</p>'
+    +'<div class="hk-cands">'+owned.map(function(id){
+      var c=charOf(id),r=rarityOf(id);
+      return '<button class="hk-cand" data-hk-place="'+esc(id)+'"><span class="ic">'+esc(c.emoji)+'</span>'
+        +'<b>'+esc(c.name)+'</b><small>'+esc(r)+(canTalk(id)?" ／ ❤️"+affOf(id)+" ／ 会話OK":"")+'</small></button>';
+    }).join("")+'</div></div>';
+  b.querySelectorAll("[data-hk-place]").forEach(function(btn){
+    btn.addEventListener("click",function(){place(btn.dataset.hkPlace);});
+  });
+}
+function place(id){
+  var h=hk();if(!h)return;
+  h.charId=id;h.placedAt=Date.now();h.lastTick=Date.now();
+  h.meters={hunger:80,mood:80,energy:80,clean:80};
+  if(typeof h.aff[id]!=="number")h.aff[id]=1;
+  view="care";lastReply="";persist();render();
+}
+function care(kind){
+  var h=hk();if(!h||!h.charId)return;
+  tick();
+  var before={hunger:h.meters.hunger,mood:h.meters.mood,energy:h.meters.energy,clean:h.meters.clean};
+  if(kind==="food"){h.meters.hunger=Math.min(100,h.meters.hunger+45);h.meters.mood=Math.min(100,h.meters.mood+5);lastReply="もぐもぐ……おいしい！";}
+  if(kind==="play"){h.meters.mood=Math.min(100,h.meters.mood+45);h.meters.energy=Math.max(0,h.meters.energy-10);lastReply="わーい！楽しい！";}
+  if(kind==="clean"){h.meters.clean=100;h.meters.mood=Math.min(100,h.meters.mood+10);lastReply="さっぱりした。ありがとう";}
+  if(kind==="rest"){h.meters.energy=100;lastReply="よく寝た。元気いっぱい！";}
+  if(kind==="harvest"){
+    var s=save();
+    if(h.crop.stage>=2){s.coins=(s.coins||0)+3000;s.mats=(s.mats||0)+50;h.crop={stage:0,plantedAt:0};lastReply="収穫できた！ 🪙3,000と素材50を手に入れた";}
+    else if(h.crop.stage===0){h.crop={stage:1,plantedAt:Date.now()};lastReply="種をまいた。育つのが楽しみだね";}
+    else lastReply="まだ育ってる途中だよ";
+  }
+  h.careCount++;
+  var needy=before.hunger<70||before.mood<70||before.energy<70||before.clean<70;
+  if(needy&&kind!=="harvest")h.aff[h.charId]=clampAff(affOf(h.charId)+1);
+  persist();render();
+}
+function cropLabel(){
+  var h=hk();
+  if(h.crop.stage===0)return "🌰 種をまく";
+  var gh=gameHoursBetween(h.crop.plantedAt,Date.now());
+  if(gh>=24){h.crop.stage=2;return "🌾 収穫する";}
+  return "🌱 育成中（あと約"+Math.max(1,Math.ceil((24-gh)/TIME_MUL*60))+"分）";
+}
+function renderCare(){
+  var h=hk(),b=body();if(!b||!h)return;
+  tick();
+  var id=h.charId,c=charOf(id),clock=gameClock();
+  setSub(clock.label+" ／ 時間は現実の24倍");
+  var aff=affOf(id);
+  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="img/panel-farm.txt"><div class="shade"></div>'
+    +'<div class="inner">'+faceHTML(id)
+    +'<div class="hk-name">'+esc(c?c.name:id)+' <small>'+esc(rarityOf(id))+'</small></div>'
+    +'<div><span class="hk-bubble">'+esc(lastReply||bubble())+'</span></div></div></div>'
+    +(canTalk(id)?'<div class="hk-aff">❤️ 好感度 '+aff+' / 100'+(aff>=100?" ／ 基礎ステータス+100%！":"")+'</div>':'')
+    +'<div class="hk-meters">'
+    +meterHTML("🍚 おなか","hunger",h.meters.hunger)
+    +meterHTML("😊 ごきげん","mood",h.meters.mood)
+    +meterHTML("⚡ 元気","energy",h.meters.energy)
+    +meterHTML("✨ 清潔","clean",h.meters.clean)
+    +'</div>'
+    +'<div class="hk-menu">'
+    +'<button data-hk-care="food">🍚 ごはん</button>'
+    +'<button data-hk-care="play">🎾 あそぶ</button>'
+    +'<button data-hk-care="clean">🫧 おていれ</button>'
+    +'<button data-hk-care="rest">💤 休む</button>'
+    +'<button data-hk-care="harvest">'+cropLabel()+'</button>'
+    +(canTalk(id)?'<button id="hk-talk-btn">💬 かいわ</button>':'<button disabled>💬 会話はXR/LRのみ</button>')
+    +'</div>'
+    +'<div class="hk-menu" style="grid-template-columns:1fr 1fr">'
+    +'<button id="hk-kokoro-btn">💗 こころ</button>'
+    +'<button id="hk-change-btn">🔁 キャラを替える</button>'
+    +'</div>'
+    +'<p class="hk-note">放置してもペナルティはないよ。メーターは0で止まって、好感度も下がらない。</p>';
+  hydrateArt(b);
+  b.querySelectorAll("[data-hk-care]").forEach(function(btn){
+    btn.addEventListener("click",function(){care(btn.dataset.hkCare);});
+  });
+  var tb=b.querySelector("#hk-talk-btn");
+  if(tb)tb.addEventListener("click",function(){view="talk";currentTalk=null;render();});
+  b.querySelector("#hk-kokoro-btn").addEventListener("click",function(){view="kokoro";render();});
+  b.querySelector("#hk-change-btn").addEventListener("click",function(){view="select";render();});
+}
+function renderTalk(){
+  var h=hk(),b=body();if(!b||!h)return;
+  var id=h.charId,c=charOf(id);
+  setSub("会話 ／ 好感度 "+affOf(id)+" / 100");
+  if(!currentTalk){
+    b.innerHTML='<div class="sg-card"><p class="hk-note">会話を読み込んでるよ……</p></div>';
+    loadTalks(id).then(function(list){
+      if(view!=="talk")return;
+      currentTalk=pickTalk(list,affOf(id),h.seen[id]||[]);
+      currentTalk.total=list.length;
+      renderTalk();
+    }).catch(function(){
+      if(view!=="talk")return;
+      b.innerHTML='<div class="sg-card"><b>会話は準備中だよ</b>'
+        +'<p class="hk-note">このキャラの会話は分割作成中。XRから順に手書きで増やしていくね。</p>'
+        +'<button class="sg-btn hk-big" id="hk-back-care">畑へ戻る</button></div>';
+      b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";render();});
+    });
+    return;
+  }
+  var t=currentTalk.t;
+  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="img/panel-farm.txt"><div class="shade"></div>'
+    +'<div class="inner">'+faceHTML(id)
+    +'<div class="hk-name">'+esc(c?c.name:id)+'</div>'
+    +'<div class="hk-aff">❤️ 好感度 '+affOf(id)+' / 100</div></div></div>'
+    +'<div class="hk-say"><b>'+esc(t.t||"")+'</b><br>'+esc(t.say)+'</div>'
+    +t.choices.map(function(ch,i){
+      return '<button class="hk-choice" data-hk-choice="'+i+'">'+esc(ch[0])+'</button>';
+    }).join("")
+    +'<p class="hk-note">会話は全'+currentTalk.total+'種（目標600種・手書きで分割作成中）／ 見た会話 '+((h.seen[id]||[]).length)+'種</p>'
+    +'<button class="sg-btn hk-big" id="hk-back-care">畑へ戻る</button>';
+  hydrateArt(b);
+  b.querySelectorAll("[data-hk-choice]").forEach(function(btn){
+    btn.addEventListener("click",function(){choose(Number(btn.dataset.hkChoice));});
+  });
+  b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";currentTalk=null;render();});
+}
+function choose(i){
+  var h=hk(),id=h.charId,t=currentTalk.t,ch=t.choices[i];
+  var before=affOf(id);
+  h.aff[id]=clampAff(before+(ch[1]||0));
+  if(!h.personality[id])h.personality[id]={kind:0,bold:0,calm:0,play:0};
+  if(ch[3]&&typeof h.personality[id][ch[3]]==="number")h.personality[id][ch[3]]++;
+  if(!h.seen[id])h.seen[id]=[];
+  if(h.seen[id].indexOf(currentTalk.i)<0)h.seen[id].push(currentTalk.i);
+  h.talkCount++;
+  lastReply=ch[2]||"";
+  var b=body(),c=charOf(id);
+  var delta=h.aff[id]-before;
+  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="img/panel-farm.txt"><div class="shade"></div>'
+    +'<div class="inner">'+faceHTML(id)
+    +'<div class="hk-name">'+esc(c?c.name:id)+'</div>'
+    +'<div class="hk-aff">❤️ 好感度 '+h.aff[id]+' / 100'+(delta>0?"（+"+delta+"）":delta<0?"（"+delta+"）":"")+'</div></div></div>'
+    +'<div class="hk-say">'+esc(lastReply)+'</div>'
+    +(h.aff[id]>=100&&before<100?'<div class="hk-say"><b>🎉 好感度100！ 基礎ステータスが100%上昇した！</b></div>':"")
+    +'<button class="sg-btn hk-big" id="hk-next-talk">もう少し話す</button>'
+    +'<button class="sg-btn hk-big" id="hk-back-care">畑へ戻る</button>';
+  hydrateArt(b);
+  persist();
+  b.querySelector("#hk-next-talk").addEventListener("click",function(){currentTalk=null;renderTalk();});
+  b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";currentTalk=null;render();});
+}
+function renderKokoro(){
+  var h=hk(),b=body();if(!b||!h)return;
+  var id=h.charId,c=charOf(id),p=h.personality[id]||{kind:0,bold:0,calm:0,play:0};
+  setSub("こころ ／ 記録");
+  var top=Object.keys(p).sort(function(a,c2){return p[c2]-p[a];})[0];
+  var topLabel={kind:"優しさ",bold:"強さ",calm:"落ち着き",play:"遊び心"}[top];
+  b.innerHTML='<div class="sg-card"><b style="font-size:22px">💗 '+esc(c?c.name:id)+' のこころ</b>'
+    +(canTalk(id)?'<div class="hk-aff">❤️ 好感度 '+affOf(id)+' / 100'+(affOf(id)>=100?" ／ 基礎ステータス+100%":"")+'</div>':'')
+    +'<p class="hk-note">性格の傾向: '+esc(topLabel)+'（優しさ'+p.kind+' ／ 強さ'+p.bold+' ／ 落ち着き'+p.calm+' ／ 遊び心'+p.play+'）<br>'
+    +'会話した回数: '+h.talkCount+'回 ／ 見た会話: '+((h.seen[id]||[]).length)+'種<br>'
+    +'お世話した回数: '+h.careCount+'回<br>'+esc(gameClock().label)+'</p>'
+    +'<button class="sg-btn hk-big" id="hk-back-care">畑へ戻る</button></div>';
+  b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";render();});
+}
+function render(){
+  var h=hk();if(!h)return;
+  if(!h.charId||view==="select")renderSelect();
+  else if(view==="talk")renderTalk();
+  else if(view==="kokoro")renderKokoro();
+  else renderCare();
+}
+function open(){
+  view="care";currentTalk=null;
+  if(window.SG&&SG.goScreen)SG.goScreen("scr-farm");
+  else if(typeof showScreen==="function")showScreen("scr-farm");
+  render();
+}
+/* 画面が開かれたら描画（メインのタイル・下部ナビ経由でも効く） */
+var wasActive=false;
+setInterval(function(){
+  var sec=document.getElementById("scr-farm");
+  if(!sec)return;
+  var active=sec.classList.contains("active");
+  if(active&&!wasActive)render();
+  wasActive=active;
+},600);
+window.__HATAKE={open:open,render:render,hk:hk,affOf:affOf,canTalk:canTalk,statMulFor:statMulFor,
+  decayMeters:decayMeters,gameHoursBetween:gameHoursBetween,pickTalk:pickTalk,clampAff:clampAff,TIME_MUL:TIME_MUL};
+}catch(e){if(window.console)console.warn("hatake",e);}
 })();
 </script>
 
