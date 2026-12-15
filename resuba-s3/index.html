@@ -25432,11 +25432,11 @@ function decorateCodex(){
 }
 function decorateFormation(){
  document.querySelectorAll('.sg-mini[data-card="uchichin-ss3"]').forEach(function(el){decorate(el,30);
-  if(!el.querySelector(".xr-tag"))el.insertAdjacentHTML("beforeend",'<div class="xr-tag">'+(CHARS[id].rarity||"XR")+'　9,999,999</div>');}); /* jogen-lr-demote-20261215 */
+  if(!el.querySelector(".xr-tag"))el.insertAdjacentHTML("beforeend",'<div class="xr-tag">'+"XR"+'　9,999,999</div>');}); /* jogen-lr-demote-20261215 */
  document.querySelectorAll(".sg-slot").forEach(function(el){
   var nm=el.querySelector(".nm");
   if(nm&&nm.textContent.trim().indexOf("覚醒した才能")===0){decorate(el,30);
-   if(!el.querySelector(".xr-tag"))el.insertAdjacentHTML("beforeend",'<div class="xr-tag">'+(CHARS[id].rarity||"XR")+'　9,999,999</div>');} /* jogen-lr-demote-20261215 */
+   if(!el.querySelector(".xr-tag"))el.insertAdjacentHTML("beforeend",'<div class="xr-tag">'+"XR"+'　9,999,999</div>');} /* jogen-lr-demote-20261215 */
  });
 }
 function battleSprite(){
@@ -25727,11 +25727,11 @@ function decorateCodex(){
 }
 function decorateFormation(){
  document.querySelectorAll('.sg-mini[data-card="kaeruchan-awakened"]').forEach(function(el){decorate(el,30);
-  if(!el.querySelector(".xr-tag"))el.insertAdjacentHTML("beforeend",'<div class="xr-tag">'+(CHARS[id].rarity||"XR")+'　9,999,999</div>');}); /* jogen-lr-demote-20261215 */
+  if(!el.querySelector(".xr-tag"))el.insertAdjacentHTML("beforeend",'<div class="xr-tag">'+"XR"+'　9,999,999</div>');}); /* jogen-lr-demote-20261215 */
  document.querySelectorAll(".sg-slot").forEach(function(el){
   var nm=el.querySelector(".nm");
   if(nm&&nm.textContent.trim().indexOf("覚醒かえるちゃん")===0){decorate(el,30);
-   if(!el.querySelector(".xr-tag"))el.insertAdjacentHTML("beforeend",'<div class="xr-tag">'+(CHARS[id].rarity||"XR")+'　9,999,999</div>');} /* jogen-lr-demote-20261215 */
+   if(!el.querySelector(".xr-tag"))el.insertAdjacentHTML("beforeend",'<div class="xr-tag">'+"XR"+'　9,999,999</div>');} /* jogen-lr-demote-20261215 */
  });
 }
 function battleSprite(){
