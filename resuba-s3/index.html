@@ -28100,382 +28100,622 @@ window.__UI_BG={bg:BG,ui:UI,scan:scan};
 })();
 </script>
 
-<!-- hatake-20261215: 畑（たろ指示 2026-12-15 19:35）
-     たまごっち式育成モード。置けるのは一体だけ。時間経過は現実時間の24倍。
-     放置ペナルティなし（メーターは0で止まり、好感度は下がらない）。
-     XR/LRのみ会話可。会話は手書き100%を分割作成し hatake/talks-<id>.json を遅延読み込み。
-     好感度1〜100、100で基礎ステータス+100%（applyPartyToBattle/charPower側で適用）。 -->
+<!-- hatake-20261215 / hatake-mockfix-20261215: 畑（たろ指示 2026-12-15 19:35〜20:23）
+     モック mock1-select / mock2-care / mock3-talk に忠実な明るい畑デザイン。
+     置けるのは一体だけ。時間は現実の24倍。放置ペナルティなし。
+     XR/LRのみ会話可。好感度1〜100、100で基礎ステータス+100%。
+     背景は郊外の畑・一軒家・世界樹固定、XRはキャラごとに現象が変わる。
+     下部メニュー6パネルは生成画像。キャラは一体だけGIFで動く。 -->
 <style>
-#scr-farm .hk-hero{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.25);min-height:300px;background:#14172a}
-#scr-farm .hk-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-#scr-farm .hk-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,16,.25),rgba(5,6,16,.88))}
-#scr-farm .hk-hero .inner{position:relative;padding:18px;text-align:center}
-#scr-farm .hk-face{font-size:110px;line-height:1.15;text-shadow:0 6px 24px rgba(0,0,0,.8)}
-#scr-farm .hk-face img{width:190px;height:190px;object-fit:cover;border-radius:18px;border:2px solid rgba(255,255,255,.5)}
-#scr-farm .hk-name{font-size:26px;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.9)}
-#scr-farm .hk-bubble{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.94);color:#1a1220;font-size:16px;font-weight:700;max-width:92%}
-#scr-farm .hk-meters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-#scr-farm .hk-meter{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px}
-#scr-farm .hk-meter b{font-size:15px}
-#scr-farm .hk-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:6px;overflow:hidden}
-#scr-farm .hk-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7ee787,#ffd94d)}
-#scr-farm .hk-aff{font-size:20px;font-weight:900;text-align:center;margin:8px 0}
-#scr-farm .hk-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-#scr-farm .hk-menu button{min-height:64px;font-size:17px;font-weight:900;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:inherit;cursor:pointer}
-#scr-farm .hk-menu button:disabled{opacity:.45;cursor:not-allowed}
-#scr-farm .hk-cands{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-#scr-farm .hk-cand{min-height:96px;padding:10px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:inherit;cursor:pointer;text-align:center}
-#scr-farm .hk-cand .ic{font-size:36px;display:block}
-#scr-farm .hk-cand b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#scr-farm .hk-cand small{font-size:11px;opacity:.9}
-#scr-farm .hk-say{font-size:19px;line-height:1.8;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;margin:14px 0}
-#scr-farm .hk-choice{display:block;width:100%;min-height:56px;margin:10px 0;font-size:17px;font-weight:700;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.09);color:inherit;cursor:pointer;padding:10px 14px;text-align:left}
-#scr-farm .hk-note{opacity:.88;font-size:14px;line-height:1.7}
-#scr-farm .hk-big{width:100%;min-height:58px;font-size:18px;font-weight:900;margin-top:12px}
+#scr-farm,#scr-farm *{box-sizing:border-box}
+#scr-farm .sg-scroll{padding:10px 10px 92px;overflow-x:hidden}
+#scr-farm .hk-stage{position:relative;width:100%;max-width:560px;margin:0 auto;border-radius:22px;overflow:hidden;background:#bfe3ff;box-shadow:0 10px 34px rgba(0,0,0,.45);isolation:isolate}
+#scr-farm .hk-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0}
+#scr-farm .hk-content{position:relative;z-index:2}
+#scr-farm .hk-topbar{padding:16px 16px 12px;color:#fff;background:linear-gradient(180deg,rgba(10,54,28,.88),rgba(10,54,28,.62) 72%,rgba(10,54,28,0));text-shadow:0 2px 8px rgba(0,0,0,.65)}
+#scr-farm .hk-topbar .t1{font-size:30px;font-weight:900;line-height:1.15;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-width:0}
+#scr-farm .hk-topbar .t1 span{min-width:0;overflow-wrap:anywhere}
+#scr-farm .hk-topbar .t2{font-size:17px;font-weight:800;color:#c9f7cf;margin-top:3px}
+#scr-farm .hk-affpill{flex:0 0 auto;background:#ff4f86;color:#fff;font-size:15px;font-weight:900;border-radius:99px;padding:7px 12px;text-shadow:none;white-space:nowrap}
+#scr-farm .hk-tools{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:8px;padding:10px 12px 2px}
+#scr-farm .hk-tools input,#scr-farm .hk-tools select{width:100%;min-width:0;min-height:46px;border-radius:14px;border:2px solid rgba(24,94,43,.35);background:rgba(255,255,255,.96);color:#17351f;font-size:16px;font-weight:700;padding:8px 12px}
+#scr-farm .hk-count{padding:6px 14px 0;color:#17451f;font-weight:900;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+#scr-farm .hk-cands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+#scr-farm .hk-card{position:relative;min-width:0;padding:7px;border-radius:18px;border:3px solid rgba(255,255,255,.95);background:rgba(255,255,255,.97);color:#1c2a1e;cursor:pointer;text-align:left;box-shadow:0 5px 18px rgba(20,60,25,.28);overflow:hidden}
+#scr-farm .hk-card.sel{border-color:#ffb400;box-shadow:0 0 0 3px rgba(255,180,0,.45),0 8px 22px rgba(20,60,25,.35)}
+#scr-farm .hk-card .art{position:relative;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#3a2a5e,#14172a);display:flex;align-items:center;justify-content:center}
+#scr-farm .hk-card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%}
+#scr-farm .hk-card .art .emo{font-size:64px;line-height:1;filter:drop-shadow(0 5px 10px rgba(0,0,0,.5))}
+#scr-farm .hk-card .nm{display:flex;align-items:center;gap:6px;min-width:0;margin-top:8px;font-size:16px;font-weight:900;line-height:1.25}
+#scr-farm .hk-card .nm span:last-child{min-width:0;overflow-wrap:anywhere}
+#scr-farm .hk-badge{flex:0 0 auto;color:#fff;font-size:13px;font-weight:900;border-radius:8px;padding:3px 8px;background:#8b5cf6}
+#scr-farm .hk-badge.r-XR{background:linear-gradient(90deg,#ff4dff,#7c4dff,#00b7ff,#ffd94d);color:#16051f}
+#scr-farm .hk-badge.r-LR{background:#d81f35}
+#scr-farm .hk-badge.r-UR{background:#d99a00}
+#scr-farm .hk-badge.r-SSR{background:#7c3aed}
+#scr-farm .hk-badge.r-SR{background:#2563eb}
+#scr-farm .hk-badge.r-R{background:#64748b}
+#scr-farm .hk-card.r-XR{border-color:#ff4dff}#scr-farm .hk-card.r-LR{border-color:#ff3348}
+#scr-farm .hk-card.r-UR{border-color:#ffd700}#scr-farm .hk-card.r-SSR{border-color:#9b5cff}
+#scr-farm .hk-card.r-SR{border-color:#4da3ff}
+#scr-farm .hk-card .meta{margin-top:4px;color:#d81f4b;font-size:14px;font-weight:900}
+#scr-farm .hk-more{display:block;width:calc(100% - 24px);margin:2px 12px 12px;min-height:52px;border-radius:16px;border:0;background:rgba(255,255,255,.96);color:#17612d;font-size:17px;font-weight:900;cursor:pointer}
+#scr-farm .hk-go{position:sticky;bottom:10px;display:block;width:calc(100% - 24px);margin:4px 12px 14px;min-height:64px;border-radius:18px;border:0;background:#16a34a;color:#fff;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(10,90,35,.4);z-index:5}
+#scr-farm .hk-go:disabled{background:#8aa892;cursor:not-allowed}
+#scr-farm .hk-care-stage{min-height:min(820px,calc(100dvh - 118px));display:flex;flex-direction:column}
+#scr-farm .hk-meters{position:absolute;z-index:3;left:12px;top:112px;width:min(46%,218px);display:grid;gap:7px}
+#scr-farm .hk-meter{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:7px;background:rgba(20,35,28,.58);border-radius:99px;padding:5px 9px;color:#fff;font-size:14px;font-weight:900}
+#scr-farm .hk-bar{height:13px;border-radius:99px;background:rgba(255,255,255,.42);overflow:hidden}
+#scr-farm .hk-bar i{display:block;height:100%;border-radius:99px}
+#scr-farm .hk-bar .hunger{background:#ff9f1a}#scr-farm .hk-bar .mood{background:#ff5c9e}
+#scr-farm .hk-bar .energy{background:#35b6ff}#scr-farm .hk-bar .clean{background:#3ddc97}
+#scr-farm .hk-bubble{position:absolute;z-index:4;right:12px;top:238px;max-width:62%;background:#fff;color:#263026;border-radius:18px;padding:12px 15px;font-size:18px;font-weight:800;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#scr-farm .hk-bubble:after{content:"";position:absolute;left:34px;bottom:-13px;border:7px solid transparent;border-top:14px solid #fff;border-bottom:0}
+#scr-farm .hk-char{position:relative;z-index:2;margin-top:auto;align-self:center;width:min(72vw,330px);max-width:88%;aspect-ratio:3/4;max-height:46dvh;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+#scr-farm .hk-char img{width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:24px 24px 0 0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+#scr-farm .hk-char .emo{font-size:150px;line-height:1.15;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+#scr-farm .hk-menu{position:relative;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;background:linear-gradient(180deg,rgba(10,54,28,0),rgba(10,54,28,.9) 24%,rgba(7,42,20,.97))}
+#scr-farm .hk-menu button{position:relative;min-width:0;min-height:86px;border:0;border-radius:18px;overflow:hidden;background:#fffdf2;color:#263026;cursor:pointer;padding:0;box-shadow:0 5px 16px rgba(0,0,0,.28)}
+#scr-farm .hk-menu button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+#scr-farm .hk-menu button .lab{position:absolute;left:0;right:0;bottom:0;padding:16px 2px 7px;background:linear-gradient(180deg,rgba(255,253,242,0),rgba(255,253,242,.97) 42%);font-size:17px;font-weight:900;line-height:1.15}
+#scr-farm .hk-menu button .kanji{display:block;color:#17612d;font-size:19px}
+#scr-farm .hk-menu button:disabled{opacity:.62;cursor:not-allowed}
+#scr-farm .hk-menu button.talk{background:#ffe4ef}
+#scr-farm .hk-talk-stage{min-height:min(820px,calc(100dvh - 118px));display:flex;flex-direction:column}
+#scr-farm .hk-talk-char{position:relative;z-index:1;margin-top:8px;align-self:center;width:min(62vw,280px);aspect-ratio:1/1;max-height:38dvh;overflow:hidden;border-radius:24px;pointer-events:none}
+#scr-farm .hk-talk-char img{width:100%;height:100%;object-fit:cover;object-position:center 12%}
+#scr-farm .hk-talk-char .emo{font-size:130px;text-align:center;line-height:1.4}
+#scr-farm .hk-dialog{position:relative;z-index:3;margin:auto 12px 10px;background:rgba(24,12,48,.9);border:2px solid rgba(180,140,255,.85);border-radius:18px;color:#fff;padding:15px 17px;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+#scr-farm .hk-dialog .who{color:#c9a7ff;font-size:17px;font-weight:900;margin-bottom:6px}
+#scr-farm .hk-dialog .say{font-size:20px;font-weight:700;line-height:1.65;overflow-wrap:anywhere}
+#scr-farm .hk-dialog .sub{margin-top:8px;font-size:13px;opacity:.85}
+#scr-farm .hk-choices{position:relative;z-index:3;display:grid;gap:10px;padding:0 12px 14px}
+#scr-farm .hk-choice{width:100%;min-height:58px;border:0;border-radius:16px;background:rgba(255,255,255,.97);color:#263026;font-size:18px;font-weight:800;text-align:left;padding:12px 16px;cursor:pointer;box-shadow:0 5px 16px rgba(0,0,0,.22);overflow-wrap:anywhere}
+#scr-farm .hk-back{width:100%;min-height:54px;border:0;border-radius:16px;background:#16a34a;color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+#scr-farm .hk-panel{position:relative;z-index:3;margin:14px 12px;background:rgba(255,255,255,.96);border-radius:20px;color:#263026;padding:18px;box-shadow:0 8px 26px rgba(0,0,0,.28)}
+#scr-farm .hk-panel h3{margin:0 0 10px;font-size:24px}
+#scr-farm .hk-note{font-size:15px;line-height:1.7}
+#scr-farm .hk-actions{display:grid;gap:10px;margin-top:14px}
+#scr-farm .hk-actions button{min-height:58px;border:0;border-radius:16px;background:#e8f7e9;color:#17612d;font-size:18px;font-weight:900;cursor:pointer;padding:10px}
+#scr-farm .hk-actions button.primary{background:#16a34a;color:#fff}
+
+#scr-farm .hk-hud{position:relative;z-index:6;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) 82px;gap:0;margin:8px;background:#15151d;border:2px solid #c9a45c;border-radius:16px;color:#fff;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#scr-farm .hk-lv{display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;border-right:1px solid #c9a45c;background:radial-gradient(circle at 50% 40%,#2b2b38,#101018);border-radius:50%;margin:5px;aspect-ratio:1}
+#scr-farm .hk-hudmeter{padding:7px 10px;border-right:1px solid rgba(201,164,92,.55);min-width:0}
+#scr-farm .hk-hudmeter .lab{font-size:15px;font-weight:900;white-space:nowrap}
+#scr-farm .hk-hudmeter .bar{height:14px;border-radius:99px;background:#333;overflow:hidden;margin:3px 0}
+#scr-farm .hk-hudmeter .bar i{display:block;height:100%;border-radius:99px}
+#scr-farm .hk-hudmeter .genki{background:linear-gradient(90deg,#ff2e7e,#ff7aa8)}
+#scr-farm .hk-hudmeter .nouryou{background:linear-gradient(90deg,#ffb400,#ffd94d)}
+#scr-farm .hk-hudmeter .val{text-align:right;font-size:13px;font-weight:800}
+#scr-farm .hk-hudside{padding:7px 9px;font-size:15px;font-weight:900;text-align:right}
+#scr-farm .hk-help{position:absolute;z-index:6;right:12px;top:96px;width:46px;height:46px;border-radius:50%;border:2px solid #c9a45c;background:#15151d;color:#fff;font-size:24px;font-weight:900;cursor:pointer}
+#scr-farm .hk-nameplate{position:absolute;z-index:5;left:12px;top:96px;max-width:62%;background:rgba(10,54,28,.78);color:#fff;border-radius:14px;padding:8px 12px;text-shadow:0 1px 4px #000}
+#scr-farm .hk-nameplate b{font-size:19px}
+#scr-farm .hk-nameplate small{display:block;font-size:13px;font-weight:800;color:#c9f7cf}
+#scr-farm .hk-submeters{position:absolute;z-index:5;left:12px;top:158px;width:min(42%,190px);display:grid;gap:6px}
+#scr-farm .hk-menu.shield{gap:8px;padding:10px 12px 4px;background:linear-gradient(180deg,rgba(10,54,28,0),rgba(20,20,28,.88) 30%)}
+#scr-farm .hk-menu.shield button{aspect-ratio:.86;min-height:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+#scr-farm .hk-menu.shield button img{object-fit:contain}
+#scr-farm .hk-menu.shield button .lab{left:8%;right:8%;bottom:9%;padding:3px 2px;background:rgba(10,10,16,.72);border-radius:99px;color:#fff;font-size:16px}
+#scr-farm .hk-menu.shield button .kanji{display:none}
+#scr-farm .hk-bottomnav{position:relative;z-index:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px;background:#15151d;border:2px solid #c9a45c;border-radius:16px;overflow:hidden}
+#scr-farm .hk-bottomnav button{min-height:56px;border:0;background:transparent;color:#d8d8e2;font-size:26px;cursor:pointer}
+#scr-farm .hk-bottomnav button.on{background:linear-gradient(180deg,#2b5cff,#173a9e);color:#fff}
+#scr-farm .hk-bottomnav button+button{border-left:1px solid rgba(201,164,92,.55)}
+@media (max-width:430px){
+ #scr-farm .hk-hud{grid-template-columns:54px minmax(0,1fr) minmax(0,1fr) 72px;margin:6px}
+ #scr-farm .hk-lv{font-size:16px}
+ #scr-farm .hk-hudmeter{padding:6px 7px}
+ #scr-farm .hk-hudmeter .lab{font-size:13px}
+ #scr-farm .hk-hudside{font-size:13px;padding:6px}
+ #scr-farm .hk-help{top:88px}
+ #scr-farm .hk-nameplate{top:88px}
+ #scr-farm .hk-submeters{top:150px}
+}
+@media (max-width:430px){
+ #scr-farm .sg-scroll{padding:8px 8px 92px}
+ #scr-farm .hk-topbar .t1{font-size:26px}
+ #scr-farm .hk-affpill{font-size:13px;padding:6px 9px}
+ #scr-farm .hk-cands{gap:9px;padding:10px}
+ #scr-farm .hk-card .nm{font-size:14px}
+ #scr-farm .hk-card .meta{font-size:13px}
+ #scr-farm .hk-meters{top:104px;width:48%}
+ #scr-farm .hk-meter{grid-template-columns:50px minmax(0,1fr);font-size:13px;padding:4px 7px}
+ #scr-farm .hk-bubble{top:226px;font-size:16px;max-width:60%}
+ #scr-farm .hk-menu{gap:8px;padding:10px}
+ #scr-farm .hk-menu button{min-height:80px}
+ #scr-farm .hk-menu button .lab{font-size:15px}
+ #scr-farm .hk-dialog .say{font-size:18px}
+ #scr-farm .hk-choice{font-size:17px}
+}
 @media (prefers-reduced-motion:reduce){#scr-farm *{animation:none!important;transition:none!important}}
 </style>
 <script>
 "use strict";
 (function(){
 try{
-var TIME_MUL=24; /* 現実時間の24倍 */
-var DECAY={hunger:4,mood:3,energy:2,clean:2}; /* ゲーム内1時間あたり */
-var CARD_ART={"uchichin-ss3":"img/uchichin-ss3-card.txt","kaeruchan-awakened":"img/kaeruchan-awakened-card.txt",
+var TIME_MUL=24;
+var DECAY={hunger:4,mood:3,energy:2,clean:2};
+var BASE_BG="img/hatake-base-bright.txt";
+var BG_ART={"uchichin-ss3":"img/hatake-bg2-uchichin-ss3.txt","kaeruchan-awakened":"img/hatake-bg2-kaeruchan-awakened.txt",
+ "earth1995-developer":"img/hatake-bg2-earth1995-developer.txt","neo":"img/hatake-bg2-neo.txt","god-developer":"img/hatake-bg2-god-developer.txt"};
+var GIF_ART={"uchichin-ss3":"img/uchichin-ss3-lightning.txt","kaeruchan-awakened":"img/kaeruchan-awakened-gif.txt",
+ "earth1995-developer":"img/earth1995-developer-gif.txt","neo":"img/neo-gif.txt","god-developer":"img/god-developer-gif.txt"};
+var KNOWN_CARD={"uchichin-ss3":"img/uchichin-ss3-card.txt","kaeruchan-awakened":"img/kaeruchan-awakened-card.txt",
  "earth1995-developer":"img/earth1995-developer-card.txt","neo":"img/neo-card.txt","god-developer":"img/god-developer-card.txt",
  "uchichin":"img/uchichin-card.txt","kaeruchan":"img/kaeruchan-card.txt","god":"img/god-card.txt",
  "jogen-oni-ooya":"img/jogen-oni-ooya-card.txt","jogen-star1":"img/jogen-star1-card.txt","jogen-kusobaka":"img/jogen-kusobaka-card.txt",
  "cat-eden":"img/neko-card.txt"};
-var BG_ART={"uchichin-ss3":"img/hatake-bg-uchichin-ss3.txt","kaeruchan-awakened":"img/hatake-bg-kaeruchan-awakened.txt",
- "earth1995-developer":"img/hatake-bg-earth1995-developer.txt","neo":"img/hatake-bg-neo.txt","god-developer":"img/hatake-bg-god-developer.txt"};
-/* hatake-bg-20261215: 場所は郊外の畑・一軒家で固定、キャラごとに背景の現象が変わる（XR先行、LRは順次） */
-var GIF_ART={"uchichin-ss3":"img/uchichin-ss3-lightning.txt","kaeruchan-awakened":"img/kaeruchan-awakened-gif.txt",
- "earth1995-developer":"img/earth1995-developer-gif.txt","neo":"img/neo-gif.txt","god-developer":"img/god-developer-gif.txt"};
-/* hatake-gif-20261215: 置いた一体だけGIFで動かす。画面外・タブ非表示時は止める */
-function bgFor(id){return BG_ART[id]||"img/panel-farm.txt";}
-var view="care", talkCache={}, currentTalk=null, lastReply="";
+var EMBEDDED_CARD=["aphrodite","archive","cat-hell","dev-earth1","dev-gx","dev-shin","doctor","ebi","enma","frog-true","hanako","hien-deshi","himawari","hyogikai-shoki","infinity","jigoku-fuku","jigoku-gokusotsu","jigoku-kerberos","kanosei-tabibito","kiroku-shugosha","kukan-annai","kusobaka","maguro","michael","multiverse-choritsusha","pien","pien-king","reviewer","salmon","shi-annai","star4-reviewer","tamura-eternity","tengai-monban","tengai-seraphim","tengai-shitennagami","the-dev","toki-minarai","ufo-crew","ufo-king","watcher","yogibo"];
+var S12_CARD=["bousou","bug","cat-1995","chihuahua3","claimer","dev-1995","enjou","eternity-god","frog-1995","furoshiki","hades","hashira","hyouryu","ichimatsu","kakin-demon","kakin-maou","kako-jibun","kamigami","kansoku","kyojin-king","kyomu","kyomu-shisha","memory-frog","monster-frog","mudan","muryo-borei","oni-imouto","oni-king","oyabun","reviewer-miren","saikoi-tenshi","shield-frog","shounin-maou","star11","tamura-fusion","tamura-jr","tenshi-guide","ufo-ver2","vampire-angel","watcher-shin","yami-kaeru","yugami","zetsu-cat","zetsu-dev","zetsu-salmon","zeus","zombie-niki","zombie-oniooya"];
+function cardArtFor(id){
+ if(KNOWN_CARD[id])return KNOWN_CARD[id];
+ if(EMBEDDED_CARD.indexOf(id)>=0)return "img/hatake-card-"+id+".txt";
+ if(S12_CARD.indexOf(id)>=0)return "s12/"+id+".txt";
+ return null;
+}
+function bgFor(id){return BG_ART[id]||BASE_BG;}
+var view="care",talkCache={},currentTalk=null,lastReply="",selectedId=null,filterQ="",filterR="ALL",shown=60,artCache={};
 function save(){return (window.SG&&SG.save)||null;}
+function clampNum(v,lo,hi,def){return typeof v==="number"&&isFinite(v)?Math.max(lo,Math.min(hi,v)):def;}
 function hk(){
-  var s=save();if(!s)return null;
-  if(!s.hatake||typeof s.hatake!=="object")s.hatake={};
-  var h=s.hatake;
-  if(!("charId" in h))h.charId=null;
-  if(!h.meters)h.meters={hunger:80,mood:80,energy:80,clean:80};
-  if(!h.aff)h.aff={};
-  if(!h.personality)h.personality={};
-  if(!h.seen)h.seen={};
-  if(!h.lastTick)h.lastTick=Date.now();
-  if(!h.crop)h.crop={stage:0,plantedAt:0};
-  if(typeof h.talkCount!=="number")h.talkCount=0;
-  if(typeof h.careCount!=="number")h.careCount=0;
-  return h;
+ var s=save();if(!s)return null;
+ if(!s.hatake||typeof s.hatake!=="object")s.hatake={};
+ var h=s.hatake;
+ if(!("charId" in h))h.charId=null;
+ if(!h.meters||typeof h.meters!=="object")h.meters={hunger:80,mood:80,energy:80,clean:80};
+ ["hunger","mood","energy","clean"].forEach(function(k){h.meters[k]=clampNum(h.meters[k],0,100,80);});
+ if(!h.aff||typeof h.aff!=="object")h.aff={};
+ if(!h.personality||typeof h.personality!=="object")h.personality={};
+ if(!h.seen||typeof h.seen!=="object")h.seen={};
+ if(!h.metersByChar||typeof h.metersByChar!=="object")h.metersByChar={};
+ if(!h.placedAtByChar||typeof h.placedAtByChar!=="object")h.placedAtByChar={};
+ if(typeof h.lastTick!=="number")h.lastTick=Date.now();
+ if(!h.crop||typeof h.crop!=="object")h.crop={stage:0,plantedAt:0};
+ if(typeof h.talkCount!=="number")h.talkCount=0;
+ if(typeof h.careCount!=="number")h.careCount=0;
+ if(h.charId&&!charOf(h.charId))h.charId=null;
+ return h;
 }
 function persist(){
-  var s=save();if(!s)return;
-  try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}
-  try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+ var s=save();if(!s)return;
+ try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}
+ try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
 }
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function codex(){return (window.SG&&SG.CODEX)||[];}
 function charOf(id){return codex().find(function(c){return c.id===id;});}
 function rarityOf(id){
-  var g=(window.SG&&SG.GACHA_RARITY)||{};
-  if(g[id])return g[id];
-  var c=charOf(id);return c?c.rarity:"R";
+ var g=(window.SG&&SG.GACHA_RARITY)||{};
+ if(g[id])return g[id];
+ var c=charOf(id);return c?c.rarity:"R";
 }
 function canTalk(id){var r=rarityOf(id);return r==="XR"||r==="LR";}
-function affOf(id){var h=hk();if(!h)return 1;var a=h.aff[id];return typeof a==="number"?Math.max(1,Math.min(100,a)):1;}
+function affRaw(id){var h=hk();if(!h)return 1;return clampNum(h.aff[id],1,100,1);}
+function affOf(id){return Math.floor(affRaw(id));}
 function clampAff(a){return Math.max(1,Math.min(100,Math.round(a)));}
-function statMulFor(id){return affOf(id)>=100?2:1;} /* 好感度100で基礎ステータス+100% */
+function clampAffRaw(a){return Math.max(1,Math.min(100,a));}
+function statMulFor(id){return affRaw(id)>=100?2:1;}
 function gameHoursBetween(fromMs,toMs){return Math.max(0,(toMs-fromMs)/3600000*TIME_MUL);}
 function decayMeters(meters,gameHours){
-  var out={};
-  Object.keys(DECAY).forEach(function(k){
-    var v=(typeof meters[k]==="number"?meters[k]:80)-DECAY[k]*gameHours;
-    out[k]=Math.max(0,Math.min(100,v)); /* 放置ペナルティなし: 0で止まる */
-  });
-  return out;
+ var out={};
+ Object.keys(DECAY).forEach(function(k){
+  var v=clampNum(meters&&meters[k],0,100,80)-DECAY[k]*gameHours;
+  out[k]=Math.max(0,Math.min(100,v));
+ });
+ return out;
 }
 function tick(){
-  var h=hk();if(!h||!h.charId)return;
-  var now=Date.now(),gh=gameHoursBetween(h.lastTick,now);
-  if(gh>0){h.meters=decayMeters(h.meters,gh);h.lastTick=now;}
+ var h=hk();if(!h||!h.charId)return;
+ var now=Date.now(),gh=gameHoursBetween(h.lastTick,now);
+ if(gh>0){h.meters=decayMeters(h.meters,gh);h.lastTick=now;h.metersByChar[h.charId]=h.meters;}
 }
 function gameClock(){
-  var h=hk();var base=h&&h.placedAt?h.placedAt:Date.now();
-  var gh=gameHoursBetween(base,Date.now());
-  var day=Math.floor(gh/24)+1,hour=Math.floor(gh%24);
-  return {day:day,hour:hour,label:"畑の"+day+"日目 "+hour+"時"};
+ var h=hk();var base=h&&h.charId&&h.placedAtByChar[h.charId]?h.placedAtByChar[h.charId]:(h&&h.placedAt?h.placedAt:Date.now());
+ var gh=gameHoursBetween(base,Date.now());
+ var day=Math.floor(gh/24)+1,hour=Math.floor(gh%24);
+ var part=hour<5?"夜":hour<11?"朝":hour<17?"昼":hour<20?"夕方":"夜";
+ return {day:day,hour:hour,part:part,label:"畑の"+day+"日目 "+hour+"時"};
+}
+function placeLabel(id){
+ if(id==="kaeruchan-awakened")return "世界樹の根元";
+ if(BG_ART[id])return "世界樹の根元";
+ return "郊外の畑";
 }
 function bubble(){
-  var h=hk(),m=h.meters;
-  if(m.hunger<=20)return "おなかすいた……";
-  if(m.mood<=20)return "ねえ、遊ぼう？";
-  if(m.energy<=20)return "眠い……少し休みたい";
-  if(m.clean<=20)return "土で汚れちゃった。おていれして？";
-  if(canTalk(h.charId))return "話したいことがあるんだ";
-  return "畑の風、気持ちいいね";
+ var h=hk(),m=h.meters;
+ if(m.hunger<=20)return "おなかすいた……";
+ if(m.mood<=20)return "ねえ、遊ぼう？";
+ if(m.energy<=20)return "眠い……少し休みたい";
+ if(m.clean<=20)return "土で汚れちゃった。おていれして？";
+ if(canTalk(h.charId))return "ねえ、今日は話を聞きたい？";
+ return "畑の風、気持ちいいね";
 }
 function pickTalk(list,aff,seenIdx){
-  var seen={};(seenIdx||[]).forEach(function(i){seen[i]=1;});
-  var cand=list.map(function(t,i){return{i:i,t:t};}).filter(function(x){
-    return aff>=(x.t.min||1)&&aff<=(x.t.max||100);
-  });
-  if(!cand.length)cand=list.map(function(t,i){return{i:i,t:t};});
-  var fresh=cand.filter(function(x){return !seen[x.i];});
-  var pool=fresh.length?fresh:cand;
-  return pool[Math.floor(Math.random()*pool.length)];
+ var seen={};(seenIdx||[]).forEach(function(i){seen[i]=1;});
+ var cand=list.map(function(t,i){return{i:i,t:t};}).filter(function(x){return aff>=(x.t.min||1)&&aff<=(x.t.max||100);});
+ if(!cand.length)cand=list.map(function(t,i){return{i:i,t:t};});
+ var fresh=cand.filter(function(x){return !seen[x.i];});
+ var pool=fresh.length?fresh:cand;
+ return pool[Math.floor(Math.random()*pool.length)];
 }
 function loadTalks(id){
-  if(talkCache[id])return Promise.resolve(talkCache[id]);
-  /* hatake-long-20261215: 1回15〜20ラリー×100回。長編を優先し、無ければ短編 */
-  return fetch("hatake/talks-long-"+id+".json",{cache:"no-cache"}).then(function(r){
-    if(!r.ok)throw new Error("long talks "+id);
-    return r.json();
-  }).catch(function(){
-    return fetch("hatake/talks-"+id+".json",{cache:"no-cache"}).then(function(r){
-      if(!r.ok)throw new Error("talks "+id);
-      return r.json();
-    });
-  }).then(function(list){talkCache[id]=list;return list;});
+ if(talkCache[id])return Promise.resolve(talkCache[id]);
+ return fetch("hatake/talks-long-"+id+".json",{cache:"no-cache"}).then(function(r){
+  if(!r.ok)throw new Error("long talks "+id);
+  return r.json();
+ }).catch(function(){
+  return fetch("hatake/talks-"+id+".json",{cache:"no-cache"}).then(function(r){
+   if(!r.ok)throw new Error("talks "+id);
+   return r.json();
+  });
+ }).then(function(list){talkCache[id]=list;return list;});
 }
 function body(){return document.querySelector("#scr-farm .sg-scroll");}
 function setSub(t){var el=document.querySelector("#scr-farm .sg-sub");if(el)el.textContent=t;}
-function faceHTML(id){
-  var c=charOf(id),emoji=c?c.emoji:"❓";
-  if(GIF_ART[id])return '<span class="hk-face"><img alt="" data-hk-gif="'+esc(GIF_ART[id])+'"></span>';
-  if(CARD_ART[id])return '<span class="hk-face"><img alt="" data-hk-art="'+esc(CARD_ART[id])+'"></span>';
-  return '<div class="hk-face">'+esc(emoji)+'</div>';
+function loadArt(path,kind){
+ if(!artCache[path])artCache[path]=fetch(path,{cache:"force-cache"}).then(function(r){
+  if(!r.ok)throw new Error(path);
+  return r.text();
+ }).then(function(t){return "data:image/"+(kind==="gif"?"gif":"webp")+";base64,"+t.trim();});
+ return artCache[path];
+}
+var cardIO=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  cardIO.unobserve(e.target);hydrateOne(e.target);
+ });
+},{rootMargin:"240px"}):null;
+function hydrateOne(img){
+ var path=img.dataset.hkArt||img.dataset.hkGif||img.dataset.hkBg;
+ if(!path||img.dataset.hkLoaded)return;
+ img.dataset.hkLoaded="1";
+ loadArt(path,img.dataset.hkGif?"gif":"webp").then(function(src){
+  if(img.dataset.hkGif){
+   img.dataset.hkGifSrc=src;
+   if(!document.hidden)img.src=src;
+  }else img.src=src;
+ }).catch(function(){img.remove();});
 }
 function hydrateArt(root){
-  root.querySelectorAll("[data-hk-art]").forEach(function(img){
-    fetch(img.dataset.hkArt,{cache:"force-cache"}).then(function(r){return r.text();}).then(function(t){
-      img.src="data:image/webp;base64,"+t.trim();
-    }).catch(function(){img.remove();});
-  });
-  root.querySelectorAll("[data-hk-gif]").forEach(function(img){
-    fetch(img.dataset.hkGif,{cache:"force-cache"}).then(function(r){return r.text();}).then(function(t){
-      img.dataset.hkGifSrc="data:image/gif;base64,"+t.trim();
-      if(!document.hidden)img.src=img.dataset.hkGifSrc;
-    }).catch(function(){img.remove();});
-  });
-  var bg=root.querySelector("img.bg[data-hk-bg]");
-  if(bg)fetch(bg.dataset.hkBg,{cache:"force-cache"}).then(function(r){return r.text();}).then(function(t){
-    bg.src="data:image/webp;base64,"+t.trim();
-  }).catch(function(){});
+ root.querySelectorAll("[data-hk-bg],[data-hk-menu]").forEach(hydrateOne);
+ root.querySelectorAll("[data-hk-gif]").forEach(hydrateOne);
+ root.querySelectorAll("[data-hk-art]").forEach(function(img){
+  if(img.closest(".hk-card")&&cardIO)cardIO.observe(img);else hydrateOne(img);
+ });
 }
-function meterHTML(label,key,val){
-  return '<div class="hk-meter"><b>'+label+' '+Math.round(val)+'</b>'
-    +'<div class="hk-bar"><i style="width:'+Math.round(val)+'%"></i></div></div>';
+function stageHTML(id,inner,cls){
+ return '<div class="hk-stage '+(cls||"")+'"><img class="hk-bg" alt="" data-hk-bg="'+esc(bgFor(id))+'">'
+  +'<div class="hk-content">'+inner+'</div></div>';
+}
+function charHTML(id,cls){
+ var c=charOf(id),emoji=c?c.emoji:"❓";
+ if(GIF_ART[id])return '<div class="'+cls+'"><img alt="'+esc(c?c.name:id)+'" data-hk-gif="'+esc(GIF_ART[id])+'"></div>';
+ var art=cardArtFor(id);
+ if(art)return '<div class="'+cls+'"><img alt="'+esc(c?c.name:id)+'" data-hk-art="'+esc(art)+'"></div>';
+ return '<div class="'+cls+'"><div class="emo">'+esc(emoji)+'</div></div>';
+}
+function ownedSorted(){
+ var s=save();if(!s)return [];
+ var owned=Object.keys(s.chars).filter(function(id){return charOf(id);});
+ var rank={XR:0,LR:1,UR:2,SSR:3,SR:4,R:5};
+ owned.sort(function(a,c){
+  var ra=rank[rarityOf(a)];if(ra===undefined)ra=9;
+  var rc=rank[rarityOf(c)];if(rc===undefined)rc=9;
+  return ra-rc;
+ });
+ return owned;
+}
+function filteredOwned(){
+ return ownedSorted().filter(function(id){
+  if(filterR!=="ALL"&&rarityOf(id)!==filterR)return false;
+  if(!filterQ)return true;
+  var c=charOf(id);
+  return (c.name+" "+id).toLowerCase().indexOf(filterQ.toLowerCase())>=0;
+ });
+}
+function cardHTML(id){
+ var c=charOf(id),r=rarityOf(id),art=cardArtFor(id);
+ return '<button class="hk-card r-'+esc(r)+(selectedId===id?" sel":"")+'" data-hk-place="'+esc(id)+'" aria-label="'+esc(c.name)+'">'
+  +'<span class="art">'+(art?'<img alt="" data-hk-art="'+esc(art)+'">':'<span class="emo">'+esc(c.emoji)+'</span>')+'</span>'
+  +'<span class="nm"><span class="hk-badge r-'+esc(r)+'">'+esc(r)+'</span><span>'+esc(c.name)+'</span></span>'
+  +(canTalk(id)?'<span class="meta">好感度 '+affOf(id)+'　会話OK</span>':'<span class="meta">畑で育成できる</span>')
+  +'</button>';
 }
 function renderSelect(){
-  var h=hk(),s=save(),b=body();if(!b||!s)return;
-  setSub("好きなキャラを1体だけ置ける");
-  var owned=Object.keys(s.chars).filter(function(id){return charOf(id);});
-  owned.sort(function(a,c){
-    var rank={XR:0,LR:1,UR:2,SSR:3,SR:4,R:5};
-    return (rank[rarityOf(a)]||9)-(rank[rarityOf(c)]||9);
-  });
-  b.innerHTML='<div class="sg-card"><b style="font-size:20px">🌱 畑に置くキャラを選んでね</b>'
-    +'<p class="hk-note">置けるのは一体だけ。時間は現実の24倍で進むよ。放置してもペナルティはない。'
-    +'XRとLRは会話できて、好感度100で基礎ステータスが100%上昇する。</p>'
-    +'<div class="hk-cands">'+owned.map(function(id){
-      var c=charOf(id),r=rarityOf(id);
-      return '<button class="hk-cand" data-hk-place="'+esc(id)+'"><span class="ic">'+esc(c.emoji)+'</span>'
-        +'<b>'+esc(c.name)+'</b><small>'+esc(r)+(canTalk(id)?" ／ ❤️"+affOf(id)+" ／ 会話OK":"")+'</small></button>';
-    }).join("")+'</div></div>';
-  b.querySelectorAll("[data-hk-place]").forEach(function(btn){
-    btn.addEventListener("click",function(){place(btn.dataset.hkPlace);});
-  });
+ var h=hk(),b=body();if(!b||!h)return;
+ setSub("育てるキャラを選んでね");
+ if(!selectedId||!charOf(selectedId))selectedId=h.charId||filteredOwned()[0]||null;
+ var list=filteredOwned();
+ var inner='<div class="hk-topbar"><div class="t1"><span>畑</span><span style="font-size:17px">畑Lv.'+Math.max(1,Math.floor(h.careCount/20)+1)+'</span></div>'
+  +'<div class="t2">育てるキャラを選んでね</div></div>'
+  +'<div class="hk-tools"><input id="hk-search" type="search" placeholder="名前で探す" value="'+esc(filterQ)+'">'
+  +'<select id="hk-rarity"><option value="ALL">全レア</option>'
+  +["XR","LR","UR","SSR","SR","R"].map(function(r){return '<option value="'+r+'"'+(filterR===r?" selected":"")+'>'+r+'</option>';}).join("")
+  +'</select></div>'
+  +'<div class="hk-count">'+list.length+'体 ／ 置けるのは一体だけ・時間は現実の24倍・放置ペナルティなし</div>'
+  +'<div class="hk-cands" id="hk-cands">'+list.slice(0,shown).map(cardHTML).join("")+'</div>'
+  +(list.length>shown?'<button class="hk-more" id="hk-more">もっと見る（残り'+(list.length-shown)+'件）</button>':"")
+  +'<button class="hk-go" id="hk-go"'+(selectedId?"":" disabled")+'>この子を畑へ連れて行く</button>';
+ b.innerHTML=stageHTML(selectedId,inner,"hk-select-stage");
+ hydrateArt(b);
+ var search=b.querySelector("#hk-search");
+ search.addEventListener("input",function(){filterQ=search.value;shown=60;renderSelect();var n=body().querySelector("#hk-search");n.focus();n.setSelectionRange(n.value.length,n.value.length);});
+ b.querySelector("#hk-rarity").addEventListener("change",function(e){filterR=e.target.value;shown=60;renderSelect();});
+ b.querySelectorAll("[data-hk-place]").forEach(function(btn){
+  btn.addEventListener("click",function(){selectedId=btn.dataset.hkPlace;renderSelect();});
+ });
+ var more=b.querySelector("#hk-more");
+ if(more)more.addEventListener("click",function(){shown+=60;renderSelect();});
+ var go=b.querySelector("#hk-go");
+ if(go)go.addEventListener("click",function(){if(selectedId)place(selectedId);});
 }
 function place(id){
-  var h=hk();if(!h)return;
-  h.charId=id;h.placedAt=Date.now();h.lastTick=Date.now();
-  h.meters={hunger:80,mood:80,energy:80,clean:80};
-  if(typeof h.aff[id]!=="number")h.aff[id]=1;
-  view="care";lastReply="";persist();render();
+ var h=hk();if(!h||!charOf(id))return;
+ tick();
+ if(h.charId)h.metersByChar[h.charId]=h.meters;
+ h.charId=id;selectedId=id;
+ if(!h.placedAtByChar[id])h.placedAtByChar[id]=Date.now();
+ h.placedAt=h.placedAtByChar[id];h.lastTick=Date.now();
+ h.meters=h.metersByChar[id]?decayMeters(h.metersByChar[id],0):{hunger:80,mood:80,energy:80,clean:80};
+ h.metersByChar[id]=h.meters;
+ if(typeof h.aff[id]!=="number")h.aff[id]=1;
+ if(currentTalk&&currentTalk.charId!==id)currentTalk=null;
+ view="care";lastReply="";persist();render();
 }
 function care(kind){
-  var h=hk();if(!h||!h.charId)return;
-  tick();
-  var before={hunger:h.meters.hunger,mood:h.meters.mood,energy:h.meters.energy,clean:h.meters.clean};
-  if(kind==="food"){h.meters.hunger=Math.min(100,h.meters.hunger+45);h.meters.mood=Math.min(100,h.meters.mood+5);lastReply="もぐもぐ……おいしい！";}
-  if(kind==="play"){h.meters.mood=Math.min(100,h.meters.mood+45);h.meters.energy=Math.max(0,h.meters.energy-10);lastReply="わーい！楽しい！";}
-  if(kind==="clean"){h.meters.clean=100;h.meters.mood=Math.min(100,h.meters.mood+10);lastReply="さっぱりした。ありがとう";}
-  if(kind==="rest"){h.meters.energy=100;lastReply="よく寝た。元気いっぱい！";}
-  if(kind==="harvest"){
-    var s=save();
-    if(h.crop.stage>=2){s.coins=(s.coins||0)+3000;s.mats=(s.mats||0)+50;h.crop={stage:0,plantedAt:0};lastReply="収穫できた！ 🪙3,000と素材50を手に入れた";}
-    else if(h.crop.stage===0){h.crop={stage:1,plantedAt:Date.now()};lastReply="種をまいた。育つのが楽しみだね";}
-    else lastReply="まだ育ってる途中だよ";
-  }
-  h.careCount++;
-  var needy=before.hunger<70||before.mood<70||before.energy<70||before.clean<70;
-  if(needy&&kind!=="harvest")h.aff[h.charId]=clampAff(affOf(h.charId)+1);
-  persist();render();
+ var h=hk();if(!h||!h.charId)return;
+ tick();
+ var before={hunger:h.meters.hunger,mood:h.meters.mood,energy:h.meters.energy,clean:h.meters.clean};
+ if(kind==="food"){h.meters.hunger=Math.min(100,h.meters.hunger+45);h.meters.mood=Math.min(100,h.meters.mood+5);lastReply="もぐもぐ……おいしい！";}
+ if(kind==="play"){h.meters.mood=Math.min(100,h.meters.mood+45);h.meters.energy=Math.max(0,h.meters.energy-10);lastReply="わーい！楽しい！";}
+ if(kind==="clean"){h.meters.clean=100;h.meters.mood=Math.min(100,h.meters.mood+10);lastReply="さっぱりした。ありがとう";}
+ if(kind==="rest"){h.meters.energy=100;lastReply="よく寝た。元気いっぱい！";}
+ if(kind==="harvest"){
+  var s=save();
+  if(h.crop.stage>=2){s.coins=(s.coins||0)+3000;s.mats=(s.mats||0)+50;h.crop={stage:0,plantedAt:0};lastReply="収穫できた！ 🪙3,000と素材50を手に入れた";}
+  else if(h.crop.stage===0){h.crop={stage:1,plantedAt:Date.now()};lastReply="種をまいた。育つのが楽しみだね";}
+  else lastReply="まだ育ってる途中だよ";
+ }
+ h.careCount++;
+ var key={food:"hunger",play:"mood",clean:"clean",rest:"energy"}[kind];
+ if(key&&before[key]<70&&h.meters[key]>before[key])h.aff[h.charId]=clampAffRaw(affRaw(h.charId)+1);
+ h.metersByChar[h.charId]=h.meters;
+ persist();
+ if(view==="farm"&&kind!=="harvest")view="care";
+ render();
 }
 function cropLabel(){
-  var h=hk();
-  if(h.crop.stage===0)return "🌰 種をまく";
-  var gh=gameHoursBetween(h.crop.plantedAt,Date.now());
-  if(gh>=24){h.crop.stage=2;return "🌾 収穫する";}
-  return "🌱 育成中（あと約"+Math.max(1,Math.ceil((24-gh)/TIME_MUL*60))+"分）";
+ var h=hk();
+ if(h.crop.stage===0)return "🌰 種をまく";
+ var gh=gameHoursBetween(h.crop.plantedAt,Date.now());
+ if(gh>=24){h.crop.stage=2;return "🌾 収穫する";}
+ return "🌱 育成中（あと約"+Math.max(1,Math.ceil((24-gh)/TIME_MUL*60))+"分）";
+}
+function meterHTML(label,key,val){
+ return '<div class="hk-meter"><span>'+label+'</span><span class="hk-bar"><i class="'+key+'" data-hk-meter="'+key+'" style="width:'+Math.round(val)+'%"></i></span></div>';
+}
+function menuButton(kind,kanji,label,extra){
+ return '<button '+(extra||"")+'><img alt="" data-hk-menu="img/hatake-shield-'+kind+'.txt"><span class="lab"><span class="kanji">'+kanji+'</span>'+label+'</span></button>';
 }
 function renderCare(){
-  var h=hk(),b=body();if(!b||!h)return;
-  tick();
-  var id=h.charId,c=charOf(id),clock=gameClock();
-  setSub(clock.label+" ／ 時間は現実の24倍");
-  var aff=affOf(id);
-  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="'+bgFor(id)+'"><div class="shade"></div>'
-    +'<div class="inner">'+faceHTML(id)
-    +'<div class="hk-name">'+esc(c?c.name:id)+' <small>'+esc(rarityOf(id))+'</small></div>'
-    +'<div><span class="hk-bubble">'+esc(lastReply||bubble())+'</span></div></div></div>'
-    +(canTalk(id)?'<div class="hk-aff">❤️ 好感度 '+aff+' / 100'+(aff>=100?" ／ 基礎ステータス+100%！":"")+'</div>':'')
-    +'<div class="hk-meters">'
-    +meterHTML("🍚 おなか","hunger",h.meters.hunger)
-    +meterHTML("😊 ごきげん","mood",h.meters.mood)
-    +meterHTML("⚡ 元気","energy",h.meters.energy)
-    +meterHTML("✨ 清潔","clean",h.meters.clean)
-    +'</div>'
-    +'<div class="hk-menu">'
-    +'<button data-hk-care="food">🍚 ごはん</button>'
-    +'<button data-hk-care="play">🎾 あそぶ</button>'
-    +'<button data-hk-care="clean">🫧 おていれ</button>'
-    +'<button data-hk-care="rest">💤 休む</button>'
-    +'<button data-hk-care="harvest">'+cropLabel()+'</button>'
-    +(canTalk(id)?'<button id="hk-talk-btn">💬 かいわ</button>':'<button disabled>💬 会話はXR/LRのみ</button>')
-    +'</div>'
-    +'<div class="hk-menu" style="grid-template-columns:1fr 1fr">'
-    +'<button id="hk-kokoro-btn">💗 こころ</button>'
-    +'<button id="hk-change-btn">🔁 キャラを替える</button>'
-    +'</div>'
-    +'<p class="hk-note">放置してもペナルティはないよ。メーターは0で止まって、好感度も下がらない。</p>';
-  hydrateArt(b);
-  b.querySelectorAll("[data-hk-care]").forEach(function(btn){
-    btn.addEventListener("click",function(){care(btn.dataset.hkCare);});
-  });
-  var tb=b.querySelector("#hk-talk-btn");
-  if(tb)tb.addEventListener("click",function(){view="talk";currentTalk=null;render();});
-  b.querySelector("#hk-kokoro-btn").addEventListener("click",function(){view="kokoro";render();});
-  b.querySelector("#hk-change-btn").addEventListener("click",function(){view="select";render();});
+ var h=hk(),b=body();if(!b||!h)return;
+ tick();
+ var id=h.charId,c=charOf(id),clock=gameClock(),aff=affOf(id),sv=save();
+ setSub(clock.label+" ／ 時間は現実の24倍");
+ var gh=gameHoursBetween(h.placedAtByChar[id]||Date.now(),Date.now());
+ var minute=Math.floor((gh%1)*60);
+ var clockText=clock.hour+":"+(minute<10?"0":"")+minute;
+ var inner='<div class="hk-hud">'
+  +'<div class="hk-lv">Lv.'+Math.max(1,Math.floor(h.careCount/20)+1)+'</div>'
+  +'<div class="hk-hudmeter"><div class="lab">❤️ げんき</div><div class="bar"><i class="genki" data-hk-meter="energy" style="width:'+Math.round(h.meters.energy)+'%"></i></div><div class="val">'+Math.round(h.meters.energy)+' / 100</div></div>'
+  +'<div class="hk-hudmeter"><div class="lab">🍴 のうりょう</div><div class="bar"><i class="nouryou" data-hk-meter="hunger" style="width:'+Math.round(h.meters.hunger)+'%"></i></div><div class="val">'+Math.round(h.meters.hunger)+' / 100</div></div>'
+  +'<div class="hk-hudside">💎 '+(sv&&typeof sv.gems==="number"?sv.gems:0)+'<br>🕐 '+clockText+'</div>'
+  +'</div>'
+  +'<div class="hk-nameplate"><b>'+esc(c?c.name:id)+'</b><small>'+esc(rarityOf(id))+'　'+esc(placeLabel(id))+'　'+esc(clock.part)
+  +(canTalk(id)?'　❤️好感度 '+aff+'/100':"")+'</small></div>'
+  +'<button class="hk-help" id="hk-help-btn" aria-label="ヘルプ">？</button>'
+  +'<div class="hk-submeters">'
+  +meterHTML("ごきげん","mood",h.meters.mood)
+  +meterHTML("清潔","clean",h.meters.clean)
+  +'</div>'
+  +'<div class="hk-bubble">'+esc(lastReply||bubble())+'</div>'
+  +charHTML(id,"hk-char")
+  +'<div class="hk-menu shield">'
+  +menuButton("food","飯","ごはん",'data-hk-care="food"')
+  +menuButton("play","遊","あそぶ",'data-hk-care="play"')
+  +menuButton("clean","湯","おていれ",'data-hk-care="clean"')
+  +(canTalk(id)?menuButton("talk","話","かいわ",'id="hk-talk-btn" class="talk"')
+               :menuButton("talk","話","会話はXR/LRのみ","disabled"))
+  +menuButton("kokoro","心","こころ",'id="hk-kokoro-btn"')
+  +menuButton("farm","畑","畑全体",'id="hk-farm-btn"')
+  +'</div>'
+  +'<div class="hk-bottomnav"><button class="on" id="hk-nav-home" aria-label="ホーム">🏠</button>'
+  +'<button id="hk-nav-star" aria-label="こころ">⭐</button>'
+  +'<button id="hk-nav-gear" aria-label="畑全体">⚙️</button></div>';
+ b.innerHTML=stageHTML(id,inner,"hk-care-stage");
+ hydrateArt(b);
+ b.querySelectorAll("[data-hk-care]").forEach(function(btn){
+  btn.addEventListener("click",function(){care(btn.dataset.hkCare);});
+ });
+ var tb=b.querySelector("#hk-talk-btn");
+ if(tb)tb.addEventListener("click",function(){view="talk";render();});
+ b.querySelector("#hk-kokoro-btn").addEventListener("click",function(){view="kokoro";render();});
+ b.querySelector("#hk-farm-btn").addEventListener("click",function(){view="farm";render();});
+ b.querySelector("#hk-help-btn").addEventListener("click",function(){view="farm";render();});
+ b.querySelector("#hk-nav-home").addEventListener("click",function(){view="care";render();});
+ b.querySelector("#hk-nav-star").addEventListener("click",function(){view="kokoro";render();});
+ b.querySelector("#hk-nav-gear").addEventListener("click",function(){view="farm";render();});
+}
+function personalityLabel(id){
+ var h=hk(),p=h.personality[id]||{kind:0,bold:0,calm:0,play:0};
+ var top=Object.keys(p).sort(function(a,c){return p[c]-p[a];})[0];
+ return {kind:"優しい",bold:"強い",calm:"穏やか",play:"遊び好き"}[top]||"穏やか";
+}
+function talkHeader(id,total){
+ var c=charOf(id);
+ return '<div class="hk-topbar"><div class="t1"><span>会話　'+esc(c?c.name:id)+'</span><span style="font-size:17px">'+(total||600)+'種</span></div>'
+  +'<div class="t2">好感度 '+affOf(id)+'　性格：'+esc(personalityLabel(id))+'</div></div>';
 }
 function renderTalk(){
-  var h=hk(),b=body();if(!b||!h)return;
-  var id=h.charId,c=charOf(id);
-  setSub("会話 ／ 好感度 "+affOf(id)+" / 100");
-  if(!currentTalk){
-    b.innerHTML='<div class="sg-card"><p class="hk-note">会話を読み込んでるよ……</p></div>';
-    loadTalks(id).then(function(list){
-      if(view!=="talk")return;
-      currentTalk=pickTalk(list,affOf(id),h.seen[id]||[]);
-      currentTalk.total=list.length;
-      renderTalk();
-    }).catch(function(){
-      if(view!=="talk")return;
-      b.innerHTML='<div class="sg-card"><b>会話は準備中だよ</b>'
-        +'<p class="hk-note">このキャラの会話は分割作成中。XRから順に手書きで増やしていくね。</p>'
-        +'<button class="sg-btn hk-big" id="hk-back-care">畑へ戻る</button></div>';
-      b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";render();});
-    });
-    return;
-  }
-  var t=currentTalk.t;
-  var turns=t.turns||[{say:t.say,choices:t.choices}];
-  var turnIdx=currentTalk.turnIdx||0;
-  var turn=turns[Math.min(turnIdx,turns.length-1)];
-  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="'+bgFor(id)+'"><div class="shade"></div>'
-    +'<div class="inner">'+faceHTML(id)
-    +'<div class="hk-name">'+esc(c?c.name:id)+'</div>'
-    +'<div class="hk-aff">❤️ 好感度 '+affOf(id)+' / 100</div></div></div>'
-    +'<div class="hk-say"><b>'+esc(t.t||"")+'</b> <small>('+(turnIdx+1)+'/'+turns.length+')</small><br>'+esc(turn.say)+'</div>'
-    +turn.choices.map(function(ch,i){
-      return '<button class="hk-choice" data-hk-choice="'+i+'">'+esc(ch[0])+'</button>';
-    }).join("")
-    +'<p class="hk-note">会話は全'+currentTalk.total+'回（目標100回・1回15〜20ラリー・手書きで分割作成中）／ 見た会話 '+((h.seen[id]||[]).length)+'回</p>'
-    +'<button class="sg-btn hk-big" id="hk-back-care">畑へ戻る</button>';
+ var h=hk(),b=body();if(!b||!h)return;
+ var id=h.charId,c=charOf(id);
+ setSub("会話 ／ 好感度 "+affOf(id)+" / 100");
+ if(currentTalk&&currentTalk.charId!==id)currentTalk=null;
+ if(!currentTalk){
+  b.innerHTML=stageHTML(id,talkHeader(id,600)+charHTML(id,"hk-talk-char")
+   +'<div class="hk-dialog"><div class="who">'+esc(c?c.name:id)+'</div><div class="say">会話を読み込んでるよ……</div></div>',"hk-talk-stage");
   hydrateArt(b);
-  b.querySelectorAll("[data-hk-choice]").forEach(function(btn){
-    btn.addEventListener("click",function(){choose(Number(btn.dataset.hkChoice));});
+  loadTalks(id).then(function(list){
+   if(view!=="talk"||hk().charId!==id)return;
+   var prog=h.talkProgress;
+   if(prog&&prog.charId===id&&list[prog.index]){
+    currentTalk={i:prog.index,t:list[prog.index],turnIdx:prog.turnIdx||0,total:list.length,charId:id};
+   }else{
+    currentTalk=pickTalk(list,affOf(id),h.seen[id]||[]);
+    currentTalk.total=list.length;currentTalk.charId=id;currentTalk.turnIdx=0;
+    h.talkProgress={charId:id,index:currentTalk.i,turnIdx:0};persist();
+   }
+   renderTalk();
+  }).catch(function(){
+   if(view!=="talk")return;
+   b.innerHTML=stageHTML(id,talkHeader(id,600)+charHTML(id,"hk-talk-char")
+    +'<div class="hk-dialog"><div class="who">'+esc(c?c.name:id)+'</div><div class="say">会話は準備中だよ。このキャラの会話は分割作成中。XRから順に手書きで増やしていくね。</div></div>'
+    +'<div class="hk-choices"><button class="hk-back" id="hk-back-care">畑へ戻る</button></div>',"hk-talk-stage");
+   hydrateArt(b);
+   b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";render();});
   });
-  b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";currentTalk=null;render();});
+  return;
+ }
+ var t=currentTalk.t,turns=t.turns||[{say:t.say,choices:t.choices}];
+ var turnIdx=currentTalk.turnIdx||0,turn=turns[Math.min(turnIdx,turns.length-1)];
+ var inner=talkHeader(id,currentTalk.total)+charHTML(id,"hk-talk-char")
+  +'<div class="hk-dialog"><div class="who">'+esc(c?c.name:id)+'</div>'
+  +'<div class="say">'+esc(turn.say)+'</div>'
+  +'<div class="sub">'+esc(t.t||"")+'（'+(turnIdx+1)+'/'+turns.length+'）／ 見た会話 '+((h.seen[id]||[]).length)+'回</div></div>'
+  +'<div class="hk-choices">'
+  +turn.choices.map(function(ch,i){return '<button class="hk-choice" data-hk-choice="'+i+'">「'+esc(ch[0])+'」</button>';}).join("")
+  +'<button class="hk-back" id="hk-back-care">畑へ戻る</button></div>';
+ b.innerHTML=stageHTML(id,inner,"hk-talk-stage");
+ hydrateArt(b);
+ b.querySelectorAll("[data-hk-choice]").forEach(function(btn){
+  btn.addEventListener("click",function(){choose(Number(btn.dataset.hkChoice));});
+ });
+ b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";render();});
 }
 function choose(i){
-  var h=hk(),id=h.charId,t=currentTalk.t;
-  var turns=t.turns||[{say:t.say,choices:t.choices}];
-  var turnIdx=currentTalk.turnIdx||0;
-  var ch=turns[Math.min(turnIdx,turns.length-1)].choices[i];
-  var before=affOf(id);
-  h.aff[id]=clampAff(before+(ch[1]||0));
-  if(!h.personality[id])h.personality[id]={kind:0,bold:0,calm:0,play:0};
-  if(ch[3]&&typeof h.personality[id][ch[3]]==="number")h.personality[id][ch[3]]++;
-  if(!h.seen[id])h.seen[id]=[];
-  var isLast=turnIdx>=turns.length-1;
-  if(isLast){
-    if(h.seen[id].indexOf(currentTalk.i)<0)h.seen[id].push(currentTalk.i);
-    h.talkCount++;
-  }
-  lastReply=ch[2]||"";
-  var b=body(),c=charOf(id);
-  var delta=h.aff[id]-before;
-  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="'+bgFor(id)+'"><div class="shade"></div>'
-    +'<div class="inner">'+faceHTML(id)
-    +'<div class="hk-name">'+esc(c?c.name:id)+'</div>'
-    +'<div class="hk-aff">❤️ 好感度 '+h.aff[id]+' / 100'+(delta>0?"（+"+delta+"）":delta<0?"（"+delta+"）":"")+'</div></div></div>'
-    +'<div class="hk-say">'+esc(lastReply)+'</div>'
-    +(h.aff[id]>=100&&before<100?'<div class="hk-say"><b>🎉 好感度100！ 基礎ステータスが100%上昇した！</b></div>':"")
-    +'<button class="sg-btn hk-big" id="hk-next-talk">'+(isLast?"もう少し話す":"つづける（"+(turnIdx+2)+"/"+turns.length+"）")+'</button>'
-    +'<button class="sg-btn hk-big" id="hk-back-care">畑へ戻る</button>';
-  hydrateArt(b);
-  persist();
-  b.querySelector("#hk-next-talk").addEventListener("click",function(){
-    if(isLast){currentTalk=null;}else{currentTalk.turnIdx=turnIdx+1;}
-    renderTalk();
-  });
-  b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";currentTalk=null;render();});
+ var h=hk(),id=h.charId,t=currentTalk.t,c=charOf(id);
+ var turns=t.turns||[{say:t.say,choices:t.choices}];
+ var turnIdx=currentTalk.turnIdx||0;
+ var ch=turns[Math.min(turnIdx,turns.length-1)].choices[i];
+ var before=affRaw(id);
+ var delta=(ch[1]||0)/turns.length;
+ h.aff[id]=clampAffRaw(before+delta);
+ if(!h.personality[id])h.personality[id]={kind:0,bold:0,calm:0,play:0};
+ if(ch[3]&&typeof h.personality[id][ch[3]]==="number")h.personality[id][ch[3]]++;
+ if(!h.seen[id])h.seen[id]=[];
+ var isLast=turnIdx>=turns.length-1;
+ if(isLast){
+  if(h.seen[id].indexOf(currentTalk.i)<0)h.seen[id].push(currentTalk.i);
+  h.talkCount++;h.talkProgress=null;
+ }else{
+  h.talkProgress={charId:id,index:currentTalk.i,turnIdx:turnIdx+1};currentTalk.turnIdx=turnIdx+1;
+ }
+ lastReply=ch[2]||"";
+ var shownDelta=Math.round((h.aff[id]-before)*10)/10;
+ var inner=talkHeader(id,currentTalk.total)+charHTML(id,"hk-talk-char")
+  +'<div class="hk-dialog"><div class="who">'+esc(c?c.name:id)+'</div>'
+  +'<div class="say">'+esc(lastReply)+'</div>'
+  +'<div class="sub">好感度 '+affOf(id)+' / 100'+(shownDelta>0?"（+"+shownDelta+"）":shownDelta<0?"（"+shownDelta+"）":"")
+  +(h.aff[id]>=100&&before<100?" ／ 🎉 基礎ステータスが100%上昇した！":"")+'</div></div>'
+  +'<div class="hk-choices"><button class="hk-choice" id="hk-next-talk">'+(isLast?"もう少し話す":"つづける（"+(turnIdx+2)+"/"+turns.length+"）")+'</button>'
+  +'<button class="hk-back" id="hk-back-care">畑へ戻る</button></div>';
+ body().innerHTML=stageHTML(id,inner,"hk-talk-stage");
+ hydrateArt(body());persist();
+ body().querySelector("#hk-next-talk").addEventListener("click",function(){
+  if(isLast)currentTalk=null;
+  renderTalk();
+ });
+ body().querySelector("#hk-back-care").addEventListener("click",function(){view="care";render();});
 }
 function renderKokoro(){
-  var h=hk(),b=body();if(!b||!h)return;
-  var id=h.charId,c=charOf(id),p=h.personality[id]||{kind:0,bold:0,calm:0,play:0};
-  setSub("こころ ／ 記録");
-  var top=Object.keys(p).sort(function(a,c2){return p[c2]-p[a];})[0];
-  var topLabel={kind:"優しさ",bold:"強さ",calm:"落ち着き",play:"遊び心"}[top];
-  b.innerHTML='<div class="sg-card"><b style="font-size:22px">💗 '+esc(c?c.name:id)+' のこころ</b>'
-    +(canTalk(id)?'<div class="hk-aff">❤️ 好感度 '+affOf(id)+' / 100'+(affOf(id)>=100?" ／ 基礎ステータス+100%":"")+'</div>':'')
-    +'<p class="hk-note">性格の傾向: '+esc(topLabel)+'（優しさ'+p.kind+' ／ 強さ'+p.bold+' ／ 落ち着き'+p.calm+' ／ 遊び心'+p.play+'）<br>'
-    +'会話した回数: '+h.talkCount+'回 ／ 見た会話: '+((h.seen[id]||[]).length)+'種<br>'
-    +'お世話した回数: '+h.careCount+'回<br>'+esc(gameClock().label)+'</p>'
-    +'<button class="sg-btn hk-big" id="hk-back-care">畑へ戻る</button></div>';
-  b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";render();});
+ var h=hk(),b=body();if(!b||!h)return;
+ var id=h.charId,c=charOf(id),p=h.personality[id]||{kind:0,bold:0,calm:0,play:0};
+ setSub("こころ ／ 記録");
+ var inner='<div class="hk-topbar"><div class="t1"><span>こころ</span>'
+  +(canTalk(id)?'<span class="hk-affpill">好感度 '+affOf(id)+'/100</span>':"")+'</div>'
+  +'<div class="t2">'+esc(c?c.name:id)+'　性格：'+esc(personalityLabel(id))+'</div></div>'
+  +charHTML(id,"hk-talk-char")
+  +'<div class="hk-panel"><h3>💗 '+esc(c?c.name:id)+' のこころ</h3>'
+  +'<p class="hk-note">性格の傾向：'+esc(personalityLabel(id))+'（優しさ'+p.kind+' ／ 強さ'+p.bold+' ／ 落ち着き'+p.calm+' ／ 遊び心'+p.play+'）<br>'
+  +(canTalk(id)?'好感度：'+affOf(id)+' / 100'+(affRaw(id)>=100?" ／ 基礎ステータス+100%":"")+'<br>':"")
+  +'会話した回数：'+h.talkCount+'回 ／ 見た会話：'+((h.seen[id]||[]).length)+'種<br>'
+  +'お世話した回数：'+h.careCount+'回<br>'+esc(gameClock().label)+'</p>'
+  +'<div class="hk-actions"><button class="primary" id="hk-back-care">畑へ戻る</button></div></div>';
+ b.innerHTML=stageHTML(id,inner,"hk-talk-stage");
+ hydrateArt(b);
+ b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";render();});
+}
+function renderFarm(){
+ var h=hk(),b=body();if(!b||!h)return;
+ tick();
+ var id=h.charId,c=charOf(id);
+ setSub("畑全体 ／ "+gameClock().label);
+ var inner='<div class="hk-topbar"><div class="t1"><span>畑全体</span></div>'
+  +'<div class="t2">'+esc(placeLabel(id))+'　'+esc(gameClock().label)+'　時間は現実の24倍</div></div>'
+  +'<div class="hk-panel"><h3>🌱 '+(c?esc(c.name):"")+' の畑</h3>'
+  +'<p class="hk-note">'+esc(lastReply||"放置してもペナルティはないよ。メーターは0で止まって、好感度も下がらない。")+'</p>'
+  +'<div class="hk-actions">'
+  +'<button data-hk-care="rest">💤 休む（元気回復）</button>'
+  +'<button data-hk-care="harvest">'+cropLabel()+'</button>'
+  +'<button id="hk-change-btn">🔁 キャラを替える</button>'
+  +'<button class="primary" id="hk-back-care">畑へ戻る</button>'
+  +'</div></div>';
+ b.innerHTML=stageHTML(id,inner,"hk-talk-stage");
+ hydrateArt(b);
+ b.querySelectorAll("[data-hk-care]").forEach(function(btn){
+  btn.addEventListener("click",function(){care(btn.dataset.hkCare);});
+ });
+ b.querySelector("#hk-change-btn").addEventListener("click",function(){selectedId=id;view="select";render();});
+ b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";render();});
 }
 function render(){
-  var h=hk();if(!h)return;
-  if(!h.charId||view==="select")renderSelect();
-  else if(view==="talk")renderTalk();
-  else if(view==="kokoro")renderKokoro();
-  else renderCare();
+ var h=hk();if(!h)return;
+ if(!h.charId||view==="select")renderSelect();
+ else if(view==="talk")renderTalk();
+ else if(view==="kokoro")renderKokoro();
+ else if(view==="farm")renderFarm();
+ else renderCare();
 }
 function open(){
-  view="care";currentTalk=null;
-  if(window.SG&&SG.goScreen)SG.goScreen("scr-farm");
-  else if(typeof showScreen==="function")showScreen("scr-farm");
-  render();wasActive=true;
+ view="care";
+ if(window.SG&&SG.goScreen)SG.goScreen("scr-farm");
+ else if(typeof showScreen==="function")showScreen("scr-farm");
+ render();wasActive=true;
 }
-/* 画面が開かれたら描画（メインのタイル・下部ナビ経由でも効く） */
-var wasActive=false;
+var wasActive=false,lastMeterUpdate=0;
 setInterval(function(){
-  var sec=document.getElementById("scr-farm");
-  if(!sec)return;
-  var active=sec.classList.contains("active");
-  if(active&&!wasActive)render();
-  /* 画面外・タブ非表示時はGIFを止める */
-  document.querySelectorAll("#scr-farm [data-hk-gif]").forEach(function(img){
-    if(active&&!document.hidden){if(img.dataset.hkGifSrc&&img.src!==img.dataset.hkGifSrc)img.src=img.dataset.hkGifSrc;}
-    else if(img.src)img.removeAttribute("src");
+ var sec=document.getElementById("scr-farm");
+ if(!sec)return;
+ var active=sec.classList.contains("active");
+ if(active&&!wasActive)render();
+ document.querySelectorAll("#scr-farm [data-hk-gif]").forEach(function(img){
+  if(active&&!document.hidden){if(img.dataset.hkGifSrc&&img.src!==img.dataset.hkGifSrc)img.src=img.dataset.hkGifSrc;}
+  else if(img.src)img.removeAttribute("src");
+ });
+ if(active&&view==="care"&&Date.now()-lastMeterUpdate>30000){
+  lastMeterUpdate=Date.now();tick();
+  var h=hk();
+  if(h)document.querySelectorAll("#scr-farm [data-hk-meter]").forEach(function(el){
+   el.style.width=Math.round(h.meters[el.dataset.hkMeter])+"%";
   });
-  wasActive=active;
+ }
+ wasActive=active;
 },600);
-window.__HATAKE={open:open,render:render,hk:hk,affOf:affOf,canTalk:canTalk,statMulFor:statMulFor,
-  decayMeters:decayMeters,gameHoursBetween:gameHoursBetween,pickTalk:pickTalk,clampAff:clampAff,TIME_MUL:TIME_MUL};
+window.__HATAKE={open:open,render:render,hk:hk,affOf:affOf,affRaw:affRaw,canTalk:canTalk,statMulFor:statMulFor,
+ decayMeters:decayMeters,gameHoursBetween:gameHoursBetween,pickTalk:pickTalk,clampAff:clampAff,
+ cardArtFor:cardArtFor,bgFor:bgFor,TIME_MUL:TIME_MUL};
 }catch(e){if(window.console)console.warn("hatake",e);}
 })();
 </script>
