@@ -26443,6 +26443,7 @@ var PANELS=[
  {id:"story",img:"img/panel-story.txt",name:"📖 ストーリー",sub:"第1話〜第5話＋Season1・2リメイク",go:"scr-sgstory"},
  {id:"mugen",img:"img/panel-mugen.txt",name:"🏯 無限城",sub:"5000階＋難易度Hell100万階",act:"mugen"},
  {id:"toki",img:"img/panel-toki.txt",name:"⏳ 精神と時の部屋",sub:"全ステ一律100・1000階",act:"toki"},
+ {id:"budokai",img:"img/panel-budokai.txt",name:"🥋 天下一武道会",sub:"Rのみ・1000階",act:"budokai",badge:"NEW"}, /* budokai-20261215 */
  {id:"gacha",img:"img/panel-gacha.txt",name:"🎰 ガチャ",sub:"キャラ・武器・防具",go:"scr-gacha",badge:"NEW"},
  {id:"formation",img:"img/panel-formation.txt",name:"👥 編成・装備",sub:"5体選択＋武器・防具",go:"scr-formation"},
  {id:"enhance",img:"img/panel-enhance.txt",name:"🔨 強化",sub:"レベル上げ・覚醒・一括MAX",go:"scr-enhance"},
@@ -26460,6 +26461,7 @@ function panelSub(p){
   if(p.id==="toki"&&tokiLocked())return "🔒 無限城最終階クリアで解放";
   if(p.id==="mugen"&&window.__MUGEN){try{var m=__MUGEN.mg();if((m.best||0)>0)return "最高到達 "+__MUGEN.floorLabel(Math.min(__MUGEN.MAXF,m.best))+" ／ Hell100万階まで";}catch(e){}}
   if(p.id==="toki"&&window.__TOKI){try{var t=__TOKI.tk();if((t.best||0)>0)return "最高到達 "+t.best+"階 ／ 全1000階";}catch(e){}}
+  if(p.id==="budokai"&&window.__BUDOKAI){try{var b=__BUDOKAI.bk();if((b.best||0)>0)return "最高到達 "+b.best+"階 ／ Rのみ・全1000階";}catch(e){}} /* budokai-20261215 */
   return p.sub;
 }
 function go(id){
@@ -26470,6 +26472,7 @@ function act(p){
   try{if(typeof ac==="function")ac();}catch(e){}
   if(p.act==="mugen"){if(window.__MUGEN)__MUGEN.open();return;}
   if(p.act==="toki"){if(window.__TOKI)__TOKI.open();return;}
+  if(p.act==="budokai"){if(window.__BUDOKAI)__BUDOKAI.open();return;} /* budokai-20261215 */
   if(p.act==="fx"){var b=document.getElementById("btn-fx");if(b)b.click();return;}
   if(p.act==="codex"){var c=document.getElementById("btn-codex");if(c)c.click();return;}
   if(p.act==="badge"||p.act==="gradeup"){
@@ -26554,6 +26557,1001 @@ setInterval(function(){
 },4000);
 window.__TITLE_MAIN={render:renderTitleMain,panels:PANELS};
 }catch(e){if(window.console)console.warn("title-main",e);}
+})();
+</script>
+
+
+<!-- budokai-20261215: 天下一武道会（たろ指示 2026-12-15 14:48）
+     使用キャラはRのみ。専用編成画面でRを編成し装備を付けてスタート。
+     レベル覚醒MAX（Lv10000・覚醒10）のRのみ出場可能。1000階MAX、敵はRのみ固定編成で
+     1階増えるごとに+0.5%ずつ強くなる（複利。1000階で約145倍）。圧勝スキップ無し。 -->
+<style>
+#scr-budokai .bk-floor{font-size:64px;font-weight:900;line-height:1.05;text-align:center}
+#scr-budokai .bk-sub{text-align:center;opacity:.85;margin:4px 0 14px}
+#scr-budokai .bk-start{width:100%;min-height:56px;margin-top:10px;font-size:18px}
+#scr-budokai .bk-row{display:flex;gap:10px}#scr-budokai .bk-row>*{flex:1}
+#scr-budokai .bk-foes{margin:12px 0 4px;text-align:left}
+#scr-budokai .bk-foes>summary{cursor:pointer;font-weight:900;padding:8px 2px;list-style:none}
+#scr-budokai .bk-foes>summary::-webkit-details-marker{display:none}
+#scr-budokai .bk-foe{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:6px 0;padding:8px 10px;text-align:left;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:12px}
+#scr-budokai .bk-foe .ic{font-size:26px;line-height:1}
+#scr-budokai .bk-foe .nm{flex:1;min-width:0}
+#scr-budokai .bk-foe .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr-budokai .bk-foe .nm small{opacity:.8}
+#scr-budokai .bk-boss{color:#ffb3c2;font-size:11px;font-weight:900}
+#scr-budokai .bk-member{margin:8px 0;padding:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:12px}
+#scr-budokai .bk-member .hd{display:flex;align-items:center;gap:10px}
+#scr-budokai .bk-member .ic{font-size:30px;line-height:1}
+#scr-budokai .bk-member .nm{flex:1;min-width:0}
+#scr-budokai .bk-member .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr-budokai .bk-member .nm small{opacity:.85}
+#scr-budokai .bk-slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#scr-budokai .bk-slot{min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;cursor:pointer;font-size:12px}
+#scr-budokai .bk-cands{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+#scr-budokai .bk-cand{min-height:64px;padding:8px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:inherit;cursor:pointer;text-align:center}
+#scr-budokai .bk-cand .ic{font-size:24px;display:block}
+#scr-budokai .bk-cand b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr-budokai .bk-cand small{font-size:11px;opacity:.85}
+#scr-budokai .bk-cand.sel{border-color:#ffd94d;background:rgba(255,217,77,.16)}
+#scr-budokai .bk-cand:disabled{opacity:.45;cursor:not-allowed}
+#ab-btn-budokai-stop{border-color:#e83e6b;color:#ffb3c2}
+@media (prefers-reduced-motion:reduce){#scr-budokai *{animation:none!important;transition:none!important}}
+</style>
+<script>
+"use strict";
+(function(){
+try{
+var MAXF=1000,LV_MAX=10000,AWAKE_MAX=10;
+var state={active:false,floor:1,pendingNext:0,timer:0,savedParty:null};
+function save(){return (window.SG&&SG.save)||null;}
+function bk(){
+  var s=save();if(!s)return{party:[],best:0,floor:1,cleared:false};
+  if(!s.budokai||typeof s.budokai!=="object")s.budokai={party:[],best:0,floor:1,cleared:false};
+  var b=s.budokai;
+  if(!Array.isArray(b.party))b.party=[];
+  b.party=b.party.slice(0,5);
+  if((b.best||0)>=MAXF){b.cleared=true;b.floor=MAXF;}
+  else if((b.floor||1)<1)b.floor=1;
+  else if(b.floor>MAXF)b.floor=MAXF;
+  return b;
+}
+function persist(){
+  var s=save();if(!s)return;
+  try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}
+  try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+function esc(t){return String(t).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fmt(n){return Math.floor(Math.abs(Number(n)||0)).toLocaleString("ja-JP");}
+function codex(){return (window.SG&&SG.CODEX)||[];}
+function charOf(id){return codex().find(function(c){return c.id===id;});}
+function rarityOf(id){
+  var g=(window.SG&&SG.GACHA_RARITY)||{};
+  if(g[id])return g[id];
+  var c=charOf(id);return c?c.rarity:"R";
+}
+function lvOf(id){var s=save();return (s&&s.chars[id]&&s.chars[id].lv)||1;}
+function awakeOf(id){var s=save();return (s&&s.chars[id]&&s.chars[id].awake)||0;}
+function isR(id){return rarityOf(id)==="R";}
+function eligible(id){
+  var s=save();
+  return !!(s&&s.chars[id]&&isR(id)&&lvOf(id)>=LV_MAX&&awakeOf(id)>=AWAKE_MAX);
+}
+function ineligibleReason(id){
+  if(!isR(id))return rarityOf(id)+"は出場不可（Rのみ）";
+  var r=[];
+  if(lvOf(id)<LV_MAX)r.push("Lv"+fmt(lvOf(id))+"/"+fmt(LV_MAX));
+  if(awakeOf(id)<AWAKE_MAX)r.push("覚醒"+awakeOf(id)+"/"+AWAKE_MAX);
+  return r.length?r.join("・")+"（MAXで出場可）":"";
+}
+function ownedR(){
+  var s=save();if(!s)return[];
+  return Object.keys(s.chars).filter(function(id){return charOf(id)&&isR(id);});
+}
+function rPool(){return codex().filter(function(c){return isR(c.id);}).map(function(c){return c.id;});}
+function party(){return bk().party.slice();}
+function partyReady(){var p=party();return p.length===5&&p.every(eligible);}
+function seededRand(seed){
+  var a=(seed*2654435761)>>>0;
+  return function(){a|=0;a=(a+0x6D2B79F5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};
+}
+function enemiesFor(f){
+  f=Math.max(1,Math.min(MAXF,Math.floor(f)||1));
+  var pool=rPool(),rnd=seededRand(f*7919+13),out=[];
+  for(var i=0;i<5;i++)out.push(pool[Math.floor(rnd()*pool.length)]);
+  return out;
+}
+function enemyMul(f){
+  f=Math.max(1,Math.min(MAXF,Math.floor(f)||1));
+  return Math.pow(1.005,f-1);
+}
+function reward(f){return{mats:500+f*50,coins:1000+f*100,gems:(f%10===0?50:5)+(f%100===0?500:0),exp:50+f};}
+function ensureScreen(){
+  if(document.getElementById("scr-budokai"))return;
+  var sec=document.createElement("section");
+  sec.id="scr-budokai";sec.className="screen sg-screen";
+  sec.innerHTML='<div class="sg-head"><button class="sg-back" id="bk-back" aria-label="メインへ戻る">←</button>'
+    +'<div><div class="sg-title">🥋 天下一武道会</div><div class="sg-sub">Rのみ・Lv覚醒MAXのみ出場可・全1000階</div></div>'
+    +'<div class="sg-wallet" data-wallet></div></div>'
+    +'<div class="sg-scroll" id="sg-budokai-body"></div>';
+  var tk=document.getElementById("scr-toki");
+  if(tk&&tk.parentNode)tk.parentNode.insertBefore(sec,tk.nextSibling);
+  else document.body.appendChild(sec);
+  sec.querySelector("#bk-back").addEventListener("click",function(){
+    state.active=false;
+    if(window.SG&&SG.goScreen)SG.goScreen("scr-main");
+    else if(typeof showScreen==="function")showScreen("scr-main");
+  });
+}
+function equipName(cid,slotId){
+  var s=save(),eq=s&&s.equipped&&s.equipped[cid]&&s.equipped[cid][slotId];
+  if(!eq)return"なし";
+  var e=(window.SG&&SG.EQUIP||{})[eq];
+  return e?e.icon+" "+e.name:eq;
+}
+function renderBudokai(){
+  ensureScreen();
+  var b=bk(),body=document.getElementById("sg-budokai-body");
+  var nextF=Math.min(MAXF,Math.max(1,b.floor||1));
+  var mul=enemyMul(nextF),r=reward(nextF);
+  var p=party(),ready=partyReady();
+  var foes=enemiesFor(nextF);
+  var foeRows=foes.map(function(id,i){
+    var c=charOf(id)||{name:id,emoji:"❓",form:""};
+    return '<div class="bk-foe"><span class="ic">'+esc(c.emoji||"❓")+'</span>'
+      +'<span class="nm"><b>'+esc(c.name)+(i===0?' <span class="bk-boss">BOSS</span>':"")+'</b>'
+      +'<small><span class="r-R">R</span> ／ '+esc(c.form||"")+'</small></span></div>';
+  }).join("");
+  var slots=(window.SG&&SG.SLOTS)||[];
+  var memberRows=p.map(function(id,i){
+    var c=charOf(id)||{name:id,emoji:"❓"};
+    var ok=eligible(id);
+    return '<div class="bk-member"><div class="hd"><span class="ic">'+esc(c.emoji||"❓")+'</span>'
+      +'<span class="nm"><b>'+(i+1)+'. '+esc(c.name)+'</b>'
+      +'<small>R ／ Lv'+fmt(lvOf(id))+' ／ 覚醒'+awakeOf(id)+(ok?"":" ／ ⚠️ "+esc(ineligibleReason(id)))+'</small></span>'
+      +'<button type="button" class="sg-btn" data-bk-remove="'+esc(id)+'">外す</button></div>'
+      +'<div class="bk-slots">'+slots.map(function(sl){
+          return '<button type="button" class="bk-slot" data-bk-equip="'+esc(id)+'|'+esc(sl.id)+'">'
+            +esc(sl.icon+" "+sl.name)+"："+esc(equipName(id,sl.id))+'</button>';
+        }).join("")+'</div></div>';
+  }).join("");
+  var cands=ownedR().sort(function(a,b2){
+    var ea=eligible(a)?0:1,eb=eligible(b2)?0:1;
+    if(ea!==eb)return ea-eb;
+    return lvOf(b2)-lvOf(a);
+  });
+  var candRows=cands.slice(0,120).map(function(id){
+    var c=charOf(id)||{name:id,emoji:"❓"};
+    var ok=eligible(id),sel=p.indexOf(id)>=0;
+    return '<button type="button" class="bk-cand'+(sel?" sel":"")+'" data-bk-cand="'+esc(id)+'"'+(ok?"":" disabled")+'>'
+      +'<span class="ic">'+esc(c.emoji||"❓")+'</span><b>'+esc(c.name)+'</b>'
+      +'<small>'+(sel?"編成中":(ok?"LvMAX・覚醒MAX":esc(ineligibleReason(id))))+'</small></button>';
+  }).join("");
+  var eligCount=cands.filter(eligible).length;
+  body.innerHTML=
+    '<div class="sg-card"><div class="bk-sub">最高到達</div>'
+    +'<div class="bk-floor">'+fmt(Math.min(MAXF,b.best||0))+'<small style="font-size:24px"> 階</small></div>'
+    +'<div class="bk-sub">'+(b.cleared?"🏆 1000階制覇済み ― 天下一武道会、完全制覇！":"全1000階 ／ 敵はRのみ・階ごとに固定編成")+'</div>'
+    +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+fmt(nextF)+'階</b><br>'
+    +'ルール：使用キャラはRのみ。レベル覚醒MAX（Lv'+fmt(LV_MAX)+'・覚醒'+AWAKE_MAX+'）のRだけが出場できます。装備は有効。<br>'
+    +'敵は1階が基準（味方平均と同等のステータス）で、1階ごとに+0.5%ずつ強くなります（この階は約'+mul.toFixed(3)+'倍）。<br>'
+    +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
+    +'<details class="bk-foes" open><summary>👹 次の階（'+fmt(nextF)+'階）の敵 ― 固定編成</summary>'
+    +foeRows
+    +'<p class="sg-note">表示の敵がそのまま出現します。圧勝スキップはありません。勝つたびに次の階へ1つだけ進みます。</p></details>'
+    +'</div>'
+    +'<div class="sg-card"><div class="bk-sub">🥋 専用編成（'+p.length+'/5体）</div>'
+    +(p.length?memberRows:'<p class="sg-note" style="text-align:center">まだ編成されていません。下の候補からLv覚醒MAXのRを選んでください。</p>')
+    +'<div class="bk-row"><button type="button" class="sg-btn bk-start" id="bk-autofill">おまかせ編成</button>'
+    +'<button type="button" class="sg-btn bk-start" id="bk-bulk-equip">一括装備（最適）</button>'
+    +'<button type="button" class="sg-btn bk-start" id="bk-bulk-unequip">一括外し</button></div>'
+    +'<p class="sg-note">出場可能なR：'+fmt(eligCount)+'体'+(eligCount<5?"（あと"+(5-eligCount)+"体をLv覚醒MAXにすると出場できます。強化画面で一括MAX）":"")+'</p>'
+    +'<div class="bk-cands">'+candRows+'</div>'
+    +(cands.length>120?'<p class="sg-note">候補は出場可能なRを先頭に120体まで表示しています（全'+fmt(cands.length)+'体）。Lv覚醒MAXにすると上位に表示されます。</p>':"")
+    +'</div>'
+    +'<div class="sg-card">'
+    +'<button type="button" class="sg-btn primary bk-start" id="bk-start-next"'+(ready?"":" disabled")+'>▶ '+fmt(nextF)+'階から挑戦（全オート）</button>'
+    +'<div class="bk-row"><button type="button" class="sg-btn bk-start" id="bk-start-1"'+(ready?"":" disabled")+'>1階から</button>'
+    +((b.best||0)>1?'<button type="button" class="sg-btn bk-start" id="bk-start-best"'+(ready?"":" disabled")+'>最高到達 '+fmt(Math.min(MAXF,b.best))+'階から</button>':"")
+    +'</div>'
+    +(ready?"":'<p class="sg-note" style="text-align:center">Lv覚醒MAXのRを5体編成すると挑戦できます。</p>')
+    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ1つだけ自動で進みます（圧勝スキップはありません）。負けたらその階で停止し、到達記録が保存されます。</p>'
+    +'</div>';
+  body.querySelectorAll("[data-bk-cand]").forEach(function(el){
+    el.addEventListener("click",function(){toggleCand(el.getAttribute("data-bk-cand"));});
+  });
+  body.querySelectorAll("[data-bk-remove]").forEach(function(el){
+    el.addEventListener("click",function(){
+      var id=el.getAttribute("data-bk-remove");
+      bk().party=party().filter(function(x){return x!==id;});
+      persist();renderBudokai();
+    });
+  });
+  body.querySelectorAll("[data-bk-equip]").forEach(function(el){
+    el.addEventListener("click",function(){
+      var parts=el.getAttribute("data-bk-equip").split("|");
+      if(window.SG&&SG.openEquipPicker)SG.openEquipPicker(parts[0],parts[1]);
+      watchModal();
+    });
+  });
+  document.getElementById("bk-autofill").addEventListener("click",autoFill);
+  document.getElementById("bk-bulk-equip").addEventListener("click",function(){withPartySwap(function(){
+    if(window.SG&&SG.bulkEquipOptimal)SG.bulkEquipOptimal();
+  });renderBudokai();});
+  document.getElementById("bk-bulk-unequip").addEventListener("click",function(){withPartySwap(function(){
+    if(window.SG&&SG.bulkUnequip)SG.bulkUnequip();
+  });renderBudokai();});
+  var sn=document.getElementById("bk-start-next");
+  if(sn)sn.addEventListener("click",function(){startRun(nextF);});
+  var s1=document.getElementById("bk-start-1");
+  if(s1)s1.addEventListener("click",function(){startRun(1);});
+  var sb=document.getElementById("bk-start-best");
+  if(sb)sb.addEventListener("click",function(){startRun(Math.min(MAXF,b.best||1));});
+  try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+function watchModal(){
+  var tries=0;
+  (function poll(){
+    var m=document.getElementById("sg-modal");
+    if(m&&m.classList.contains("on")){if(++tries<600)setTimeout(poll,300);return;}
+    var scr=document.getElementById("scr-budokai");
+    if(scr&&scr.classList.contains("active"))renderBudokai();
+  })();
+}
+function toggleCand(id){
+  if(!eligible(id)){
+    try{if(typeof toast==="function")toast("⚠️ "+ineligibleReason(id));}catch(e){}
+    return;
+  }
+  var p=party(),i=p.indexOf(id);
+  if(i>=0)p.splice(i,1);
+  else{
+    if(p.length>=5){
+      try{if(typeof toast==="function")toast("編成は5体までです。先に1体外してください");}catch(e){}
+      return;
+    }
+    p.push(id);
+  }
+  bk().party=p;persist();renderBudokai();
+}
+function autoFill(){
+  var p=ownedR().filter(eligible).sort(function(a,b2){
+    var pa=(window.SG&&SG.charPower)?SG.charPower(a):0;
+    var pb=(window.SG&&SG.charPower)?SG.charPower(b2):0;
+    return pb-pa;
+  }).slice(0,5);
+  bk().party=p;persist();renderBudokai();
+  try{if(typeof toast==="function")toast(p.length===5?"🥋 おまかせ編成完了":"出場可能なRが"+p.length+"体しかいません");}catch(e){}
+}
+function withPartySwap(fn){
+  var s=save();if(!s)return;
+  var orig=s.party;
+  s.party=party();
+  try{fn();}finally{s.party=orig;}
+  persist();
+}
+function openBudokai(){
+  renderBudokai();
+  if(typeof showScreen==="function")showScreen("scr-budokai");
+}
+function startRun(f){
+  if(!partyReady()){
+    try{if(typeof toast==="function")toast("⚠️ Lv覚醒MAXのRを5体編成してください");}catch(e){}
+    return;
+  }
+  state.active=true;
+  startFloor(Math.max(1,Math.min(MAXF,f)));
+}
+function scaleEnemies(f){
+  var mul=enemyMul(f);
+  var allies=AB.units.filter(function(u){return u.side==="ally";});
+  var foes=AB.units.filter(function(u){return u.side==="enemy";});
+  if(!allies.length||!foes.length)return;
+  var avgHp=allies.reduce(function(a,u){return a+u.maxhp;},0)/allies.length;
+  var avgAtk=allies.reduce(function(a,u){return a+u.atk;},0)/allies.length;
+  var avgDef=allies.reduce(function(a,u){return a+u.def;},0)/allies.length;
+  var avgSpd=allies.reduce(function(a,u){return a+u.spd;},0)/allies.length;
+  var foeIds=enemiesFor(f);
+  foes.forEach(function(u){
+    u.maxhp=avgHp*mul;u.hp=u.maxhp;
+    u.atk=avgAtk*mul;
+    u.def=Math.min(.72,avgDef);
+    u.spd=avgSpd;
+    u.boss=(u.idx===0);
+    u.sgCharId=foeIds[u.idx];u.sgCodexId=u.sgCharId;
+    u.budokaiMul=mul;
+  });
+}
+function startFloor(f){
+  if(!state.active)return;
+  if(!partyReady()){state.active=false;openBudokai();return;}
+  state.floor=f;
+  var foeIds=enemiesFor(f),p=party();
+  AB_CONFIGS["BUDOKAI"]={stage:"🥋 天下一武道会 "+fmt(f)+"階 / 1,000",mode:"win",scale:.5,
+    allies:p.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
+    enemies:foeIds.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
+    enemyNames:foeIds.map(function(id){var c=charOf(id);return c?c.name:id;}),
+    note:"天下一武道会"+fmt(f)+"階。Rのみ・Lv覚醒MAXのみ。敵は約"+enemyMul(f).toFixed(3)+"倍。",
+    winSub:fmt(f)+"階を突破した！",loseSub:fmt(f)+"階で力尽きた……。"};
+  try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
+  /* 専用編成を味方に反映（装備・レベル・覚醒は通常ルール） */
+  var s=save();
+  state.savedParty=s?s.party:null;
+  if(s)s.party=p.slice();
+  initAutoBattle({id:"BUDOKAI",title:"天下一武道会 "+fmt(f)+"階",pre:[],post:[],ending:null},false);
+  AB.demo=true;
+  scaleEnemies(f);
+  try{abRenderUnits();abUpdatePower();}catch(e){}
+  addStopButton();
+  if(typeof abLog==="function")abLog("🥋 天下一武道会 "+fmt(f)+"階 ― Rのみ・敵約"+enemyMul(f).toFixed(3)+"倍");
+  setTimeout(function(){
+    if(!state.active||AB.over)return;
+    try{abStart();}catch(e){}
+  },60);
+}
+function restoreParty(){
+  var s=save();
+  if(s&&state.savedParty)s.party=state.savedParty;
+  state.savedParty=null;
+}
+function addStopButton(){
+  var row=document.querySelector(".ab-ctrls");
+  if(!row||document.getElementById("ab-btn-budokai-stop"))return;
+  var btn=document.createElement("button");
+  btn.type="button";btn.className="ab-ctrl";btn.id="ab-btn-budokai-stop";
+  btn.innerHTML="🥋<small>やめる</small>";
+  btn.addEventListener("click",function(){
+    state.active=false;clearTimeout(state.timer);
+    AB.running=false;AB.over=true;cancelAnimationFrame(AB.raf);
+    restoreParty();
+    var res=document.getElementById("ab-result");if(res)res.classList.remove("on");
+    var field=document.getElementById("ab-field");if(field)field.classList.remove("sg-battling");
+    try{if(typeof BGM!=="undefined")BGM.setMode("story");}catch(e){}
+    openBudokai();
+  });
+  row.appendChild(btn);
+}
+function removeStopButton(){var b=document.getElementById("ab-btn-budokai-stop");if(b)b.remove();}
+function grant(f){
+  var s=save(),r=reward(f);
+  if(s){s.mats=(s.mats||0)+r.mats;s.coins=(s.coins||0)+r.coins;s.gems=(s.gems||0)+r.gems;
+    s.exp=(s.exp||0)+r.exp;s.playerLv=s.playerLv||1;
+    while(s.exp>=s.playerLv*100){s.exp-=s.playerLv*100;s.playerLv++;}}
+  return r;
+}
+if(typeof abFinish==="function"&&!abFinish.__budokaiWrapped){
+  var origFinish=abFinish;
+  var wrappedFinish=function(result){
+    var isBk=state.active&&AB.ep&&AB.ep.id==="BUDOKAI";
+    if(!isBk)return origFinish(result);
+    var f=state.floor,b=bk();
+    origFinish(result);
+    restoreParty();
+    var btn=document.getElementById("ab-result-btn");
+    var retry=document.getElementById("ab-result-retry");
+    var sub=document.getElementById("ab-result-sub");
+    if(result==="win"){
+      var tot=grant(f);
+      b.best=Math.max(b.best||0,f);
+      if(f>=MAXF){b.cleared=true;b.floor=MAXF;}
+      else b.floor=f+1;
+      persist();
+      if(sub)sub.innerHTML=fmt(f)+"階突破！"
+        +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
+        +(f>=MAXF?"<br><b>🏆 1000階制覇！天下一武道会、完全制覇！</b>":"");
+      if(btn){btn.textContent=f>=MAXF?"天下一武道会へ戻る":"次の階へ ▶";
+        btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
+          if(f>=MAXF){state.active=false;removeStopButton();openBudokai();}
+          else startFloor(f+1);};}
+      if(retry)retry.style.display="none";
+      if(f<MAXF){
+        state.pendingNext=f+1;
+        clearTimeout(state.timer);
+        state.timer=setTimeout(function(){
+          if(!state.active||!state.pendingNext)return;
+          var nf=state.pendingNext;state.pendingNext=0;
+          var res=document.getElementById("ab-result");if(res)res.classList.remove("on");
+          startFloor(nf);
+        },1600);
+      }else{state.active=false;removeStopButton();}
+    }else{
+      b.floor=f;persist();
+      state.active=false;removeStopButton();
+      if(sub)sub.innerHTML=fmt(f)+"階で敗北。最高到達 <b>"+fmt(b.best||0)+"階</b>";
+      if(btn){btn.textContent="天下一武道会へ戻る";
+        btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");openBudokai();};}
+      if(retry){retry.style.display="";retry.textContent="もう一度挑戦 ↻";
+        retry.onclick=function(){document.getElementById("ab-result").classList.remove("on");startRun(f);};}
+    }
+  };
+  wrappedFinish.__budokaiWrapped=true;
+  abFinish=wrappedFinish;window.abFinish=wrappedFinish;
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){clearTimeout(state.timer);return;}
+  if(state.active&&state.pendingNext){
+    var nf=state.pendingNext;state.pendingNext=0;
+    var res=document.getElementById("ab-result");if(res)res.classList.remove("on");
+    startFloor(nf);
+  }
+});
+ensureScreen();
+window.__BUDOKAI={open:openBudokai,start:startRun,bk:bk,party:party,partyReady:partyReady,
+  eligible:eligible,ineligibleReason:ineligibleReason,enemiesFor:enemiesFor,enemyMul:enemyMul,
+  toggleCand:toggleCand,autoFill:autoFill,state:state,MAXF:MAXF,LV_MAX:LV_MAX,AWAKE_MAX:AWAKE_MAX};
+}catch(e){if(window.console)console.warn("budokai",e);}
+})();
+</script>
+
+
+<!-- r-tricky-20261215: R全キャラ トリッキー固有技・パッシブ（たろ指示 2026-12-15 14:50）
+     R622体（名前付き22＋生成フィラー600）全員、パッシブ36種×技36種×必殺36種の
+     仕組みの組み合わせが一意になるよう割り当て。名前付き22体は手作りの名前・説明。
+     条件発動・変換・コピー・遅延・位置・数値操作など運だけに頼らない仕様で、
+     abDamage/abSkill/abUlt/abStep/abHeal に接続して実際に発動する。 -->
+<script>
+"use strict";
+(function(){
+try{
+function save(){return (window.SG&&SG.save)||null;}
+function rarityOf(id){var g=(window.SG&&SG.GACHA_RARITY)||{};if(g[id])return g[id];
+  var c=(window.SG&&SG.CODEX||[]).find(function(x){return x.id===id;});return c?c.rarity:"R";}
+function isR(id){return rarityOf(id)==="R";}
+function mates(u){return AB.units.filter(function(x){return x.side===u.side&&x.alive&&!x.yggTree&&!x.kaeruSusanoo;});}
+function foes(u){return AB.units.filter(function(x){return x.side!==u.side&&x.alive&&!x.yggTree&&!x.kaeruSusanoo;});}
+function hpFrac(u){return u.maxhp>0?Math.max(0,u.hp)/u.maxhp:0;}
+function byHp(list,hi){return list.slice().sort(function(a,b){return hi?hpFrac(b)-hpFrac(a):hpFrac(a)-hpFrac(b);})[0];}
+function byAtk(list){return list.slice().sort(function(a,b){return b.atk-a.atk;})[0];}
+function byGauge(list){return list.slice().sort(function(a,b){return (b.ultGauge||0)-(a.ultGauge||0);})[0];}
+function num(u,t,cls){try{abNum(u,t,cls||"buff");}catch(e){}}
+function deal(u,t,mult){if(u&&t&&t.alive&&mult>0)try{abDamage(u,t,mult,{skill:true,noDodge:true,rTricky:true});}catch(e){}}
+function rawDmg(u,t,amt){if(!t||!t.alive||amt<=0)return;amt=Math.min(amt,t.hp);
+  t.hp-=amt;if(u)u.dealt=(u.dealt||0)+amt;
+  if(t.hp<=0){t.hp=0;t.alive=false;num(t,"戦闘不能","immune");}
+  try{abUpdateBars();}catch(e){}}
+function healAmt(u,t,amt){if(!t||!t.alive||amt<=0||t.ss3NoHeal)return 0;
+  var before=t.hp;t.hp=Math.min(t.maxhp,t.hp+amt);
+  if(t.hp>before)num(t,"💚 +"+abFmt(t.hp-before),"heal");
+  try{abUpdateBars();}catch(e){}return t.hp-before;}
+function shieldAmt(t,amt){if(!t||!t.alive||amt<=0)return;
+  t.shield=Math.min(t.maxhp*.5,(t.shield||0)+amt);num(t,"🔷 シールド","buff");}
+function addBuff(u,t,stat,value,dur,neg,label,icon){
+  if(!t||!t.alive)return;
+  t.sgFx=t.sgFx||[];
+  var key="rtricky-"+stat+"-"+(neg?"down":"up")+"-"+u.sgCodexId;
+  t.sgFx=t.sgFx.filter(function(f){return f.key!==key;});
+  t.sgFx.push({k:"buff",stat:stat,value:value,dur:dur,left:dur,neg:!!neg,key:key,
+    label:label,icon:icon||"🌟",src:u});
+  num(t,(icon||"🌟")+" "+label,neg?"debuff":"buff");}
+function addStatus(u,t,status,dur,label,icon){
+  if(!t||!t.alive)return;
+  t.sgFx=t.sgFx||[];
+  var key="rtricky-st-"+status+"-"+u.sgCodexId;
+  t.sgFx=t.sgFx.filter(function(f){return f.key!==key;});
+  t.sgFx.push({k:"status",status:status,value:0,dur:dur,left:dur,key:key,
+    label:label,icon:icon||"💫",src:u});
+  num(t,(icon||"💫")+" "+label,"debuff");}
+function addFxKind(u,t,kind,value,dur,label,icon){
+  if(!t||!t.alive)return;
+  t.sgFx=t.sgFx||[];
+  var key="rtricky-"+kind+"-"+u.sgCodexId;
+  t.sgFx=t.sgFx.filter(function(f){return f.key!==key;});
+  t.sgFx.push({k:kind,value:value,dur:dur,left:dur,key:key,label:label,icon:icon||"🌟",src:u});
+  num(t,(icon||"🌟")+" "+label,"buff");}
+function cleanse(t,all){if(!t)return 0;var before=(t.sgFx||[]).length;
+  if(all)t.sgFx=(t.sgFx||[]).filter(function(f){return !(f.neg||f.k==="status");});
+  else{var i=(t.sgFx||[]).findIndex(function(f){return f.neg||f.k==="status";});
+    if(i>=0)t.sgFx.splice(i,1);}
+  if((t.sgFx||[]).length<before)num(t,"✨ 解除","buff");
+  return before-(t.sgFx||[]).length;}
+function dispel(t){if(!t)return 0;var before=(t.sgFx||[]).length;
+  t.sgFx=(t.sgFx||[]).filter(function(f){return f.neg||f.k==="status";});
+  if((t.sgFx||[]).length<before)num(t,"🌀 強化解除","debuff");
+  return before-(t.sgFx||[]).length;}
+function revive(u,frac){var dead=AB.units.filter(function(x){return x.side===u.side&&!x.alive&&!x.sgChikuwaDown&&!x.kaeruSusanoo&&!x.kaeruClone;})
+  .sort(function(a,b){return b.maxhp-a.maxhp;})[0];
+  if(!dead)return false;dead.alive=true;dead.hp=dead.maxhp*frac;dead.sgFx=[];
+  num(dead,"🕊️ 蘇生","heal");try{abLog(u.name+" が "+dead.name+" を蘇生した！");}catch(e){}
+  return true;}
+function st(u){if(!u.rTrickyState)u.rTrickyState={t:0,lastTarget:null,focus:0,guardUsed:false,bombs:[],bank:0};
+  return u.rTrickyState;}
+
+/* ===== パッシブ36種 ===== */
+var PASSIVES=[
+{id:"avgHp",title:"鏡写しの天秤",kind:"tick",desc:function(v){return v.iv+"秒ごとに、最もHP割合の高い敵と自分のHP割合を平均化する。";},
+ fn:function(u,v){var t=byHp(foes(u),true);if(!t)return;var avg=(hpFrac(u)+hpFrac(t))/2;
+   u.hp=Math.max(1,u.maxhp*avg);t.hp=Math.max(1,t.maxhp*avg);num(u,"⚖️ HP割合を平均化","buff");}},
+{id:"copyAtk",title:"影写しの腕",kind:"tick",desc:function(v){return v.iv+"秒ごとに、味方で最も攻撃力の高い者の攻撃力"+v.p+"%を自分の攻撃力に加算する（上限は元の攻撃力の2倍）。";},
+ fn:function(u,v){var t=byAtk(mates(u).filter(function(x){return x!==u;}));if(!t)return;
+   if(!u.rBaseAtk)u.rBaseAtk=u.atk;u.atk=Math.min(u.rBaseAtk*3,u.atk+t.atk*v.p/100);num(u,"🪞 攻撃力を写した","buff");}},
+{id:"stealShield",title:"盾泥棒の指先",kind:"tick",desc:function(v){return v.iv+"秒ごとに、敵で最もシールドの厚い者からシールドの半分を奪う。";},
+ fn:function(u,v){var t=foes(u).sort(function(a,b){return (b.shield||0)-(a.shield||0);})[0];
+   if(!t||!(t.shield>0))return;var amt=t.shield/2;t.shield-=amt;shieldAmt(u,amt);num(u,"🛡️ シールドを奪った","buff");}},
+{id:"gaugeTax",title:"徴税人の帳簿",kind:"tick",desc:function(v){return v.iv+"秒ごとに敵全員の必殺ゲージを5ずつ徴収し、合計の半分を自分のゲージにする。";},
+ fn:function(u,v){var got=0;foes(u).forEach(function(t){var take=Math.min(5,t.ultGauge||0);t.ultGauge-=take;got+=take;});
+   if(got>0){u.ultGauge=Math.min(100,(u.ultGauge||0)+got/2);num(u,"🧾 ゲージ徴収 +"+Math.floor(got/2),"buff");}}},
+{id:"healMissing",title:"欠けた器の水",kind:"tick",desc:function(v){return v.iv+"秒ごとに、最もHP割合の低い味方を不足HPの"+v.p+"%回復する。";},
+ fn:function(u,v){var t=byHp(mates(u),false);if(!t)return;healAmt(u,t,(t.maxhp-t.hp)*v.p/100);}},
+{id:"swapGauge",title:"ゲージ交換の手品",kind:"tick",desc:function(v){return v.iv+"秒ごとに、必殺ゲージが最も溜まった敵と自分のゲージを交換する。";},
+ fn:function(u,v){var t=byGauge(foes(u));if(!t)return;var tmp=u.ultGauge||0;u.ultGauge=t.ultGauge||0;t.ultGauge=tmp;
+   num(u,"🎩 ゲージ交換","buff");}},
+{id:"buffSteal",title:"強化横取り",kind:"tick",desc:function(v){return v.iv+"秒ごとに、敵の強化効果を1つ奪って自分に付ける。";},
+ fn:function(u,v){var list=foes(u);for(var i=0;i<list.length;i++){var t=list[i];
+   var idx=(t.sgFx||[]).findIndex(function(f){return f.k==="buff"&&!f.neg;});
+   if(idx>=0){var f=t.sgFx.splice(idx,1)[0];u.sgFx=u.sgFx||[];u.sgFx.push(f);
+     num(u,"🌀 強化を奪った","buff");return;}}}},
+{id:"debuffTransfer",title:"厄介払いの術",kind:"tick",desc:function(v){return v.iv+"秒ごとに、自分の弱体・状態異常を1つ、最もHP割合の高い敵へ移す。";},
+ fn:function(u,v){var idx=(u.sgFx||[]).findIndex(function(f){return f.neg||f.k==="status";});
+   if(idx<0)return;var t=byHp(foes(u),true);if(!t)return;
+   var f=u.sgFx.splice(idx,1)[0];t.sgFx=t.sgFx||[];t.sgFx.push(f);num(t,"🌀 弱体を移された","debuff");}},
+{id:"posSwap",title:"場所替えの足捌き",kind:"tick",desc:function(v){return v.iv+"秒ごとにランダムな敵と位置を交換し、自分の速度+30%（5秒）。";},
+ fn:function(u,v){var list=foes(u);if(!list.length)return;var t=list[Math.floor(Math.random()*list.length)];
+   var x=u.x,y=u.y;u.x=t.x;u.y=t.y;t.x=x;t.y=y;
+   try{abPlace(u);abPlace(t);}catch(e){}
+   addBuff(u,u,"spd",.30,5,false,"速度アップ","💨⬆");num(u,"🔀 位置交換","buff");}},
+{id:"critBank",title:"会心の貯金箱",kind:"tick",desc:function(v){return v.iv+"秒ごとに自分の会心率を攻撃力バフに変換する（会心率1%につき攻撃+1%・"+v.iv+"秒）。";},
+ fn:function(u,v){addBuff(u,u,"atk",Math.min(.6,u.crit||0),v.iv,false,"攻撃アップ","⚔️⬆");}},
+{id:"reflectPct",title:"棘の外套",kind:"taken",desc:function(v){return "被弾時、受けたダメージの"+v.p+"%を攻撃者へ反射する。";},
+ fn:function(u,v,ctx){if(ctx.src&&ctx.src.alive&&ctx.dealt>0)rawDmg(u,ctx.src,ctx.dealt*v.p/100);}},
+{id:"gaugeThiefHit",title:"殴られ上手の懐",kind:"taken",desc:function(v){return "被弾時、攻撃者の必殺ゲージを"+v.p+"奪う。";},
+ fn:function(u,v,ctx){if(!ctx.src)return;var take=Math.min(v.p,ctx.src.ultGauge||0);
+   ctx.src.ultGauge-=take;u.ultGauge=Math.min(100,(u.ultGauge||0)+take);
+   if(take>0)num(u,"🔥 ゲージを奪った","buff");}},
+{id:"atkStealHit",title:"力の横流し",kind:"taken",desc:function(v){return "被弾時、攻撃者の攻撃力"+v.p+"%を奪って自分の攻撃力にする（永続・小量）。";},
+ fn:function(u,v,ctx){if(!ctx.src)return;var amt=ctx.src.atk*v.p/1000;ctx.src.atk=Math.max(1,ctx.src.atk-amt);u.atk+=amt;}},
+{id:"healOnTaken",title:"打たれ強さの利息",kind:"taken",desc:function(v){return "被弾時、受けたダメージの"+v.p+"%を即座に回復する。";},
+ fn:function(u,v,ctx){healAmt(u,u,ctx.dealt*v.p/100);}},
+{id:"shieldOnTaken",title:"殴るほど固くなる",kind:"taken",desc:function(v){return "被弾時、受けたダメージの"+v.p+"%分のシールドを得る。";},
+ fn:function(u,v,ctx){shieldAmt(u,ctx.dealt*v.p/100);}},
+{id:"counterStatus",title:"毒棘の返礼",kind:"taken",desc:function(v){return "被弾時、攻撃者に毒を付与する（"+v.iv+"秒）。";},
+ fn:function(u,v,ctx){if(ctx.src&&ctx.src.alive)addStatus(u,ctx.src,"poison",v.iv,"毒（継続ダメージ）","☠️");}},
+{id:"executeBonus",title:"弱り目に祟り目",kind:"deal",desc:function(v){return "HP割合が自分より低い敵へのダメージが"+v.p+"%増える。";},
+ fn:function(u,v,ctx){if(ctx.dst&&hpFrac(ctx.dst)<hpFrac(u))rawDmg(u,ctx.dst,ctx.dealt*v.p/100);}},
+{id:"lifestealCap",title:"血の利息",kind:"deal",desc:function(v){return "与えたダメージの"+v.p+"%を回復する。回復しきれなかった分はシールドになる。";},
+ fn:function(u,v,ctx){var amt=ctx.dealt*v.p/100;var healed=healAmt(u,u,amt);
+   if(amt>healed)shieldAmt(u,amt-healed);}},
+{id:"gaugeOnDeal",title:"殴るほど燃える",kind:"deal",desc:function(v){return "ダメージを与えるたび必殺ゲージ+"+v.p+"。";},
+ fn:function(u,v,ctx){u.ultGauge=Math.min(100,(u.ultGauge||0)+v.p);}},
+{id:"shieldBreak",title:"盾割りの一撃",kind:"deal",desc:function(v){return "シールドを持つ敵へ与えたダメージの"+v.p+"%分、追加でシールドを砕く。";},
+ fn:function(u,v,ctx){if(ctx.dst&&ctx.dst.shield>0){ctx.dst.shield=Math.max(0,ctx.dst.shield-ctx.dealt*v.p/100);
+   num(ctx.dst,"🔨 シールド破砕","debuff");}}},
+{id:"overhealShield",title:"溢れる恵み",kind:"heal",desc:function(v){return "自分の回復で溢れた分が、対象のシールドに変換される。";},
+ fn:function(u,v,ctx){if(ctx.overflow>0)shieldAmt(ctx.dst,ctx.overflow);}},
+{id:"guardCounter",title:"土壇場の意地",kind:"death",desc:function(v){return "戦闘中1回だけ致死ダメージをHP1で耐え、攻撃者へ攻撃力"+v.p+"%で反撃する。";},
+ fn:function(u,v,ctx){var s=st(u);if(s.guardUsed)return false;s.guardUsed=true;
+   u.alive=true;u.hp=1;num(u,"🌟 HP1で耐えた","buff");
+   if(ctx.src&&ctx.src.alive)deal(u,ctx.src,v.p/100);return true;}},
+{id:"deathBomb",title:"散り際の花火",kind:"death",desc:function(v){return "倒れた時、敵全員に攻撃力"+v.p+"%ダメージ。";},
+ fn:function(u,v,ctx){foes(u).forEach(function(t){deal(u,t,v.p/100);});return false;}},
+{id:"allyDeathHeal",title:"弔いの鐘",kind:"allyDeath",desc:function(v){return "味方が倒れるたび、味方全員を最大HP"+v.p+"%回復し必殺ゲージ+15。";},
+ fn:function(u,v,ctx){mates(u).forEach(function(t){healAmt(u,t,t.maxhp*v.p/100);
+   t.ultGauge=Math.min(100,(t.ultGauge||0)+15);});}},
+{id:"lowHpDodge",title:"崖っぷちの身のこなし",kind:"tick",desc:function(v){return "HP割合が低いほど回避が上がる（最大+"+v.p+"%）。";},
+ fn:function(u,v){addBuff(u,u,"dodge",(1-hpFrac(u))*v.p/100,3,false,"回避アップ","🌪️⬆");}},
+{id:"highHpAtk",title:"満ち足りた拳",kind:"tick",desc:function(v){return "HP割合が高いほど攻撃力が上がる（最大+"+v.p+"%）。";},
+ fn:function(u,v){addBuff(u,u,"atk",hpFrac(u)*v.p/100,3,false,"攻撃アップ","⚔️⬆");}},
+{id:"spdConvert",title:"速さは力なり",kind:"tick",desc:function(v){return "速度を会心率に変換する（速度1につき会心+"+v.p+"%）。";},
+ fn:function(u,v){addBuff(u,u,"crit",Math.min(.5,(u.spd||0)*v.p/100),3,false,"会心アップ","⭐⬆");}},
+{id:"defConvert",title:"守りを攻めに",kind:"tick",desc:function(v){return "防御力を攻撃力バフに変換する（防御1%につき攻撃+"+v.p+"%）。";},
+ fn:function(u,v){addBuff(u,u,"atk",Math.min(.8,(u.def||0)*v.p),3,false,"攻撃アップ","⚔️⬆");}},
+{id:"soloBonus",title:"背水の陣",kind:"tick",desc:function(v){return "味方の生存数が少ないほど攻撃力が上がる（1体減るごとに+"+v.p+"%）。";},
+ fn:function(u,v){var missing=Math.max(0,5-mates(u).length);
+   if(missing>0)addBuff(u,u,"atk",missing*v.p/100,3,false,"攻撃アップ","⚔️⬆");}},
+{id:"crowdBonus",title:"多勢に無勢上等",kind:"tick",desc:function(v){return "敵の生存数が多いほど攻撃力が上がる（敵1体につき+"+v.p+"%）。";},
+ fn:function(u,v){addBuff(u,u,"atk",foes(u).length*v.p/100,3,false,"攻撃アップ","⚔️⬆");}},
+{id:"timeGrowth",title:"遅咲きの大器",kind:"tick",desc:function(v){return "戦闘開始から10秒ごとに攻撃力+"+v.p+"%（累積・最大+"+(v.p*6)+"%）。";},
+ fn:function(u,v){var n=Math.min(6,Math.floor((AB.elapsed||0)/10));
+   if(n>0)addBuff(u,u,"atk",n*v.p/100,3,false,"攻撃アップ","⚔️⬆");}},
+{id:"earlyPower",title:"開幕ダッシュ",kind:"tick",desc:function(v){return "戦闘開始30秒間は攻撃力+"+v.p+"%、その後は攻撃力-10%。";},
+ fn:function(u,v){if((AB.elapsed||0)<30)addBuff(u,u,"atk",v.p/100,3,false,"攻撃アップ","⚔️⬆");
+   else addBuff(u,u,"atk",.10,3,true,"攻撃ダウン","⚔️⬇");}},
+{id:"latePower",title:"終盤の鬼",kind:"tick",desc:function(v){return "戦闘開始30秒後から攻撃力+"+v.p+"%。それまでは防御力+20%。";},
+ fn:function(u,v){if((AB.elapsed||0)>=30)addBuff(u,u,"atk",v.p/100,3,false,"攻撃アップ","⚔️⬆");
+   else addBuff(u,u,"def",.20,3,false,"防御アップ","🛡️⬆");}},
+{id:"hpCostAtk",title:"血の契約",kind:"tick",desc:function(v){return v.iv+"秒ごとに最大HP2%を消費し、攻撃力+"+v.p+"%（"+v.iv+"秒）。HPが30%以下では発動しない。";},
+ fn:function(u,v){if(hpFrac(u)<=.30)return;u.hp=Math.max(1,u.hp-u.maxhp*.02);
+   addBuff(u,u,"atk",v.p/100,v.iv,false,"攻撃アップ","⚔️⬆");}},
+{id:"switchBonus",title:"的を変える狩人",kind:"deal",desc:function(v){return "前回と違う敵を攻撃すると、与えたダメージの"+v.p+"%を追加で与える。";},
+ fn:function(u,v,ctx){var s=st(u);if(s.lastTarget&&ctx.dst&&s.lastTarget!==ctx.dst)
+   rawDmg(u,ctx.dst,ctx.dealt*v.p/100);s.lastTarget=ctx.dst;}},
+{id:"focusBonus",title:"一点集中",kind:"deal",desc:function(v){return "同じ敵を攻撃し続けるほど追加ダメージが増える（連続1回ごとに与ダメージ+"+v.p+"%・最大5回分）。";},
+ fn:function(u,v,ctx){var s=st(u);if(s.lastTarget===ctx.dst)s.focus=Math.min(5,(s.focus||0)+1);
+   else{s.focus=0;s.lastTarget=ctx.dst;}
+   if(s.focus>0)rawDmg(u,ctx.dst,ctx.dealt*v.p*s.focus/100);}}
+];
+
+/* ===== 技36種（技発動時の追加効果） ===== */
+var SKILLS=[
+{id:"hpPctDmg",title:"割合削りの刃",desc:function(v){return "最もHP割合の高い敵に現在HP"+v.p+"%ダメージ。";},
+ fn:function(u,v){var t=byHp(foes(u),true);if(t)rawDmg(u,t,t.hp*v.p/100);}},
+{id:"missingHpDmg",title:"傷口に塩",desc:function(v){return "最もHP割合の低い敵に、不足HPの"+v.p+"%ダメージ。";},
+ fn:function(u,v){var t=byHp(foes(u),false);if(t)rawDmg(u,t,(t.maxhp-t.hp)*v.p/100);}},
+{id:"gaugeDrainAll",title:"気力吸収",desc:function(v){return "敵全員の必殺ゲージ-"+v.p+"。";},
+ fn:function(u,v){foes(u).forEach(function(t){t.ultGauge=Math.max(0,(t.ultGauge||0)-v.p);});num(u,"🔥⬇ ゲージ減少","debuff");}},
+{id:"shieldStealAll",title:"盾の徴収",desc:function(v){return "敵全員のシールドを半分奪い、味方全員に分け与える。";},
+ fn:function(u,v){var got=0;foes(u).forEach(function(t){got+=(t.shield||0)/2;t.shield=(t.shield||0)/2;});
+   var ms=mates(u);if(got>0&&ms.length)ms.forEach(function(t){shieldAmt(t,got/ms.length);});}},
+{id:"dispelAll",title:"強化剥がし",desc:function(v){return "敵全員の強化効果を全て解除する。";},
+ fn:function(u,v){foes(u).forEach(function(t){dispel(t);});}},
+{id:"cleanseHeal",title:"浄化の雨",desc:function(v){return "味方全員の弱体を1つ解除し、最大HP"+v.p+"%回復。";},
+ fn:function(u,v){mates(u).forEach(function(t){cleanse(t,false);healAmt(u,t,t.maxhp*v.p/100);});}},
+{id:"swapHpAlly",title:"命の貸し借り",desc:function(v){return "最もHP割合の低い味方と自分のHP割合を平均化する。";},
+ fn:function(u,v){var t=byHp(mates(u).filter(function(x){return x!==u;}),false);if(!t)return;
+   var avg=(hpFrac(u)+hpFrac(t))/2;u.hp=Math.max(1,u.maxhp*avg);t.hp=Math.max(1,t.maxhp*avg);
+   num(u,"⚖️ HP割合を平均化","buff");}},
+{id:"copyEnemyAtk",title:"敵の腕前拝借",desc:function(v){return "最も攻撃力の高い敵の攻撃力"+v.p+"%を自分の攻撃力に加算する（上限は元の2倍）。";},
+ fn:function(u,v){var t=byAtk(foes(u));if(!t)return;if(!u.rBaseAtk)u.rBaseAtk=u.atk;
+   u.atk=Math.min(u.rBaseAtk*3,u.atk+t.atk*v.p/100);num(u,"🪞 攻撃力を写した","buff");}},
+{id:"cdResetAlly",title:"時計の針戻し",desc:function(v){return "味方1体（自分以外）の技クールタイムを0にする。";},
+ fn:function(u,v){var t=mates(u).filter(function(x){return x!==u;})
+   .sort(function(a,b){return (b.skillCd||0)-(a.skillCd||0);})[0];
+   if(t){t.skillCd=0;num(t,"⏰ 技クールタイム回復","buff");}}},
+{id:"gaugeGift",title:"応援のバトン",desc:function(v){return "必殺ゲージが最も溜まっていない味方にゲージ+"+v.p+"。";},
+ fn:function(u,v){var t=mates(u).filter(function(x){return x!==u;})
+   .sort(function(a,b){return (a.ultGauge||0)-(b.ultGauge||0);})[0];
+   if(t){t.ultGauge=Math.min(100,(t.ultGauge||0)+v.p);num(t,"🔥 ゲージ+"+v.p,"buff");}}},
+{id:"posSwapStun",title:"入れ替わり奇襲",desc:function(v){return "最も攻撃力の高い敵と位置を交換し、その敵を"+v.iv+"秒スタンさせる。";},
+ fn:function(u,v){var t=byAtk(foes(u));if(!t)return;var x=u.x,y=u.y;u.x=t.x;u.y=t.y;t.x=x;t.y=y;
+   try{abPlace(u);abPlace(t);}catch(e){}
+   addStatus(u,t,"freeze",v.iv,"スタン","💫");}},
+{id:"reflectStance",title:"鏡の構え",desc:function(v){return "自分にダメージ反射を付与する（"+v.iv+"秒）。";},
+ fn:function(u,v){addFxKind(u,u,"reflect",.35,v.iv,"ダメージ反射","🪞");}},
+{id:"invulnShort",title:"一瞬の無敵",desc:function(v){return "自分が"+v.iv+"秒間無敵になる。";},
+ fn:function(u,v){addFxKind(u,u,"invuln",1,v.iv,"無敵","👑");}},
+{id:"reviveWeak",title:"小さな蘇生",desc:function(v){return "倒れた味方1体をHP"+v.p+"%で蘇生する。いなければ味方全員を少し回復。";},
+ fn:function(u,v){if(!revive(u,v.p/100))mates(u).forEach(function(t){healAmt(u,t,t.maxhp*.08);});}},
+{id:"poisonSpread",title:"毒の霧",desc:function(v){return "敵全員に毒を付与する（"+v.iv+"秒）。";},
+ fn:function(u,v){foes(u).forEach(function(t){addStatus(u,t,"poison",v.iv,"毒（継続ダメージ）","☠️");});}},
+{id:"freezeHighest",title:"切り札凍結",desc:function(v){return "最も攻撃力の高い敵を"+v.iv+"秒凍結させる。";},
+ fn:function(u,v){var t=byAtk(foes(u));if(t)addStatus(u,t,"freeze",v.iv,"凍結（行動停止）","❄️");}},
+{id:"atkDownHighest",title:"腕封じ",desc:function(v){return "最も攻撃力の高い敵の攻撃力-"+v.p+"%（8秒）。";},
+ fn:function(u,v){var t=byAtk(foes(u));if(t)addBuff(u,t,"atk",v.p/100,8,true,"攻撃ダウン","⚔️⬇");}},
+{id:"defDownAll",title:"鎧砕きの波動",desc:function(v){return "敵全員の防御力-"+v.p+"%（8秒）。";},
+ fn:function(u,v){foes(u).forEach(function(t){addBuff(u,t,"def",v.p/100,8,true,"防御ダウン","🛡️⬇");});}},
+{id:"spdSwap",title:"速度の貸借",desc:function(v){return "敵全員の速度-"+v.p+"%（8秒）、自分の速度+"+v.p+"%（8秒）。";},
+ fn:function(u,v){foes(u).forEach(function(t){addBuff(u,t,"spd",v.p/100,8,true,"速度ダウン","💨⬇");});
+   addBuff(u,u,"spd",v.p/100,8,false,"速度アップ","💨⬆");}},
+{id:"critUpParty",title:"勝負所の号令",desc:function(v){return "味方全員の会心率+"+v.p+"%（8秒）。";},
+ fn:function(u,v){mates(u).forEach(function(t){addBuff(u,t,"crit",v.p/100,8,false,"会心アップ","⭐⬆");});}},
+{id:"dodgeUpParty",title:"幻影のステップ",desc:function(v){return "味方全員の回避率+"+v.p+"%（8秒）。";},
+ fn:function(u,v){mates(u).forEach(function(t){addBuff(u,t,"dodge",v.p/100,8,false,"回避アップ","🌪️⬆");});}},
+{id:"healLowest",title:"緊急手当て",desc:function(v){return "最もHP割合の低い味方を不足HPの"+v.p+"%回復。";},
+ fn:function(u,v){var t=byHp(mates(u),false);if(t)healAmt(u,t,(t.maxhp-t.hp)*v.p/100);}},
+{id:"shieldParty",title:"守りの円陣",desc:function(v){return "味方全員に最大HP"+v.p+"%のシールド。";},
+ fn:function(u,v){mates(u).forEach(function(t){shieldAmt(t,t.maxhp*v.p/100);});}},
+{id:"lifestealStance",title:"吸血の構え",desc:function(v){return "自分に吸血を付与する（"+v.iv+"秒）。";},
+ fn:function(u,v){addFxKind(u,u,"lifesteal",.25,v.iv,"吸血","🩸");}},
+{id:"executeLowest",title:"止めの一閃",desc:function(v){return "最もHP割合の低い敵に攻撃力"+v.p+"%ダメージ。HP20%以下なら2倍。";},
+ fn:function(u,v){var t=byHp(foes(u),false);if(t)deal(u,t,(hpFrac(t)<=.2?v.p*2:v.p)/100);}},
+{id:"multiHit",title:"乱れ撃ち",desc:function(v){return "ランダムな敵に攻撃力"+v.p+"%ダメージを3回。";},
+ fn:function(u,v){for(var i=0;i<3;i++){var list=foes(u);if(!list.length)break;
+   deal(u,list[Math.floor(Math.random()*list.length)],v.p/100);}}},
+{id:"chainHit",title:"連鎖の雷",desc:function(v){return "最もHP割合の高い敵と、その隣の敵に攻撃力"+v.p+"%ダメージ。";},
+ fn:function(u,v){var list=foes(u).slice().sort(function(a,b){return (a.idx||0)-(b.idx||0);});
+   var t=byHp(list,true);if(!t)return;deal(u,t,v.p/100);
+   var i=list.indexOf(t);var n=list[i+1]||list[i-1];if(n&&n!==t)deal(u,n,v.p/100);}},
+{id:"drainAtk",title:"力吸収",desc:function(v){return "最も攻撃力の高い敵の攻撃力"+v.p+"%を奪って自分のものにする。";},
+ fn:function(u,v){var t=byAtk(foes(u));if(!t)return;var amt=t.atk*v.p/100;
+   t.atk=Math.max(1,t.atk-amt);u.atk+=amt;num(u,"🌀 攻撃力を奪った","buff");}},
+{id:"drainDef",title:"鎧剥ぎ取り",desc:function(v){return "敵全員の防御力を少し奪い、自分の防御力にする（上限あり）。";},
+ fn:function(u,v){var got=0;foes(u).forEach(function(t){var amt=Math.min(.05,t.def||0);t.def-=amt;got+=amt;});
+   u.def=Math.min(.82,(u.def||0)+got);num(u,"🛡️ 防御力を奪った","buff");}},
+{id:"gaugeSwapSkill",title:"ゲージ強奪",desc:function(v){return "必殺ゲージが最も溜まった敵と自分のゲージを交換する。";},
+ fn:function(u,v){var t=byGauge(foes(u));if(!t)return;var tmp=u.ultGauge||0;
+   u.ultGauge=t.ultGauge||0;t.ultGauge=tmp;num(u,"🎩 ゲージ交換","buff");}},
+{id:"hpSwapEnemy",title:"命の入れ替え",desc:function(v){return "最もHP割合の高い敵と自分のHP割合を交換する（相手は最低10%残る）。";},
+ fn:function(u,v){var t=byHp(foes(u),true);if(!t)return;var a=hpFrac(u),b=hpFrac(t);
+   u.hp=Math.max(1,u.maxhp*b);t.hp=Math.max(t.maxhp*.10,t.maxhp*a);
+   num(u,"🔀 HP割合を交換","buff");}},
+{id:"sacrificeHeal",title:"身を削る献身",desc:function(v){return "自分の最大HP15%を消費し、味方全員を最大HP"+v.p+"%回復。";},
+ fn:function(u,v){u.hp=Math.max(1,u.hp-u.maxhp*.15);
+   mates(u).forEach(function(t){if(t!==u)healAmt(u,t,t.maxhp*v.p/100);});}},
+{id:"markVuln",title:"弱点マーキング",desc:function(v){return "最もHP割合の高い敵の防御力-"+v.p+"%（10秒）。味方の集中砲火の的になる。";},
+ fn:function(u,v){var t=byHp(foes(u),true);if(t)addBuff(u,t,"def",v.p/100,10,true,"防御ダウン","🛡️⬇");}},
+{id:"allyAtkShare",title:"力の分配",desc:function(v){return "味方で最も攻撃力の高い者の攻撃力"+v.p+"%分を、味方全員の攻撃力バフにする（8秒）。";},
+ fn:function(u,v){var t=byAtk(mates(u));if(!t)return;
+   mates(u).forEach(function(m){addBuff(u,m,"atk",Math.min(.6,t.atk*v.p/100/Math.max(1,m.atk)),8,false,"攻撃アップ","⚔️⬆");});}},
+{id:"gaugeConvertDmg",title:"気力爆発",desc:function(v){return "敵全員の必殺ゲージを0にし、奪ったゲージ合計×攻撃力"+v.p+"%ダメージを敵全体に与える。";},
+ fn:function(u,v){var got=0;foes(u).forEach(function(t){got+=t.ultGauge||0;t.ultGauge=0;});
+   var mult=got*v.p/10000;foes(u).forEach(function(t){deal(u,t,mult);});}},
+{id:"burnSpread",title:"炎上拡散",desc:function(v){return "敵全員に炎上を付与する（"+v.iv+"秒）。";},
+ fn:function(u,v){foes(u).forEach(function(t){addStatus(u,t,"burn",v.iv,"炎上（継続ダメージ）","🔥");});}}
+];
+
+/* ===== 必殺36種 ===== */
+var ULTS=[
+{id:"ultHpPctAll",title:"割合崩壊",desc:function(v){return "敵全員に現在HP"+v.p+"%ダメージ。";},
+ fn:function(u,v){foes(u).forEach(function(t){rawDmg(u,t,t.hp*v.p/100);});}},
+{id:"ultReviveHeal",title:"大蘇生の光",desc:function(v){return "倒れた味方1体をHP50%で蘇生し、味方全員を最大HP"+v.p+"%回復。";},
+ fn:function(u,v){revive(u,.5);mates(u).forEach(function(t){healAmt(u,t,t.maxhp*v.p/100);});}},
+{id:"ultInvulnParty",title:"絶対防衛陣",desc:function(v){return "味方全員が"+v.iv+"秒間無敵になる。";},
+ fn:function(u,v){mates(u).forEach(function(t){addFxKind(u,t,"invuln",1,v.iv,"無敵","👑");});}},
+{id:"ultGaugeZero",title:"気力完全封印",desc:function(v){return "敵全員の必殺ゲージを0にし、攻撃力"+v.p+"%ダメージ。";},
+ fn:function(u,v){foes(u).forEach(function(t){t.ultGauge=0;deal(u,t,v.p/100);});}},
+{id:"ultAvgAll",title:"運命の平均化",desc:function(v){return "味方全員と敵全員のHP割合を、それぞれの平均に揃える。";},
+ fn:function(u,v){[mates(u),foes(u)].forEach(function(list){if(!list.length)return;
+   var avg=list.reduce(function(a,t){return a+hpFrac(t);},0)/list.length;
+   list.forEach(function(t){t.hp=Math.max(1,t.maxhp*avg);});});num(u,"⚖️ HP割合を平均化","buff");}},
+{id:"ultCdGaugeParty",title:"総攻撃の号令",desc:function(v){return "味方全員の技クールタイムを0にし、必殺ゲージ+"+v.p+"（自分以外）。";},
+ fn:function(u,v){mates(u).forEach(function(t){t.skillCd=0;
+   if(t!==u)t.ultGauge=Math.min(100,(t.ultGauge||0)+v.p);});num(u,"⏰ 総攻撃準備完了","buff");}},
+{id:"ultDispelDebuff",title:"剥奪と呪縛",desc:function(v){return "敵全員の強化を解除し、攻撃力・防御力-"+v.p+"%（10秒）。";},
+ fn:function(u,v){foes(u).forEach(function(t){dispel(t);
+   addBuff(u,t,"atk",v.p/100,10,true,"攻撃ダウン","⚔️⬇");
+   addBuff(u,t,"def",v.p/100,10,true,"防御ダウン","🛡️⬇");});}},
+{id:"ultSelfDouble",title:"限界突破",desc:function(v){return "自分の攻撃力が"+v.iv+"秒間2倍になる。";},
+ fn:function(u,v){addBuff(u,u,"atk",1.0,v.iv,false,"攻撃アップ","⚔️⬆");}},
+{id:"ultCopyAtkPerm",title:"最強の写し身",desc:function(v){return "最も攻撃力の高い敵の攻撃力を自分の攻撃力にする（元より高い場合のみ）。";},
+ fn:function(u,v){var t=byAtk(foes(u));if(t&&t.atk>u.atk){u.atk=t.atk;num(u,"🪞 攻撃力を写した","buff");}}},
+{id:"ultShieldShare",title:"盾の再分配",desc:function(v){return "敵全員のシールドを全て奪い、味方全員に分け与える。";},
+ fn:function(u,v){var got=0;foes(u).forEach(function(t){got+=t.shield||0;t.shield=0;});
+   var ms=mates(u);if(ms.length)ms.forEach(function(t){shieldAmt(t,got/ms.length);});}},
+{id:"ultDeathCount",title:"亡き仲間の分まで",desc:function(v){return "倒れた味方の数×攻撃力"+v.p+"%ダメージを敵全体に与える（最低1体分）。";},
+ fn:function(u,v){var dead=AB.units.filter(function(x){return x.side===u.side&&!x.alive;}).length;
+   var mult=Math.max(1,dead)*v.p/100;foes(u).forEach(function(t){deal(u,t,mult);});}},
+{id:"ultTimeDmg",title:"刻の重み",desc:function(v){return "戦闘経過時間（秒）×攻撃力"+v.p+"%ダメージを敵全体に与える。";},
+ fn:function(u,v){var mult=(AB.elapsed||0)*v.p/100;foes(u).forEach(function(t){deal(u,t,mult);});}},
+{id:"ultSacrifice",title:"命を燃やす一撃",desc:function(v){return "自分の最大HP30%を消費し、敵全体に攻撃力"+v.p+"%ダメージ。";},
+ fn:function(u,v){u.hp=Math.max(1,u.hp-u.maxhp*.30);
+   foes(u).forEach(function(t){deal(u,t,v.p/100);});}},
+{id:"ultShuffleStun",title:"天地シャッフル",desc:function(v){return "敵全員の位置をシャッフルし、全員を"+v.iv+"秒スタンさせる。";},
+ fn:function(u,v){var list=foes(u);var pos=list.map(function(t){return{x:t.x,y:t.y};});
+   list.forEach(function(t,i){var p=pos[(i+1)%pos.length];t.x=p.x;t.y=p.y;
+     try{abPlace(t);}catch(e){}addStatus(u,t,"freeze",v.iv,"スタン","💫");});}},
+{id:"ultCrit100",title:"必中必殺の目",desc:function(v){return "自分の会心率が"+v.iv+"秒間ほぼ100%になる。";},
+ fn:function(u,v){addBuff(u,u,"crit",1.0,v.iv,false,"会心アップ","⭐⬆");}},
+{id:"ultDodge100",title:"幻影無双",desc:function(v){return "自分の回避率が"+v.iv+"秒間ほぼ100%になる。";},
+ fn:function(u,v){addBuff(u,u,"dodge",1.0,v.iv,false,"回避アップ","🌪️⬆");}},
+{id:"ultReflectParty",title:"鏡の結界",desc:function(v){return "味方全員にダメージ反射を付与する（"+v.iv+"秒）。";},
+ fn:function(u,v){mates(u).forEach(function(t){addFxKind(u,t,"reflect",.4,v.iv,"ダメージ反射","🪞");});}},
+{id:"ultLifestealParty",title:"血の盟約",desc:function(v){return "味方全員に吸血を付与する（"+v.iv+"秒）。";},
+ fn:function(u,v){mates(u).forEach(function(t){addFxKind(u,t,"lifesteal",.3,v.iv,"吸血","🩸");});}},
+{id:"ultStatusBomb",title:"状態異常爆発",desc:function(v){return "敵全員について、付いている弱体・状態異常1つにつき現在HP"+v.p+"%ダメージ。";},
+ fn:function(u,v){foes(u).forEach(function(t){
+   var n=(t.sgFx||[]).filter(function(f){return f.neg||f.k==="status";}).length;
+   if(n>0)rawDmg(u,t,t.hp*v.p*n/100);});}},
+{id:"ultExtendDebuff",title:"呪いの延長",desc:function(v){return "敵全員の弱体・状態異常の残り時間を"+v.iv+"秒延長する。";},
+ fn:function(u,v){foes(u).forEach(function(t){(t.sgFx||[]).forEach(function(f){
+   if(f.neg||f.k==="status")f.left+=v.iv;});});num(u,"⏳ 弱体を延長","debuff");}},
+{id:"ultExtendBuff",title:"祝福の延長",desc:function(v){return "味方全員の強化効果の残り時間を"+v.iv+"秒延長する。";},
+ fn:function(u,v){mates(u).forEach(function(t){(t.sgFx||[]).forEach(function(f){
+   if(f.k==="buff"&&!f.neg)f.left+=v.iv;});});num(u,"⏳ 強化を延長","buff");}},
+{id:"ultGaugeMax",title:"全員必殺準備",desc:function(v){return "自分以外の味方全員の必殺ゲージを最大にする。";},
+ fn:function(u,v){mates(u).forEach(function(t){if(t!==u)t.ultGauge=100;});
+   num(u,"🔥 全員ゲージMAX","buff");}},
+{id:"ultExecuteOne",title:"首狩り",desc:function(v){return "最もHP割合の低い敵に現在HP"+v.p+"%ダメージ（最低10%残る）。";},
+ fn:function(u,v){var t=byHp(foes(u),false);if(t)rawDmg(u,t,Math.min(t.hp*.9,t.hp*v.p/100));}},
+{id:"ultHpAlignParty",title:"命の均し",desc:function(v){return "味方全員のHP割合を、最も高い味方の割合に揃える。";},
+ fn:function(u,v){var list=mates(u);if(!list.length)return;
+   var hi=Math.max.apply(null,list.map(hpFrac));
+   list.forEach(function(t){t.hp=Math.max(t.hp,t.maxhp*hi);});num(u,"💚 HP割合を揃えた","heal");}},
+{id:"ultHpPullDown",title:"足の引っ張り合い",desc:function(v){return "敵全員のHP割合を、最も低い敵の割合まで引き下げる（最大で現在HPの半分まで）。";},
+ fn:function(u,v){var list=foes(u);if(!list.length)return;
+   var lo=Math.min.apply(null,list.map(hpFrac));
+   list.forEach(function(t){t.hp=Math.max(t.hp*.5,t.maxhp*lo,1);});
+   num(u,"⬇️ 敵HP割合を引き下げ","debuff");}},
+{id:"ultSwapAtk",title:"腕前交換",desc:function(v){return "最も攻撃力の高い敵と自分の攻撃力を交換する。";},
+ fn:function(u,v){var t=byAtk(foes(u));if(!t)return;var tmp=u.atk;u.atk=t.atk;t.atk=tmp;
+   num(u,"🔀 攻撃力を交換","buff");}},
+{id:"ultSwapDef",title:"鎧交換",desc:function(v){return "最も防御力の高い敵と自分の防御力を交換する。";},
+ fn:function(u,v){var t=foes(u).sort(function(a,b){return (b.def||0)-(a.def||0);})[0];if(!t)return;
+   var tmp=u.def;u.def=t.def;t.def=tmp;num(u,"🔀 防御力を交換","buff");}},
+{id:"ultSwapSpd",title:"脚力交換",desc:function(v){return "最も速度の高い敵と自分の速度を交換する。";},
+ fn:function(u,v){var t=foes(u).sort(function(a,b){return (b.spd||0)-(a.spd||0);})[0];if(!t)return;
+   var tmp=u.spd;u.spd=t.spd;t.spd=tmp;num(u,"🔀 速度を交換","buff");}},
+{id:"ultShieldPartyBig",title:"鉄壁の円陣",desc:function(v){return "味方全員に最大HP"+v.p+"%のシールド。";},
+ fn:function(u,v){mates(u).forEach(function(t){shieldAmt(t,t.maxhp*v.p/100);});}},
+{id:"ultHotParty",title:"大いなる恵み",desc:function(v){return "味方全員に継続回復を付与する（"+v.iv+"秒）。";},
+ fn:function(u,v){mates(u).forEach(function(t){addFxKind(u,t,"hot",1,v.iv,"継続回復","💚");});}},
+{id:"ultStatusAllOne",title:"災厄集中",desc:function(v){return "最もHP割合の高い敵に毒・炎上・麻痺・暗闇を同時に付与する（"+v.iv+"秒）。";},
+ fn:function(u,v){var t=byHp(foes(u),true);if(!t)return;
+   addStatus(u,t,"poison",v.iv,"毒（継続ダメージ）","☠️");
+   addStatus(u,t,"burn",v.iv,"炎上（継続ダメージ）","🔥");
+   addStatus(u,t,"paralyze",v.iv,"麻痺（行動低下）","⚡");
+   addStatus(u,t,"blind",v.iv,"暗闇（命中低下）","🌑");}},
+{id:"ultPartyStrike",title:"全員突撃",desc:function(v){return "味方全員がそれぞれランダムな敵に攻撃力"+v.p+"%ダメージ。";},
+ fn:function(u,v){mates(u).forEach(function(m){var list=foes(u);if(!list.length)return;
+   deal(m,list[Math.floor(Math.random()*list.length)],v.p/100);});}},
+{id:"ultAtkDownBig",title:"威圧の大波",desc:function(v){return "敵全員の攻撃力-"+v.p+"%（12秒）。";},
+ fn:function(u,v){foes(u).forEach(function(t){addBuff(u,t,"atk",v.p/100,12,true,"攻撃ダウン","⚔️⬇");});}},
+{id:"ultAtkUpBig",title:"闘気の大波",desc:function(v){return "味方全員の攻撃力+"+v.p+"%（12秒）。";},
+ fn:function(u,v){mates(u).forEach(function(t){addBuff(u,t,"atk",v.p/100,12,false,"攻撃アップ","⚔️⬆");});}},
+{id:"ultFullHealShield",title:"不死鳥の羽",desc:function(v){return "自分のHPを全回復し、最大HP"+v.p+"%のシールドを得る。";},
+ fn:function(u,v){healAmt(u,u,u.maxhp);shieldAmt(u,u.maxhp*v.p/100);}},
+{id:"ultDelayedBomb",title:"遅延爆弾",desc:function(v){return "敵全員に爆弾を仕掛け、5秒後に攻撃力"+v.p+"%ダメージ。";},
+ fn:function(u,v){var s=st(u);s.bombs.push({at:(AB.elapsed||0)+5,mult:v.p/100});
+   num(u,"💣 遅延爆弾を仕掛けた","debuff");}}
+];
+
+/* 名前付きR22体の手作り割り当て（キャラに合わせた仕様・名前・説明） */
+var NAMED={
+"cat-earth1":{p:4,s:21,u:1,pn:"家族想いの肉球",sn:"肉球マッサージ",un:"九生の祝福"},
+"frog-earth1":{p:14,s:11,u:2,pn:"臆病な盾",sn:"思い出の盾",un:"かばう"},
+"tamura-earth1":{p:35,s:24,u:12,pn:"特訓の一点集中",sn:"自称・最強の拳",un:"対・開発者スーツ"},
+"oni-ooya":{p:12,s:16,u:22,pn:"家賃の執念",sn:"滞納者死刑執行",un:"家賃督促"},
+"kotori-earth1":{p:8,s:9,u:5,pn:"空からの応援",sn:"応援のさえずり",un:"空からの祝福"},
+"takeshi":{p:23,s:19,u:10,pn:"家族の絆",sn:"兄への声援",un:"家族の絆"},
+"tamura-bunshin1":{p:34,s:25,u:31,pn:"分身の連携",sn:"分身パンチ",un:"分身ラッシュ"},
+"pan-ya":{p:20,s:21,u:29,pn:"焼きたての香り",sn:"焼きたてパン",un:"みんなの朝ごはん"},
+"yubin-ya":{p:18,s:9,u:21,pn:"必ず届ける",sn:"手紙の配達",un:"届け、想いよ"},
+"tengai-kotori":{p:13,s:5,u:34,pn:"光の羽ばたき",sn:"天国のさえずり",un:"光の羽ばたき"},
+"seibutsu-tamashii":{p:7,s:5,u:20,pn:"静かな祈り",sn:"静かな祈り",un:"成仏の光"},
+"jigoku-kooni":{p:31,s:34,u:35,pn:"真面目な仕事",sn:"小鬼の棍棒",un:"地獄の洗礼"},
+"kiroku-yosei":{p:9,s:18,u:11,pn:"記録の羽ペン",sn:"記録の羽ペン",un:"全記録の朗読"},
+"shugyo-minarai":{p:27,s:11,u:28,pn:"心頭滅却",sn:"不動の構え",un:"心頭滅却"},
+"mudan":{p:6,s:29,u:8,pn:"盗作の才",sn:"ネタ泥棒",un:"丸パクリ宣言"},
+"claimer":{p:3,s:2,u:32,pn:"圧力の声",sn:"怒号のクレーム",un:"店長を呼べ"},
+"zombie-oniooya":{p:21,s:0,u:24,pn:"亡霊の執念",sn:"家賃の亡霊",un:"取り立て再来"},
+"tamura-jr":{p:30,s:24,u:7,pn:"分身の意地",sn:"分身の一撃",un:"小さな野望"},
+"zombie-niki":{p:15,s:14,u:30,pn:"感染の牙",sn:"感染の一撃",un:"ウイルス拡散"},
+"tenshi-guide":{p:7,s:6,u:23,pn:"案内の光",sn:"案内の光",un:"天国への道"},
+"ichimatsu":{p:35,s:26,u:14,pn:"鬼狩りの心",sn:"市松の剣",un:"鬼狩りの一閃"},
+"oni-imouto":{p:21,s:12,u:17,pn:"鬼の血",sn:"鬼の力",un:"妹の守り"}
+};
+function params(i,kind){
+  var base={p:[30,25,20,5,25,6,0,0,0,0,40,6,5,40,50,6,40,25,4,60,0,300,200,12,50,50,2,1,12,8,10,40,40,30,25,15],
+            s:[12,20,18,0,0,10,0,15,0,25,3,6,3,25,7,3,35,35,30,25,25,35,18,7,220,90,150,12,0,0,0,14,40,12,3,7],
+            u:[22,18,4,260,0,25,30,10,0,0,160,14,420,3,8,8,10,10,6,6,6,0,45,0,0,0,0,0,40,14,7,150,45,45,40,380]}[kind];
+  return base;
+}
+function specFor(c,i){
+  var named=NAMED[c.id];
+  var pi,si,ui;
+  if(named){pi=named.p;si=named.s;ui=named.u;}
+  else{pi=i%36;si=Math.floor(i/36)%36;ui=(i*7+Math.floor(i/36))%36;}
+  var pv={p:params(i,"p")[pi]+(i%5)*2,iv:6+(i%4)*2};
+  var sv={p:params(i,"s")[si]+(i%5)*2,iv:3+(i%4)};
+  var uv={p:params(i,"u")[ui]+(i%5)*3,iv:4+(i%4)*2};
+  if(pi===10||pi===13||pi===14)pv.p=Math.min(80,pv.p);
+  var short=c.name;
+  return{
+    passive:{mech:PASSIVES[pi],v:pv,
+      name:named?named.pn:short+"の"+PASSIVES[pi].title,
+      desc:PASSIVES[pi].desc(pv)},
+    skill:{mech:SKILLS[si],v:sv,
+      name:named?named.sn:short+"式・"+SKILLS[si].title,
+      desc:SKILLS[si].desc(sv)},
+    ult:{mech:ULTS[ui],v:uv,
+      name:named?named.un:short+"奥義・"+ULTS[ui].title,
+      desc:ULTS[ui].desc(uv)},
+    tuple:PASSIVES[pi].id+"/"+SKILLS[si].id+"/"+ULTS[ui].id+"/"+pv.p+"/"+sv.p+"/"+uv.p
+  };
+}
+var SPECS={};
+var rChars=(window.SG&&SG.CODEX||[]).filter(function(c){return isR(c.id);});
+rChars.forEach(function(c,i){
+  var spec=specFor(c,i);SPECS[c.id]=spec;
+  c.passive="固有パッシブ「"+spec.passive.name+"」："+spec.passive.desc;
+  if(c.skills&&c.skills[0]){c.skills[0].n=spec.skill.name;
+    c.skills[0].d="技。追加効果："+spec.skill.desc;}
+  if(c.skills&&c.skills[1]){c.skills[1].n=spec.ult.name;
+    c.skills[1].d="必殺技。追加効果："+spec.ult.desc;}
+  if(window.SG_PASSIVES&&SG_PASSIVES.PROFILE[c.id]){
+    var pr=SG_PASSIVES.PROFILE[c.id];
+    pr.passive={name:spec.passive.name,type:"rTricky",value:0,desc:spec.passive.desc};
+    pr.skillDesc="「"+spec.skill.name+"」："+spec.skill.desc;
+    pr.ultDesc="「"+spec.ult.name+"」："+spec.ult.desc;
+    pr.skillFx=[];pr.ultFx=[];
+  }
+});
+function specOfUnit(u){
+  var id=u.sgCharId||u.sgCodexId||(u.id&&u.id.indexOf("x-")===0?u.id.slice(2):null);
+  return id?SPECS[id]:null;
+}
+function suppressed(u){
+  return (typeof abMugenActive==="function"&&abMugenActive(u))||
+         (typeof abSS3Dispelled==="function"&&abSS3Dispelled(u));
+}
+/* フック接続 */
+if(typeof abDamage==="function"&&!abDamage.__rTrickyWrapped){
+  var origDamage=abDamage;
+  var wrappedDamage=function(src,dst,mult,opts){
+    opts=opts||{};
+    var beforeHp=dst?dst.hp:0,wasAlive=dst?dst.alive:false;
+    var r=origDamage(src,dst,mult,opts);
+    if(opts.rTricky||!src||!dst)return r;
+    var dealt=Math.max(0,beforeHp-dst.hp);
+    try{
+      var ss=specOfUnit(src),ds=specOfUnit(dst);
+      if(ss&&src.alive&&src.side!==dst.side&&dealt>0&&!suppressed(src)&&
+         ss.passive.mech.kind==="deal")ss.passive.mech.fn(src,ss.passive.v,{dst:dst,dealt:dealt});
+      if(ds&&dst.side!==src.side&&dealt>0&&!suppressed(dst)&&
+         ds.passive.mech.kind==="taken"&&dst.alive)ds.passive.mech.fn(dst,ds.passive.v,{src:src,dealt:dealt});
+      if(wasAlive&&!dst.alive&&ds&&!suppressed(dst)){
+        if(ds.passive.mech.kind==="death")ds.passive.mech.fn(dst,ds.passive.v,{src:src,dealt:dealt});
+        AB.units.filter(function(x){return x.side===dst.side&&x.alive&&x!==dst;}).forEach(function(x){
+          var xs=specOfUnit(x);
+          if(xs&&xs.passive.mech.kind==="allyDeath"&&!suppressed(x))
+            xs.passive.mech.fn(x,xs.passive.v,{dead:dst});
+        });
+      }
+    }catch(e){}
+    return r;
+  };
+  wrappedDamage.__rTrickyWrapped=true;
+  abDamage=wrappedDamage;window.abDamage=wrappedDamage;
+}
+if(typeof abSkill==="function"&&!abSkill.__rTrickyWrapped){
+  var origSkill=abSkill;
+  var wrappedSkill=function(u,f){
+    var r=origSkill(u,f);
+    try{var s=specOfUnit(u);
+      if(s&&u.alive&&!AB.over&&!suppressed(u))s.skill.mech.fn(u,s.skill.v);
+    }catch(e){}
+    return r;
+  };
+  wrappedSkill.__rTrickyWrapped=true;
+  abSkill=wrappedSkill;window.abSkill=wrappedSkill;
+}
+if(typeof abUlt==="function"&&!abUlt.__rTrickyWrapped){
+  var origUlt=abUlt;
+  var wrappedUlt=function(u,f){
+    var r=origUlt(u,f);
+    try{var s=specOfUnit(u);
+      if(s&&u.alive&&!AB.over&&!suppressed(u))
+        setTimeout(function(){if(u.alive&&!AB.over)s.ult.mech.fn(u,s.ult.v);},
+          (typeof RM!=="undefined"&&RM)?420:960);
+    }catch(e){}
+    return r;
+  };
+  wrappedUlt.__rTrickyWrapped=true;
+  abUlt=wrappedUlt;window.abUlt=wrappedUlt;
+}
+if(typeof abHeal==="function"&&!abHeal.__rTrickyWrapped){
+  var origHeal=abHeal;
+  var wrappedHeal=function(src,dst,mult,capFrac){
+    var before=dst?dst.hp:0;
+    var r=origHeal(src,dst,mult,capFrac);
+    try{var s=specOfUnit(src);
+      if(s&&dst&&s.passive.mech.kind==="heal"&&!suppressed(src)){
+        var healed=Math.max(0,dst.hp-before);
+        var cap=dst.maxhp*(capFrac||1);
+        var overflow=Math.max(0,Math.min(cap,src.atk*mult)-healed);
+        if(overflow>0)s.passive.mech.fn(src,s.passive.v,{dst:dst,overflow:overflow});
+      }
+    }catch(e){}
+    return r;
+  };
+  wrappedHeal.__rTrickyWrapped=true;
+  abHeal=wrappedHeal;window.abHeal=wrappedHeal;
+}
+if(typeof abStep==="function"&&!abStep.__rTrickyWrapped){
+  var origStep=abStep;
+  var wrappedStep=function(dt){
+    var r=origStep(dt);
+    try{
+      if(AB.running&&!AB.over){
+        AB.units.forEach(function(u){
+          if(!u.alive||u.yggTree||u.kaeruSusanoo)return;
+          var s=specOfUnit(u);if(!s||suppressed(u))return;
+          var state=st(u);
+          if(state.bombs.length){
+            state.bombs=state.bombs.filter(function(b){
+              if((AB.elapsed||0)>=b.at){
+                foes(u).forEach(function(t){deal(u,t,b.mult);});
+                num(u,"💣 遅延爆弾爆発","crit");
+                return false;
+              }
+              return true;
+            });
+          }
+          if(s.passive.mech.kind==="tick"){
+            state.t+=dt;
+            var iv=s.passive.v.iv||3;
+            if(state.t>=iv){state.t=0;s.passive.mech.fn(u,s.passive.v);}
+          }
+        });
+      }
+    }catch(e){}
+    return r;
+  };
+  wrappedStep.__rTrickyWrapped=true;
+  abStep=wrappedStep;window.abStep=wrappedStep;
+}
+window.__R_TRICKY={SPECS:SPECS,count:rChars.length,
+  namedCount:Object.keys(NAMED).length,
+  passiveKinds:PASSIVES.length,skillKinds:SKILLS.length,ultKinds:ULTS.length,
+  specOf:function(id){return SPECS[id];}};
+}catch(e){if(window.console)console.warn("r-tricky",e);}
 })();
 </script>
 
