@@ -27879,5 +27879,67 @@ function load(img,id){
 window.__XR_GIF={files:FILES,load:load};
 }catch(e){}})();
 </script>
+
+<!-- xr-formation-gif-20261215: 編成画面でもXRはGIF（編成中5枚のみ・所持一覧は静止・画面外/非表示/reduced-motionは静止） -->
+<script id="xr-formation-gif-script">
+(function(){try{
+var FILES={"uchichin-ss3":"img/uchichin-ss3-lightning.txt","kaeruchan-awakened":"img/kaeruchan-awakened-gif.txt","earth1995-developer":"img/earth1995-developer-gif.txt","god-developer":"img/god-developer-gif.txt","neo":"img/neo-gif.txt"};
+var NAMES=[["覚醒した才能","uchichin-ss3"],["覚醒かえるちゃん","kaeruchan-awakened"],["アース1995 開発者","earth1995-developer"],["GOD (開発者)","god-developer"],["NEO (ウチチンウォーズより)","neo"]];
+var cache={},pending={},tracked=[];
+function reduced(){return typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;}
+function fetchGif(id){
+ if(cache[id])return Promise.resolve(cache[id]);
+ if(!pending[id]){
+  pending[id]=fetch(FILES[id],{cache:"force-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+  .then(function(t){var bin=atob(t.replace(/\s+/g,"")),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([arr],{type:"image/gif"}));cache[id]=url;return url;});
+ }
+ return pending[id];
+}
+function apply(rec){
+ if(!document.body.contains(rec.img))return;
+ if(reduced()||document.hidden||!rec.visible){ /* 画面外・非表示・reduced-motionは静止画に戻してGIF再生を止める */
+  if(rec.img.dataset.xrFormationGif==="1"&&rec.staticSrc)rec.img.src=rec.staticSrc;
+  rec.img.dataset.xrFormationGif="0";return;
+ }
+ if(rec.img.dataset.xrFormationGif==="1")return;
+ rec.img.dataset.xrFormationGif="1";
+ fetchGif(rec.id).then(function(url){
+  if(document.body.contains(rec.img)&&rec.visible&&!document.hidden&&!reduced())rec.img.src=url;
+  else if(document.body.contains(rec.img)){if(rec.staticSrc)rec.img.src=rec.staticSrc;rec.img.dataset.xrFormationGif="0";}
+ }).catch(function(){rec.img.dataset.xrFormationGif="0";});
+}
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){
+  tracked.forEach(function(rec){if(rec.slot===e.target){rec.visible=!!e.isIntersecting;apply(rec);}});
+ });
+},{rootMargin:"40px"}):null;
+function idOf(slot){
+ var nm=slot.querySelector(".nm");if(!nm)return null;
+ var text=nm.textContent.trim();
+ for(var i=0;i<NAMES.length;i++)if(text.indexOf(NAMES[i][0])===0)return NAMES[i][1];
+ return null;
+}
+function scan(){
+ /* 編成中5枚（.fa-party .sg-slot）のみ対象。所持一覧 .sg-mini は静止のまま */
+ document.querySelectorAll("#sg-formation-body .fa-party .sg-slot").forEach(function(slot){
+  var id=idOf(slot);if(!id)return;
+  var img=slot.querySelector(".ss3-art,.awkaeru-art,.jogen-art");
+  if(!img)return;
+  for(var i=0;i<tracked.length;i++)if(tracked[i].img===img){apply(tracked[i]);return;}
+  var rec={slot:slot,img:img,id:id,staticSrc:img.getAttribute("src")||img.src,visible:!io};
+  tracked.push(rec);
+  if(io)io.observe(slot);else apply(rec);
+ });
+ tracked=tracked.filter(function(rec){return document.body.contains(rec.img);});
+}
+var scheduled=false;
+function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;scan();});}
+var body=document.getElementById("sg-formation-body");
+if(body&&window.MutationObserver)new MutationObserver(schedule).observe(body,{childList:true,subtree:true});
+document.addEventListener("visibilitychange",function(){tracked.forEach(apply);});
+window.__XR_FORMATION_GIF={files:FILES,scan:scan,tracked:function(){return tracked.slice();}};
+scan();
+}catch(e){}})();
+</script>
 </body>
 </html>
