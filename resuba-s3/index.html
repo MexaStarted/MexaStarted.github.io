@@ -29028,6 +29028,29 @@ body.hk-farm-active #topbar{display:none!important}
 #scr-farm .hk-janken-char .hk-shadow{bottom:2px}
 #scr-farm .hk-janken-char .hk-ground{bottom:0}
 #scr-farm .hk-janken{padding:14px 10px 6px;flex:0 0 auto}
+
+/* hatake-remain5-20261216: かいわ/こころ/宝探し接地・設定1画面 */
+#scr-farm .hk-talk-stage .hk-talk-char{flex:0 0 auto;height:min(30dvh,250px);margin-bottom:-54px;z-index:1}
+#scr-farm .hk-talk-char .hk-sprite{bottom:0;height:min(96%,238px)}
+#scr-farm .hk-talk-char .hk-shadow{bottom:1px}
+#scr-farm .hk-talk-char .hk-ground{bottom:0}
+#scr-farm .hk-talk-stage .hk-dialog,#scr-farm .hk-talk-stage .hk-panel{position:relative;z-index:3}
+#scr-farm .hk-kokoro-stage .hk-talk-char{height:min(26dvh,215px);margin-bottom:-46px}
+#scr-farm .hk-kokoro-stage .hk-panel{margin-top:0}
+#scr-farm .hk-treasure-char{height:132px;margin-bottom:-16px;z-index:1}
+#scr-farm .hk-treasure-char .hk-sprite{margin-bottom:0}
+#scr-farm .hk-treasure-char .hk-shadow{bottom:1px}
+#scr-farm .hk-treasure-char .hk-ground{bottom:0}
+#scr-farm .hk-treasure{position:relative;z-index:2;padding-top:8px}
+#scr-farm .hk-settings-stage .hk-content{overflow:hidden}
+#scr-farm .hk-setgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 10px;flex:0 1 auto;min-height:0}
+#scr-farm .hk-setgrid .hk-pdetail{margin:0;padding:6px 8px;font-size:12.5px;line-height:1.35}
+#scr-farm .hk-setgrid .hk-prange{width:100%;margin:2px 0 0}
+#scr-farm .hk-setgrid .hk-pmini{min-height:30px;padding:3px 8px;font-size:12.5px}
+#scr-farm .hk-settings-stage .hk-pactions{flex:0 0 auto;padding:4px 10px}
+#scr-farm .hk-settings-stage .hk-pactions button{min-height:38px;font-size:13px}
+#scr-farm .hk-settings-stage .hk-pnav{flex:0 0 auto}
+@media (max-height:700px){#scr-farm .hk-talk-stage .hk-talk-char{height:min(26dvh,205px);margin-bottom:-44px}#scr-farm .hk-setgrid .hk-pdetail{font-size:11.5px;padding:4px 6px}#scr-farm .hk-treasure-char{height:112px}}
 </style>
 <script>
 "use strict";
@@ -29251,7 +29274,7 @@ function renderSelect(){
  var inner='<div class="hk-topbar"><div class="t1"><span>畑</span><span style="font-size:17px">畑Lv.'+Math.max(1,Math.floor(h.careCount/20)+1)+'</span></div>'
   +'<div class="t2">育てるキャラを選んでね</div></div>'
   +'<div class="hk-tools"><input id="hk-search" type="search" placeholder="名前で探す" value="'+esc(filterQ)+'">'
-  +'<select id="hk-rarity"><option value="ALL">LR・XRのみ</option>'
+  +'<select id="hk-rarity" aria-label="レアリティ（LR・XRのみ）"><option value="ALL"'+(filterR==="ALL"?" selected":"")+'>LR・XRのみ</option>'
   +["XR","LR"].map(function(r){return '<option value="'+r+'"'+(filterR===r?" selected":"")+'>'+r+'</option>';}).join("")
   +'</select></div>'
   +'<div class="hk-count">'+list.length+'体（LR・XRのみ選択可）／ 置けるのは1体だけ<br>時間は現実の24倍・放置ペナルティなし</div>'
@@ -29515,7 +29538,7 @@ function renderKokoro(){
   +'げんき '+Math.round(h.meters.energy)+' / 100 ／ のうりょう '+abilityOf(id)+' / 100 ／ 満腹 '+Math.round(h.meters.hunger)
   +' ／ ごきげん '+Math.round(h.meters.mood)+' ／ 清潔 '+Math.round(h.meters.clean)+'</p>'
   +'<div class="hk-actions"><button class="primary" id="hk-back-care">畑へ戻る</button></div></div>';
- b.innerHTML=stageHTML(id,inner,"hk-talk-stage");
+ b.innerHTML=stageHTML(id,inner,"hk-talk-stage hk-kokoro-stage");
  hydrateArt(b);
  b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";render();});
 }
@@ -29849,9 +29872,9 @@ function renderMedicine(){
   if(sel.cure===cond||cond==="健康"){
    if(p.cond[id])delete p.cond[id];
    h.meters.energy=Math.min(100,h.meters.energy+25);p.fatigue=Math.max(0,p.fatigue-30);
-   prodSel.medMsg="ごくごく……✨ "+(cond==="健康"?"元気になった！":cond+"が治った！")+" ありがとう！";
+   prodSel.medMsg="にがい…けど効いてきた！ げんき+25、疲労-30。"+(cond==="健康"?"元気になった！":cond+"が治った！");
   }else{
-   prodSel.medMsg="飲んだけど、"+cond+"には効かなかったみたい";
+   prodSel.medMsg="飲んだけど、"+cond+"には効かなかったみたい（げんきは増えていないよ）";
   }
   h.careCount++;addExp(3);p.mission.med++;h.metersByChar[id]=h.meters;persist();renderMedicine();
  });
@@ -29925,6 +29948,7 @@ function renderSettings(){
  function toggle(key,label,val){return '<div class="hk-pdetail hk-setrow">'+label+' <button class="hk-pmini hk-toggle'+(val?" on":"")+'" data-ptoggle="'+key+'" aria-pressed="'+val+'">'+(val?"● ON":"○ OFF")+'</button></div>';}
  var inner=prodHead("⚙️ 設定","")
  +(prodSel.setMsg?'<div class="hk-ptoast">'+esc(prodSel.setMsg)+'</div>':"")
+ +'<div class=\"hk-setgrid\">'
  +slider("vol","音量",p.vol)+slider("bgmVol","BGM音量",p.bgmVol)+slider("seVol","効果音音量",p.seVol)
  +toggle("anim","アニメーション",p.anim)+toggle("fx","画面エフェクト",p.fx)+toggle("eco","省電力モード",p.eco)
  +'<div class="hk-pdetail">文字サイズ<br>'+[[0.9,"小"],[1,"標準"],[1.15,"大"]].map(function(x){return '<button class="hk-pmini'+(p.fontSize===x[0]?" on":"")+'" data-pfont="'+x[0]+'">'+x[1]+'</button>';}).join(" ")+'</div>'
@@ -29935,10 +29959,10 @@ function renderSettings(){
  +'<br>'+(ms.claimed?"報酬受け取り済み":msDone?'<button class="hk-pmini" id="hk-ms-claim">報酬を受け取る（100G＋経験値20）</button>':"全部達成で報酬100G＋経験値20")+'</div>'
  +'<div class="hk-pdetail">空腹度 '+Math.round(100-h.meters.hunger)+'　満腹度 '+Math.round(h.meters.hunger)+'　清潔度 '+Math.round(h.meters.clean)+'<br>疲労度 '+Math.round(p.fatigue)+'　幸福度 '+Math.round(p.happy)+'　親密度 '+Math.round(intimacyOf(id))+'　経験値 '+p.exp+'</div>'
  +'<div class="hk-pdetail"><b>セーブデータ管理</b><br><button class="hk-pmini" id="hk-save-out">書き出す</button> <button class="hk-pmini" id="hk-save-in">読み込む</button>'
- +'<textarea id="hk-save-text" rows="3" style="width:100%;margin-top:6px;border-radius:10px" placeholder="セーブ文字列">'+esc(prodSel.saveText)+'</textarea></div>'
+ +'<textarea id="hk-save-text" rows="2" style="width:100%;margin-top:6px;border-radius:10px" placeholder="セーブ文字列">'+esc(prodSel.saveText)+'</textarea></div>'
  +'<div class="hk-pdetail"><b>データリセット</b>（畑の育成データのみ）<br>'
  +(prodSel.resetArm?'<button class="hk-pmini" id="hk-reset-yes">本当にリセットする</button> <button class="hk-pmini" id="hk-reset-no">やめる</button>'
-   :'<button class="hk-pmini" id="hk-reset">リセットする</button>')+'</div>'
+   :'<button class="hk-pmini" id="hk-reset">リセットする</button>')+'</div>'+'</div>'
  +'<div class="hk-pactions">'
  +(canTalk(id)?'<button id="hk-set-talk">💬 かいわ</button>':"")
  +'<button id="hk-set-kokoro">⭐ こころ</button>'
