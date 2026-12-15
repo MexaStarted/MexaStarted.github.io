@@ -28657,6 +28657,23 @@ body.hk-farm-active #topbar{display:none!important}
 #scr-farm .hk-eco *{animation:none!important;transition:none!important}
 #scr-farm .hk-bathwrap .hk-scene-sprite{transition:opacity .15s ease}
 @media (max-width:430px){#scr-farm .hk-help{top:132px}#scr-farm .hk-hud{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr) 92px}}
+
+/* hatake-fix-20261216b: ダイヤ切れ/じゃんけん接地/おふろ領域/NEW */
+#scr-farm .hk-hud{grid-template-columns:54px minmax(0,1fr) minmax(0,1fr) 104px}
+#scr-farm .hk-hudside{display:grid;gap:0;font-size:13px;line-height:1.35;white-space:nowrap;overflow:visible;text-overflow:clip;padding:6px 8px}
+#scr-farm .hk-hudside span{display:block;white-space:nowrap}
+#scr-farm .hk-phud{grid-template-columns:50px minmax(0,1fr) minmax(0,1fr) 104px}
+#scr-farm .hk-pwallet{display:grid;gap:0;font-size:13px;line-height:1.35;white-space:nowrap;overflow:visible;text-overflow:clip}
+#scr-farm .hk-pwallet span{display:block;white-space:nowrap}
+@media (max-width:430px){#scr-farm .hk-hud{grid-template-columns:50px minmax(0,1fr) minmax(0,1fr) 100px}#scr-farm .hk-phud{grid-template-columns:46px minmax(0,1fr) minmax(0,1fr) 100px}#scr-farm .hk-hudside,#scr-farm .hk-pwallet{font-size:12.5px}}
+#scr-farm .hk-pchar-sm{height:190px;align-items:flex-end}
+#scr-farm .hk-pchar-sm .hk-sprite{height:auto;max-height:100%;width:auto;max-width:62%;object-fit:contain;object-position:center bottom;margin-bottom:2px}
+#scr-farm .hk-pchar .hk-sprite{object-position:center bottom}
+#scr-farm .hk-pchar-sm .hk-ground{bottom:0;height:30px}
+#scr-farm .hk-pchar-sm .hk-shadow{bottom:3px;height:18px;width:min(40%,170px)}
+#scr-farm .hk-pchar-sm .hk-grass{display:none}
+#scr-farm .hk-tapzone span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(21,21,28,.72);color:#ffe9a8;border:1.5px solid #D9B66F;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:900;pointer-events:none;white-space:nowrap}
+#scr-farm .hk-pitem .new{z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 </style>
 <script>
 "use strict";
@@ -28977,7 +28994,7 @@ function renderCare(){
   +'<div class="hk-lv">Lv.'+levelOf()+'</div>'
   +'<div class="hk-hudmeter"><div class="lab">❤️ げんき</div><div class="bar"><i class="genki" data-hk-meter="energy" style="width:'+Math.round(h.meters.energy)+'%"></i></div><div class="val">'+Math.round(h.meters.energy)+' / 100</div></div>'
   +'<div class="hk-hudmeter"><div class="lab">⭐ のうりょく</div><div class=\"bar\"><i class=\"nouryou\" style=\"width:'+abilityOf(id)+'%\"> </i></div><div class=\"val\">'+abilityOf(id)+' / 100</div></div>'
-  +'<div class="hk-hudside">🪙 '+prod().gold+'G 💎 '+(sv&&typeof sv.gems==="number"?sv.gems:0)+'<br>🕐 '+clockText+'</div>'
+  +'<div class="hk-hudside"><span>🪙 '+prod().gold+'G</span><span>💎 '+(sv&&typeof sv.gems==="number"?sv.gems:0)+'</span><span>🕐 '+clockText+'</span></div>'
   +'</div>'
   +'<button class="hk-help" id="hk-help-btn" aria-label="'+(canTalk(id)?"かいわ":"ヘルプ")+'">？</button>'
   +(lastReply?'<div class="hk-toast">'+esc(lastReply)+'</div>':"")
@@ -29175,7 +29192,7 @@ function renderFarm(){
 /* hatake-production-20261216: たろ本番仕様書・設計シート実装 */
 var SCENE_IDS=["uchichin-ss3","kaeruchan-awakened","earth1995-developer","neo","god-developer","uchichin","kaeruchan","god","cat-eden","the-dev","pien","frog-true","michael","tamura-eternity","salmon","dev-shin","archive","doctor","jogen-oni-ooya","jogen-star1","jogen-kusobaka"];
 function sceneArt(scene,id){return SCENE_IDS.indexOf(id)>=0?"img/hatake-scene-"+scene+"-"+id+".txt?v=20261216prod":null;}
-function bathReactOf(kind){return {head:"laugh",cheek:"shy",tap:"surprise",wave:"wave",water:"puff",toy:"relax",body:"puff",hand:"wave"}[kind]||"laugh";}
+function bathReactOf(kind){return {head:"laugh",cheek:"shy",tap:"surprise",wave:"wave",water:"puff",toy:"relax",body:"laugh",hand:"wave"}[kind]||"laugh";}
 var CATALOG=[
 {id:"bread",cat:"FOOD",name:"パン",icon:"🍞",price:30,desc:"げんき回復。ふわふわ焼きたて。",full:10,energy:10,happy:3,react:"ふわふわ！おいしい！"},
 {id:"niku",cat:"FOOD",name:"焼き肉",icon:"🍖",price:50,desc:"げんき大幅回復。ごちそう。",full:20,energy:20,happy:8,react:"お肉だ！最高！"},
@@ -29259,7 +29276,7 @@ function prodHead(title,sub){
  return '<div class="hk-phud"><div class="hk-plv">Lv.'+levelOf()+'</div>'
  +'<div class="hk-pmeter"><span>❤️ げんき</span><span class="bar"><i style="width:'+Math.round(h.meters.energy)+'%;background:#F04B91"></i></span><b>'+Math.round(h.meters.energy)+'/100</b></div>'
  +'<div class="hk-pmeter"><span>⭐ のうりょく</span><span class="bar"><i style="width:'+abilityOf(h.charId)+'%;background:#D9B66F"></i></span><b>'+abilityOf(h.charId)+'/100</b></div>'
- +'<div class="hk-pwallet">🪙 '+p.gold+'G<br>💎 '+(sv&&typeof sv.gems==="number"?sv.gems:0)+'　🕐 '+ct+'</div></div>'
+ +'<div class="hk-pwallet"><span>🪙 '+p.gold+'G</span><span>💎 '+(sv&&typeof sv.gems==="number"?sv.gems:0)+'</span><span>🕐 '+ct+'</span></div></div>'
  +'<div class="hk-ptitle">'+esc(title)+'</div>'+(sub?'<div class="hk-psub">'+esc(sub)+'</div>':"");
 }
 function prodNav(on){
@@ -29419,14 +29436,14 @@ function renderBath(){
  var unlock=inti>=50?"特別なセリフ解放中":inti>=25?"新しいリアクション解放中":"親密度25で新リアクション解放";
  var inner=prodHead("🛁 おふろ","親密度 "+inti+" / 100　清潔度 "+Math.round(h.meters.clean)+"　"+unlock)
  +'<div class="hk-bathwrap" id="hk-bathwrap">'+sceneCharHTML(prodSel.bathReact?("bath-"+prodSel.bathReact):"bath",id,"hk-pchar")
- +'<button class="hk-tapzone" data-bath="head" style="left:38%;top:8%;width:24%;height:20%" aria-label="頭をなでる"></button>'
- +'<button class="hk-tapzone" data-bath="cheek" style="left:30%;top:24%;width:16%;height:14%" aria-label="ほっぺを触る"></button>'
- +'<button class="hk-tapzone" data-bath="hand" style="left:62%;top:34%;width:18%;height:18%" aria-label="手を振る"></button>'
- +'<button class="hk-tapzone" data-bath="body" style="left:40%;top:38%;width:22%;height:24%" aria-label="体を触る"></button>'
- +'<button class="hk-tapzone" data-bath="water" style="left:18%;top:62%;width:64%;height:22%" aria-label="お湯をかける"></button></div>'
+ +'<button class="hk-tapzone" data-bath="head" style="left:38%;top:8%;width:24%;height:20%" aria-label="頭をなでる"><span>頭</span></button>'
+ +'<button class="hk-tapzone" data-bath="cheek" style="left:30%;top:24%;width:16%;height:14%" aria-label="ほっぺを触る"><span>ほっぺ</span></button>'
+ +'<button class="hk-tapzone" data-bath="hand" style="left:62%;top:34%;width:18%;height:18%" aria-label="手を振る"><span>手</span></button>'
+ +'<button class="hk-tapzone" data-bath="body" style="left:40%;top:38%;width:22%;height:24%" aria-label="体を触る"><span>体</span></button>'
+ +'<button class="hk-tapzone" data-bath="water" style="left:18%;top:62%;width:64%;height:22%" aria-label="お湯をかける"><span>お湯</span></button></div>'
  +(prodSel.bathMsg?'<div class="hk-ptoast">'+esc(prodSel.bathMsg)+'</div>':"")
  +'<div class="hk-pgrid hk-pgrid3">'
- +[["head","✋ 頭をなでる"],["cheek","😊 ほっぺ"],["tap","👆 頭タップ"],["wave","👋 手を振る"],["water","💦 お湯をかける"],["toy","🦆 おもちゃ"]].map(function(x){
+ +[["head","✋ 頭をなでる"],["cheek","😊 ほっぺ"],["tap","👆 頭タップ"],["wave","👋 手を振る"],["body","🤗 体を触る"],["water","💦 お湯をかける"],["toy","🦆 おもちゃ"]].map(function(x){
    return '<button class="hk-pitem" data-bath="'+x[0]+'"><span class="nm">'+x[1]+'</span></button>';}).join("")
  +'</div>'
  +'<div class="hk-pdetail">入浴剤 所持 '+(p.inv.nyuyoku||0)+'　花びら '+(p.inv.hanabira||0)+'　おもちゃ '+(p.inv.omocha||0)
@@ -29516,7 +29533,7 @@ function renderShopProd(){
    if(p.gold<sel.price){prodSel.shopMsg="ゴールドが足りないよ。あそぶで稼いでね";renderShopProd();return;}
    p.gold-=sel.price;
   }
-  p.inv[sel.id]=(p.inv[sel.id]||0)+1;p.newItems[sel.id]=1;p.mission.buy++;
+  p.inv[sel.id]=(p.inv[sel.id]||0)+1;p.newItems[sel.id]=1;prodSel.collCat=sel.cat;p.mission.buy++;
   prodSel.shopMsg="購入完了！"+sel.name+"を手に入れた";
   persist();renderShopProd();
  });
@@ -29531,7 +29548,7 @@ function renderCollection(){
  +'<div class="hk-pdetail">'+esc(charOf(id)?charOf(id).name:id)+'　好感度 '+affOf(id)+' / 100'+(affOf(id)>=100?"（基礎ステータス+100%）":"")+'　親密度 '+Math.round(intimacyOf(id))+'</div>'
  +'<div class="hk-ptabs">'+cats.map(function(c){return '<button data-ccat="'+c+'" class="'+(c===prodSel.collCat?"on":"")+'">'+CAT_JP[c]+'</button>';}).join("")+'</div>'
  +'<div class="hk-pgrid">'+items.map(function(it){
-   var owned=(p.inv[it.id]||0)>0;
+   var owned=(p.inv[it.id]||0)>0||!!p.newItems[it.id];
    if(!owned)return '<div class="hk-pitem locked"><span class="ic">'+it.icon+'</span><span class="nm">？？？</span><span class="pr">未取得</span></div>';
    return '<button class="hk-pitem" data-coll="'+it.id+'">'+(p.newItems[it.id]?'<span class="new">NEW</span>':"")+'<span class="ic">'+it.icon+'</span><span class="nm">'+esc(it.name)+'</span><span class="pr">所持 '+(p.inv[it.id]||0)+'</span></button>';
  }).join("")+'</div>'
