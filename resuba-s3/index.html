@@ -28630,6 +28630,33 @@ body.hk-farm-active #topbar{display:none!important}
 @keyframes hkBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.012)}}
 #scr-farm .hk-pchar .hk-sprite,#scr-farm .hk-char .hk-sprite{animation:hkBreathe 3.5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){#scr-farm .hk-pchar .hk-sprite,#scr-farm .hk-char .hk-sprite{animation:none}}
+
+/* hatake-browserfix-20261216: 実ブラウザ崩れ修正 */
+#scr-farm .hk-help{top:138px;right:10px}
+#scr-farm .hk-hud{grid-template-columns:58px minmax(0,1fr) minmax(0,1fr) 98px}
+#scr-farm .hk-hudside{font-size:13px;white-space:nowrap;line-height:1.45;padding:7px 8px}
+@keyframes hkBreatheC{0%,100%{transform:translateX(-50%) translateY(0) scale(1)}50%{transform:translateX(-50%) translateY(-4px) scale(1.012)}}
+#scr-farm .hk-char .hk-sprite{left:50%;transform:translateX(-50%);animation:hkBreatheC 3.5s ease-in-out infinite}
+#scr-farm .hk-char .hk-shadow,#scr-farm .hk-char .hk-ground{left:50%;transform:translateX(-50%)}
+#scr-farm .hk-pchar,#scr-farm .hk-pchar-sm{width:100%}
+#scr-farm .hk-pchar .hk-ground,#scr-farm .hk-pchar-sm .hk-ground{bottom:0;height:34px}
+#scr-farm .hk-pchar .hk-shadow,#scr-farm .hk-pchar-sm .hk-shadow{bottom:5px;height:20px;width:min(42%,180px)}
+#scr-farm .hk-pchar-sm .hk-sprite{max-width:62%}
+#scr-farm .hk-phud{margin:4px;padding:5px;gap:5px}
+#scr-farm .hk-plv{font-size:14px}
+#scr-farm .hk-pmeter{font-size:12px}
+#scr-farm .hk-pmeter .bar{height:10px}
+#scr-farm .hk-pwallet{font-size:13px;line-height:1.35;white-space:nowrap}
+#scr-farm .hk-ptitle{font-size:20px;margin:0 10px}
+#scr-farm .hk-psub{font-size:13px;padding:3px 10px;margin-bottom:4px}
+#scr-farm .hk-pitem.locked{opacity:.6}
+#scr-farm .hk-pitem.locked .ic{filter:grayscale(1) brightness(.3)}
+#scr-farm .hk-pitem .new{position:absolute;top:4px;right:6px;background:#F04B91;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:900}
+#scr-farm .hk-pitem{position:relative}
+#scr-farm .hk-prange{width:100%;accent-color:#D9B66F}
+#scr-farm .hk-eco *{animation:none!important;transition:none!important}
+#scr-farm .hk-bathwrap .hk-scene-sprite{transition:opacity .15s ease}
+@media (max-width:430px){#scr-farm .hk-help{top:132px}#scr-farm .hk-hud{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr) 92px}}
 </style>
 <script>
 "use strict";
@@ -28831,7 +28858,7 @@ function ownedSorted(){
 }
 function filteredOwned(){
  return ownedSorted().filter(function(id){
-  if(filterR!=="ALL"&&rarityOf(id)!==filterR)return false;
+  if((filterR==="XR"||filterR==="LR")&&rarityOf(id)!==filterR)return false;
   if(!filterQ)return true;
   var c=charOf(id);
   return (c.name+" "+id).toLowerCase().indexOf(filterQ.toLowerCase())>=0;
@@ -28854,7 +28881,7 @@ function renderSelect(){
   +'<div class="t2">育てるキャラを選んでね</div></div>'
   +'<div class="hk-tools"><input id="hk-search" type="search" placeholder="名前で探す" value="'+esc(filterQ)+'">'
   +'<select id="hk-rarity"><option value="ALL">全レア</option>'
-  +["XR","LR","UR","SSR","SR","R"].map(function(r){return '<option value="'+r+'"'+(filterR===r?" selected":"")+'>'+r+'</option>';}).join("")
+  +["XR","LR"].map(function(r){return '<option value="'+r+'"'+(filterR===r?" selected":"")+'>'+r+'</option>';}).join("")
   +'</select></div>'
   +'<div class="hk-count">'+list.length+'体（LR・XRのみ選択可）／ 置けるのは1体だけ<br>時間は現実の24倍・放置ペナルティなし</div>'
   +'<div class="hk-cands" id="hk-cands">'+list.slice(0,shown).map(cardHTML).join("")
@@ -28969,7 +28996,7 @@ function renderCare(){
   btn.addEventListener("click",function(){care(btn.dataset.hkCare);});
  });
  b.querySelector("#hk-shop-btn").addEventListener("click",function(){view="shop";render();});
- b.querySelectorAll("[data-pview]").forEach(function(btn){btn.addEventListener("click",function(){prodSel.eatMsg="";prodSel.bathMsg="";prodSel.medMsg="";prodSel.shopMsg="";prodSel.game=null;view=btn.dataset.pview;render();});});
+ b.querySelectorAll("[data-pview]").forEach(function(btn){btn.addEventListener("click",function(){prodSel.eatMsg="";prodSel.bathMsg="";prodSel.medMsg="";prodSel.shopMsg="";prodSel.game=null;prodSel.bathReact="";view=btn.dataset.pview;render();});});
  var charEl=b.querySelector(".hk-char");
  if(charEl){charEl.style.pointerEvents="auto";charEl.style.cursor="pointer";charEl.addEventListener("click",function(){
   var reacts=["えへへ、くすぐったい！","なあに？今日も一緒だね","タップしてくれた！嬉しい","もっと遊ぼう？"];
@@ -29148,7 +29175,7 @@ function renderFarm(){
 /* hatake-production-20261216: たろ本番仕様書・設計シート実装 */
 var SCENE_IDS=["uchichin-ss3","kaeruchan-awakened","earth1995-developer","neo","god-developer","uchichin","kaeruchan","god","cat-eden","the-dev","pien","frog-true","michael","tamura-eternity","salmon","dev-shin","archive","doctor","jogen-oni-ooya","jogen-star1","jogen-kusobaka"];
 function sceneArt(scene,id){return SCENE_IDS.indexOf(id)>=0?"img/hatake-scene-"+scene+"-"+id+".txt?v=20261216prod":null;}
-function bathReactOf(kind){return {head:"relax",cheek:"shy",tap:"surprise",wave:"wave",water:"laugh",toy:"puff",body:"laugh",hand:"wave"}[kind]||"laugh";}
+function bathReactOf(kind){return {head:"laugh",cheek:"shy",tap:"surprise",wave:"wave",water:"puff",toy:"relax",body:"puff",hand:"wave"}[kind]||"laugh";}
 var CATALOG=[
 {id:"bread",cat:"FOOD",name:"パン",icon:"🍞",price:30,desc:"げんき回復。ふわふわ焼きたて。",full:10,energy:10,happy:3,react:"ふわふわ！おいしい！"},
 {id:"niku",cat:"FOOD",name:"焼き肉",icon:"🍖",price:50,desc:"げんき大幅回復。ごちそう。",full:20,energy:20,happy:8,react:"お肉だ！最高！"},
@@ -29188,6 +29215,15 @@ function prod(){
  if(!p.daily||typeof p.daily!=="object")p.daily={date:"",earned:0};
  if(typeof p.cap!=="number")p.cap=1000;
  if(typeof p.anim!=="boolean")p.anim=true;
+ if(typeof p.fx!=="boolean")p.fx=true;
+ if(typeof p.eco!=="boolean")p.eco=false;
+ if(typeof p.vol!=="number")p.vol=80;
+ if(typeof p.bgmVol!=="number")p.bgmVol=60;
+ if(typeof p.seVol!=="number")p.seVol=80;
+ if(typeof p.fontSize!=="number")p.fontSize=1;
+ if(!p.newItems||typeof p.newItems!=="object")p.newItems={};
+ if(!p.mission||typeof p.mission!=="object")p.mission={date:"",food:0,play:0,bath:0,buy:0,med:0,claimed:false};
+ if(p.mission.date!==new Date().toDateString())p.mission={date:new Date().toDateString(),food:0,play:0,bath:0,buy:0,med:0,claimed:false};
  if(!p.best||typeof p.best!=="object")p.best={};
  if(typeof p.lastProdTick!=="number")p.lastProdTick=Date.now();
  var today=new Date().toDateString();
@@ -29212,7 +29248,8 @@ function gainGold(n){
  var p=prod();var room=Math.max(0,p.cap-p.daily.earned);var got=Math.min(n,room);
  p.gold+=got;p.daily.earned+=got;return got;
 }
-var prodSel={food:"bread",med:"kaze",shopCat:"FOOD",shopItem:"bread",game:null,result:null,bathMsg:"",bathReact:"",eatMsg:"",medMsg:"",shopMsg:"",confirm:null};
+var prodSel={food:"bread",med:"kaze",shopCat:"FOOD",shopItem:"bread",game:null,result:null,bathMsg:"",bathReact:"",eatMsg:"",medMsg:"",shopMsg:"",confirm:null,collCat:"FOOD",setMsg:"",saveText:"",resetArm:false};
+var CAT_JP={FOOD:"ごはん",MEDICINE:"おくすり",BATH:"おふろ",EQUIPMENT:"そうび",ROOM:"おへや"};;
 var mgTimer=null;
 function stopMg(){if(mgTimer){clearInterval(mgTimer);mgTimer=null;}}
 function prodHead(title,sub){
@@ -29267,7 +29304,7 @@ function renderFood(){
   if(!(p.inv[sel.id]>0)){prodSel.eatMsg="持っていないよ。ショップで買ってね";renderFood();return;}
   p.inv[sel.id]--;h.meters.hunger=Math.min(100,h.meters.hunger+sel.full);
   h.meters.energy=Math.min(100,h.meters.energy+sel.energy);p.happy=Math.min(100,p.happy+sel.happy);
-  h.aff[id]=clampAffRaw(affRaw(id)+0.5);h.careCount++;addExp(5);
+  h.aff[id]=clampAffRaw(affRaw(id)+0.5);h.careCount++;addExp(5);p.mission.food++;
   prodSel.eatMsg=sel.react+"（満腹度 "+Math.round(h.meters.hunger)+"）";
   h.metersByChar[id]=h.meters;persist();renderFood();
  });
@@ -29281,7 +29318,7 @@ var GAMES=[
 function finishGame(game,score,gold){
  stopMg();var p=prod();
  var got=gainGold(gold);var exp=10+Math.floor(score/10);addExp(exp);
- p.best[game.id]=Math.max(p.best[game.id]||0,score);
+ p.best[game.id]=Math.max(p.best[game.id]||0,score);p.mission.play++;
  p.happy=Math.min(100,p.happy+8);hk().meters.mood=Math.min(100,hk().meters.mood+10);
  prodSel.result={game:game,score:score,gold:got,exp:exp,capped:got<gold};
  persist();view="result";render();
@@ -29347,9 +29384,9 @@ function renderMiniGame(){
    }
   });});
  }else if(g.id==="treasure"){
-  var win=Math.floor(Math.random()*3);
+  var win=Math.floor(Math.random()*6);
   mount('<div class="hk-mginfo">宝箱を1つ選んでね</div><div class="hk-treasure">'
-   +[0,1,2].map(function(i){return '<button data-chest="'+i+'">🧰</button>';}).join("")+'</div>');
+   +[0,1,2,3,4,5].map(function(i){return '<button data-chest="'+i+'">🧰</button>';}).join("")+'</div>');
   b.querySelectorAll("[data-chest]").forEach(function(btn){btn.addEventListener("click",function(){
    var i=Number(btn.dataset.chest),gold=i===win?150+Math.floor(Math.random()*51):30+Math.floor(Math.random()*40);
    finishGame(g,gold,gold);});});
@@ -29396,13 +29433,14 @@ function renderBath(){
  +'　<button class="hk-pmini" id="hk-bath-item">入浴アイテムを使う</button></div>'
  +'<div class="hk-pactions"><button class="primary" data-pback="1">おふろを出る</button></div>'+prodNav("home");
  b.innerHTML=stageHTML(id,inner,"hk-prod-stage");hydrateArt(b);bindProdNav(b);
+ ["laugh","shy","surprise","wave","puff","relax"].forEach(function(r){var a=sceneArt("bath-"+r,id);if(a)loadArt(a,"webp");});
  var reacts={head:"えへへ、なでなで気持ちいい……",cheek:"きゃっ、ほっぺ触られた！照れる……",tap:"ぽん。なあに？",wave:"やっほー！手を振り返すね",water:"わっ、あったかいお湯！",toy:"おもちゃだ！一緒に遊ぼう",body:"あはは、くすぐったい！",hand:"手、つないでくれるの？"};
  b.querySelectorAll("[data-bath]").forEach(function(btn){btn.addEventListener("click",function(){
   var kind=btn.dataset.bath;prodSel.bathReact=bathReactOf(kind);
   p.intimacy[id]=Math.min(100,intimacyOf(id)+2);
   h.meters.clean=Math.min(100,h.meters.clean+12);
   p.fatigue=Math.max(0,p.fatigue-8);p.happy=Math.min(100,p.happy+6);
-  h.aff[id]=clampAffRaw(affRaw(id)+0.5);h.careCount++;addExp(3);
+  h.aff[id]=clampAffRaw(affRaw(id)+0.5);h.careCount++;addExp(3);p.mission.bath++;
   prodSel.bathMsg=reacts[kind]+"（親密度 "+Math.round(intimacyOf(id))+"）";
   h.metersByChar[id]=h.meters;persist();renderBath();
  });});
@@ -29441,7 +29479,7 @@ function renderMedicine(){
   }else{
    prodSel.medMsg="飲んだけど、"+cond+"には効かなかったみたい";
   }
-  h.careCount++;addExp(3);h.metersByChar[id]=h.meters;persist();renderMedicine();
+  h.careCount++;addExp(3);p.mission.med++;h.metersByChar[id]=h.meters;persist();renderMedicine();
  });
 }
 function renderShopProd(){
@@ -29453,7 +29491,7 @@ function renderShopProd(){
  if(!sel||sel.cat!==prodSel.shopCat)sel=items[0];
  var price=sel.dia?("💎"+sel.dia):("🪙"+sel.price+"G");
  var inner=prodHead("🛒 ショップ","所持ゴールド "+p.gold+"G　ダイヤ "+(sv&&typeof sv.gems==="number"?sv.gems:0))
- +'<div class="hk-ptabs">'+cats.map(function(c){return '<button data-pcat="'+c+'" class="'+(c===prodSel.shopCat?"on":"")+'">'+c+'</button>';}).join("")+'</div>'
+ +'<div class="hk-ptabs">'+cats.map(function(c){return '<button data-pcat="'+c+'" class="'+(c===prodSel.shopCat?"on":"")+'">'+CAT_JP[c]+'</button>';}).join("")+'</div>'
  +'<div class="hk-pgrid">'+items.map(function(it){return itemCard(it,it.id===sel.id,p.inv[it.id]||0);}).join("")+'</div>'
  +(prodSel.shopMsg?'<div class="hk-ptoast">'+esc(prodSel.shopMsg)+'</div>':"")
  +'<div class="hk-pdetail"><b>'+sel.icon+" "+esc(sel.name)+'</b>　'+esc(sel.desc)+'<br>価格 '+price+'　所持 '+(p.inv[sel.id]||0)+'</div>'
@@ -29478,7 +29516,7 @@ function renderShopProd(){
    if(p.gold<sel.price){prodSel.shopMsg="ゴールドが足りないよ。あそぶで稼いでね";renderShopProd();return;}
    p.gold-=sel.price;
   }
-  p.inv[sel.id]=(p.inv[sel.id]||0)+1;
+  p.inv[sel.id]=(p.inv[sel.id]||0)+1;p.newItems[sel.id]=1;p.mission.buy++;
   prodSel.shopMsg="購入完了！"+sel.name+"を手に入れた";
   persist();renderShopProd();
  });
@@ -29486,40 +29524,78 @@ function renderShopProd(){
 function renderCollection(){
  var h=hk(),b=body(),p=prod(),id=h.charId;if(!b)return;
  setSub("コレクション");
- var owned=CATALOG.filter(function(it){return (p.inv[it.id]||0)>0;});
- var inner=prodHead("📖 コレクション","アイテム "+owned.length+" / "+CATALOG.length+"種")
+ var cats=["FOOD","MEDICINE","BATH","EQUIPMENT","ROOM"];
+ var ownedCount=CATALOG.filter(function(it){return (p.inv[it.id]||0)>0;}).length;
+ var items=CATALOG.filter(function(it){return it.cat===prodSel.collCat;});
+ var inner=prodHead("📖 コレクション","アイテム "+ownedCount+" / "+CATALOG.length+"種")
  +'<div class="hk-pdetail">'+esc(charOf(id)?charOf(id).name:id)+'　好感度 '+affOf(id)+' / 100'+(affOf(id)>=100?"（基礎ステータス+100%）":"")+'　親密度 '+Math.round(intimacyOf(id))+'</div>'
- +'<div class="hk-pgrid">'+(owned.length?owned.map(function(it){return itemCard(it,false,p.inv[it.id]);}).join(""):'<div class="hk-pdetail">まだアイテムがないよ</div>')+'</div>'
+ +'<div class="hk-ptabs">'+cats.map(function(c){return '<button data-ccat="'+c+'" class="'+(c===prodSel.collCat?"on":"")+'">'+CAT_JP[c]+'</button>';}).join("")+'</div>'
+ +'<div class="hk-pgrid">'+items.map(function(it){
+   var owned=(p.inv[it.id]||0)>0;
+   if(!owned)return '<div class="hk-pitem locked"><span class="ic">'+it.icon+'</span><span class="nm">？？？</span><span class="pr">未取得</span></div>';
+   return '<button class="hk-pitem" data-coll="'+it.id+'">'+(p.newItems[it.id]?'<span class="new">NEW</span>':"")+'<span class="ic">'+it.icon+'</span><span class="nm">'+esc(it.name)+'</span><span class="pr">所持 '+(p.inv[it.id]||0)+'</span></button>';
+ }).join("")+'</div>'
  +'<div class="hk-pdetail">ミニゲームベスト: '+GAMES.map(function(g){return g.name+" "+(p.best[g.id]||0);}).join("　")+'</div>'
  +'<div class="hk-pactions"><button data-pback="1">ホームへ戻る</button></div>'+prodNav("collection");
  b.innerHTML=stageHTML(id,inner,"hk-prod-stage");hydrateArt(b);bindProdNav(b);
+ b.querySelectorAll("[data-ccat]").forEach(function(btn){btn.addEventListener("click",function(){prodSel.collCat=btn.dataset.ccat;renderCollection();});});
+ b.querySelectorAll("[data-coll]").forEach(function(btn){btn.addEventListener("click",function(){delete p.newItems[btn.dataset.coll];persist();renderCollection();});});
 }
 function renderSettings(){
  var h=hk(),b=body(),p=prod(),id=h.charId;if(!b)return;
  setSub("設定");
+ var ms=p.mission;
+ var missions=[["ごはんを1回あげる",ms.food,1],["ミニゲームを3回遊ぶ",ms.play,3],["おふろで3回触れ合う",ms.bath,3],["アイテムを1つ購入",ms.buy,1],["薬を1回使用",ms.med,1]];
+ var msDone=missions.every(function(x){return x[1]>=x[2];});
+ function slider(key,label,val){return '<div class="hk-pdetail">'+label+' <b>'+val+'</b><input class="hk-prange" type="range" min="0" max="100" value="'+val+'" data-pset="'+key+'"></div>';}
+ function toggle(key,label,val){return '<div class="hk-pdetail">'+label+' <button class="hk-pmini" data-ptoggle="'+key+'">'+(val?"ON":"OFF")+'</button></div>';}
  var inner=prodHead("⚙️ 設定","")
+ +(prodSel.setMsg?'<div class="hk-ptoast">'+esc(prodSel.setMsg)+'</div>':"")
+ +slider("vol","音量",p.vol)+slider("bgmVol","BGM音量",p.bgmVol)+slider("seVol","効果音音量",p.seVol)
+ +toggle("anim","アニメーション",p.anim)+toggle("fx","画面エフェクト",p.fx)+toggle("eco","省電力モード",p.eco)
+ +'<div class="hk-pdetail">文字サイズ<br>'+[[0.9,"小"],[1,"標準"],[1.15,"大"]].map(function(x){return '<button class="hk-pmini'+(p.fontSize===x[0]?" on":"")+'" data-pfont="'+x[0]+'">'+x[1]+'</button>';}).join(" ")+'</div>'
  +'<div class="hk-pdetail">1日のゴールド獲得上限<br>'
  +[500,1000,2000,5000].map(function(n){return '<button class="hk-pmini'+(p.cap===n?" on":"")+'" data-pcap="'+n+'">'+n+'G</button>';}).join(" ")
- +'</div>'
- +'<div class="hk-pdetail">アニメーション <button class="hk-pmini" id="hk-anim-toggle">'+(p.anim?"ON":"OFF")+'</button> エフェクト <button class="hk-pmini" id="hk-fx-toggle">'+(p.fx===false?"OFF":"ON")+'</button> 省電力 <button class="hk-pmini" id="hk-eco-toggle">'+(p.eco?"ON":"OFF")+'</button><br>BGM <button class="hk-pmini" id="hk-bgm-toggle">'+(p.bgm===false?"OFF":"ON")+'</button> 効果音 <button class="hk-pmini" id="hk-se-toggle">'+(p.se===false?"OFF":"ON")+'</button> 文字サイズ <button class="hk-pmini" id="hk-font-toggle">'+(p.bigFont?"大":"標準")+'</button></div>'
+ +'<br>今日の獲得 '+p.daily.earned+' / '+p.cap+'G</div>'
+ +'<div class="hk-pdetail"><b>デイリーミッション</b><br>'+missions.map(function(x){return (x[1]>=x[2]?"✅":"⬜")+" "+x[0]+"（"+Math.min(x[1],x[2])+"/"+x[2]+"）";}).join("<br>")
+ +'<br>'+(ms.claimed?"報酬受け取り済み":msDone?'<button class="hk-pmini" id="hk-ms-claim">報酬を受け取る（100G＋経験値20）</button>':"全部達成で報酬100G＋経験値20")+'</div>'
  +'<div class="hk-pdetail">空腹度 '+Math.round(100-h.meters.hunger)+'　満腹度 '+Math.round(h.meters.hunger)+'　清潔度 '+Math.round(h.meters.clean)+'<br>疲労度 '+Math.round(p.fatigue)+'　幸福度 '+Math.round(p.happy)+'　親密度 '+Math.round(intimacyOf(id))+'　経験値 '+p.exp+'</div>'
- +'<div class="hk-pdetail">デイリーミッション: ごはん1回／あそぶ1回／おふろ触れ合い3回／ショップで買い物／かいわ1回</div>'
+ +'<div class="hk-pdetail"><b>セーブデータ管理</b><br><button class="hk-pmini" id="hk-save-out">書き出す</button> <button class="hk-pmini" id="hk-save-in">読み込む</button>'
+ +'<textarea id="hk-save-text" rows="3" style="width:100%;margin-top:6px;border-radius:10px" placeholder="セーブ文字列">'+esc(prodSel.saveText)+'</textarea></div>'
+ +'<div class="hk-pdetail"><b>データリセット</b>（畑の育成データのみ）<br>'
+ +(prodSel.resetArm?'<button class="hk-pmini" id="hk-reset-yes">本当にリセットする</button> <button class="hk-pmini" id="hk-reset-no">やめる</button>'
+   :'<button class="hk-pmini" id="hk-reset">リセットする</button>')+'</div>'
  +'<div class="hk-pactions">'
  +(canTalk(id)?'<button id="hk-set-talk">💬 かいわ</button>':"")
  +'<button id="hk-set-kokoro">⭐ こころ</button>'
  +'<button id="hk-set-farm">🌱 畑全体</button>'
  +'<button id="hk-set-change">🔁 キャラを替える</button>'
  +'<button data-pback="1">ホームへ戻る</button></div>'+prodNav("settings");
- b.innerHTML=stageHTML(id,inner,"hk-prod-stage");hydrateArt(b);bindProdNav(b);
+ b.innerHTML=stageHTML(id,inner,"hk-prod-stage"+(p.eco||!p.anim?" hk-eco":""));hydrateArt(b);bindProdNav(b);
+ var stage=b.querySelector(".hk-stage");if(stage)stage.style.fontSize=Math.round(16*p.fontSize)+"px";
  b.querySelectorAll("[data-pcap]").forEach(function(btn){btn.addEventListener("click",function(){p.cap=Number(btn.dataset.pcap);persist();renderSettings();});});
- b.querySelector("#hk-anim-toggle").addEventListener("click",function(){p.anim=!p.anim;persist();renderSettings();});
- [["#hk-fx-toggle","fx"],["#hk-eco-toggle","eco"],["#hk-bgm-toggle","bgm"],["#hk-se-toggle","se"],["#hk-font-toggle","bigFont"]].forEach(function(x){var el=b.querySelector(x[0]);if(el)el.addEventListener("click",function(){p[x[1]]=p[x[1]]===false?true:false;if(x[1]==="eco"||x[1]==="bigFont")p[x[1]]=!p[x[1]];persist();renderSettings();});});
+ b.querySelectorAll("[data-pset]").forEach(function(inp){inp.addEventListener("change",function(){p[inp.dataset.pset]=Number(inp.value);persist();renderSettings();});});
+ b.querySelectorAll("[data-ptoggle]").forEach(function(btn){btn.addEventListener("click",function(){var k=btn.dataset.ptoggle;p[k]=!p[k];persist();renderSettings();});});
+ b.querySelectorAll("[data-pfont]").forEach(function(btn){btn.addEventListener("click",function(){p.fontSize=Number(btn.dataset.pfont);persist();renderSettings();});});
+ var claim=b.querySelector("#hk-ms-claim");
+ if(claim)claim.addEventListener("click",function(){ms.claimed=true;var got=gainGold(100);addExp(20);prodSel.setMsg="ミッション報酬 "+got+"G＋経験値20を受け取った！";persist();renderSettings();});
+ b.querySelector("#hk-save-out").addEventListener("click",function(){
+  prodSel.saveText=btoa(unescape(encodeURIComponent(JSON.stringify({prod:p,aff:h.aff,meters:h.meters}))));
+  prodSel.setMsg="セーブ文字列を書き出したよ";renderSettings();});
+ b.querySelector("#hk-save-in").addEventListener("click",function(){
+  try{var data=JSON.parse(decodeURIComponent(escape(atob(b.querySelector("#hk-save-text").value.trim()))));
+   if(data.prod)h.prod=data.prod;if(data.aff)h.aff=data.aff;if(data.meters)h.meters=data.meters;
+   prodSel.setMsg="セーブを読み込んだよ";persist();
+  }catch(e){prodSel.setMsg="読み込めなかった。文字列を確認してね";}
+  renderSettings();});
+ var rs=b.querySelector("#hk-reset");if(rs)rs.addEventListener("click",function(){prodSel.resetArm=true;renderSettings();});
+ var rn=b.querySelector("#hk-reset-no");if(rn)rn.addEventListener("click",function(){prodSel.resetArm=false;renderSettings();});
+ var ry=b.querySelector("#hk-reset-yes");if(ry)ry.addEventListener("click",function(){delete h.prod;prodSel.resetArm=false;prodSel.setMsg="畑の育成データをリセットしたよ";persist();renderSettings();});
  var t=b.querySelector("#hk-set-talk");if(t)t.addEventListener("click",function(){view="talk";render();});
  b.querySelector("#hk-set-kokoro").addEventListener("click",function(){view="kokoro";render();});
  b.querySelector("#hk-set-farm").addEventListener("click",function(){view="farm";render();});
  b.querySelector("#hk-set-change").addEventListener("click",function(){selectedId=id;view="select";render();});
 }
-
 function render(){
  var h=hk();if(!h)return;
  var sec=document.getElementById("scr-farm");
