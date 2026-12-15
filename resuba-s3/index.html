@@ -28230,6 +28230,80 @@ window.__UI_BG={bg:BG,ui:UI,scan:scan};
  #scr-farm .hk-choice{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){#scr-farm *{animation:none!important;transition:none!important}}
+
+/* hatake-ground-20261215: モック比較修正（貼り付け感除去・1画面収容・メニュー表示） */
+#scr-farm .sg-scroll{padding:6px 6px 72px;overflow:hidden}
+#scr-farm .hk-stage{height:calc(100dvh - 146px);max-height:calc(100dvh - 146px);min-height:480px}
+#scr-farm .hk-content{height:100%;display:flex;flex-direction:column;min-height:0}
+#scr-farm .hk-bg{object-position:center 38%}
+#scr-farm .hk-care-stage,#scr-farm .hk-talk-stage{min-height:0}
+/* キャラ: 矩形カードではなく透過スプライトを地面に接地 */
+#scr-farm .hk-char,#scr-farm .hk-talk-char{position:relative;flex:1 1 auto;min-height:0;width:100%;max-width:none;aspect-ratio:auto;max-height:none;margin:0;align-self:stretch;display:block;overflow:visible;pointer-events:none}
+#scr-farm .hk-ground{position:absolute;left:50%;bottom:2.5%;width:min(74%,340px);height:52px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(238,220,170,.55),rgba(190,160,105,.28) 55%,rgba(120,90,50,0) 78%);filter:blur(1px)}
+#scr-farm .hk-shadow{position:absolute;left:50%;bottom:3.2%;width:min(46%,205px);height:30px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(18,38,18,.55),rgba(18,38,18,.28) 55%,rgba(18,38,18,0) 78%);filter:blur(3px);animation:hkShadow 3.2s ease-in-out infinite}
+@keyframes hkShadow{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.9}50%{transform:translateX(-50%) scaleX(.92);opacity:.75}}
+#scr-farm .hk-char .hk-sprite,#scr-farm .hk-talk-char .hk-sprite{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);height:min(84%,370px);width:auto;max-width:66%;object-fit:contain;object-position:center bottom;border-radius:0;filter:brightness(1.06) saturate(1.08) drop-shadow(0 3px 5px rgba(20,40,20,.35))}
+#scr-farm .hk-talk-char .hk-sprite{height:min(98%,340px);max-width:64%}
+#scr-farm .hk-bob{animation:hkBob 3.2s ease-in-out infinite}
+@keyframes hkBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+#scr-farm .hk-char .emo,#scr-farm .hk-talk-char .emo{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font-size:min(34vw,150px);line-height:1.1;filter:drop-shadow(0 8px 10px rgba(20,40,20,.4))}
+/* カード絵しかないキャラ: 硬い矩形の縁を羽根状に溶かして背景へ馴染ませる */
+#scr-farm .hk-cardart .hk-sprite{-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 46%,#000 58%,transparent 98%);mask-image:radial-gradient(ellipse 72% 78% at 50% 46%,#000 58%,transparent 98%);max-width:62%}
+/* HUD・名前・メーター・吹き出しを1画面用に圧縮しキャラ中央を空ける */
+#scr-farm .hk-hud{flex:0 0 auto;margin:6px}
+#scr-farm .hk-nameplate{top:82px;left:8px;padding:6px 10px;max-width:56%}
+#scr-farm .hk-nameplate b{font-size:16px}
+#scr-farm .hk-nameplate small{font-size:11px}
+#scr-farm .hk-help{top:82px;right:8px;width:40px;height:40px;font-size:21px}
+#scr-farm .hk-submeters{top:138px;left:8px;width:min(38%,158px);gap:5px}
+#scr-farm .hk-meter{font-size:12px;padding:4px 8px;grid-template-columns:46px minmax(0,1fr)}
+#scr-farm .hk-bubble{top:196px;bottom:auto;right:8px;max-width:47%;font-size:15px;padding:9px 12px}
+/* メニュー6個: 1画面内に収め、画像失敗時も盾色が見える */
+#scr-farm .hk-menu.shield{flex:0 0 auto;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:6px 8px 2px;background:linear-gradient(180deg,rgba(10,54,28,0),rgba(20,20,28,.82) 34%)}
+#scr-farm .hk-menu.shield button{aspect-ratio:.8;min-height:0;border-radius:12px 12px 16px 16px;overflow:hidden;background:linear-gradient(180deg,#2b5cff,#173a9e);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#scr-farm .hk-menu.shield button:nth-child(2){background:linear-gradient(180deg,#0e9f6e,#065f46)}
+#scr-farm .hk-menu.shield button:nth-child(3){background:linear-gradient(180deg,#0ea5e9,#075985)}
+#scr-farm .hk-menu.shield button:nth-child(4){background:linear-gradient(180deg,#a855f7,#6b21a8)}
+#scr-farm .hk-menu.shield button:nth-child(5){background:linear-gradient(180deg,#ec4899,#9d174d)}
+#scr-farm .hk-menu.shield button:nth-child(6){background:linear-gradient(180deg,#f59e0b,#92400e)}
+#scr-farm .hk-menu.shield button img{object-fit:cover;object-position:center 30%}
+#scr-farm .hk-menu.shield button .lab{left:2px;right:2px;bottom:4px;padding:2px 1px;font-size:12px;white-space:nowrap}
+#scr-farm .hk-bottomnav{flex:0 0 auto;margin:5px 8px 8px}
+#scr-farm .hk-bottomnav button{min-height:44px;font-size:22px}
+/* 選択画面: リストだけ内部スクロール、緑ボタンは下部固定 */
+#scr-farm .hk-select-stage .hk-topbar{flex:0 0 auto;padding:10px 14px 6px}
+#scr-farm .hk-select-stage .hk-topbar .t1{font-size:24px}
+#scr-farm .hk-select-stage .hk-tools{flex:0 0 auto}
+#scr-farm .hk-select-stage .hk-count{flex:0 0 auto;font-size:13px}
+#scr-farm .hk-cands{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;align-content:start}
+#scr-farm .hk-go{position:static;flex:0 0 auto;margin:8px 12px 12px;min-height:58px}
+#scr-farm .hk-more{flex:0 0 auto}
+/* カード絵が暗く空欄に見える問題: 明るくし背景を明色に */
+#scr-farm .hk-card .art{background:linear-gradient(160deg,#8ec9e8,#3f7d4e)}
+#scr-farm .hk-card .art img{filter:brightness(1.22) saturate(1.12) contrast(1.03)}
+#scr-farm .hk-card .art .emo{filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) brightness(1.15)}
+/* 会話・こころ・畑全体も1画面 */
+#scr-farm .hk-dialog{flex:0 0 auto;margin:0 10px 8px;padding:11px 14px}
+#scr-farm .hk-dialog .say{font-size:17px;line-height:1.55}
+#scr-farm .hk-choices{flex:0 0 auto;gap:7px;padding:0 10px 10px}
+#scr-farm .hk-choice{min-height:48px;font-size:16px;padding:9px 13px}
+#scr-farm .hk-back{min-height:48px}
+#scr-farm .hk-panel{flex:1 1 auto;min-height:0;overflow-y:auto;margin:8px 10px}
+#scr-farm .hk-topbar{flex:0 0 auto}
+@media (max-height:700px){
+ #scr-farm .hk-stage{height:calc(100dvh - 138px);max-height:calc(100dvh - 138px);min-height:430px}
+ #scr-farm .hk-bubble{display:none}
+ #scr-farm .hk-submeters{display:none}
+ #scr-farm .hk-menu.shield button .lab{font-size:11px}
+ #scr-farm .hk-bottomnav button{min-height:38px}
+}
+@media (prefers-reduced-motion:reduce){#scr-farm .hk-bob,#scr-farm .hk-shadow{animation:none}}
+
+#scr-farm .hk-grass{position:absolute;left:50%;bottom:1.8%;width:min(58%,260px);height:26px;transform:translateX(-50%);z-index:3;pointer-events:none;opacity:.85;background:radial-gradient(ellipse 9px 22px at 12% 100%,rgba(46,125,50,.95) 42%,transparent 46%),radial-gradient(ellipse 8px 18px at 28% 100%,rgba(67,160,71,.95) 42%,transparent 46%),radial-gradient(ellipse 10px 24px at 47% 100%,rgba(46,125,50,.95) 42%,transparent 46%),radial-gradient(ellipse 8px 17px at 66% 100%,rgba(85,170,80,.95) 42%,transparent 46%),radial-gradient(ellipse 9px 21px at 84% 100%,rgba(46,125,50,.95) 42%,transparent 46%)}
+#scr-farm .hk-char .hk-sprite,#scr-farm .hk-talk-char .hk-sprite{z-index:2}
+#scr-farm .hk-nameplate{top:70px;left:50%;transform:translateX(-50%);max-width:62%;text-align:center;background:rgba(10,54,28,.62)}
+#scr-farm .hk-submeters{top:86px}
+
 </style>
 <script>
 "use strict";
@@ -28240,8 +28314,11 @@ var DECAY={hunger:4,mood:3,energy:2,clean:2};
 var BASE_BG="img/hatake-base-bright.txt";
 var BG_ART={"uchichin-ss3":"img/hatake-bg2-uchichin-ss3.txt","kaeruchan-awakened":"img/hatake-bg2-kaeruchan-awakened.txt",
  "earth1995-developer":"img/hatake-bg2-earth1995-developer.txt","neo":"img/hatake-bg2-neo.txt","god-developer":"img/hatake-bg2-god-developer.txt"};
-var GIF_ART={"uchichin-ss3":"img/uchichin-ss3-lightning.txt","kaeruchan-awakened":"img/kaeruchan-awakened-gif.txt",
- "earth1995-developer":"img/earth1995-developer-gif.txt","neo":"img/neo-gif.txt","god-developer":"img/god-developer-gif.txt"};
+var GIF_ART={"uchichin-ss3":"img/hatake-cut-uchichin-ss3.txt","kaeruchan-awakened":"img/hatake-cut-kaeruchan-awakened.txt",
+ "earth1995-developer":"img/hatake-cut-earth1995-developer.txt","neo":"img/hatake-cut-neo.txt","god-developer":"img/hatake-cut-god-developer.txt"};
+var CUT_ART={"uchichin":"img/hatake-cut-uchichin.txt","kaeruchan":"img/hatake-cut-kaeruchan.txt","god":"img/hatake-cut-god.txt",
+ "cat-eden":"img/hatake-cut-cat-eden.txt","jogen-oni-ooya":"img/hatake-cut-jogen-oni-ooya.txt",
+ "jogen-star1":"img/hatake-cut-jogen-star1.txt","jogen-kusobaka":"img/hatake-cut-jogen-kusobaka.txt"};
 var KNOWN_CARD={"uchichin-ss3":"img/uchichin-ss3-card.txt","kaeruchan-awakened":"img/kaeruchan-awakened-card.txt",
  "earth1995-developer":"img/earth1995-developer-card.txt","neo":"img/neo-card.txt","god-developer":"img/god-developer-card.txt",
  "uchichin":"img/uchichin-card.txt","kaeruchan":"img/kaeruchan-card.txt","god":"img/god-card.txt",
@@ -28368,7 +28445,7 @@ var cardIO=("IntersectionObserver" in window)?new IntersectionObserver(function(
  });
 },{rootMargin:"240px"}):null;
 function hydrateOne(img){
- var path=img.dataset.hkArt||img.dataset.hkGif||img.dataset.hkBg;
+ var path=img.dataset.hkArt||img.dataset.hkGif||img.dataset.hkBg||img.dataset.hkMenu;
  if(!path||img.dataset.hkLoaded)return;
  img.dataset.hkLoaded="1";
  loadArt(path,img.dataset.hkGif?"gif":"webp").then(function(src){
@@ -28391,10 +28468,12 @@ function stageHTML(id,inner,cls){
 }
 function charHTML(id,cls){
  var c=charOf(id),emoji=c?c.emoji:"❓";
- if(GIF_ART[id])return '<div class="'+cls+'"><img alt="'+esc(c?c.name:id)+'" data-hk-gif="'+esc(GIF_ART[id])+'"></div>';
+ var ground='<div class="hk-ground" aria-hidden="true"></div><div class="hk-shadow" aria-hidden="true"></div><div class="hk-grass" aria-hidden="true"></div>';
+ if(GIF_ART[id])return '<div class="'+cls+' hk-cut">'+ground+'<img class="hk-sprite" alt="'+esc(c?c.name:id)+'" data-hk-gif="'+esc(GIF_ART[id])+'"></div>';
+ if(CUT_ART[id])return '<div class="'+cls+' hk-cut">'+ground+'<img class="hk-sprite hk-bob" alt="'+esc(c?c.name:id)+'" data-hk-art="'+esc(CUT_ART[id])+'"></div>';
  var art=cardArtFor(id);
- if(art)return '<div class="'+cls+'"><img alt="'+esc(c?c.name:id)+'" data-hk-art="'+esc(art)+'"></div>';
- return '<div class="'+cls+'"><div class="emo">'+esc(emoji)+'</div></div>';
+ if(art)return '<div class="'+cls+' hk-cardart">'+ground+'<img class="hk-sprite" alt="'+esc(c?c.name:id)+'" data-hk-art="'+esc(art)+'"></div>';
+ return '<div class="'+cls+' hk-cut">'+ground+'<div class="emo hk-bob">'+esc(emoji)+'</div></div>';
 }
 function ownedSorted(){
  var s=save();if(!s)return [];
