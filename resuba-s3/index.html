@@ -28299,6 +28299,50 @@ window.__UI_BG={bg:BG,ui:UI,scan:scan};
 }
 @media (prefers-reduced-motion:reduce){#scr-farm .hk-bob,#scr-farm .hk-shadow{animation:none}}
 
+/* hatake-fix2-20261215: 実ブラウザ確認の残り崩れ修正
+   原因: ステージ高さ calc(100dvh-146px) が実際のスクロール領域
+   （topbar+sg-head+下部ゲームナビ分を引いた高さ）より大きく、
+   緑ボタン/会話戻る/hkナビが画面外・ナビ裏に隠れていた。
+   ステージをスクロール領域いっぱい（flex:1）にし、内部だけスクロールさせる。 */
+#scr-farm .sg-scroll{display:flex;flex-direction:column;padding:6px 6px 72px;overflow:hidden!important}
+#scr-farm .hk-stage{flex:1 1 auto;min-height:0;height:auto;max-height:none;width:100%}
+#scr-farm .hk-bg{object-position:center 22%}
+/* 選択: カード圧縮の原因は span.art が inline で高さを持たず grid 行が潰れたこと */
+#scr-farm .hk-cands{grid-auto-rows:max-content;overscroll-behavior:contain;scrollbar-width:thin}
+#scr-farm .hk-card{display:flex;flex-direction:column;height:auto;min-height:196px}
+#scr-farm .hk-card .art{display:block;flex:0 0 auto;width:100%;aspect-ratio:4/3}
+#scr-farm .hk-card .art img{opacity:0;transition:opacity .25s}
+#scr-farm .hk-card .art img.hk-loaded{opacity:1}
+#scr-farm .hk-card .nm{display:flex;flex:0 0 auto}
+#scr-farm .hk-card .meta{display:block;flex:0 0 auto;white-space:nowrap}
+#scr-farm .hk-more{min-height:46px;margin:0 12px 8px}
+#scr-farm .hk-go{margin:0 12px 10px;min-height:60px}
+/* 育成: 名前プレートを右へ、サブメーターを左下へ離して重なり解消。須佐之男（左上）を隠さない */
+#scr-farm .hk-nameplate{top:80px;left:auto;right:56px;transform:none;max-width:54%;text-align:right;background:rgba(10,54,28,.72)}
+#scr-farm .hk-help{top:80px;right:8px}
+#scr-farm .hk-submeters{top:auto;bottom:12px;left:8px;width:min(40%,168px)}
+#scr-farm .hk-meter{grid-template-columns:54px minmax(0,1fr)}
+#scr-farm .hk-meter>span:first-child{white-space:nowrap}
+#scr-farm .hk-bubble{top:150px;right:8px;max-width:46%}
+/* 接地: 足裏（GIF下端）を影中心に合わせ、影を濃く大きく */
+#scr-farm .hk-char .hk-sprite{bottom:1.2%;height:min(74%,340px)}
+#scr-farm .hk-talk-char .hk-sprite{bottom:1.2%;height:min(92%,300px)}
+#scr-farm .hk-shadow{bottom:.4%;width:min(54%,235px);height:36px;background:radial-gradient(ellipse at 50% 50%,rgba(14,34,14,.72),rgba(14,34,14,.42) 52%,rgba(14,34,14,0) 78%);filter:blur(2px)}
+#scr-farm .hk-ground{bottom:.2%;width:min(80%,360px);height:58px;background:radial-gradient(ellipse at 50% 45%,rgba(240,224,175,.65),rgba(195,165,110,.34) 55%,rgba(120,90,50,0) 78%)}
+#scr-farm .hk-grass{bottom:.2%}
+/* 会話・こころ・畑全体: 戻るボタンまで1画面、パネルは内容分だけ */
+#scr-farm .hk-choices{padding-bottom:12px}
+#scr-farm .hk-panel{flex:0 1 auto}
+#scr-farm .hk-talk-char{flex:1 1 auto}
+@media (max-height:700px){
+ #scr-farm .hk-stage{height:auto;max-height:none;min-height:0}
+ #scr-farm .hk-bubble{display:block;top:132px;font-size:13px;padding:7px 10px;max-width:44%}
+ #scr-farm .hk-submeters{display:grid;bottom:8px}
+ #scr-farm .hk-nameplate{top:74px}
+ #scr-farm .hk-help{top:74px}
+ #scr-farm .hk-card{min-height:176px}
+}
+
 #scr-farm .hk-grass{position:absolute;left:50%;bottom:1.8%;width:min(58%,260px);height:26px;transform:translateX(-50%);z-index:3;pointer-events:none;opacity:.85;background:radial-gradient(ellipse 9px 22px at 12% 100%,rgba(46,125,50,.95) 42%,transparent 46%),radial-gradient(ellipse 8px 18px at 28% 100%,rgba(67,160,71,.95) 42%,transparent 46%),radial-gradient(ellipse 10px 24px at 47% 100%,rgba(46,125,50,.95) 42%,transparent 46%),radial-gradient(ellipse 8px 17px at 66% 100%,rgba(85,170,80,.95) 42%,transparent 46%),radial-gradient(ellipse 9px 21px at 84% 100%,rgba(46,125,50,.95) 42%,transparent 46%)}
 #scr-farm .hk-char .hk-sprite,#scr-farm .hk-talk-char .hk-sprite{z-index:2}
 #scr-farm .hk-nameplate{top:70px;left:50%;transform:translateX(-50%);max-width:62%;text-align:center;background:rgba(10,54,28,.62)}
@@ -28333,7 +28377,7 @@ function cardArtFor(id){
  return null;
 }
 function bgFor(id){return BG_ART[id]||BASE_BG;}
-var view="care",talkCache={},currentTalk=null,lastReply="",selectedId=null,filterQ="",filterR="ALL",shown=60,artCache={};
+var view="care",talkCache={},currentTalk=null,lastReply="",selectedId=null,filterQ="",filterR="ALL",shown=60,artCache={},candsScroll=0;
 function save(){return (window.SG&&SG.save)||null;}
 function clampNum(v,lo,hi,def){return typeof v==="number"&&isFinite(v)?Math.max(lo,Math.min(hi,v)):def;}
 function hk(){
@@ -28448,12 +28492,24 @@ function hydrateOne(img){
  var path=img.dataset.hkArt||img.dataset.hkGif||img.dataset.hkBg||img.dataset.hkMenu;
  if(!path||img.dataset.hkLoaded)return;
  img.dataset.hkLoaded="1";
- loadArt(path,img.dataset.hkGif?"gif":"webp").then(function(src){
-  if(img.dataset.hkGif){
-   img.dataset.hkGifSrc=src;
-   if(!document.hidden)img.src=src;
-  }else img.src=src;
- }).catch(function(){img.remove();});
+ var attempt=function(){
+  return loadArt(path,img.dataset.hkGif?"gif":"webp").then(function(src){
+   if(img.dataset.hkGif){
+    img.dataset.hkGifSrc=src;
+    if(!document.hidden)img.src=src;
+   }else img.src=src;
+   img.classList.add("hk-loaded");
+  });
+ };
+ attempt().catch(function(){
+  delete artCache[path];
+  return attempt();
+ }).catch(function(){
+  if(img.dataset.hkEmoji&&img.parentNode){
+   var sp=document.createElement("span");sp.className="emo";sp.textContent=img.dataset.hkEmoji;
+   img.parentNode.replaceChild(sp,img);
+  }else img.remove();
+ });
 }
 function hydrateArt(root){
  root.querySelectorAll("[data-hk-bg],[data-hk-menu]").forEach(hydrateOne);
@@ -28463,16 +28519,16 @@ function hydrateArt(root){
  });
 }
 function stageHTML(id,inner,cls){
- return '<div class="hk-stage '+(cls||"")+'"><img class="hk-bg" alt="" data-hk-bg="'+esc(bgFor(id))+'">'
+ return '<div class="hk-stage '+(cls||"")+'"><img class="hk-bg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-bg="'+esc(bgFor(id))+'">'
   +'<div class="hk-content">'+inner+'</div></div>';
 }
 function charHTML(id,cls){
  var c=charOf(id),emoji=c?c.emoji:"❓";
  var ground='<div class="hk-ground" aria-hidden="true"></div><div class="hk-shadow" aria-hidden="true"></div><div class="hk-grass" aria-hidden="true"></div>';
- if(GIF_ART[id])return '<div class="'+cls+' hk-cut">'+ground+'<img class="hk-sprite" alt="'+esc(c?c.name:id)+'" data-hk-gif="'+esc(GIF_ART[id])+'"></div>';
- if(CUT_ART[id])return '<div class="'+cls+' hk-cut">'+ground+'<img class="hk-sprite hk-bob" alt="'+esc(c?c.name:id)+'" data-hk-art="'+esc(CUT_ART[id])+'"></div>';
+ if(GIF_ART[id])return '<div class="'+cls+' hk-cut">'+ground+'<img class="hk-sprite" alt="'+esc(c?c.name:id)+'" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-gif="'+esc(GIF_ART[id])+'"></div>';
+ if(CUT_ART[id])return '<div class="'+cls+' hk-cut">'+ground+'<img class="hk-sprite hk-bob" alt="'+esc(c?c.name:id)+'" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(CUT_ART[id])+'"></div>';
  var art=cardArtFor(id);
- if(art)return '<div class="'+cls+' hk-cardart">'+ground+'<img class="hk-sprite" alt="'+esc(c?c.name:id)+'" data-hk-art="'+esc(art)+'"></div>';
+ if(art)return '<div class="'+cls+' hk-cardart">'+ground+'<img class="hk-sprite" alt="'+esc(c?c.name:id)+'" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(art)+'"></div>';
  return '<div class="'+cls+' hk-cut">'+ground+'<div class="emo hk-bob">'+esc(emoji)+'</div></div>';
 }
 function ownedSorted(){
@@ -28497,7 +28553,7 @@ function filteredOwned(){
 function cardHTML(id){
  var c=charOf(id),r=rarityOf(id),art=cardArtFor(id);
  return '<button class="hk-card r-'+esc(r)+(selectedId===id?" sel":"")+'" data-hk-place="'+esc(id)+'" aria-label="'+esc(c.name)+'">'
-  +'<span class="art">'+(art?'<img alt="" data-hk-art="'+esc(art)+'">':'<span class="emo">'+esc(c.emoji)+'</span>')+'</span>'
+  +'<span class="art">'+(art?'<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(art)+'" data-hk-emoji="'+esc(c.emoji)+'">':'<span class="emo">'+esc(c.emoji)+'</span>')+'</span>'
   +'<span class="nm"><span class="hk-badge r-'+esc(r)+'">'+esc(r)+'</span><span>'+esc(c.name)+'</span></span>'
   +(canTalk(id)?'<span class="meta">好感度 '+affOf(id)+'　会話OK</span>':'<span class="meta">畑で育成できる</span>')
   +'</button>';
@@ -28518,10 +28574,14 @@ function renderSelect(){
   +(list.length>shown?'<button class="hk-more" id="hk-more">もっと見る（残り'+(list.length-shown)+'件）</button>':"")
   +'<button class="hk-go" id="hk-go"'+(selectedId?"":" disabled")+'>この子を畑へ連れて行く</button>';
  b.innerHTML=stageHTML(selectedId,inner,"hk-select-stage");
+ b.scrollTop=0;
+ var candsEl=b.querySelector("#hk-cands");
+ if(candsEl){candsEl.scrollTop=candsScroll;
+  candsEl.addEventListener("scroll",function(){candsScroll=candsEl.scrollTop;});}
  hydrateArt(b);
  var search=b.querySelector("#hk-search");
- search.addEventListener("input",function(){filterQ=search.value;shown=60;renderSelect();var n=body().querySelector("#hk-search");n.focus();n.setSelectionRange(n.value.length,n.value.length);});
- b.querySelector("#hk-rarity").addEventListener("change",function(e){filterR=e.target.value;shown=60;renderSelect();});
+ search.addEventListener("input",function(){filterQ=search.value;shown=60;candsScroll=0;renderSelect();var n=body().querySelector("#hk-search");n.focus();n.setSelectionRange(n.value.length,n.value.length);});
+ b.querySelector("#hk-rarity").addEventListener("change",function(e){filterR=e.target.value;shown=60;candsScroll=0;renderSelect();});
  b.querySelectorAll("[data-hk-place]").forEach(function(btn){
   btn.addEventListener("click",function(){selectedId=btn.dataset.hkPlace;renderSelect();});
  });
@@ -28576,7 +28636,7 @@ function meterHTML(label,key,val){
  return '<div class="hk-meter"><span>'+label+'</span><span class="hk-bar"><i class="'+key+'" data-hk-meter="'+key+'" style="width:'+Math.round(val)+'%"></i></span></div>';
 }
 function menuButton(kind,kanji,label,extra){
- return '<button '+(extra||"")+'><img alt="" data-hk-menu="img/hatake-shield-'+kind+'.txt"><span class="lab"><span class="kanji">'+kanji+'</span>'+label+'</span></button>';
+ return '<button '+(extra||"")+'><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-menu="img/hatake-shield-'+kind+'.txt"><span class="lab"><span class="kanji">'+kanji+'</span>'+label+'</span></button>';
 }
 function renderCare(){
  var h=hk(),b=body();if(!b||!h)return;
@@ -28743,6 +28803,7 @@ function renderFarm(){
  setSub("畑全体 ／ "+gameClock().label);
  var inner='<div class="hk-topbar"><div class="t1"><span>畑全体</span></div>'
   +'<div class="t2">'+esc(placeLabel(id))+'　'+esc(gameClock().label)+'　時間は現実の24倍</div></div>'
+  +charHTML(id,"hk-talk-char")
   +'<div class="hk-panel"><h3>🌱 '+(c?esc(c.name):"")+' の畑</h3>'
   +'<p class="hk-note">'+esc(lastReply||"放置してもペナルティはないよ。メーターは0で止まって、好感度も下がらない。")+'</p>'
   +'<div class="hk-actions">'
@@ -28761,6 +28822,7 @@ function renderFarm(){
 }
 function render(){
  var h=hk();if(!h)return;
+ var b0=body();if(b0)b0.scrollTop=0;
  if(!h.charId||view==="select")renderSelect();
  else if(view==="talk")renderTalk();
  else if(view==="kokoro")renderKokoro();
