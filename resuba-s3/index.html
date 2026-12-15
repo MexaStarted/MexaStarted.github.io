@@ -29051,6 +29051,35 @@ body.hk-farm-active #topbar{display:none!important}
 #scr-farm .hk-settings-stage .hk-pactions button{min-height:38px;font-size:13px}
 #scr-farm .hk-settings-stage .hk-pnav{flex:0 0 auto}
 @media (max-height:700px){#scr-farm .hk-talk-stage .hk-talk-char{height:min(26dvh,205px);margin-bottom:-44px}#scr-farm .hk-setgrid .hk-pdetail{font-size:11.5px;padding:4px 6px}#scr-farm .hk-treasure-char{height:112px}}
+/* hatake-remain2-20261216: 設定1画面収容・宝探し接地 */
+#scr-farm .hk-settings-stage{min-height:0}
+#scr-farm .hk-settings-stage .hk-phud{margin:3px;padding:4px;gap:4px}
+#scr-farm .hk-settings-stage .hk-ptitle{font-size:17px;line-height:1.15}
+#scr-farm .hk-settings-stage .hk-psub{display:none}
+#scr-farm .hk-settings-stage .hk-ptoast{margin:2px auto;padding:3px 10px;font-size:12px}
+#scr-farm .hk-setgrid{gap:4px;padding:3px 8px;align-content:start}
+#scr-farm .hk-setgrid .hk-pdetail{padding:4px 7px;font-size:11.5px;line-height:1.28;border-radius:11px}
+#scr-farm .hk-setgrid .hk-prange{height:16px;margin:0}
+#scr-farm .hk-setgrid .hk-pmini{min-height:24px;padding:2px 7px;font-size:11.5px;margin:1px}
+#scr-farm .hk-setgrid textarea{height:26px!important;min-height:26px;margin-top:3px!important;font-size:11px}
+#scr-farm .hk-settings-stage .hk-pactions{gap:4px;padding:3px 8px;margin-top:2px}
+#scr-farm .hk-settings-stage .hk-pactions button{min-height:32px;font-size:12px;border-radius:11px}
+#scr-farm .hk-settings-stage .hk-pnav button{font-size:17px;padding:2px 0}
+#scr-farm .hk-settings-stage .hk-pnav button span{font-size:10.5px}
+#scr-farm .hk-treasure-char{height:118px;margin-top:auto;margin-bottom:-34px;flex:0 0 auto;z-index:1}
+#scr-farm .hk-treasure-char .hk-sprite{height:100%;max-height:118px;margin-bottom:0;transform:translateY(10px);animation:none}
+#scr-farm .hk-treasure-char .hk-shadow{bottom:-8px;height:20px;width:min(38%,150px)}
+#scr-farm .hk-treasure-char .hk-ground{bottom:-12px;height:28px;width:min(56%,220px)}
+#scr-farm .hk-treasure-char .hk-grass{bottom:-10px}
+#scr-farm .hk-treasure{padding:10px 10px 8px;gap:8px}
+#scr-farm .hk-treasure button{min-height:104px}
+@media (max-height:700px){
+ #scr-farm .hk-setgrid .hk-pdetail{font-size:10.8px;padding:3px 6px;line-height:1.22}
+ #scr-farm .hk-setgrid .hk-pmini{min-height:21px;font-size:10.8px}
+ #scr-farm .hk-settings-stage .hk-pactions button{min-height:28px;font-size:11px}
+ #scr-farm .hk-treasure-char{height:102px;margin-bottom:-30px}
+ #scr-farm .hk-treasure button{min-height:88px}
+}
 </style>
 <script>
 "use strict";
@@ -29065,7 +29094,7 @@ var GIF_ART={"uchichin-ss3":"img/hatake-cut-uchichin-ss3.txt?v=20261216xr1","kae
  "earth1995-developer":"img/hatake-cut-earth1995-developer.txt?v=20261216xr1","neo":"img/hatake-cut-neo.txt?v=20261216xr1","god-developer":"img/hatake-cut-god-developer.txt?v=20261216xr1"};
 var CUT_ART={"uchichin":"img/hatake-cut-uchichin.txt?v=20261216lr1","kaeruchan":"img/hatake-cut-kaeruchan.txt?v=20261216lr1","god":"img/hatake-cut-god.txt?v=20261216lr1",
  "cat-eden":"img/hatake-cut-cat-eden.txt?v=20261216lr1","the-dev":"img/hatake-cut-the-dev.txt?v=20261216lr2","pien":"img/hatake-cut-pien.txt?v=20261216lr3","frog-true":"img/hatake-cut-frog-true.txt?v=20261216lr3","michael":"img/hatake-cut-michael.txt?v=20261216lr3","tamura-eternity":"img/hatake-cut-tamura-eternity.txt?v=20261216lr3","salmon":"img/hatake-cut-salmon.txt?v=20261216lr4","dev-shin":"img/hatake-cut-dev-shin.txt?v=20261216lr4","archive":"img/hatake-cut-archive.txt?v=20261216lr4","doctor":"img/hatake-cut-doctor.txt?v=20261216lr4","jogen-oni-ooya":"img/hatake-cut-jogen-oni-ooya.txt?v=20261216lr2",
- "jogen-star1":"img/hatake-cut-jogen-star1.txt?v=20261216lr2","jogen-kusobaka":"img/hatake-cut-jogen-kusobaka.txt?v=20261216lr2","jogen-takeshi":"img/hatake-cut-jogen-takeshi.txt?v=20261216takeshi1"}; /* takeshi-implement-20261216 */
+ "jogen-star1":"img/hatake-cut-jogen-star1.txt?v=20261216lr2","jogen-kusobaka":"img/hatake-cut-jogen-kusobaka.txt?v=20261216lr2","jogen-takeshi":"img/hatake-cut-jogen-takeshi.txt?v=20261216takeshi2"}; /* takeshi-implement-20261216 */
 var KNOWN_CARD={"uchichin-ss3":"img/uchichin-ss3-card.txt","kaeruchan-awakened":"img/kaeruchan-awakened-card.txt",
  "earth1995-developer":"img/earth1995-developer-card.txt","neo":"img/neo-card.txt","god-developer":"img/god-developer-card.txt",
  "uchichin":"img/uchichin-card.txt","kaeruchan":"img/kaeruchan-card.txt","god":"img/god-card.txt",
