@@ -6923,7 +6923,8 @@ function abNeoShuffle(arr){
 function abNeoSkill1(u){
   const now=AB.elapsed||0;
   if(u.neoSkill1At!=null&&now<u.neoSkill1At+3)return false;
-  const units=abNeoUnits();
+  /* NEO自身は対象外（たろ指示 2026-12-15）: NEOの技・パッシブは入れ替わらず、他キャラの技・パッシブもNEOには移らない */
+  const units=abNeoUnits().filter(m=>!abIsNeo(m));
   if(units.length<2)return false;
   u.neoSkill1At=now;
   abNeoVoice("skill1");
@@ -6997,7 +6998,7 @@ function abNeoUlt(u){
   abLog(u.name+"「無限崩壊」―― 自身以外の全員のHPが10%になり、"+u.name+" は全回復した！");
   abNum(u,"🌌 無限崩壊","crit",{keep:true});
   abNeoUnits().forEach(m=>{
-    if(m===u)return;
+    if(m===u||abIsNeo(m))return; /* NEOは対象外・全回復のみ（敵側NEOも含む、たろ指示 2026-12-15） */
     m.godDevHpBypass=true;m.hp=Math.max(1,(m.maxhp||1)*.1);m.godDevHpBypass=false;
     abNum(m,"🌌 HP10%","crit",{keep:true});
   });
