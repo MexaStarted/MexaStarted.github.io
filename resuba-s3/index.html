@@ -26650,7 +26650,7 @@ var PANELS=[
  {id:"story",img:"img/panel-story.txt",name:"📖 ストーリー",sub:"第1話〜第5話＋Season1・2リメイク",go:"scr-sgstory"},
  {id:"mugen",img:"img/panel-mugen.txt",name:"🏯 無限城",sub:"5000階＋難易度Hell100万階",act:"mugen"},
  {id:"toki",img:"img/panel-toki.txt",name:"⏳ 精神と時の部屋",sub:"全ステ一律100・5000階",act:"toki"},
- {id:"budokai",img:"img/panel-budokai.txt",name:"🥋 天下一武道会",sub:"Rのみ・5000階",act:"budokai",badge:"NEW"}, /* budokai-20261215 */
+ {id:"budokai",img:"img/panel-budokai.txt",name:"🥋 天下一武道会",sub:"Rのみ・装備禁止・Lv1・5000階",act:"budokai",badge:"NEW"}, /* budokai-20261215 */
  {id:"gacha",img:"img/panel-gacha.txt",name:"🎰 ガチャ",sub:"キャラ・武器・防具",go:"scr-gacha",badge:"NEW"},
  {id:"formation",img:"img/panel-formation.txt",name:"👥 編成・装備",sub:"5体選択＋武器・防具",go:"scr-formation"},
  {id:"enhance",img:"img/panel-enhance.txt",name:"🔨 強化",sub:"レベル上げ・覚醒・一括MAX",go:"scr-enhance"},
@@ -26769,9 +26769,9 @@ window.__TITLE_MAIN={render:renderTitleMain,panels:PANELS};
 
 
 <!-- budokai-20261215: 天下一武道会（たろ指示 2026-12-15 14:48）
-     使用キャラはRのみ。専用編成画面でRを編成し装備を付けてスタート。
-     レベル覚醒MAX（Lv10000・覚醒10）のRのみ出場可能。5000階MAX、敵はRのみ固定編成で
-     1階増えるごとに+0.5%ずつ強くなる（複利。1000階で約145倍、5000階で約6.7e10倍）。
+     使用キャラはRのみ（誰でも出場可）。装備禁止・レベル1・未覚醒の状態で戦う
+     （たろ指示 2026-12-15 18:25。育成・装備は反映されない）。5000階MAX、敵はRのみ固定編成で
+     1階増えるごとに+1%ずつ強くなる（複利。1000階で約2.1e4倍、5000階で約4.0e21倍）。
      圧勝スキップあり（段階制・最大100階ずつ、5000階を超えない。たろ指示 2026-12-15 18:16）。
      5000階最終階だけ例外で覚醒前ウチチン（LR）が敵として登場する（たろ指示 2026-12-15 18:03）。 -->
 <style>
@@ -26811,7 +26811,7 @@ window.__TITLE_MAIN={render:renderTitleMain,panels:PANELS};
 (function(){
 try{
 var MAXF=5000,LV_MAX=10000,AWAKE_MAX=10; /* skip-5000-20261215: 1000階→5000階拡張 */
-var state={active:false,floor:1,enemyTotalHp:0,lastSkip:0,pendingNext:0,timer:0,savedParty:null};
+var state={active:false,floor:1,enemyTotalHp:0,lastSkip:0,pendingNext:0,timer:0,savedParty:null,savedChars:null,savedEquipped:null};
 function save(){return (window.SG&&SG.save)||null;}
 function bk(){
   var s=save();if(!s)return{party:[],best:0,floor:1,cleared:false};
@@ -26847,15 +26847,13 @@ function lvOf(id){var s=save();return (s&&s.chars[id]&&s.chars[id].lv)||1;}
 function awakeOf(id){var s=save();return (s&&s.chars[id]&&s.chars[id].awake)||0;}
 function isR(id){return rarityOf(id)==="R";}
 function eligible(id){
+  /* budokai-noequip-lv1-20261215: Rなら誰でも出場可（レベル・覚醒の条件なし） */
   var s=save();
-  return !!(s&&s.chars[id]&&isR(id)&&lvOf(id)>=LV_MAX&&awakeOf(id)>=AWAKE_MAX);
+  return !!(s&&s.chars[id]&&isR(id));
 }
 function ineligibleReason(id){
   if(!isR(id))return rarityOf(id)+"は出場不可（Rのみ）";
-  var r=[];
-  if(lvOf(id)<LV_MAX)r.push("Lv"+fmt(lvOf(id))+"/"+fmt(LV_MAX));
-  if(awakeOf(id)<AWAKE_MAX)r.push("覚醒"+awakeOf(id)+"/"+AWAKE_MAX);
-  return r.length?r.join("・")+"（MAXで出場可）":"";
+  return "";
 }
 function ownedR(){
   var s=save();if(!s)return[];
@@ -26889,7 +26887,7 @@ function skipFor(elapsed,overkill,allyHpFrac,allyAlive){
 function fmtMul(m){return m>=10000?m.toExponential(2):m.toFixed(3);}
 function enemyMul(f){
   f=Math.max(1,Math.min(MAXF,Math.floor(f)||1));
-  return Math.pow(1.005,f-1);
+  return Math.pow(1.01,f-1); /* budokai-enemy1pct-20261215: 敵は1階ごとに+1%複利 */
 }
 function reward(f){return{mats:500+f*50,coins:1000+f*100,gems:(f%10===0?50:5)+(f%100===0?500:0),exp:50+f};}
 function ensureScreen(){
@@ -26897,7 +26895,7 @@ function ensureScreen(){
   var sec=document.createElement("section");
   sec.id="scr-budokai";sec.className="screen sg-screen";
   sec.innerHTML='<div class="sg-head"><button class="sg-back" id="bk-back" aria-label="メインへ戻る">←</button>'
-    +'<div><div class="sg-title">🥋 天下一武道会</div><div class="sg-sub">Rのみ・Lv覚醒MAXのみ出場可・全5000階</div></div>'
+    +'<div><div class="sg-title">🥋 天下一武道会</div><div class="sg-sub">Rのみ・装備禁止・レベル1・未覚醒・全5000階</div></div>'
     +'<div class="sg-wallet" data-wallet></div></div>'
     +'<div class="sg-scroll" id="sg-budokai-body"></div>';
   var tk=document.getElementById("scr-toki");
@@ -26908,12 +26906,6 @@ function ensureScreen(){
     if(window.SG&&SG.goScreen)SG.goScreen("scr-main");
     else if(typeof showScreen==="function")showScreen("scr-main");
   });
-}
-function equipName(cid,slotId){
-  var s=save(),eq=s&&s.equipped&&s.equipped[cid]&&s.equipped[cid][slotId];
-  if(!eq)return"なし";
-  var e=(window.SG&&SG.EQUIP||{})[eq];
-  return e?e.icon+" "+e.name:eq;
 }
 function renderBudokai(){
   ensureScreen();
@@ -26928,30 +26920,24 @@ function renderBudokai(){
       +'<span class="nm"><b>'+esc(c.name)+(i===0?' <span class="bk-boss">BOSS</span>':"")+'</b>'
       +'<small><span class="r-'+esc(c.rarity||"R")+'">'+esc(c.rarity||"R")+'</span> ／ '+esc(c.form||"")+'</small></span></div>';
   }).join("");
-  var slots=(window.SG&&SG.SLOTS)||[];
   var memberRows=p.map(function(id,i){
     var c=charOf(id)||{name:id,emoji:"❓"};
     var ok=eligible(id);
     return '<div class="bk-member"><div class="hd"><span class="ic">'+esc(c.emoji||"❓")+'</span>'
       +'<span class="nm"><b>'+(i+1)+'. '+esc(c.name)+'</b>'
-      +'<small>R ／ Lv'+fmt(lvOf(id))+' ／ 覚醒'+awakeOf(id)+(ok?"":" ／ ⚠️ "+esc(ineligibleReason(id)))+'</small></span>'
-      +'<button type="button" class="sg-btn" data-bk-remove="'+esc(id)+'">外す</button></div>'
-      +'<div class="bk-slots">'+slots.map(function(sl){
-          return '<button type="button" class="bk-slot" data-bk-equip="'+esc(id)+'|'+esc(sl.id)+'">'
-            +esc(sl.icon+" "+sl.name)+"："+esc(equipName(id,sl.id))+'</button>';
-        }).join("")+'</div></div>';
+      +'<small>R ／ レベル1・未覚醒・装備禁止'+(ok?"":" ／ ⚠️ "+esc(ineligibleReason(id)))+'</small></span>'
+      +'<button type="button" class="sg-btn" data-bk-remove="'+esc(id)+'">外す</button></div></div>';
   }).join("");
   var cands=ownedR().sort(function(a,b2){
-    var ea=eligible(a)?0:1,eb=eligible(b2)?0:1;
-    if(ea!==eb)return ea-eb;
-    return lvOf(b2)-lvOf(a);
+    var ca=charOf(a),cb=charOf(b2);
+    return ((cb&&cb.bp)||0)-((ca&&ca.bp)||0);
   });
   var candRows=cands.slice(0,120).map(function(id){
     var c=charOf(id)||{name:id,emoji:"❓"};
     var ok=eligible(id),sel=p.indexOf(id)>=0;
     return '<button type="button" class="bk-cand'+(sel?" sel":"")+'" data-bk-cand="'+esc(id)+'"'+(ok?"":" disabled")+'>'
       +'<span class="ic">'+esc(c.emoji||"❓")+'</span><b>'+esc(c.name)+'</b>'
-      +'<small>'+(sel?"編成中":(ok?"LvMAX・覚醒MAX":esc(ineligibleReason(id))))+'</small></button>';
+      +'<small>'+(sel?"編成中":(ok?"出場可":esc(ineligibleReason(id))))+'</small></button>';
   }).join("");
   var eligCount=cands.filter(eligible).length;
   body.innerHTML=
@@ -26959,28 +26945,27 @@ function renderBudokai(){
     +'<div class="bk-floor">'+fmt(Math.min(MAXF,b.best||0))+'<small style="font-size:24px"> 階</small></div>'
     +'<div class="bk-sub">'+(b.cleared?"🏆 5000階制覇済み ― 天下一武道会、完全制覇！":(b.cleared1000?"🏆 1000階制覇済み ／ 全5000階へ拡張・敵はRのみ・階ごとに固定編成":"全5000階 ／ 敵はRのみ・階ごとに固定編成"))+'</div>'
     +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+fmt(nextF)+'階</b><br>'
-    +'ルール：使用キャラはRのみ。レベル覚醒MAX（Lv'+fmt(LV_MAX)+'・覚醒'+AWAKE_MAX+'）のRだけが出場できます。装備は有効。<br>'
-    +'敵は1階が基準（味方平均と同等のステータス）で、1階ごとに+0.5%ずつ強くなります（この階は約'+fmtMul(mul)+'倍）。<br>'
+    +'ルール：使用キャラはRのみ（誰でも出場可）。<b>装備禁止・レベル1・未覚醒</b>の状態で戦います（育成・装備は反映されません）。<br>'
+    +'敵は1階が基準（味方平均と同等のステータス）で、1階ごとに+1%ずつ強くなります（この階は約'+fmtMul(mul)+'倍）。<br>'
     +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
     +'<details class="bk-foes" open><summary>👹 次の階（'+fmt(nextF)+'階）の敵 ― 固定編成</summary>'
     +foeRows
     +'<p class="sg-note">表示の敵がそのまま出現します。圧勝すると最大100階スキップします（5000階を超えません）。5000階の敵には覚醒前ウチチンが登場します。</p></details>'
     +'</div>'
     +'<div class="sg-card"><div class="bk-sub">🥋 専用編成（'+p.length+'/5体）</div>'
-    +(p.length?memberRows:'<p class="sg-note" style="text-align:center">まだ編成されていません。下の候補からLv覚醒MAXのRを選んでください。</p>')
-    +'<div class="bk-row"><button type="button" class="sg-btn bk-start" id="bk-autofill">おまかせ編成</button>'
-    +'<button type="button" class="sg-btn bk-start" id="bk-bulk-equip">一括装備（最適）</button>'
-    +'<button type="button" class="sg-btn bk-start" id="bk-bulk-unequip">一括外し</button></div>'
-    +'<p class="sg-note">出場可能なR：'+fmt(eligCount)+'体'+(eligCount<5?"（あと"+(5-eligCount)+"体をLv覚醒MAXにすると出場できます。強化画面で一括MAX）":"")+'</p>'
+    +(p.length?memberRows:'<p class="sg-note" style="text-align:center">まだ編成されていません。下の候補からRを選んでください。</p>')
+    +'<div class="bk-row"><button type="button" class="sg-btn bk-start" id="bk-autofill">おまかせ編成</button></div>'
+    +'<p class="sg-note" style="text-align:center">🚫 装備禁止・レベル1・未覚醒で戦います</p>'
+    +'<p class="sg-note">出場可能なR：'+fmt(eligCount)+'体（Rなら誰でも出場できます）</p>'
     +'<div class="bk-cands">'+candRows+'</div>'
-    +(cands.length>120?'<p class="sg-note">候補は出場可能なRを先頭に120体まで表示しています（全'+fmt(cands.length)+'体）。Lv覚醒MAXにすると上位に表示されます。</p>':"")
+    +(cands.length>120?'<p class="sg-note">候補はBPの高い順に120体まで表示しています（全'+fmt(cands.length)+'体）。</p>':"")
     +'</div>'
     +'<div class="sg-card">'
     +'<button type="button" class="sg-btn primary bk-start" id="bk-start-next"'+(ready?"":" disabled")+'>▶ '+fmt(nextF)+'階から挑戦（全オート）</button>'
     +'<div class="bk-row"><button type="button" class="sg-btn bk-start" id="bk-start-1"'+(ready?"":" disabled")+'>1階から</button>'
     +((b.best||0)>1?'<button type="button" class="sg-btn bk-start" id="bk-start-best"'+(ready?"":" disabled")+'>最高到達 '+fmt(Math.min(MAXF,b.best))+'階から</button>':"")
     +'</div>'
-    +(ready?"":'<p class="sg-note" style="text-align:center">Lv覚醒MAXのRを5体編成すると挑戦できます。</p>')
+    +(ready?"":'<p class="sg-note" style="text-align:center">Rを5体編成すると挑戦できます。</p>')
     +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ自動で進みます。圧勝すると最大100階スキップします（5000階を超えません）。負けたらその階で停止し、到達記録が保存されます。</p>'
     +'</div>';
   body.querySelectorAll("[data-bk-cand]").forEach(function(el){
@@ -26993,20 +26978,7 @@ function renderBudokai(){
       persist();renderBudokai();
     });
   });
-  body.querySelectorAll("[data-bk-equip]").forEach(function(el){
-    el.addEventListener("click",function(){
-      var parts=el.getAttribute("data-bk-equip").split("|");
-      if(window.SG&&SG.openEquipPicker)SG.openEquipPicker(parts[0],parts[1]);
-      watchModal();
-    });
-  });
   document.getElementById("bk-autofill").addEventListener("click",autoFill);
-  document.getElementById("bk-bulk-equip").addEventListener("click",function(){withPartySwap(function(){
-    if(window.SG&&SG.bulkEquipOptimal)SG.bulkEquipOptimal();
-  });renderBudokai();});
-  document.getElementById("bk-bulk-unequip").addEventListener("click",function(){withPartySwap(function(){
-    if(window.SG&&SG.bulkUnequip)SG.bulkUnequip();
-  });renderBudokai();});
   var sn=document.getElementById("bk-start-next");
   if(sn)sn.addEventListener("click",function(){startRun(nextF);});
   var s1=document.getElementById("bk-start-1");
@@ -27014,15 +26986,6 @@ function renderBudokai(){
   var sb=document.getElementById("bk-start-best");
   if(sb)sb.addEventListener("click",function(){startRun(Math.min(MAXF,b.best||1));});
   try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
-}
-function watchModal(){
-  var tries=0;
-  (function poll(){
-    var m=document.getElementById("sg-modal");
-    if(m&&m.classList.contains("on")){if(++tries<600)setTimeout(poll,300);return;}
-    var scr=document.getElementById("scr-budokai");
-    if(scr&&scr.classList.contains("active"))renderBudokai();
-  })();
 }
 function toggleCand(id){
   if(!eligible(id)){
@@ -27042,19 +27005,11 @@ function toggleCand(id){
 }
 function autoFill(){
   var p=ownedR().filter(eligible).sort(function(a,b2){
-    var pa=(window.SG&&SG.charPower)?SG.charPower(a):0;
-    var pb=(window.SG&&SG.charPower)?SG.charPower(b2):0;
-    return pb-pa;
+    var ca=charOf(a),cb=charOf(b2);
+    return ((cb&&cb.bp)||0)-((ca&&ca.bp)||0);
   }).slice(0,5);
   bk().party=p;persist();renderBudokai();
   try{if(typeof toast==="function")toast(p.length===5?"🥋 おまかせ編成完了":"出場可能なRが"+p.length+"体しかいません");}catch(e){}
-}
-function withPartySwap(fn){
-  var s=save();if(!s)return;
-  var orig=s.party;
-  s.party=party();
-  try{fn();}finally{s.party=orig;}
-  persist();
 }
 function openBudokai(){
   renderBudokai();
@@ -27062,7 +27017,7 @@ function openBudokai(){
 }
 function startRun(f){
   if(!partyReady()){
-    try{if(typeof toast==="function")toast("⚠️ Lv覚醒MAXのRを5体編成してください");}catch(e){}
+    try{if(typeof toast==="function")toast("⚠️ Rを5体編成してください");}catch(e){}
     return;
   }
   state.active=true;
@@ -27098,28 +27053,63 @@ function startFloor(f){
     allies:p.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
     enemies:foeIds.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
     enemyNames:foeIds.map(function(id){var c=charOf(id);return c?c.name:id;}),
-    note:"天下一武道会"+fmt(f)+"階。Rのみ・Lv覚醒MAXのみ。敵は約"+fmtMul(enemyMul(f))+"倍。",
+    note:"天下一武道会"+fmt(f)+"階。Rのみ・装備禁止・レベル1・未覚醒。敵は約"+fmtMul(enemyMul(f))+"倍。",
     winSub:fmt(f)+"階を突破した！",loseSub:fmt(f)+"階で力尽きた……。"};
   try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
-  /* 専用編成を味方に反映（装備・レベル・覚醒は通常ルール） */
+  /* budokai-noequip-lv1-20261215: 装備禁止・レベル1・未覚醒。
+     味方の育成・装備を一時的に外してユニットを生成し、終了時に元へ戻す。
+     敵ステータスは味方平均基準のため、装備なし・Lv1前提に自動で合う（敵は+1%/階複利）。 */
   var s=save();
   state.savedParty=s?s.party:null;
-  if(s)s.party=p.slice();
+  state.savedChars={};state.savedEquipped={};
+  if(s){
+    s.party=p.slice();
+    if(!s.equipped)s.equipped={};
+    p.forEach(function(id){
+      state.savedChars[id]=s.chars[id];
+      state.savedEquipped[id]=s.equipped[id];
+      s.chars[id]={lv:1,awake:0};
+      s.equipped[id]={};
+    });
+  }
   initAutoBattle({id:"BUDOKAI",title:"天下一武道会 "+fmt(f)+"階",pre:[],post:[],ending:null},false);
   AB.demo=true;
+  stripEquip();
   scaleEnemies(f);
+  /* ユニット生成後は育成・装備を即座に戻す（バトル中の自動保存で
+     レベル1・装備なしの状態がセーブに焼き付かないように） */
+  restoreChars();
   try{abRenderUnits();abUpdatePower();}catch(e){}
   addStopButton();
-  if(typeof abLog==="function")abLog("🥋 天下一武道会 "+fmt(f)+"階 ― Rのみ・敵約"+fmtMul(enemyMul(f))+"倍");
+  if(typeof abLog==="function")abLog("🥋 天下一武道会 "+fmt(f)+"階 ― Rのみ・装備禁止・レベル1・未覚醒・敵約"+fmtMul(enemyMul(f))+"倍");
   setTimeout(function(){
     if(!state.active||AB.over)return;
     try{abStart();}catch(e){}
   },60);
 }
+function stripEquip(){
+  /* 装備由来の能力・バリア等を味方・敵とも一切残さない */
+  AB.units.forEach(function(u){
+    u.sgAbilities=[];u.sgLR=false;u.sgRevive=false;u.shield=0;
+    if(u.sgChikuwa)delete u.sgChikuwa;
+  });
+}
+function restoreChars(){
+  var s=save();
+  if(s&&state.savedChars){
+    Object.keys(state.savedChars).forEach(function(id){
+      if(state.savedChars[id])s.chars[id]=state.savedChars[id];
+      if(state.savedEquipped&&state.savedEquipped[id])s.equipped[id]=state.savedEquipped[id];
+      else if(s.equipped)delete s.equipped[id];
+    });
+  }
+  state.savedChars=null;state.savedEquipped=null;
+}
 function restoreParty(){
   var s=save();
   if(s&&state.savedParty)s.party=state.savedParty;
   state.savedParty=null;
+  restoreChars();
 }
 function addStopButton(){
   var row=document.querySelector(".ab-ctrls");
