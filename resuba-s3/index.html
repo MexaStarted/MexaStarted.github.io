@@ -28458,7 +28458,7 @@ function open(){
   view="care";currentTalk=null;
   if(window.SG&&SG.goScreen)SG.goScreen("scr-farm");
   else if(typeof showScreen==="function")showScreen("scr-farm");
-  render();
+  render();wasActive=true;
 }
 /* 画面が開かれたら描画（メインのタイル・下部ナビ経由でも効く） */
 var wasActive=false;
