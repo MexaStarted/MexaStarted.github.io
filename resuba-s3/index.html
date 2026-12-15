@@ -29102,6 +29102,19 @@ body.hk-farm-active #topbar{display:none!important}
  #scr-farm .hk-treasure button img{max-height:62px}
 }
 @media (prefers-reduced-motion:reduce){#scr-farm .hk-treasure-char .hk-sprite{animation:none}}
+/* hatake-treasure-ground3-20261216: 宝箱グリッドを小さく、キャラ大きくラグ接地 */
+#scr-farm .hk-treasure-char{height:min(34dvh,260px);margin-top:auto;margin-bottom:0;z-index:3}
+#scr-farm .hk-treasure-char .hk-sprite{height:100%;max-height:100%;margin-bottom:6px}
+#scr-farm .hk-treasure-char .hk-ground{display:block;bottom:0;height:34px;width:min(70%,280px)}
+#scr-farm .hk-treasure-char .hk-shadow{bottom:4px;height:22px;width:min(48%,200px)}
+#scr-farm .hk-treasure{padding:4px 14px 6px;gap:6px}
+#scr-farm .hk-treasure button{min-height:62px;padding:4px}
+#scr-farm .hk-treasure button img{max-height:46px}
+@media (max-height:700px){
+ #scr-farm .hk-treasure-char{height:min(28dvh,190px)}
+ #scr-farm .hk-treasure button{min-height:54px}
+ #scr-farm .hk-treasure button img{max-height:40px}
+}
 </style>
 <script>
 "use strict";
@@ -29116,7 +29129,7 @@ var GIF_ART={"uchichin-ss3":"img/hatake-cut-uchichin-ss3.txt?v=20261216xr1","kae
  "earth1995-developer":"img/hatake-cut-earth1995-developer.txt?v=20261216xr1","neo":"img/hatake-cut-neo.txt?v=20261216xr1","god-developer":"img/hatake-cut-god-developer.txt?v=20261216xr1"};
 var CUT_ART={"uchichin":"img/hatake-cut-uchichin.txt?v=20261216lr1","kaeruchan":"img/hatake-cut-kaeruchan.txt?v=20261216lr1","god":"img/hatake-cut-god.txt?v=20261216lr1",
  "cat-eden":"img/hatake-cut-cat-eden.txt?v=20261216lr1","the-dev":"img/hatake-cut-the-dev.txt?v=20261216lr2","pien":"img/hatake-cut-pien.txt?v=20261216lr3","frog-true":"img/hatake-cut-frog-true.txt?v=20261216lr3","michael":"img/hatake-cut-michael.txt?v=20261216lr3","tamura-eternity":"img/hatake-cut-tamura-eternity.txt?v=20261216lr3","salmon":"img/hatake-cut-salmon.txt?v=20261216lr4","dev-shin":"img/hatake-cut-dev-shin.txt?v=20261216lr4","archive":"img/hatake-cut-archive.txt?v=20261216lr4","doctor":"img/hatake-cut-doctor.txt?v=20261216lr4","jogen-oni-ooya":"img/hatake-cut-jogen-oni-ooya.txt?v=20261216lr2",
- "jogen-star1":"img/hatake-cut-jogen-star1.txt?v=20261216lr2","jogen-kusobaka":"img/hatake-cut-jogen-kusobaka.txt?v=20261216lr2","jogen-takeshi":"img/hatake-cut-jogen-takeshi.txt?v=20261216takeshi2"}; /* takeshi-implement-20261216 */
+ "jogen-star1":"img/hatake-cut-jogen-star1.txt?v=20261216lr2","jogen-kusobaka":"img/hatake-cut-jogen-kusobaka.txt?v=20261216lr2","jogen-takeshi":"img/hatake-cut-jogen-takeshi.txt?v=20261216takeshi3"}; /* takeshi-implement-20261216 */
 var KNOWN_CARD={"uchichin-ss3":"img/uchichin-ss3-card.txt","kaeruchan-awakened":"img/kaeruchan-awakened-card.txt",
  "earth1995-developer":"img/earth1995-developer-card.txt","neo":"img/neo-card.txt","god-developer":"img/god-developer-card.txt",
  "uchichin":"img/uchichin-card.txt","kaeruchan":"img/kaeruchan-card.txt","god":"img/god-card.txt",
