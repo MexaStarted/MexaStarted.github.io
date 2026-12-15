@@ -5223,8 +5223,19 @@ function abAttack(u,t,f){
   }
   if(t.side===u.side){abHeal(u,t,1.95,.15);abLog(u.name+"「"+u.skill+"」で回復");return;}
   if(u.range>20)abProj(u,t,u.kind==="healer"?"✦":"◆",u.color);
-  abDamage(u,t,u.kind==="tank"?.82:1);
+  abDamage(u,t,abNormalMult(u,t),{normal:true});
 }
+/* normal-atk-20261215: 通常攻撃は攻撃者の最大HPの1%基準（たろ指示 2026-12-15 19:02）。
+   同じ強さの相手には約1%＝100回で倒れる。技・必殺技・パッシブで削るのが基本。
+   技・必殺技・パッシブの倍率は不変（skill:true 経路には一切触れない）。 */
+const AB_NORMAL_ATK_FRAC=.01;
+function abNormalMult(u,t){
+  if(!u||!(u.atk>0)||!(u.maxhp>0))return 0;
+  const defFactor=Math.max(.2,1-((t&&t.def)||0)*.72); /* 防御軽減を補正し全キャラ約1%に揃える */
+  const sideMul=u.side==="enemy"?1/.72:1; /* abDamage内の敵0.72倍を通常攻撃だけ打ち消す */
+  return (u.kind==="tank"?.82:1)*AB_NORMAL_ATK_FRAC*(u.maxhp/u.atk)*sideMul/defFactor;
+}
+window.__NORMAL_ATK={frac:AB_NORMAL_ATK_FRAC,multFor:abNormalMult};
 
 /* tier-boost-20261214: 技・必殺本体の爆発倍率（味方フル / 敵はボーナス分35%） */
 const AB_TIER_ID={"the-dev-ab":"the-dev","pien":"pien","pien95":"pien","kaeru":"frog-true","neko":"cat-eden",
