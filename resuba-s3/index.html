@@ -29086,6 +29086,22 @@ body.hk-farm-active #topbar{display:none!important}
  #scr-farm .hk-treasure-char{height:102px;margin-bottom:-30px}
  #scr-farm .hk-treasure button{min-height:88px}
 }
+/* hatake-treasure-ground2-20261216: 宝探しキャラをラグ上に全身接地（グリッドと重ねない・影表示） */
+#scr-farm .hk-content:has(.hk-treasure) .hk-pactions{margin-top:0}
+#scr-farm .hk-treasure-char{height:min(27dvh,200px);margin-top:auto;margin-bottom:0;flex:0 0 auto;z-index:3;overflow:visible}
+#scr-farm .hk-treasure-char .hk-sprite{height:100%;max-height:100%;margin-bottom:4px;transform:none;animation:hkBreathe 3.5s ease-in-out infinite}
+#scr-farm .hk-treasure-char .hk-ground{display:block;bottom:0;height:30px;width:min(62%,240px);z-index:0}
+#scr-farm .hk-treasure-char .hk-shadow{bottom:3px;height:20px;width:min(42%,170px);z-index:1}
+#scr-farm .hk-treasure-char .hk-grass{display:none}
+#scr-farm .hk-treasure{position:relative;z-index:2;padding:6px 10px 8px;gap:8px;flex:0 0 auto}
+#scr-farm .hk-treasure button{min-height:92px;padding:6px}
+#scr-farm .hk-treasure button img{max-height:74px}
+@media (max-height:700px){
+ #scr-farm .hk-treasure-char{height:min(23dvh,156px);margin-bottom:0}
+ #scr-farm .hk-treasure button{min-height:80px}
+ #scr-farm .hk-treasure button img{max-height:62px}
+}
+@media (prefers-reduced-motion:reduce){#scr-farm .hk-treasure-char .hk-sprite{animation:none}}
 </style>
 <script>
 "use strict";
