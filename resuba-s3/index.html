@@ -28384,6 +28384,37 @@ window.__UI_BG={bg:BG,ui:UI,scan:scan};
  #scr-farm .hk-submeters{display:grid}
 }
 
+/* hatake-fix4-20261215: 実ブラウザ確認の残り崩れ修正4 */
+/* 接地影: 足裏と影中心を底から持ち上げ、メニューに沈ませない。濃く大きく */
+#scr-farm .hk-char .hk-sprite{bottom:34px;height:min(86%,338px)}
+#scr-farm .hk-talk-char .hk-sprite{bottom:30px;height:min(90%,296px)}
+#scr-farm .hk-shadow{left:50%;bottom:16px;width:min(64%,286px);height:38px;z-index:1;
+  transform:translateX(-50%);filter:blur(1px);animation:hkShadow4 3.2s ease-in-out infinite;
+  background:radial-gradient(ellipse at 50% 50%,rgba(8,26,10,.88),rgba(8,26,10,.62) 46%,rgba(8,26,10,.28) 68%,rgba(8,26,10,0) 84%)}
+@keyframes hkShadow4{0%,100%{transform:translateX(-50%) scaleX(1);opacity:1}50%{transform:translateX(-50%) scaleX(.96);opacity:.94}}
+#scr-farm .hk-grass{bottom:12px;width:min(52%,238px);height:18px;opacity:.55}
+/* 明るい地面パッチ: 暗い作物背景に影が溶けないよう影の下に敷く */
+#scr-farm .hk-ground{display:block;left:50%;bottom:10px;width:min(72%,330px);height:48px;z-index:0;
+  transform:translateX(-50%);filter:blur(1px);
+  background:radial-gradient(ellipse at 50% 50%,rgba(248,236,190,.82),rgba(248,236,190,.52) 55%,rgba(248,236,190,0) 80%)}
+/* もっと見る: リスト内部の最終行。カードに重なる固定表示にしない */
+#scr-farm .hk-cands{padding-bottom:18px}
+#scr-farm .hk-more{position:static;grid-column:1/-1;width:100%;margin:2px 0 4px;min-height:50px;
+  background:#fff;box-shadow:0 3px 10px rgba(20,60,25,.25)}
+/* 吹き出し: 孤立した2文字だけの折り返しを防ぐ */
+#scr-farm .hk-bubble{top:188px;right:8px;width:max-content;max-width:54%;font-size:16px;
+  padding:10px 14px;line-height:1.5;text-wrap:balance;word-break:keep-all;overflow-wrap:break-word}
+/* サブメーター: ラベルを少し大きく */
+#scr-farm .hk-submeters .hk-meter{grid-template-columns:60px minmax(0,1fr);font-size:13.5px;padding:5px 9px}
+#scr-farm .hk-submeters .hk-bar{height:14px}
+@media (max-height:700px){
+ #scr-farm .hk-char .hk-sprite{bottom:30px}
+ #scr-farm .hk-talk-char .hk-sprite{bottom:26px}
+ #scr-farm .hk-shadow{bottom:13px;height:34px}
+ #scr-farm .hk-bubble{top:174px;font-size:14px;max-width:54%}
+}
+@media (prefers-reduced-motion:reduce){#scr-farm .hk-shadow{animation:none}}
+
 </style>
 <script>
 "use strict";
@@ -28606,8 +28637,8 @@ function renderSelect(){
   +["XR","LR","UR","SSR","SR","R"].map(function(r){return '<option value="'+r+'"'+(filterR===r?" selected":"")+'>'+r+'</option>';}).join("")
   +'</select></div>'
   +'<div class="hk-count">'+list.length+'体 ／ 置けるのは一体だけ・時間は現実の24倍・放置ペナルティなし</div>'
-  +'<div class="hk-cands" id="hk-cands">'+list.slice(0,shown).map(cardHTML).join("")+'</div>'
-  +(list.length>shown?'<button class="hk-more" id="hk-more">もっと見る（残り'+(list.length-shown)+'件）</button>':"")
+  +'<div class="hk-cands" id="hk-cands">'+list.slice(0,shown).map(cardHTML).join("")
+  +(list.length>shown?'<button class="hk-more" id="hk-more">もっと見る（残り'+(list.length-shown)+'件）</button>':"")+'</div>'
   +'<button class="hk-go" id="hk-go"'+(selectedId?"":" disabled")+'>この子を畑へ連れて行く</button>';
  b.innerHTML=stageHTML(selectedId,inner,"hk-select-stage");
  b.scrollTop=0;
