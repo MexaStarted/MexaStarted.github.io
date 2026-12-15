@@ -28544,6 +28544,25 @@ body.hk-farm-active #topbar{display:none!important}
  #scr-farm .hk-talk-char .hk-shadow{bottom:33px}
  #scr-farm .hk-talk-char .hk-ground{bottom:24px}
 }
+
+/* hatake-fix11-20261215: 接地感。キャラ14px下げ+影を高く濃くし足裏を影中心へ重ねる */
+#scr-farm .hk-char .hk-sprite{bottom:50px}
+#scr-farm .hk-shadow{bottom:49px;height:34px;width:min(48%,224px);
+  background:radial-gradient(ellipse at 50% 42%,rgba(8,26,10,.92),rgba(8,26,10,.66) 46%,rgba(8,26,10,.30) 68%,rgba(8,26,10,0) 84%)}
+#scr-farm .hk-ground{bottom:48px}
+#scr-farm .hk-char .emo{bottom:50px}
+#scr-farm .hk-talk-char .hk-sprite{bottom:42px}
+#scr-farm .hk-talk-char .hk-shadow{bottom:41px;height:34px}
+#scr-farm .hk-talk-char .hk-ground{bottom:40px}
+@media (max-height:700px){
+ #scr-farm .hk-char .hk-sprite{bottom:38px}
+ #scr-farm .hk-shadow{bottom:37px}
+ #scr-farm .hk-ground{bottom:36px}
+ #scr-farm .hk-char .emo{bottom:38px}
+ #scr-farm .hk-talk-char .hk-sprite{bottom:32px}
+ #scr-farm .hk-talk-char .hk-shadow{bottom:31px}
+ #scr-farm .hk-talk-char .hk-ground{bottom:30px}
+}
 </style>
 <script>
 "use strict";
