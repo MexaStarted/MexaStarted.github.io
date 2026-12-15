@@ -7063,7 +7063,7 @@ document.getElementById("ab-btn-pause").addEventListener("click",function(){
   abLog(AB.paused?"一時停止中":"戦闘再開");
 });
 document.getElementById("ab-btn-speed").addEventListener("click",function(){
-  AB.speed=AB.speed===1?2:(AB.speed===2?4:1);
+  AB.speed=AB.speed===1?2:(AB.speed===2?4:(AB.speed===4?6:1));
   this.innerHTML="×"+AB.speed+"<small>加速</small>";
   this.classList.toggle("on",AB.speed>1);
   abLog("速度 ×"+AB.speed);
@@ -10049,7 +10049,7 @@ function tabStory(body){
 function tabBattle(body){
  body.innerHTML=card("⚔️ 戦闘設定",
    '<p class="sg-note">戦闘速度（保存され、次回も適用）</p><div class="upg-grid3">'
-   +[1,2,4].map(v=>'<button class="sg-btn'+(U.battle.speed===v?" primary":"")+'" data-bspeed="'+v+'">×'+v+'</button>').join("")+'</div>'
+   +[1,2,4,6].map(v=>'<button class="sg-btn'+(U.battle.speed===v?" primary":"")+'" data-bspeed="'+v+'">×'+v+'</button>').join("")+'</div>'
    +'<p class="sg-note">必殺カットイン</p><button class="sg-btn'+(U.battle.cutinSkip?" primary":"")+'" id="upg-cutin">'
    +(U.battle.cutinSkip?"スキップ中（タップで通常に戻す）":"通常表示（タップでスキップ）")+'</button>'
    +'<p class="sg-note">戦闘中はボスHPバー（大型）・敵残りHP割合・ターゲットマーカー🎯・コンボ・クリティカルフラッシュ・MVP演出が表示されます。最高コンボ：'+U.battle.comboBest+'</p>')
