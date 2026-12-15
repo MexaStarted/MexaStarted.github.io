@@ -28518,6 +28518,10 @@ window.__UI_BG={bg:BG,ui:UI,scan:scan};
  #scr-farm .hk-menu.shield button .lab{font-size:13px;bottom:14%}
  #scr-farm .hk-bottomnav button{min-height:46px}
 }
+
+/* hatake-fix9-20261215: レアリティ別マスコット画像で絵文字表示を解消 */
+#scr-farm .hk-cardname{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);z-index:3;margin-top:0}
+#scr-farm .hk-cardart .hk-sprite{border-radius:20px}
 </style>
 <script>
 "use strict";
@@ -28540,11 +28544,13 @@ var KNOWN_CARD={"uchichin-ss3":"img/uchichin-ss3-card.txt","kaeruchan-awakened":
  "cat-eden":"img/neko-card.txt"};
 var EMBEDDED_CARD=["aphrodite","archive","cat-hell","dev-earth1","dev-gx","dev-shin","doctor","ebi","enma","frog-true","hanako","hien-deshi","himawari","hyogikai-shoki","infinity","jigoku-fuku","jigoku-gokusotsu","jigoku-kerberos","kanosei-tabibito","kiroku-shugosha","kukan-annai","kusobaka","maguro","michael","multiverse-choritsusha","pien","pien-king","reviewer","salmon","shi-annai","star4-reviewer","tamura-eternity","tengai-monban","tengai-seraphim","tengai-shitennagami","the-dev","toki-minarai","ufo-crew","ufo-king","watcher","yogibo"];
 var S12_CARD=["bousou","bug","cat-1995","chihuahua3","claimer","dev-1995","enjou","eternity-god","frog-1995","furoshiki","hades","hashira","hyouryu","ichimatsu","kakin-demon","kakin-maou","kako-jibun","kamigami","kansoku","kyojin-king","kyomu","kyomu-shisha","memory-frog","monster-frog","mudan","muryo-borei","oni-imouto","oni-king","oyabun","reviewer-miren","saikoi-tenshi","shield-frog","shounin-maou","star11","tamura-fusion","tamura-jr","tenshi-guide","ufo-ver2","vampire-angel","watcher-shin","yami-kaeru","yugami","zetsu-cat","zetsu-dev","zetsu-salmon","zeus","zombie-niki","zombie-oniooya"];
+var RARITY_ART={"UR":"img/hatake-rarity-ur.txt","SSR":"img/hatake-rarity-ssr.txt",
+ "SR":"img/hatake-rarity-sr.txt","R":"img/hatake-rarity-r.txt"};
 function cardArtFor(id){
  if(KNOWN_CARD[id])return KNOWN_CARD[id];
  if(EMBEDDED_CARD.indexOf(id)>=0)return "img/hatake-card-"+id+".txt";
  if(S12_CARD.indexOf(id)>=0)return "s12/"+id+".txt";
- return null;
+ return RARITY_ART[rarityOf(id)]||RARITY_ART.R;
 }
 function bgFor(id){return BASE_BG;}
 var view="care",talkCache={},currentTalk=null,lastReply="",selectedId=null,filterQ="",filterR="ALL",shown=60,artCache={},candsScroll=0;
@@ -28694,7 +28700,8 @@ function charHTML(id,cls){
  if(GIF_ART[id])return '<div class="'+cls+' hk-cut">'+ground+'<img class="hk-sprite" alt="'+esc(c?c.name:id)+'" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-gif="'+esc(GIF_ART[id])+'"></div>';
  if(CUT_ART[id])return '<div class="'+cls+' hk-cut">'+ground+'<img class="hk-sprite hk-bob" alt="'+esc(c?c.name:id)+'" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(CUT_ART[id])+'"></div>';
  var art=cardArtFor(id);
- if(art)return '<div class="'+cls+' hk-cardart">'+ground+'<img class="hk-sprite" alt="'+esc(c?c.name:id)+'" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(art)+'"></div>';
+ if(art)return '<div class="'+cls+' hk-cardart">'+ground+'<img class="hk-sprite" alt="'+esc(c?c.name:id)+'" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(art)+'">'
+  +(art.indexOf("hatake-rarity-")>=0?'<div class="hk-medalname hk-cardname">'+esc(c?c.name:id)+'</div>':"")+'</div>';
  return '<div class="'+cls+' hk-cut">'+ground+'<div class="hk-medalwrap hk-bob"><div class="hk-medal">'+esc(emoji)+'</div><div class="hk-medalname">'+esc(c?c.name:id)+'</div></div></div>';
 }
 function ownedSorted(){
