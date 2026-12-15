@@ -23771,12 +23771,15 @@ window.__MUGEN={open:openMugen,start:startRun,band:band,reward:reward,skipFor:sk
    画像は bg/*.txt（WebP base64）を必要な時だけ遅延読み込みし、
    キャッシュして再fetchしない。無限城の階移動でも点滅しない。 */
 (function(){try{
-var MAP={S3E1:"bg-ep1",S3E2:"bg-ep2",S3E3:"bg-ep3",S3E4:"bg-ep4",S3E5:"bg-ep5",MUGEN:"bg-mugen"};
+var MAP={S3E1:"bg-ep1",S3E2:"bg-ep2",S3E3:"bg-ep3",S3E4:"bg-ep4",S3E5:"bg-ep5",MUGEN:"bg-mugen",BUDOKAI:"bg-budokai",TOKI:"bg-toki"};
+/* ストーリー各話の舞台設定（ep.bg）と背景をリンクさせる */
+var THEME={city:"bg-ep1",dusk:"bg-ep1",void:"bg-ep2",eden:"bg-ep3",space:"bg-ep4",hell:"bg-ep5",room:"img/bg-main"};
 var cache={},cur="";
 function keyFor(ep){
   if(!ep||!ep.id)return "";
   if(MAP[ep.id])return MAP[ep.id];
   if(/^FREE-/.test(ep.id))return "bg-free";
+  if(ep.bg&&THEME[ep.bg])return THEME[ep.bg];
   return "";
 }
 function apply(ep){
@@ -23799,7 +23802,7 @@ function apply(ep){
   };
   if(cache[key]){show(cache[key]);return;}
   if(typeof fetch!=="function")return;
-  fetch("bg/"+key+".txt").then(function(r){
+  fetch((key.indexOf("/")>=0?key:"bg/"+key)+".txt").then(function(r){
     if(!r.ok)throw new Error("bg fetch "+r.status);
     return r.text();
   }).then(function(t){
