@@ -26409,5 +26409,154 @@ window.__TOKI={open:openToki,start:startRun,unlocked:unlocked,checkUnlock:checkU
 })();
 </script>
 
+
+<!-- title-main-20261215: タイトル画面＝メイン画面（たろ指示 2026-12-15 14:08）
+     タイトル→メインの2段構成をやめ、全パネルを横長画像付きでタイトルに並べる。
+     メイン/ホームへの遷移はタイトルへ寄せる（既存画面・導線は消さない）。静止画のみ。 -->
+<style>
+#scr-title{align-items:stretch!important;justify-content:flex-start!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+#scr-title .title-content{position:relative;z-index:2;width:min(560px,100%);margin:0 auto;padding:18px 14px 40px;box-sizing:border-box}
+#scr-title .title-season{text-align:center}
+#scr-title .title-logo{text-align:center;margin:2px 0 4px}
+#scr-title .title-sub,#scr-title .title-catch,#scr-title .title-chars,#scr-title .title-btns,#scr-title .title-foot{display:none!important}
+.tm-head{display:flex;align-items:center;gap:10px;background:rgba(10,10,24,.72);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 12px;margin:10px 0 14px}
+.tm-head .grow{flex:1;min-width:0;text-align:left}
+.tm-head b{font-size:15px}
+.tm-head small{display:block;opacity:.85;font-size:11px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-panels{display:flex;flex-direction:column;gap:12px}
+.tm-panel{position:relative;display:block;width:100%;aspect-ratio:16/6.2;min-height:104px;border:1px solid rgba(255,255,255,.28);border-radius:18px;overflow:hidden;padding:0;cursor:pointer;background:#14172a;color:#fff;text-align:left}
+.tm-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center right}
+.tm-panel .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,16,.92) 0%,rgba(5,6,16,.72) 42%,rgba(5,6,16,.08) 78%)}
+.tm-panel .tx{position:absolute;left:16px;top:50%;transform:translateY(-50%);max-width:62%}
+.tm-panel .tx b{display:block;font-size:25px;font-weight:900;letter-spacing:.02em;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.tm-panel .tx small{display:block;font-size:12px;line-height:1.5;opacity:.92;margin-top:3px;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.tm-panel .bdg{position:absolute;top:10px;right:10px;background:#e83e6b;color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:3px 9px}
+.tm-panel.locked img{filter:grayscale(.7) brightness(.55)}
+.tm-synopsis{margin:14px auto 0;display:block}
+@media (max-width:420px){.tm-panel .tx b{font-size:21px}.tm-panel{aspect-ratio:16/7}}
+@media (prefers-reduced-motion:reduce){#scr-title *{animation:none!important;transition:none!important}}
+</style>
+<script>
+"use strict";
+(function(){
+try{
+var PANELS=[
+ {id:"story",img:"img/panel-story.txt",name:"📖 ストーリー",sub:"第1話〜第5話＋Season1・2リメイク",go:"scr-sgstory"},
+ {id:"mugen",img:"img/panel-mugen.txt",name:"🏯 無限城",sub:"5000階＋難易度Hell100万階",act:"mugen"},
+ {id:"toki",img:"img/panel-toki.txt",name:"⏳ 精神と時の部屋",sub:"全ステ一律100・1000階",act:"toki"},
+ {id:"gacha",img:"img/panel-gacha.txt",name:"🎰 ガチャ",sub:"キャラ・武器・防具",go:"scr-gacha",badge:"NEW"},
+ {id:"formation",img:"img/panel-formation.txt",name:"👥 編成・装備",sub:"5体選択＋武器・防具",go:"scr-formation"},
+ {id:"enhance",img:"img/panel-enhance.txt",name:"🔨 強化",sub:"レベル上げ・覚醒・一括MAX",go:"scr-enhance"},
+ {id:"codex",img:"img/panel-codex.txt",name:"📖 図鑑",sub:"キャラ図鑑（カード帳）",act:"codex"},
+ {id:"free",img:"img/panel-free.txt",name:"🥊 フリー対戦",sub:"過去作の敵を倒して仲間に",go:"scr-free"},
+ {id:"quest",img:"img/panel-quest.txt",name:"⛏️ 強化素材集め",sub:"EASY〜EXTRA HARD",go:"scr-quest"},
+ {id:"fx",img:"img/panel-fx.txt",name:"✨ 演出ギャラリー",sub:"全1150演出＋強度設定",act:"fx"},
+ {id:"badge",img:"img/panel-badge.txt",name:"🏅 クソダサバッチ",sub:"10種から1つ装備・全戦闘で発動",act:"badge",badge:"NEW"},
+ {id:"gradeup",img:"img/panel-gradeup.txt",name:"🚀 グレードアップ",sub:"ミッション・プレゼント・天井",act:"gradeup"},
+ {id:"farm",img:"img/panel-farm.txt",name:"🌱 畑",sub:"未開放・近日公開",go:"scr-farm",locked:true}
+];
+function esc(t){return String(t).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function tokiLocked(){return !(window.__TOKI&&__TOKI.unlocked());}
+function panelSub(p){
+  if(p.id==="toki"&&tokiLocked())return "🔒 無限城最終階クリアで解放";
+  if(p.id==="mugen"&&window.__MUGEN){try{var m=__MUGEN.mg();if((m.best||0)>0)return "最高到達 "+__MUGEN.floorLabel(Math.min(__MUGEN.MAXF,m.best))+" ／ Hell100万階まで";}catch(e){}}
+  if(p.id==="toki"&&window.__TOKI){try{var t=__TOKI.tk();if((t.best||0)>0)return "最高到達 "+t.best+"階 ／ 全1000階";}catch(e){}}
+  return p.sub;
+}
+function go(id){
+  if(window.SG&&SG.goScreen)SG.goScreen(id);
+  else if(typeof showScreen==="function")showScreen(id);
+}
+function act(p){
+  try{if(typeof ac==="function")ac();}catch(e){}
+  if(p.act==="mugen"){if(window.__MUGEN)__MUGEN.open();return;}
+  if(p.act==="toki"){if(window.__TOKI)__TOKI.open();return;}
+  if(p.act==="fx"){var b=document.getElementById("btn-fx");if(b)b.click();return;}
+  if(p.act==="codex"){var c=document.getElementById("btn-codex");if(c)c.click();return;}
+  if(p.act==="badge"||p.act==="gradeup"){
+    /* 既存の注入タイル経由で開く（機能を消さない） */
+    go("scr-main");
+    var tries=0;
+    (function poll(){
+      var el=p.act==="badge"?document.getElementById("sg-main-badge-tile"):document.querySelector("[data-upg-main]");
+      if(el){el.click();return;}
+      if(++tries<20)setTimeout(poll,200);
+    })();
+    return;
+  }
+  if(p.go)go(p.go);
+}
+function renderTitleMain(){
+  var content=document.querySelector("#scr-title .title-content");
+  if(!content)return;
+  var head=document.getElementById("tm-head");
+  if(!head){
+    head=document.createElement("div");head.className="tm-head";head.id="tm-head";
+    var logo=content.querySelector(".title-logo");
+    if(logo&&logo.nextSibling)content.insertBefore(head,logo.nextSibling);
+    else content.appendChild(head);
+  }
+  var s=(window.SG&&SG.save)||null;
+  var power=(window.SG&&SG.partyPower)?SG.partyPower():0;
+  var party=s&&s.party?s.party.map(function(id){
+    var c=(window.SG&&SG.CODEX||[]).find(function(x){return x.id===id;});
+    return c?c.emoji+" "+c.name:id;}).join(" ／ "):"";
+  head.innerHTML='<div class="grow"><b>編成戦力 '+esc(power>=1e15?power.toExponential(2):Math.floor(power).toLocaleString("ja-JP"))+'</b>'
+    +'<small>'+esc(party)+'</small></div>'
+    +'<div data-wallet></div>';
+  var wrap=document.getElementById("tm-panels");
+  if(!wrap){
+    wrap=document.createElement("div");wrap.className="tm-panels";wrap.id="tm-panels";
+    head.parentNode.insertBefore(wrap,head.nextSibling);
+    var syn=document.getElementById("btn-synopsis");
+    if(syn){syn.classList.add("tm-synopsis");wrap.parentNode.insertBefore(syn,wrap.nextSibling);}
+  }
+  wrap.innerHTML=PANELS.map(function(p,i){
+    var locked=p.locked||(p.id==="toki"&&tokiLocked());
+    return '<button type="button" class="tm-panel'+(locked?" locked":"")+'" data-tm-panel="'+i+'">'
+      +'<img data-tm-img="'+p.img+'" alt="" decoding="async">'
+      +'<span class="shade"></span>'
+      +'<span class="tx"><b>'+esc(p.name)+'</b><small>'+esc(panelSub(p))+'</small></span>'
+      +(locked?'<span class="bdg">LOCK</span>':(p.badge?'<span class="bdg">'+esc(p.badge)+'</span>':""))
+      +'</button>';
+  }).join("");
+  wrap.querySelectorAll("[data-tm-img]").forEach(function(im){
+    var src=im.getAttribute("data-tm-img");
+    if(window.__TM_IMG_CACHE&&__TM_IMG_CACHE[src]){im.src=__TM_IMG_CACHE[src];return;}
+    fetch(src).then(function(r){return r.text();}).then(function(t){
+      var url="data:image/webp;base64,"+t.trim();
+      (window.__TM_IMG_CACHE=window.__TM_IMG_CACHE||{})[src]=url;im.src=url;
+    }).catch(function(){});
+  });
+  wrap.querySelectorAll("[data-tm-panel]").forEach(function(el){
+    el.addEventListener("click",function(){act(PANELS[Number(el.getAttribute("data-tm-panel"))]);});
+  });
+  try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+/* メイン/ホームへの遷移はタイトル（＝メイン画面）へ寄せる */
+if(typeof showScreen==="function"&&!showScreen.__titleMainWrapped){
+  var origShow=showScreen;
+  var wrappedShow=function(id){
+    if(id==="scr-main"||id==="scr-home"){renderTitleMain();return origShow("scr-title");}
+    return origShow(id);
+  };
+  wrappedShow.__titleMainWrapped=true;
+  showScreen=wrappedShow;window.showScreen=wrappedShow;
+}
+renderTitleMain();
+/* バッジ/グレードアップの注入タイルを先に用意しておく（タイトル表示のままメインを裏で描画） */
+setTimeout(function(){try{if(window.SG&&SG.goScreen)SG.goScreen("scr-main");}catch(e){}},800);
+var tmSig="";
+setInterval(function(){
+  var t=document.getElementById("scr-title");
+  if(!(t&&t.classList.contains("active")))return;
+  var sig=(tokiLocked()?"L":"O")+"|"+PANELS.map(panelSub).join("|");
+  if(sig!==tmSig){tmSig=sig;renderTitleMain();}
+},4000);
+window.__TITLE_MAIN={render:renderTitleMain,panels:PANELS};
+}catch(e){if(window.console)console.warn("title-main",e);}
+})();
+</script>
+
 </body>
 </html>
