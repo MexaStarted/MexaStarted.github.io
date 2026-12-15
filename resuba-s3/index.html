@@ -28441,6 +28441,42 @@ window.__UI_BG={bg:BG,ui:UI,scan:scan};
  #scr-farm .hk-talk-char .hk-sprite{bottom:17px}
  #scr-farm .hk-select-stage .hk-count{margin-top:6px;padding:6px 10px;font-size:12.5px}
 }
+
+/* hatake-literal-20261215: モックliteral基準（別のゲームとして扱う） */
+#scr-farm .hk-stage{background:#f3e2c7}
+#scr-farm .hk-bg{object-position:center 28%}
+#scr-farm .hk-care-stage .hk-bg{top:0;height:100%;object-position:center 30%}
+#scr-farm .hk-hud{margin:6px 6px 0;grid-template-columns:58px minmax(0,1fr) minmax(0,1fr) 78px;border-radius:14px}
+#scr-farm .hk-lv{border:2px solid #c9a45c;font-size:17px}
+#scr-farm .hk-help{top:88px;right:10px;width:44px;height:44px;font-size:23px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#scr-farm .hk-char{flex:1 1 auto}
+#scr-farm .hk-char .hk-sprite{bottom:9%;height:min(48%,262px);max-width:52%}
+#scr-farm .hk-talk-char .hk-sprite{bottom:5%;height:min(88%,300px)}
+#scr-farm .hk-ground{display:block;left:50%;bottom:5.8%;width:min(76%,360px);height:54px;background:radial-gradient(ellipse at 50% 45%,rgba(255,250,238,.75),rgba(245,232,205,.45) 58%,rgba(245,232,205,0) 80%)}
+#scr-farm .hk-shadow{bottom:7.6%;width:min(38%,182px);height:24px}
+#scr-farm .hk-grass{display:none}
+#scr-farm .hk-char .emo{bottom:9%}
+#scr-farm .hk-toast{position:absolute;z-index:6;left:50%;bottom:196px;transform:translateX(-50%);width:max-content;max-width:82%;background:rgba(255,255,255,.96);color:#263026;border-radius:99px;padding:8px 16px;font-size:16px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.28);text-align:center}
+#scr-farm .hk-menu.shield{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:4px 8px 2px;background:transparent}
+#scr-farm .hk-menu.shield button{aspect-ratio:.82;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;clip-path:polygon(50% 0,100% 11%,100% 60%,50% 100%,0 60%,0 11%)}
+#scr-farm .hk-menu.shield button img{object-fit:cover;object-position:center 42%;transform:scale(1.24)}
+#scr-farm .hk-menu.shield button .lab{left:6%;right:6%;bottom:13%;padding:3px 1px;font-size:15px}
+#scr-farm .hk-bottomnav{margin:4px 8px 8px;border-radius:14px}
+#scr-farm .hk-bottomnav button{min-height:48px;font-size:24px}
+#scr-farm .hk-card .art.hk-genart{background:linear-gradient(165deg,#7dd3fc,#2563eb 55%,#1e3a8a)}
+#scr-farm .hk-card.r-SSR .art.hk-genart{background:linear-gradient(165deg,#c4b5fd,#7c3aed 55%,#3b0764)}
+#scr-farm .hk-card.r-SR .art.hk-genart{background:linear-gradient(165deg,#93c5fd,#2563eb 55%,#172554)}
+#scr-farm .hk-card.r-R .art.hk-genart{background:linear-gradient(165deg,#a7f3d0,#059669 55%,#064e3b)}
+#scr-farm .hk-card .art .hk-medal{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbe6,#fde68a 55%,#d97706);border:3px solid #fff7d6;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 0 0 3px rgba(146,64,14,.45);font-size:42px;line-height:1;margin:auto}
+#scr-farm .hk-char .hk-medal{display:flex;align-items:center;justify-content:center;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbe6,#fde68a 55%,#d97706);border:5px solid #fff7d6;box-shadow:0 10px 26px rgba(0,0,0,.4),inset 0 0 0 5px rgba(146,64,14,.45);font-size:88px;line-height:1}
+#scr-farm .hk-char .hk-medalwrap{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);z-index:2}
+@media (max-height:700px){
+ #scr-farm .hk-char .hk-sprite{height:min(44%,220px);bottom:8%}
+ #scr-farm .hk-toast{bottom:172px;font-size:14px}
+ #scr-farm .hk-menu.shield button .lab{font-size:13px}
+ #scr-farm .hk-bottomnav button{min-height:42px}
+ #scr-farm .hk-help{top:80px}
+}
 </style>
 <script>
 "use strict";
@@ -28448,7 +28484,7 @@ window.__UI_BG={bg:BG,ui:UI,scan:scan};
 try{
 var TIME_MUL=24;
 var DECAY={hunger:4,mood:3,energy:2,clean:2};
-var BASE_BG="img/hatake-base-bright.txt";
+var BASE_BG="img/hatake-room-bg.txt";
 var BG_ART={"uchichin-ss3":"img/hatake-bg2-uchichin-ss3.txt","kaeruchan-awakened":"img/hatake-bg2-kaeruchan-awakened.txt",
  "earth1995-developer":"img/hatake-bg2-earth1995-developer.txt","neo":"img/hatake-bg2-neo.txt","god-developer":"img/hatake-bg2-god-developer.txt"};
 var GIF_ART={"uchichin-ss3":"img/hatake-cut-uchichin-ss3.txt","kaeruchan-awakened":"img/hatake-cut-kaeruchan-awakened.txt?v=20261215fix6",
@@ -28469,7 +28505,7 @@ function cardArtFor(id){
  if(S12_CARD.indexOf(id)>=0)return "s12/"+id+".txt";
  return null;
 }
-function bgFor(id){return BG_ART[id]||BASE_BG;}
+function bgFor(id){return BASE_BG;}
 var view="care",talkCache={},currentTalk=null,lastReply="",selectedId=null,filterQ="",filterR="ALL",shown=60,artCache={},candsScroll=0;
 function save(){return (window.SG&&SG.save)||null;}
 function clampNum(v,lo,hi,def){return typeof v==="number"&&isFinite(v)?Math.max(lo,Math.min(hi,v)):def;}
@@ -28532,19 +28568,15 @@ function gameClock(){
  var part=hour<5?"夜":hour<11?"朝":hour<17?"昼":hour<20?"夕方":"夜";
  return {day:day,hour:hour,part:part,label:"畑の"+day+"日目 "+hour+"時"};
 }
-function placeLabel(id){
- if(id==="kaeruchan-awakened")return "世界樹の根元";
- if(BG_ART[id])return "世界樹の根元";
- return "郊外の畑";
-}
+function placeLabel(id){return "おへや";}
 function bubble(){
  var h=hk(),m=h.meters;
  if(m.hunger<=20)return "おなかすいた……";
  if(m.mood<=20)return "ねえ、遊ぼう？";
  if(m.energy<=20)return "眠い……少し休みたい";
- if(m.clean<=20)return "土で汚れちゃった。おていれして？";
+ if(m.clean<=20)return "おふろ入りたいな";
  if(canTalk(h.charId))return "ねえ、今日は話を聞きたい？";
- return "畑の風、気持ちいいね";
+ return "おへや、落ち着くね";
 }
 function pickTalk(list,aff,seenIdx){
  var seen={};(seenIdx||[]).forEach(function(i){seen[i]=1;});
@@ -28622,7 +28654,7 @@ function charHTML(id,cls){
  if(CUT_ART[id])return '<div class="'+cls+' hk-cut">'+ground+'<img class="hk-sprite hk-bob" alt="'+esc(c?c.name:id)+'" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(CUT_ART[id])+'"></div>';
  var art=cardArtFor(id);
  if(art)return '<div class="'+cls+' hk-cardart">'+ground+'<img class="hk-sprite" alt="'+esc(c?c.name:id)+'" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(art)+'"></div>';
- return '<div class="'+cls+' hk-cut">'+ground+'<div class="emo hk-bob">'+esc(emoji)+'</div></div>';
+ return '<div class="'+cls+' hk-cut">'+ground+'<div class="hk-medalwrap hk-bob"><div class="hk-medal">'+esc(emoji)+'</div></div></div>';
 }
 function ownedSorted(){
  var s=save();if(!s)return [];
@@ -28646,7 +28678,7 @@ function filteredOwned(){
 function cardHTML(id){
  var c=charOf(id),r=rarityOf(id),art=cardArtFor(id);
  return '<button class="hk-card r-'+esc(r)+(selectedId===id?" sel":"")+'" data-hk-place="'+esc(id)+'" aria-label="'+esc(c.name)+'">'
-  +'<span class="art">'+(art?'<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(art)+'" data-hk-emoji="'+esc(c.emoji)+'">':'<span class="emo">'+esc(c.emoji)+'</span>')+'</span>'
+  +'<span class="art'+(art?"":" hk-genart")+'">'+(art?'<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(art)+'" data-hk-emoji="'+esc(c.emoji)+'">':'<span class="hk-medal">'+esc(c.emoji)+'</span>')+'</span>'
   +'<span class="nm"><span class="hk-badge r-'+esc(r)+'">'+esc(r)+'</span><span>'+esc(c.name)+'</span></span>'
   +(canTalk(id)?'<span class="meta">好感度 '+affOf(id)+'　会話OK</span>':'<span class="meta">畑で育成できる</span>')
   +'</button>';
@@ -28662,7 +28694,7 @@ function renderSelect(){
   +'<select id="hk-rarity"><option value="ALL">全レア</option>'
   +["XR","LR","UR","SSR","SR","R"].map(function(r){return '<option value="'+r+'"'+(filterR===r?" selected":"")+'>'+r+'</option>';}).join("")
   +'</select></div>'
-  +'<div class="hk-count">'+list.length+'体 ／ 置けるのは一体だけ・時間は現実の24倍・放置ペナルティなし</div>'
+  +'<div class="hk-count">'+list.length+'体 ／ 置けるのは1体だけ<br>時間は現実の24倍・放置ペナルティなし</div>'
   +'<div class="hk-cands" id="hk-cands">'+list.slice(0,shown).map(cardHTML).join("")
   +(list.length>shown?'<button class="hk-more" id="hk-more">もっと見る（残り'+(list.length-shown)+'件）</button>':"")+'</div>'
   +'<button class="hk-go" id="hk-go"'+(selectedId?"":" disabled")+'>この子を畑へ連れて行く</button>';
@@ -28731,10 +28763,23 @@ function meterHTML(label,key,val){
 function menuButton(kind,kanji,label,extra){
  return '<button '+(extra||"")+'><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-menu="img/hatake-shield-'+kind+'.txt"><span class="lab"><span class="kanji">'+kanji+'</span>'+label+'</span></button>';
 }
+function bottomNavHTML(on){
+ return '<div class="hk-bottomnav">'
+  +'<button id="hk-nav-home" class="'+(on==="home"?"on":"")+'" aria-label="ホーム">🏠</button>'
+  +'<button id="hk-nav-star" class="'+(on==="star"?"on":"")+'" aria-label="こころ">⭐</button>'
+  +'<button id="hk-nav-gear" class="'+(on==="gear"?"on":"")+'" aria-label="設定・畑全体">⚙️</button>'
+  +'</div>';
+}
+function bindBottomNav(b){
+ var home=b.querySelector("#hk-nav-home"),star=b.querySelector("#hk-nav-star"),gear=b.querySelector("#hk-nav-gear");
+ if(home)home.addEventListener("click",function(){view="care";render();});
+ if(star)star.addEventListener("click",function(){view="kokoro";render();});
+ if(gear)gear.addEventListener("click",function(){view="farm";render();});
+}
 function renderCare(){
  var h=hk(),b=body();if(!b||!h)return;
  tick();
- var id=h.charId,c=charOf(id),clock=gameClock(),aff=affOf(id),sv=save();
+ var id=h.charId,c=charOf(id),clock=gameClock(),sv=save();
  setSub(clock.label+" ／ 時間は現実の24倍");
  var gh=gameHoursBetween(h.placedAtByChar[id]||Date.now(),Date.now());
  var minute=Math.floor((gh%1)*60);
@@ -28745,26 +28790,46 @@ function renderCare(){
   +'<div class="hk-hudmeter"><div class="lab">🍴 のうりょう</div><div class="bar"><i class="nouryou" data-hk-meter="hunger" style="width:'+Math.round(h.meters.hunger)+'%"></i></div><div class="val">'+Math.round(h.meters.hunger)+' / 100</div></div>'
   +'<div class="hk-hudside">💎 '+(sv&&typeof sv.gems==="number"?sv.gems:0)+'<br>🕐 '+clockText+'</div>'
   +'</div>'
-  +'<div class="hk-nameplate"><b>'+esc(c?c.name:id)+'</b><small>'+esc(rarityOf(id))+'　'+esc(placeLabel(id))+'　'+esc(clock.part)
-  +(canTalk(id)?'　❤️好感度 '+aff+'/100':"")+'</small></div>'
-  +'<button class="hk-help" id="hk-help-btn" aria-label="ヘルプ">？</button>'
-  +'<div class="hk-submeters">'
-  +meterHTML("ごきげん","mood",h.meters.mood)
-  +meterHTML("清潔","clean",h.meters.clean)
-  +'</div>'
-  +'<div class="hk-bubble">'+esc(lastReply||bubble())+'</div>'
+  +'<button class="hk-help" id="hk-help-btn" aria-label="'+(canTalk(id)?"かいわ":"ヘルプ")+'">？</button>'
+  +(lastReply?'<div class="hk-toast">'+esc(lastReply)+'</div>':"")
   +charHTML(id,"hk-char")
   +'<div class="hk-menu shield">'
-  +menuButton("food","飯","ごはん",'data-hk-care="food"')
-  +menuButton("play","遊","あそぶ",'data-hk-care="play"')
-  +menuButton("clean","湯","おていれ",'data-hk-care="clean"')
-  +(canTalk(id)?menuButton("talk","話","かいわ",'id="hk-talk-btn" class="talk"')
-               :menuButton("talk","話","会話はXR/LRのみ","disabled"))
-  +menuButton("kokoro","心","こころ",'id="hk-kokoro-btn"')
-  +menuButton("farm","畑","畑全体",'id="hk-farm-btn"')
+  +menuButton("food","","ごはん",'data-hk-care="food"')
+  +menuButton("play","","あそぶ",'data-hk-care="play"')
+  +menuButton("clean","","おふろ",'data-hk-care="clean"')
+  +menuButton("medicine","","おくすり",'data-hk-care="rest"')
+  +menuButton("shop","","ショップ",'id="hk-shop-btn"')
   +'</div>'
-  +'';
+  +bottomNavHTML("home");
  b.innerHTML=stageHTML(id,inner,"hk-care-stage");
+ hydrateArt(b);
+ b.querySelectorAll("[data-hk-care]").forEach(function(btn){
+  btn.addEventListener("click",function(){care(btn.dataset.hkCare);});
+ });
+ b.querySelector("#hk-shop-btn").addEventListener("click",function(){view="shop";render();});
+ b.querySelector("#hk-help-btn").addEventListener("click",function(){view=canTalk(id)?"talk":"kokoro";render();});
+ bindBottomNav(b);
+}
+function renderShop(){
+ var h=hk(),b=body();if(!b||!h)return;
+ tick();
+ var id=h.charId,c=charOf(id);
+ setSub("ショップ ／ "+gameClock().label);
+ var inner='<div class="hk-topbar"><div class="t1"><span>ショップ</span></div>'
+  +'<div class="t2">'+esc(c?c.name:id)+' のおへや　'+esc(gameClock().label)+'</div></div>'
+  +charHTML(id,"hk-talk-char")
+  +'<div class="hk-panel"><h3>🛒 ショップ</h3>'
+  +'<p class="hk-note">'+esc(lastReply||"種まき・収穫や、キャラの交代ができるよ。")+'</p>'
+  +'<div class="hk-actions">'
+  +'<button data-hk-care="harvest">'+cropLabel()+'</button>'
+  +(canTalk(id)?'<button id="hk-talk-btn">💬 かいわ</button>':"")
+  +'<button id="hk-kokoro-btn">⭐ こころ</button>'
+  +'<button id="hk-farm-btn">🌱 畑全体</button>'
+  +'<button id="hk-change-btn">🔁 キャラを替える</button>'
+  +'<button class="primary" id="hk-back-care">おへやへ戻る</button>'
+  +'</div></div>'
+  +bottomNavHTML("home");
+ b.innerHTML=stageHTML(id,inner,"hk-talk-stage");
  hydrateArt(b);
  b.querySelectorAll("[data-hk-care]").forEach(function(btn){
   btn.addEventListener("click",function(){care(btn.dataset.hkCare);});
@@ -28773,7 +28838,9 @@ function renderCare(){
  if(tb)tb.addEventListener("click",function(){view="talk";render();});
  b.querySelector("#hk-kokoro-btn").addEventListener("click",function(){view="kokoro";render();});
  b.querySelector("#hk-farm-btn").addEventListener("click",function(){view="farm";render();});
- b.querySelector("#hk-help-btn").addEventListener("click",function(){view="farm";render();});
+ b.querySelector("#hk-change-btn").addEventListener("click",function(){selectedId=id;view="select";render();});
+ b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";render();});
+ bindBottomNav(b);
 }
 function personalityLabel(id){
  var h=hk(),p=h.personality[id]||{kind:0,bold:0,calm:0,play:0};
@@ -28878,7 +28945,9 @@ function renderKokoro(){
   +'<p class="hk-note">性格の傾向：'+esc(personalityLabel(id))+'（優しさ'+p.kind+' ／ 強さ'+p.bold+' ／ 落ち着き'+p.calm+' ／ 遊び心'+p.play+'）<br>'
   +(canTalk(id)?'好感度：'+affOf(id)+' / 100'+(affRaw(id)>=100?" ／ 基礎ステータス+100%":"")+'<br>':"")
   +'会話した回数：'+h.talkCount+'回 ／ 見た会話：'+((h.seen[id]||[]).length)+'種<br>'
-  +'お世話した回数：'+h.careCount+'回<br>'+esc(gameClock().label)+'</p>'
+  +'お世話した回数：'+h.careCount+'回<br>'+esc(gameClock().label)+'<br>'
+  +'げんき '+Math.round(h.meters.energy)+' ／ のうりょう '+Math.round(h.meters.hunger)
+  +' ／ ごきげん '+Math.round(h.meters.mood)+' ／ 清潔 '+Math.round(h.meters.clean)+'</p>'
   +'<div class="hk-actions"><button class="primary" id="hk-back-care">畑へ戻る</button></div></div>';
  b.innerHTML=stageHTML(id,inner,"hk-talk-stage");
  hydrateArt(b);
@@ -28915,6 +28984,7 @@ function render(){
  else if(view==="talk")renderTalk();
  else if(view==="kokoro")renderKokoro();
  else if(view==="farm")renderFarm();
+ else if(view==="shop")renderShop();
  else renderCare();
 }
 function open(){
