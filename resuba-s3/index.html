@@ -28348,6 +28348,42 @@ window.__UI_BG={bg:BG,ui:UI,scan:scan};
 #scr-farm .hk-nameplate{top:70px;left:50%;transform:translateX(-50%);max-width:62%;text-align:center;background:rgba(10,54,28,.62)}
 #scr-farm .hk-submeters{top:86px}
 
+/* hatake-fix3-20261215: 実ブラウザ確認の残り崩れ修正3
+   名前プレートとサブメーターは絶対配置をやめ通常フローで HUD 直下に置く。
+   top/bottom 同時指定による引き伸ばし・HUD への食い込みを構造的に防ぐ。 */
+#scr-farm .hk-care-stage .hk-bg{top:132px;height:calc(100% - 132px);object-position:center 0%}
+#scr-farm .hk-nameplate{position:static;flex:0 0 auto;transform:none;left:auto;right:auto;top:auto;
+  max-width:none;width:auto;margin:2px 56px 0 8px;padding:6px 12px;text-align:left;
+  background:rgba(10,54,28,.82);border-radius:12px;white-space:nowrap;overflow:hidden}
+#scr-farm .hk-nameplate b{font-size:17px;white-space:nowrap}
+#scr-farm .hk-nameplate small{display:inline;margin-left:8px;font-size:12px;white-space:nowrap}
+#scr-farm .hk-help{top:86px;right:8px;width:40px;height:40px}
+#scr-farm .hk-submeters{position:static;flex:0 0 auto;top:auto;bottom:auto;left:auto;
+  width:auto;margin:5px 8px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#scr-farm .hk-submeters .hk-meter{grid-template-columns:52px minmax(0,1fr);font-size:12px;padding:4px 8px}
+#scr-farm .hk-bubble{top:190px;right:8px;max-width:44%}
+/* 大きな暗い円2枚を除去し、足元に小さく明確な接地影1枚だけにする */
+#scr-farm .hk-ground{display:none}
+#scr-farm .hk-shadow{left:50%;bottom:2px;width:min(42%,190px);height:24px;
+  transform:translateX(-50%);filter:blur(2px);
+  background:radial-gradient(ellipse at 50% 50%,rgba(14,34,14,.62),rgba(14,34,14,.34) 55%,rgba(14,34,14,0) 78%)}
+#scr-farm .hk-grass{bottom:0;width:min(46%,210px);height:20px;opacity:.7}
+#scr-farm .hk-char .hk-sprite{bottom:8px;height:min(92%,360px)}
+#scr-farm .hk-talk-char .hk-sprite{bottom:8px}
+/* 選択「もっと見る」: リストの下に通常フローで置き、カードに重ねない */
+#scr-farm .hk-cands{padding-bottom:14px}
+#scr-farm .hk-more{position:static;flex:0 0 auto;margin:0 12px 8px;min-height:46px;
+  background:#fff;box-shadow:0 3px 10px rgba(20,60,25,.25);z-index:1}
+@media (max-height:700px){
+ #scr-farm .hk-care-stage .hk-bg{top:124px;height:calc(100% - 124px)}
+ #scr-farm .hk-nameplate{margin-right:52px}
+ #scr-farm .hk-nameplate b{font-size:15px}
+ #scr-farm .hk-nameplate small{font-size:11px}
+ #scr-farm .hk-help{top:82px}
+ #scr-farm .hk-bubble{top:176px}
+ #scr-farm .hk-submeters{display:grid}
+}
+
 </style>
 <script>
 "use strict";
@@ -28670,9 +28706,7 @@ function renderCare(){
   +menuButton("kokoro","心","こころ",'id="hk-kokoro-btn"')
   +menuButton("farm","畑","畑全体",'id="hk-farm-btn"')
   +'</div>'
-  +'<div class="hk-bottomnav"><button class="on" id="hk-nav-home" aria-label="ホーム">🏠</button>'
-  +'<button id="hk-nav-star" aria-label="こころ">⭐</button>'
-  +'<button id="hk-nav-gear" aria-label="畑全体">⚙️</button></div>';
+  +'';
  b.innerHTML=stageHTML(id,inner,"hk-care-stage");
  hydrateArt(b);
  b.querySelectorAll("[data-hk-care]").forEach(function(btn){
@@ -28683,9 +28717,6 @@ function renderCare(){
  b.querySelector("#hk-kokoro-btn").addEventListener("click",function(){view="kokoro";render();});
  b.querySelector("#hk-farm-btn").addEventListener("click",function(){view="farm";render();});
  b.querySelector("#hk-help-btn").addEventListener("click",function(){view="farm";render();});
- b.querySelector("#hk-nav-home").addEventListener("click",function(){view="care";render();});
- b.querySelector("#hk-nav-star").addEventListener("click",function(){view="kokoro";render();});
- b.querySelector("#hk-nav-gear").addEventListener("click",function(){view="farm";render();});
 }
 function personalityLabel(id){
  var h=hk(),p=h.personality[id]||{kind:0,bold:0,calm:0,play:0};
