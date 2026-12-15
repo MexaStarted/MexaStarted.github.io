@@ -28145,6 +28145,13 @@ var CARD_ART={"uchichin-ss3":"img/uchichin-ss3-card.txt","kaeruchan-awakened":"i
  "uchichin":"img/uchichin-card.txt","kaeruchan":"img/kaeruchan-card.txt","god":"img/god-card.txt",
  "jogen-oni-ooya":"img/jogen-oni-ooya-card.txt","jogen-star1":"img/jogen-star1-card.txt","jogen-kusobaka":"img/jogen-kusobaka-card.txt",
  "cat-eden":"img/neko-card.txt"};
+var BG_ART={"uchichin-ss3":"img/hatake-bg-uchichin-ss3.txt","kaeruchan-awakened":"img/hatake-bg-kaeruchan-awakened.txt",
+ "earth1995-developer":"img/hatake-bg-earth1995-developer.txt","neo":"img/hatake-bg-neo.txt","god-developer":"img/hatake-bg-god-developer.txt"};
+/* hatake-bg-20261215: 場所は郊外の畑・一軒家で固定、キャラごとに背景の現象が変わる（XR先行、LRは順次） */
+var GIF_ART={"uchichin-ss3":"img/uchichin-ss3-lightning.txt","kaeruchan-awakened":"img/kaeruchan-awakened-gif.txt",
+ "earth1995-developer":"img/earth1995-developer-gif.txt","neo":"img/neo-gif.txt","god-developer":"img/god-developer-gif.txt"};
+/* hatake-gif-20261215: 置いた一体だけGIFで動かす。画面外・タブ非表示時は止める */
+function bgFor(id){return BG_ART[id]||"img/panel-farm.txt";}
 var view="care", talkCache={}, currentTalk=null, lastReply="";
 function save(){return (window.SG&&SG.save)||null;}
 function hk(){
@@ -28229,6 +28236,7 @@ function body(){return document.querySelector("#scr-farm .sg-scroll");}
 function setSub(t){var el=document.querySelector("#scr-farm .sg-sub");if(el)el.textContent=t;}
 function faceHTML(id){
   var c=charOf(id),emoji=c?c.emoji:"❓";
+  if(GIF_ART[id])return '<span class="hk-face"><img alt="" data-hk-gif="'+esc(GIF_ART[id])+'"></span>';
   if(CARD_ART[id])return '<span class="hk-face"><img alt="" data-hk-art="'+esc(CARD_ART[id])+'"></span>';
   return '<div class="hk-face">'+esc(emoji)+'</div>';
 }
@@ -28236,6 +28244,12 @@ function hydrateArt(root){
   root.querySelectorAll("[data-hk-art]").forEach(function(img){
     fetch(img.dataset.hkArt,{cache:"force-cache"}).then(function(r){return r.text();}).then(function(t){
       img.src="data:image/webp;base64,"+t.trim();
+    }).catch(function(){img.remove();});
+  });
+  root.querySelectorAll("[data-hk-gif]").forEach(function(img){
+    fetch(img.dataset.hkGif,{cache:"force-cache"}).then(function(r){return r.text();}).then(function(t){
+      img.dataset.hkGifSrc="data:image/gif;base64,"+t.trim();
+      if(!document.hidden)img.src=img.dataset.hkGifSrc;
     }).catch(function(){img.remove();});
   });
   var bg=root.querySelector("img.bg[data-hk-bg]");
@@ -28306,7 +28320,7 @@ function renderCare(){
   var id=h.charId,c=charOf(id),clock=gameClock();
   setSub(clock.label+" ／ 時間は現実の24倍");
   var aff=affOf(id);
-  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="img/panel-farm.txt"><div class="shade"></div>'
+  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="'+bgFor(id)+'"><div class="shade"></div>'
     +'<div class="inner">'+faceHTML(id)
     +'<div class="hk-name">'+esc(c?c.name:id)+' <small>'+esc(rarityOf(id))+'</small></div>'
     +'<div><span class="hk-bubble">'+esc(lastReply||bubble())+'</span></div></div></div>'
@@ -28360,7 +28374,7 @@ function renderTalk(){
     return;
   }
   var t=currentTalk.t;
-  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="img/panel-farm.txt"><div class="shade"></div>'
+  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="'+bgFor(id)+'"><div class="shade"></div>'
     +'<div class="inner">'+faceHTML(id)
     +'<div class="hk-name">'+esc(c?c.name:id)+'</div>'
     +'<div class="hk-aff">❤️ 好感度 '+affOf(id)+' / 100</div></div></div>'
@@ -28388,7 +28402,7 @@ function choose(i){
   lastReply=ch[2]||"";
   var b=body(),c=charOf(id);
   var delta=h.aff[id]-before;
-  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="img/panel-farm.txt"><div class="shade"></div>'
+  b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="'+bgFor(id)+'"><div class="shade"></div>'
     +'<div class="inner">'+faceHTML(id)
     +'<div class="hk-name">'+esc(c?c.name:id)+'</div>'
     +'<div class="hk-aff">❤️ 好感度 '+h.aff[id]+' / 100'+(delta>0?"（+"+delta+"）":delta<0?"（"+delta+"）":"")+'</div></div></div>'
@@ -28435,6 +28449,11 @@ setInterval(function(){
   if(!sec)return;
   var active=sec.classList.contains("active");
   if(active&&!wasActive)render();
+  /* 画面外・タブ非表示時はGIFを止める */
+  document.querySelectorAll("#scr-farm [data-hk-gif]").forEach(function(img){
+    if(active&&!document.hidden){if(img.dataset.hkGifSrc&&img.src!==img.dataset.hkGifSrc)img.src=img.dataset.hkGifSrc;}
+    else if(img.src)img.removeAttribute("src");
+  });
   wasActive=active;
 },600);
 window.__HATAKE={open:open,render:render,hk:hk,affOf:affOf,canTalk:canTalk,statMulFor:statMulFor,
