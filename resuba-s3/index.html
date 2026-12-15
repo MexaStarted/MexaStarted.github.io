@@ -26289,7 +26289,7 @@ body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-for
      無限城最終階（Hell1000000階・通算1005000階）クリアで解放＋GOD (開発者)獲得。
      5000階。装備強制0・Lv1未覚醒・全キャラ全ステ一律100（HP/攻撃=100、防御50%・会心10%・回避10%・速度10で一律）。
      敵は全てXR・階ごとに固定編成（同キャラ複数可）・敵だけ基礎100×階数（1階100→5000階500000）。
-     圧勝スキップあり（無限城と同じ段階制・最大10000階、5000階を超えない。たろ指示 2026-12-15 18:02）。
+     圧勝スキップあり（段階制・最大100階ずつ、5000階を超えない。たろ指示 2026-12-15 18:16）。
      5000階最終階だけ例外で覚醒前ウチチン（LR）が敵として登場する（たろ指示 2026-12-15 18:03）。 -->
 <style>
 #scr-toki .tk-floor{font-size:64px;font-weight:900;line-height:1.05;text-align:center;letter-spacing:.02em}
@@ -26369,11 +26369,11 @@ function enemiesFor(f){
 function enemyBase(f){return 100*Math.max(1,Math.min(MAXF,Math.floor(f)||1));}
 function reward(f){return{mats:500+f*50,coins:1000+f*100,gems:(f%10===0?50:5)+(f%100===0?500:0),exp:50+f};}
 function skipFor(elapsed,overkill,allyHpFrac,allyAlive){
-  if(window.__MUGEN&&__MUGEN.skipFor)return __MUGEN.skipFor(elapsed,overkill,allyHpFrac,allyAlive);
-  if(elapsed<=2||overkill>=10)return 10000;
-  if(elapsed<=5||overkill>=5)return 5000;
-  if(elapsed<=10)return 2500;
-  if(elapsed<=20&&allyHpFrac>=.9&&allyAlive>=5)return 1000;
+  /* skip100-20261215: 圧勝スキップは最大100階ずつ（たろ指示 2026-12-15 18:16）。無限城とは別 */
+  if(elapsed<=2||overkill>=10)return 100;
+  if(elapsed<=5||overkill>=5)return 50;
+  if(elapsed<=10)return 25;
+  if(elapsed<=20&&allyHpFrac>=.9&&allyAlive>=5)return 10;
   return 1;
 }
 function ensureScreen(){
@@ -26424,7 +26424,7 @@ function renderToki(){
     +'<div class="tk-row"><button type="button" class="sg-btn tk-start" id="tk-start-1">1階から</button>'
     +((t.best||0)>1?'<button type="button" class="sg-btn tk-start" id="tk-start-best">最高到達 '+fmt(Math.min(MAXF,t.best))+'階から</button>':"")
     +'</div>'
-    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ自動で進みます。圧勝すると最大10000階スキップします（5000階を超えません）。負けたらその階で停止し、到達記録が保存されます。5000階の敵には覚醒前ウチチンが登場します。</p>'
+    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ自動で進みます。圧勝すると最大100階スキップします（5000階を超えません）。負けたらその階で停止し、到達記録が保存されます。5000階の敵には覚醒前ウチチンが登場します。</p>'
     +'</div>';
   document.getElementById("tk-start-next").addEventListener("click",function(){startRun(nextF);});
   document.getElementById("tk-start-1").addEventListener("click",function(){startRun(1);});
@@ -26529,7 +26529,7 @@ if(typeof abFinish==="function"&&!abFinish.__tokiWrapped){
     var retry=document.getElementById("ab-result-retry");
     var sub=document.getElementById("ab-result-sub");
     if(result==="win"){
-      /* skip-5000-20261215: 圧勝スキップ（無限城と同じ段階制・最大10000階、5000階を超えない） */
+      /* skip100-20261215: 圧勝スキップ（段階制・最大100階ずつ、5000階を超えない） */
       var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
       var clearedTo=Math.min(MAXF,f+skip-1);
       state.lastSkip=clearedTo-f+1;
@@ -26772,7 +26772,7 @@ window.__TITLE_MAIN={render:renderTitleMain,panels:PANELS};
      使用キャラはRのみ。専用編成画面でRを編成し装備を付けてスタート。
      レベル覚醒MAX（Lv10000・覚醒10）のRのみ出場可能。5000階MAX、敵はRのみ固定編成で
      1階増えるごとに+0.5%ずつ強くなる（複利。1000階で約145倍、5000階で約6.7e10倍）。
-     圧勝スキップあり（無限城と同じ段階制・最大10000階、5000階を超えない。たろ指示 2026-12-15 18:02）。
+     圧勝スキップあり（段階制・最大100階ずつ、5000階を超えない。たろ指示 2026-12-15 18:16）。
      5000階最終階だけ例外で覚醒前ウチチン（LR）が敵として登場する（たろ指示 2026-12-15 18:03）。 -->
 <style>
 #scr-budokai .bk-floor{font-size:64px;font-weight:900;line-height:1.05;text-align:center}
@@ -26879,11 +26879,11 @@ function enemiesFor(f){
   return out;
 }
 function skipFor(elapsed,overkill,allyHpFrac,allyAlive){
-  if(window.__MUGEN&&__MUGEN.skipFor)return __MUGEN.skipFor(elapsed,overkill,allyHpFrac,allyAlive);
-  if(elapsed<=2||overkill>=10)return 10000;
-  if(elapsed<=5||overkill>=5)return 5000;
-  if(elapsed<=10)return 2500;
-  if(elapsed<=20&&allyHpFrac>=.9&&allyAlive>=5)return 1000;
+  /* skip100-20261215: 圧勝スキップは最大100階ずつ（たろ指示 2026-12-15 18:16）。無限城とは別 */
+  if(elapsed<=2||overkill>=10)return 100;
+  if(elapsed<=5||overkill>=5)return 50;
+  if(elapsed<=10)return 25;
+  if(elapsed<=20&&allyHpFrac>=.9&&allyAlive>=5)return 10;
   return 1;
 }
 function fmtMul(m){return m>=10000?m.toExponential(2):m.toFixed(3);}
@@ -26964,7 +26964,7 @@ function renderBudokai(){
     +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
     +'<details class="bk-foes" open><summary>👹 次の階（'+fmt(nextF)+'階）の敵 ― 固定編成</summary>'
     +foeRows
-    +'<p class="sg-note">表示の敵がそのまま出現します。圧勝すると最大10000階スキップします（5000階を超えません）。5000階の敵には覚醒前ウチチンが登場します。</p></details>'
+    +'<p class="sg-note">表示の敵がそのまま出現します。圧勝すると最大100階スキップします（5000階を超えません）。5000階の敵には覚醒前ウチチンが登場します。</p></details>'
     +'</div>'
     +'<div class="sg-card"><div class="bk-sub">🥋 専用編成（'+p.length+'/5体）</div>'
     +(p.length?memberRows:'<p class="sg-note" style="text-align:center">まだ編成されていません。下の候補からLv覚醒MAXのRを選んでください。</p>')
@@ -26981,7 +26981,7 @@ function renderBudokai(){
     +((b.best||0)>1?'<button type="button" class="sg-btn bk-start" id="bk-start-best"'+(ready?"":" disabled")+'>最高到達 '+fmt(Math.min(MAXF,b.best))+'階から</button>':"")
     +'</div>'
     +(ready?"":'<p class="sg-note" style="text-align:center">Lv覚醒MAXのRを5体編成すると挑戦できます。</p>')
-    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ自動で進みます。圧勝すると最大10000階スキップします（5000階を超えません）。負けたらその階で停止し、到達記録が保存されます。</p>'
+    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ自動で進みます。圧勝すると最大100階スキップします（5000階を超えません）。負けたらその階で停止し、到達記録が保存されます。</p>'
     +'</div>';
   body.querySelectorAll("[data-bk-cand]").forEach(function(el){
     el.addEventListener("click",function(){toggleCand(el.getAttribute("data-bk-cand"));});
@@ -27164,7 +27164,7 @@ if(typeof abFinish==="function"&&!abFinish.__budokaiWrapped){
     var retry=document.getElementById("ab-result-retry");
     var sub=document.getElementById("ab-result-sub");
     if(result==="win"){
-      /* skip-5000-20261215: 圧勝スキップ（無限城と同じ段階制・最大10000階、5000階を超えない） */
+      /* skip100-20261215: 圧勝スキップ（段階制・最大100階ずつ、5000階を超えない） */
       var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
       var clearedTo=Math.min(MAXF,f+skip-1);
       state.lastSkip=clearedTo-f+1;
