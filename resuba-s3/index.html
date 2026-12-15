@@ -28227,9 +28227,15 @@ function pickTalk(list,aff,seenIdx){
 }
 function loadTalks(id){
   if(talkCache[id])return Promise.resolve(talkCache[id]);
-  return fetch("hatake/talks-"+id+".json",{cache:"no-cache"}).then(function(r){
-    if(!r.ok)throw new Error("talks "+id);
+  /* hatake-long-20261215: 1回15〜20ラリー×100回。長編を優先し、無ければ短編 */
+  return fetch("hatake/talks-long-"+id+".json",{cache:"no-cache"}).then(function(r){
+    if(!r.ok)throw new Error("long talks "+id);
     return r.json();
+  }).catch(function(){
+    return fetch("hatake/talks-"+id+".json",{cache:"no-cache"}).then(function(r){
+      if(!r.ok)throw new Error("talks "+id);
+      return r.json();
+    });
   }).then(function(list){talkCache[id]=list;return list;});
 }
 function body(){return document.querySelector("#scr-farm .sg-scroll");}
@@ -28374,15 +28380,18 @@ function renderTalk(){
     return;
   }
   var t=currentTalk.t;
+  var turns=t.turns||[{say:t.say,choices:t.choices}];
+  var turnIdx=currentTalk.turnIdx||0;
+  var turn=turns[Math.min(turnIdx,turns.length-1)];
   b.innerHTML='<div class="hk-hero"><img class="bg" alt="" data-hk-bg="'+bgFor(id)+'"><div class="shade"></div>'
     +'<div class="inner">'+faceHTML(id)
     +'<div class="hk-name">'+esc(c?c.name:id)+'</div>'
     +'<div class="hk-aff">❤️ 好感度 '+affOf(id)+' / 100</div></div></div>'
-    +'<div class="hk-say"><b>'+esc(t.t||"")+'</b><br>'+esc(t.say)+'</div>'
-    +t.choices.map(function(ch,i){
+    +'<div class="hk-say"><b>'+esc(t.t||"")+'</b> <small>('+(turnIdx+1)+'/'+turns.length+')</small><br>'+esc(turn.say)+'</div>'
+    +turn.choices.map(function(ch,i){
       return '<button class="hk-choice" data-hk-choice="'+i+'">'+esc(ch[0])+'</button>';
     }).join("")
-    +'<p class="hk-note">会話は全'+currentTalk.total+'種（目標600種・手書きで分割作成中）／ 見た会話 '+((h.seen[id]||[]).length)+'種</p>'
+    +'<p class="hk-note">会話は全'+currentTalk.total+'回（目標100回・1回15〜20ラリー・手書きで分割作成中）／ 見た会話 '+((h.seen[id]||[]).length)+'回</p>'
     +'<button class="sg-btn hk-big" id="hk-back-care">畑へ戻る</button>';
   hydrateArt(b);
   b.querySelectorAll("[data-hk-choice]").forEach(function(btn){
@@ -28391,14 +28400,20 @@ function renderTalk(){
   b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";currentTalk=null;render();});
 }
 function choose(i){
-  var h=hk(),id=h.charId,t=currentTalk.t,ch=t.choices[i];
+  var h=hk(),id=h.charId,t=currentTalk.t;
+  var turns=t.turns||[{say:t.say,choices:t.choices}];
+  var turnIdx=currentTalk.turnIdx||0;
+  var ch=turns[Math.min(turnIdx,turns.length-1)].choices[i];
   var before=affOf(id);
   h.aff[id]=clampAff(before+(ch[1]||0));
   if(!h.personality[id])h.personality[id]={kind:0,bold:0,calm:0,play:0};
   if(ch[3]&&typeof h.personality[id][ch[3]]==="number")h.personality[id][ch[3]]++;
   if(!h.seen[id])h.seen[id]=[];
-  if(h.seen[id].indexOf(currentTalk.i)<0)h.seen[id].push(currentTalk.i);
-  h.talkCount++;
+  var isLast=turnIdx>=turns.length-1;
+  if(isLast){
+    if(h.seen[id].indexOf(currentTalk.i)<0)h.seen[id].push(currentTalk.i);
+    h.talkCount++;
+  }
   lastReply=ch[2]||"";
   var b=body(),c=charOf(id);
   var delta=h.aff[id]-before;
@@ -28408,11 +28423,14 @@ function choose(i){
     +'<div class="hk-aff">❤️ 好感度 '+h.aff[id]+' / 100'+(delta>0?"（+"+delta+"）":delta<0?"（"+delta+"）":"")+'</div></div></div>'
     +'<div class="hk-say">'+esc(lastReply)+'</div>'
     +(h.aff[id]>=100&&before<100?'<div class="hk-say"><b>🎉 好感度100！ 基礎ステータスが100%上昇した！</b></div>':"")
-    +'<button class="sg-btn hk-big" id="hk-next-talk">もう少し話す</button>'
+    +'<button class="sg-btn hk-big" id="hk-next-talk">'+(isLast?"もう少し話す":"つづける（"+(turnIdx+2)+"/"+turns.length+"）")+'</button>'
     +'<button class="sg-btn hk-big" id="hk-back-care">畑へ戻る</button>';
   hydrateArt(b);
   persist();
-  b.querySelector("#hk-next-talk").addEventListener("click",function(){currentTalk=null;renderTalk();});
+  b.querySelector("#hk-next-talk").addEventListener("click",function(){
+    if(isLast){currentTalk=null;}else{currentTalk.turnIdx=turnIdx+1;}
+    renderTalk();
+  });
   b.querySelector("#hk-back-care").addEventListener("click",function(){view="care";currentTalk=null;render();});
 }
 function renderKokoro(){
