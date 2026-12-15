@@ -10572,9 +10572,9 @@ function tabCodex(body){const total=(SG.CODEX||[]).length,owned=SG.ownedChars().
    modal((c.id==="uchichin-ss3"&&window.__UCHICHIN_SS3 /* uchichin-ss3-implement-20261214 */
     ?'<div style="text-align:center"><div class="uchi-upg-card"><img decoding="async" src="'+window.__UCHICHIN_SS3.cardArt+'" onload="window.__UCHICHIN_SS3&&(window.__UCHICHIN_SS3.loadGif(this),window.__UCHICHIN_SS3.loadFrame())" alt="覚醒した才能！ウチチン（雷の波動）"><video class="xr-frame-video" muted loop playsinline preload="none" oncanplay="this.play&&this.play().catch(function(){})" data-xr-video="1"></video><span class="uchi-upg-bar xr-bar">🐄 覚醒ウチチン　9,999,999　XR</span></div>'
     :(window.__JOGEN_CARD&&window.__JOGEN_CARD[c.id] /* jogen-xr-implement-20261214 */
-    ?'<div style="text-align:center"><div class="uchi-upg-card"><img decoding="async" src="'+window.__JOGEN_CARD[c.id].cardArt+'"'+(window.__JOGEN_CARD[c.id].rarity==="LR"?"":' onload="window.__UCHICHIN_SS3&&window.__UCHICHIN_SS3.loadFrame()"')+' alt="'+esc(c.name)+'">'+(window.__JOGEN_CARD[c.id].rarity==="LR"?"":'<video class="xr-frame-video" muted loop playsinline preload="none" oncanplay="this.play&&this.play().catch(function(){})" data-xr-video="1"></video>')+'<span class="uchi-upg-bar'+(window.__JOGEN_CARD[c.id].rarity==="LR"?"":" xr-bar")+'">'+c.emoji+' '+esc(c.name)+'　9,999,999　'+(window.__JOGEN_CARD[c.id].rarity||"XR")+'</span></div>' /* jogen-lr-demote-20261215 */
+    ?'<div style="text-align:center"><div class="uchi-upg-card"><img decoding="async" src="'+window.__JOGEN_CARD[c.id].cardArt+'"'+(window.__JOGEN_CARD[c.id].rarity==="LR"?"":' onload="window.__UCHICHIN_SS3&&window.__UCHICHIN_SS3.loadFrame();window.__XR_GIF&&window.__XR_GIF.load(this,\''+c.id+'\')"') /* xr-gif-20261215 */+' alt="'+esc(c.name)+'">'+(window.__JOGEN_CARD[c.id].rarity==="LR"?"":'<video class="xr-frame-video" muted loop playsinline preload="none" oncanplay="this.play&&this.play().catch(function(){})" data-xr-video="1"></video>')+'<span class="uchi-upg-bar'+(window.__JOGEN_CARD[c.id].rarity==="LR"?"":" xr-bar")+'">'+c.emoji+' '+esc(c.name)+'　9,999,999　'+(window.__JOGEN_CARD[c.id].rarity||"XR")+'</span></div>' /* jogen-lr-demote-20261215 */
     :(c.id==="kaeruchan-awakened"&&window.__KAERU_AW /* kaeruchan-awakened-implement-20261214 */
-    ?'<div style="text-align:center"><div class="uchi-upg-card"><img decoding="async" src="'+window.__KAERU_AW.cardArt+'" onload="window.__UCHICHIN_SS3&&window.__UCHICHIN_SS3.loadFrame()" alt="覚醒かえるちゃん"><video class="xr-frame-video" muted loop playsinline preload="none" oncanplay="this.play&&this.play().catch(function(){})" data-xr-video="1"></video><span class="uchi-upg-bar xr-bar">🐸 覚醒かえるちゃん　9,999,999　XR</span></div>'
+    ?'<div style="text-align:center"><div class="uchi-upg-card"><img decoding="async" src="'+window.__KAERU_AW.cardArt+'" onload="window.__UCHICHIN_SS3&&window.__UCHICHIN_SS3.loadFrame();window.__XR_GIF&&window.__XR_GIF.load(this,\'kaeruchan-awakened\')" alt="覚醒かえるちゃん（GIF）"><video class="xr-frame-video" muted loop playsinline preload="none" oncanplay="this.play&&this.play().catch(function(){})" data-xr-video="1"></video><span class="uchi-upg-bar xr-bar">🐸 覚醒かえるちゃん　9,999,999　XR</span></div>'
     :(c.id==="kaeruchan"&&window.__KAERUCHAN /* kaeruchan-implement-20261214 */
     ?'<div style="text-align:center"><div class="uchi-upg-card"><img decoding="async" src="'+window.__KAERUCHAN.cardArt+'" alt="かえるちゃん"><span class="uchi-upg-bar">🐸 かえるちゃん　9,800,000　LR</span></div>'
     :(c.id==="uchichin"&&window.__UCHICHIN /* uchichin-fix-ult-20261214 */
@@ -27859,5 +27859,25 @@ window.__R_TRICKY=window.__R_UNIQUE;
 .cdx-card.jogen-lr[data-id^="jogen-"] .neko-bolt polyline{filter:drop-shadow(0 0 7px rgba(255,32,32,.95))}
 .cdx-card.jogen-lr[data-id^="jogen-"] .xr-ai-frame,.sg-mini.jogen-lr[data-card^="jogen-"] .xr-ai-frame{display:none!important}
 </style>
+
+<!-- xr-gif-20261215: XR全員GIFアニメ（図鑑詳細の主役1枚のみ・編成一覧は静止のまま）／必殺技名オーバーレイ確認 -->
+<script id="xr-gif-script">
+(function(){try{
+var FILES={"kaeruchan-awakened":"img/kaeruchan-awakened-gif.txt","earth1995-developer":"img/earth1995-developer-gif.txt","god-developer":"img/god-developer-gif.txt","neo":"img/neo-gif.txt"};
+var cache={},pending={};
+function load(img,id){
+ if(!img||!FILES[id]||img.dataset.xrGif)return;
+ if(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ img.dataset.xrGif="1";
+ if(cache[id]){img.src=cache[id];return;}
+ if(!pending[id]){
+  pending[id]=fetch(FILES[id],{cache:"force-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+  .then(function(t){var bin=atob(t.replace(/\s+/g,"")),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([arr],{type:"image/gif"}));cache[id]=url;return url;});
+ }
+ pending[id].then(function(url){if(document.body.contains(img))img.src=url;}).catch(function(){});
+}
+window.__XR_GIF={files:FILES,load:load};
+}catch(e){}})();
+</script>
 </body>
 </html>
