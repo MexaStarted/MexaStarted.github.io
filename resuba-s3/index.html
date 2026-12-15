@@ -7274,6 +7274,12 @@ function abTakeshiSkill(u){
     u[sk.key]=now+sk.cd;u.takeshiSkillIdx=(i+1)%AB_TAKESHI_SKILLS.length;
     abTakeshiVoice("skill"+(i+1));
     if(i+1!==5)abTakeshiSlash(i+1); /* takeshi-slash-gif-20261216 */
+    if(i+1===11&&!window.__ultMovieOff&&typeof window.__lrUltPlay==="function"&&!AB.over){ /* takeshi-skill11-movie-20261216: 兇変・天満繊月は必殺技動画として流す */
+      AB.cutinUntil=performance.now()+120000;
+      var __sk11done=function(){AB.cutinUntil=0;if(AB.over)return;sk.fn(u,foes);try{sfx.ult();}catch(e){}abUpdateBars();abCheckEnd();};
+      window.__lrUltPlay("jogen-takeshi-skill11","拾肆ノ型 兇変・天満繊月").then(__sk11done).catch(__sk11done);
+      return;
+    }
     sk.fn(u,foes);
     try{sfx.ult();}catch(e){}
     abUpdateBars();abCheckEnd();
@@ -21112,7 +21118,7 @@ function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.i
 /* ---- LR ult real movie ---- */
 var MOVIES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt','jogen-takeshi':'ult/jogen-takeshi.txt', /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt','jogen-takeshi':'ult/jogen-takeshi.txt','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt', /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 function mapMovie(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts.face||'');
  if(opts.movie&&MOVIES[opts.movie])return opts.movie;
  if(/みんなを守る/.test(t))return 'uchichin-ss3';
@@ -22296,7 +22302,7 @@ details.dbg-fold{display:none!important}
 if(window.__lrUltFix)return;window.__lrUltFix=true;
 var FILES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt','jogen-takeshi':'ult/jogen-takeshi.txt', /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt','jogen-takeshi':'ult/jogen-takeshi.txt','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt', /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 var BY_ID={'the-dev':'the-dev','x-the-dev':'the-dev',pien:'pienters','x-pien':'pienters',pienters:'pienters','x-pienters':'pienters',
  kaeru:'kaeru','frog-true':'kaeru','x-frog-true':'kaeru',neko:'neko','cat-eden':'neko','x-cat-eden':'neko',
  michael:'michael','x-michael':'michael',tamura:'tamura','x-tamura':'tamura',salmon:'salmon','x-salmon':'salmon',
