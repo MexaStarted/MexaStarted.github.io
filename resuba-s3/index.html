@@ -28674,6 +28674,12 @@ body.hk-farm-active #topbar{display:none!important}
 #scr-farm .hk-pchar-sm .hk-grass{display:none}
 #scr-farm .hk-tapzone span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(21,21,28,.72);color:#ffe9a8;border:1.5px solid #D9B66F;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:900;pointer-events:none;white-space:nowrap}
 #scr-farm .hk-pitem .new{z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+/* hatake-janken-ground-20261216: じゃんけんキャラ+影をラグへ接地（ホーム接地位置合わせ） */
+#scr-farm .hk-janken-char{margin-top:auto;height:210px;transform:translateY(20px)}
+#scr-farm .hk-janken-char .hk-sprite{margin-bottom:0}
+#scr-farm .hk-janken-char .hk-shadow{bottom:2px}
+#scr-farm .hk-janken-char .hk-ground{bottom:0}
+#scr-farm .hk-janken{padding-top:30px}
 </style>
 <script>
 "use strict";
@@ -29191,7 +29197,7 @@ function renderFarm(){
 }
 /* hatake-production-20261216: たろ本番仕様書・設計シート実装 */
 var SCENE_IDS=["uchichin-ss3","kaeruchan-awakened","earth1995-developer","neo","god-developer","uchichin","kaeruchan","god","cat-eden","the-dev","pien","frog-true","michael","tamura-eternity","salmon","dev-shin","archive","doctor","jogen-oni-ooya","jogen-star1","jogen-kusobaka"];
-function sceneArt(scene,id){return SCENE_IDS.indexOf(id)>=0?"img/hatake-scene-"+scene+"-"+id+".txt?v=20261216prod":null;}
+function sceneArt(scene,id){return SCENE_IDS.indexOf(id)>=0?"img/hatake-scene-"+scene+"-"+id+".txt?v=20261216puff2":null;}
 function bathReactOf(kind){return {head:"laugh",cheek:"shy",tap:"surprise",wave:"wave",water:"puff",toy:"relax",body:"laugh",hand:"wave"}[kind]||"laugh";}
 var CATALOG=[
 {id:"bread",cat:"FOOD",name:"パン",icon:"🍞",price:30,desc:"げんき回復。ふわふわ焼きたて。",full:10,energy:10,happy:3,react:"ふわふわ！おいしい！"},
@@ -29408,7 +29414,7 @@ function renderMiniGame(){
    var i=Number(btn.dataset.chest),gold=i===win?150+Math.floor(Math.random()*51):30+Math.floor(Math.random()*40);
    finishGame(g,gold,gold);});});
  }else if(g.id==="janken"){
-  mount('<div class="hk-mginfo">じゃんけん！選んでね</div>'+charHTML(id,"hk-pchar-sm")
+  mount('<div class="hk-mginfo">じゃんけん！選んでね</div>'+charHTML(id,"hk-pchar-sm hk-janken-char")
    +'<div class="hk-janken"><button data-jk="0">✊ グー</button><button data-jk="1">✌️ チョキ</button><button data-jk="2">✋ パー</button></div>');
   b.querySelectorAll("[data-jk]").forEach(function(btn){btn.addEventListener("click",function(){
    var me=Number(btn.dataset.jk),npc=Math.floor(Math.random()*3);
