@@ -26287,8 +26287,10 @@ body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-for
 
 <!-- toki-room-20261215: 精神と時の部屋（たろ指示 2026-12-15）
      無限城最終階（Hell1000000階・通算1005000階）クリアで解放＋GOD (開発者)獲得。
-     1000階。装備強制0・Lv1未覚醒・全キャラ全ステ一律100（HP/攻撃=100、防御50%・会心10%・回避10%・速度10で一律）。
-     敵は全てXR・階ごとに固定編成（同キャラ複数可）・敵だけ基礎100×階数（1階100→1000階100000）。 -->
+     5000階。装備強制0・Lv1未覚醒・全キャラ全ステ一律100（HP/攻撃=100、防御50%・会心10%・回避10%・速度10で一律）。
+     敵は全てXR・階ごとに固定編成（同キャラ複数可）・敵だけ基礎100×階数（1階100→5000階500000）。
+     圧勝スキップあり（無限城と同じ段階制・最大10000階、5000階を超えない。たろ指示 2026-12-15 18:02）。
+     5000階最終階だけ例外で覚醒前ウチチン（LR）が敵として登場する（たろ指示 2026-12-15 18:03）。 -->
 <style>
 #scr-toki .tk-floor{font-size:64px;font-weight:900;line-height:1.05;text-align:center;letter-spacing:.02em}
 #scr-toki .tk-sub{text-align:center;opacity:.85;margin:4px 0 14px}
@@ -26311,17 +26313,22 @@ body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-for
 "use strict";
 (function(){
 try{
-var MAXF=1000;
+var MAXF=5000; /* skip-5000-20261215: 1000階→5000階拡張 */
 var XR_POOL=["uchichin-ss3","kaeruchan-awakened","earth1995-developer","god-developer","neo"]; /* neo-implement-20261215 */ /* jogen-lr-demote-20261215: LR降格3体は時の部屋敵プールから除外 */
-var state={active:false,floor:1,enemyTotalHp:0,pendingNext:0,timer:0};
+var state={active:false,floor:1,enemyTotalHp:0,lastSkip:0,pendingNext:0,timer:0};
 function save(){return (window.SG&&SG.save)||null;}
 function unlocked(){var s=save();return !!(s&&s.mugen&&(s.mugen.best||0)>=1005000);}
 function tk(){
   var s=save();if(!s)return{best:0,floor:1,cleared:false};
   if(!s.toki||typeof s.toki!=="object")s.toki={best:0,floor:1,cleared:false};
   if((s.toki.best||0)>=MAXF){s.toki.cleared=true;s.toki.floor=MAXF;}
-  else if((s.toki.floor||1)<1)s.toki.floor=1;
-  else if(s.toki.floor>MAXF)s.toki.floor=MAXF;
+  else{
+    /* skip-5000-20261215: 旧1000階制覇セーブは cleared1000 へ退避し、続き（最高到達+1）から登れる */
+    if(s.toki.cleared){s.toki.cleared1000=true;s.toki.cleared=false;
+      if((s.toki.floor||1)<=(s.toki.best||0))s.toki.floor=(s.toki.best||0)+1;}
+    if((s.toki.floor||1)<1)s.toki.floor=1;
+    else if(s.toki.floor>MAXF)s.toki.floor=MAXF;
+  }
   return s.toki;
 }
 function persist(){
@@ -26354,6 +26361,7 @@ function enemiesFor(f){
   f=Math.max(1,Math.min(MAXF,Math.floor(f)||1));
   if(f===500)return ["kaeruchan-awakened","kaeruchan-awakened","kaeruchan-awakened","kaeruchan-awakened","kaeruchan-awakened"];
   if(f===1000)return ["god-developer","kaeruchan-awakened","uchichin-ss3","earth1995-developer","kaeruchan-awakened"]; /* jogen-lr-demote-20261215 */
+  if(f===5000)return ["uchichin","god-developer","kaeruchan-awakened","uchichin-ss3","earth1995-developer"]; /* skip-5000-20261215: 最終階だけ覚醒前ウチチン(LR)登場 */
   var rnd=seededRand(f),out=[];
   for(var i=0;i<5;i++)out.push(XR_POOL[Math.floor(rnd()*XR_POOL.length)]);
   return out;
@@ -26373,7 +26381,7 @@ function ensureScreen(){
   var sec=document.createElement("section");
   sec.id="scr-toki";sec.className="screen sg-screen";
   sec.innerHTML='<div class="sg-head"><button class="sg-back" id="tk-back" aria-label="メインへ戻る">←</button>'
-    +'<div><div class="sg-title">⏳ 精神と時の部屋</div><div class="sg-sub">全ステ一律100・装備0・Lv1未覚醒で1000階を目指す</div></div>'
+    +'<div><div class="sg-title">⏳ 精神と時の部屋</div><div class="sg-sub">全ステ一律100・装備0・Lv1未覚醒で5000階を目指す</div></div>'
     +'<div class="sg-wallet" data-wallet></div></div>'
     +'<div class="sg-scroll" id="sg-toki-body"></div>';
   var mg=document.getElementById("scr-mugen");
@@ -26396,13 +26404,13 @@ function renderToki(){
     var c=charOf(id)||{name:id,emoji:"❓",form:""};
     return '<div class="tk-foe"><span class="ic">'+esc(c.emoji||"❓")+'</span>'
       +'<span class="nm"><b>'+esc(c.name)+(i===0?' <span class="tk-boss">BOSS</span>':"")+'</b>'
-      +'<small><span class="r-XR">XR</span> ／ '+esc(c.form||"")+'</small></span>'
+      +'<small><span class="r-'+esc(c.rarity||"XR")+'">'+esc(c.rarity||"XR")+'</span> ／ '+esc(c.form||"")+'</small></span>'
       +'<span class="st">HP '+fmt(base)+'<br>攻撃 '+fmt(base)+' ／ 防御 50%</span></div>';
   }).join("");
   body.innerHTML=
     '<div class="sg-card"><div class="tk-sub">最高到達</div>'
     +'<div class="tk-floor">'+fmt(Math.min(MAXF,t.best||0))+'<small style="font-size:24px"> 階</small></div>'
-    +'<div class="tk-sub">'+(t.cleared?"🏆 1000階制覇済み ― 精神と時の部屋、完全制覇！":"全1000階 ／ 敵は全てXR・階ごとに固定編成")+'</div>'
+    +'<div class="tk-sub">'+(t.cleared?"🏆 5000階制覇済み ― 精神と時の部屋、完全制覇！":(t.cleared1000?"🏆 1000階制覇済み ／ 全5000階へ拡張・敵は全てXR・階ごとに固定編成":"全5000階 ／ 敵は全てXR・階ごとに固定編成"))+'</div>'
     +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+fmt(nextF)+'階</b><br>'
     +'ルール：装備強制0・レベル1未覚醒・味方は全ステ一律100（HP/攻撃100・防御50%・会心10%・回避10%）。<br>'
     +'敵だけ1階ごとに+100%（この階はHP/攻撃 '+fmt(base)+'）。パッシブ・技・必殺はそのまま有効。<br>'
@@ -26416,7 +26424,7 @@ function renderToki(){
     +'<div class="tk-row"><button type="button" class="sg-btn tk-start" id="tk-start-1">1階から</button>'
     +((t.best||0)>1?'<button type="button" class="sg-btn tk-start" id="tk-start-best">最高到達 '+fmt(Math.min(MAXF,t.best))+'階から</button>':"")
     +'</div>'
-    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ1つだけ自動で進みます（圧勝スキップはありません）。負けたらその階で停止し、到達記録が保存されます。</p>'
+    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ自動で進みます。圧勝すると最大10000階スキップします（5000階を超えません）。負けたらその階で停止し、到達記録が保存されます。5000階の敵には覚醒前ウチチンが登場します。</p>'
     +'</div>';
   document.getElementById("tk-start-next").addEventListener("click",function(){startRun(nextF);});
   document.getElementById("tk-start-1").addEventListener("click",function(){startRun(1);});
@@ -26454,7 +26462,7 @@ function startFloor(f){
   if(!state.active)return;
   state.floor=f;
   var foeIds=enemiesFor(f),party=(save()&&save().party)||[];
-  AB_CONFIGS["TOKI"]={stage:"⏳ 精神と時の部屋 "+fmt(f)+"階 / 1,000",mode:"win",scale:.5,
+  AB_CONFIGS["TOKI"]={stage:"⏳ 精神と時の部屋 "+fmt(f)+"階 / 5,000",mode:"win",scale:.5,
     allies:party.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
     enemies:foeIds.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
     enemyNames:foeIds.map(function(id){var c=charOf(id);return c?c.name:id;}),
@@ -26521,16 +26529,19 @@ if(typeof abFinish==="function"&&!abFinish.__tokiWrapped){
     var retry=document.getElementById("ab-result-retry");
     var sub=document.getElementById("ab-result-sub");
     if(result==="win"){
-      /* 圧勝スキップなし：1階勝ったら次の階へ1つだけ進む */
-      var clearedTo=f;
+      /* skip-5000-20261215: 圧勝スキップ（無限城と同じ段階制・最大10000階、5000階を超えない） */
+      var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
+      var clearedTo=Math.min(MAXF,f+skip-1);
+      state.lastSkip=clearedTo-f+1;
       var tot=grant(f,clearedTo);
       t.best=Math.max(t.best||0,clearedTo);
       if(clearedTo>=MAXF){t.cleared=true;t.floor=MAXF;}
       else t.floor=clearedTo+1;
       persist();
       if(sub)sub.innerHTML=fmt(f)+"階突破！"
-                +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
-        +(clearedTo>=MAXF?"<br><b>🏆 1000階制覇！精神と時の部屋、完全制覇！</b>":"");
+        +(clearedTo>f?" 圧勝のため <b>"+fmt(clearedTo)+"階までスキップ</b>！":"")
+        +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
+        +(clearedTo>=MAXF?"<br><b>🏆 5000階制覇！精神と時の部屋、完全制覇！</b>":"");
       if(btn){btn.textContent=clearedTo>=MAXF?"精神と時の部屋へ戻る":"次の階へ ▶";
         btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
           if(clearedTo>=MAXF){state.active=false;removeStopButton();openToki();}
@@ -26565,7 +26576,7 @@ function addTile(){
   var grid=body.querySelector(".sg-grid");if(!grid)return;
   var un=unlocked(),t=tk();
   var btn=grid.querySelector("[data-toki-tile]");
-  var label=un?("全1000階。全ステ一律100・装備0・Lv1未覚醒。敵は全てXR固定編成、敵だけ+100%/階。"+((t.best||0)>0?" 最高到達 "+fmt(Math.min(MAXF,t.best))+"階。":""))
+  var label=un?("全5000階。全ステ一律100・装備0・Lv1未覚醒。敵は全てXR固定編成、敵だけ+100%/階。圧勝スキップあり。"+((t.best||0)>0?" 最高到達 "+fmt(Math.min(MAXF,t.best))+"階。":""))
               :"🔒 無限城最終階（Hell1,000,000階）クリアで解放。解放時にGOD (開発者)も獲得。";
   if(btn){
     if(btn.dataset.tokiState!==(un?"open":"locked")){
@@ -26599,7 +26610,7 @@ document.addEventListener("visibilitychange",function(){
 });
 ensureScreen();checkUnlock();addTile();
 window.__TOKI={open:openToki,start:startRun,unlocked:unlocked,checkUnlock:checkUnlock,
-  enemiesFor:enemiesFor,enemyBase:enemyBase,tk:tk,state:state,MAXF:MAXF,XR_POOL:XR_POOL.slice()};
+  enemiesFor:enemiesFor,enemyBase:enemyBase,skipFor:skipFor,reward:reward,tk:tk,state:state,MAXF:MAXF,XR_POOL:XR_POOL.slice()};
 }catch(e){if(window.console)console.warn("toki-room",e);}
 })();
 </script>
@@ -26638,8 +26649,8 @@ try{
 var PANELS=[
  {id:"story",img:"img/panel-story.txt",name:"📖 ストーリー",sub:"第1話〜第5話＋Season1・2リメイク",go:"scr-sgstory"},
  {id:"mugen",img:"img/panel-mugen.txt",name:"🏯 無限城",sub:"5000階＋難易度Hell100万階",act:"mugen"},
- {id:"toki",img:"img/panel-toki.txt",name:"⏳ 精神と時の部屋",sub:"全ステ一律100・1000階",act:"toki"},
- {id:"budokai",img:"img/panel-budokai.txt",name:"🥋 天下一武道会",sub:"Rのみ・1000階",act:"budokai",badge:"NEW"}, /* budokai-20261215 */
+ {id:"toki",img:"img/panel-toki.txt",name:"⏳ 精神と時の部屋",sub:"全ステ一律100・5000階",act:"toki"},
+ {id:"budokai",img:"img/panel-budokai.txt",name:"🥋 天下一武道会",sub:"Rのみ・5000階",act:"budokai",badge:"NEW"}, /* budokai-20261215 */
  {id:"gacha",img:"img/panel-gacha.txt",name:"🎰 ガチャ",sub:"キャラ・武器・防具",go:"scr-gacha",badge:"NEW"},
  {id:"formation",img:"img/panel-formation.txt",name:"👥 編成・装備",sub:"5体選択＋武器・防具",go:"scr-formation"},
  {id:"enhance",img:"img/panel-enhance.txt",name:"🔨 強化",sub:"レベル上げ・覚醒・一括MAX",go:"scr-enhance"},
@@ -26656,8 +26667,8 @@ function tokiLocked(){return !(window.__TOKI&&__TOKI.unlocked());}
 function panelSub(p){
   if(p.id==="toki"&&tokiLocked())return "🔒 無限城最終階クリアで解放";
   if(p.id==="mugen"&&window.__MUGEN){try{var m=__MUGEN.mg();if((m.best||0)>0)return "最高到達 "+__MUGEN.floorLabel(Math.min(__MUGEN.MAXF,m.best))+" ／ Hell100万階まで";}catch(e){}}
-  if(p.id==="toki"&&window.__TOKI){try{var t=__TOKI.tk();if((t.best||0)>0)return "最高到達 "+t.best+"階 ／ 全1000階";}catch(e){}}
-  if(p.id==="budokai"&&window.__BUDOKAI){try{var b=__BUDOKAI.bk();if((b.best||0)>0)return "最高到達 "+b.best+"階 ／ Rのみ・全1000階";}catch(e){}} /* budokai-20261215 */
+  if(p.id==="toki"&&window.__TOKI){try{var t=__TOKI.tk();if((t.best||0)>0)return "最高到達 "+t.best+"階 ／ 全5000階";}catch(e){}}
+  if(p.id==="budokai"&&window.__BUDOKAI){try{var b=__BUDOKAI.bk();if((b.best||0)>0)return "最高到達 "+b.best+"階 ／ Rのみ・全5000階";}catch(e){}} /* budokai-20261215 */
   return p.sub;
 }
 function go(id){
@@ -26759,8 +26770,10 @@ window.__TITLE_MAIN={render:renderTitleMain,panels:PANELS};
 
 <!-- budokai-20261215: 天下一武道会（たろ指示 2026-12-15 14:48）
      使用キャラはRのみ。専用編成画面でRを編成し装備を付けてスタート。
-     レベル覚醒MAX（Lv10000・覚醒10）のRのみ出場可能。1000階MAX、敵はRのみ固定編成で
-     1階増えるごとに+0.5%ずつ強くなる（複利。1000階で約145倍）。圧勝スキップ無し。 -->
+     レベル覚醒MAX（Lv10000・覚醒10）のRのみ出場可能。5000階MAX、敵はRのみ固定編成で
+     1階増えるごとに+0.5%ずつ強くなる（複利。1000階で約145倍、5000階で約6.7e10倍）。
+     圧勝スキップあり（無限城と同じ段階制・最大10000階、5000階を超えない。たろ指示 2026-12-15 18:02）。
+     5000階最終階だけ例外で覚醒前ウチチン（LR）が敵として登場する（たろ指示 2026-12-15 18:03）。 -->
 <style>
 #scr-budokai .bk-floor{font-size:64px;font-weight:900;line-height:1.05;text-align:center}
 #scr-budokai .bk-sub{text-align:center;opacity:.85;margin:4px 0 14px}
@@ -26797,8 +26810,8 @@ window.__TITLE_MAIN={render:renderTitleMain,panels:PANELS};
 "use strict";
 (function(){
 try{
-var MAXF=1000,LV_MAX=10000,AWAKE_MAX=10;
-var state={active:false,floor:1,pendingNext:0,timer:0,savedParty:null};
+var MAXF=5000,LV_MAX=10000,AWAKE_MAX=10; /* skip-5000-20261215: 1000階→5000階拡張 */
+var state={active:false,floor:1,enemyTotalHp:0,lastSkip:0,pendingNext:0,timer:0,savedParty:null};
 function save(){return (window.SG&&SG.save)||null;}
 function bk(){
   var s=save();if(!s)return{party:[],best:0,floor:1,cleared:false};
@@ -26807,8 +26820,13 @@ function bk(){
   if(!Array.isArray(b.party))b.party=[];
   b.party=b.party.slice(0,5);
   if((b.best||0)>=MAXF){b.cleared=true;b.floor=MAXF;}
-  else if((b.floor||1)<1)b.floor=1;
-  else if(b.floor>MAXF)b.floor=MAXF;
+  else{
+    /* skip-5000-20261215: 旧1000階制覇セーブは cleared1000 へ退避し、続き（最高到達+1）から登れる */
+    if(b.cleared){b.cleared1000=true;b.cleared=false;
+      if((b.floor||1)<=(b.best||0))b.floor=(b.best||0)+1;}
+    if((b.floor||1)<1)b.floor=1;
+    else if(b.floor>MAXF)b.floor=MAXF;
+  }
   return b;
 }
 function persist(){
@@ -26853,9 +26871,22 @@ function seededRand(seed){
 function enemiesFor(f){
   f=Math.max(1,Math.min(MAXF,Math.floor(f)||1));
   var pool=rPool(),rnd=seededRand(f*7919+13),out=[];
+  /* skip-5000-20261215: 5000階最終階だけ覚醒前ウチチン(LR)＋R4体 */
+  if(f===5000){out.push("uchichin");
+    for(var j=0;j<4;j++)out.push(pool[Math.floor(rnd()*pool.length)]);
+    return out;}
   for(var i=0;i<5;i++)out.push(pool[Math.floor(rnd()*pool.length)]);
   return out;
 }
+function skipFor(elapsed,overkill,allyHpFrac,allyAlive){
+  if(window.__MUGEN&&__MUGEN.skipFor)return __MUGEN.skipFor(elapsed,overkill,allyHpFrac,allyAlive);
+  if(elapsed<=2||overkill>=10)return 10000;
+  if(elapsed<=5||overkill>=5)return 5000;
+  if(elapsed<=10)return 2500;
+  if(elapsed<=20&&allyHpFrac>=.9&&allyAlive>=5)return 1000;
+  return 1;
+}
+function fmtMul(m){return m>=10000?m.toExponential(2):m.toFixed(3);}
 function enemyMul(f){
   f=Math.max(1,Math.min(MAXF,Math.floor(f)||1));
   return Math.pow(1.005,f-1);
@@ -26866,7 +26897,7 @@ function ensureScreen(){
   var sec=document.createElement("section");
   sec.id="scr-budokai";sec.className="screen sg-screen";
   sec.innerHTML='<div class="sg-head"><button class="sg-back" id="bk-back" aria-label="メインへ戻る">←</button>'
-    +'<div><div class="sg-title">🥋 天下一武道会</div><div class="sg-sub">Rのみ・Lv覚醒MAXのみ出場可・全1000階</div></div>'
+    +'<div><div class="sg-title">🥋 天下一武道会</div><div class="sg-sub">Rのみ・Lv覚醒MAXのみ出場可・全5000階</div></div>'
     +'<div class="sg-wallet" data-wallet></div></div>'
     +'<div class="sg-scroll" id="sg-budokai-body"></div>';
   var tk=document.getElementById("scr-toki");
@@ -26895,7 +26926,7 @@ function renderBudokai(){
     var c=charOf(id)||{name:id,emoji:"❓",form:""};
     return '<div class="bk-foe"><span class="ic">'+esc(c.emoji||"❓")+'</span>'
       +'<span class="nm"><b>'+esc(c.name)+(i===0?' <span class="bk-boss">BOSS</span>':"")+'</b>'
-      +'<small><span class="r-R">R</span> ／ '+esc(c.form||"")+'</small></span></div>';
+      +'<small><span class="r-'+esc(c.rarity||"R")+'">'+esc(c.rarity||"R")+'</span> ／ '+esc(c.form||"")+'</small></span></div>';
   }).join("");
   var slots=(window.SG&&SG.SLOTS)||[];
   var memberRows=p.map(function(id,i){
@@ -26926,14 +26957,14 @@ function renderBudokai(){
   body.innerHTML=
     '<div class="sg-card"><div class="bk-sub">最高到達</div>'
     +'<div class="bk-floor">'+fmt(Math.min(MAXF,b.best||0))+'<small style="font-size:24px"> 階</small></div>'
-    +'<div class="bk-sub">'+(b.cleared?"🏆 1000階制覇済み ― 天下一武道会、完全制覇！":"全1000階 ／ 敵はRのみ・階ごとに固定編成")+'</div>'
+    +'<div class="bk-sub">'+(b.cleared?"🏆 5000階制覇済み ― 天下一武道会、完全制覇！":(b.cleared1000?"🏆 1000階制覇済み ／ 全5000階へ拡張・敵はRのみ・階ごとに固定編成":"全5000階 ／ 敵はRのみ・階ごとに固定編成"))+'</div>'
     +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+fmt(nextF)+'階</b><br>'
     +'ルール：使用キャラはRのみ。レベル覚醒MAX（Lv'+fmt(LV_MAX)+'・覚醒'+AWAKE_MAX+'）のRだけが出場できます。装備は有効。<br>'
-    +'敵は1階が基準（味方平均と同等のステータス）で、1階ごとに+0.5%ずつ強くなります（この階は約'+mul.toFixed(3)+'倍）。<br>'
+    +'敵は1階が基準（味方平均と同等のステータス）で、1階ごとに+0.5%ずつ強くなります（この階は約'+fmtMul(mul)+'倍）。<br>'
     +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
     +'<details class="bk-foes" open><summary>👹 次の階（'+fmt(nextF)+'階）の敵 ― 固定編成</summary>'
     +foeRows
-    +'<p class="sg-note">表示の敵がそのまま出現します。圧勝スキップはありません。勝つたびに次の階へ1つだけ進みます。</p></details>'
+    +'<p class="sg-note">表示の敵がそのまま出現します。圧勝すると最大10000階スキップします（5000階を超えません）。5000階の敵には覚醒前ウチチンが登場します。</p></details>'
     +'</div>'
     +'<div class="sg-card"><div class="bk-sub">🥋 専用編成（'+p.length+'/5体）</div>'
     +(p.length?memberRows:'<p class="sg-note" style="text-align:center">まだ編成されていません。下の候補からLv覚醒MAXのRを選んでください。</p>')
@@ -26950,7 +26981,7 @@ function renderBudokai(){
     +((b.best||0)>1?'<button type="button" class="sg-btn bk-start" id="bk-start-best"'+(ready?"":" disabled")+'>最高到達 '+fmt(Math.min(MAXF,b.best))+'階から</button>':"")
     +'</div>'
     +(ready?"":'<p class="sg-note" style="text-align:center">Lv覚醒MAXのRを5体編成すると挑戦できます。</p>')
-    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ1つだけ自動で進みます（圧勝スキップはありません）。負けたらその階で停止し、到達記録が保存されます。</p>'
+    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ自動で進みます。圧勝すると最大10000階スキップします（5000階を超えません）。負けたらその階で停止し、到達記録が保存されます。</p>'
     +'</div>';
   body.querySelectorAll("[data-bk-cand]").forEach(function(el){
     el.addEventListener("click",function(){toggleCand(el.getAttribute("data-bk-cand"));});
@@ -27056,17 +27087,18 @@ function scaleEnemies(f){
     u.sgCharId=foeIds[u.idx];u.sgCodexId=u.sgCharId;
     u.budokaiMul=mul;
   });
+  state.enemyTotalHp=foes.reduce(function(a,u){return a+u.maxhp;},0);
 }
 function startFloor(f){
   if(!state.active)return;
   if(!partyReady()){state.active=false;openBudokai();return;}
   state.floor=f;
   var foeIds=enemiesFor(f),p=party();
-  AB_CONFIGS["BUDOKAI"]={stage:"🥋 天下一武道会 "+fmt(f)+"階 / 1,000",mode:"win",scale:.5,
+  AB_CONFIGS["BUDOKAI"]={stage:"🥋 天下一武道会 "+fmt(f)+"階 / 5,000",mode:"win",scale:.5,
     allies:p.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
     enemies:foeIds.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
     enemyNames:foeIds.map(function(id){var c=charOf(id);return c?c.name:id;}),
-    note:"天下一武道会"+fmt(f)+"階。Rのみ・Lv覚醒MAXのみ。敵は約"+enemyMul(f).toFixed(3)+"倍。",
+    note:"天下一武道会"+fmt(f)+"階。Rのみ・Lv覚醒MAXのみ。敵は約"+fmtMul(enemyMul(f))+"倍。",
     winSub:fmt(f)+"階を突破した！",loseSub:fmt(f)+"階で力尽きた……。"};
   try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
   /* 専用編成を味方に反映（装備・レベル・覚醒は通常ルール） */
@@ -27078,7 +27110,7 @@ function startFloor(f){
   scaleEnemies(f);
   try{abRenderUnits();abUpdatePower();}catch(e){}
   addStopButton();
-  if(typeof abLog==="function")abLog("🥋 天下一武道会 "+fmt(f)+"階 ― Rのみ・敵約"+enemyMul(f).toFixed(3)+"倍");
+  if(typeof abLog==="function")abLog("🥋 天下一武道会 "+fmt(f)+"階 ― Rのみ・敵約"+fmtMul(enemyMul(f))+"倍");
   setTimeout(function(){
     if(!state.active||AB.over)return;
     try{abStart();}catch(e){}
@@ -27107,12 +27139,13 @@ function addStopButton(){
   row.appendChild(btn);
 }
 function removeStopButton(){var b=document.getElementById("ab-btn-budokai-stop");if(b)b.remove();}
-function grant(f){
-  var s=save(),r=reward(f);
-  if(s){s.mats=(s.mats||0)+r.mats;s.coins=(s.coins||0)+r.coins;s.gems=(s.gems||0)+r.gems;
-    s.exp=(s.exp||0)+r.exp;s.playerLv=s.playerLv||1;
+function grant(fromF,toF){
+  var s=save(),tot={mats:0,coins:0,gems:0,exp:0};
+  for(var f=fromF;f<=toF;f++){var r=reward(f);tot.mats+=r.mats;tot.coins+=r.coins;tot.gems+=r.gems;tot.exp+=r.exp;}
+  if(s){s.mats=(s.mats||0)+tot.mats;s.coins=(s.coins||0)+tot.coins;s.gems=(s.gems||0)+tot.gems;
+    s.exp=(s.exp||0)+tot.exp;s.playerLv=s.playerLv||1;
     while(s.exp>=s.playerLv*100){s.exp-=s.playerLv*100;s.playerLv++;}}
-  return r;
+  return tot;
 }
 if(typeof abFinish==="function"&&!abFinish.__budokaiWrapped){
   var origFinish=abFinish;
@@ -27120,27 +27153,37 @@ if(typeof abFinish==="function"&&!abFinish.__budokaiWrapped){
     var isBk=state.active&&AB.ep&&AB.ep.id==="BUDOKAI";
     if(!isBk)return origFinish(result);
     var f=state.floor,b=bk();
+    var elapsed=AB.elapsed||0;
+    var allies=AB.units.filter(function(u){return u.side==="ally"&&!u.yggTree&&!u.kaeruSusanoo;});
+    var allyAlive=allies.filter(function(u){return u.alive;}).length;
+    var allyHpFrac=allies.length?allies.reduce(function(a,u){return a+Math.max(0,u.hp)/u.maxhp;},0)/allies.length:0;
+    var overkill=state.enemyTotalHp>0?(AB.dmgDealt||0)/state.enemyTotalHp:0;
     origFinish(result);
     restoreParty();
     var btn=document.getElementById("ab-result-btn");
     var retry=document.getElementById("ab-result-retry");
     var sub=document.getElementById("ab-result-sub");
     if(result==="win"){
-      var tot=grant(f);
-      b.best=Math.max(b.best||0,f);
-      if(f>=MAXF){b.cleared=true;b.floor=MAXF;}
-      else b.floor=f+1;
+      /* skip-5000-20261215: 圧勝スキップ（無限城と同じ段階制・最大10000階、5000階を超えない） */
+      var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
+      var clearedTo=Math.min(MAXF,f+skip-1);
+      state.lastSkip=clearedTo-f+1;
+      var tot=grant(f,clearedTo);
+      b.best=Math.max(b.best||0,clearedTo);
+      if(clearedTo>=MAXF){b.cleared=true;b.floor=MAXF;}
+      else b.floor=clearedTo+1;
       persist();
       if(sub)sub.innerHTML=fmt(f)+"階突破！"
+        +(clearedTo>f?" 圧勝のため <b>"+fmt(clearedTo)+"階までスキップ</b>！":"")
         +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
-        +(f>=MAXF?"<br><b>🏆 1000階制覇！天下一武道会、完全制覇！</b>":"");
-      if(btn){btn.textContent=f>=MAXF?"天下一武道会へ戻る":"次の階へ ▶";
+        +(clearedTo>=MAXF?"<br><b>🏆 5000階制覇！天下一武道会、完全制覇！</b>":"");
+      if(btn){btn.textContent=clearedTo>=MAXF?"天下一武道会へ戻る":"次の階へ ▶";
         btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
-          if(f>=MAXF){state.active=false;removeStopButton();openBudokai();}
-          else startFloor(f+1);};}
+          if(clearedTo>=MAXF){state.active=false;removeStopButton();openBudokai();}
+          else startFloor(clearedTo+1);};}
       if(retry)retry.style.display="none";
-      if(f<MAXF){
-        state.pendingNext=f+1;
+      if(clearedTo<MAXF){
+        state.pendingNext=clearedTo+1;
         clearTimeout(state.timer);
         state.timer=setTimeout(function(){
           if(!state.active||!state.pendingNext)return;
@@ -27172,7 +27215,7 @@ document.addEventListener("visibilitychange",function(){
 });
 ensureScreen();
 window.__BUDOKAI={open:openBudokai,start:startRun,bk:bk,party:party,partyReady:partyReady,
-  eligible:eligible,ineligibleReason:ineligibleReason,enemiesFor:enemiesFor,enemyMul:enemyMul,
+  eligible:eligible,ineligibleReason:ineligibleReason,enemiesFor:enemiesFor,enemyMul:enemyMul,skipFor:skipFor,reward:reward,
   toggleCand:toggleCand,autoFill:autoFill,state:state,MAXF:MAXF,LV_MAX:LV_MAX,AWAKE_MAX:AWAKE_MAX};
 }catch(e){if(window.console)console.warn("budokai",e);}
 })();
