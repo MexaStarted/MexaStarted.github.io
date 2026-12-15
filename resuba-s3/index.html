@@ -27985,5 +27985,115 @@ window.__XR_FORMATION_GIF={files:FILES,scan:scan,tracked:function(){return track
 scan();
 }catch(e){}})();
 </script>
+
+<!-- ui-bg-20261215: 全画面背景＋生成画像UI（たろ指示 2026-12-15 19:17）
+     全21画面にテーマ背景、ボタン/ヘッダー/カード/モーダル/ナビに生成画像テクスチャ。
+     静止画のみ・遅延読み込み（表示中画面とUI4点だけ）・暗いオーバーレイで可読性優先。
+     覚醒かえるちゃんは背景・UI画像に出していない。 -->
+<style id="ui-bg-20261215-style">
+.screen{isolation:isolate}
+.screen.has-scr-bg::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(180deg,rgba(5,6,16,.78),rgba(5,6,16,.90) 55%,rgba(5,6,16,.96)),var(--scr-bg);
+  background-size:cover;background-position:center top;background-repeat:no-repeat}
+.screen.has-scr-bg>*{position:relative;z-index:1}
+/* 生成画像UI: ヘッダー */
+body.ui-img-on .sg-head{background-image:linear-gradient(180deg,rgba(5,6,16,.72),rgba(5,6,16,.88)),var(--ui-header)!important;
+  background-size:cover;background-position:center}
+/* 生成画像UI: カード・パネル・タイル */
+body.ui-img-on .sg-card,body.ui-img-on .sg-tile,body.ui-img-on .ab-result-card{
+  background-image:linear-gradient(160deg,rgba(10,10,24,.86),rgba(10,10,24,.94)),var(--ui-cardframe)!important;
+  background-size:cover;background-position:center}
+/* 生成画像UI: ボタン */
+body.ui-img-on .sg-btn,body.ui-img-on .sg-bigbtn,body.ui-img-on .btn-main{
+  background-image:linear-gradient(180deg,rgba(8,8,20,.55),rgba(8,8,20,.78)),var(--ui-button)!important;
+  background-size:cover;background-position:center;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+/* 生成画像UI: 下部ナビ */
+body.ui-img-on .sg-bottomnav{background-image:linear-gradient(180deg,rgba(5,6,16,.82),rgba(5,6,16,.94)),var(--ui-header)!important;
+  background-size:cover;background-position:center}
+/* 生成画像UI: モーダル・ダイアログ・トースト */
+body.ui-img-on .sg-modal,body.ui-img-on .modal-card,body.ui-img-on .sg-toast,body.ui-img-on dialog{
+  background-image:linear-gradient(180deg,rgba(8,8,18,.88),rgba(8,8,18,.95)),var(--ui-modal)!important;
+  background-size:cover;background-position:center}
+/* 結果画面の勝利/敗北背景（バトル結果オーバーレイ） */
+.ab-result-card.has-result-bg{background-image:linear-gradient(180deg,rgba(5,6,16,.72),rgba(5,6,16,.92)),var(--result-bg)!important;
+  background-size:cover!important;background-position:center!important}
+@media (prefers-reduced-motion:reduce){.screen.has-scr-bg::before{animation:none!important}}
+</style>
+<script>
+(function(){
+"use strict";
+var BG={
+ "scr-title":"img/bg-title.txt",
+ "scr-home":"img/bg-home.txt",
+ "scr-main":"img/bg-main.txt",
+ "scr-sgstory":"img/bg-story-select.txt",
+ "scr-story":"img/panel-story.txt",
+ "scr-mugen":"img/panel-mugen.txt",
+ "scr-toki":"img/panel-toki.txt",
+ "scr-budokai":"img/panel-budokai.txt",
+ "scr-gacha":"img/panel-gacha.txt",
+ "scr-formation":"img/panel-formation.txt",
+ "scr-enhance":"img/panel-enhance.txt",
+ "scr-codex":"img/panel-codex.txt",
+ "scr-free":"img/panel-free.txt",
+ "scr-quest":"img/panel-quest.txt",
+ "scr-fx":"img/panel-fx.txt",
+ "scr-badge":"img/panel-badge.txt",
+ "scr-upg":"img/panel-gradeup.txt",
+ "scr-farm":"img/panel-farm.txt",
+ "scr-auto":"img/bg-auto.txt",
+ "scr-end":"img/bg-end.txt"
+ /* scr-battle は既存の戦闘背景7枚（bg/bg-*.txt）を活かすため二重適用しない */
+};
+var UI={"--ui-button":"img/ui-button.txt","--ui-header":"img/ui-header.txt",
+        "--ui-cardframe":"img/ui-cardframe.txt","--ui-modal":"img/ui-modal.txt"};
+var cache={};
+function load(src){
+  if(cache[src])return cache[src];
+  cache[src]=fetch(src,{cache:"force-cache"}).then(function(r){
+    if(!r.ok)throw new Error(src);return r.text();
+  }).then(function(t){return "url(data:image/webp;base64,"+t.trim()+")";});
+  return cache[src];
+}
+function applyScreen(el){
+  if(!el||!BG[el.id]||el.dataset.scrBg)return;
+  el.dataset.scrBg="1";
+  load(BG[el.id]).then(function(url){
+    el.style.setProperty("--scr-bg",url);el.classList.add("has-scr-bg");
+  }).catch(function(){el.dataset.scrBg="";});
+}
+function scan(){
+  document.querySelectorAll(".screen.active").forEach(applyScreen);
+  /* 結果オーバーレイ: 勝利/敗北で背景を切り替える */
+  document.querySelectorAll(".ab-result-card").forEach(function(el){
+    var win=/VICTORY|勝利|突破|制覇/.test(el.textContent||"");
+    var key=win?"img/bg-result-victory.txt":"img/bg-result-defeat.txt";
+    if(el.dataset.resultBg===key)return;
+    el.dataset.resultBg=key;
+    load(key).then(function(url){
+      el.style.setProperty("--result-bg",url);el.classList.add("has-result-bg");
+    }).catch(function(){});
+  });
+}
+/* UIテクスチャ4点は最初に1回だけ読み込む */
+Object.keys(UI).forEach(function(v){
+  load(UI[v]).then(function(url){
+    document.body.style.setProperty(v,url);
+    if(document.body.style.getPropertyValue("--ui-button")&&
+       document.body.style.getPropertyValue("--ui-header"))
+      document.body.classList.add("ui-img-on");
+  }).catch(function(){});
+});
+scan();
+var mo=new MutationObserver(function(){scan();});
+document.querySelectorAll(".screen").forEach(function(el){
+  mo.observe(el,{attributes:true,attributeFilter:["class"]});
+});
+/* 結果オーバーレイは動的生成のため、軽い間隔で確認（静止画のみ・再描画なし） */
+setInterval(scan,3000);
+window.__UI_BG={bg:BG,ui:UI,scan:scan};
+})();
+</script>
+
 </body>
 </html>
