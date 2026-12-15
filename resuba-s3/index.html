@@ -957,6 +957,10 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
 .ab-dmgnum.skill{font-size:29px}
 .ab-dmgnum.heal{font-size:23px}
 .ab-dmgnum.allyhurt{font-size:21px}
+
+/* takeshi-slash-gif-20261216: タケシの技の時だけ三日月斬撃GIF */
+#ab-takeshi-slash{position:absolute;inset:0;z-index:23;pointer-events:none;display:flex;align-items:center;justify-content:center}
+#ab-takeshi-slash img{width:min(92%,520px);aspect-ratio:1;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 18px rgba(177,140,255,.85))}
 </style>
 </head>
 <body>
@@ -7121,10 +7125,48 @@ function abTakeshiOpening(u){
   abLog(u.name+"「月の呼吸をマスターする者」―― 味方への攻撃を全て代わりに受ける。");
   abTakeshiSkill5(u,true);
 }
+
+/* takeshi-slash-gif-20261216: 技11+必殺 固有GIF。発動時だけ・単一要素・画面外停止 */
+var AB_TAKESHI_SLASH_CACHE={};
+function abTakeshiSlash(kind){
+  try{
+    if(typeof RM!=="undefined"&&RM)return;
+    if(document.hidden)return;
+    var field=document.getElementById("ab-field");if(!field)return;
+    var show=function(url){
+      if(document.hidden||!document.getElementById("ab-field"))return;
+      var old=document.getElementById("ab-takeshi-slash");if(old)old.remove();
+      var wrap=document.createElement("div");wrap.id="ab-takeshi-slash";wrap.dataset.kind=String(kind);
+      var img=document.createElement("img");img.alt="";img.src=url;
+      wrap.appendChild(img);field.appendChild(wrap);
+      var kill=function(){if(wrap.parentNode)wrap.remove();};
+      var timer=setTimeout(kill,1150);
+      if(typeof IntersectionObserver!=="undefined"){
+        var io=new IntersectionObserver(function(es){
+          if(!es[0].isIntersecting){clearTimeout(timer);kill();io.disconnect();}
+        },{threshold:0.05});
+        io.observe(field);
+        setTimeout(function(){io.disconnect();},1400);
+      }
+      var onVis=function(){if(document.hidden){clearTimeout(timer);kill();document.removeEventListener("visibilitychange",onVis);}};
+      document.addEventListener("visibilitychange",onVis);
+      setTimeout(function(){document.removeEventListener("visibilitychange",onVis);},1400);
+    };
+    if(AB_TAKESHI_SLASH_CACHE[kind]){show(AB_TAKESHI_SLASH_CACHE[kind]);return;}
+    fetch("fx/takeshi-slash-"+kind+".txt?v=20261216slash1").then(function(r){return r.text();}).then(function(b64){
+      var bin=atob(b64.trim()),bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      var url=URL.createObjectURL(new Blob([bytes],{type:"image/gif"}));
+      AB_TAKESHI_SLASH_CACHE[kind]=url;show(url);
+    }).catch(function(){});
+  }catch(e){}
+}
+window.__TAKESHI_SLASH={show:abTakeshiSlash}; /* takeshi-slash-gif-20261216 検証用 */
 function abTakeshiSkill5(u,opening){
   const now=AB.elapsed||0;
   if(!opening&&u.takeshiCd5!=null&&now<u.takeshiCd5)return false;
   u.takeshiCd5=now+30;
+  abTakeshiSlash(5); /* takeshi-slash-gif-20261216 */
   abTakeshiVoice("skill5");
   abLog(u.name+"「伍ノ型 月魄災渦」―― 敵全体に70%で鏡月！");
   abNum(u,"🌀 月魄災渦","crit",{keep:true});
@@ -7231,6 +7273,7 @@ function abTakeshiSkill(u){
     if(u[sk.key]!=null&&now<u[sk.key])continue;
     u[sk.key]=now+sk.cd;u.takeshiSkillIdx=(i+1)%AB_TAKESHI_SKILLS.length;
     abTakeshiVoice("skill"+(i+1));
+    if(i+1!==5)abTakeshiSlash(i+1); /* takeshi-slash-gif-20261216 */
     sk.fn(u,foes);
     try{sfx.ult();}catch(e){}
     abUpdateBars();abCheckEnd();
@@ -7239,6 +7282,7 @@ function abTakeshiSkill(u){
 }
 function abTakeshiUlt(u){
   const foes=abTakeshiFoes(u);
+  abTakeshiSlash("ult"); /* takeshi-slash-gif-20261216 */
   abTakeshiVoice("ult");
   abLog(u.name+"「拾陸ノ型 月虹・片割れ月」―― 月虹の斬撃が敵を断つ！");
   abNum(u,"🌈 月虹・片割れ月","crit",{keep:true});
