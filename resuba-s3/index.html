@@ -28427,6 +28427,20 @@ window.__UI_BG={bg:BG,ui:UI,scan:scan};
  #scr-farm .hk-talk-char .hk-sprite{bottom:19px}
 }
 
+
+/* hatake-fix7-20261215: 選択画面上部説明文を白パネル化して背景と分離 */
+#scr-farm .hk-select-stage .hk-count{flex:0 0 auto;margin:8px 12px 2px;padding:8px 12px;
+  background:rgba(255,255,255,.95);border:2px solid rgba(24,94,43,.4);border-radius:12px;
+  color:#123d1c;font-size:13.5px;font-weight:900;line-height:1.45;text-align:center;
+  text-shadow:none;box-shadow:0 3px 10px rgba(20,60,25,.28)}
+/* 接地感補強: つま先形状は変えず2px下げて影へ寄せる */
+#scr-farm .hk-char .hk-sprite{bottom:25px}
+#scr-farm .hk-talk-char .hk-sprite{bottom:21px}
+@media (max-height:700px){
+ #scr-farm .hk-char .hk-sprite{bottom:21px}
+ #scr-farm .hk-talk-char .hk-sprite{bottom:17px}
+ #scr-farm .hk-select-stage .hk-count{margin-top:6px;padding:6px 10px;font-size:12.5px}
+}
 </style>
 <script>
 "use strict";
