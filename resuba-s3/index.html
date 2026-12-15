@@ -28522,6 +28522,28 @@ window.__UI_BG={bg:BG,ui:UI,scan:scan};
 /* hatake-fix9-20261215: レアリティ別マスコット画像で絵文字表示を解消 */
 #scr-farm .hk-cardname{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);z-index:3;margin-top:0}
 #scr-farm .hk-cardart .hk-sprite{border-radius:20px}
+
+/* hatake-fix10-20261215: 全体#topbar非表示で上部一段化+接地px固定 */
+body:has(#scr-farm.active) #topbar{display:none!important}
+body.hk-farm-active #topbar{display:none!important}
+#scr-farm .hk-char .hk-sprite{bottom:64px}
+#scr-farm .hk-shadow{bottom:51px;height:26px}
+#scr-farm .hk-ground{bottom:42px}
+#scr-farm .hk-char .emo{bottom:64px}
+#scr-farm .hk-char .hk-medalwrap{bottom:58px}
+#scr-farm .hk-talk-char .hk-sprite{bottom:56px}
+#scr-farm .hk-talk-char .hk-shadow{bottom:43px}
+#scr-farm .hk-talk-char .hk-ground{bottom:34px}
+@media (max-height:700px){
+ #scr-farm .hk-char .hk-sprite{bottom:52px}
+ #scr-farm .hk-shadow{bottom:39px}
+ #scr-farm .hk-ground{bottom:30px}
+ #scr-farm .hk-char .emo{bottom:52px}
+ #scr-farm .hk-char .hk-medalwrap{bottom:46px}
+ #scr-farm .hk-talk-char .hk-sprite{bottom:46px}
+ #scr-farm .hk-talk-char .hk-shadow{bottom:33px}
+ #scr-farm .hk-talk-char .hk-ground{bottom:24px}
+}
 </style>
 <script>
 "use strict";
@@ -28532,7 +28554,7 @@ var DECAY={hunger:4,mood:3,energy:2,clean:2};
 var BASE_BG="img/hatake-room-bg.txt";
 var BG_ART={"uchichin-ss3":"img/hatake-bg2-uchichin-ss3.txt","kaeruchan-awakened":"img/hatake-bg2-kaeruchan-awakened.txt",
  "earth1995-developer":"img/hatake-bg2-earth1995-developer.txt","neo":"img/hatake-bg2-neo.txt","god-developer":"img/hatake-bg2-god-developer.txt"};
-var GIF_ART={"uchichin-ss3":"img/hatake-cut-uchichin-ss3.txt","kaeruchan-awakened":"img/hatake-cut-kaeruchan-awakened.txt?v=20261215fix6",
+var GIF_ART={"uchichin-ss3":"img/hatake-cut-uchichin-ss3.txt","kaeruchan-awakened":"img/hatake-cut-kaeruchan-awakened.txt?v=20261215fix10",
  "earth1995-developer":"img/hatake-cut-earth1995-developer.txt","neo":"img/hatake-cut-neo.txt","god-developer":"img/hatake-cut-god-developer.txt"};
 var CUT_ART={"uchichin":"img/hatake-cut-uchichin.txt","kaeruchan":"img/hatake-cut-kaeruchan.txt","god":"img/hatake-cut-god.txt",
  "cat-eden":"img/hatake-cut-cat-eden.txt","jogen-oni-ooya":"img/hatake-cut-jogen-oni-ooya.txt",
@@ -29029,6 +29051,7 @@ function render(){
  var h=hk();if(!h)return;
  var sec=document.getElementById("scr-farm");
  if(sec)sec.classList.toggle("hk-immersive",!!h.charId&&view!=="select");
+ document.body.classList.toggle("hk-farm-active",!!sec&&sec.classList.contains("active"));
  var b0=body();if(b0)b0.scrollTop=0;
  if(!h.charId||view==="select")renderSelect();
  else if(view==="talk")renderTalk();
@@ -29048,6 +29071,7 @@ setInterval(function(){
  var sec=document.getElementById("scr-farm");
  if(!sec)return;
  var active=sec.classList.contains("active");
+ document.body.classList.toggle("hk-farm-active",active);
  if(active&&!wasActive)render();
  document.querySelectorAll("#scr-farm [data-hk-gif]").forEach(function(img){
   if(active&&!document.hidden){if(img.dataset.hkGifSrc&&img.src!==img.dataset.hkGifSrc)img.src=img.dataset.hkGifSrc;}
