@@ -7255,7 +7255,6 @@ function abTakeshiTick(u,dt){
   const now=AB.elapsed||0;
   /* 鏡月解除 */
   if(u.mirrorBy&&!abMirrorActive(u)){u.mirrorBy=null;if(u.alive)abNum(u,"🪞 鏡月解除","buff");}
-  if(!abIsTakeshi(u))return;
   /* 復活：死亡しても味方クソバカ生存中は即復活（生存ユニットのtickから検知） */
   AB.units.forEach(m=>{
     if(abIsTakeshi(m)&&!m.alive&&!AB.over){
@@ -7269,7 +7268,7 @@ function abTakeshiTick(u,dt){
       }
     }
   });
-  if(!u.alive)return;
+  if(!abIsTakeshi(u)||!u.alive)return;
   if(u.takeshiDodgeUntil&&now<u.takeshiDodgeUntil){
     u.takeshiHealT=(u.takeshiHealT||0)+dt;
     while(u.takeshiHealT>=1){u.takeshiHealT-=1;
