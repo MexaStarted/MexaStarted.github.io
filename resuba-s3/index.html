@@ -28479,6 +28479,45 @@ window.__UI_BG={bg:BG,ui:UI,scan:scan};
  #scr-farm .hk-bottomnav button{min-height:42px}
  #scr-farm .hk-help{top:80px}
 }
+
+/* hatake-fix8-20261215: モックliteral残り崩れ修正 */
+#scr-farm.hk-immersive .sg-head{display:none}
+#scr-farm.hk-immersive .sg-scroll{padding:6px 6px 8px}
+#scr-farm .hk-hud{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) 84px}
+#scr-farm .hk-lv{font-size:18px}
+#scr-farm .hk-hudmeter{padding:9px 10px}
+#scr-farm .hk-hudmeter .lab{font-size:16px}
+#scr-farm .hk-hudmeter .bar{height:16px;margin:4px 0}
+#scr-farm .hk-hudmeter .val{font-size:14px}
+#scr-farm .hk-hudside{font-size:16px;padding:9px 10px;line-height:1.5}
+#scr-farm .hk-help{top:108px;right:10px}
+#scr-farm .hk-char .hk-sprite{bottom:11.5%;height:min(50%,268px);max-width:54%}
+#scr-farm .hk-talk-char .hk-sprite{bottom:9%;height:min(88%,300px)}
+#scr-farm .hk-shadow{bottom:9.8%;width:min(44%,214px);height:26px}
+#scr-farm .hk-ground{bottom:7.6%;width:min(84%,400px);height:60px}
+#scr-farm .hk-char .emo{bottom:11.5%}
+#scr-farm .hk-char .hk-medalwrap{bottom:10%}
+#scr-farm .hk-menu.shield{gap:6px;padding:4px 8px 10px}
+#scr-farm .hk-menu.shield button{clip-path:polygon(50% 0,100% 10%,100% 78%,82% 94%,50% 100%,18% 94%,0 78%,0 10%)}
+#scr-farm .hk-menu.shield button .lab{left:7%;right:7%;bottom:17%;padding:4px 1px;font-size:15px;background:rgba(10,10,16,.84);z-index:2}
+#scr-farm .hk-bottomnav{margin:0 8px 8px}
+#scr-farm .hk-bottomnav button{min-height:54px}
+/* 画像なしキャラ: カード風表示（放射光+内枠+リボン） */
+#scr-farm .hk-card .art.hk-genart{box-shadow:inset 0 0 0 3px rgba(255,215,130,.85),inset 0 0 0 6px rgba(20,16,40,.35)}
+#scr-farm .hk-card .art.hk-genart::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from -90deg at 50% 46%,rgba(255,255,255,.16) 0 9deg,rgba(255,255,255,0) 9deg 18deg);pointer-events:none}
+#scr-farm .hk-card .art.hk-genart::after{content:"";position:absolute;inset:7px;border:2px solid rgba(255,231,170,.75);border-radius:9px;pointer-events:none}
+#scr-farm .hk-card .art .hk-medal{position:relative;z-index:1;width:80px;height:80px;font-size:46px}
+#scr-farm .hk-card .art .hk-genrare{position:absolute;z-index:2;left:50%;bottom:8px;transform:translateX(-50%);background:linear-gradient(180deg,#3a2c14,#191104);color:#ffe9a8;border:1.5px solid #c9a45c;border-radius:99px;padding:2px 14px;font-size:13px;font-weight:900;letter-spacing:.14em;white-space:nowrap}
+#scr-farm .hk-card .art .emo{display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbe6,#fde68a 55%,#d97706);border:3px solid #fff7d6;box-shadow:0 6px 16px rgba(0,0,0,.4);font-size:46px;margin:auto;position:relative;z-index:1}
+#scr-farm .hk-char .hk-medalname{margin-top:10px;background:linear-gradient(180deg,#241c30,#120d1c);color:#ffe9a8;border:2px solid #c9a45c;border-radius:99px;padding:5px 18px;font-size:16px;font-weight:900;text-align:center;white-space:nowrap;box-shadow:0 5px 16px rgba(0,0,0,.35)}
+@media (max-height:700px){
+ #scr-farm .hk-help{top:100px}
+ #scr-farm .hk-char .hk-sprite{height:min(50%,240px);bottom:10.5%}
+ #scr-farm .hk-shadow{bottom:8.8%}
+ #scr-farm .hk-ground{bottom:6.6%}
+ #scr-farm .hk-menu.shield button .lab{font-size:13px;bottom:14%}
+ #scr-farm .hk-bottomnav button{min-height:46px}
+}
 </style>
 <script>
 "use strict";
@@ -28656,7 +28695,7 @@ function charHTML(id,cls){
  if(CUT_ART[id])return '<div class="'+cls+' hk-cut">'+ground+'<img class="hk-sprite hk-bob" alt="'+esc(c?c.name:id)+'" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(CUT_ART[id])+'"></div>';
  var art=cardArtFor(id);
  if(art)return '<div class="'+cls+' hk-cardart">'+ground+'<img class="hk-sprite" alt="'+esc(c?c.name:id)+'" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(art)+'"></div>';
- return '<div class="'+cls+' hk-cut">'+ground+'<div class="hk-medalwrap hk-bob"><div class="hk-medal">'+esc(emoji)+'</div></div></div>';
+ return '<div class="'+cls+' hk-cut">'+ground+'<div class="hk-medalwrap hk-bob"><div class="hk-medal">'+esc(emoji)+'</div><div class="hk-medalname">'+esc(c?c.name:id)+'</div></div></div>';
 }
 function ownedSorted(){
  var s=save();if(!s)return [];
@@ -28680,7 +28719,7 @@ function filteredOwned(){
 function cardHTML(id){
  var c=charOf(id),r=rarityOf(id),art=cardArtFor(id);
  return '<button class="hk-card r-'+esc(r)+(selectedId===id?" sel":"")+'" data-hk-place="'+esc(id)+'" aria-label="'+esc(c.name)+'">'
-  +'<span class="art'+(art?"":" hk-genart")+'">'+(art?'<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(art)+'" data-hk-emoji="'+esc(c.emoji)+'">':'<span class="hk-medal">'+esc(c.emoji)+'</span>')+'</span>'
+  +'<span class="art'+(art?"":" hk-genart")+'">'+(art?'<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-hk-art="'+esc(art)+'" data-hk-emoji="'+esc(c.emoji)+'">':'<span class="hk-medal">'+esc(c.emoji)+'</span><span class="hk-genrare">'+esc(r)+'</span>')+'</span>'
   +'<span class="nm"><span class="hk-badge r-'+esc(r)+'">'+esc(r)+'</span><span>'+esc(c.name)+'</span></span>'
   +(canTalk(id)?'<span class="meta">好感度 '+affOf(id)+'　会話OK</span>':'<span class="meta">畑で育成できる</span>')
   +'</button>';
@@ -28774,7 +28813,7 @@ function bottomNavHTML(on){
 }
 function bindBottomNav(b){
  var home=b.querySelector("#hk-nav-home"),star=b.querySelector("#hk-nav-star"),gear=b.querySelector("#hk-nav-gear");
- if(home)home.addEventListener("click",function(){view="care";render();});
+ if(home)home.addEventListener("click",function(){if(view==="care"){if(window.SG&&SG.goScreen)SG.goScreen("scr-main");else if(typeof showScreen==="function")showScreen("scr-main");return;}view="care";render();});
  if(star)star.addEventListener("click",function(){view="kokoro";render();});
  if(gear)gear.addEventListener("click",function(){view="farm";render();});
 }
@@ -28981,6 +29020,8 @@ function renderFarm(){
 }
 function render(){
  var h=hk();if(!h)return;
+ var sec=document.getElementById("scr-farm");
+ if(sec)sec.classList.toggle("hk-immersive",!!h.charId&&view!=="select");
  var b0=body();if(b0)b0.scrollTop=0;
  if(!h.charId||view==="select")renderSelect();
  else if(view==="talk")renderTalk();
