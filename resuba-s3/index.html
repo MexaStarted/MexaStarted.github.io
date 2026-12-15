@@ -26220,7 +26220,7 @@ function renderToki(){
     +'<div class="tk-row"><button type="button" class="sg-btn tk-start" id="tk-start-1">1階から</button>'
     +((t.best||0)>1?'<button type="button" class="sg-btn tk-start" id="tk-start-best">最高到達 '+fmt(Math.min(MAXF,t.best))+'階から</button>':"")
     +'</div>'
-    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ自動で進みます。圧勝するとスキップします（1000階は超えません）。負けたらその階で停止し、到達記録が保存されます。</p>'
+    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ1つだけ自動で進みます（圧勝スキップはありません）。負けたらその階で停止し、到達記録が保存されます。</p>'
     +'</div>';
   document.getElementById("tk-start-next").addEventListener("click",function(){startRun(nextF);});
   document.getElementById("tk-start-1").addEventListener("click",function(){startRun(1);});
@@ -26325,16 +26325,15 @@ if(typeof abFinish==="function"&&!abFinish.__tokiWrapped){
     var retry=document.getElementById("ab-result-retry");
     var sub=document.getElementById("ab-result-sub");
     if(result==="win"){
-      var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
-      var clearedTo=Math.min(MAXF,f+skip-1);
+      /* 圧勝スキップなし：1階勝ったら次の階へ1つだけ進む */
+      var clearedTo=f;
       var tot=grant(f,clearedTo);
       t.best=Math.max(t.best||0,clearedTo);
       if(clearedTo>=MAXF){t.cleared=true;t.floor=MAXF;}
       else t.floor=clearedTo+1;
       persist();
       if(sub)sub.innerHTML=fmt(f)+"階突破！"
-        +(clearedTo>f?" 圧勝のため <b>"+fmt(clearedTo)+"階までスキップ</b>！":"")
-        +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
+                +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
         +(clearedTo>=MAXF?"<br><b>🏆 1000階制覇！精神と時の部屋、完全制覇！</b>":"");
       if(btn){btn.textContent=clearedTo>=MAXF?"精神と時の部屋へ戻る":"次の階へ ▶";
         btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
