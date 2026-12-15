@@ -26080,5 +26080,11 @@ body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-for
 <style id="heat-loop103-style">
 #sg-formation-body .fa-owned,#sg-formation-body .fa-party{contain:layout style}
 </style>
+
+<!-- heat-loop-20261215-104: 編成画面のタブ/ナビ/タイル/トーストのtransitionをtransform/opacityのみへ(paint系transition排除、最終表示不変) -->
+<style id="heat-loop104-style">
+#scr-formation .sg-tab,#scr-formation .sg-tabs button,#scr-formation .sg-bottomnav button,#scr-formation .sg-tile{transition:transform .14s ease!important}
+#scr-formation .sg-toast{transition:transform .25s ease,opacity .25s ease!important}
+</style>
 </body>
 </html>
