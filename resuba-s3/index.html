@@ -7298,8 +7298,10 @@ function loadSave(){
     if(!S.grantAllEquip){Object.keys(EQUIP).forEach(id=>{S.equips[id]={lv:10000};});S.grantAllEquip=true;}
     /* キャラ全開放＋新装備（ちくわ等）の自動付与。既存のレベル・覚醒は保持 */
     if(!S.chars||typeof S.chars!=="object")S.chars={};
-    CODEX.forEach(c=>{if(c.id!=="god-developer"&&!S.chars[c.id])S.chars[c.id]={lv:1,awake:0};}); /* god-developer-implement-20261215 */
-    delete S.chars["god-developer"]; if(Array.isArray(S.party))S.party=S.party.map(id=>id==="god-developer"?"dev-earth1":id);
+    /* toki-room-20261215: 無限城最終階クリア（mugen.best>=1005000）でGOD (開発者)を獲得できる */
+    const __tokiUnlocked=!!(S.mugen&&(S.mugen.best||0)>=1005000);
+    CODEX.forEach(c=>{if((c.id!=="god-developer"||__tokiUnlocked)&&!S.chars[c.id])S.chars[c.id]={lv:1,awake:0};});
+    if(!__tokiUnlocked){delete S.chars["god-developer"]; if(Array.isArray(S.party))S.party=S.party.map(id=>id==="god-developer"?"dev-earth1":id);}
     S.grantAllChars=true;
     if(!S.equips||typeof S.equips!=="object")S.equips={};
     Object.keys(EQUIP).forEach(id=>{if(!S.equips[id])S.equips[id]={lv:10000};});
@@ -26086,5 +26088,326 @@ body:has(#fd-modal.on) #sg-formation-body .c49-lr,body:has(#fd-modal.on) #sg-for
 #scr-formation .sg-tab,#scr-formation .sg-tabs button,#scr-formation .sg-bottomnav button,#scr-formation .sg-tile{transition:transform .14s ease!important}
 #scr-formation .sg-toast{transition:transform .25s ease,opacity .25s ease!important}
 </style>
+
+<!-- toki-room-20261215: 精神と時の部屋（たろ指示 2026-12-15）
+     無限城最終階（Hell1000000階・通算1005000階）クリアで解放＋GOD (開発者)獲得。
+     1000階。装備強制0・Lv1未覚醒・全キャラ全ステ一律100（HP/攻撃=100、防御50%・会心10%・回避10%・速度10で一律）。
+     敵は全てXR・階ごとに固定編成（同キャラ複数可）・敵だけ基礎100×階数（1階100→1000階100000）。 -->
+<style>
+#scr-toki .tk-floor{font-size:64px;font-weight:900;line-height:1.05;text-align:center;letter-spacing:.02em}
+#scr-toki .tk-sub{text-align:center;opacity:.85;margin:4px 0 14px}
+#scr-toki .tk-start{width:100%;min-height:56px;margin-top:10px;font-size:18px}
+#scr-toki .tk-row{display:flex;gap:10px}#scr-toki .tk-row>*{flex:1}
+#scr-toki .tk-foes{margin:12px 0 4px;text-align:left}
+#scr-toki .tk-foes>summary{cursor:pointer;font-weight:900;padding:8px 2px;list-style:none}
+#scr-toki .tk-foes>summary::-webkit-details-marker{display:none}
+#scr-toki .tk-foe{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:6px 0;padding:8px 10px;text-align:left;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:12px;cursor:pointer}
+#scr-toki .tk-foe .ic{font-size:26px;line-height:1}
+#scr-toki .tk-foe .nm{flex:1;min-width:0}
+#scr-toki .tk-foe .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr-toki .tk-foe .nm small{opacity:.8}
+#scr-toki .tk-foe .st{text-align:right;font-size:12px;line-height:1.5;white-space:nowrap}
+#scr-toki .tk-boss{color:#ffb3c2;font-size:11px;font-weight:900}
+#ab-btn-toki-stop{border-color:#e83e6b;color:#ffb3c2}
+@media (prefers-reduced-motion:reduce){#scr-toki *{animation:none!important;transition:none!important}}
+</style>
+<script>
+"use strict";
+(function(){
+try{
+var MAXF=1000;
+var XR_POOL=["uchichin-ss3","kaeruchan-awakened","jogen-oni-ooya","jogen-star1","jogen-kusobaka","earth1995-developer","god-developer"];
+var state={active:false,floor:1,enemyTotalHp:0,pendingNext:0,timer:0};
+function save(){return (window.SG&&SG.save)||null;}
+function unlocked(){var s=save();return !!(s&&s.mugen&&(s.mugen.best||0)>=1005000);}
+function tk(){
+  var s=save();if(!s)return{best:0,floor:1,cleared:false};
+  if(!s.toki||typeof s.toki!=="object")s.toki={best:0,floor:1,cleared:false};
+  if((s.toki.best||0)>=MAXF){s.toki.cleared=true;s.toki.floor=MAXF;}
+  else if((s.toki.floor||1)<1)s.toki.floor=1;
+  else if(s.toki.floor>MAXF)s.toki.floor=MAXF;
+  return s.toki;
+}
+function persist(){
+  var s=save();if(!s)return;
+  try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}
+  try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+function esc(t){return String(t).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fmt(n){return Math.floor(Math.abs(Number(n)||0)).toLocaleString("ja-JP");}
+function codex(){return (window.SG&&SG.CODEX)||[];}
+function charOf(id){return codex().find(function(c){return c.id===id;});}
+/* 解放チェック：GOD (開発者)自動付与＋解放トースト（1回だけ） */
+function checkUnlock(){
+  var s=save();if(!s||!unlocked())return false;
+  var changed=false;
+  if(!s.chars["god-developer"]){s.chars["god-developer"]={lv:1,awake:0};changed=true;}
+  if(!s.tokiUnlockNotified){
+    s.tokiUnlockNotified=true;changed=true;
+    try{if(typeof toast==="function")toast("🌌 無限城完全制覇！「精神と時の部屋」解放＆GOD (開発者)を獲得した！");}catch(e){}
+  }
+  if(changed)persist();
+  return true;
+}
+/* 階ごとの固定編成（階数シードの決定的生成。同キャラ複数可） */
+function seededRand(seed){
+  var a=(seed*2654435761)>>>0;
+  return function(){a|=0;a=(a+0x6D2B79F5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};
+}
+function enemiesFor(f){
+  f=Math.max(1,Math.min(MAXF,Math.floor(f)||1));
+  if(f===500)return ["kaeruchan-awakened","kaeruchan-awakened","kaeruchan-awakened","kaeruchan-awakened","kaeruchan-awakened"];
+  if(f===1000)return ["god-developer","kaeruchan-awakened","uchichin-ss3","earth1995-developer","jogen-kusobaka"];
+  var rnd=seededRand(f),out=[];
+  for(var i=0;i<5;i++)out.push(XR_POOL[Math.floor(rnd()*XR_POOL.length)]);
+  return out;
+}
+function enemyBase(f){return 100*Math.max(1,Math.min(MAXF,Math.floor(f)||1));}
+function reward(f){return{mats:500+f*50,coins:1000+f*100,gems:(f%10===0?50:5)+(f%100===0?500:0),exp:50+f};}
+function skipFor(elapsed,overkill,allyHpFrac,allyAlive){
+  if(window.__MUGEN&&__MUGEN.skipFor)return __MUGEN.skipFor(elapsed,overkill,allyHpFrac,allyAlive);
+  if(elapsed<=2||overkill>=10)return 10000;
+  if(elapsed<=5||overkill>=5)return 5000;
+  if(elapsed<=10)return 2500;
+  if(elapsed<=20&&allyHpFrac>=.9&&allyAlive>=5)return 1000;
+  return 1;
+}
+function ensureScreen(){
+  if(document.getElementById("scr-toki"))return;
+  var sec=document.createElement("section");
+  sec.id="scr-toki";sec.className="screen sg-screen";
+  sec.innerHTML='<div class="sg-head"><button class="sg-back" id="tk-back" aria-label="メインへ戻る">←</button>'
+    +'<div><div class="sg-title">⏳ 精神と時の部屋</div><div class="sg-sub">全ステ一律100・装備0・Lv1未覚醒で1000階を目指す</div></div>'
+    +'<div class="sg-wallet" data-wallet></div></div>'
+    +'<div class="sg-scroll" id="sg-toki-body"></div>';
+  var mg=document.getElementById("scr-mugen");
+  if(mg&&mg.parentNode)mg.parentNode.insertBefore(sec,mg.nextSibling);
+  else document.body.appendChild(sec);
+  sec.querySelector("#tk-back").addEventListener("click",function(){
+    state.active=false;
+    if(window.SG&&SG.goScreen)SG.goScreen("scr-main");
+    else if(typeof showScreen==="function")showScreen("scr-main");
+  });
+}
+function renderToki(){
+  ensureScreen();checkUnlock();
+  var t=tk(),body=document.getElementById("sg-toki-body");
+  var nextF=Math.min(MAXF,Math.max(1,t.floor||1));
+  var base=enemyBase(nextF),r=reward(nextF);
+  var party=(save()&&save().party)||[];
+  var foes=enemiesFor(nextF);
+  var foeRows=foes.map(function(id,i){
+    var c=charOf(id)||{name:id,emoji:"❓",form:""};
+    return '<div class="tk-foe"><span class="ic">'+esc(c.emoji||"❓")+'</span>'
+      +'<span class="nm"><b>'+esc(c.name)+(i===0?' <span class="tk-boss">BOSS</span>':"")+'</b>'
+      +'<small><span class="r-XR">XR</span> ／ '+esc(c.form||"")+'</small></span>'
+      +'<span class="st">HP '+fmt(base)+'<br>攻撃 '+fmt(base)+' ／ 防御 50%</span></div>';
+  }).join("");
+  body.innerHTML=
+    '<div class="sg-card"><div class="tk-sub">最高到達</div>'
+    +'<div class="tk-floor">'+fmt(Math.min(MAXF,t.best||0))+'<small style="font-size:24px"> 階</small></div>'
+    +'<div class="tk-sub">'+(t.cleared?"🏆 1000階制覇済み ― 精神と時の部屋、完全制覇！":"全1000階 ／ 敵は全てXR・階ごとに固定編成")+'</div>'
+    +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+fmt(nextF)+'階</b><br>'
+    +'ルール：装備強制0・レベル1未覚醒・味方は全ステ一律100（HP/攻撃100・防御50%・会心10%・回避10%）。<br>'
+    +'敵だけ1階ごとに+100%（この階はHP/攻撃 '+fmt(base)+'）。パッシブ・技・必殺はそのまま有効。<br>'
+    +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
+    +'<p class="sg-note" style="text-align:center">編成：'
+    +party.map(function(id){var c=charOf(id);return esc(c?c.emoji+" "+c.name:id);}).join(" ／ ")+'</p>'
+    +'<details class="tk-foes" open><summary>👹 次の階（'+fmt(nextF)+'階）の敵 ― 固定編成</summary>'
+    +foeRows
+    +'<p class="sg-note">敵合計 HP '+fmt(base*5)+' ／ 攻撃力合計 '+fmt(base*5)+'。表示の敵がそのまま出現します。</p></details>'
+    +'<button type="button" class="sg-btn primary tk-start" id="tk-start-next">▶ '+fmt(nextF)+'階から挑戦（全オート）</button>'
+    +'<div class="tk-row"><button type="button" class="sg-btn tk-start" id="tk-start-1">1階から</button>'
+    +((t.best||0)>1?'<button type="button" class="sg-btn tk-start" id="tk-start-best">最高到達 '+fmt(Math.min(MAXF,t.best))+'階から</button>':"")
+    +'</div>'
+    +'<p class="sg-note">戦闘は全自動で進み、勝つたびに次の階へ自動で進みます。圧勝するとスキップします（1000階は超えません）。負けたらその階で停止し、到達記録が保存されます。</p>'
+    +'</div>';
+  document.getElementById("tk-start-next").addEventListener("click",function(){startRun(nextF);});
+  document.getElementById("tk-start-1").addEventListener("click",function(){startRun(1);});
+  var bb=document.getElementById("tk-start-best");
+  if(bb)bb.addEventListener("click",function(){startRun(Math.min(MAXF,t.best||1));});
+  try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+function openToki(){
+  if(!checkUnlock()){
+    try{if(typeof toast==="function")toast("🔒 精神と時の部屋は無限城最終階（Hell1,000,000階）クリアで解放");}catch(e){}
+    return;
+  }
+  renderToki();
+  if(typeof showScreen==="function")showScreen("scr-toki");
+}
+function startRun(f){
+  if(!checkUnlock())return;
+  state.active=true;
+  startFloor(Math.max(1,Math.min(MAXF,f)));
+}
+function normalizeUnits(f){
+  var base=enemyBase(f);
+  AB.units.forEach(function(u,i){
+    var v=u.side==="enemy"?base:100;
+    u.maxhp=v;u.hp=v;u.atk=v;u.def=.5;u.spd=10;u.crit=.1;dodgeFix(u);
+    u.shield=0;u.ultGauge=0;u.sgAbilities=[];u.sgLR=false;u.sgRevive=false;
+    u.tokiBase=v;
+    if(u.side==="enemy"){u.boss=(u.idx===0);u.sgCharId=enemiesFor(f)[u.idx];u.sgCodexId=u.sgCharId;}
+    else{u.boss=false;}
+  });
+  state.enemyTotalHp=base*5;
+}
+function dodgeFix(u){u.dodge=.1;}
+function startFloor(f){
+  if(!state.active)return;
+  state.floor=f;
+  var foeIds=enemiesFor(f),party=(save()&&save().party)||[];
+  AB_CONFIGS["TOKI"]={stage:"⏳ 精神と時の部屋 "+fmt(f)+"階 / 1,000",mode:"win",scale:.5,
+    allies:party.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
+    enemies:foeIds.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
+    enemyNames:foeIds.map(function(id){var c=charOf(id);return c?c.name:id;}),
+    note:"精神と時の部屋"+fmt(f)+"階。全ステ一律100・装備0・Lv1未覚醒。敵は全てXRでHP/攻撃"+fmt(enemyBase(f))+"。",
+    winSub:fmt(f)+"階を突破した！",loseSub:fmt(f)+"階で力尽きた……。"};
+  try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
+  initAutoBattle({id:"TOKI",title:"精神と時の部屋 "+fmt(f)+"階",pre:[],post:[],ending:null},false);
+  AB.demo=true;
+  /* ルール適用：編成・レベル・装備の倍率を全て外し、土台を一律化する */
+  normalizeUnits(f);
+  try{abRenderUnits();abUpdatePower();}catch(e){}
+  addStopButton();
+  if(typeof abLog==="function")abLog("⏳ 精神と時の部屋 "+fmt(f)+"階 ― 全ステ一律100・装備0・Lv1未覚醒");
+  setTimeout(function(){
+    if(!state.active||AB.over)return;
+    try{abStart();}catch(e){}
+    setTimeout(function(){
+      if(state.active&&AB.running&&AB.speed===1){
+        AB.speed=2;
+        var sp=document.getElementById("ab-btn-speed");
+        if(sp){sp.innerHTML="×2<small>加速</small>";sp.classList.add("on");}
+      }
+    },1400);
+  },60);
+}
+function addStopButton(){
+  var row=document.querySelector(".ab-ctrls");
+  if(!row||document.getElementById("ab-btn-toki-stop"))return;
+  var btn=document.createElement("button");
+  btn.type="button";btn.className="ab-ctrl";btn.id="ab-btn-toki-stop";
+  btn.innerHTML="⏳<small>やめる</small>";
+  btn.addEventListener("click",function(){
+    state.active=false;clearTimeout(state.timer);
+    AB.running=false;AB.over=true;cancelAnimationFrame(AB.raf);
+    var res=document.getElementById("ab-result");if(res)res.classList.remove("on");
+    var field=document.getElementById("ab-field");if(field)field.classList.remove("sg-battling");
+    try{if(typeof BGM!=="undefined")BGM.setMode("story");}catch(e){}
+    openToki();
+  });
+  row.appendChild(btn);
+}
+function removeStopButton(){var b=document.getElementById("ab-btn-toki-stop");if(b)b.remove();}
+function grant(fromF,toF){
+  var s=save(),tot={mats:0,coins:0,gems:0,exp:0};
+  for(var f=fromF;f<=toF;f++){var r=reward(f);tot.mats+=r.mats;tot.coins+=r.coins;tot.gems+=r.gems;tot.exp+=r.exp;}
+  if(s){s.mats=(s.mats||0)+tot.mats;s.coins=(s.coins||0)+tot.coins;s.gems=(s.gems||0)+tot.gems;
+    s.exp=(s.exp||0)+tot.exp;s.playerLv=s.playerLv||1;
+    while(s.exp>=s.playerLv*100){s.exp-=s.playerLv*100;s.playerLv++;}}
+  return tot;
+}
+if(typeof abFinish==="function"&&!abFinish.__tokiWrapped){
+  var origFinish=abFinish;
+  var wrappedFinish=function(result){
+    var isToki=state.active&&AB.ep&&AB.ep.id==="TOKI";
+    if(!isToki)return origFinish(result);
+    var f=state.floor,t=tk();
+    var elapsed=AB.elapsed||0;
+    var allies=AB.units.filter(function(u){return u.side==="ally"&&!u.yggTree&&!u.kaeruSusanoo;});
+    var allyAlive=allies.filter(function(u){return u.alive;}).length;
+    var allyHpFrac=allies.length?allies.reduce(function(a,u){return a+Math.max(0,u.hp)/u.maxhp;},0)/allies.length:0;
+    var overkill=state.enemyTotalHp>0?(AB.dmgDealt||0)/state.enemyTotalHp:0;
+    origFinish(result);
+    var btn=document.getElementById("ab-result-btn");
+    var retry=document.getElementById("ab-result-retry");
+    var sub=document.getElementById("ab-result-sub");
+    if(result==="win"){
+      var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
+      var clearedTo=Math.min(MAXF,f+skip-1);
+      var tot=grant(f,clearedTo);
+      t.best=Math.max(t.best||0,clearedTo);
+      if(clearedTo>=MAXF){t.cleared=true;t.floor=MAXF;}
+      else t.floor=clearedTo+1;
+      persist();
+      if(sub)sub.innerHTML=fmt(f)+"階突破！"
+        +(clearedTo>f?" 圧勝のため <b>"+fmt(clearedTo)+"階までスキップ</b>！":"")
+        +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
+        +(clearedTo>=MAXF?"<br><b>🏆 1000階制覇！精神と時の部屋、完全制覇！</b>":"");
+      if(btn){btn.textContent=clearedTo>=MAXF?"精神と時の部屋へ戻る":"次の階へ ▶";
+        btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
+          if(clearedTo>=MAXF){state.active=false;removeStopButton();openToki();}
+          else startFloor(clearedTo+1);};}
+      if(retry)retry.style.display="none";
+      if(clearedTo<MAXF){
+        state.pendingNext=clearedTo+1;
+        clearTimeout(state.timer);
+        state.timer=setTimeout(function(){
+          if(!state.active||!state.pendingNext)return;
+          var nf=state.pendingNext;state.pendingNext=0;
+          var res=document.getElementById("ab-result");if(res)res.classList.remove("on");
+          startFloor(nf);
+        },1600);
+      }else{state.active=false;removeStopButton();}
+    }else{
+      t.floor=f;persist();
+      state.active=false;removeStopButton();
+      if(sub)sub.innerHTML=fmt(f)+"階で敗北。最高到達 <b>"+fmt(t.best||0)+"階</b>";
+      if(btn){btn.textContent="精神と時の部屋へ戻る";
+        btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");openToki();};}
+      if(retry){retry.style.display="";retry.textContent="もう一度挑戦 ↻";
+        retry.onclick=function(){document.getElementById("ab-result").classList.remove("on");startRun(f);};}
+    }
+  };
+  wrappedFinish.__tokiWrapped=true;
+  abFinish=wrappedFinish;window.abFinish=wrappedFinish;
+}
+/* メイン画面にパネル1つ（未解放はロック表示） */
+function addTile(){
+  var body=document.getElementById("sg-main-body");if(!body)return;
+  var grid=body.querySelector(".sg-grid");if(!grid)return;
+  var un=unlocked(),t=tk();
+  var btn=grid.querySelector("[data-toki-tile]");
+  var label=un?("全1000階。全ステ一律100・装備0・Lv1未覚醒。敵は全てXR固定編成、敵だけ+100%/階。"+((t.best||0)>0?" 最高到達 "+fmt(Math.min(MAXF,t.best))+"階。":""))
+              :"🔒 無限城最終階（Hell1,000,000階）クリアで解放。解放時にGOD (開発者)も獲得。";
+  if(btn){
+    if(btn.dataset.tokiState!==(un?"open":"locked")){
+      btn.dataset.tokiState=un?"open":"locked";
+      btn.querySelector("small").textContent=label;
+      var badge=btn.querySelector(".sg-badge");
+      if(badge)badge.textContent=un?"NEW":"LOCK";
+    }
+    return;
+  }
+  btn=document.createElement("button");
+  btn.type="button";btn.className="sg-tile";btn.dataset.tokiTile="1";
+  btn.dataset.tokiState=un?"open":"locked";
+  btn.innerHTML='<span class="ic">⏳</span><b>精神と時の部屋</b><small>'+label+'</small><span class="sg-badge">'+(un?"NEW":"LOCK")+'</span>';
+  btn.addEventListener("click",openToki);
+  grid.appendChild(btn);
+}
+var tilePending=false;
+new MutationObserver(function(){
+  if(tilePending)return;tilePending=true;
+  setTimeout(function(){tilePending=false;addTile();},80);
+}).observe(document.body,{childList:true,subtree:true});
+setInterval(function(){checkUnlock();addTile();},1000);
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){clearTimeout(state.timer);return;}
+  if(state.active&&state.pendingNext){
+    var nf=state.pendingNext;state.pendingNext=0;
+    var res=document.getElementById("ab-result");if(res)res.classList.remove("on");
+    startFloor(nf);
+  }
+});
+ensureScreen();checkUnlock();addTile();
+window.__TOKI={open:openToki,start:startRun,unlocked:unlocked,checkUnlock:checkUnlock,
+  enemiesFor:enemiesFor,enemyBase:enemyBase,tk:tk,state:state,MAXF:MAXF,XR_POOL:XR_POOL.slice()};
+}catch(e){if(window.console)console.warn("toki-room",e);}
+})();
+</script>
+
 </body>
 </html>
