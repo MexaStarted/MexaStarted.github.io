@@ -30140,5 +30140,20 @@ window.__HATAKE={open:open,render:render,hk:hk,affOf:affOf,affRaw:affRaw,canTalk
 #scr-farm .hk-bathwrap .hk-scene-sprite{object-fit:contain;object-position:center bottom;border-radius:0;box-shadow:none;background:transparent}
 @media (max-height:700px){#scr-farm .hk-bathwrap .hk-pchar{height:min(31dvh,240px)}}
 </style>
+<script id="party-remove-fix-20261216">
+document.addEventListener("click",function(e){
+ var x=e.target.closest?e.target.closest("[data-party-remove]"):null;
+ if(x){e.preventDefault();e.stopPropagation();var i=Number(x.dataset.partyRemove);
+  if(S.party.length<=1){toast("最低1体は必要です");return;}
+  var removed=S.party[i];S.party.splice(i,1);equipChar=S.party[0];formationSlot=0;saveGame();
+  toast(charName(removed)+" を編成から外しました（現在"+S.party.length+"体）");renderFormation();return;}
+});
+(function(){function addX(){document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(el,i){
+ if(i>=S.party.length||el.querySelector("[data-party-remove]"))return;
+ var b=document.createElement("span");b.textContent="✕ 外す";b.dataset.partyRemove=i;
+ b.style.cssText="display:block;margin-top:4px;padding:6px;background:#c0392b;color:#fff;border-radius:8px;font-weight:900;font-size:13px";
+ el.appendChild(b);});}
+ new MutationObserver(addX).observe(document.getElementById("sg-formation-body"),{childList:true,subtree:true});addX();})();
+</script>
 </body>
 </html>
