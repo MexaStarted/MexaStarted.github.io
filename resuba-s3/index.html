@@ -4056,11 +4056,11 @@ quote:"「星ひとつです。二度と利用しません」",
 reason:"LR ― 無限城の上弦の壱。BP 9,999,999。"},
 { id:"jogen-kusobaka", name:"上弦の陸 クソバカ", form:"上弦の鬼／日の呼吸", emoji:"☀️", rarity:"LR", role:"attacker", affil:"上弦", bp:9999999,
 stats:{hp:100,atk:100,def:100,spd:100,sup:70},
-bio:["無限城の上弦の陸、クソバカ。日の呼吸の剣士で、炎の刀と太陽を背負う。不思議な呼吸法でステータスは何者にも変更されない。",
-"自身とランダムな味方単体の技クールタイムは0。最終奥義でフィールドを溶岩に変え、敵の攻撃力を下げ続ける。"],
+bio:["無限城の上弦の陸、クソバカ。日の呼吸の剣士で、炎の刀と太陽を背負う。敵からのステータス変更は受けないが、味方のバフは受ける。ダメージを与えるたび基礎攻撃力が10%ずつ上昇し続ける。",
+"自身とランダムな味方単体の技クールタイムは0。陽炎の舞で透き通る世界に入り、最終奥義でフィールドを溶岩に変え、敵の攻撃力を下げ続ける。"],
 skills:[
-{n:"日の呼吸・拾参連撃「日輪乱舞」",i:"🔥",pow:"攻撃力1000%×13連撃",cls:"",d:"敵単体に攻撃力1000%の攻撃を13連撃浴びせ続ける。クールタイム30秒（日の呼吸で0になる）。"},
-{n:"不思議な舞「陽炎の舞」",i:"💃",pow:"30秒間 被ダメージ99%カット",cls:"util",d:"不思議な舞を踊り、30秒間自身の被ダメージを99%カットする。クールタイム40秒（日の呼吸で0になる）。"},
+{n:"日の呼吸・拾参連撃「日輪乱舞」",i:"🔥",pow:"攻撃力1000%×13連撃＋攻撃力100%上昇",cls:"",d:"敵単体に攻撃力1000%の攻撃を13連撃浴びせ続ける。13連撃の後、自身の攻撃力を30秒間100%上昇させる。クールタイム40秒。"},
+{n:"不思議な舞「陽炎の舞」",i:"💃",pow:"透き通る世界30秒・被ダメージ99%カット",cls:"util",d:"不思議な舞を踊り、30秒間自身の被ダメージを99%カットし、透き通る世界のバフを自身に付与する。透き通る世界：被ダメージ99%カット後の残り1%のうち99%を自身の防御力へ変換し、実質食らうのは最後に残った1%のみ。クールタイム1分。バトル開始時に強制発動する。"},
 {n:"日の呼吸最終奥義！加具土命",i:"🌋",pow:"敵全体 攻撃力3000%＋溶岩",cls:"util",d:"必殺技。敵全体に攻撃力の3000%ダメージを与え、フィールドに溶岩を生み出す。溶岩は永続で、1秒毎に敵の攻撃力を10%下げ続ける（複利）。"}],
 passive:"日の呼吸",
 quote:"「太陽は、俺の味方だ」",
@@ -6389,7 +6389,7 @@ function abOniOpening(u){
   });
   if(mates.length&&(totalAtk>0||totalHp>0)){
     mates.forEach(m=>{
-      if(abIsKusobaka(m))return; /* ステータス変更不可（譲渡も受けない） */
+      /* kusobaka-20261216: 味方からの譲渡はクソバカも受ける */
       m.atk+=totalAtk/mates.length;m.maxhp+=totalHp/mates.length;m.hp+=totalHp/mates.length;
     });
     abLog(u.name+"「完全なる差し押さえ」―― 敵全員の装備を消滅させ、総量（攻撃力"+abFmt(totalAtk)+"／HP"+abFmt(totalHp)+"）を味方全員へ譲渡した！");
@@ -6514,12 +6514,44 @@ function abStar1Ult(u){
   abJogenKill(u,u,"⭐ アカウント削除");
   abUpdateBars();abCheckEnd();
 }
-/* クソバカ：日の呼吸 */
+/* クソバカ：日の呼吸 kusobaka-20261216 */
+function abKusoBaseAtk(u){
+  if(u.kusoBaseAtk==null||!(u.kusoBaseAtk>0))u.kusoBaseAtk=Math.max(1,u.atk||1);
+  return u.kusoBaseAtk;
+}
+function abKusoOnDamage(src,dst,dealt){
+  /* パッシブ追加：ダメージを与えるたび基礎攻撃力+10%累積（回数×10%） */
+  if(!src||!dst||!(dealt>0)||src.side===dst.side)return;
+  if(typeof abIsKusobaka!=="function"||!abIsKusobaka(src))return;
+  if(typeof abMugenActive==="function"&&abMugenActive(src))return;
+  const base=abKusoBaseAtk(src);
+  src.kusoHitCount=(src.kusoHitCount||0)+1;
+  const gain=base*.1;
+  src.kusoAtkBonus=(src.kusoAtkBonus||0)+gain;
+  src.atk=Math.min(1e300,(src.atk||0)+gain);
+  if(src.kusoHitCount%10===0){
+    abNum(src,"☀️ 基礎攻撃力+"+(src.kusoHitCount*10)+"%（"+src.kusoHitCount+"回）","buff");
+    abLog(src.name+"「日の呼吸」―― 与ダメージ"+src.kusoHitCount+"回、基礎攻撃力が累計+"+(src.kusoHitCount*10)+"%上昇した！");
+  }
+}
+function abKusoSkill2(u,opening){
+  const now=AB.elapsed||0;
+  if(!opening&&u.kusoSkill2At!=null&&now<u.kusoSkill2At+60)return false;
+  u.kusoSkill2At=now;
+  abJogenVoice(u,"skill2");
+  u.kusoCutUntil=now+30;
+  u.kusoTransparentUntil=now+30;
+  abLog(u.name+"「不思議な舞『陽炎の舞』」―― 透き通る世界！30秒間、被ダメージ99%カット＋残り1%の99%を防御力へ変換！");
+  abNum(u,"💃 陽炎の舞（透き通る世界）","buff",{keep:true});
+  return true;
+}
 function abKusoOpening(u){
   if(u.jogenOpened||!u.alive||AB.over)return;u.jogenOpened=true;
+  abKusoBaseAtk(u);
   abNum(u,"☀️ 日の呼吸（クールタイム0）","crit",{keep:true});
-  abLog(u.name+"「日の呼吸」―― 自身と味方単体の技クールタイムが0になった！ステータスは何者にも変更されない。");
+  abLog(u.name+"「日の呼吸」―― 自身と味方単体の技クールタイムが0になった！敵からのステータス変更は受けない（味方バフは受ける）。");
   abKusoPickAlly(u);
+  abKusoSkill2(u,true); /* 技2はバトル開始時に強制発動 */
 }
 function abKusoPickAlly(u){
   const mates=abAlive(u.side).filter(m=>m!==u&&!m.yggTree&&!m.kaeruSusanoo);
@@ -6529,23 +6561,35 @@ function abKusoPickAlly(u){
 function abKusoSkill(u){
   const foes=abJogenFoes(u);
   if(!foes.length)return;
-  u.jogenSkillIdx=((u.jogenSkillIdx||0)+1)%2;
-  if(u.jogenSkillIdx===0){
-    abJogenVoice(u,"skill2");
-    u.kusoCutUntil=(AB.elapsed||0)+30;
-    abLog(u.name+"「不思議な舞『陽炎の舞』」―― 30秒間、被ダメージ99%カット！");
-    abNum(u,"💃 陽炎の舞（被ダメ99%カット）","buff",{keep:true});
-    return;
-  }
+  const now=AB.elapsed||0;
+  /* 開幕経路を通らなかった場合も確実に開幕（陽炎の舞）発動 */
+  if(!u.jogenOpened){abKusoOpening(u);return;}
+  /* 技2 CT1分（開幕発動から数える） */
+  if(u.kusoSkill2At==null||now>=u.kusoSkill2At+60){abKusoSkill2(u,false);return;}
+  /* 技1 CT40秒 */
+  if(u.kusoSkill1At!=null&&now<u.kusoSkill1At+40)return;
+  u.kusoSkill1At=now;
   abJogenVoice(u,"skill1");
   const t=foes.slice().sort((a,b)=>b.hp-a.hp)[0];
   abLog(u.name+"「日の呼吸・拾参連撃『日輪乱舞』」―― "+t.name+" へ攻撃力1000%×13連撃！");
   abNum(u,"🔥 日輪乱舞！","crit",{keep:true});
-  let hits=0,total=0;
+  let hits=0,total=0,buffed=false;
+  const finishDance=()=>{
+    if(buffed||!u.alive)return;buffed=true;
+    /* 13連撃の後：自身の攻撃力を30秒間100%上昇（重ねがけなし・時間更新） */
+    if(u.kusoAtkBuffGain==null){
+      u.kusoAtkBuffGain=Math.max(0,u.atk||0);
+      u.atk=Math.min(1e300,(u.atk||0)+u.kusoAtkBuffGain);
+    }
+    u.kusoAtkBuffUntil=(AB.elapsed||0)+30;
+    abNum(u,"🔥 攻撃力+100%（30秒）","buff",{keep:true});
+    abLog(u.name+" は日輪乱舞の余勢で攻撃力が30秒間100%上昇した！");
+  };
   const iv=setInterval(()=>{
     if(AB.over||!u.alive||hits>=13||!t.alive){
       clearInterval(iv);
       if(hits>0)abLog(u.name+" の日輪乱舞 "+hits+"連撃！合計 "+abFmt(total)+" ダメージ");
+      if(hits>0)finishDance();
       abUpdateBars();abCheckEnd();return;
     }
     if(AB.paused||document.hidden)return;
@@ -6572,8 +6616,19 @@ function abJogenTick(u,dt){
   /* クソバカ生存中：自身＋ランダム味方単体の技CT0 */
   if(abIsKusobaka(u)&&u.alive){
     u.skillCd=0;
+    if(!u.jogenOpened&&!AB.over&&abJogenFoes(u).length)abKusoOpening(u); /* kusobaka-20261216 開幕保険 */
     if(!u.kusoAlly||!u.kusoAlly.alive)abKusoPickAlly(u);
     if(u.kusoAlly&&u.kusoAlly.alive)u.kusoAlly.skillCd=0;
+    const _now=AB.elapsed||0;
+    if(u.kusoAtkBuffUntil&&_now>=u.kusoAtkBuffUntil){
+      u.kusoAtkBuffUntil=0;
+      if(u.kusoAtkBuffGain!=null){u.atk=Math.max(1,(u.atk||0)-u.kusoAtkBuffGain);u.kusoAtkBuffGain=null;}
+      abNum(u,"🔥 攻撃力+100% 終了","buff");
+    }
+    if(u.kusoTransparentUntil&&_now>=u.kusoTransparentUntil){
+      u.kusoTransparentUntil=0;
+      abNum(u,"💃 透き通る世界 終了（防御力累計+"+abFmt(u.kusoDefBonus||0)+"）","buff");
+    }
   }
   /* 溶岩：1秒毎に敵攻撃力-10%複利（クソバカ自身は変更不可） */
   if(AB.lavaBy===u&&u.alive){
@@ -6593,7 +6648,7 @@ function abJogenTick(u,dt){
     }
   }
 }
-window.__JOGEN={oniOpening:abOniOpening,oniSkill:abOniSkill,oniUlt:abOniUlt,star1Opening:abStar1Opening,star1Skill:abStar1Skill,star1Ult:abStar1Ult,star1Apply:abStar1Apply,star1Target:abStar1Target,kusoOpening:abKusoOpening,kusoSkill:abKusoSkill,kusoUlt:abKusoUlt,kanashibari:abKanashibari,tick:abJogenTick,isKusobaka:abIsKusobaka}; /* jogen-xr-implement-20261214: 検証用フック */
+window.__JOGEN={oniOpening:abOniOpening,oniSkill:abOniSkill,oniUlt:abOniUlt,star1Opening:abStar1Opening,star1Skill:abStar1Skill,star1Ult:abStar1Ult,star1Apply:abStar1Apply,star1Target:abStar1Target,kusoOpening:abKusoOpening,kusoSkill:abKusoSkill,kusoSkill2:abKusoSkill2,kusoOnDamage:abKusoOnDamage,kusoUlt:abKusoUlt,kanashibari:abKanashibari,tick:abJogenTick,isKusobaka:abIsKusobaka}; /* jogen-xr-implement-20261214: 検証用フック */
 
 /* ---------- XR GOD (開発者) 固有技 god-developer-implement-20261215（敵専用） ---------- */
 function abIsGodDev(u){return !!u&&(u.sgCharId==="god-developer"||u.id==="x-god-developer"||u.id==="god-developer");}
@@ -9002,7 +9057,7 @@ tenchiSouzo:v=>"自身は状態異常及びダメージを受けない。味方�
 oniSeize:v=>"戦闘開始時、敵全員の装備を消滅させる（敵の攻撃力・最大HPの"+v+"%分を消滅）。消滅した総量は味方全員へ均等に譲渡され、攻撃力・最大HPが上昇する。開幕に「金縛り契約」で敵全員へ金縛り10秒も付与する。", /* jogen-xr-implement-20261214 */
 star1Review:v=>"戦闘開始時、ランダムな敵単体に星1デバフを付与する。星1デバフが付いた者は全ステータスが1になる（HPも1）。星1レビュアーが死亡したらデバフは解ける。味方全員は星1の敵を優先攻撃する。",
 moonBreath:v=>"味方が攻撃を受ける時、全ての攻撃を自身が代わりに受ける。自身の被ダメージを99%カットする。更に、受けた攻撃の30%を自身のHPに回復する。自身は死亡しても、味方のクソバカが生存している時に即座に復活する。", /* takeshi-implement-20261216 */
-sunBreath:v=>"自身の全ての技はクールタイム0。生存中のみ、ランダムな味方単体の全ての技のクールタイムも0にする。不思議な呼吸法で、自身のステータスは何者にも変更されない（封印・星1・金縛り・能力ダウン・強化も効かない）。",
+sunBreath:v=>"自身の全ての技はクールタイム0。生存中のみ、ランダムな味方単体の全ての技のクールタイムも0にする。敵からのステータス変更は受けない（封印・星1・金縛り・能力ダウンは効かない）が、味方のバフによるステータス変更は受ける。ダメージを与えるたび、自身の基礎攻撃力が10%ずつ上昇し続ける（与えたダメージの回数×10%）。", /* kusobaka-20261216 */
 mugenTsukuyomi:v=>"戦闘開始時、敵全員のパッシブを無効化し、"+v+"秒間書き換える。書き換え中は毎秒、自身の最大HPの1%が消滅し、技と必殺技が使用不可になり、覚醒かえるちゃんに対して攻撃できない。開幕に「仙法 ユグドラシル」で敵全員の攻撃力の99%を世界樹（HP100固定・受けるダメージは1回につき1・回復しない）に永久封印する。", /* kaeruchan-ult-condition-20261214 */
 uchichinSS3:v=>"自身の受けるダメージを"+v+"%軽減する。自身の全ステータスを200倍にする。敵にダメージを与えた時、その数値分を攻撃力に加算し、HPを回復する。",
 kaeruBlood:v=>"敵の攻撃を"+v+"%回避する。攻撃を受けた時、その90%を反射する（回避した攻撃には反射なし）。被ダメージ90%減。戦闘中10秒ごとに与ダメージ+100%（累積）。",
@@ -9106,7 +9161,7 @@ CODEX.forEach(c=>{
 const isGod=c.id==="god"||c.id==="uchichin"||c.id==="kaeruchan"||c.id==="uchichin-ss3"||c.id==="kaeruchan-awakened"||c.id==="jogen-oni-ooya"||c.id==="jogen-star1"||c.id==="jogen-kusobaka"||c.id==="jogen-takeshi"||c.id==="god-developer" /* takeshi-implement-20261216 */||c.id==="earth1995-developer"||c.id==="neo"; /* jogen-xr-implement-20261214 */ /* neo-implement-20261215 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */ /* kaeruchan-awakened-implement-20261214 */ /* GOD・ウチチン・かえるちゃん・覚醒ウチチンは固有技のみ */
 const skillFx=isGod?[]:fxFor(c,false),ultFx=(isGod||c.id==="frog-true")?[]:fxFor(c,true); /* frog-possess-20261214 */
 PROFILE[c.id]={passive:passiveOf(c.id),skillFx,ultFx,
-skillDesc:c.id==="jogen-takeshi"?"月の呼吸11技：零之型 火炎車！（100%×50回・金縛り5%・CT20）／壱ノ型 闇月・宵の宮（全体300%・吹き飛ばし）／弐ノ型 珠華ノ弄月（無敵＋全体100%×100回・CT30）／参ノ型 厭忌月・銷り（1000%＋鏡月20秒・CT30）／伍ノ型 月魄災禍（開幕強制・全体70%鏡月・CT30）／陸ノ型 常世孤月・無間（回避100%＋HP回復30秒・CT40）／漆ノ型 厄鏡・月映え（敵パッシブ無効化＋全技CT0・CT60）／捌ノ型 月龍輪尾（全体5000%＋金縛り10秒・CT40）／玖ノ型 降り月・連面（防御無視200%×100・CT100）／拾ノ型 穿面斬・蘿月（攻撃力+1000%・速度+500%＋鏡月・CT30）／拾肆ノ型 兇変・天満繊月（全体吹き飛ばし＋金縛り30秒＋鏡月・CT30）。鏡月は洗脳で仲間割れを起こさせるデバフ。":c.id==="neo"?"技1「人形世界崩落」（味方・敵全員の必殺技以外の全ての技とパッシブがランダムに入れ替わる・デバフや状態異常ではない・クールタイム3秒）と技2「人間世界崩落」（敵・味方全員の全ステータスがランダムで入れ替わる・総量保存・クールタイム3秒）。":c.id==="earth1995-developer"?"技1「ジョーク」（敵全員に金縛り5秒：攻撃力半分＋必殺ゲージ0継続・クールタイム6秒）と技2「ルナティックブレード」（HPが一番低い敵を即死・クールタイム30秒・被ダメージ1上限や無敵を貫通するがGOD (開発者)は味方生存中は即死しない）。":c.id==="god-developer"?"技1「無限の現実改変」（敵全員の攻撃力を0にしHPを1に変える・10秒後に元に戻る・戦闘開始時に全ての開幕発動より早く強制発動・クールタイム30秒）と技2「顕現せし神の存在」（味方全員のステータス1億倍＋継続回復1秒で最大HP10%を10秒間・クールタイム20秒）。敵専用キャラ。":c.id==="jogen-oni-ooya"?"技1「強制退去！差し押さえ執行」（敵一体に攻撃力2000%・無敵/バリア貫通・クールタイム15秒）と技2「金縛り契約『退去命令』」（戦闘開始時に発動・敵全員に金縛り10秒：攻撃力半分＋必殺ゲージ0にされ続ける・クールタイム20秒）。":c.id==="jogen-star1"?"技1「炎上号令！低評価集中砲火」（味方全員が星1デバフの敵を優先攻撃）と技2「星1レビュー投稿」（星1の敵がいない時に敵単体へ星1デバフ：全ステータス1・クールタイム10秒）。":c.id==="jogen-kusobaka"?"技1「日の呼吸・拾参連撃『日輪乱舞』」（敵単体に攻撃力1000%×13連撃・クールタイム0）と技2「不思議な舞『陽炎の舞』」（30秒間被ダメージ99%カット・クールタイム0）。":c.id==="kaeruchan-awakened"?"技1「仙法 ユグドラシル」（開幕強制発動・画面中央に世界樹出現・敵全員の攻撃力99%を吸い取り永久封印）と技2「真 オーディンソード」（左上へ瞬間移動→最もHPの多い敵へ突撃・世界樹が吸収した全攻撃力の200%ダメージを10回・クールタイム5秒）。":c.id==="uchichin-ss3"?"技1「破壊の象徴！超 大玉螺旋丸！」（6倍サイズ・攻撃力600,000%・触れた相手の強化状態とパッシブを10秒間全て解除・クールタイム5秒）と技2「世界を断つ攻撃！オメガかめはめ波」（6倍サイズ・1秒5回×10秒＝50ヒット・1ヒット攻撃力2,000,000%・クールタイム5秒）を、クールタイムが明けた方から発動する。":c.id==="kaeruchan"?"技1「全てを貫く一線！千鳥」（3秒溜め→最もHPの高い敵へ突撃・攻撃力1500%・2秒スタン・10秒に1度）→技2「絶対防御！須佐之男」（巨人HPは自身の10000倍・味方への攻撃を全て巨人が受ける・被ダメージ80%軽減・バトル中1回・かえるちゃんと一緒に移動）の順にローテーションで発動する。":c.id==="uchichin"?"技1「勇気の証！螺旋丸」（広範囲・攻撃力3000%・2秒スタン・必殺ゲージ0）→技2「究極の奥義！かめはめ波」（左下ワープ・最遠の敵へ10秒間・秒間5回・攻撃力1000%・敵追従）の順にローテーションで発動する。":isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【GOD級格上げ】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
+skillDesc:c.id==="jogen-takeshi"?"月の呼吸11技：零之型 火炎車！（100%×50回・金縛り5%・CT20）／壱ノ型 闇月・宵の宮（全体300%・吹き飛ばし）／弐ノ型 珠華ノ弄月（無敵＋全体100%×100回・CT30）／参ノ型 厭忌月・銷り（1000%＋鏡月20秒・CT30）／伍ノ型 月魄災禍（開幕強制・全体70%鏡月・CT30）／陸ノ型 常世孤月・無間（回避100%＋HP回復30秒・CT40）／漆ノ型 厄鏡・月映え（敵パッシブ無効化＋全技CT0・CT60）／捌ノ型 月龍輪尾（全体5000%＋金縛り10秒・CT40）／玖ノ型 降り月・連面（防御無視200%×100・CT100）／拾ノ型 穿面斬・蘿月（攻撃力+1000%・速度+500%＋鏡月・CT30）／拾肆ノ型 兇変・天満繊月（全体吹き飛ばし＋金縛り30秒＋鏡月・CT30）。鏡月は洗脳で仲間割れを起こさせるデバフ。":c.id==="neo"?"技1「人形世界崩落」（味方・敵全員の必殺技以外の全ての技とパッシブがランダムに入れ替わる・デバフや状態異常ではない・クールタイム3秒）と技2「人間世界崩落」（敵・味方全員の全ステータスがランダムで入れ替わる・総量保存・クールタイム3秒）。":c.id==="earth1995-developer"?"技1「ジョーク」（敵全員に金縛り5秒：攻撃力半分＋必殺ゲージ0継続・クールタイム6秒）と技2「ルナティックブレード」（HPが一番低い敵を即死・クールタイム30秒・被ダメージ1上限や無敵を貫通するがGOD (開発者)は味方生存中は即死しない）。":c.id==="god-developer"?"技1「無限の現実改変」（敵全員の攻撃力を0にしHPを1に変える・10秒後に元に戻る・戦闘開始時に全ての開幕発動より早く強制発動・クールタイム30秒）と技2「顕現せし神の存在」（味方全員のステータス1億倍＋継続回復1秒で最大HP10%を10秒間・クールタイム20秒）。敵専用キャラ。":c.id==="jogen-oni-ooya"?"技1「強制退去！差し押さえ執行」（敵一体に攻撃力2000%・無敵/バリア貫通・クールタイム15秒）と技2「金縛り契約『退去命令』」（戦闘開始時に発動・敵全員に金縛り10秒：攻撃力半分＋必殺ゲージ0にされ続ける・クールタイム20秒）。":c.id==="jogen-star1"?"技1「炎上号令！低評価集中砲火」（味方全員が星1デバフの敵を優先攻撃）と技2「星1レビュー投稿」（星1の敵がいない時に敵単体へ星1デバフ：全ステータス1・クールタイム10秒）。":c.id==="jogen-kusobaka"?"技1「日の呼吸・拾参連撃『日輪乱舞』」（敵単体に攻撃力1000%×13連撃、13連撃の後に自身の攻撃力を30秒間100%上昇・クールタイム40秒）と技2「不思議な舞『陽炎の舞』」（開幕強制発動・30秒間被ダメージ99%カット＋透き通る世界：カット後の残り1%のうち99%を自身の防御力へ変換し実質被ダメージは最後の1%のみ・クールタイム1分）。" /* kusobaka-20261216 */:c.id==="kaeruchan-awakened"?"技1「仙法 ユグドラシル」（開幕強制発動・画面中央に世界樹出現・敵全員の攻撃力99%を吸い取り永久封印）と技2「真 オーディンソード」（左上へ瞬間移動→最もHPの多い敵へ突撃・世界樹が吸収した全攻撃力の200%ダメージを10回・クールタイム5秒）。":c.id==="uchichin-ss3"?"技1「破壊の象徴！超 大玉螺旋丸！」（6倍サイズ・攻撃力600,000%・触れた相手の強化状態とパッシブを10秒間全て解除・クールタイム5秒）と技2「世界を断つ攻撃！オメガかめはめ波」（6倍サイズ・1秒5回×10秒＝50ヒット・1ヒット攻撃力2,000,000%・クールタイム5秒）を、クールタイムが明けた方から発動する。":c.id==="kaeruchan"?"技1「全てを貫く一線！千鳥」（3秒溜め→最もHPの高い敵へ突撃・攻撃力1500%・2秒スタン・10秒に1度）→技2「絶対防御！須佐之男」（巨人HPは自身の10000倍・味方への攻撃を全て巨人が受ける・被ダメージ80%軽減・バトル中1回・かえるちゃんと一緒に移動）の順にローテーションで発動する。":c.id==="uchichin"?"技1「勇気の証！螺旋丸」（広範囲・攻撃力3000%・2秒スタン・必殺ゲージ0）→技2「究極の奥義！かめはめ波」（左下ワープ・最遠の敵へ10秒間・秒間5回・攻撃力1000%・敵追従）の順にローテーションで発動する。":isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【GOD級格上げ】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
 ultDesc:c.id==="jogen-takeshi"?"「拾陸ノ型 月虹・片割れ月」：敵単体に防御無視の攻撃力9000%ダメージを与え、与えたダメージの数値分だけ自身の防御力に加算する。その後、全ての技のクールタイムを0にする。":c.id==="neo"?"「無限崩壊」：自身以外の敵味方全てのキャラのHPを最大HPの10%に変え、自身のHPを全回復する。その後、自身の必殺技ゲージを99%上昇させる。":c.id==="earth1995-developer"?"「アンチマターエネルギー」：敵全員の必殺技ゲージを吸収し続け、吸収した累計数値分の倍数だけ自身の全ステータスが上昇する。デバフや状態異常ではないため状態異常無効・デバフ無効でも防げない。自身が死亡したら吸収は止まる。":c.id==="god-developer"?"「おぱんちゅうさぎ！」：敵全員をランダムなレアリティRのキャラに強制的に変更させる。如何なるデバフ無効も通用しない。":c.id==="jogen-oni-ooya"?"「全物件差し押さえ！鬼大家の最終通告」：敵全体に金縛り（10秒：攻撃力半分＋必殺ゲージ0）を付与し、自身の必殺技ゲージを60%上昇させる。":c.id==="jogen-star1"?"「星1確定！アカウント削除」：星1デバフの付いた敵を即死させる。その後、自身も即死する。":c.id==="jogen-kusobaka"?"「日の呼吸最終奥義！加具土命」：敵全体に攻撃力3000%ダメージ＋フィールドに溶岩（永続・1秒毎に敵攻撃力-10%複利）。":c.id==="kaeruchan-awakened"?"「完成体！須佐之男 輪廻天界蹂躙拳」：世界樹に封印された攻撃力の総数×6000のリアルダメージ（防御無視・回避/軽減/反射/無敵も無視して確定）を敵全てに与える。発動条件は世界樹が存在していること（HPが減っていても可・時間条件なし。世界樹が壊れている間はゲージMAXでも温存）。必殺では敵HPが最大HPの10%残る。":c.id==="uchichin-ss3"?"「僕がみんなを守るから…！」：バトル開始時に強制発動し、その後は発動できない。味方全員30秒間ダメージを受けなくなり、敵の如何なるデバフも受けなくなる。味方全員の必殺技ゲージが100%上昇し、敵ボスのHPを80%消滅させて回復不可（解除不可）デバフを与える。":c.id==="kaeruchan"?"「究極の瞳術！輪廻眼 開眼」：10秒間、敵の攻撃を全て回避し、本体と全く同じスキル・ステータスの分身を4体召喚する。分身が全て死亡した時、分身全てのステータス合計分の攻撃力とHPを本体が得る。分身は半透明でスキルクールタイム50%短縮、分身は必殺技不可・分身中は本体も必殺技不可。":c.id==="uchichin"?"「変身！伝説のスーパーサイヤ人」：全ステータスを戦闘中永続で5000%上昇、金色の光のオーラを纏い、必殺ゲージ速度+50%。以降の必殺は「元気玉」（敵全体に味方全員の全ステータス合計値×11ダメージ＋画面端へ吹き飛ばし）に変わる。":isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【GOD級格上げ】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
 if(c.passive&&c.passive.indexOf("固有パッシブ")<0){
 const p=PROFILE[c.id].passive;
@@ -9245,8 +9300,8 @@ function addFx(src,dst,fx){
 if(!dst.alive)return false;
 /* god-developer-implement-20261215: 天地創造（状態異常・能力ダウン・ゲージ操作を受けない） */
 if(typeof abIsGodDev==="function"&&abIsGodDev(dst)&&src&&src.side!==dst.side&&(fx.k==="status"||fx.neg))return false;
-/* jogen-xr-implement-20261214: 日の呼吸（ステータス変更不可。無限月読で書き換え中は無効） */
-if(typeof abIsKusobaka==="function"&&abIsKusobaka(dst)&&(fx.k==="buff"||fx.k==="status")&&!(typeof abMugenActive==="function"&&abMugenActive(dst)))return false;
+/* kusobaka-20261216: 日の呼吸は敵からのステータス変更のみ無効。味方バフは受ける（無限月読で書き換え中は無効） */
+if(typeof abIsKusobaka==="function"&&abIsKusobaka(dst)&&src&&src.side!==dst.side&&(fx.k==="buff"||fx.k==="status")&&!(typeof abMugenActive==="function"&&abMugenActive(dst)))return false;
 /* kaeruchan-awakened-implement-20261214: デバフ無効中は敵の状態異常・能力ダウンを受けない */
 if(src&&src.side!==dst.side&&(fx.k==="status"||fx.neg)&&typeof abDebuffImmune==="function"&&abDebuffImmune(dst)){
   abNum(dst,"🛡️ デバフ無効","immune");return false;}
@@ -9415,6 +9470,7 @@ if(typeof abGodDevCapped==="function"&&abGodDevCapped(dst)&&src.side!==dst.side)
   }
   src.dealt=(src.dealt||0)+dealt;
   if(src.side==="ally")AB.dmgDealt=(AB.dmgDealt||0)+dealt;
+  if(dealt>0&&typeof abKusoOnDamage==="function")abKusoOnDamage(src,dst,dealt); /* kusobaka-20261216 */
   if(!opts.noGauge)src.ultGauge=Math.min(100,(src.ultGauge||0)+(src.uchiTransformed?3:2));
   if(dst.hp<=0&&dst.alive){dst.hp=0;dst.alive=false;abNum(dst,"戦闘不能","immune");
     abLog(dst.name+" 戦闘不能");
@@ -9422,9 +9478,26 @@ if(typeof abGodDevCapped==="function"&&abGodDevCapped(dst)&&src.side!==dst.side)
   abUpdateBars();
   return dealt;
 }
-/* jogen-xr-implement-20261214: 陽炎の舞（被ダメージ99%カット） */
-if(typeof abIsKusobaka==="function"&&abIsKusobaka(dst)&&(dst.kusoCutUntil||0)>(AB.elapsed||0)&&src.side!==dst.side&&!opts.kusoCutApplied){
-  return abDamage(src,dst,mult*.01,Object.assign({},opts,{kusoCutApplied:true}));}
+/* kusobaka-20261216: 陽炎の舞（被ダメージ99%カット）＋透き通る世界
+   カット後の残り1%を更に99%防御力へ変換し、実質食らうのは最後の1%のみ（合計×0.0001） */
+if(typeof abIsKusobaka==="function"&&abIsKusobaka(dst)&&src.side!==dst.side&&!opts.kusoCutApplied&&((dst.kusoCutUntil||0)>(AB.elapsed||0)||(dst.kusoTransparentUntil||0)>(AB.elapsed||0))){
+  const _transparent=(dst.kusoTransparentUntil||0)>(AB.elapsed||0);
+  const _beforeHp=dst.hp;
+  const _r=abDamage(src,dst,mult*(_transparent?.0001:.01),Object.assign({},opts,{kusoCutApplied:true}));
+  if(_transparent){
+    const _dealt=Math.max(0,_beforeHp-dst.hp);
+    if(_dealt>0){
+      const _gain=_dealt*99; /* 実質被ダメージは残り1%＝変換分はその99倍 */
+      dst.kusoDefBonus=(dst.kusoDefBonus||0)+_gain;
+      dst.def=Math.min(.99,(dst.def||0)+_gain);
+      const _now=AB.elapsed||0;
+      if(!dst.kusoDefShownAt||_now>=dst.kusoDefShownAt+5){
+        dst.kusoDefShownAt=_now;
+        abNum(dst,"💃 透き通る世界 防御力+"+abFmt(dst.kusoDefBonus),"buff");
+      }
+    }
+  }
+  return _r;}
 /* kaeruchan-awakened-implement-20261214: 無限月読中は覚醒かえるちゃんへ攻撃不可 */
 if(typeof abMugenActive==="function"&&abMugenActive(src)&&src.mugenBy===dst&&src.side!==dst.side){
   if(!opts.quiet)abNum(dst,"👁️ 攻撃不可（無限月読）","immune");return 0;}
@@ -9474,13 +9547,14 @@ if(dst.kaeruSusanoo&&src.side!==dst.side)m*=.2; /* kaeruchan-implement-20261214:
 if(dst.frogHostBy&&dst.frogHostBy.alive&&src.side!==dst.side)m*=.5; /* frog-possess-20261214: 憑依先の被ダメージ50%軽減 */ /* god-passive-20261214: GOD被ダメージ常時50%軽減 */
 src.atk*=statMul(src,"atk");
 src.crit=Math.max(0,Math.min(.95,src.crit+(statMul(src,"crit")-1)*.55));
-dst.def=Math.max(0,Math.min(.82,dst.def+(statMul(dst,"def")-1)*.55));
+dst.def=Math.max(0,Math.min((typeof abIsKusobaka==="function"&&abIsKusobaka(dst)&&(dst.kusoDefBonus||0)>0)?.99:.82,dst.def+(statMul(dst,"def")-1)*.55)); /* kusobaka-20261216 */
 dst.dodge=Math.max(0,Math.min(.82,dst.dodge+(statMul(dst,"dodge")-1)*.5));
 let r=0;
 try{r=_abDamage(src,dst,m,opts);}finally{
 src.atk=save.atk;src.crit=save.crit;dst.def=save.def;dst.dodge=save.dodge;
 }
 const dealt=Math.max(0,beforeHp-dst.hp);
+if(dealt>0&&typeof abKusoOnDamage==="function")abKusoOnDamage(src,dst,dealt); /* kusobaka-20261216 */
 /* yggdrasil-hp100-fixed-20261215: 世界樹への被弾はラッパー冒頭で1ダメージ＋封印1%返還として処理済み */
 if(dst.yggTree&&dealt>0&&src.side!==dst.side&&typeof abAwKaeruTreeHit==="function")abAwKaeruTreeHit(dst,dealt,src);
 /* yggdrasil-hp100-fixed-20261215: 世界樹HPの回復仕様は削除（回復手段なし） */
