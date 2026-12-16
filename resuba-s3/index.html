@@ -2345,7 +2345,7 @@ function renderStage(L) {
       d.className = "st-char" + (L.big && id === L.w ? " big" : "");
       d.dataset.id = id;
       if (!prev.includes(id)) d.classList.add("enter");
-      d.innerHTML = '<span class="face">' + (c.img ? '<img class="st-face-img" data-st-img="' + c.img + '" alt="">' : c.emoji) + '</span><span class="who">' + c.name + '</span>';
+      d.innerHTML = '<span class="face">' + (((L.imgs&&L.imgs[id])||c.img) ? '<img class="st-face-img" data-st-img="' + ((L.imgs&&L.imgs[id])||c.img) + '" alt="">' : c.emoji) + '</span><span class="who">' + c.name + '</span>';
       wrap.appendChild(d);
     });
   }
@@ -30366,16 +30366,30 @@ var CH=[
  "kusobaka|……鬼の血を飲めば、鬼になれるって聞いたことがある。",
  "oniooya|おや？　何をする気だい？",
  "kusobaka|人間じゃ勝てないなら……鬼になってでも、勝つ。",
- "narr|クソバカは震える手で、鬼の血液を舐めた。"
+ "narr|クソバカは震える手で、鬼の血液を舐めた。",
+ "narr|一瞬、静寂。次の瞬間、喉の奥が焼けるように熱くなった。",
+ "kusobaka|ぐ……っ！　なんだ、これ……体が、燃える……！",
+ "narr|鬼の血が血管を駆け巡り、心臓が獣のように暴れ出した。",
+ "kusobaka|あああああ！",
+ "narr|骨が軋み、筋肉が膨れ上がる。折れた肋が、音を立てて繋がっていく。",
+ "oniooya|おやおや……本当に、鬼化が始まったよ。",
+ "narr|瞳が赤黒く染まり、牙が生え、爪が鋭く伸びていく。",
+ "narr|首筋に黒い血管が浮き、体から赤黒いオーラが立ち上った。",
+ "kusobaka|はぁ……はぁ……力が、溢れてくる……！",
+ "narr|裂けた肩の傷が、みるみる塞がっていく。人間の治癒速度ではない。",
+ "oniooya|分かるかい？　もうあんたは、人間じゃないんだよ。",
+ "kusobaka|分かってる……！　それでも、タケシを助けるまでは……！",
+ "narr|クソバカは立ち上がった。さっきまでとは、気配がまるで違う。",
+ "kusobaka|来い、鬼大家。今度は、届くぞ。"
  ]),
  post:L([
- "narr|体の中で、何かが弾けた。",
+ "narr|鬼大家は退いた。だが、鬼化は止まらない。",
  "kusobaka|ぐ……ああああ！",
- "narr|骨が軋み、筋肉が膨れ、瞳が赤黒く染まっていく。",
- "oniooya|おやおや、本当に鬼化しちまったよ。",
- "kusobaka|はぁ……はぁ……力が……溢れてくる……",
- "narr|折れた肋が、音を立てて繋がっていく。",
- "kusobaka|これが……鬼の力か……",
+ "narr|戦いが終わっても、体の中の鬼は暴れ続けていた。",
+ "oniooya|勝ったねぇ。でも、代償はこれからだよ。",
+ "kusobaka|はぁ……はぁ……体が、まだ熱い……",
+ "narr|傷は塞がった。だが瞳の赤黒さは、戻らない。",
+ "kusobaka|これが……鬼の力の、代償か……",
  "oniooya|でもねぇ、その力には代償があるんだよ。",
  "kusobaka|代償？",
  "oniooya|自我さ。鬼化が進めば、あんたはあんたじゃなくなる。",
@@ -30501,7 +30515,7 @@ var CH=[
 /* event-fix-20261216: 会話劇を既存ストーリー同等へ（背景・立ち絵・感情・演出を全行へ付与） */
 CH.forEach(function(c){
  ["pre","post"].forEach(function(seg){
-  var cast=[];
+  var cast=[];var demonized=(c.id===3||(c.id===2&&seg==="post"));
   var seed={ "1pre":["farmer","demon"],"1post":["farmer","kusobaka"],
              "2pre":["kusobaka","oniooya"],"2post":["kusobaka"],
              "3pre":["kusobaka","oniking","takeshi"],"3post":["kusobaka","oniking"] }[c.id+seg]||[];
@@ -30523,6 +30537,8 @@ CH.forEach(function(c){
    }
    if(/一閃|二閃|斬撃|抜刀|踏み込んだ|吹き飛んだ|片割れ月|加具土命/.test(t))L.fx="flash";
    else if(/号泣|首を跳ね|崩れ|震えた|絶望/.test(t))L.fx="quake";
+   if(/舐めた/.test(t))demonized=true;
+   if(demonized)L.imgs={kusobaka:"img/event-kusobaka-demon.txt"};
    if(/日の呼吸|月の呼吸|必殺|加具土命|片割れ月|天下一/.test(t)&&(L.w==="kusobaka"||L.w==="takeshi"))L.big=true;
   });
  });
@@ -30619,7 +30635,7 @@ function startChapter(c){
         });
        if(typeof abRenderUnits==="function")abRenderUnits();
         AB.units.forEach(function(u){
-          var src=u.side==="ally"?"img/event-kusobaka.txt":(c.id===1?"img/event-demon.txt":c.id===2?"img/jogen-oni-ooya-sprite.txt":"img/event-takeshi.txt");
+          var src=u.side==="ally"?(c.id===1?"img/event-kusobaka.txt":"img/event-kusobaka-demon.txt"):(c.id===1?"img/event-demon.txt":c.id===2?"img/jogen-oni-ooya-card.txt":"img/event-takeshi.txt");
           var face=u.el&&u.el.querySelector(".ab-face");
           if(face&&window.__stImgLoad){face.innerHTML='<img class="lr-battle" data-st-img="'+src+'" alt="">';window.__stImgLoad(face);}
           var nm=u.el&&u.el.querySelector(".ab-name");if(nm)nm.textContent=u.name;
@@ -30732,6 +30748,42 @@ document.addEventListener("click",function(e){
     requestAnimationFrame(function(){window.__resetAllScrolls();});
   }
 },true);
+/* イベントバトルは絵文字でなくカード画像／立ち絵で表示（再描画のたびに再注入） */
+function evBattleFaces(){
+  if(!window.__EVENT_CH||typeof AB==="undefined"||!AB.units)return;
+  AB.units.forEach(function(u){
+    var src=u.side==="ally"
+      ?(window.__EVENT_CH===1?"img/event-kusobaka.txt":"img/event-kusobaka-demon.txt")
+      :(window.__EVENT_CH===1?"img/event-demon.txt":window.__EVENT_CH===2?"img/jogen-oni-ooya-card.txt":"img/event-takeshi.txt");
+    var face=u.el&&u.el.querySelector(".ab-face");
+    if(face&&!face.querySelector('img[data-st-img="'+src+'"]')){
+      face.innerHTML='<img class="lr-battle" data-st-img="'+src+'" alt="">';
+      window.__stImgLoad(face);
+    }
+  });
+}
+if(typeof window.abRenderUnits==="function"&&!window.abRenderUnits.__evFace){
+  var origRenderUnits=window.abRenderUnits;
+  var wrappedRenderUnits=function(){var r=origRenderUnits.apply(this,arguments);try{evBattleFaces();}catch(e){}return r;};
+  wrappedRenderUnits.__evFace=true;window.abRenderUnits=wrappedRenderUnits;
+  try{abRenderUnits=wrappedRenderUnits;}catch(e){}
+}
+setInterval(function(){try{evBattleFaces();}catch(e){}},700);
+/* 必殺カットインの絵文字も立ち絵へ */
+var cutinFace=document.getElementById("ab-cutin-face");
+if(cutinFace&&window.MutationObserver){
+  new MutationObserver(function(){
+    if(!window.__EVENT_CH)return;
+    if(cutinFace.querySelector("img"))return;
+    var by=document.getElementById("ab-cutin-by");
+    var isEnemy=by&&/鬼大家|タケシ|鬼（R）/.test(by.textContent||"");
+    var src=isEnemy
+      ?(window.__EVENT_CH===1?"img/event-demon.txt":window.__EVENT_CH===2?"img/jogen-oni-ooya-card.txt":"img/event-takeshi.txt")
+      :(window.__EVENT_CH===1?"img/event-kusobaka.txt":"img/event-kusobaka-demon.txt");
+    cutinFace.innerHTML='<img class="lr-battle" data-st-img="'+src+'" alt="" style="height:120px;width:auto;object-fit:contain;border-radius:14px">';
+    window.__stImgLoad(cutinFace);
+  }).observe(cutinFace,{childList:true,characterData:true,subtree:true});
+}
 /* chapter1では加具土命（上弦クソバカ）動画を出さない：URクソバカの必殺は緋焔・絶炎剣 */
 if(typeof window.__lrUltPlay==="function"&&!window.__lrUltPlay.__evCh1Guard){
   var origUltPlay=window.__lrUltPlay;
