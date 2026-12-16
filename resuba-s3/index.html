@@ -23718,6 +23718,15 @@ var NORM_F=11000; /* 正規化基準階（Hell6000階）。これより深い階
 var NORMAL_MAX=5000; /* 通常区間の最終階。超えたらHell */
 function isHell(f){return f>NORMAL_MAX;}
 function hellFloor(f){return f-NORMAL_MAX;}
+/* mugen-hell-hp-20261216: Hellのみ敵HP＝100万×1.1^(Hell階-1)（1階100万、階ごとに+10%）。
+   Hell6000階（正規化基準 NORM_F）より深い階は内部値を基準階相当で止め、
+   表示は fmtScaled の scaleExp で実数値へ戻す（既存の上限突破表記と整合）。
+   HP100万上限の例外はこのHell敵HPのみで、味方HP100万上限は維持する。 */
+function hellEnemyHp(f){
+  if(!isHell(f))return null;
+  var hf=Math.min(f,NORM_F)-NORMAL_MAX; /* Hell階（内部値はHell6000階で頭打ち） */
+  return 1000000*Math.pow(1.10,hf-1);
+}
 function floorLabel(f){f=Math.max(1,Math.floor(Number(f)||1));return isHell(f)?"Hell "+fmt(hellFloor(f))+"階":fmt(f)+"階";}
 function floorCapLabel(f){return isHell(f)?"Hell "+fmt(hellFloor(f))+"階 / Hell 1,000,000":fmt(f)+"階 / 5,000";}
 var state={active:false,floor:1,enemyTotalHp:0,lastSkip:0,pendingNext:0,sessionReward:{mats:0,coins:0,gems:0,exp:0},timer:0,preview:{floor:0,ids:[]}};
@@ -23865,7 +23874,8 @@ function enemyStats(c,f,i){
     if(typeof AB_CHARS!=="undefined"&&AB_CHARS[id])base=AB_CHARS[id];
   }catch(e){}
   var mul=growthMul(f);
-  var hp=(i===0?10000:3000)*mul;
+  /* mugen-hell-hp-20261216: Hell敵HPは100万×1.1^(Hell階-1)。通常5000階は従来通り（HP100万上限はstat-cap側） */
+  var hp=isHell(f)?hellEnemyHp(f):(i===0?10000:3000)*mul;
   var isBoss=i===0&&!!base.boss;
   var hpMul=isBoss?5.6:2.85,atkMul=isBoss?.84:.56;
   var atk=base.hp>0?base.atk/base.hp*hp*(atkMul/hpMul):0;
@@ -23897,7 +23907,7 @@ function openEnemyDetail(c,f,i){
     +'防御（ダメージ軽減） '+pct(st.def)+' ／ 速度 '+st.spd+'<br>'
     +'会心 '+pct(st.crit)+' ／ 回避 '+pct(st.dodge)
     +(st.role?'<br>役割：'+esc(st.role):"")+'</p>'
-    +'<p class="sg-note">'+(isHell(f)?"難易度Hell：敵は全員LR、戦力は1階ごとに+10%。":"敵戦力は1000階まで1階ごとに+5%、1000階以降は+0.5%。")+'上記はパッシブ・バフを除く基礎値です。</p></div>'
+    +'<p class="sg-note">'+(isHell(f)?"難易度Hell：敵は全員LR、敵HPはHell1階100万から1階ごとに+10%（100万×1.1^(Hell階-1)）。":"敵戦力は1000階まで1階ごとに+5%、1000階以降は+0.5%。")+'上記はパッシブ・バフを除く基礎値です。</p></div>'
     +(pr&&pr.passive?'<div class="sg-card" style="margin:10px 0"><b>🌟 固有パッシブ「'
       +esc(pr.passive.name)+'」</b><p class="sg-note">'+esc(pr.passive.desc)+'</p></div>':"")
     +'<div class="sg-card" style="margin:10px 0">'+skills+'</div>'
@@ -24011,8 +24021,8 @@ function renderMugen(){
   var bestF=Math.min(MAXF,m.best||0); /* 旧上限超え記録は表示のみ上限に丸める */
   var bestHtml=isHell(bestF)?'Hell '+fmt(hellFloor(bestF))+'<small style="font-size:24px"> 階</small>':fmt(bestF)+'<small style="font-size:24px"> 階</small>';
   var statusText=m.cleared?"🏆 Hell1000000階制覇済み ― 無限城完全制覇（通算1005000階）！"
-    :(isHell(bestF)?"🔥 難易度Hell挑戦中 ／ Hell全1000000階・敵は全員LR・1階ごとに+10%・上限突破表記"
-    :(m.cleared5000?"🏆 5000階制覇済み ／ 次は難易度Hell1階から（敵全員LR・+10%/階）"
+    :(isHell(bestF)?"🔥 難易度Hell挑戦中 ／ Hell全1000000階・敵は全員LR・敵HPは1階100万から+10%/階・上限突破表記"
+    :(m.cleared5000?"🏆 5000階制覇済み ／ 次は難易度Hell1階から（敵全員LR・敵HP100万から+10%/階）"
     :(m.cleared3000?"🏆 3000階制覇済み ／ 全5000階＋Hell1000000階・3000階からLR4体・4000階からLR5体"
     :(m.cleared2000?"🏆 2000階制覇済み ／ 全5000階＋Hell1000000階・2000階からLR3体・3000階からLR4体・4000階からLR5体"
     :(m.cleared1000?"🏆 1000階制覇済み ／ 全5000階＋Hell1000000階・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体"
@@ -24022,7 +24032,7 @@ function renderMugen(){
     +'<div class="mg-floor">'+bestHtml+'</div>'
     +'<div class="mg-sub">'+statusText+'</div>'
     +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+floorLabel(nextF)+'</b>（'+b.label+'）<br>'
-    +(isHell(nextF)?'難易度Hell：敵は全員LR、戦力は1階ごとに+10%。圧勝すると最大10000階スキップします。<br>'
+    +(isHell(nextF)?'難易度Hell：敵は全員LR、敵HPはHell1階100万から1階ごとに+10%。圧勝すると最大10000階スキップします。<br>'
       :'敵戦力は1000階まで1階ごとに+5%、1000階以降は+0.5%。圧勝すると最大10000階スキップします。5000階突破で難易度Hell突入。<br>')
     +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
     +'<p class="sg-note" style="text-align:center">編成戦力 '+fmt(power)+' ／ '
@@ -24078,7 +24088,7 @@ function startFloor(f){
     allies:party.map(function(id){var c=codex().find(function(x){return x.id===id;});return c?abIdFor(c):"dev";}),
     enemies:enemies.map(abIdFor),
     enemyNames:enemies.map(function(c){return c.name;}),
-    note:"無限城"+floorLabel(f)+"（"+b.label+"）。敵戦力は"+(isHell(f)?"1階ごとに+10%":(f>1000?"1階ごとに+0.5%":"1階ごとに+5%"))+"。",
+    note:"無限城"+floorLabel(f)+"（"+b.label+"）。"+(isHell(f)?"敵HPはHell1階100万から1階ごとに+10%（100万×1.1^(Hell階-1)）。":"敵戦力は"+(f>1000?"1階ごとに+0.5%":"1階ごとに+5%")+"。"),
     winSub:floorLabel(f)+"を突破した！",loseSub:floorLabel(f)+"で力尽きた……。"};
   try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
   initAutoBattle({id:"MUGEN",title:"無限城 "+floorLabel(f),pre:[],post:[],ending:null},false);
@@ -24089,7 +24099,9 @@ function startFloor(f){
   state.enemyTotalHp=0;
   AB.units.filter(function(u){return u.side==="enemy";}).forEach(function(u,i){
     u.boss=(i===0);
-    var target=(i===0?10000:3000)*mul;
+    /* mugen-hell-hp-20261216: Hell敵HP＝100万×1.1^(Hell階-1)（HP100万上限の例外。stat-cap側でこの値を上限として許可） */
+    var target=isHell(f)?hellEnemyHp(f):(i===0?10000:3000)*mul;
+    u.mugenHellHpCap=isHell(f)?target:0;u.mugenFloor=f;
     var k=u.maxhp>0?target/u.maxhp:1;
     u.maxhp=target;u.atk*=k;u.hp=u.maxhp;
     u.sgCodexId=enemies[i].id;
@@ -24178,7 +24190,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
         +(clearedTo>f?" 圧勝のため <b>"+floorLabel(clearedTo)+"までスキップ</b>！":"")
         +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
         +(clearedTo>=MAXF?"<br><b>🏆 Hell1000000階制覇！無限城、完全制覇（通算1005000階）！</b><br>"+runRewardText()
-          :(clearedTo===NORMAL_MAX?"<br><b>🔥 5000階制覇！難易度Hellに突入する！</b><br>次はHell 1階 ― 敵は全員LR、戦力は1階ごとに+10%。":""));
+          :(clearedTo===NORMAL_MAX?"<br><b>🔥 5000階制覇！難易度Hellに突入する！</b><br>次はHell 1階 ― 敵は全員LR、敵HP100万から1階ごとに+10%。":""));
       if(btn){btn.textContent=clearedTo>=MAXF?"無限城へ戻る":"次の階へ ▶";
         btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
           if(clearedTo>=MAXF){state.active=false;removeStopButton();openMugen();}
@@ -24258,7 +24270,7 @@ if(typeof abFmt==="function"&&!abFmt.__mugenWrapped){
 ensureScreen();addTiles();
 window.__MUGEN={open:openMugen,start:startRun,band:band,reward:reward,skipFor:skipFor,runReward:runReward,runRewardText:runRewardText,
   previewEnemies:previewEnemies,enemyStats:enemyStats,growthMul:growthMul,openEnemyDetail:openEnemyDetail,
-  state:state,mg:mg,MAXF:MAXF,NORMAL_MAX:NORMAL_MAX,NORM_F:NORM_F,isHell:isHell,floorLabel:floorLabel,
+  state:state,mg:mg,MAXF:MAXF,NORMAL_MAX:NORMAL_MAX,NORM_F:NORM_F,isHell:isHell,hellFloor:hellFloor,hellEnemyHp:hellEnemyHp,floorLabel:floorLabel,
   scaleExp:scaleExp,fmtScaled:fmtScaled,fmtBattle:fmtBattle};
 }catch(e){if(window.console)console.warn("mugen-castle",e);}
 })();
@@ -32559,9 +32571,24 @@ function finite(v){return typeof v==="number"&&isFinite(v);}
 function isArena(u){
   return !!((u&&u.arena)||(typeof AB!=="undefined"&&AB&&AB.ep&&AB.ep.id==="ARENA"));
 }
+function hellEnemyHpCap(u){
+  /* mugen-hell-hp-20261216: 無限城Hellの敵のみHP100万上限の例外。
+     敵HP上限＝100万×1.1^(Hell階-1)。味方・通常5000階・他モードはHP100万上限のまま。 */
+  try{
+    if(!u||u.side!=="enemy")return 0;
+    if(typeof AB==="undefined"||!AB||!AB.ep||AB.ep.id!=="MUGEN")return 0;
+    if(finite(u.mugenHellHpCap)&&u.mugenHellHpCap>0)return u.mugenHellHpCap;
+    var mg=window.__MUGEN;
+    if(mg&&mg.state&&typeof mg.hellEnemyHp==="function"){
+      var cap=mg.hellEnemyHp(mg.state.floor);
+      if(finite(cap)&&cap>0)return cap;
+    }
+  }catch(e){}
+  return 0;
+}
 function clampUnit(u){
   if(!u||typeof u!=="object")return u;
-  var hpCap=isArena(u)?ARENA_HP_CAP:HP_CAP;
+  var hpCap=isArena(u)?ARENA_HP_CAP:Math.max(HP_CAP,hellEnemyHpCap(u));
   if(finite(u.maxhp)&&u.maxhp>hpCap){
     var ratio=hpCap/u.maxhp;
     if(finite(u.hp))u.hp*=ratio; /* 現在HP割合を保って上限へ圧縮 */
@@ -32624,7 +32651,7 @@ wrap("abDamage",function(src,dst){clampUnit(src);clampUnit(dst);clampAll();},cla
 clampAll();
 window.__STAT_CAP={
   HP_CAP:HP_CAP,ARENA_HP_CAP:ARENA_HP_CAP,ARENA_ATK_CAP:ARENA_ATK_CAP,DEF_CAP:DEF_CAP,DEF_RATE_CAP:DEF_RATE_CAP,
-  clampUnit:clampUnit,clampAll:clampAll,isArena:isArena
+  clampUnit:clampUnit,clampAll:clampAll,isArena:isArena,hellEnemyHpCap:hellEnemyHpCap
 };
 }catch(e){try{console.error("stat-cap",e);}catch(_){}}})();
 </script>
