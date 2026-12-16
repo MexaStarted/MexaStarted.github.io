@@ -16,6 +16,25 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"レスバ Season 3","description":"会話劇と全オート5対5戦闘のブラウザゲーム。第1話〜第5話収録。","genre":["RPG","アドベンチャー"],"gamePlatform":"Web browser","inLanguage":"ja"}</script>
 <link rel="icon" href="data:," />
 <title>レスバ Season 3 ― 第1話〜第5話「地獄のねこ」</title>
+<script>
+/* event-crashfix3-20261216: イベント表示中は全体監視コールバックを止める。
+   polish系42個を含むbody全体MutationObserverが一覧innerHTML置換で一斉に
+   全走査し実機レンダラを落とすため。イベント内注入はsetInterval方式で影響なし。 */
+(function(){try{
+ var OrigMO=window.MutationObserver;if(!OrigMO||window.__evMoGate)return;window.__evMoGate=true;
+ function evActive(){var e=document.getElementById("scr-event");return !!(e&&e.classList.contains("active"));}
+ window.MutationObserver=function(cb){
+   return new OrigMO(function(muts,obs){
+     if(evActive())return;
+     return cb(muts,obs);
+   });
+ };
+ window.MutationObserver.prototype=OrigMO.prototype;
+ var OrigRIC=window.requestIdleCallback;
+ if(OrigRIC){window.requestIdleCallback=function(f,o){return OrigRIC(function(d){if(evActive())return;return f(d);},o);};}
+
+}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
