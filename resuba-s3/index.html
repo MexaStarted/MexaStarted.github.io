@@ -2345,10 +2345,11 @@ function renderStage(L) {
       d.className = "st-char" + (L.big && id === L.w ? " big" : "");
       d.dataset.id = id;
       if (!prev.includes(id)) d.classList.add("enter");
-      d.innerHTML = '<span class="face">' + c.emoji + '</span><span class="who">' + c.name + '</span>';
+      d.innerHTML = '<span class="face">' + (c.img ? '<img class="st-face-img" data-st-img="' + c.img + '" alt="">' : c.emoji) + '</span><span class="who">' + c.name + '</span>';
       wrap.appendChild(d);
     });
   }
+  if (window.__stImgLoad) window.__stImgLoad(document.getElementById("st-chars"));
   document.querySelectorAll(".st-char").forEach(el => {
     const isSpk = el.dataset.id === L.w && L.w !== "narr";
     el.classList.toggle("speaking", isSpk);
@@ -30219,7 +30220,12 @@ if(window.__EVENT_TSUKI)return; window.__EVENT_TSUKI=true;
 if(typeof CHARS!=="undefined"){
  CHARS.farmer={name:"農民",sub:"アース1334",emoji:"🧑‍🌾",color:"#b8d98a"};
  CHARS.oniking={name:"鬼の王",sub:"アース1334",emoji:"👑",color:"#ff5470"};
- CHARS.demon={name:"鬼",sub:"アース1334",emoji:"👹",color:"#c98aff"};
+ CHARS.demon={name:"鬼",sub:"アース1334",emoji:"👹",color:"#c98aff",img:"img/event-demon.txt"};
+ CHARS.farmer.img="img/event-farmer.txt";
+ CHARS.oniking.img="img/event-oniking.txt";
+ if(CHARS.kusobaka)CHARS.kusobaka.img="img/event-kusobaka.txt";
+ if(CHARS.takeshi)CHARS.takeshi.img="img/event-takeshi.txt";
+ if(CHARS.oniooya)CHARS.oniooya.img="img/jogen-oni-ooya-sprite.txt";
  if(CHARS.kusobaka)CHARS.kusobaka.sub="日の呼吸の剣士";
  if(CHARS.takeshi)CHARS.takeshi.sub="上弦の弐／月の呼吸";
 }
@@ -30491,9 +30497,39 @@ var CH=[
  "narr|月の呼吸ヲ極めし者の物語は、ここに幕を閉じる。"
  ])}
 ];
+
+/* event-fix-20261216: 会話劇を既存ストーリー同等へ（背景・立ち絵・感情・演出を全行へ付与） */
+CH.forEach(function(c){
+ ["pre","post"].forEach(function(seg){
+  var cast=[];
+  var seed={ "1pre":["farmer","demon"],"1post":["farmer","kusobaka"],
+             "2pre":["kusobaka","oniooya"],"2post":["kusobaka"],
+             "3pre":["kusobaka","oniking","takeshi"],"3post":["kusobaka","oniking"] }[c.id+seg]||[];
+  c[seg].forEach(function(L,i){
+   L.bg="ev"+c.id;
+   if(L.w!=="narr"&&cast.indexOf(L.w)<0){
+     if(i===0||cast.length===0)cast=seed.slice();
+     if(cast.indexOf(L.w)<0)cast.push(L.w);
+     while(cast.length>3){var rm=cast.find(function(x){return x!==L.w;});cast.splice(cast.indexOf(rm),1);}
+   }
+   if(i===0&&cast.length===0)cast=seed.slice();
+   L.stage=cast.slice();
+   var t=L.t||"";
+   if(L.w!=="narr"){
+     if(/！|!/.test(t))L.e=(L.w==="farmer")?"surprise":"shout";
+     else if(/？|\?/.test(t))L.e="surprise";
+     else if(/……/.test(t))L.e="sad";
+     else L.e="normal";
+   }
+   if(/一閃|二閃|斬撃|抜刀|踏み込んだ|吹き飛んだ|片割れ月|加具土命/.test(t))L.fx="flash";
+   else if(/号泣|首を跳ね|崩れ|震えた|絶望/.test(t))L.fx="quake";
+   if(/日の呼吸|月の呼吸|必殺|加具土命|片割れ月|天下一/.test(t)&&(L.w==="kusobaka"||L.w==="takeshi"))L.big=true;
+  });
+ });
+});
 function saveObj(){try{return (window.SG&&SG.save)||JSON.parse(localStorage.getItem("resubaS3SoshageV1")||"{}");}catch(e){return{};}}
 function persist(s){try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}}
-function evScrollTop(){var e=document.querySelector("#scr-event .sg-scroll");if(e)e.scrollTop=0;window.scrollTo(0,0);}
+function evScrollTop(){if(window.__resetAllScrolls)window.__resetAllScrolls();}
 function evState(){var s=saveObj();s.eventTsuki=s.eventTsuki||{cleared:{},rewarded:{}};return s;}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function imgLoad(root){root.querySelectorAll("[data-ev-img]").forEach(function(im){var src=im.getAttribute("data-ev-img");
@@ -30531,7 +30567,7 @@ function ensureScreen(){
  });
 }
 function render(){
- ensureScreen();
+ ensureScreen();evScrollTop();
  var body=document.getElementById("ev-body");if(!body)return;
  var s=evState(),cleared=s.eventTsuki.cleared||{};
  if(view==="list"){
@@ -30559,6 +30595,7 @@ function openPop(c){
  document.getElementById("ev-start").addEventListener("click",function(){pop.classList.remove("on");startChapter(c);});
 }
 function startChapter(c){
+  window.__EVENT_CH=c.id;
  var ep={id:"EVENT-TSUKI-"+c.id,title:"CHAPTER 0"+c.id+" "+c.title,pre:c.pre,post:c.post,
   ending:{fin:"CLEAR",titleText:c.title,nextTitle:"",nextText:"",nextEp:false}};
  if(typeof AB_CONFIGS!=="undefined"){
@@ -30572,10 +30609,21 @@ function startChapter(c){
    setTimeout(function(){try{
      if(typeof AB!=="undefined"&&AB.units){
        AB.units.forEach(function(u){
-         if(u.side==="ally"){u.maxhp*=c.buff;u.hp=u.maxhp;u.name=c.allyName;u.sgCharId=c.id===1?"jogen-kusobaka":"jogen-kusobaka";}
+         if(u.side==="ally"){u.maxhp*=c.buff;u.hp=u.maxhp;u.name=c.allyName;u.sgCharId=c.id===1?"kusobaka":"jogen-kusobaka";if(c.id===1){u.ult="緋焔・絶炎剣";u.skill="緋焔斬";}}
          if(u.side==="enemy"&&c.id===3){u.maxhp*=.6;u.hp=u.maxhp;}
        });
+        AB.units.forEach(function(u){
+          if(u.side==="enemy"&&c.id===1){u.name="鬼（R）";u.emoji="👹";u.sgCharId="event-demon";}
+          if(u.side==="enemy"&&c.id===2){u.sgCharId="jogen-oni-ooya";}
+          if(u.side==="enemy"&&c.id===3){u.sgCharId="jogen-takeshi";}
+        });
        if(typeof abRenderUnits==="function")abRenderUnits();
+        AB.units.forEach(function(u){
+          var src=u.side==="ally"?"img/event-kusobaka.txt":(c.id===1?"img/event-demon.txt":c.id===2?"img/jogen-oni-ooya-sprite.txt":"img/event-takeshi.txt");
+          var face=u.el&&u.el.querySelector(".ab-face");
+          if(face&&window.__stImgLoad){face.innerHTML='<img class="lr-battle" data-st-img="'+src+'" alt="">';window.__stImgLoad(face);}
+          var nm=u.el&&u.el.querySelector(".ab-name");if(nm)nm.textContent=u.name;
+        });
        if(typeof abUpdatePower==="function")abUpdatePower();
      }
    }catch(e){}},60);
@@ -30596,7 +30644,7 @@ if(typeof showEnding==="function"&&!showEnding.__evWrapped){
      msg+=" 初回クリア報酬 "+c.reward+" を獲得！";
    }
    persist(s);
-   view="map";render();
+   view="map";window.__EVENT_CH=0;render();
    if(typeof showScreen==="function")showScreen("scr-event");
    try{if(typeof toast==="function")toast(msg);}catch(e){}
    return;
@@ -30608,7 +30656,7 @@ if(typeof showEnding==="function"&&!showEnding.__evWrapped){
 /* イベント画面表示時に描画 */
 if(typeof showScreen==="function"&&!showScreen.__evWrapped){
  var origShow=showScreen;
- var wrappedShow=function(id){var r=origShow(id);if(id==="scr-event"){ensureScreen();render();}return r;};
+ var wrappedShow=function(id){var r=origShow(id);if(id==="scr-event"){ensureScreen();render();}evScrollTop();return r;};
  wrappedShow.__evWrapped=true;showScreen=wrappedShow;window.showScreen=wrappedShow;
 }
 ensureScreen();
@@ -30617,5 +30665,101 @@ window.__EVENT_TSUKI_API={render:render,chapters:CH};
 })();
 
 </script>
+
+<!-- event-fix-20261216: 表示崩れ修正（スクロール/ストーリー操作/VICTORYボタン/立ち絵・背景） -->
+<style id="event-fix-20261216-style">
+/* ストーリー操作をスマホ幅で1画面に収める */
+#c49-fontbar{gap:6px!important;margin:4px 0!important;justify-content:center!important}
+#c49-fontbar button{min-width:44px!important;min-height:34px!important;padding:4px 10px!important;font-size:13px!important;border-radius:9px!important}
+#st-ctrl{flex-wrap:wrap!important;gap:6px!important;align-items:center!important}
+#st-ctrl .mini-btn{white-space:nowrap!important;flex:0 0 auto!important;min-height:36px!important;padding:0 10px!important;font-size:12px!important}
+#st-count{white-space:nowrap!important;flex:0 0 auto!important}
+#upg-story-btns{display:contents!important}
+#st-box{min-height:0!important}
+#st-text{min-height:62px!important}
+body[data-screen="scr-story"] #c51-readchip,#c51-readchip{top:calc(52px + env(safe-area-inset-top))!important;bottom:auto!important;left:12px!important;right:auto!important;font-size:11px!important;padding:5px 10px!important;z-index:7!important}
+/* VICTORYボタン可読性 */
+#ab-result-btn{background:linear-gradient(180deg,#ffe9a8,#ffd94d 55%,#f0a81d)!important;color:#231300!important;font-weight:900!important;border:2px solid #fff3c4!important;box-shadow:0 8px 26px rgba(255,217,77,.55),inset 0 1px 0 #fff!important;text-shadow:none!important}
+#ab-result-retry,#ab-result-home{background:linear-gradient(180deg,#3a4066,#232842)!important;color:#fff!important;font-weight:800!important;border:1px solid #8b93b8!important}
+/* 立ち絵 */
+.st-char .face{display:flex!important;align-items:flex-end;justify-content:center}
+.st-face-img{height:min(36vh,290px);width:auto;max-width:44vw;object-fit:contain;object-position:center bottom;border-radius:14px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.6));animation:bob 2.4s ease-in-out infinite}
+.st-char.big .st-face-img{height:min(44vh,350px);max-width:56vw}
+.st-char.dim .st-face-img{filter:brightness(.55) saturate(.7) drop-shadow(0 10px 16px rgba(0,0,0,.6))}
+@media(max-width:480px){.st-face-img{height:min(32vh,240px);max-width:40vw}.st-char.big .st-face-img{height:min(40vh,300px)}}
+/* イベント背景 */
+.st-bg[data-bg^="ev"]{background-size:cover!important;background-position:center!important;filter:brightness(.62) saturate(1.05)}
+</style>
+<script id="event-fix-20261216-js">
+(function(){try{
+/* 画像ローダー（img/*.txt base64） */
+window.__stImgLoad=function(root){
+  if(!root||!root.querySelectorAll)return;
+  root.querySelectorAll("[data-st-img]").forEach(function(im){
+    var src=im.getAttribute("data-st-img");if(!src||im.__loaded)return;im.__loaded=1;
+    if(window.__TM_IMG_CACHE&&__TM_IMG_CACHE[src]){im.src=__TM_IMG_CACHE[src];return;}
+    fetch(src).then(function(r){return r.text();}).then(function(t){
+      var u="data:image/webp;base64,"+t.trim();
+      (window.__TM_IMG_CACHE=window.__TM_IMG_CACHE||{})[src]=u;im.src=u;
+    }).catch(function(){});
+  });
+};
+/* 遷移時に全スクロールコンテナを先頭へ */
+window.__resetAllScrolls=function(){
+  try{
+    document.querySelectorAll(".sg-scroll,.screen,[data-scroll],#ev-body").forEach(function(e){try{e.scrollTop=0;e.scrollLeft=0;}catch(_){}});
+    if(document.scrollingElement)document.scrollingElement.scrollTop=0;
+    document.documentElement.scrollTop=0;document.body.scrollTop=0;
+    window.scrollTo(0,0);
+  }catch(e){}
+};
+["showScreen","goScreen"].forEach(function(name){
+  var orig=window[name];
+  if(typeof orig!=="function"||orig.__scrollFix)return;
+  var wrapped=function(id){
+    var r=orig.apply(this,arguments);
+    window.__resetAllScrolls();
+    requestAnimationFrame(function(){window.__resetAllScrolls();});
+    return r;
+  };
+  wrapped.__scrollFix=true;window[name]=wrapped;
+  try{eval(name+"=wrapped");}catch(e){}
+});
+/* イベント内ビュー切替（バナー/戻る）でも先頭へ */
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("#ev-open,#ev-back,[data-ch]")){
+    setTimeout(function(){window.__resetAllScrolls();},0);
+    requestAnimationFrame(function(){window.__resetAllScrolls();});
+  }
+},true);
+/* chapter1では加具土命（上弦クソバカ）動画を出さない：URクソバカの必殺は緋焔・絶炎剣 */
+if(typeof window.__lrUltPlay==="function"&&!window.__lrUltPlay.__evCh1Guard){
+  var origUltPlay=window.__lrUltPlay;
+  var guardedUltPlay=function(name,title){
+    if(window.__EVENT_CH===1&&name==="jogen-kusobaka")return Promise.resolve(false);
+    return origUltPlay.apply(this,arguments);
+  };
+  guardedUltPlay.__evCh1Guard=true;window.__lrUltPlay=guardedUltPlay;
+}
+/* イベント背景div（chapter画像） */
+var stage=document.getElementById("st-stage");
+if(stage){
+  [1,2,3].forEach(function(n){
+    if(stage.querySelector('[data-bg="ev'+n+'"]'))return;
+    var d=document.createElement("div");
+    d.className="st-bg";d.dataset.bg="ev"+n;
+    stage.insertBefore(d,stage.firstChild);
+    var src="img/event-ch"+n+".txt";
+    var apply=function(u){d.style.backgroundImage="url("+u+")";};
+    if(window.__TM_IMG_CACHE&&__TM_IMG_CACHE[src])apply(__TM_IMG_CACHE[src]);
+    else fetch(src).then(function(r){return r.text();}).then(function(t){
+      var u="data:image/webp;base64,"+t.trim();
+      (window.__TM_IMG_CACHE=window.__TM_IMG_CACHE||{})[src]=u;apply(u);
+    }).catch(function(){});
+  });
+}
+}catch(e){try{console.error("event-fix",e);}catch(_){}}})();
+</script>
+
 </body>
 </html>
