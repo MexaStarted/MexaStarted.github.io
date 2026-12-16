@@ -23105,7 +23105,7 @@ document.addEventListener("click",function(e){
  if(slot){
    var idx=Number(slot.dataset.slot);
    var id=window.SG&&SG.save?SG.save.party[idx]:null;
-   if(id)openDetail(id,artOf(slot),idx);
+   if(id)openDetail(id,artOf(slot),idx); else {try{formationSlot=idx;}catch(e){} document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(x){x.classList.toggle("sel",Number(x.dataset.slot)===idx);}); if(typeof toast==="function")toast((idx+1)+"枠目を選択中。キャラを選んでください");}
  }else{
    openDetail(card.dataset.card,artOf(card),null);
  }
