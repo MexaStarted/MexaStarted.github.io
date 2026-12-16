@@ -8600,8 +8600,8 @@ abFinish=function(result){
     btn.onclick=()=>{document.getElementById("ab-result").classList.remove("on");try{BGM.setMode("story");}catch(e){}goScreen("scr-main");};
   }else if(epId&&String(epId).startsWith("FREE-")&&currentFree){
     if(result==="win"){
-      const cid=currentFree,fr=charRarity(cid),ft=FREE_TIER[fr]||FREE_TIER.R;
-      const m=dupMats(fr)*10;S.mats+=m;S.gems+=ft.gems;
+      const cid=currentFree,fr=charRarity(cid),ft0=FREE_TIER[fr]||FREE_TIER.R,fd=(typeof FREE_DIFF!=="undefined"&&FREE_DIFF[freeDiff])||{reward:1},ft=Object.assign({},ft0,{gems:Math.round(ft0.gems*fd.reward),exp:Math.round(ft0.exp*fd.reward)});
+      const m=dupMats(fr)*10*fd.reward;S.mats+=m;S.gems+=ft.gems;
       if(!S.chars[cid]){S.chars[cid]={lv:1,awake:0};sub.innerHTML+=" <br><b>🎉 "+esc(charName(cid))+" を獲得！ 編成・強化で使えます</b>";}
       sub.innerHTML+=" <br><b>報酬：🔩"+fmt(m)+" 💎"+ft.gems+"</b>";
       addExp(ft.exp);saveGame();
@@ -8687,7 +8687,8 @@ let currentFree=null;
 function freeEnemies(){
   return CODEX.slice().sort((a,b)=>a.bp-b.bp);
 }
-let freeFilter="ALL",freeShown=60;
+let freeFilter="ALL",freeShown=60,freeDiff="normal";
+const FREE_DIFF={normal:{name:"通常",mul:1,atk:1,reward:1,note:"通常"},hard:{name:"高難易度",mul:8,atk:2.5,reward:3,note:"無限城1000階級"},hell:{name:"超高難易度",mul:60,atk:6,reward:8,note:"無限城5000階級"},castle:{name:"無限城級",mul:500,atk:15,reward:20,note:"無限城Hell級"}};
 function renderFree(){
   const all=freeEnemies();
   const got=all.filter(c=>S.chars[c.id]).length;
@@ -8705,7 +8706,7 @@ function renderFree(){
   delete body.dataset.upg2Key;
   const scr=document.getElementById("scr-free");
   if(scr)scr.querySelectorAll("[data-upg2-bar='free'],[data-upg2-more='free']").forEach(el=>el.remove());
-  body.innerHTML='<p class="sg-note">敵は全'+all.length+'体（全レアリティ）。ボスは規格外のHP・防御で、LRはボス＋UR4体編成。勝てば🔩素材大量＋💎ジェム。所持 '+got+'/'+all.length+'体。</p>'
+  body.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">'+Object.keys(FREE_DIFF).map(k=>'<button type="button" class="sg-btn free-diff'+(freeDiff===k?" pink":"")+'" data-free-diff="'+k+'" style="min-height:44px;padding:8px 14px">'+FREE_DIFF[k].name+'（'+FREE_DIFF[k].note+'）</button>').join(" ")+'</div><p class="sg-note">敵は全'+all.length+'体（全レアリティ）。ボスは規格外のHP・防御で、LRはボス＋UR4体編成。勝てば🔩素材大量＋💎ジェム。所持 '+got+'/'+all.length+'体。</p>'
    +'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">'+chips+'</div>'
    +'<p class="sg-note">'+(freeFilter==="ALL"?"全レアリティ":freeFilter)+'：'+total+'体中 '+list.length+'体を表示（強い順）</p>'
    +list.map(c=>{
@@ -8718,6 +8719,7 @@ function renderFree(){
    }).join("")
    +(total>list.length?'<button type="button" class="sg-btn primary" id="free-more" style="width:100%;min-height:52px;margin-top:12px">もっと見る（残り'+(total-list.length)+'体）</button>':"");
   $$s("[data-free]").forEach(b=>b.addEventListener("click",()=>startFree(b.dataset.free)));
+  $$s("[data-free-diff]").forEach(b=>b.addEventListener("click",()=>{freeDiff=b.dataset.freeDiff;renderFree();}));
   $$s("[data-free-filter]").forEach(b=>b.addEventListener("click",()=>{freeFilter=b.dataset.freeFilter;freeShown=60;renderFree();}));
   const more=document.getElementById("free-more");
   if(more)more.addEventListener("click",()=>{freeShown+=60;renderFree();});
@@ -8727,14 +8729,14 @@ window.__startFree=startFree;
 function startFree(charId){
   const c=charDef(charId);if(!c)return;
   currentFree=charId;
-  const r=charRarity(charId),t=FREE_TIER[r]||FREE_TIER.R;
+  const r=charRarity(charId),t0=FREE_TIER[r]||FREE_TIER.R,d=FREE_DIFF[freeDiff]||FREE_DIFF.normal,t=Object.assign({},t0,{mul:t0.mul*d.mul,atk:t0.atk*d.atk,gems:Math.round(t0.gems*d.reward),scale:t0.scale*(1+Math.log10(d.mul))});
   const mins=freeMinions(r,charId);
   const fakeEp={id:"FREE-"+charId,title:"フリー対戦 "+c.name,pre:[],post:[],ending:null};
   AB_CONFIGS[fakeEp.id]={stage:"フリー対戦 ― "+c.name,mode:"win",scale:t.scale,
     allies:S.party.map(id=>AB_ID[id]||"dev"),
     enemies:[AB_ID[charId]||"tamura"].concat(mins.map(m=>m[0])),
     enemyNames:[c.name].concat(mins.map(m=>m[1])),
-    note:"難易度 "+"★".repeat(t.stars)+"（"+t.party+"）。ボスは規格外のHP・防御。勝てば🔩"+fmt(dupMats(r)*10)+" 💎"+t.gems+"。",
+    note:"難易度 "+d.name+"（"+d.note+"）"+"★".repeat(t.stars)+"（"+t.party+"）。ボスは規格外のHP・防御。勝てば🔩"+fmt(dupMats(r)*10*d.reward)+" 💎"+t.gems+"。",
     winSub:c.name+" を倒した！",loseSub:c.name+" には届かなかった……。強化して再戦しよう。"};
   try{ac();BGM.start("battle");}catch(e){}
   initAutoBattle(fakeEp,false);
