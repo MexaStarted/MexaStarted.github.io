@@ -5295,7 +5295,7 @@ function abAttack(u,t,f){
   else abDamage(u,t,abNormalMult(u,t),{normal:true});
 }
 /* normal-atk-20261216: 通常攻撃は自身の現在攻撃力100%分（たろ指示 2026-12-16 21:12）。
-   最大HP1%正規化は廃止。技・必殺技も攻撃力×倍率のまま。攻撃力上限50は仕様として維持。 */
+   最大HP1%正規化は廃止。技・必殺技も攻撃力×倍率のまま。通常モード開始時攻撃力上限999（闘技場1500）は仕様として維持。 */
 function abNormalMult(u,t){
   if(!u||!(u.atk>0))return 0;
   return 1;
@@ -6535,7 +6535,7 @@ function abStar1Ult(u){
 /* クソバカ：日の呼吸 kusobaka-20261216 */
 function abKusoBaseAtk(u){
   /* normal-atk-20261216: 技は攻撃力×倍率が仕様（たろ指示 2026-12-16 21:12）。
-     最大HP基準スケールは廃止。基礎攻撃力は開幕時点の現在攻撃力（上限50適用後）。 */
+     最大HP基準スケールは廃止。基礎攻撃力は開幕時点の現在攻撃力（通常上限999・闘技場上限1500適用後）。 */
   if(u.kusoBaseAtk==null||!(u.kusoBaseAtk>0)){
     u.kusoBaseAtk=Math.max(1,u.atk||1);
   }
@@ -8608,7 +8608,7 @@ initAutoBattle=function(ep,demo){
 };
 window.initAutoBattle=initAutoBattle;
 
-function lrOpening(){ /* atk-cap-50-20261216: 開始時攻撃力上限50、HP防御据え置き、パッシブ上昇はその後 */ AB.units.forEach(u=>{if(u.atk>50)u.atk=50;});
+function lrOpening(){ /* atk-cap-999-20261216: 通常モード開始時攻撃力上限999（闘技場は1500）、HP防御据え置き、パッシブ等開始後上昇は従来通り（闘技場のみ1500上限をstat-capで継続適用） */ AB.units.forEach(u=>{const cap=(u.arena||(AB.ep&&AB.ep.id==="ARENA"))?1500:999;if(u.atk>cap)u.atk=cap;});
   /* god-developer-implement-20261215: GOD (開発者)技1はLR武器開幕・ちくわより早く発動 */
   if(typeof abGodDevOpening==="function")AB.units.filter(u=>u.alive&&typeof abIsGodDev==="function"&&abIsGodDev(u)).forEach(u=>{try{initUnit(u);}catch(e){} abGodDevOpening(u);});
   const allies=AB.units.filter(u=>u.side==="ally"&&u.alive);
@@ -9555,7 +9555,7 @@ abNum(dst,"🌑 ミス","dodge");return 0;
 /* kaeru-passive-fix-20261214: 回避判定は須佐之男肩代わりより前で実施済み */
 const wasAlive=dst.alive,beforeHp=dst.hp;
 const save={atk:src.atk,crit:src.crit,def:dst.def,dodge:dst.dodge};
-let m=mult*(src.eventAtkMul||1); /* event-balance-20261216: イベント用攻撃倍率（攻撃力上限50の後でも効く） */
+let m=mult*(src.eventAtkMul||1); /* event-balance-20261216: イベント用攻撃倍率（開始時攻撃力上限999の後でも効く） */
 let sp=src.sgProfile.passive,dp=dst.sgProfile.passive;
 /* uchichin-ss3-implement-20261214: 超 大玉螺旋丸の解除中はパッシブ無効 */
 if(typeof abSS3Dispelled==="function"&&abSS3Dispelled(src))sp={type:"none",value:0};
@@ -32183,7 +32183,7 @@ if(sec&&game&&sec.parentElement!==game)game.appendChild(sec);
 </style>
 <!-- arena-20261216: 闘技場（たろ指示 2026-12-16 21:06）
      メイン画面パネル→闘技場トップ（SSR以上カード一覧）→VS確認→バトル→結果→闘技場へ戻る。
-     敵は単体のみ。敵味方ともHP1000万・攻撃力10・防御100万、その他全ステータス均一で開始。
+     敵は単体のみ。敵味方ともHP1000万・攻撃力10（上限1500）・防御100万、その他全ステータス均一で開始。
      装備不可（装備能力・LR武器・クソダサバッチは発動しない）。編成画面のパーティで挑む。
      防御は内部的には軽減率のため、名目防御100万（arenaDef）を保持しつつ実効defは全員一律0.5
      （精神と時の部屋「全ステ一律100」でdef=.5とした既存方式に合わせる）。 -->
@@ -32240,7 +32240,7 @@ if(sec&&game&&sec.parentElement!==game)game.appendChild(sec);
 (function(){
 try{
 if(window.__ARENA)return;
-var HP=10000000,ATK=10,DEF=1000000,DEF_RATE=.5; /* stat-cap-20261216: 闘技場のみHP1000万、防御100万・軽減率上限70%以内 */
+var HP=10000000,ATK=10,ATK_CAP=1500,DEF=1000000,DEF_RATE=.5; /* stat-cap-20261216 / atk-cap-999-20261216: 闘技場のみHP1000万・攻撃力10開始/上限1500、防御100万・軽減率上限70%以内 */
 var state={active:false,enemyId:null,filter:"ALL",query:"",shown:90};
 function esc(t){return String(t).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function save(){return (window.SG&&SG.save)||null;}
@@ -32304,7 +32304,7 @@ function render(){
   '<div class="ar-hero"><img data-arena-img="img/panel-arena.txt" alt=""><span class="shade"></span><span class="tx"><b>🏟️ 闘技場</b><small>敵は単体のみ。育成も装備も関係ない、<br>純粋な技とパッシブの勝負。</small></span></div>'
   +'<div class="ar-rules">'
   +'<div class="ar-rule"><small>HP（全員）</small><b>1000万</b></div>'
-  +'<div class="ar-rule"><small>攻撃力（全員）</small><b>10</b></div>'
+  +'<div class="ar-rule"><small>攻撃力（全員）</small><b>10<small> / 上限1500</small></b></div>'
   +'<div class="ar-rule"><small>防御（全員）</small><b>100万</b></div>'
   +'</div>'
   +'<div class="ar-party"><div class="grow"><b>挑戦パーティ（編成画面）</b><div class="names">'+esc(partyNames||"編成がありません")+'</div></div>'
@@ -32349,7 +32349,7 @@ function openVs(charId){
   +'<div class="vs"><div class="side"><span class="emo">👥</span><b>挑戦パーティ '+p.length+'体</b><small>'+partyHtml+'</small></div>'
   +'<div class="mark">VS</div>'
   +'<div class="side"><span class="emo">'+esc(c.emoji||"❓")+'</span><b>'+esc(c.name)+'</b><small>敵は単体のみ</small></div></div>'
-  +'<p class="sg-note">全員 HP1000万／攻撃力10／防御100万、その他ステータスも全て同じで開始します。装備・レベル・覚醒・バッチは反映されません。</p>'
+  +'<p class="sg-note">全員 HP1000万／攻撃力10（上限1500）／防御100万、その他ステータスも全て同じで開始します。装備・レベル・覚醒・バッチは反映されません。</p>'
   +'<button id="arena-start">⚔️ 戦闘開始</button><button id="arena-close">キャンセル</button></div></div>';
  pop.classList.add("on");imgLoad(pop);
  document.getElementById("arena-close").addEventListener("click",function(){pop.classList.remove("on");});
@@ -32388,7 +32388,7 @@ function startArena(charId){
   allies:p.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
   enemies:[(window.__AB_ID&&__AB_ID[charId])||"x-"+charId],
   enemyNames:[c.name],
-  note:"闘技場：敵は単体のみ。全員HP1000万・攻撃力10・防御100万、その他も全ステ均一。装備不可。",
+  note:"闘技場：敵は単体のみ。全員HP1000万・攻撃力10（上限1500）・防御100万、その他も全ステ均一。装備不可。",
   winSub:c.name+" を倒した！ 闘技場勝利。",loseSub:c.name+" に敗れた……。編成を変えて再挑戦しよう。"};
  try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
  initAutoBattle({id:"ARENA",title:"闘技場 "+c.name,pre:[],post:[],ending:null},false);
@@ -32398,7 +32398,7 @@ function startArena(charId){
  var note=document.getElementById("ab-prep-note");
  if(note)note.textContent=AB_CONFIGS["ARENA"].note;
  try{abRenderUnits();abUpdatePower();}catch(e){}
- if(typeof abLog==="function")abLog("🏟️ 闘技場 ― "+c.name+"（単体）／全員HP1000万・攻撃10・防御100万・装備不可");
+ if(typeof abLog==="function")abLog("🏟️ 闘技場 ― "+c.name+"（単体）／全員HP1000万・攻撃10（上限1500）・防御100万・装備不可");
  setTimeout(function(){
   if(!state.active||AB.over)return;
   try{abStart();}catch(e){}
@@ -32450,7 +32450,7 @@ if(typeof showScreen==="function"&&!showScreen.__arenaWrapped){
 }
 ensureScreen();
 window.__ARENA={open:openArena,render:render,start:startArena,enemies:enemies,
- normalizeUnits:normalizeUnits,state:state,HP:HP,ATK:ATK,DEF:DEF,DEF_RATE:DEF_RATE};
+ normalizeUnits:normalizeUnits,state:state,HP:HP,ATK:ATK,ATK_CAP:ATK_CAP,DEF:DEF,DEF_RATE:DEF_RATE};
 }catch(e){try{console.error("arena",e);}catch(_){}}
 })();
 </script>
@@ -32549,12 +32549,12 @@ window.__EVDEBUG_FIX_API={version:"20261216"};
 
 <!-- stat-cap-20261216: ステータス上限（たろ指示 2026-12-16 21:15-21:16、訂正2含む）
      通常モード: HP最大100万・防御最大100万・防御軽減率上限70%。
-     闘技場のみ: HP1000万均一・防御100万（実効def=.5で軽減率上限70%以内）。
+     闘技場のみ: HP1000万均一・攻撃力上限1500・防御100万（実効def=.5で軽減率上限70%以内）。
      被ダメージ99%カット等のカット効果は防御軽減とは別枠として維持する。 -->
 <script id="stat-cap-20261216-js">
 (function(){try{
 if(window.__STAT_CAP)return;
-var HP_CAP=1000000,ARENA_HP_CAP=10000000,DEF_CAP=1000000,DEF_RATE_CAP=.70;
+var HP_CAP=1000000,ARENA_HP_CAP=10000000,ARENA_ATK_CAP=1500,DEF_CAP=1000000,DEF_RATE_CAP=.70; /* atk-cap-999-20261216: 通常開始時999はlrOpening、闘技場1500は戦闘中も継続 */
 function finite(v){return typeof v==="number"&&isFinite(v);}
 function isArena(u){
   return !!((u&&u.arena)||(typeof AB!=="undefined"&&AB&&AB.ep&&AB.ep.id==="ARENA"));
@@ -32571,6 +32571,7 @@ function clampUnit(u){
     u.hp=Math.min(u.hp,hpCap);
     if(finite(u.maxhp)&&u.maxhp>0)u.hp=Math.min(u.hp,u.maxhp);
   }
+  if(isArena(u)&&finite(u.atk))u.atk=Math.min(ARENA_ATK_CAP,u.atk); /* 闘技場はパッシブ等でも攻撃力1500上限 */
   if(finite(u.def))u.def=Math.max(0,Math.min(DEF_RATE_CAP,u.def));
   if(finite(u.arenaDef))u.arenaDef=Math.max(0,Math.min(DEF_CAP,u.arenaDef));
   if(isArena(u)){
@@ -32622,7 +32623,7 @@ wrap("abStep",clampAll,clampAll);
 wrap("abDamage",function(src,dst){clampUnit(src);clampUnit(dst);clampAll();},clampAll);
 clampAll();
 window.__STAT_CAP={
-  HP_CAP:HP_CAP,ARENA_HP_CAP:ARENA_HP_CAP,DEF_CAP:DEF_CAP,DEF_RATE_CAP:DEF_RATE_CAP,
+  HP_CAP:HP_CAP,ARENA_HP_CAP:ARENA_HP_CAP,ARENA_ATK_CAP:ARENA_ATK_CAP,DEF_CAP:DEF_CAP,DEF_RATE_CAP:DEF_RATE_CAP,
   clampUnit:clampUnit,clampAll:clampAll,isArena:isArena
 };
 }catch(e){try{console.error("stat-cap",e);}catch(_){}}})();
