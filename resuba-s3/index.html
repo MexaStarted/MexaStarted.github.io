@@ -7101,8 +7101,8 @@ abDamage=function(src,dst,mult,opts){
       const tk=AB.units.find(m=>m.alive&&m.side===dst.side&&abIsTakeshi(m)&&!m.yggTree);
       if(tk){
         abNum(tk,"🌙 かばう！","buff");
-        const dealt=_abDamageTakeshi(src,tk,mult*.01,Object.assign({},opts,{takeshiCover:true}));
-        const heal=Math.min(tk.maxhp-tk.hp,(src.atk||0)*mult*.3);
+        const dealt=_abDamageTakeshi(src,tk,mult*(tk.eventCut!=null?tk.eventCut:.01),Object.assign({},opts,{takeshiCover:true})); /* event-balance-20261216 */
+        const heal=Math.min(tk.maxhp-tk.hp,(src.atk||0)*mult*(tk.eventHeal!=null?tk.eventHeal:.3));
         if(tk.alive&&heal>0){tk.hp+=heal;abNum(tk,"🌙 +"+abFmt(heal),"heal");}
         abUpdateBars();
         return dealt;
@@ -7111,8 +7111,8 @@ abDamage=function(src,dst,mult,opts){
     if(abIsTakeshi(dst)&&opts.takeshiCover){
       /* 99%カットは倍率側で適用済み */
     }else if(abIsTakeshi(dst)&&!opts.takeshiSelf){
-      const dealt=_abDamageTakeshi(src,dst,mult*.01,Object.assign({},opts,{takeshiCover:true}));
-      const heal=Math.min(dst.maxhp-dst.hp,(src.atk||0)*mult*.3);
+      const dealt=_abDamageTakeshi(src,dst,mult*(dst.eventCut!=null?dst.eventCut:.01),Object.assign({},opts,{takeshiCover:true})); /* event-balance-20261216 */
+      const heal=Math.min(dst.maxhp-dst.hp,(src.atk||0)*mult*(dst.eventHeal!=null?dst.eventHeal:.3));
       if(dst.alive&&heal>0){dst.hp+=heal;abNum(dst,"🌙 +"+abFmt(heal),"heal");}
       abUpdateBars();
       return dealt;
@@ -7259,7 +7259,7 @@ var AB_TAKESHI_SKILLS=[
      abTakeshiKnock(u,t);
      const ok=abKanashibari(u,t,30);
      if(!ok){
-       const amount=(typeof abGodDevCapAmount==="function")?abGodDevCapAmount(t,t.hp*.5):t.hp*.5;
+       const amount=(typeof abGodDevCapAmount==="function")?abGodDevCapAmount(t,t.hp*(u.eventNoUlt?.08:.5)):t.hp*(u.eventNoUlt?.08:.5); /* event-balance-20261216 */
        t.hp-=amount;u.dealt=(u.dealt||0)+amount;
        if(u.side==="ally")AB.dmgDealt=(AB.dmgDealt||0)+amount;
        abNum(t,"🌙 HP50%喪失 -"+abFmt(amount),"crit",{keep:true});
@@ -7280,10 +7280,11 @@ function abTakeshiSkill(u){
     u[sk.key]=now+sk.cd;u.takeshiSkillIdx=(i+1)%AB_TAKESHI_SKILLS.length;
     abTakeshiVoice("skill"+(i+1));
     if(i+1!==5)abTakeshiSlash(i+1); /* takeshi-slash-gif-20261216 */
-    if(i+1===11&&!window.__ultMovieOff&&typeof window.__lrUltPlay==="function"&&!AB.over){ /* takeshi-skill11-movie-20261216: 兇変・天満繊月は必殺技動画として流す */
+    if((i<6||i+1===11)&&!window.__ultMovieOff&&typeof window.__lrUltPlay==="function"&&!AB.over){ /* takeshi-skill-movie-20261216: 技1〜6・技11は必殺技動画として流す（技7〜10は明日差し替え前提で未実装） */
+      var __skNames=["月の呼吸 零之型 火炎車！","壱ノ型 闇月・宵の宮","弐ノ型 珠華ノ弄月","参ノ型 厭忌月・銷り","伍ノ型 月魄災禍","陸ノ型 常世孤月・無間"];
       AB.cutinUntil=performance.now()+120000;
       var __sk11done=function(){AB.cutinUntil=0;if(AB.over)return;sk.fn(u,foes);try{sfx.ult();}catch(e){}abUpdateBars();abCheckEnd();};
-      window.__lrUltPlay("jogen-takeshi-skill11","拾肆ノ型 兇変・天満繊月").then(__sk11done).catch(__sk11done);
+      window.__lrUltPlay(i+1===11?"jogen-takeshi-skill11":"jogen-takeshi-skill"+(i+1),i+1===11?"拾肆ノ型 兇変・天満繊月":__skNames[i]).then(__sk11done).catch(__sk11done);
       return;
     }
     sk.fn(u,foes);
@@ -7300,7 +7301,11 @@ function abTakeshiUlt(u){
   abNum(u,"🌈 月虹・片割れ月","crit",{keep:true});
   if(foes.length){
     const t=foes[Math.floor(Math.random()*foes.length)];
-    abJogenKill(u,t,"🌈 月虹・片割れ月 即死");
+    if(u.eventNoUlt){ /* event-balance-20261216: イベントでは即死させず大ダメージ（ストーリー進行前提） */
+      const amount=t.maxhp*.08;t.hp-=amount;u.dealt=(u.dealt||0)+amount;
+      abNum(t,"🌈 月虹・片割れ月 -"+abFmt(amount),"crit",{keep:true});
+      if(t.hp<=0)abJogenKill(u,t,"🌈 月虹・片割れ月");
+    }else abJogenKill(u,t,"🌈 月虹・片割れ月 即死");
   }
   u.takeshiInvulnUntil=(AB.elapsed||0)+20;
   abNum(u,"🌙 20秒間 無敵","buff",{keep:true});
@@ -7328,7 +7333,7 @@ function abTakeshiTick(u,dt){
   if(u.takeshiDodgeUntil&&now<u.takeshiDodgeUntil){
     u.takeshiHealT=(u.takeshiHealT||0)+dt;
     while(u.takeshiHealT>=1){u.takeshiHealT-=1;
-      const heal=Math.min(u.maxhp-u.hp,u.maxhp*.1);
+      const heal=Math.min(u.maxhp-u.hp,u.maxhp*(u.eventHeal!=null?u.eventHeal:.1)); /* event-balance-20261216 */
       if(heal>0){u.hp+=heal;abNum(u,"🌌 +"+abFmt(heal),"heal");}}
   }else if(u.takeshiDodgeUntil&&now>=u.takeshiDodgeUntil){
     u.takeshiDodgeUntil=0;if(u.takeshiDodgeOrig!=null)u.dodge=u.takeshiDodgeOrig;
@@ -9399,7 +9404,7 @@ abNum(dst,"🌑 ミス","dodge");return 0;
 /* kaeru-passive-fix-20261214: 回避判定は須佐之男肩代わりより前で実施済み */
 const wasAlive=dst.alive,beforeHp=dst.hp;
 const save={atk:src.atk,crit:src.crit,def:dst.def,dodge:dst.dodge};
-let m=mult;
+let m=mult*(src.eventAtkMul||1); /* event-balance-20261216: イベント用攻撃倍率（攻撃力上限50の後でも効く） */
 let sp=src.sgProfile.passive,dp=dst.sgProfile.passive;
 /* uchichin-ss3-implement-20261214: 超 大玉螺旋丸の解除中はパッシブ無効 */
 if(typeof abSS3Dispelled==="function"&&abSS3Dispelled(src))sp={type:"none",value:0};
@@ -21144,7 +21149,7 @@ function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.i
 /* ---- LR ult real movie ---- */
 var MOVIES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14', /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt', /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 function mapMovie(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts.face||'');
  if(opts.movie&&MOVIES[opts.movie])return opts.movie;
  if(/みんなを守る/.test(t))return 'uchichin-ss3';
@@ -22328,7 +22333,7 @@ details.dbg-fold{display:none!important}
 if(window.__lrUltFix)return;window.__lrUltFix=true;
 var FILES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14', /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt', /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 var BY_ID={'the-dev':'the-dev','x-the-dev':'the-dev',pien:'pienters','x-pien':'pienters',pienters:'pienters','x-pienters':'pienters',
  kaeru:'kaeru','frog-true':'kaeru','x-frog-true':'kaeru',neko:'neko','cat-eden':'neko','x-cat-eden':'neko',
  michael:'michael','x-michael':'michael',tamura:'tamura','x-tamura':'tamura',salmon:'salmon','x-salmon':'salmon',
@@ -30233,7 +30238,7 @@ function L(arr){return arr.map(function(s){var i=s.indexOf("|");return{w:s.slice
 var CH=[
 {id:1,title:"鬼狩りについて",img:"img/event-ch1.txt",rec:"推奨戦力 5,560",reward:"💎300＋コイン5,000",gems:300,coins:5000,
  syn:"アース1334、西暦965年。鬼は人間を遥かに凌ぐパワーとスピードで人を襲って喰らう。目の前で人が食われているその時、天下一の剣士クソバカが現れる。",
- allies:["kusobaka"],enemies:["pien95"],enemyNames:["鬼（R）"],allyName:"クソバカ（UR・Lv1・装備R）",scale:1,buff:3,
+ allies:["kusobaka"],enemies:["pien95"],enemyNames:["鬼（R）"],allyName:"クソバカ（UR・Lv1・装備R）",scale:1,buff:3,ehp:2.2,eatk:.5,ahp:1.5,aatk:4,
  win:"鬼は斬り伏せられた。村に、朝が戻る。",lose:"それでも剣は、折れていない。",
  pre:L([
  "narr|アース1334。西暦965年。",
@@ -30323,7 +30328,7 @@ var CH=[
  ])},
 {id:2,title:"十二鬼月",img:"img/event-ch2.txt",rec:"推奨戦力 9,999,999",reward:"💎500＋コイン10,000",gems:500,coins:10000,
  syn:"道中で、明らかに他の鬼とは強さの次元が違う鬼大家と対峙する。必死に戦うが全く勝てず、ボロボロに。不意に近くの鬼の死体から血液を舐めて、クソバカは鬼化する。",
- allies:["x-jogen-kusobaka"],enemies:["x-jogen-oni-ooya"],enemyNames:["上弦の参 鬼大家（XR）"],allyName:"クソバカ（XR・鬼化）",scale:1,buff:6,
+ allies:["x-jogen-kusobaka"],enemies:["x-jogen-oni-ooya"],enemyNames:["上弦の参 鬼大家（XR）"],allyName:"クソバカ（XR・鬼化）",scale:1,buff:6,ehp:1.2,
  win:"鬼化した剣が、鬼大家を退けた。だが代償は、大きすぎた。",lose:"それでも、妹の元へ行かねばならない。",
  pre:L([
  "narr|山道。屋敷まで、あと少しの場所だった。",
@@ -30425,7 +30430,7 @@ var CH=[
  ])},
 {id:3,title:"生き別れ",img:"img/event-ch3.txt",rec:"推奨戦力 9,999,999",reward:"💎1,000＋コイン20,000",gems:1000,coins:20000,
  syn:"城へ到着したクソバカを待っていたのは、鬼の王と、鬼にされている妹タケシだった。タケシは鬼の王にゾッコンでメロメロ、クソバカの事など眼中に無い。兄弟対決が始まる。",
- allies:["x-jogen-kusobaka"],enemies:["x-jogen-takeshi"],enemyNames:["上弦の弐 タケシ（XR）"],allyName:"クソバカ（XR・鬼化）",scale:1,buff:8,
+ allies:["x-jogen-kusobaka"],enemies:["x-jogen-takeshi"],enemyNames:["上弦の弐 タケシ（XR）"],allyName:"クソバカ（XR・鬼化）",scale:1,buff:8,ehp:3.8,eatk:.2,ahp:1.5,aatk:7,eventCut:1,eventHeal:.002,eventNoUlt:true,
  win:"ギリギリの戦いで、タケシを切り伏せた。",lose:"それでも、兄は妹を諦めない。",
  pre:L([
  "narr|城の大広間。玉座に座る男が、鬼の王だった。",
@@ -30626,7 +30631,9 @@ function startChapter(c){
      if(typeof AB!=="undefined"&&AB.units){
        AB.units.forEach(function(u){
          if(u.side==="ally"){u.maxhp*=c.buff;u.hp=u.maxhp;u.name=c.allyName;u.sgCharId=c.id===1?"kusobaka":"jogen-kusobaka";if(c.id===1){u.ult="緋焔・絶炎剣";u.skill="緋焔斬";}}
-         if(u.side==="enemy"&&c.id===3){u.maxhp*=.6;u.hp=u.maxhp;}
+         /* event-balance-20261216: 約60秒で勝てる調整（ehp/eatk=敵、ahp/aatk=味方、eventCut/eventHeal=タケシ被ダメ） */
+         if(u.side==="enemy"){if(c.ehp){u.maxhp*=c.ehp;u.hp=u.maxhp;}if(c.eatk)u.eventAtkMul=c.eatk;if(c.eventCut!=null)u.eventCut=c.eventCut;if(c.eventHeal!=null)u.eventHeal=c.eventHeal;if(c.eventNoUlt)u.eventNoUlt=true;}
+         if(u.side==="ally"){if(c.ahp){u.maxhp*=c.ahp;u.hp=u.maxhp;}if(c.aatk)u.eventAtkMul=c.aatk;}
        });
         AB.units.forEach(function(u){
           if(u.side==="enemy"&&c.id===1){u.name="鬼（R）";u.emoji="👹";u.sgCharId="event-demon";}
