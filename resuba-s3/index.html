@@ -31324,11 +31324,10 @@ if(typeof window.showScreen==="function"&&!window.showScreen.__evHardfix){
   var wrappedShow=function(id){
     var r=origShow.apply(this,arguments);
     if(id==="scr-event"){
+      /* event-crashfix2-20261216: 一覧描画は内側のevent-tsukiラッパが実施済み。
+         ここで再度renderするとinnerHTML全置換が二重に走り、
+         body全体監視モジュールの全走査を二重誘発するため描画しない */
       fixEventScreen();
-      try{if(window.__EVENT_TSUKI_API&&window.__EVENT_TSUKI_API.render)window.__EVENT_TSUKI_API.render();}catch(e){}
-      fixEventScreen();
-      requestAnimationFrame(fixEventScreen);
-      setTimeout(fixEventScreen,60);
     }
     return r;
   };
@@ -32005,43 +32004,16 @@ window.__EVENT_JOGEN_API={renderMap:renderMap,chapters:CH,startChapter:startChap
 #scr-event .ev-banner,#scr-event .ev-node,#scr-event .sg-card{content-visibility:visible!important;contain:none!important}
 </style>
 <script id="event-blankfix2-20261216-js">
+/* event-crashfix2-20261216: たろ実機でイベントタップ直後クラッシュ。
+   class属性MutationObserver（fix内のclassList.removeで自己発火し、
+   body全体をclass監視する他モジュールも巻き込む）と800ms保険intervalを撤去。
+   空白対策はCSS（#scr-event.activeのfixed配置）が担い、描画は
+   showScreenラッパ（event-tsuki/hardfix）が行うため監視は不要。
+   ここではDOMを一切変更しない一回限りの位置補正だけ行う。 */
 (function(){try{
 if(window.__EVENT_BLANKFIX2)return;window.__EVENT_BLANKFIX2=true;
-function fix(){
-  var sec=document.getElementById("scr-event");
-  if(!sec)return;
-  var game=document.getElementById("game");
-  if(game&&sec.parentElement!==game)game.appendChild(sec);
-  sec.classList.remove("u43-enter","paused-anim");
-  if(!sec.classList.contains("active"))return;
-  /* 一覧が空なら描画し直す（遷移経路によらず表示を保証） */
-  var body=document.getElementById("ev-body");
-  if(body&&!body.children.length&&window.__EVENT_TSUKI_API&&window.__EVENT_TSUKI_API.render){
-    try{window.__EVENT_TSUKI_API.render();}catch(e){}
-    body=document.getElementById("ev-body");
-  }
-  if(body){body.scrollTop=0;body.scrollLeft=0;}
-  var title=document.getElementById("scr-title");
-  if(title)title.scrollTop=0;
-  if(document.scrollingElement)document.scrollingElement.scrollTop=0;
-  window.scrollTo(0,0);
-}
-/* active化を監視: どの遷移経路（goScreen/showScreen/直接class操作）でも効く */
-function watch(){
-  var sec=document.getElementById("scr-event");
-  if(!sec){setTimeout(watch,300);return;}
-  new MutationObserver(function(){if(sec.classList.contains("active")){fix();requestAnimationFrame(fix);}})
-    .observe(sec,{attributes:true,attributeFilter:["class"]});
-  fix();
-}
-watch();
-/* 保険: 表示中なのに高さ0/不可視なら再適用（軽量・表示中のみ） */
-setInterval(function(){
-  var sec=document.getElementById("scr-event");
-  if(!sec||!sec.classList.contains("active"))return;
-  var r=sec.getBoundingClientRect();
-  if(r.height<100||r.top>window.innerHeight||getComputedStyle(sec).opacity==="0")fix();
-},800);
+var sec=document.getElementById("scr-event"),game=document.getElementById("game");
+if(sec&&game&&sec.parentElement!==game)game.appendChild(sec);
 }catch(e){try{console.error("event-blankfix2",e);}catch(_){}}})();
 </script>
 
