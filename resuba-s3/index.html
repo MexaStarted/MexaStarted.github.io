@@ -30199,5 +30199,14 @@ window.__xrEquipFx=function(name){
  setTimeout(function(){d.remove();b.remove();},2200);
 };
 </script>
+<style>#total-dmg{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9997;background:rgba(0,0,0,.75);color:#ffd94d;padding:6px 14px;border-radius:999px;font-weight:900;display:none}</style>
+<div id="total-dmg"></div>
+<script id="total-dmg-20261216">
+setInterval(function(){
+ var el=document.getElementById("total-dmg");
+ if(typeof AB!=="undefined"&&AB&&AB.running&&!AB.over){el.style.display="block";el.textContent="総ダメージ "+(typeof abFmt==="function"?abFmt(AB.dmgDealt||0):Math.floor(AB.dmgDealt||0));}
+ else el.style.display="none";
+},200);
+</script>
 </body>
 </html>
