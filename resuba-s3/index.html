@@ -5025,6 +5025,25 @@ function abPlace(u){
   u.el.style.left=u.x+"%";u.el.style.top=u.y+"%";
   u.el.style.zIndex=u.boss?16:(10+Math.round(u.y/10));
 }
+/* knock-corner-20261216: 吹き飛ばしは四隅のランダムな画面端へ実際に飛ぶ */
+function abKnockToCorner(u,t){
+  if(!t||!t.alive)return null;
+  var corners=[[6,15],[94,15],[6,84],[94,84]];
+  var c=corners[Math.floor(Math.random()*4)];
+  t.x=c[0];t.y=c[1];
+  t.knockUntil=(typeof AB!=="undefined"?(AB.elapsed||0):0)+0.65;
+  if(t.el){
+    var reduced=false;try{reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+    if(!reduced){
+      t.el.style.transition="left .45s cubic-bezier(.16,.84,.3,1),top .45s cubic-bezier(.16,.84,.3,1)";
+      try{t.el.animate([{transform:"rotate(0deg) scale(1)"},{transform:"rotate("+(c[0]<50?-18:18)+"deg) scale(.92)",offset:.6},{transform:"rotate(0deg) scale(1)"}],{duration:480,easing:"ease-out"});}catch(e){}
+      setTimeout(function(){if(t.el)t.el.style.transition="";},520);
+    }
+  }
+  if(typeof abPlace==="function")abPlace(t);
+  if(typeof abNum==="function")try{abNum(t,"💨 吹き飛ばし","debuff");}catch(e){}
+  return c;
+}
 function abUpdateBars(){
   AB.units.forEach(u=>{
     const pct=Math.max(0,u.hp/u.maxhp*100);
@@ -5123,6 +5142,7 @@ function abStep(dt){ /* balance-fix-20261214 */
   const f=AB_FORMATIONS[AB.formation];
   AB.units.forEach(u=>{
     if(!u.alive||u.yggTree)return; /* yggdrasil-tree-hp-20261214: 世界樹は行動しない */
+    if(u.knockUntil&&AB.elapsed<u.knockUntil){abPlace(u);return;} /* knock-corner-20261216: 吹き飛び中は移動で戻らない */
     u.cd-=dt;u.skillCd-=dt;
     u.ultGauge=Math.min(100,u.ultGauge+dt*4.6*(u.uchiTransformed?1.5:1)); /* uchichin-fix-ult-20261214 */
     const t=abTarget(u);if(!t)return;
@@ -7120,10 +7140,7 @@ abDamage=function(src,dst,mult,opts){
   }
   return _abDamageTakeshi(src,dst,mult,opts);
 };
-function abTakeshiKnock(u,t){
-  t.x=t.side==="enemy"?94:6;
-  if(typeof abPlace==="function")abPlace(t);
-}
+function abTakeshiKnock(u,t){ return abKnockToCorner(u,t); } /* knock-corner-20261216 */
 function abTakeshiFoes(u){return abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.yggTree&&!t.kaeruSusanoo);}
 function abTakeshiOpening(u){
   if(u.takeshiOpened||!u.alive||AB.over)return;u.takeshiOpened=true;
@@ -7443,17 +7460,8 @@ function abUchichinUlt(u){
     if(!t.alive)return;
     abDamage(u,t,dmgVal/Math.max(1,u.atk),{skill:true,noDodge:true});
     if(t.alive){
-      /* 画面の端へ吹き飛ばす */
-      t.x=(u.side==="ally")?94:6;
-      t.y=Math.max(15,Math.min(84,t.y));
-      abPlace(t);
-      if(t.el&&!reduced){
-        try{t.el.animate([
-          {transform:"translateX("+((u.side==="ally")?-46:46)+"px) rotate("+((u.side==="ally")?-14:14)+"deg)"},
-          {transform:"translateX(0) rotate(0deg)"}
-        ],{duration:420,easing:"ease-out"});}catch(e){}
-      }
-      abNum(t,"💨 吹き飛ばし","debuff");
+      /* 四隅のランダムな画面端へ吹き飛ばす knock-corner-20261216 */
+      abKnockToCorner(u,t);
     }
   });
   abUpdateBars();abCheckEnd();
