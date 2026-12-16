@@ -5087,7 +5087,7 @@ function abStart(){
 function abLoop(now){
   if(!AB.running)return;
   const rawDt=Math.min(.05,(now-AB.last)/1000);AB.last=now;
-  if(!AB.paused&&now>=AB.cutinUntil){
+  if(!AB.paused&&now>=AB.cutinUntil&&!document.querySelector("#lrult-movie.on")){ /* ult-pause-20261216 */
     const dt=rawDt*AB.speed;
     AB.elapsed+=dt;AB.time=Math.max(0,180-AB.elapsed);
     document.getElementById("ab-timer").textContent=String(Math.ceil(AB.time));
