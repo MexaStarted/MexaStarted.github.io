@@ -4845,6 +4845,23 @@ window.FX1150 = FX1150; window.fxPlay = fxPlay; window.fxPlayById = fxPlayById;
 (function(){try{
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='resuba-s3';
+/* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」）
+   - ?nocount=1 で開くと、このブラウザ（このオリジン）では以降ずっと数えない
+   - ?count=1 で開くと除外を解除し、その訪問から数える
+   - 自動化ブラウザ（navigator.webdriver / HeadlessChrome）も数えない
+   除外時はビーコンを一切送信せず、visitor_id や「新規」フラグも作らない。 */
+function saParam(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function saOn(v){return v==='1'||v==='true';}
+try{
+  if(saOn(saParam('count'))){try{localStorage.removeItem('sa_nocount');}catch(e){}}
+  else if(saOn(saParam('nocount'))){try{localStorage.setItem('sa_nocount','1');}catch(e){}}
+}catch(e){}
+var saExcluded=false;
+try{if(localStorage.getItem('sa_nocount')==='1')saExcluded=true;}catch(e){}
+if(saOn(saParam('nocount')))saExcluded=true;
+try{if(navigator.webdriver===true)saExcluded=true;}catch(e){}
+try{if(/HeadlessChrome/i.test(navigator.userAgent||''))saExcluded=true;}catch(e){}
+if(saExcluded)return;
 function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
 var vid='',isNew=false;
 try{
@@ -31482,6 +31499,68 @@ if(stage){
 }
 window.__EVENT_NEO_API={renderMap:renderMap,chapters:CH,startChapter:startChapter,applyBalance:applyBalance,pace:pace,modeFor:modeFor,balance:BAL};
 }catch(e){try{console.error("event-neo",e);}catch(_){}}
+})();
+</script>
+
+<!-- evprep-fix-20261217: イベント1対1準備画面UI崩れ修正（スマホ実機指摘対応） -->
+<style id="evprep-fix-20261217-style">
+/* タイトルを省略しない（2行まで折り返して全文表示） */
+#scr-auto .ab-stage{flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:15px!important;line-height:1.35!important;word-break:break-all!important}
+#scr-auto .ab-timer{flex:0 0 auto!important}
+/* フィールドが下部UIを押し出さない */
+#scr-auto #ab-field{min-height:0!important}
+/* 準備画面ボタン: evdebugのmax-width:31%がグリッドセル基準で効きボタンが潰れていたのを解除 */
+#scr-auto .ab-bottom{box-sizing:border-box!important;width:100%!important}
+#ab-prep-ui .ab-prep-btns{display:grid!important;grid-template-columns:1fr 1fr 1.3fr!important;gap:8px!important;width:100%!important;box-sizing:border-box!important}
+#ab-prep-ui .ab-prep-btns button{max-width:none!important;width:100%!important;min-width:0!important;min-height:52px!important;padding:8px 4px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;box-sizing:border-box!important;line-height:1.3!important}
+#ab-prep-ui .ab-prep-btns button small{white-space:normal!important;line-height:1.35!important}
+#ab-prep-ui .ab-prep-note{font-size:12.5px!important;line-height:1.65!important;margin-bottom:10px!important;word-break:normal!important}
+/* 1対1: ユニット中心を下げ、リング/影をゲージの下（足元）へ分離 */
+#ab-field.ev-duel .ab-unit{margin-top:-104px!important}
+#ab-field.ev-duel .ab-unit .ab-ring{bottom:-38px!important;width:104px!important;height:26px!important}
+#ab-field.ev-duel .ab-unit .ab-shadow{bottom:-36px!important;width:96px!important;height:22px!important}
+#ab-field.ev-duel .ab-unit .ab-power-num{margin-top:4px!important}
+</style>
+<script id="evprep-fix-20261217-js">
+(function(){try{
+if(window.__EVPREP_FIX)return;window.__EVPREP_FIX=true;
+function isDuel(){
+  return typeof AB!=="undefined"&&AB&&AB.ep&&String(AB.ep.id).indexOf("EVENT-")===0&&AB.units&&
+    AB.units.filter(function(u){return u.side==="ally"&&!u.kaeruClone&&!u.kaeruSusanoo&&!u.yggTree;}).length===1&&
+    AB.units.filter(function(u){return u.side==="enemy";}).length===1;
+}
+function placeDuel(){
+  var field=document.getElementById("ab-field");
+  if(!field)return;
+  if(!isDuel()){field.classList.remove("ev-duel");return;}
+  field.classList.add("ev-duel");
+  AB.units.forEach(function(u){
+    u.homeX=(u.side==="ally"?27:73);u.homeY=60;
+    if(!AB.running){u.x=u.homeX;u.y=u.homeY;}
+    if(typeof abPlace==="function")abPlace(u);
+  });
+}
+if(typeof window.initAutoBattle==="function"&&!window.initAutoBattle.__evprep){
+  var origInit=window.initAutoBattle;
+  var wrappedInit=function(ep,demo){
+    var r=origInit.apply(this,arguments);
+    placeDuel();
+    return r;
+  };
+  wrappedInit.__evprep=true;window.initAutoBattle=wrappedInit;
+  try{initAutoBattle=wrappedInit;}catch(e){}
+}
+if(typeof window.abPositions==="function"&&!window.abPositions.__evprep){
+  var origPos=window.abPositions;
+  var wrappedPos=function(){
+    var r=origPos.apply(this,arguments);
+    if(typeof AB!=="undefined"&&AB&&!AB.running)placeDuel();
+    return r;
+  };
+  wrappedPos.__evprep=true;window.abPositions=wrappedPos;
+  try{abPositions=wrappedPos;}catch(e){}
+}
+}catch(e){try{console.error("evprep-fix",e);}catch(_){}}
 })();
 </script>
 
