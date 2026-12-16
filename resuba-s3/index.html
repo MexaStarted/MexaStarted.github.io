@@ -5812,7 +5812,7 @@ function abSS3ApplyPassive(u){
   u.atk*=200;u.maxhp*=200;u.hp*=200;u.spd*=200;
   if(u.godDevReality){u.godDevReality.atkBefore*=200;u.godDevReality.hpBefore*=200;u.hp=1;} /* god-developer-implement-20261215 */
   u.crit=Math.min(.95,(u.crit||0)*200);u.dodge=Math.min(.95,(u.dodge||0)*200);
-  u.def=Math.min(.82,1-(1-(u.def||0))/200);
+  u.def=Math.min(.70,1-(1-(u.def||0))/200);
   u.range=Math.min(40,(u.range||0)*2);
   if(u.el){const face=u.el.querySelector(".ab-face");if(face)face.classList.add("uchi-aura");}
   abNum(u,"🌟 全ステータス200倍！","buff",{keep:true});
@@ -6730,7 +6730,7 @@ function abGodDevManifest(u){
     m.maxhp=Math.min(1e300,m.maxhp*1e8);
     m.godDevHpBypass=true;m.hp=Math.min(m.maxhp,m.hp*1e8);m.godDevHpBypass=false;
     m.spd*=1e8;
-    m.def=Math.min(.82,m.def*1e8);m.crit=Math.min(.95,m.crit*1e8);m.dodge=Math.min(.95,m.dodge*1e8);
+    m.def=Math.min(.70,m.def*1e8);m.crit=Math.min(.95,m.crit*1e8);m.dodge=Math.min(.95,m.dodge*1e8);
     abNum(m,"✨ ステータス1億倍","buff",{keep:true});
   });
   try{sfx.ult();}catch(e){}
@@ -6968,7 +6968,7 @@ function abEarthApplyMult(u){
   u.godDevHpBypass=true;u.hp=Math.min(u.maxhp,u.hp*ratio);u.godDevHpBypass=false;
   u.spd*=ratio;
   const b=u.earthBase||{def:u.def,crit:u.crit,dodge:u.dodge};
-  u.def=Math.min(.82,b.def*mult);u.crit=Math.min(.95,b.crit*mult);u.dodge=Math.min(.95,b.dodge*mult);
+  u.def=Math.min(.70,b.def*mult);u.crit=Math.min(.95,b.crit*mult);u.dodge=Math.min(.95,b.dodge*mult);
 }
 function abEarthAbsorb(u,amount){
   if(!(amount>0))return;
@@ -7418,10 +7418,11 @@ function abTakeshiUlt(u){ /* takeshi-ult-20261216: 防御無視9000%＋与ダメ
     abNum(t,"🌈 月虹・片割れ月 -"+abFmt(amount),"crit",{keep:true});
     if(t.hp<=0)abJogenKill(u,t,"🌈 月虹・片割れ月");
   }
-  /* 与えたダメージの数値分だけ防御力に加算（defは軽減率のため上限0.99で頭打ち、累計は保持） */
-  u.takeshiDefBonus=(u.takeshiDefBonus||0)+dealt;
-  u.def=Math.min(.99,(u.def||0)+dealt);
-  if(dealt>0)abNum(u,"🛡️ 防御力 +"+abFmt(dealt),"buff",{keep:true});
+  /* stat-cap-20261216: 与えたダメージ分だけ防御力に加算。防御最大100万・軽減率上限70% */
+  const _takeshiDefBefore=u.takeshiDefBonus||0;
+  u.takeshiDefBonus=Math.min(1000000,_takeshiDefBefore+dealt);
+  u.def=Math.min(.70,(u.def||0)+dealt);
+  if(u.takeshiDefBonus>_takeshiDefBefore)abNum(u,"🛡️ 防御力 +"+abFmt(u.takeshiDefBonus-_takeshiDefBefore),"buff",{keep:true});
   /* 全ての技のクールタイムを0に */
   ["takeshiCd1","takeshiCd2","takeshiCd3","takeshiCd4","takeshiCd5","takeshiCd5b","takeshiCd6","takeshiCd7","takeshiCd8","takeshiCd9","takeshiCd10","takeshiCd11"].forEach(k=>u[k]=0);
   u.skillCd=0;
@@ -7510,7 +7511,7 @@ function abUchichinUlt(u){
     u.uchiTransformed=true;
     u.atk*=51;u.maxhp*=51;u.hp*=51;u.spd*=51; /* +5000%（スーパーサイヤ人50倍） */
     u.crit=Math.min(.95,(u.crit||0)*51);u.dodge=Math.min(.95,(u.dodge||0)*51);
-    u.def=Math.min(.82,1-(1-(u.def||0))/51);
+    u.def=Math.min(.70,1-(1-(u.def||0))/51);
     u.ult="元気玉";
     abLog(u.name+"「変身！伝説のスーパーサイヤ人」！！全ステータス5000%上昇、金色のオーラを纏った！以降の必殺は「元気玉」！");
     abNum(u,"🌟 変身！全ステータス+5000%","buff");
@@ -8537,14 +8538,14 @@ function applyPartyToBattle(isQuest){
     const rmMul=.85+rm*.35,awMul=awakeMul(cid);
     const hkMul=(S.hatake&&S.hatake.aff&&S.hatake.aff[cid]>=100)?2:1; /* hatake-20261215: 好感度100で基礎+100% */
     u.maxhp*=rmMul*lvMul*awMul*hkMul;u.atk*=rmMul*lvMul*awMul*hkMul;
-    if(awakeLv(cid)>0){u.def=Math.min(.75,u.def+.02*awakeLv(cid));u.crit=Math.min(.95,u.crit+.015*awakeLv(cid));u.dodge=Math.min(.7,u.dodge+.01*awakeLv(cid));u.spd*=1+.03*awakeLv(cid);}
+    if(awakeLv(cid)>0){u.def=Math.min(.70,u.def+.02*awakeLv(cid));u.crit=Math.min(.95,u.crit+.015*awakeLv(cid));u.dodge=Math.min(.7,u.dodge+.01*awakeLv(cid));u.spd*=1+.03*awakeLv(cid);}
     const eq=S.equipped[cid]||{};
     u.sgAbilities=[];
     u.sgLR=!!(eq.weapon&&EQUIP[eq.weapon]&&EQUIP[eq.weapon].rarity==="LR");
     Object.values(eq).forEach(eid=>{
       const e=EQUIP[eid];if(!e)return;
       const st=equipStats(e,equipLv(eid));
-      u.atk+=st.atk*100;u.maxhp+=st.hp*100;u.def=Math.min(.72,u.def+st.def);
+      u.atk+=st.atk*100;u.maxhp+=st.hp*100;u.def=Math.min(.70,u.def+st.def);
       if(e.ability)u.sgAbilities.push(e.ability);
     });
     u.hp=u.maxhp;
@@ -8604,9 +8605,9 @@ function lrOpening(){ /* atk-cap-50-20261216: 開始時攻撃力上限50、HP防
       else if(ab.type==="defBreak"){enemies.forEach(t=>t.def=Math.max(0,t.def-.35));abLog("敵全員の防御ダウン！");}
       else if(ab.type==="shield"){allies.forEach(m=>m.shield=Math.min(m.maxhp*.5,Math.max(m.shield,m.maxhp*.5)));abLog("味方全員にバリア！");}
       else if(ab.type==="revive"){allies.forEach(m=>m.sgRevive=true);abLog("味方全員に復活の加護！");}
-      else if(ab.type==="allBuff"){u.atk*=1.8;u.def=Math.min(.75,u.def+.2);u.crit=Math.min(.95,u.crit+.3);u.dodge=Math.min(.7,u.dodge+.25);abLog(u.name+" 全能力大幅UP！");}
+      else if(ab.type==="allBuff"){u.atk*=1.8;u.def=Math.min(.70,u.def+.2);u.crit=Math.min(.95,u.crit+.3);u.dodge=Math.min(.7,u.dodge+.25);abLog(u.name+" 全能力大幅UP！");}
       else if(ab.type==="xrWeapon"){u.xrWeapon=true;enemies.forEach(t=>t.passiveOffT=10);abLog(u.name+" XR終焉剣！敵パッシブ10秒無効化");if(window.__xrEquipFx)__xrEquipFx("宇宙崩壊の終焉剣");}
-      else if(ab.type==="xrHead"){u.xrHead=true;u.xrHeadUsed=false;allies.forEach(m=>m.def=Math.min(.9,m.def*1.5));abLog(u.name+" XR王冠！被ダメ90%軽減");if(window.__xrEquipFx)__xrEquipFx("無限城の王冠");}
+      else if(ab.type==="xrHead"){u.xrHead=true;u.xrHeadUsed=false;allies.forEach(m=>m.def=Math.min(.70,m.def*1.5));abLog(u.name+" XR王冠！被ダメ90%軽減");if(window.__xrEquipFx)__xrEquipFx("無限城の王冠");}
       else if(ab.type==="xrBody"){u.xrBody=true;u.maxhp*=3;u.hp=u.maxhp;abLog(u.name+" XR天地創造の鎧！最大HP+200%");if(window.__xrEquipFx)__xrEquipFx("天地創造の鎧");}
       else if(ab.type==="xrArms"){u.xrArms=true;u.spd*=2;abLog(u.name+" XR次元断裂の籠手！攻撃速度+100%・全体攻撃");if(window.__xrEquipFx)__xrEquipFx("次元断裂の籠手");}
       else if(ab.type==="xrLegs"){u.xrLegs=true;u.dodge=Math.min(.95,u.dodge+.5);abLog(u.name+" XR光速のブーツ！回避+50%");if(window.__xrEquipFx)__xrEquipFx("光速のブーツ");}
@@ -8886,7 +8887,7 @@ function startFree(charId){
     const rm=RARITY_MUL[r];
     /* free-battle-boost-20261214: HP・防御は規格外、攻撃は長期戦で耐えられる水準 */
     boss.maxhp*=rm*.55*t.mul;boss.atk*=rm*.5*t.atk;boss.hp=boss.maxhp;
-    boss.def=Math.min(.72,boss.def+t.def);boss.crit=Math.min(.6,boss.crit+.10);boss.spd*=1.15;
+    boss.def=Math.min(.70,boss.def+t.def);boss.crit=Math.min(.6,boss.crit+.10);boss.spd*=1.15;
     AB.units.filter(u=>u.side==="enemy"&&u.idx>0).forEach(u=>{
       u.maxhp*=t.mul*.5;u.atk*=t.atk;u.hp=u.maxhp;
       u.def=Math.min(.65,u.def+t.def*.6);u.crit=Math.min(.55,u.crit+.06);
@@ -9492,8 +9493,8 @@ if(typeof abIsKusobaka==="function"&&abIsKusobaka(dst)&&src.side!==dst.side&&!op
     const _dealt=Math.max(0,_beforeHp-dst.hp);
     if(_dealt>0){
       const _gain=_dealt*99; /* 実質被ダメージは残り1%＝変換分はその99倍 */
-      dst.kusoDefBonus=(dst.kusoDefBonus||0)+_gain;
-      dst.def=Math.min(.99,(dst.def||0)+_gain);
+      dst.kusoDefBonus=Math.min(1000000,(dst.kusoDefBonus||0)+_gain); /* stat-cap-20261216: 防御最大100万 */
+      dst.def=Math.min(.70,(dst.def||0)+_gain); /* stat-cap-20261216: 軽減率上限70% */
       const _now=AB.elapsed||0;
       if(!dst.kusoDefShownAt||_now>=dst.kusoDefShownAt+5){
         dst.kusoDefShownAt=_now;
@@ -9551,7 +9552,7 @@ if(dst.kaeruSusanoo&&src.side!==dst.side)m*=.2; /* kaeruchan-implement-20261214:
 if(dst.frogHostBy&&dst.frogHostBy.alive&&src.side!==dst.side)m*=.5; /* frog-possess-20261214: 憑依先の被ダメージ50%軽減 */ /* god-passive-20261214: GOD被ダメージ常時50%軽減 */
 src.atk*=statMul(src,"atk");
 src.crit=Math.max(0,Math.min(.95,src.crit+(statMul(src,"crit")-1)*.55));
-dst.def=Math.max(0,Math.min((typeof abIsKusobaka==="function"&&abIsKusobaka(dst)&&(dst.kusoDefBonus||0)>0)?.99:.82,dst.def+(statMul(dst,"def")-1)*.55)); /* kusobaka-20261216 */
+dst.def=Math.max(0,Math.min(.70,dst.def+(statMul(dst,"def")-1)*.55)); /* kusobaka-20261216 / stat-cap-20261216: 軽減率上限70% */
 dst.dodge=Math.max(0,Math.min(.82,dst.dodge+(statMul(dst,"dodge")-1)*.5));
 let r=0;
 try{r=_abDamage(src,dst,m,opts);}finally{
@@ -9637,7 +9638,7 @@ abNum(u,"🌟 "+p.name+" 攻撃アップ","buff");
 if(wasAlive&&!dst.alive&&sp.type==="uchichinHero"&&src.alive&&src.side!==dst.side){
 src.atk*=1.5;abNum(src,"🐄 攻撃力+50%","buff");abLog(src.name+" は敵を倒し、攻撃力が50%上昇した！（歴戦の勇者）");}
 if(dp.type==="uchichinHero"&&!dst.uchichinRevived&&dst.hp<dst.maxhp*.5&&AB.cfg.mode!=="eden"){
-dst.uchichinRevived=true;dst.alive=true;dst.hp=dst.maxhp;dst.def=Math.min(.82,(save.def||dst.def)*2);
+dst.uchichinRevived=true;dst.alive=true;dst.hp=dst.maxhp;dst.def=Math.min(.70,(save.def||dst.def)*2);
 abNum(dst,"🐄 歴戦の勇者！全回復","heal");abLog(dst.name+"「歴戦の勇者」発動！HPを100%回復し、防御力が100%上昇した！");}
 if(wasAlive&&!dst.alive&&dst.frogHostBy)frogHostDied(dst); /* frog-possess-20261214 */
 if(wasAlive&&!dst.alive&&typeof abKaeruOnDeath==="function")abKaeruOnDeath(dst); /* kaeruchan-implement-20261214 */
@@ -9760,7 +9761,7 @@ const host=mates.slice().sort((a,b)=>(b.atk*statMul(b,"atk"))-(a.atk*statMul(a,"
 u.frogSpirit=true;u.frogHost=host;u.frogStunT=10;host.frogHostBy=u;
 const hpGain=u.maxhp*.4;host.maxhp+=hpGain;host.hp+=hpGain;
 host.atk+=u.atk*.4;
-host.def=Math.min(.82,host.def+u.def*.4);
+host.def=Math.min(.70,host.def+u.def*.4);
 host.spd+=u.spd*.4;
 host.crit=Math.min(.95,host.crit+u.crit*.4);
 host.dodge=Math.min(.82,host.dodge+u.dodge*.4);
@@ -11998,7 +11999,7 @@ try{
    if(mode==="lose"||mode==="eden"||mode==="seal")return;
    AB.units.forEach(u=>{
     if(u.side==="ally"){
-     if(u.kind==="tank")u.def=Math.min(.75,u.def+.02);
+     if(u.kind==="tank")u.def=Math.min(.70,u.def+.02);
      if(u.kind==="healer")u.ultGauge=Math.min(100,u.ultGauge+12);
      if(u.kind==="ranged")u.crit=Math.min(.9,u.crit+.02);
     }else{
@@ -12226,7 +12227,7 @@ setInterval(()=>{try{
 }catch(e){}},350);
 try{const _init=initAutoBattle;initAutoBattle=function(ep,demo){_init(ep,demo);try{
  const mode=AB.cfg&&AB.cfg.mode;if(mode==="lose"||mode==="eden"||mode==="seal")return;
- AB.units.forEach(u=>{u.crit=Math.min(.85,u.crit||0);u.dodge=Math.min(.75,u.dodge||0);u.def=Math.min(.75,u.def||0);
+ AB.units.forEach(u=>{u.crit=Math.min(.85,u.crit||0);u.dodge=Math.min(.75,u.dodge||0);u.def=Math.min(.70,u.def||0);
   if(u.side==="ally"&&u.kind==="ranged")u.spd=(u.spd||8)*1.02;
   if(u.side!=="ally")u.maxhp=Math.round(u.maxhp*.99),u.hp=Math.min(u.hp,u.maxhp);});
  if(typeof abUpdateBars==="function")abUpdateBars();}catch(e){}};
@@ -12761,7 +12762,7 @@ setInterval(()=>{try{const scr=$("#scr-auto");if(!scr||!scr.classList.contains("
 try{const _init6=initAutoBattle;initAutoBattle=function(ep,demo){_init6(ep,demo);try{
  const mode=AB.cfg&&AB.cfg.mode;if(mode==="lose"||mode==="eden"||mode==="seal")return;
  AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.60,u.crit||0);
-  u.def=Math.min(.75,Math.max(0,u.def||0));
+  u.def=Math.min(.70,Math.max(0,u.def||0));
   if(u.side==="ally"){if(u.kind==="tank")u.spd=+(u.spd*1.02).toFixed(2);
    if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(2);
    if(u.kind==="healer")u.ultGauge=Math.min(100,(u.ultGauge||0)+3);}
@@ -12936,10 +12937,10 @@ try{const _init7=initAutoBattle;initAutoBattle=function(ep,demo){_init7(ep,demo)
  const mode=AB.cfg&&AB.cfg.mode;if(mode==="lose"||mode==="eden"||mode==="seal")return;
  AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.58,u.crit||0);
   u.dodge=Math.min(u.side==="ally"?.75:.68,u.dodge||0);
-  u.def=Math.min(.75,Math.max(0,u.def||0));
+  u.def=Math.min(.70,Math.max(0,u.def||0));
   u.spd=Math.min(15.5,Math.max(4,u.spd||8));
   if(u.side==="ally"){if(u.kind==="ranged")u.spd=+(u.spd*1.01).toFixed(2);
-   if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
+   if(u.kind==="tank")u.def=Math.min(.70,(u.def||0)+.01);
    if(u.kind==="healer")u.maxhp=Math.round(u.maxhp*1.01),u.hp=Math.min(u.maxhp,u.hp+Math.round(u.maxhp*.01));}
   else{u.atk=+(u.atk*.998).toFixed(3);}});
  if(typeof abUpdateBars==="function")abUpdateBars();}catch(e){}};
@@ -13116,7 +13117,7 @@ try{const _init8=initAutoBattle;initAutoBattle=function(ep,demo){_init8(ep,demo)
  const mode=AB.cfg&&AB.cfg.mode;if(mode==="lose"||mode==="eden"||mode==="seal")return;
  AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.57,u.crit||0);
   u.dodge=Math.min(u.side==="ally"?.75:.67,u.dodge||0);
-  u.def=Math.min(.75,Math.max(0,u.def||0));
+  u.def=Math.min(.70,Math.max(0,u.def||0));
   u.spd=Math.min(15.4,Math.max(4.1,u.spd||8));
   if(u.side==="ally"){if(u.kind==="melee")u.atk=+(u.atk*1.01).toFixed(3);
    if(u.kind==="tank")u.maxhp=Math.round(u.maxhp*1.01),u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));
@@ -13297,7 +13298,7 @@ try{const _init9=initAutoBattle;initAutoBattle=function(ep,demo){_init9(ep,demo)
  const mode=AB.cfg&&AB.cfg.mode;if(mode==="lose"||mode==="eden"||mode==="seal")return;
  AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.56,u.crit||0);
   u.dodge=Math.min(u.side==="ally"?.75:.66,u.dodge||0);
-  u.def=Math.min(.75,Math.max(0,u.def||0));
+  u.def=Math.min(.70,Math.max(0,u.def||0));
   u.spd=Math.min(15.3,Math.max(4.2,u.spd||8));
   if(u.side==="ally"){if(u.kind==="buffer")u.gauge=Math.min(100,(u.gauge||0)+3);
    if(u.kind==="debuffer")u.atk=+(u.atk*1.01).toFixed(3);
@@ -13472,7 +13473,7 @@ try{const _init10=initAutoBattle;initAutoBattle=function(ep,demo){_init10(ep,dem
  const mode=AB.cfg&&AB.cfg.mode;if(mode==="lose"||mode==="eden"||mode==="seal")return;
  AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.55,u.crit||0);
   u.dodge=Math.min(u.side==="ally"?.75:.65,u.dodge||0);
-  u.def=Math.min(.75,Math.max(0,u.def||0));
+  u.def=Math.min(.70,Math.max(0,u.def||0));
   u.spd=Math.min(15.2,Math.max(4.3,u.spd||8));
   if(u.side==="ally"){if(u.kind==="tank")u.maxhp=Math.round(u.maxhp*1.01),u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));
    if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+3);
@@ -13650,9 +13651,9 @@ try{const _init11=initAutoBattle;initAutoBattle=function(ep,demo){_init11(ep,dem
  const mode=AB.cfg&&AB.cfg.mode;if(mode==="lose"||mode==="eden"||mode==="seal")return;
  AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.54,u.crit||0);
   u.dodge=Math.min(u.side==="ally"?.75:.64,u.dodge||0);
-  u.def=Math.min(.75,Math.max(0,u.def||0));
+  u.def=Math.min(.70,Math.max(0,u.def||0));
   u.spd=Math.min(15.1,Math.max(4.4,u.spd||8));
-  if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
+  if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.70,(u.def||0)+.01);
    if(u.kind==="healer")u.maxhp=Math.round(u.maxhp*1.01),u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));
    if(u.kind==="ranged")u.gauge=Math.min(100,(u.gauge||0)+2);}
   else{u.atk=+(u.atk*.994).toFixed(3);}});
@@ -13831,7 +13832,7 @@ try{const _init12=initAutoBattle;initAutoBattle=function(ep,demo){_init12(ep,dem
  if(mode==="lose"||mode==="eden"||mode==="seal")return;
  AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.53,u.crit||0);
   u.dodge=Math.min(u.side==="ally"?.75:.63,u.dodge||0);
-  u.def=Math.min(.75,Math.max(0,u.def||0));
+  u.def=Math.min(.70,Math.max(0,u.def||0));
   u.spd=Math.min(15,Math.max(4.5,u.spd||8));
   if(u.side==="ally"){if(u.kind==="tank")u.maxhp=Math.round(u.maxhp*1.01),u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));
    if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -14034,7 +14035,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.52,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.62,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(14.9,Math.max(4.6,u.spd||8));
 if(u.side==="ally"){if(u.kind==="ranged")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="melee")u.atk=+(u.atk*1.01).toFixed(3);
@@ -14225,9 +14226,9 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.51,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.61,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(14.8,Math.max(4.7,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
+if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.70,(u.def||0)+.01);
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*.991).toFixed(3);}});
@@ -14444,7 +14445,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.50,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.60,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(14.7,Math.max(4.8,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank")u.maxhp=Math.round((u.maxhp||u.hp||1)*1.01);
 if(u.kind==="healer")u.atk=+(u.atk*1.01).toFixed(3);
@@ -14617,9 +14618,9 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.49,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.59,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(14.6,Math.max(4.9,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
+if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.70,(u.def||0)+.01);
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*.989).toFixed(3);}});
@@ -14791,7 +14792,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.48,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.58,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(14.5,Math.max(5,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round((u.maxhp||u.hp)*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.atk=+(u.atk*1.01).toFixed(3);
@@ -14967,9 +14968,9 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.47,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.57,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(14.4,Math.max(5.1,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
+if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.70,(u.def||0)+.01);
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*.987).toFixed(3);}});
@@ -15143,7 +15144,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.46,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.56,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(14.3,Math.max(5.2,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.atk=+(u.atk*1.01).toFixed(3);
@@ -15319,9 +15320,9 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.45,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.55,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(14.2,Math.max(5.3,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
+if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.70,(u.def||0)+.01);
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*.985).toFixed(3);}});
@@ -15497,7 +15498,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.44,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.54,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(14.1,Math.max(5.4,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.atk=+(u.atk*1.01).toFixed(3);
@@ -15678,9 +15679,9 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.43,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.53,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(14,Math.max(5.5,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
+if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.70,(u.def||0)+.01);
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="ranged")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*.983).toFixed(3);}});
@@ -15862,7 +15863,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.42,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.52,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(13.9,Math.max(5.6,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.atk=+(u.atk*1.01).toFixed(3);
@@ -16044,9 +16045,9 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.41,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.51,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(13.8,Math.max(5.7,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
+if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.70,(u.def||0)+.01);
 if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="melee")u.gauge=Math.min(100,(u.gauge||0)+2);}
 else{u.atk=+(u.atk*1.004).toFixed(3);}});
@@ -16227,7 +16228,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.40,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.50,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(13.7,Math.max(5.8,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -16410,9 +16411,9 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.39,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.49,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(13.6,Math.max(5.9,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
+if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.70,(u.def||0)+.01);
 if(u.kind==="healer")u.atk=+(u.atk*1.01).toFixed(3);
 if(u.kind==="melee")u.gauge=Math.min(100,(u.gauge||0)+2);}
 else{u.atk=+(u.atk*1.002).toFixed(3);}});
@@ -16594,7 +16595,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.38,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.48,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(13.5,Math.max(6,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -16776,7 +16777,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.37,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.47,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(13.4,Math.max(6.1,u.spd||8));
 if(u.side==="ally"){if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="buffer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -16958,7 +16959,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.36,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.46,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(13.3,Math.max(6.2,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -17142,9 +17143,9 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.35,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.45,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(13.2,Math.max(6.3,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
+if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.70,(u.def||0)+.01);
 if(u.kind==="debuffer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="buffer")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0010).toFixed(3);}});
@@ -17325,7 +17326,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.34,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.44,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(13.1,Math.max(6.4,u.spd||8));
 if(u.side==="ally"){if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="melee")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -17508,9 +17509,9 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.33,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.43,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(13.0,Math.max(6.5,u.spd||8));
-if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.75,(u.def||0)+.01);
+if(u.side==="ally"){if(u.kind==="tank")u.def=Math.min(.70,(u.def||0)+.01);
 if(u.kind==="buffer")u.gauge=Math.min(100,(u.gauge||0)+2);
 if(u.kind==="attacker")u.atk=+(u.atk*1.01).toFixed(3);}
 else{u.atk=+(u.atk*1.0008).toFixed(3);}});
@@ -17691,7 +17692,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.32,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.42,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(12.9,Math.max(6.6,u.spd||8));
 if(u.side==="ally"){if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="debuffer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -17874,7 +17875,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.31,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.41,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(12.8,Math.max(6.7,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="attacker")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -18057,7 +18058,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.30,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.40,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(12.7,Math.max(6.8,u.spd||8));
 if(u.side==="ally"){if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="buffer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -18240,7 +18241,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.29,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.39,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(12.6,Math.max(6.9,u.spd||8));
 if(u.side==="ally"){if(u.kind==="debuffer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="tank")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -18423,7 +18424,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.28,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.38,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(12.5,Math.max(7.0,u.spd||8));
 if(u.side==="ally"){if(u.kind==="attacker"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -18606,7 +18607,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.27,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.37,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(12.4,Math.max(7.1,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="buffer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -18789,7 +18790,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.26,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.36,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(12.3,Math.max(7.2,u.spd||8));
 if(u.side==="ally"){if(u.kind==="healer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="debuffer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -18972,7 +18973,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.26,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.36,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(12.3,Math.max(7.2,u.spd||8));
 if(u.side==="ally"){if(u.kind==="tank"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="buffer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -19155,7 +19156,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.26,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.36,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(12.3,Math.max(7.2,u.spd||8));
 if(u.side==="ally"){if(u.kind==="debuffer"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="tank")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -19338,7 +19339,7 @@ const mode=window.AB&&AB.cfg&&AB.cfg.mode;
 if(mode==="lose"||mode==="eden"||mode==="seal")return;
 AB.units.forEach(u=>{u.crit=Math.min(u.side==="ally"?.85:.26,u.crit||0);
 u.dodge=Math.min(u.side==="ally"?.75:.36,u.dodge||0);
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(12.3,Math.max(7.2,u.spd||8));
 if(u.side==="ally"){if(u.kind==="attacker"){u.maxhp=Math.round(u.maxhp*1.01);u.hp=Math.min(u.maxhp,Math.round(u.hp*1.01));}
 if(u.kind==="healer")u.gauge=Math.min(100,(u.gauge||0)+2);
@@ -19615,7 +19616,7 @@ c.classList.toggle("u43-ultready",uw>=99);});
 function capUnit(u){
 u.crit=Math.min(u.side==="ally"?.85:.26,Math.max(0,u.crit||0));
 u.dodge=Math.min(u.side==="ally"?.75:.36,Math.max(0,u.dodge||0));
-u.def=Math.min(.75,Math.max(0,u.def||0));
+u.def=Math.min(.70,Math.max(0,u.def||0));
 u.spd=Math.min(12.3,Math.max(7.2,u.spd||8));
 if(u.side==="ally"&&u.maxhp>0&&u.hp/u.maxhp<=.3&&!u.__u43comeback){
 u.__u43comeback=1;u.gauge=Math.min(100,(u.gauge||0)+6);}
@@ -27538,7 +27539,7 @@ function scaleEnemies(f){
   foes.forEach(function(u){
     u.maxhp=avgHp*mul;u.hp=u.maxhp;
     u.atk=avgAtk*mul;
-    u.def=Math.min(.72,avgDef);
+    u.def=Math.min(.70,avgDef);
     u.spd=avgSpd;
     u.boss=(u.idx===0);
     u.sgCharId=foeIds[u.idx];u.sgCodexId=u.sgCharId;
@@ -32160,9 +32161,9 @@ if(sec&&game&&sec.parentElement!==game)game.appendChild(sec);
 </style>
 <!-- arena-20261216: 闘技場（たろ指示 2026-12-16 21:06）
      メイン画面パネル→闘技場トップ（SSR以上カード一覧）→VS確認→バトル→結果→闘技場へ戻る。
-     敵は単体のみ。敵味方ともHP100億・攻撃力10・防御100億、その他全ステータス均一で開始。
+     敵は単体のみ。敵味方ともHP1000万・攻撃力10・防御100万、その他全ステータス均一で開始。
      装備不可（装備能力・LR武器・クソダサバッチは発動しない）。編成画面のパーティで挑む。
-     防御は内部的には軽減率のため、名目防御100億（arenaDef）を保持しつつ実効defは全員一律0.5
+     防御は内部的には軽減率のため、名目防御100万（arenaDef）を保持しつつ実効defは全員一律0.5
      （精神と時の部屋「全ステ一律100」でdef=.5とした既存方式に合わせる）。 -->
 <style id="arena-20261216-style">
 #scr-arena.active{position:fixed!important;left:0!important;right:0!important;top:57px!important;bottom:0!important;height:auto!important;width:100%!important;max-width:480px!important;margin:0 auto!important;display:flex!important;flex-direction:column!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;z-index:30!important;background:linear-gradient(180deg,#141026,#070714 58%,#04050d)!important}
@@ -32217,7 +32218,7 @@ if(sec&&game&&sec.parentElement!==game)game.appendChild(sec);
 (function(){
 try{
 if(window.__ARENA)return;
-var HP=10000000000,ATK=10,DEF=10000000000,DEF_RATE=.5;
+var HP=10000000,ATK=10,DEF=1000000,DEF_RATE=.5; /* stat-cap-20261216: 闘技場のみHP1000万、防御100万・軽減率上限70%以内 */
 var state={active:false,enemyId:null,filter:"ALL",query:"",shown:90};
 function esc(t){return String(t).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function save(){return (window.SG&&SG.save)||null;}
@@ -32280,9 +32281,9 @@ function render(){
  body.innerHTML=
   '<div class="ar-hero"><img data-arena-img="img/panel-arena.txt" alt=""><span class="shade"></span><span class="tx"><b>🏟️ 闘技場</b><small>敵は単体のみ。育成も装備も関係ない、<br>純粋な技とパッシブの勝負。</small></span></div>'
   +'<div class="ar-rules">'
-  +'<div class="ar-rule"><small>HP（全員）</small><b>100億</b></div>'
+  +'<div class="ar-rule"><small>HP（全員）</small><b>1000万</b></div>'
   +'<div class="ar-rule"><small>攻撃力（全員）</small><b>10</b></div>'
-  +'<div class="ar-rule"><small>防御（全員）</small><b>100億</b></div>'
+  +'<div class="ar-rule"><small>防御（全員）</small><b>100万</b></div>'
   +'</div>'
   +'<div class="ar-party"><div class="grow"><b>挑戦パーティ（編成画面）</b><div class="names">'+esc(partyNames||"編成がありません")+'</div></div>'
   +'<button type="button" class="sg-btn" id="arena-formation">編成を変更</button></div>'
@@ -32326,7 +32327,7 @@ function openVs(charId){
   +'<div class="vs"><div class="side"><span class="emo">👥</span><b>挑戦パーティ '+p.length+'体</b><small>'+partyHtml+'</small></div>'
   +'<div class="mark">VS</div>'
   +'<div class="side"><span class="emo">'+esc(c.emoji||"❓")+'</span><b>'+esc(c.name)+'</b><small>敵は単体のみ</small></div></div>'
-  +'<p class="sg-note">全員 HP100億／攻撃力10／防御100億、その他ステータスも全て同じで開始します。装備・レベル・覚醒・バッチは反映されません。</p>'
+  +'<p class="sg-note">全員 HP1000万／攻撃力10／防御100万、その他ステータスも全て同じで開始します。装備・レベル・覚醒・バッチは反映されません。</p>'
   +'<button id="arena-start">⚔️ 戦闘開始</button><button id="arena-close">キャンセル</button></div></div>';
  pop.classList.add("on");imgLoad(pop);
  document.getElementById("arena-close").addEventListener("click",function(){pop.classList.remove("on");});
@@ -32365,7 +32366,7 @@ function startArena(charId){
   allies:p.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
   enemies:[(window.__AB_ID&&__AB_ID[charId])||"x-"+charId],
   enemyNames:[c.name],
-  note:"闘技場：敵は単体のみ。全員HP100億・攻撃力10・防御100億、その他も全ステ均一。装備不可。",
+  note:"闘技場：敵は単体のみ。全員HP1000万・攻撃力10・防御100万、その他も全ステ均一。装備不可。",
   winSub:c.name+" を倒した！ 闘技場勝利。",loseSub:c.name+" に敗れた……。編成を変えて再挑戦しよう。"};
  try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
  initAutoBattle({id:"ARENA",title:"闘技場 "+c.name,pre:[],post:[],ending:null},false);
@@ -32375,7 +32376,7 @@ function startArena(charId){
  var note=document.getElementById("ab-prep-note");
  if(note)note.textContent=AB_CONFIGS["ARENA"].note;
  try{abRenderUnits();abUpdatePower();}catch(e){}
- if(typeof abLog==="function")abLog("🏟️ 闘技場 ― "+c.name+"（単体）／全員HP100億・攻撃10・防御100億・装備不可");
+ if(typeof abLog==="function")abLog("🏟️ 闘技場 ― "+c.name+"（単体）／全員HP1000万・攻撃10・防御100万・装備不可");
  setTimeout(function(){
   if(!state.active||AB.over)return;
   try{abStart();}catch(e){}
@@ -32522,6 +32523,87 @@ document.addEventListener("click",function(e){
 },true);
 window.__EVDEBUG_FIX_API={version:"20261216"};
 }catch(e){try{console.error("evdebug-fix",e);}catch(_){}}})();
+</script>
+
+<!-- stat-cap-20261216: ステータス上限（たろ指示 2026-12-16 21:15-21:16、訂正2含む）
+     通常モード: HP最大100万・防御最大100万・防御軽減率上限70%。
+     闘技場のみ: HP1000万均一・防御100万（実効def=.5で軽減率上限70%以内）。
+     被ダメージ99%カット等のカット効果は防御軽減とは別枠として維持する。 -->
+<script id="stat-cap-20261216-js">
+(function(){try{
+if(window.__STAT_CAP)return;
+var HP_CAP=1000000,ARENA_HP_CAP=10000000,DEF_CAP=1000000,DEF_RATE_CAP=.70;
+function finite(v){return typeof v==="number"&&isFinite(v);}
+function isArena(u){
+  return !!((u&&u.arena)||(typeof AB!=="undefined"&&AB&&AB.ep&&AB.ep.id==="ARENA"));
+}
+function clampUnit(u){
+  if(!u||typeof u!=="object")return u;
+  var hpCap=isArena(u)?ARENA_HP_CAP:HP_CAP;
+  if(finite(u.maxhp)&&u.maxhp>hpCap){
+    var ratio=hpCap/u.maxhp;
+    if(finite(u.hp))u.hp*=ratio; /* 現在HP割合を保って上限へ圧縮 */
+    u.maxhp=hpCap;
+  }
+  if(finite(u.hp)){
+    u.hp=Math.min(u.hp,hpCap);
+    if(finite(u.maxhp)&&u.maxhp>0)u.hp=Math.min(u.hp,u.maxhp);
+  }
+  if(finite(u.def))u.def=Math.max(0,Math.min(DEF_RATE_CAP,u.def));
+  if(finite(u.arenaDef))u.arenaDef=Math.max(0,Math.min(DEF_CAP,u.arenaDef));
+  if(isArena(u)){
+    u.arenaDef=DEF_CAP;
+    u.defStat=DEF_CAP;
+  }else if(finite(u.arenaDef)){
+    u.defStat=u.arenaDef;
+  }else if(finite(u.def)){
+    /* 既存のdefは軽減率。名目防御力は70%到達で100万になる換算で保持する。 */
+    u.defStat=Math.round((u.def/DEF_RATE_CAP)*DEF_CAP);
+  }
+  if(finite(u.takeshiDefBonus))u.takeshiDefBonus=Math.max(0,Math.min(DEF_CAP,u.takeshiDefBonus));
+  if(finite(u.kusoDefBonus))u.kusoDefBonus=Math.max(0,Math.min(DEF_CAP,u.kusoDefBonus));
+  return u;
+}
+function clampAll(){
+  try{
+    if(typeof AB!=="undefined"&&AB&&Array.isArray(AB.units))AB.units.forEach(clampUnit);
+  }catch(e){}
+}
+function wrap(name,before,after){
+  try{
+    var orig=window[name]||eval(name);
+    if(typeof orig!=="function"||orig.__statCapWrapped)return orig;
+    var wrapped=function(){
+      if(before)before.apply(this,arguments);
+      var r=orig.apply(this,arguments);
+      if(after)after.apply(this,arguments);
+      return r;
+    };
+    wrapped.__statCapWrapped=true;
+    try{eval(name+"=wrapped");}catch(e){}
+    window[name]=wrapped;
+    return wrapped;
+  }catch(e){return null;}
+}
+wrap("initAutoBattle",null,clampAll);
+var wrappedStart=wrap("abStart",clampAll,clampAll);
+try{
+  var challengeBtn=document.getElementById("ab-btn-challenge");
+  if(challengeBtn&&wrappedStart){
+    /* 既存リスナーは旧abStart参照のため、最終ラッパーへ付け替える。
+       旧参照は特定できない場合があるので、onclick方式ではなく追加登録し、
+       abStart側の二重開始ガード（AB.running）に任せる。 */
+    challengeBtn.addEventListener("click",function(){clampAll();});
+  }
+}catch(e){}
+wrap("abStep",clampAll,clampAll);
+wrap("abDamage",function(src,dst){clampUnit(src);clampUnit(dst);clampAll();},clampAll);
+clampAll();
+window.__STAT_CAP={
+  HP_CAP:HP_CAP,ARENA_HP_CAP:ARENA_HP_CAP,DEF_CAP:DEF_CAP,DEF_RATE_CAP:DEF_RATE_CAP,
+  clampUnit:clampUnit,clampAll:clampAll,isArena:isArena
+};
+}catch(e){try{console.error("stat-cap",e);}catch(_){}}})();
 </script>
 </body>
 </html>
