@@ -2454,7 +2454,7 @@ function storyNext() {
   renderLine();
 }
 $("#st-box").addEventListener("click", ev => {
-  if (ev.target.closest("#btn-auto")) return;
+  if (ev.target.closest("button")) return; /* story-skip-fix-20261217: スキップ等のボタン上クリックでは送らない */
   storyNext();
 });
 $("#btn-auto").addEventListener("click", ev => {
@@ -7366,7 +7366,7 @@ var AB_TAKESHI_SKILLS=[
    abLog(u.name+"「玖ノ型 降り月・連面」―― "+t.name+" へ防御無視200%×100連続！");
    abNum(u,"☄️ 降り月・連面","crit",{keep:true});
    for(let i=0;i<100&&t.alive;i++){
-     const dmg=(typeof abGodDevCapAmount==="function")?abGodDevCapAmount(t,u.atk*2):u.atk*2;
+     const dmg=(typeof abGodDevCapAmount==="function")?abGodDevCapAmount(t,u.atk*2*(u.eventAtkMul||1)):u.atk*2*(u.eventAtkMul||1); /* tsuki-ch3-100s-20261217: 直接HP減算にもイベント攻撃倍率を適用（通常モードはeventAtkMul未設定=1） */
      const dealt=Math.min(t.hp,dmg);t.hp-=dmg;u.dealt=(u.dealt||0)+dealt;
      if(u.side==="ally")AB.dmgDealt=(AB.dmgDealt||0)+dealt;
      if(i%20===0)abNum(t,"☄️ "+abFmt(dmg),"crit");
@@ -7432,7 +7432,7 @@ function abTakeshiUlt(u){ /* takeshi-ult-20261216: 防御無視9000%＋与ダメ
   let dealt=0;
   if(foes.length){
     const t=foes[Math.floor(Math.random()*foes.length)];
-    let amount=(u.atk||0)*90; /* 攻撃力9000%・防御無視（直接HP減算） */
+    let amount=(u.atk||0)*90*(u.eventAtkMul||1); /* 攻撃力9000%・防御無視（直接HP減算）。tsuki-ch3-100s-20261217: イベント攻撃倍率を適用（通常モードは未設定=1） */
     if(typeof abGodDevCapAmount==="function")amount=abGodDevCapAmount(t,amount);
     dealt=Math.max(0,Math.min(t.hp,amount));
     t.hp-=amount;u.dealt=(u.dealt||0)+dealt;
@@ -29213,7 +29213,7 @@ var CH=[
  ])},
 {id:3,title:"生き別れ",img:"img/event-ch3.txt",rec:"推奨戦力 9,999,999",reward:"💎1,000＋コイン20,000",gems:1000,coins:20000,
  syn:"城へ到着したクソバカを待っていたのは、鬼の王と、鬼にされている妹タケシだった。タケシは鬼の王にゾッコンでメロメロ、クソバカの事など眼中に無い。兄弟対決が始まる。",
- allies:["x-jogen-kusobaka"],enemies:["x-jogen-takeshi"],enemyNames:["上弦の弐 タケシ（XR）"],allyName:"クソバカ（XR・鬼化）",scale:1,buff:8,ehp:3.8,eatk:.2,ahp:1.5,aatk:7,eventCut:1,eventHeal:.002, /* takeshi-ult-20261216: 即死廃止のためeventNoUlt削除 */
+ allies:["x-jogen-kusobaka"],enemies:["x-jogen-takeshi"],enemyNames:["上弦の弐 タケシ（XR）"],allyName:"クソバカ（XR・鬼化）",scale:1,buff:8,ehp:3.8,eatk:.02,ahp:1.5,aatk:7,eventCut:.16,eventHeal:.001,eventNoUlt:true, /* tsuki-ch3-100s-20261217: 6秒決着の修正。HP上限100万のためehp増量は効かず、被ダメ倍率eventCutと敵攻撃eatkで約100秒化。eventNoUltは技11のHP50%喪失を8%に抑える用 */
  win:"ギリギリの戦いで、タケシを切り伏せた。",lose:"それでも、兄は妹を諦めない。",
  pre:L([
  "narr|城の大広間。玉座に座る男が、鬼の王だった。",
@@ -30148,7 +30148,7 @@ function normalize(){
     }else{
       u.boss=true;if(u.el)u.el.classList.add("boss");
       u.eventAtkMul=(u.eventAtkMul||1)*0.55;u.maxhp*=2;u.hp=u.maxhp;
-      if(isTsuki()&&window.__EVENT_CH===3){u.eventCut=1;u.eventHeal=.002; /* takeshi-ult-20261216 */}
+      if(isTsuki()&&window.__EVENT_CH===3){u.eventCut=.16;u.eventHeal=.001;u.eventNoUlt=true; /* tsuki-ch3-100s-20261217: chapter定義と同期（ここで上書きされるため） */}
     }
     u.__evWinT=-1;u.__evWinDmg=0;
   });
@@ -31157,7 +31157,9 @@ document.addEventListener("click",function(e){
     var box=document.getElementById("st-box");
     if(!box||!box.contains(e.target))return;
     var btn=e.target.closest?e.target.closest("button"):null;
-    if(btn&&btn.id!=="btn-auto"){e.stopPropagation();}
+    /* story-skip-fix-20261217: capture段階でstopPropagationするとボタン自身の
+       ハンドラに届かずスキップ等が無効になるため、ここでは止めない。
+       ボタン上クリックでセリフが進まない制御は#st-box側（closest("button")除外）で行う。 */
   }catch(_){}
 },true);
 /* 7) 一覧に戻った時に先頭から・3バナー順序を保証 */
