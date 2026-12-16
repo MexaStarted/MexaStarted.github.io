@@ -30155,5 +30155,17 @@ document.addEventListener("click",function(e){
  el.appendChild(b);});}
  new MutationObserver(addX).observe(document.getElementById("sg-formation-body"),{childList:true,subtree:true});addX();})();
 </script>
+<style id="formation-fix-style">
+#sg-bulk-equip{color:#fff!important;background:#315b91!important}
+</style>
+<script id="formation-fix-20261216">
+document.addEventListener("click",function(e){
+ var slot=e.target.closest?e.target.closest("#sg-formation-body [data-slot]"):null;
+ if(slot && !e.target.closest("[data-party-remove]")){
+   formationSlot=Number(slot.dataset.slot);
+   document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(x){x.classList.toggle("sel",Number(x.dataset.slot)===formationSlot);});
+ }
+},true);
+</script>
 </body>
 </html>
