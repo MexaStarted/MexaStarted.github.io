@@ -4081,7 +4081,7 @@ skills:[
 {n:"玖ノ型 降り月・連面",i:"☄️",pow:"防御無視 攻撃力200%×100連続",cls:"",d:"敵単体に防御無視の攻撃力200%のダメージを100連続与える。クールタイム100秒。"},
 {n:"拾ノ型 穿面斬・蘿月",i:"⚔️",pow:"攻撃力+1000%・攻撃速度+500%＋鏡月",cls:"",d:"自身の攻撃力を1000%上昇させ、通常攻撃の攻撃速度を500%上昇させる。その後、敵単体を攻撃し、鏡月にする。クールタイム30秒。"},
 {n:"拾肆ノ型 兇変・天満繊月",i:"🌙",pow:"敵全体 吹き飛ばし＋金縛り30秒＋鏡月",cls:"",d:"敵全体を画面の端に吹き飛ばし、30秒間金縛りにさせる。デバフが効かない相手は即座にHPを50%失う。更に、デバフの効く相手を全員鏡月にする。クールタイム30秒。"},
-{n:"拾陸ノ型 月虹・片割れ月",i:"🌈",pow:"敵単体即死＋自身無敵20秒",cls:"util",d:"必殺技。ランダムな敵単体を即死させる。その後、自身は20秒間無敵を得る。"}],
+{n:"拾陸ノ型 月虹・片割れ月",i:"🌈",pow:"敵単体 防御無視9000%＋防御加算＋全技CT0",cls:"util",d:"必殺技。敵単体に防御無視の攻撃力9000%ダメージを与え、与えたダメージの数値分だけ自身の防御力に加算する。その後、全ての技のクールタイムを0にする。"}],
 passive:"月の呼吸をマスターする者",
 quote:"「お兄ちゃんは、私が守る」",
 reason:"LR ― 無限城の上弦の弐。クソバカの妹。BP 9,999,999。"},
@@ -6336,6 +6336,16 @@ function abJogenKill(u,t,label){
   if(typeof abKaeruOnDeath==="function")abKaeruOnDeath(t);
 }
 /* 金縛り：攻撃力半分＋必殺ゲージ0にされ続ける */
+/* kanashibari-fx-20261216: 金縛り中ずっと見える鎖エフェクト */
+function abKanashibariFx(t,on){
+  try{
+    if(!t||!t.el)return;
+    t.el.classList.toggle("ab-kanashibari",!!on);
+    let fx=t.el.querySelector(".ab-kanashibari-fx");
+    if(on&&!fx){fx=document.createElement("div");fx.className="ab-kanashibari-fx";fx.setAttribute("aria-hidden","true");fx.innerHTML='<span class="ab-kana-chain">⛓️</span><span class="ab-kana-label">金縛り</span>';t.el.appendChild(fx);}
+    if(!on&&fx)fx.remove();
+  }catch(e){}
+}
 function abKanashibari(src,t,dur){
   if(!t||!t.alive)return false;
   if(typeof abIsGodDev==="function"&&abIsGodDev(t)){abNum(t,"🌌 天地創造（金縛りを受けない）","immune");return false;} /* god-developer-implement-20261215 */
@@ -6344,6 +6354,7 @@ function abKanashibari(src,t,dur){
   const _earthBefore=(typeof abEarthSnap==="function")?abEarthSnap([t]):null; /* earth1995-developer-implement-20261215 */
   if(!t.kanashibariBy){t.kanashibariAtk=t.atk;t.atk*=.5;}
   t.kanashibariBy=src;t.kanashibariUntil=(AB.elapsed||0)+(dur||10);t.ultGauge=0;
+  abKanashibariFx(t,true); /* kanashibari-fx-20261216 */
   abNum(t,"⛓️ 金縛り（攻撃力半分・ゲージ0）","debuff",{keep:true});
   if(!(AB.earthSuppress>0)&&typeof abEarthCounter==="function")abEarthCounter(src,_earthBefore,"金縛り"); /* earth1995-developer-implement-20261215 */
   return true;
@@ -6351,12 +6362,14 @@ function abKanashibari(src,t,dur){
 function abKanashibariTick(u){
   if(u.kanashibariBy&&u.alive){
     u.ultGauge=0;
+    abKanashibariFx(u,true); /* kanashibari-fx-20261216: 再描画で消えても付け直す */
     if((AB.elapsed||0)>=(u.kanashibariUntil||0)){
       if(u.kanashibariAtk!=null)u.atk=u.kanashibariAtk;
       u.kanashibariBy=null;u.kanashibariAtk=null;
+      abKanashibariFx(u,false);
       abNum(u,"⛓️ 金縛り解除","buff");
     }
-  }
+  }else if(u.el&&u.el.classList.contains("ab-kanashibari"))abKanashibariFx(u,false);
 }
 /* 鬼大家：完全なる差し押さえ＋開幕金縛り */
 function abOniOpening(u){
@@ -7207,7 +7220,7 @@ window.__TAKESHI_SLASH={show:abTakeshiSlash}; /* takeshi-slash-gif-20261216 検�
 function abTakeshiSkill5(u,opening){
   const now=AB.elapsed||0;
   if(!opening&&u.takeshiCd5!=null&&now<u.takeshiCd5)return false;
-  u.takeshiCd5=now+30;
+  u.takeshiCd5=now+30;u.takeshiCd5b=now+30; /* takeshi-opening-fix-20261216: ローテーション側CTも同期 */
   abTakeshiSlash(5); /* takeshi-slash-gif-20261216 */
   abTakeshiVoice("skill5");
   abLog(u.name+"「伍ノ型 月魄災禍」―― 敵全体に70%で鏡月！");
@@ -7329,22 +7342,31 @@ function abTakeshiSkill(u){
     return;
   }
 }
-function abTakeshiUlt(u){
+function abTakeshiUlt(u){ /* takeshi-ult-20261216: 防御無視9000%＋与ダメ分防御加算＋全技CT0 */
   const foes=abTakeshiFoes(u);
   abTakeshiSlash("ult"); /* takeshi-slash-gif-20261216 */
   abTakeshiVoice("ult");
-  abLog(u.name+"「拾陸ノ型 月虹・片割れ月」―― 月虹の斬撃が敵を断つ！");
+  abLog(u.name+"「拾陸ノ型 月虹・片割れ月」―― 防御無視の月虹が敵を断つ！");
   abNum(u,"🌈 月虹・片割れ月","crit",{keep:true});
+  let dealt=0;
   if(foes.length){
     const t=foes[Math.floor(Math.random()*foes.length)];
-    if(u.eventNoUlt){ /* event-balance-20261216: イベントでは即死させず大ダメージ（ストーリー進行前提） */
-      const amount=t.maxhp*.08;t.hp-=amount;u.dealt=(u.dealt||0)+amount;
-      abNum(t,"🌈 月虹・片割れ月 -"+abFmt(amount),"crit",{keep:true});
-      if(t.hp<=0)abJogenKill(u,t,"🌈 月虹・片割れ月");
-    }else abJogenKill(u,t,"🌈 月虹・片割れ月 即死");
+    let amount=(u.atk||0)*90; /* 攻撃力9000%・防御無視（直接HP減算） */
+    if(typeof abGodDevCapAmount==="function")amount=abGodDevCapAmount(t,amount);
+    dealt=Math.max(0,Math.min(t.hp,amount));
+    t.hp-=amount;u.dealt=(u.dealt||0)+dealt;
+    if(u.side==="ally")AB.dmgDealt=(AB.dmgDealt||0)+dealt;
+    abNum(t,"🌈 月虹・片割れ月 -"+abFmt(amount),"crit",{keep:true});
+    if(t.hp<=0)abJogenKill(u,t,"🌈 月虹・片割れ月");
   }
-  u.takeshiInvulnUntil=(AB.elapsed||0)+20;
-  abNum(u,"🌙 20秒間 無敵","buff",{keep:true});
+  /* 与えたダメージの数値分だけ防御力に加算（defは軽減率のため上限0.99で頭打ち、累計は保持） */
+  u.takeshiDefBonus=(u.takeshiDefBonus||0)+dealt;
+  u.def=Math.min(.99,(u.def||0)+dealt);
+  if(dealt>0)abNum(u,"🛡️ 防御力 +"+abFmt(dealt),"buff",{keep:true});
+  /* 全ての技のクールタイムを0に */
+  ["takeshiCd1","takeshiCd2","takeshiCd3","takeshiCd4","takeshiCd5","takeshiCd5b","takeshiCd6","takeshiCd7","takeshiCd8","takeshiCd9","takeshiCd10","takeshiCd11"].forEach(k=>u[k]=0);
+  u.skillCd=0;
+  abNum(u,"🌙 全技クールタイム0","buff",{keep:true});
   try{sfx.ult();}catch(e){}
   abUpdateBars();abCheckEnd();
 }
@@ -7366,6 +7388,8 @@ function abTakeshiTick(u,dt){
     }
   });
   if(!abIsTakeshi(u)||!u.alive)return;
+  /* takeshi-opening-fix-20261216: 開幕パッシブ経路を通らなかった場合も確実に開幕発動 */
+  if(!u.takeshiOpened&&!AB.over&&abTakeshiFoes(u).length)abTakeshiOpening(u);
   if(u.takeshiDodgeUntil&&now<u.takeshiDodgeUntil){
     u.takeshiHealT=(u.takeshiHealT||0)+dt;
     while(u.takeshiHealT>=1){u.takeshiHealT-=1;
@@ -9083,7 +9107,7 @@ const isGod=c.id==="god"||c.id==="uchichin"||c.id==="kaeruchan"||c.id==="uchichi
 const skillFx=isGod?[]:fxFor(c,false),ultFx=(isGod||c.id==="frog-true")?[]:fxFor(c,true); /* frog-possess-20261214 */
 PROFILE[c.id]={passive:passiveOf(c.id),skillFx,ultFx,
 skillDesc:c.id==="jogen-takeshi"?"月の呼吸11技：零之型 火炎車！（100%×50回・金縛り5%・CT20）／壱ノ型 闇月・宵の宮（全体300%・吹き飛ばし）／弐ノ型 珠華ノ弄月（無敵＋全体100%×100回・CT30）／参ノ型 厭忌月・銷り（1000%＋鏡月20秒・CT30）／伍ノ型 月魄災禍（開幕強制・全体70%鏡月・CT30）／陸ノ型 常世孤月・無間（回避100%＋HP回復30秒・CT40）／漆ノ型 厄鏡・月映え（敵パッシブ無効化＋全技CT0・CT60）／捌ノ型 月龍輪尾（全体5000%＋金縛り10秒・CT40）／玖ノ型 降り月・連面（防御無視200%×100・CT100）／拾ノ型 穿面斬・蘿月（攻撃力+1000%・速度+500%＋鏡月・CT30）／拾肆ノ型 兇変・天満繊月（全体吹き飛ばし＋金縛り30秒＋鏡月・CT30）。鏡月は洗脳で仲間割れを起こさせるデバフ。":c.id==="neo"?"技1「人形世界崩落」（味方・敵全員の必殺技以外の全ての技とパッシブがランダムに入れ替わる・デバフや状態異常ではない・クールタイム3秒）と技2「人間世界崩落」（敵・味方全員の全ステータスがランダムで入れ替わる・総量保存・クールタイム3秒）。":c.id==="earth1995-developer"?"技1「ジョーク」（敵全員に金縛り5秒：攻撃力半分＋必殺ゲージ0継続・クールタイム6秒）と技2「ルナティックブレード」（HPが一番低い敵を即死・クールタイム30秒・被ダメージ1上限や無敵を貫通するがGOD (開発者)は味方生存中は即死しない）。":c.id==="god-developer"?"技1「無限の現実改変」（敵全員の攻撃力を0にしHPを1に変える・10秒後に元に戻る・戦闘開始時に全ての開幕発動より早く強制発動・クールタイム30秒）と技2「顕現せし神の存在」（味方全員のステータス1億倍＋継続回復1秒で最大HP10%を10秒間・クールタイム20秒）。敵専用キャラ。":c.id==="jogen-oni-ooya"?"技1「強制退去！差し押さえ執行」（敵一体に攻撃力2000%・無敵/バリア貫通・クールタイム15秒）と技2「金縛り契約『退去命令』」（戦闘開始時に発動・敵全員に金縛り10秒：攻撃力半分＋必殺ゲージ0にされ続ける・クールタイム20秒）。":c.id==="jogen-star1"?"技1「炎上号令！低評価集中砲火」（味方全員が星1デバフの敵を優先攻撃）と技2「星1レビュー投稿」（星1の敵がいない時に敵単体へ星1デバフ：全ステータス1・クールタイム10秒）。":c.id==="jogen-kusobaka"?"技1「日の呼吸・拾参連撃『日輪乱舞』」（敵単体に攻撃力1000%×13連撃・クールタイム0）と技2「不思議な舞『陽炎の舞』」（30秒間被ダメージ99%カット・クールタイム0）。":c.id==="kaeruchan-awakened"?"技1「仙法 ユグドラシル」（開幕強制発動・画面中央に世界樹出現・敵全員の攻撃力99%を吸い取り永久封印）と技2「真 オーディンソード」（左上へ瞬間移動→最もHPの多い敵へ突撃・世界樹が吸収した全攻撃力の200%ダメージを10回・クールタイム5秒）。":c.id==="uchichin-ss3"?"技1「破壊の象徴！超 大玉螺旋丸！」（6倍サイズ・攻撃力600,000%・触れた相手の強化状態とパッシブを10秒間全て解除・クールタイム5秒）と技2「世界を断つ攻撃！オメガかめはめ波」（6倍サイズ・1秒5回×10秒＝50ヒット・1ヒット攻撃力2,000,000%・クールタイム5秒）を、クールタイムが明けた方から発動する。":c.id==="kaeruchan"?"技1「全てを貫く一線！千鳥」（3秒溜め→最もHPの高い敵へ突撃・攻撃力1500%・2秒スタン・10秒に1度）→技2「絶対防御！須佐之男」（巨人HPは自身の10000倍・味方への攻撃を全て巨人が受ける・被ダメージ80%軽減・バトル中1回・かえるちゃんと一緒に移動）の順にローテーションで発動する。":c.id==="uchichin"?"技1「勇気の証！螺旋丸」（広範囲・攻撃力3000%・2秒スタン・必殺ゲージ0）→技2「究極の奥義！かめはめ波」（左下ワープ・最遠の敵へ10秒間・秒間5回・攻撃力1000%・敵追従）の順にローテーションで発動する。":isGod?"技1→技2→技3の順にローテーションで発動する。":(tierOfId(c.id)?"【GOD級格上げ】技威力×"+TIER_FX[tierOfId(c.id)].skillMul+"。":"")+fxDesc(skillFx,c),
-ultDesc:c.id==="jogen-takeshi"?"「拾陸ノ型 月虹・片割れ月」：ランダムな敵単体を即死させる。その後、自身は20秒間無敵を得る。":c.id==="neo"?"「無限崩壊」：自身以外の敵味方全てのキャラのHPを最大HPの10%に変え、自身のHPを全回復する。その後、自身の必殺技ゲージを99%上昇させる。":c.id==="earth1995-developer"?"「アンチマターエネルギー」：敵全員の必殺技ゲージを吸収し続け、吸収した累計数値分の倍数だけ自身の全ステータスが上昇する。デバフや状態異常ではないため状態異常無効・デバフ無効でも防げない。自身が死亡したら吸収は止まる。":c.id==="god-developer"?"「おぱんちゅうさぎ！」：敵全員をランダムなレアリティRのキャラに強制的に変更させる。如何なるデバフ無効も通用しない。":c.id==="jogen-oni-ooya"?"「全物件差し押さえ！鬼大家の最終通告」：敵全体に金縛り（10秒：攻撃力半分＋必殺ゲージ0）を付与し、自身の必殺技ゲージを60%上昇させる。":c.id==="jogen-star1"?"「星1確定！アカウント削除」：星1デバフの付いた敵を即死させる。その後、自身も即死する。":c.id==="jogen-kusobaka"?"「日の呼吸最終奥義！加具土命」：敵全体に攻撃力3000%ダメージ＋フィールドに溶岩（永続・1秒毎に敵攻撃力-10%複利）。":c.id==="kaeruchan-awakened"?"「完成体！須佐之男 輪廻天界蹂躙拳」：世界樹に封印された攻撃力の総数×6000のリアルダメージ（防御無視・回避/軽減/反射/無敵も無視して確定）を敵全てに与える。発動条件は世界樹が存在していること（HPが減っていても可・時間条件なし。世界樹が壊れている間はゲージMAXでも温存）。必殺では敵HPが最大HPの10%残る。":c.id==="uchichin-ss3"?"「僕がみんなを守るから…！」：バトル開始時に強制発動し、その後は発動できない。味方全員30秒間ダメージを受けなくなり、敵の如何なるデバフも受けなくなる。味方全員の必殺技ゲージが100%上昇し、敵ボスのHPを80%消滅させて回復不可（解除不可）デバフを与える。":c.id==="kaeruchan"?"「究極の瞳術！輪廻眼 開眼」：10秒間、敵の攻撃を全て回避し、本体と全く同じスキル・ステータスの分身を4体召喚する。分身が全て死亡した時、分身全てのステータス合計分の攻撃力とHPを本体が得る。分身は半透明でスキルクールタイム50%短縮、分身は必殺技不可・分身中は本体も必殺技不可。":c.id==="uchichin"?"「変身！伝説のスーパーサイヤ人」：全ステータスを戦闘中永続で5000%上昇、金色の光のオーラを纏い、必殺ゲージ速度+50%。以降の必殺は「元気玉」（敵全体に味方全員の全ステータス合計値×11ダメージ＋画面端へ吹き飛ばし）に変わる。":isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【GOD級格上げ】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
+ultDesc:c.id==="jogen-takeshi"?"「拾陸ノ型 月虹・片割れ月」：敵単体に防御無視の攻撃力9000%ダメージを与え、与えたダメージの数値分だけ自身の防御力に加算する。その後、全ての技のクールタイムを0にする。":c.id==="neo"?"「無限崩壊」：自身以外の敵味方全てのキャラのHPを最大HPの10%に変え、自身のHPを全回復する。その後、自身の必殺技ゲージを99%上昇させる。":c.id==="earth1995-developer"?"「アンチマターエネルギー」：敵全員の必殺技ゲージを吸収し続け、吸収した累計数値分の倍数だけ自身の全ステータスが上昇する。デバフや状態異常ではないため状態異常無効・デバフ無効でも防げない。自身が死亡したら吸収は止まる。":c.id==="god-developer"?"「おぱんちゅうさぎ！」：敵全員をランダムなレアリティRのキャラに強制的に変更させる。如何なるデバフ無効も通用しない。":c.id==="jogen-oni-ooya"?"「全物件差し押さえ！鬼大家の最終通告」：敵全体に金縛り（10秒：攻撃力半分＋必殺ゲージ0）を付与し、自身の必殺技ゲージを60%上昇させる。":c.id==="jogen-star1"?"「星1確定！アカウント削除」：星1デバフの付いた敵を即死させる。その後、自身も即死する。":c.id==="jogen-kusobaka"?"「日の呼吸最終奥義！加具土命」：敵全体に攻撃力3000%ダメージ＋フィールドに溶岩（永続・1秒毎に敵攻撃力-10%複利）。":c.id==="kaeruchan-awakened"?"「完成体！須佐之男 輪廻天界蹂躙拳」：世界樹に封印された攻撃力の総数×6000のリアルダメージ（防御無視・回避/軽減/反射/無敵も無視して確定）を敵全てに与える。発動条件は世界樹が存在していること（HPが減っていても可・時間条件なし。世界樹が壊れている間はゲージMAXでも温存）。必殺では敵HPが最大HPの10%残る。":c.id==="uchichin-ss3"?"「僕がみんなを守るから…！」：バトル開始時に強制発動し、その後は発動できない。味方全員30秒間ダメージを受けなくなり、敵の如何なるデバフも受けなくなる。味方全員の必殺技ゲージが100%上昇し、敵ボスのHPを80%消滅させて回復不可（解除不可）デバフを与える。":c.id==="kaeruchan"?"「究極の瞳術！輪廻眼 開眼」：10秒間、敵の攻撃を全て回避し、本体と全く同じスキル・ステータスの分身を4体召喚する。分身が全て死亡した時、分身全てのステータス合計分の攻撃力とHPを本体が得る。分身は半透明でスキルクールタイム50%短縮、分身は必殺技不可・分身中は本体も必殺技不可。":c.id==="uchichin"?"「変身！伝説のスーパーサイヤ人」：全ステータスを戦闘中永続で5000%上昇、金色の光のオーラを纏い、必殺ゲージ速度+50%。以降の必殺は「元気玉」（敵全体に味方全員の全ステータス合計値×11ダメージ＋画面端へ吹き飛ばし）に変わる。":isGod?"敵全体に攻撃力2000%ダメージ＋与ダメージ50%を攻撃力に付与＋味方全員HP0にしてHP総量を自身HPに加算。":c.id==="frog-true"?"自身は霊体となり攻撃・技・必殺技が使用不可になる。味方で1番攻撃力の高いキャラに憑依し、その味方に自身の全ステータスの40%を付与、憑依している味方の被ダメージを50%軽減する。10秒に1回、敵全体を1秒間確定でスタンさせる。憑依している味方が死亡したら、自身も死亡する。霊体中は敵の攻撃を受けない。憑依できる味方がいない場合は不発。":(tierOfId(c.id)&&c.id!=="frog-true"?"【GOD級格上げ】必殺威力×"+TIER_FX[tierOfId(c.id)].ultMul+"。":"")+fxDesc(ultFx,c)};
 if(c.passive&&c.passive.indexOf("固有パッシブ")<0){
 const p=PROFILE[c.id].passive;
 c.passive="固有パッシブ「"+p.name+"」："+p.desc+"<br><span style=\"opacity:.82\">設定："+c.passive+"</span>";
@@ -30457,7 +30481,7 @@ var CH=[
  ])},
 {id:3,title:"生き別れ",img:"img/event-ch3.txt",rec:"推奨戦力 9,999,999",reward:"💎1,000＋コイン20,000",gems:1000,coins:20000,
  syn:"城へ到着したクソバカを待っていたのは、鬼の王と、鬼にされている妹タケシだった。タケシは鬼の王にゾッコンでメロメロ、クソバカの事など眼中に無い。兄弟対決が始まる。",
- allies:["x-jogen-kusobaka"],enemies:["x-jogen-takeshi"],enemyNames:["上弦の弐 タケシ（XR）"],allyName:"クソバカ（XR・鬼化）",scale:1,buff:8,ehp:3.8,eatk:.2,ahp:1.5,aatk:7,eventCut:1,eventHeal:.002,eventNoUlt:true,
+ allies:["x-jogen-kusobaka"],enemies:["x-jogen-takeshi"],enemyNames:["上弦の弐 タケシ（XR）"],allyName:"クソバカ（XR・鬼化）",scale:1,buff:8,ehp:3.8,eatk:.2,ahp:1.5,aatk:7,eventCut:1,eventHeal:.002, /* takeshi-ult-20261216: 即死廃止のためeventNoUlt削除 */
  win:"ギリギリの戦いで、タケシを切り伏せた。",lose:"それでも、兄は妹を諦めない。",
  pre:L([
  "narr|城の大広間。玉座に座る男が、鬼の王だった。",
@@ -31392,7 +31416,7 @@ function normalize(){
     }else{
       u.boss=true;if(u.el)u.el.classList.add("boss");
       u.eventAtkMul=(u.eventAtkMul||1)*0.55;u.maxhp*=2;u.hp=u.maxhp;
-      if(isTsuki()&&window.__EVENT_CH===3){u.eventCut=1;u.eventHeal=.002;u.eventNoUlt=true;}
+      if(isTsuki()&&window.__EVENT_CH===3){u.eventCut=1;u.eventHeal=.002; /* takeshi-ult-20261216 */}
     }
     u.__evWinT=-1;u.__evWinDmg=0;
   });
@@ -32044,5 +32068,14 @@ if(sec&&game&&sec.parentElement!==game)game.appendChild(sec);
 }catch(e){try{console.error("event-blankfix2",e);}catch(_){}}})();
 </script>
 
+<style id="kanashibari-fx-20261216-style">
+.ab-unit.ab-kanashibari .ab-face{filter:grayscale(.55) brightness(.72) drop-shadow(0 0 10px rgba(255,210,80,.95))!important}
+.ab-kanashibari-fx{position:absolute;inset:-6px -4px auto -4px;z-index:8;pointer-events:none;text-align:center}
+.ab-kana-chain{display:block;font-size:30px;line-height:1;text-shadow:0 0 8px #ffd94d,0 2px 4px #000;animation:abKanaShake .5s ease-in-out infinite alternate}
+.ab-kana-label{display:inline-block;margin-top:1px;padding:0 7px;border-radius:999px;background:rgba(60,40,0,.88);border:1px solid #ffd94d;color:#ffe98a;font-size:11px;font-weight:900;line-height:1.5;text-shadow:0 1px 2px #000}
+.ab-unit.boss .ab-kana-chain{font-size:44px}
+@keyframes abKanaShake{from{transform:rotate(-4deg) translateX(-2px)}to{transform:rotate(4deg) translateX(2px)}}
+@media (prefers-reduced-motion: reduce){.ab-kana-chain{animation:none}}
+</style>
 </body>
 </html>
