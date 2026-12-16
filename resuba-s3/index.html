@@ -5143,12 +5143,16 @@ function abStart(){
 function abLoop(now){
   if(!AB.running)return;
   const rawDt=Math.min(.05,(now-AB.last)/1000);AB.last=now;
-  if(!AB.paused&&now>=AB.cutinUntil&&!document.querySelector("#lrult-movie.on")){ /* ult-pause-20261216 */
-    const dt=rawDt*AB.speed;
-    AB.elapsed+=dt;AB.time=Math.max(0,180-AB.elapsed);
-    document.getElementById("ab-timer").textContent=String(Math.ceil(AB.time));
-    abStep(dt);
-  }
+  try{ /* battle-softlock-fix-20261217: 例外・演出待ちで戦闘が止まらないようにする */
+    var __mv=document.querySelector("#lrult-movie.on");
+    if(!__mv&&AB.cutinUntil&&now-AB.cutinUntil>20000)AB.cutinUntil=0;
+    if(!AB.paused&&now>=AB.cutinUntil&&!__mv){ /* ult-pause-20261216 */
+      const dt=rawDt*AB.speed;
+      AB.elapsed+=dt;AB.time=Math.max(0,180-AB.elapsed);
+      document.getElementById("ab-timer").textContent=String(Math.ceil(AB.time));
+      abStep(dt);
+    }
+  }catch(e){try{console.error("abLoop",e);}catch(_){}}
   if(AB.running)AB.raf=requestAnimationFrame(abLoop);
 }
 function abAlive(side){return AB.units.filter(u=>u.alive&&u.side===side);}
@@ -8465,6 +8469,7 @@ function confirmBulkUnequip(){
   $s("#sg-bulk-unequip-ok").addEventListener("click",()=>{closeModal();bulkUnequip();});
 }
 function renderFormation(){
+  S.party=S.party.filter(Boolean).slice(0,5); /* party-fix-20261217: 編成は最大5体 */
   if(!equipChar||!S.chars[equipChar])equipChar=S.party[0];
   if(formationSlot<0||formationSlot>=5)formationSlot=0;
   const slots=[0,1,2,3,4].map(i=>{const id=S.party[i];if(!id)return '<button class="sg-slot fa-slot'+(i===formationSlot?" sel":"")+'" data-slot="'+i+'"><span class="fc">＋</span><div class="nm">空き枠</div><div class="meta">タップして選択</div></button>';
@@ -8954,7 +8959,7 @@ renderNavs();
 addSkipButton();
 setupTitle();
 renderWallets();
-window.SG={get save(){return S;},EQUIP,SLOTS,CODEX,ownedChars,equipStats,chikuwaSacrifice,chikuwaRevive,chikuwaTick,lrOpening,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,doGacha,renderFormation,renderEnhance,renderGacha,bulkEquipOptimal,bulkUnequip,confirmBulkUnequip,equipScore,equipHolder,sanitizeEquipped,partyPower,charPower,openEquipPicker,ownedEquips,equipLv,charName,GACHA_RARITY,EXTRA_CHARS,applyPull,doAwaken,awakeLv,awakeMul,awakeMatCount,AWAKE_MAX,doEnhance,bulkMaxEnhance,ensureInfiniteMats};
+window.SG={get save(){return S;},get formationSlot(){return formationSlot;},set formationSlot(v){formationSlot=v;},get equipChar(){return equipChar;},set equipChar(v){equipChar=v;}, /* party-fix-20261217: IIFE内の選択枠を外部パッチと共有 */EQUIP,SLOTS,CODEX,ownedChars,equipStats,chikuwaSacrifice,chikuwaRevive,chikuwaTick,lrOpening,GACHA_RATES,ARMOR_RATES,QUESTS,goScreen,doGacha,renderFormation,renderEnhance,renderGacha,bulkEquipOptimal,bulkUnequip,confirmBulkUnequip,equipScore,equipHolder,sanitizeEquipped,partyPower,charPower,openEquipPicker,ownedEquips,equipLv,charName,GACHA_RARITY,EXTRA_CHARS,applyPull,doAwaken,awakeLv,awakeMul,awakeMatCount,AWAKE_MAX,doEnhance,bulkMaxEnhance,ensureInfiniteMats};
 })();
 </script>
 
@@ -22231,13 +22236,13 @@ details.dbg-fold{display:none!important}
 </script>
 <!-- ultmovie-fix-20261212: LR必殺ムービー接続（オートバトル abUlt → 動画 → ダメージ）／音付きv2 -->
 <style id="lrult-style">
-#lrult-movie{position:fixed;inset:0;z-index:950;background:#000;display:none;overflow:hidden}
+#lrult-movie{position:fixed;inset:0;z-index:10002; /* ult-dialog-fix-20261217: 結果画面(z999)より上 */background:#000;display:none;overflow:hidden}
 #lrult-movie.on{display:block}
 #lrult-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 #lrult-movie .lrult-shade{position:absolute;left:0;right:0;bottom:0;height:32%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}
 #lrult-title{position:absolute;left:16px;right:16px;bottom:calc(46px + env(safe-area-inset-bottom));text-align:center;color:#ffe9a8;font:900 clamp(22px,7vw,36px)/1.25 system-ui,sans-serif;letter-spacing:.08em;text-shadow:0 3px 0 rgba(0,0,0,.75),0 0 30px rgba(255,190,40,.95);pointer-events:none;text-wrap:balance}
 #lrult-sub{position:absolute;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;color:#fff;font:800 11px system-ui,sans-serif;letter-spacing:.34em;opacity:.9;pointer-events:none}
-#lrult-skip{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));min-width:92px;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,233,168,.9);background:rgba(8,6,26,.72);color:#ffe9a8;font:900 14px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#lrult-skip{position:absolute;z-index:5;right:14px;top:calc(14px + env(safe-area-inset-top));min-width:92px;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,233,168,.9);background:rgba(8,6,26,.72);color:#ffe9a8;font:900 14px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #lrult-tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;min-width:220px;min-height:64px;padding:16px 26px;border-radius:999px;border:2px solid #ffe9a8;background:rgba(120,10,20,.88);color:#fff;font:900 18px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 10px 34px rgba(0,0,0,.6)}
 #lrult-tap.on{display:block}
 #lrult-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;text-align:center;color:#ffe9a8;font:900 15px system-ui,sans-serif;letter-spacing:.2em}
@@ -22404,7 +22409,8 @@ if(typeof abUlt==='function'&&!abUlt.__lrUlt){
  var wrapped=function(u,f){
   if(window.__ultMovieOff){origAbUlt(u,f);return;}
   var name=movieForUnit(u);
-  if(!name||(typeof AB!=='undefined'&&AB&&AB.over)){origAbUlt(u,f);return;} /* ultmovie-fix-20261214b: 同時発動はキューで順番に再生 */
+  if(!name||(typeof AB!=='undefined'&&AB&&AB.over)){origAbUlt(u,f);return;}
+  if(document.querySelector('#lrult-movie.on')){origAbUlt(u,f);return;} /* battle-softlock-fix-20261217: ムービーを積み上げない */
   u.ultGauge=0;
   var title=(name==='pienters')?'マルチバース消滅の波動':(u.ult||'必殺技');
   if(typeof AB!=='undefined'&&AB)AB.cutinUntil=performance.now()+120000;
@@ -22861,7 +22867,7 @@ function openDetail(id,art,slotIdx){
  document.getElementById("fd-close").addEventListener("click",function(){modal.classList.remove("on");});
  var sel=document.getElementById("fd-select");
  if(sel)sel.addEventListener("click",function(){
-   try{formationSlot=slotIdx;equipChar=id;}catch(e){}
+   try{SG.formationSlot=slotIdx;SG.equipChar=id;}catch(e){}
    modal.classList.remove("on");
    /* heat-loop-20261214-41b: 枠選択は全再構築せず.sel付け替えのみ */
    document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(x){x.classList.toggle("sel",Number(x.dataset.slot)===slotIdx);});
@@ -22872,11 +22878,14 @@ function openDetail(id,art,slotIdx){
    var __heatNoChange=false;
    try{
      var party=SG.save.party,cur=party.indexOf(id);
-     if(cur===formationSlot){equipChar=id;__heatNoChange=true;}
-     else if(cur>=0){var tmp=party[formationSlot];party[formationSlot]=id;party[cur]=tmp;equipChar=id;}
-     else{party.push(id);equipChar=id;} party=party.filter(Boolean);
+     if(cur===SG.formationSlot){SG.equipChar=id;__heatNoChange=true;}
+     else if(cur>=0){var tmp=party[SG.formationSlot];party[SG.formationSlot]=id;party[cur]=tmp;SG.equipChar=id;}
+     else if(SG.formationSlot<party.length){party[SG.formationSlot]=id;SG.equipChar=id;}
+     else if(party.length<5){party.push(id);SG.equipChar=id;}
+     else{party[4]=id;SG.equipChar=id;} /* party-fix-20261217: 選択枠を上書き・最大5体 */
+     SG.save.party=party.filter(Boolean).slice(0,5);
      if(typeof saveGame==="function")saveGame();
-     if(typeof toast==="function")toast(c.name+" を"+(formationSlot+1)+"枠目に編成");
+     if(typeof toast==="function")toast(c.name+" を"+(SG.formationSlot+1)+"枠目に編成");
    }catch(e){}
    modal.classList.remove("on");
    /* heat-loop-20261214-41b: 編成変更なしの場合は.sel付け替えのみ */
@@ -22893,7 +22902,9 @@ document.addEventListener("click",function(e){
  if(slot){
    var idx=Number(slot.dataset.slot);
    var id=window.SG&&SG.save?SG.save.party[idx]:null;
-   if(id)openDetail(id,artOf(slot),idx); else {try{formationSlot=idx;}catch(e){} document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(x){x.classList.toggle("sel",Number(x.dataset.slot)===idx);}); if(typeof toast==="function")toast((idx+1)+"枠目を選択中。キャラを選んでください");}
+   try{SG.formationSlot=idx;if(id)SG.equipChar=id;}catch(e){} /* party-fix-20261217: 枠タップで選択枠を更新 */
+   document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(x){x.classList.toggle("sel",Number(x.dataset.slot)===idx);});
+   if(id)openDetail(id,artOf(slot),idx); else { document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(x){x.classList.toggle("sel",Number(x.dataset.slot)===idx);}); if(typeof toast==="function")toast((idx+1)+"枠目を選択中。キャラを選んでください");}
  }else{
    openDetail(card.dataset.card,artOf(card),null);
  }
@@ -23228,11 +23239,14 @@ function addSwapButton(dlg,id){
   b.addEventListener("click",function(){
     try{
       var party=SG.save.party,cur=party.indexOf(id);
-      if(cur>=0&&cur!==formationSlot){var tmp=party[formationSlot];party[formationSlot]=id;party[cur]=tmp;}
-      else party.push(id);
-      equipChar=id;
+      if(cur>=0&&cur!==SG.formationSlot){var tmp=party[SG.formationSlot];party[SG.formationSlot]=id;party[cur]=tmp;}
+      else if(cur<0&&SG.formationSlot<party.length)party[SG.formationSlot]=id;
+      else if(cur<0&&party.length<5)party.push(id);
+      else if(cur<0)party[4]=id; /* party-fix-20261217 */
+      SG.save.party=party.filter(Boolean).slice(0,5);
+      SG.equipChar=id;
       if(typeof saveGame==="function")saveGame();
-      if(typeof toast==="function")toast(SG.charName(id)+" を"+(formationSlot+1)+"枠目に編成");
+      if(typeof toast==="function")toast(SG.charName(id)+" を"+(SG.formationSlot+1)+"枠目に編成");
     }catch(e){}
     var modal=document.getElementById("sg-modal");if(modal)modal.classList.remove("on");
     if(window.SG&&SG.renderFormation)SG.renderFormation();
@@ -24644,18 +24658,18 @@ window.__gachaMovie={play:play,pick:pick,pools:POOLS,enabled:enabled};
 (function(){try{
  function cardHTML(id){
   var r=charRarity(id),inParty=S.party.includes(id);
-  return '<button class="sg-mini fa-mini rar rar-'+r+(inParty?" inparty":"")+(id===equipChar?" sel":"")+'" data-card="'+id+'" aria-label="'+esc(charName(id))+(inParty?"（編成中）":"")+'">'
+  return '<button class="sg-mini fa-mini rar rar-'+r+(inParty?" inparty":"")+(id===SG.equipChar?" sel":"")+'" data-card="'+id+'" aria-label="'+esc(charName(id))+(inParty?"（編成中）":"")+'">'
    +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
    +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(inParty?' <span class="fa-inparty">編成中</span>':"")+'</div></button>';
  }
  function bindCard(b){
   b.addEventListener("click",function(){
    var id=b.dataset.card,cur=S.party.indexOf(id);
-   if(cur===formationSlot){equipChar=id;/* heat-loop-20261214-41 */document.querySelectorAll("#sg-formation-body [data-card]").forEach(function(x){x.classList.toggle("sel",x.dataset.card===equipChar);});return;}
-   if(cur>=0){var tmp=S.party[formationSlot];S.party[formationSlot]=id;S.party[cur]=tmp;}
-   else if(formationSlot<S.party.length)S.party[formationSlot]=id;else S.party.push(id); S.party=S.party.filter(Boolean);
-   equipChar=id;saveGame();try{sfx.select();}catch(e){}
-   toast(charName(id)+" を"+(formationSlot+1)+"枠目に編成");
+   if(cur===SG.formationSlot){SG.equipChar=id;/* heat-loop-20261214-41 */document.querySelectorAll("#sg-formation-body [data-card]").forEach(function(x){x.classList.toggle("sel",x.dataset.card===SG.equipChar);});return;}
+   if(cur>=0){var tmp=S.party[SG.formationSlot];S.party[SG.formationSlot]=id;S.party[cur]=tmp;}
+   else if(SG.formationSlot<S.party.length)S.party[SG.formationSlot]=id;else S.party.push(id); S.party=S.party.filter(Boolean);
+   SG.equipChar=id;saveGame();try{sfx.select();}catch(e){}
+   toast(charName(id)+" を"+(SG.formationSlot+1)+"枠目に編成");
    renderFormation();
   });
  }
@@ -28974,7 +28988,7 @@ document.addEventListener("click",function(e){
  var x=e.target.closest?e.target.closest("[data-party-remove]"):null;
  if(x){e.preventDefault();e.stopPropagation();var i=Number(x.dataset.partyRemove);
   if(S.party.length<=1){toast("最低1体は必要です");return;}
-  var removed=S.party[i];S.party.splice(i,1);equipChar=S.party[0];formationSlot=0;saveGame();
+  var removed=S.party[i];S.party.splice(i,1);SG.equipChar=S.party[0];SG.formationSlot=0;saveGame();
   toast(charName(removed)+" を編成から外しました（現在"+S.party.length+"体）");renderFormation();return;}
 });
 (function(){function addX(){document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(el,i){
@@ -28991,8 +29005,8 @@ document.addEventListener("click",function(e){
 document.addEventListener("click",function(e){
  var slot=e.target.closest?e.target.closest("#sg-formation-body [data-slot]"):null;
  if(slot && !e.target.closest("[data-party-remove]")){
-   formationSlot=Number(slot.dataset.slot);
-   document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(x){x.classList.toggle("sel",Number(x.dataset.slot)===formationSlot);});
+   SG.formationSlot=Number(slot.dataset.slot);
+   document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(x){x.classList.toggle("sel",Number(x.dataset.slot)===SG.formationSlot);});
  }
 },true);
 </script>
@@ -31699,6 +31713,104 @@ body[data-screen="scr-story"] #c51-readchip,#c51-readchip{top:calc(78px + env(sa
  /* 画面生成が後になる場合に備え、表示切替のたびに軽く確認する */
  document.addEventListener("click",function(){setTimeout(fill,60);},true);
 })();
+</script>
+<script id="ult-dialog-fix-20261217-js">
+/* ult-dialog-fix-20261217: 必殺ムービーダイアログの残留・ソフトロック防止。
+   画面遷移／結果表示／戦闘終了で確実に閉じ、18秒以上開いたままなら強制終了する。 */
+(function(){try{
+ if(window.__ULT_DIALOG_FIX)return;window.__ULT_DIALOG_FIX=true;
+ function closeMovie(){
+  var mv=document.getElementById("lrult-movie");
+  if(mv&&mv.classList.contains("on")){
+   var sk=document.getElementById("lrult-skip");
+   if(sk){try{sk.click();}catch(e){}}
+   mv.classList.remove("on");mv.setAttribute("aria-hidden","true");
+   var v=document.getElementById("lrult-video");
+   if(v){try{v.pause();v.removeAttribute("src");v.load();}catch(e){}}
+  }
+  if(typeof AB!=="undefined"&&AB)AB.cutinUntil=0;
+ }
+ window.__closeUltMovie=closeMovie;
+ if(typeof window.showScreen==="function"&&!window.showScreen.__ultDialogFix){
+  var origShow=window.showScreen;
+  var wrapped=function(id){
+   if(id!=="scr-auto")closeMovie();
+   return origShow.apply(this,arguments);
+  };
+  wrapped.__ultDialogFix=true;window.showScreen=wrapped;
+  try{showScreen=wrapped;}catch(e){}
+ }
+ var result=document.getElementById("ab-result");
+ if(result&&window.MutationObserver){
+  new MutationObserver(function(){
+   if(result.classList.contains("on"))closeMovie();
+  }).observe(result,{attributes:true,attributeFilter:["class"]});
+ }
+ var onSince=0;
+ setInterval(function(){
+  var mv=document.getElementById("lrult-movie");
+  var on=!!(mv&&mv.classList.contains("on"));
+  if(!on){onSince=0;return;}
+  if(!onSince)onSince=Date.now();
+  var over=(typeof AB!=="undefined"&&AB&&(AB.over||!AB.running));
+  var auto=document.getElementById("scr-auto");
+  var away=!auto||!auto.classList.contains("active");
+  if(over||away||Date.now()-onSince>18000){closeMovie();onSince=0;}
+ },1000);
+}catch(e){}})();
+</script>
+<!-- residual-fix2-20261217: バッジ/イベント/闘技場ヘッダー・下部ナビ残件の堅牢化 -->
+<style id="residual-fix2-20261217-css">
+/* ヘッダー: 通貨ピル(巨大数値・nowrap)がタイトル列を押し潰し、
+   タイトル3行折り返し＋3つ目ピル右端切れになっていた。
+   3画面ともウォレットを2段目へ回し、タイトルは1行固定にする。 */
+html body #scr-badge .sg-head,html body #scr-event .sg-head,html body #scr-arena .sg-head{flex-wrap:wrap!important;box-sizing:border-box!important;max-width:100%!important}
+html body #scr-badge .sg-head>div:not(.sg-wallet),html body #scr-event .sg-head>div:not(.sg-wallet),html body #scr-arena .sg-head>div:not(.sg-wallet){flex:1 1 auto!important;min-width:0!important}
+html body #scr-badge .sg-title,html body #scr-event .sg-title,html body #scr-arena .sg-title{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body #scr-badge .sg-sub,html body #scr-event .sg-sub,html body #scr-arena .sg-sub{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body #scr-badge .sg-wallet,html body #scr-event .sg-wallet,html body #scr-arena .sg-wallet{order:3!important;flex:1 1 100%!important;max-width:100%!important;margin-left:0!important;flex-wrap:wrap!important;justify-content:flex-end!important;white-space:normal!important;box-sizing:border-box!important}
+html body #scr-badge .sg-coin,html body #scr-event .sg-coin,html body #scr-arena .sg-coin{max-width:100%!important;box-sizing:border-box!important}
+/* 下部ナビ: 画面高さ計算(100dvh/fixed)が実ブラウザでずれても
+   必ずビューポート最下端に表示する。空ナビでも高さを確保する。 */
+html body #scr-event.active .sg-bottomnav,html body #scr-arena.active .sg-bottomnav{position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(480px,100%)!important;min-height:65px!important;z-index:80!important;display:grid!important;grid-template-columns:repeat(6,1fr)!important;opacity:1!important;visibility:visible!important;box-sizing:border-box!important}
+html body #scr-event .sg-bottomnav button,html body #scr-arena .sg-bottomnav button{min-height:52px!important;opacity:1!important;visibility:visible!important}
+/* チャプター一覧の下部空白: :has 非依存でJSが付けるクラスでも伸ばす */
+html body #scr-event.active #ev-body.ev-has-nodes{display:flex!important;flex-direction:column!important;height:100%!important;box-sizing:border-box!important}
+html body #scr-event #ev-body.ev-has-nodes>.ev-node{flex:1 1 auto!important;min-height:98px!important}
+</style>
+<script id="residual-fix2-20261217-js">
+(function(){try{
+ if(window.__RESIDUAL_FIX2)return;window.__RESIDUAL_FIX2=true;
+ var NAV=[["scr-home","🏠","ホーム"],["scr-sgstory","📖","ストーリー"],
+          ["scr-formation","👥","編成"],["scr-enhance","🔨","強化"],
+          ["scr-gacha","🎰","ガチャ"],["scr-quest","⛏️","素材集め"]];
+ function fillNav(secId){
+  var nav=document.querySelector('#'+secId+' .sg-bottomnav');
+  if(!nav||nav.children.length)return;
+  nav.innerHTML=NAV.map(function(n){
+    return '<button data-rnav="'+n[0]+'"><span>'+n[1]+'</span>'+n[2]+'</button>';
+  }).join("");
+  nav.querySelectorAll("[data-rnav]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(typeof window.sgGo==="function")window.sgGo(b.dataset.rnav);
+      else if(typeof window.showScreen==="function")window.showScreen(b.dataset.rnav);
+    });
+  });
+ }
+ function markNodes(){
+  var body=document.getElementById("ev-body");
+  if(body)body.classList.toggle("ev-has-nodes",!!body.querySelector(".ev-node"));
+ }
+ function tick(){
+  var ev=document.getElementById("scr-event"),ar=document.getElementById("scr-arena");
+  if(ev&&ev.classList.contains("active")){fillNav("scr-event");markNodes();}
+  if(ar&&ar.classList.contains("active"))fillNav("scr-arena");
+ }
+ tick();
+ document.addEventListener("click",function(){setTimeout(tick,60);setTimeout(tick,350);},true);
+ /* 動的生成・再描画でナビが空に戻る経路への保険（表示中のみ・軽量） */
+ setInterval(tick,900);
+}catch(e){try{console.error("residual-fix2",e);}catch(_){}}})();
 </script>
 </body>
 </html>
