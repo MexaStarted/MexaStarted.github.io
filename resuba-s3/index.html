@@ -21118,7 +21118,7 @@ function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.i
 /* ---- LR ult real movie ---- */
 var MOVIES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt','jogen-takeshi':'ult/jogen-takeshi.txt','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt', /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi3','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi3', /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 function mapMovie(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts.face||'');
  if(opts.movie&&MOVIES[opts.movie])return opts.movie;
  if(/みんなを守る/.test(t))return 'uchichin-ss3';
@@ -22302,7 +22302,7 @@ details.dbg-fold{display:none!important}
 if(window.__lrUltFix)return;window.__lrUltFix=true;
 var FILES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt','jogen-takeshi':'ult/jogen-takeshi.txt','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt', /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi3','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi3', /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 var BY_ID={'the-dev':'the-dev','x-the-dev':'the-dev',pien:'pienters','x-pien':'pienters',pienters:'pienters','x-pienters':'pienters',
  kaeru:'kaeru','frog-true':'kaeru','x-frog-true':'kaeru',neko:'neko','cat-eden':'neko','x-cat-eden':'neko',
  michael:'michael','x-michael':'michael',tamura:'tamura','x-tamura':'tamura',salmon:'salmon','x-salmon':'salmon',
@@ -22507,7 +22507,7 @@ body.bc-result .ab-result-card .sg-note{font-size:14px;line-height:1.9}
 <script id="battle-clean-js">
 (function(){try{
 if(window.__battleClean)return;window.__battleClean=true;
-var KEY='resuba-ult-movie';
+var KEY='resuba-ult-movie-v2'; /* ultmovie-default-on-20261216: 既定ON（旧OFF保存を一度リセット） */
 function isOff(){try{return localStorage.getItem(KEY)==='off'}catch(e){return false}}
 window.__ultMovieOff=isOff();
 var btn=null;
@@ -29632,7 +29632,7 @@ function renderFarm(){
 }
 /* hatake-production-20261216: たろ本番仕様書・設計シート実装 */
 var SCENE_IDS=["uchichin-ss3","kaeruchan-awakened","earth1995-developer","neo","god-developer","uchichin","kaeruchan","god","cat-eden","the-dev","pien","frog-true","michael","tamura-eternity","salmon","dev-shin","archive","doctor","jogen-oni-ooya","jogen-star1","jogen-kusobaka","jogen-takeshi"]; /* takeshi-implement-20261216 */
-function sceneArt(scene,id){return SCENE_IDS.indexOf(id)>=0?"img/hatake-scene-"+scene+"-"+id+".txt?v=20261216puff2":null;}
+function sceneArt(scene,id){return SCENE_IDS.indexOf(id)>=0?"img/hatake-scene-"+scene+"-"+id+".txt?v=20261216takeshi3":null;}
 function bathReactOf(kind){return {head:"laugh",cheek:"shy",tap:"surprise",wave:"wave",water:"puff",toy:"relax",body:"laugh",hand:"wave"}[kind]||"laugh";}
 var CATALOG=[
 {id:"bread",cat:"FOOD",name:"パン",icon:"🍞",price:30,desc:"げんき回復。ふわふわ焼きたて。",full:10,energy:10,happy:3,react:"ふわふわ！おいしい！"},
@@ -29846,8 +29846,8 @@ function renderMiniGame(){
   });});
  }else if(g.id==="treasure"){
   var win=Math.floor(Math.random()*6);
-  mount('<div class="hk-mginfo">宝箱を1つ選んでね</div>'+charHTML(id,"hk-pchar-sm hk-treasure-char")+'<div class="hk-treasure">'
-   +[0,1,2,3,4,5].map(function(i){return '<button data-chest="'+i+'"><img alt="宝箱" src="'+MG_ART.chest+'"></button>';}).join("")+'</div>');
+  mount('<div class="hk-mginfo">宝箱を1つ選んでね</div><div class="hk-treasure">'
+   +[0,1,2,3,4,5].map(function(i){return '<button data-chest="'+i+'"><img alt="宝箱" src="'+MG_ART.chest+'"></button>';}).join("")+'</div>'+charHTML(id,"hk-pchar-sm hk-treasure-char"));
   b.querySelectorAll("[data-chest]").forEach(function(btn){btn.addEventListener("click",function(){
    var i=Number(btn.dataset.chest),gold=i===win?150+Math.floor(Math.random()*51):30+Math.floor(Math.random()*40);
    finishGame(g,gold,gold);});});
@@ -30111,5 +30111,30 @@ window.__HATAKE={open:open,render:render,hk:hk,affOf:affOf,affRaw:affRaw,canTalk
 })();
 </script>
 
+<!-- fix4-20261216: 宝探し下部ラグ接地/タケシ顔切れ/図鑑フィルター1段/必殺ムービー既定ON/おふろ桶画像 -->
+<style id="fix4-20261216-style">
+/* 1 宝探し: 宝箱グリッドの下、下部ラグ上に足元接地 */
+#scr-farm .hk-treasure{padding:2px 14px 2px;gap:6px;flex:0 0 auto}
+#scr-farm .hk-treasure button{min-height:56px;padding:4px}
+#scr-farm .hk-treasure button img{max-height:42px}
+#scr-farm .hk-treasure-char{height:min(27dvh,220px);margin-top:2px;margin-bottom:0;flex:0 0 auto;z-index:3;overflow:visible;align-items:flex-end}
+#scr-farm .hk-treasure-char .hk-sprite{height:100%;max-height:100%;margin-bottom:5px;object-fit:contain;object-position:center bottom}
+#scr-farm .hk-treasure-char .hk-ground{display:block;bottom:0;height:34px;width:min(70%,280px)}
+#scr-farm .hk-treasure-char .hk-shadow{bottom:4px;height:22px;width:min(48%,200px)}
+@media (max-height:700px){#scr-farm .hk-treasure-char{height:min(23dvh,170px)}#scr-farm .hk-treasure button{min-height:50px}#scr-farm .hk-treasure button img{max-height:36px}}
+/* 2 タケシ顔切れ: 詳細は全体表示、カードは上寄せ contain */
+.cdx-d-emo img.fd-codex-art{object-fit:contain;object-position:center top;background:radial-gradient(ellipse at 50% 30%,#3a4066,#14172a 75%)}
+#fd-card .fd-art{object-fit:contain;object-position:center top}
+.cdx-card[data-id="jogen-takeshi"] img,.sg-mini[data-card="jogen-takeshi"] img{object-fit:contain!important;object-position:center top!important;padding-top:8px;box-sizing:border-box}
+/* 2 図鑑フィルター1段・横スクロール、説明は1行 */
+#scr-codex .cdx-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:4px;line-height:1.4}
+#scr-codex .cdx-filters{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:0 10px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#scr-codex .cdx-filters::-webkit-scrollbar{display:none}
+#scr-codex .cdx-chip{flex:0 0 auto;min-width:46px;min-height:38px;padding:6px 8px;white-space:nowrap}
+/* 4 おふろ: 桶入り専用画像を矩形カード化しない */
+#scr-farm .hk-bathwrap .hk-pchar{height:min(36dvh,320px)}
+#scr-farm .hk-bathwrap .hk-scene-sprite{object-fit:contain;object-position:center bottom;border-radius:0;box-shadow:none;background:transparent}
+@media (max-height:700px){#scr-farm .hk-bathwrap .hk-pchar{height:min(31dvh,240px)}}
+</style>
 </body>
 </html>
