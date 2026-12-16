@@ -31514,5 +31514,526 @@ window.__EVENT_HARDFIX_API={fixEventScreen:fixEventScreen,normalize:normalize,re
 }catch(e){try{console.error("event-hardfix",e);}catch(_){}}})();
 </script>
 
+<!-- event-jogen-20261216: イベント「上弦の日常」 -->
+<script id="event-jogen-20261216-js">
+(function(){
+"use strict";
+try{
+if(window.__EVENT_JOGEN)return; window.__EVENT_JOGEN=true;
+if(typeof CHARS!=="undefined"&&CHARS&&!Array.isArray(CHARS)){
+ CHARS.kuso={name:"クソバカ",sub:"上弦の陸／日の呼吸",emoji:"☀️",color:"#ffb066",img:"img/event-kusobaka-demon.txt"};
+ CHARS.oni={name:"鬼大家",sub:"上弦の参／屋敷の大家",emoji:"👹",color:"#ff5470",img:"img/jogen-oni-ooya-card.txt"};
+ CHARS.star={name:"星1レビュアー",sub:"上弦の壱／レビュアー",emoji:"⭐",color:"#ffd94d",img:"img/jogen-star1-card.txt"};
+}
+function L(arr){return arr.map(function(s){var i=s.indexOf("|");return{w:s.slice(0,i),t:s.slice(i+1)};});}
+var CH=[
+{id:1,title:"家賃と星1",img:"img/event-jogen-ch1.txt",rec:"推奨戦力 9,999,999",reward:"💎300＋コイン5,000",gems:300,coins:5000,
+ syn:"上弦の屋敷の朝。鬼大家の家賃取り立てと、星1レビュアーの星1レビューが同時に炸裂する。クソバカの胃が痛い日常が始まる。",
+ allies:["x-jogen-kusobaka"],enemies:["x-jogen-star1"],enemyNames:["上弦の壱 星1レビュアー"],allyName:"上弦の陸 クソバカ",scale:1,buff:6,ehp:1.2,
+ allyImg:"img/event-kusobaka-demon.txt",enemyImg:"img/jogen-star1-card.txt",allySg:"jogen-kusobaka",enemySg:"jogen-star1",
+ win:"星1レビューは、星2に格上げされた。",lose:"家賃は、まだ払われていない。",
+ pre:L([
+ "narr|上弦の屋敷。ある日の朝。",
+ "narr|ここは鬼の王に仕える上弦たちが暮らす、シェアハウスである。",
+ "oni|おはようさん。さて、今月の家賃だよ。",
+ "kuso|大家さん、朝からそれですか……。",
+ "oni|家賃は朝に取り立てるのが一番効くんだよ。寝起きは逃げられないからねぇ。",
+ "kuso|鬼の屋敷で家賃って、何に使うんですか。",
+ "oni|修繕費だよ。あんたが先月、壁を三枚斬っただろう。",
+ "kuso|あれは特訓で……。",
+ "oni|特訓で壁は斬らないでおくれ。柱も一本、真っ二つだったねぇ。",
+ "star|星1です。",
+ "kuso|いきなり何ですか、星1さん。",
+ "star|この屋敷のレビューです。星1。理由は三つあります。",
+ "oni|おやおや。聞かせておくれ。",
+ "star|一つ、家賃が高い。二つ、壁に穴が開いている。三つ、朝から取り立てがうるさい。",
+ "kuso|二つ目は俺のせいですね……。",
+ "oni|星1レビューを付けられると、屋敷の格が下がるんだよ。",
+ "star|格は既に下がっています。レビューは事実を書いただけです。",
+ "kuso|二人とも、落ち着いてください。朝ごはんにしましょう。",
+ "oni|朝ごはんの前に家賃だよ、クソバカ。",
+ "star|朝ごはんのレビューも星1です。昨日は焼き魚が焦げていました。",
+ "kuso|焦がしたのは俺です。すみません。",
+ "oni|謝って済むなら、家賃は要らないんだよ。",
+ "star|謝罪のレビュー、星1です。誠意が足りません。",
+ "kuso|俺、今日何回謝ればいいんですか……。",
+ "narr|クソバカの胃が、静かに痛み始めた。",
+ "oni|じゃあこうしよう。星1レビューを取り消したら、家賃は半額。",
+ "star|レビューは金では買えません。星1は星1です。",
+ "kuso|大家さん、星1さんも譲らないと思いますよ。",
+ "oni|なら、実力で示してもらおうか。屋敷の格をねぇ。",
+ "star|いいでしょう。レビューの正しさを、戦いで証明します。",
+ "kuso|なんでそうなるんですか！？",
+ "oni|上弦の日常は、だいたいこうなるんだよ。",
+ "star|クソバカ。あなたが相手です。星1の重みを知りなさい。",
+ "kuso|俺が！？　俺は仲裁してただけですよ！",
+ "oni|仲裁人は、だいたい巻き込まれるんだよ。",
+ "kuso|くそ……分かりました。やりますよ。",
+ "star|レビュー開始。あなたの戦いぶり、厳しく評価します。",
+ "kuso|評価はいいから、早く終わらせましょう。",
+ "narr|上弦の屋敷の朝は、今日も騒がしい。",
+ "oni|壁は斬らないでおくれよ、二人とも。",
+ "kuso|分かってます！",
+ "star|星1の覚悟、見せてあげます。"
+ ]),
+ post:L([
+ "narr|戦いは終わった。玄関ホールは、少しだけ散らかっていた。",
+ "star|……評価を、改めます。",
+ "kuso|え？",
+ "star|星2です。戦いぶりに、誠意がありました。",
+ "oni|おや、星が増えたねぇ。",
+ "kuso|星2でも十分嬉しいです。ありがとうございます。",
+ "star|ただし、焼き魚は星1のままです。",
+ "kuso|はい、精進します……。",
+ "oni|じゃあ約束通り、家賃は半額だよ。",
+ "kuso|助かります！",
+ "oni|その代わり、壁の修繕はあんたがやるんだよ。",
+ "kuso|え、俺が？",
+ "oni|斬った本人が直すのが筋だろう。",
+ "star|修繕のレビューも付けます。星1から始まります。",
+ "kuso|最初から星1なんですか……。",
+ "narr|クソバカは工具箱を持って、壁の前に立った。",
+ "kuso|日の呼吸で壁は直せないんだよな……。",
+ "oni|釘と金槌で十分だよ。",
+ "star|釘の打ち方、レビューします。星1です。",
+ "kuso|まだ打ってませんよ！",
+ "star|構えが星1です。",
+ "narr|トン、トン、と金槌の音が屋敷に響いた。",
+ "oni|いい音だねぇ。家賃の音より、ずっといい。",
+ "kuso|大家さん、たまには優しいですね。",
+ "oni|優しさは家賃に含まれてるんだよ。",
+ "star|……星3にしておきます。屋敷の雰囲気が、悪くありません。",
+ "kuso|星3！　すごい進歩じゃないですか！",
+ "oni|この調子で星5を目指すんだよ、クソバカ。",
+ "kuso|俺の目標、いつの間にか星5になってる……。",
+ "narr|その時、台所から焦げた匂いがした。",
+ "star|……焼き魚の匂いです。",
+ "kuso|あ、朝ごはんの火、付けっぱなしだった！",
+ "oni|おやおや。また壁が増えるねぇ、修繕箇所が。",
+ "kuso|すみません！　すぐ消します！",
+ "narr|クソバカは台所へ駆けていった。",
+ "star|朝食レビュー、星1確定です。",
+ "oni|日常だねぇ、上弦の日常だよ。",
+ "narr|上弦の屋敷の朝は、今日も平和に騒がしい。",
+ "kuso|誰か、消火器！",
+ "oni|家賃に消火器代も追加だねぇ。"
+ ])},
+{id:2,title:"大掃除と日の呼吸",img:"img/event-jogen-ch2.txt",rec:"推奨戦力 9,999,999",reward:"💎500＋コイン10,000",gems:500,coins:10000,
+ syn:"月一回の屋敷の大掃除。クソバカが日の呼吸で掃除を始めたせいで、台所が泡まみれの大惨事になる。鬼大家の怒りが爆発する。",
+ allies:["x-jogen-kusobaka"],enemies:["x-jogen-oni-ooya"],enemyNames:["上弦の参 鬼大家"],allyName:"上弦の陸 クソバカ",scale:1,buff:6,ehp:1.2,
+ allyImg:"img/event-kusobaka-demon.txt",enemyImg:"img/jogen-oni-ooya-card.txt",allySg:"jogen-kusobaka",enemySg:"jogen-oni-ooya",
+ win:"大掃除は終わった。台所は、ピカピカになった。",lose:"泡は、まだ消えていない。",
+ pre:L([
+ "narr|月一回、上弦の屋敷の大掃除の日。",
+ "oni|さて、今日は大掃除だよ。全員参加。",
+ "kuso|任せてください！　剣士の掃除、見せますよ！",
+ "star|掃除のレビューをします。星1から開始です。",
+ "kuso|また星1スタートですか……。",
+ "oni|台所はクソバカ、玄関は星1さん、私は全体の監督だよ。",
+ "star|監督は楽ですね。星1です。",
+ "oni|監督は一番大変なんだよ。あんたたちを見張るんだから。",
+ "kuso|台所、ピカピカにしますよ！",
+ "narr|クソバカは洗剤を、瓶ごと流しに注いだ。",
+ "star|……量が、おかしくありませんか。",
+ "kuso|汚れは一気に落とすのが剣の極意です！",
+ "oni|洗剤は適量だよ、クソバカ。",
+ "kuso|日の呼吸！　泡の型！",
+ "narr|水が勢いよく流れ、泡が、泡が、泡が増えていく。",
+ "star|泡が台所を占領しています。星1です。",
+ "kuso|うわ、止まらない！",
+ "oni|おやおや。台所が泡の海だねぇ。",
+ "kuso|すみません！　すぐ片付けます！",
+ "narr|クソバカが刀を抜いた。",
+ "star|刀で泡は斬れません。",
+ "kuso|斬れます！　日の呼吸なら！",
+ "narr|一閃。泡が二つに割れ、四つに増えた。",
+ "oni|増えてるねぇ。",
+ "kuso|なんで増えるんですか！",
+ "star|泡のレビュー、星1です。増殖しています。",
+ "narr|泡は廊下へ、玄関へ、屋敷中へ広がっていった。",
+ "oni|これはもう、災害だよ。",
+ "kuso|大家さん、助けてください！",
+ "oni|助ける前に、責任を取ってもらうよ。",
+ "kuso|責任って……。",
+ "oni|泡を全部消すまで、戦いだよ。私とねぇ。",
+ "star|大家対クソバカ。レビュー対決です。",
+ "kuso|掃除で戦うんですか！？",
+ "oni|上弦の日常は、だいたいこうなるんだよ。",
+ "kuso|分かりました！　泡も大家さんも、まとめて相手します！",
+ "star|意気込みは星3です。結果は星1の予感がします。",
+ "oni|鍵束の音を聞きな。家賃の音だよ。",
+ "kuso|掃除の音にしてくださいよ……。",
+ "narr|泡まみれの台所で、上弦同士の戦いが始まった。",
+ "oni|屋敷を守るのが、大家の仕事だよ。",
+ "kuso|俺も屋敷を守りたいんです！　方法が間違ってただけで！"
+ ]),
+ post:L([
+ "narr|戦いが終わる頃には、泡も消えていた。",
+ "kuso|はぁ……はぁ……台所、ピカピカです……。",
+ "oni|本当だねぇ。泡で汚れが全部落ちたよ。",
+ "star|結果オーライ。掃除レビュー、星4です。",
+ "kuso|星4！　過去最高じゃないですか！",
+ "star|ただし、過程は星1です。平均して星2.5です。",
+ "kuso|平均取るんですね……。",
+ "oni|まあ、屋敷が綺麗になったのは事実だよ。",
+ "kuso|大家さん、許してくれますか？",
+ "oni|許すよ。その代わり、洗剤は適量を覚えるんだよ。",
+ "kuso|はい！　適量、覚えます！",
+ "narr|三人は泡の残る廊下に、座り込んだ。",
+ "star|……疲れました。レビューする気力もありません。",
+ "oni|お茶でも淹れようかねぇ。",
+ "kuso|俺が淹れます！　今度は適量で！",
+ "oni|お茶の適量は、茶葉ひとつまみだよ。",
+ "star|お茶レビュー、期待しています。星1からですが。",
+ "kuso|星1からなのは、もう慣れました。",
+ "narr|台所からは、今度は良い香りがしてきた。",
+ "kuso|できました！　大家さん、星1さん、どうぞ！",
+ "oni|おや、いい香りだねぇ。",
+ "star|……星4です。このお茶は、星4です。",
+ "kuso|やった！　お茶で星4！",
+ "oni|クソバカも成長したねぇ。",
+ "kuso|大家さんに褒められると、なんか嬉しいですね。",
+ "oni|褒め言葉は家賃に含まれてないよ。特別だよ。",
+ "narr|夕日が、綺麗になった屋敷を照らしていた。",
+ "star|屋敷の総合レビューを更新します。",
+ "kuso|何星ですか？",
+ "star|星3です。住めば都、というやつです。",
+ "oni|星3か。悪くないねぇ。",
+ "kuso|いつか星5にしましょう、この屋敷！",
+ "oni|その前に、家賃を払うんだよ。",
+ "kuso|あ……半額でも、まだ払ってなかった……。",
+ "star|支払いレビュー、星1です。",
+ "narr|上弦の日常は、今日も続いていく。",
+ "kuso|明日、必ず払います！",
+ "oni|明日は明日の家賃があるんだよ。",
+ "star|星1です。"
+ ])},
+{id:3,title:"屋上の鍋と星5",img:"img/event-jogen-ch3.txt",rec:"推奨戦力 9,999,999",reward:"💎1,000＋コイン20,000",gems:1000,coins:20000,
+ syn:"大掃除のご褒美に、屋上で鍋パーティー。だが最後の具材を巡って、星1レビュアーと鬼大家が譲らない。上弦の日常、最終決戦。",
+ allies:["x-jogen-star1"],enemies:["x-jogen-oni-ooya"],enemyNames:["上弦の参 鬼大家"],allyName:"上弦の壱 星1レビュアー",scale:1,buff:6,ehp:1.7,aatk:.7,
+ allyImg:"img/jogen-star1-card.txt",enemyImg:"img/jogen-oni-ooya-card.txt",allySg:"jogen-star1",enemySg:"jogen-oni-ooya",
+ win:"鍋は分け合われた。屋敷のレビューは、星5になった。",lose:"鍋は、まだ煮えている。",
+ pre:L([
+ "narr|大掃除の夜。上弦の屋敷の屋上。",
+ "kuso|鍋パーティー、始めましょう！",
+ "oni|屋上で鍋とは、風流だねぇ。",
+ "star|鍋のレビューをします。星1から開始です。",
+ "kuso|今日くらい星3から始めてくださいよ。",
+ "star|レビューは公平でなければなりません。",
+ "narr|鍋が煮え、湯気が夕空に溶けていった。",
+ "kuso|具材、たっぷり入れましたよ！",
+ "oni|おや、この肉は高級品だねぇ。家賃から引いたのかい？",
+ "kuso|引いてません！　自腹です！",
+ "star|自腹の誠意、星3です。",
+ "kuso|ありがとうございます！",
+ "narr|三人は鍋を囲み、静かに食べ始めた。",
+ "oni|……美味いねぇ。",
+ "star|……星4です。この鍋は、星4です。",
+ "kuso|やった！　鍋で星4！",
+ "oni|クソバカの料理も、上達したもんだ。",
+ "kuso|大家さんと星1さんのおかげです。厳しいレビューのおかげで。",
+ "star|厳しさは愛情です。星1の愛情です。",
+ "kuso|星1の愛情って、重いですね……。",
+ "narr|鍋の具材が、残り少なくなってきた。",
+ "oni|最後の肉は、私がもらうよ。大家の特権だよ。",
+ "star|待ってください。最後の肉は、レビュアーの特権です。",
+ "kuso|二人とも、譲り合いましょうよ。",
+ "oni|譲り合いは家賃には含まれてないんだよ。",
+ "star|星1の譲り合いは、存在しません。",
+ "kuso|なんで鍋の肉で本気になるんですか！",
+ "oni|最後の一つは、一番美味いんだよ。",
+ "star|最後の一つを食べた者のレビューが、正義です。",
+ "narr|二人の視線が、鍋の中で火花を散らした。",
+ "kuso|じゃあ、戦って決めてください。俺は審判します。",
+ "oni|審判は巻き込まれるんだよ、クソバカ。",
+ "kuso|今日は巻き込まれません！　鍋を守ります！",
+ "star|いいでしょう。星1の正義、見せてあげます。",
+ "oni|大家の威厳、見せてあげるよ。",
+ "narr|屋上の鍋を巡る、上弦の最終決戦が始まった。",
+ "kuso|屋根は壊さないでくださいね、二人とも！",
+ "oni|壊れたら家賃に上乗せだよ。",
+ "star|星1です。",
+ "kuso|上弦の日常、最後まで騒がしいな……。"
+ ]),
+ post:L([
+ "narr|戦いは終わり、鍋は無事だった。",
+ "star|……私の勝ちです。最後の肉は、私のものです。",
+ "oni|負けたねぇ。大家の威厳も、星1には勝てないか。",
+ "kuso|二人とも、お疲れ様でした。",
+ "star|では、いただきます。",
+ "narr|星1レビュアーは、最後の肉を三つに分けた。",
+ "kuso|え？",
+ "star|分け合うのが、正義です。レビューにも書いてあります。",
+ "oni|おやおや。星1さんが分けてくれるなんてねぇ。",
+ "star|一人で食べても、星1の味です。三人なら、星5です。",
+ "kuso|星1さん……！",
+ "oni|いい言葉だねぇ。家賃に含めてあげたいくらいだよ。",
+ "narr|三人は最後の肉を、静かに味わった。",
+ "kuso|美味い……！",
+ "oni|ああ、美味いねぇ。",
+ "star|星5です。この鍋も、この屋敷も、星5です。",
+ "kuso|星5！　ついに星5だ！",
+ "oni|屋敷の格が上がったねぇ。家賃も上げようか。",
+ "kuso|上げないでください！",
+ "star|家賃を上げたら、星1に戻ります。",
+ "oni|冗談だよ。星5の屋敷は、守らなきゃねぇ。",
+ "narr|夜空に、一番星が光っていた。",
+ "kuso|俺たち、上弦なのに、こんな日常でいいんですかね。",
+ "oni|いいんだよ。戦いだけが日常じゃない。",
+ "star|日常のレビューは、毎日更新されます。",
+ "kuso|明日も星5でいられるように、頑張ります！",
+ "oni|その前に、明日の家賃だよ。",
+ "kuso|分かってますよ……。",
+ "star|明日のレビューも、星1から開始です。",
+ "kuso|また星1から！？",
+ "oni|日常だねぇ、上弦の日常だよ。",
+ "narr|屋上の鍋は空になり、三人は笑っていた。",
+ "narr|敵側にも、日常がある。笑いがある。鍋がある。",
+ "kuso|また鍋パーティーしましょうね、二人とも！",
+ "oni|家賃を払ったらねぇ。",
+ "star|星5の約束です。",
+ "narr|――イベント「上弦の日常」完。",
+ "narr|クリアおめでとうございます。",
+ "narr|報酬を受け取り、マップへ戻ります。"
+ ])}
+];
+
+CH.forEach(function(c){
+ ["pre","post"].forEach(function(seg){
+  var cast=[];
+  var seed={"1pre":["kuso","oni","star"],"1post":["kuso","oni","star"],"2pre":["oni","kuso","star"],"2post":["oni","kuso","star"],"3pre":["star","oni","kuso"],"3post":["star","oni","kuso"]}[c.id+seg]||[];
+  c[seg].forEach(function(L,i){
+   L.bg="evJ"+c.id;
+   if(L.w!=="narr"&&cast.indexOf(L.w)<0){
+     if(i===0||cast.length===0)cast=seed.slice();
+     if(cast.indexOf(L.w)<0)cast.push(L.w);
+     while(cast.length>3){var rm=cast.find(function(x){return x!==L.w;});cast.splice(cast.indexOf(rm),1);}
+   }
+   if(i===0&&cast.length===0)cast=seed.slice();
+   L.stage=cast.slice();
+   var t=L.t||"";
+   if(L.w!=="narr"){
+     if(/！|!/.test(t))L.e=(L.w==="kuso")?"surprise":"shout";
+     else if(/？|\?/.test(t))L.e="surprise";
+     else if(/……/.test(t))L.e="sad";
+     else L.e="normal";
+   }
+   if(/日の呼吸|星1|家賃|鍋/.test(t))L.fx="flash";
+   else if(/泡|焦げ|胃が/.test(t))L.fx="quake";
+   if(/星5|日の呼吸|家賃/.test(t))L.big=true;
+  });
+ });
+});
+function saveObj(){try{return (window.SG&&SG.save)||JSON.parse(localStorage.getItem("resubaS3SoshageV1")||"{}");}catch(e){return{};}}
+function persist(s){try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}}
+function evState(){var s=saveObj();s.eventJogen=s.eventJogen||{cleared:{},rewarded:{}};return s;}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function imgLoad(root){if(!root)return;root.querySelectorAll("[data-evj-img]").forEach(function(im){var src=im.getAttribute("data-evj-img");
+ if(window.__TM_IMG_CACHE&&__TM_IMG_CACHE[src]){im.src=__TM_IMG_CACHE[src];return;}
+ fetch(src).then(function(r){return r.text();}).then(function(t){var u="data:image/webp;base64,"+t.trim();(window.__TM_IMG_CACHE=window.__TM_IMG_CACHE||{})[src]=u;im.src=u;}).catch(function(){});});}
+var active=false;
+function renderMap(){
+ active=true;
+ var body=document.getElementById("ev-body");if(!body)return;
+ var s=evState(),cleared=s.eventJogen.cleared||{};
+ body.innerHTML='<div class="sg-card"><b>上弦の日常</b><p class="sg-note">一本道のストーリーマップ。クリアすると次のCHAPTERが解放されます。</p></div>'+
+ CH.map(function(c,i){
+  var locked=i>0&&!cleared[CH[i-1].id];
+  return '<button class="ev-node'+(locked?" locked":"")+'" data-evj-ch="'+c.id+'" '+(locked?"disabled":"")+'><img data-evj-img="'+c.img+'" alt=""><span><b>CHAPTER 0'+c.id+' '+esc(c.title)+'</b><br><small>'+esc(c.syn.slice(0,42))+'…</small><br>'+(cleared[c.id]?'<span class="ev-clear">CLEAR</span>':locked?'<small>🔒 前のCHAPTERをクリアで解放</small>':'<small style="color:#ffd94d;font-weight:900">挑戦可能</small>')+'</span></button>';
+ }).join("");
+ imgLoad(body);
+ body.querySelectorAll("[data-evj-ch]").forEach(function(b){b.addEventListener("click",function(){openPop(CH[Number(b.getAttribute("data-evj-ch"))-1]);});});
+ if(window.__resetAllScrolls)window.__resetAllScrolls();
+ try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+function openPop(c){
+ var pop=document.getElementById("ev-pop");if(!pop)return;
+ pop.innerHTML='<div class="box"><img data-evj-img="'+c.img+'" alt=""><div class="in"><small>CHAPTER 0'+c.id+'</small><h3 style="margin:4px 0">'+esc(c.title)+'</h3><p class="sg-note">'+esc(c.syn)+'</p><p class="sg-note">'+esc(c.rec)+' ／ 初回クリア報酬 '+esc(c.reward)+'</p><p class="sg-note">味方：'+esc(c.allyName)+' ／ 敵：'+esc(c.enemyNames[0])+'</p><button id="evj-start">バトル開始</button><button id="evj-close">閉じる</button></div></div>';
+ var st=document.createElement("style");st.textContent="#evj-start{background:linear-gradient(180deg,#b18cff,#7547a5);color:#fff;margin-top:12px}#evj-close{background:#2a2f45;color:#fff;margin-top:8px}";
+ pop.appendChild(st);
+ pop.classList.add("on");imgLoad(pop);
+ document.getElementById("evj-close").addEventListener("click",function(){pop.classList.remove("on");});
+ document.getElementById("evj-start").addEventListener("click",function(){pop.classList.remove("on");startChapter(c);});
+}
+function startChapter(c){
+ window.__EVENT_CH=0;window.__EVENT_ARCHIVE_CH=0;window.__EVENT_JOGEN_CH=c.id;
+ var ep={id:"EVENT-JOGEN-"+c.id,title:"CHAPTER 0"+c.id+" "+c.title,pre:c.pre,post:c.post,
+  ending:{fin:"CLEAR",titleText:c.title,nextTitle:"",nextText:"",nextEp:false}};
+ if(typeof AB_CONFIGS!=="undefined"){
+  AB_CONFIGS[ep.id]={stage:"イベント ― CHAPTER 0"+c.id+" "+c.title,mode:"win",scale:c.scale,
+   allies:c.allies.slice(),enemies:c.enemies.slice(),enemyNames:c.enemyNames.slice(),
+   note:"味方："+c.allyName+"／敵："+c.enemyNames[0]+"。",winSub:c.win,loseSub:c.lose};
+ }
+ if(typeof playStory==="function"){
+  playStory(c.pre,"PRE ― 戦闘前",function(){
+   if(typeof initAutoBattle==="function")initAutoBattle(ep,false);
+   setTimeout(function(){try{
+     if(typeof AB!=="undefined"&&AB.units){
+       AB.units.forEach(function(u){
+         if(u.side==="ally"){u.maxhp*=c.buff;u.hp=u.maxhp;u.name=c.allyName;u.sgCharId=c.allySg;}
+         if(u.side==="enemy"){if(c.ehp){u.maxhp*=c.ehp;u.hp=u.maxhp;}if(c.eatk)u.eventAtkMul=c.eatk;}
+         if(u.side==="ally"){if(c.ahp){u.maxhp*=c.ahp;u.hp=u.maxhp;}if(c.aatk)u.eventAtkMul=c.aatk;}
+       });
+       AB.units.forEach(function(u){
+         if(u.side==="enemy"){u.name=c.enemyNames[0];u.sgCharId=c.enemySg;}
+       });
+       if(typeof abRenderUnits==="function")abRenderUnits();
+       applyFaces(c);
+       if(typeof abUpdatePower==="function")abUpdatePower();
+     }
+   }catch(e){}},60);
+  });
+ }
+}
+function applyFaces(c){
+ if(typeof AB==="undefined"||!AB.units)return;
+ AB.units.forEach(function(u){
+  var src=u.side==="ally"?c.allyImg:c.enemyImg;
+  var face=u.el&&u.el.querySelector(".ab-face");
+  if(face&&window.__stImgLoad&&!face.querySelector('img[data-st-img="'+src+'"]')){
+    face.innerHTML='<img class="lr-battle" data-st-img="'+src+'" alt="">';window.__stImgLoad(face);
+  }
+  var nm=u.el&&u.el.querySelector(".ab-name");if(nm)nm.textContent=u.name;
+ });
+}
+setInterval(function(){try{if(window.__EVENT_JOGEN_CH)applyFaces(CH[window.__EVENT_JOGEN_CH-1]);}catch(e){}},700);
+/* 一覧に2つ目のバナーを注入（既存イベント描画と競合しない方式） */
+function injectBanner(){
+ var body=document.getElementById("ev-body");if(!body)return;
+ if(active)return;
+ if(!document.getElementById("ev-open"))return;
+ if(document.querySelector("[data-eva-ch],[data-evj-ch]"))return;
+ if(document.getElementById("evj-open"))return;
+ var s=evState(),cleared=s.eventJogen.cleared||{};
+ var done=CH.filter(function(c){return cleared[c.id];}).length;
+ var b=document.createElement("button");b.className="ev-banner";b.id="evj-open";b.style.marginTop="12px";
+ b.innerHTML='<img data-evj-img="img/event-jogen-banner.txt" alt=""><span class="ev-badge">開催中</span><span class="ev-shade"></span><span class="ev-tx"><b>上弦の日常</b><small>世界が終わる記録を読み続ける理由 ／ クリア '+done+' / 3</small></span>';
+ var card=body.querySelector(".sg-card");
+ if(card)body.insertBefore(b,card);else body.appendChild(b);
+ imgLoad(body);
+ b.addEventListener("click",function(){renderMap();});
+}
+setInterval(function(){try{injectBanner();}catch(e){}},500);
+/* 戻るボタン：アーカイブマップ表示中は一覧へ */
+document.addEventListener("click",function(e){
+ if(active&&e.target.closest&&e.target.closest("#ev-back")){
+   e.stopPropagation();e.preventDefault();
+   active=false;
+   if(window.__EVENT_TSUKI_API&&window.__EVENT_TSUKI_API.render)window.__EVENT_TSUKI_API.render();
+   setTimeout(injectBanner,50);
+ }
+},true);
+/* クリア報酬・マップ復帰 */
+if(typeof showEnding==="function"&&!showEnding.__evjWrapped){
+ var origEnd=showEnding;
+ var wrappedEnd=function(ep){
+  if(ep&&String(ep.id).indexOf("EVENT-JOGEN-")===0){
+   var cid=Number(String(ep.id).slice(-1)),c=CH[cid-1],s=evState();
+   var first=!s.eventJogen.cleared[cid];
+   s.eventJogen.cleared[cid]=true;
+   var msg="CHAPTER 0"+cid+" CLEAR！";
+   if(first&&!s.eventJogen.rewarded[cid]){
+     s.eventJogen.rewarded[cid]=true;s.gems=(s.gems||0)+c.gems;s.coins=(s.coins||0)+c.coins;
+     msg+=" 初回クリア報酬 "+c.reward+" を獲得！";
+   }
+   persist(s);
+   window.__EVENT_JOGEN_CH=0;
+   if(typeof showScreen==="function")showScreen("scr-event");
+   renderMap();
+   try{if(typeof toast==="function")toast(msg);}catch(e){}
+   return;
+  }
+  return origEnd(ep);
+ };
+ wrappedEnd.__evjWrapped=true;showEnding=wrappedEnd;window.showEnding=wrappedEnd;
+}
+/* ストーリー背景div */
+var stage=document.getElementById("st-stage");
+if(stage){
+ [1,2,3].forEach(function(n){
+  if(stage.querySelector('[data-bg="evA'+n+'"]'))return;
+  var d=document.createElement("div");
+  d.className="st-bg";d.dataset.bg="evJ"+n;
+  stage.insertBefore(d,stage.firstChild);
+  var src="img/event-jogen-ch"+n+".txt";
+  var apply=function(u){d.style.backgroundImage="url("+u+")";};
+  if(window.__TM_IMG_CACHE&&__TM_IMG_CACHE[src])apply(__TM_IMG_CACHE[src]);
+  else fetch(src).then(function(r){return r.text();}).then(function(t){
+    var u="data:image/webp;base64,"+t.trim();
+    (window.__TM_IMG_CACHE=window.__TM_IMG_CACHE||{})[src]=u;apply(u);
+  }).catch(function(){});
+ });
+}
+window.__EVENT_JOGEN_API={renderMap:renderMap,chapters:CH,startChapter:startChapter};
+}catch(e){try{console.error("event-jogen",e);}catch(_){}}
+})();
+</script>
+
+<!-- event-blankfix2-20261216: イベント一覧空白の根本修正（flex/scroll/animation経路を全て迂回） -->
+<style id="event-blankfix2-20261216-style">
+/* 表示中は #game の flex 配置・スクロール位置・遷移アニメーションに依存させない。
+   topbar(約57px)の下に固定配置し、必ず画面内に描画する。 */
+#scr-event.active{
+  position:fixed!important;left:0!important;right:0!important;
+  top:57px!important;bottom:0!important;height:auto!important;
+  width:100%!important;max-width:480px!important;margin:0 auto!important;
+  display:flex!important;flex-direction:column!important;
+  opacity:1!important;visibility:visible!important;transform:none!important;
+  animation:none!important;animation-play-state:running!important;
+  z-index:30!important;content-visibility:visible!important;contain:none!important;
+  background:linear-gradient(180deg,#0c0e22,#060714 58%,#04050d)!important;
+}
+#scr-event.active>*{opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;content-visibility:visible!important}
+#scr-event.active .sg-head{flex:0 0 auto!important;display:flex!important;position:relative!important;z-index:2!important}
+#scr-event.active #ev-body{
+  flex:1 1 auto!important;min-height:0!important;height:auto!important;
+  overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;
+  display:block!important;position:relative!important;z-index:1!important;
+  opacity:1!important;visibility:visible!important;transform:none!important;
+}
+#scr-event.active .sg-bottomnav{position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:60!important;display:grid!important;opacity:1!important;visibility:visible!important}
+#scr-event .ev-banner,#scr-event .ev-node,#scr-event .sg-card{content-visibility:visible!important;contain:none!important}
+</style>
+<script id="event-blankfix2-20261216-js">
+(function(){try{
+if(window.__EVENT_BLANKFIX2)return;window.__EVENT_BLANKFIX2=true;
+function fix(){
+  var sec=document.getElementById("scr-event");
+  if(!sec)return;
+  var game=document.getElementById("game");
+  if(game&&sec.parentElement!==game)game.appendChild(sec);
+  sec.classList.remove("u43-enter","paused-anim");
+  if(!sec.classList.contains("active"))return;
+  /* 一覧が空なら描画し直す（遷移経路によらず表示を保証） */
+  var body=document.getElementById("ev-body");
+  if(body&&!body.children.length&&window.__EVENT_TSUKI_API&&window.__EVENT_TSUKI_API.render){
+    try{window.__EVENT_TSUKI_API.render();}catch(e){}
+    body=document.getElementById("ev-body");
+  }
+  if(body){body.scrollTop=0;body.scrollLeft=0;}
+  var title=document.getElementById("scr-title");
+  if(title)title.scrollTop=0;
+  if(document.scrollingElement)document.scrollingElement.scrollTop=0;
+  window.scrollTo(0,0);
+}
+/* active化を監視: どの遷移経路（goScreen/showScreen/直接class操作）でも効く */
+function watch(){
+  var sec=document.getElementById("scr-event");
+  if(!sec){setTimeout(watch,300);return;}
+  new MutationObserver(function(){if(sec.classList.contains("active")){fix();requestAnimationFrame(fix);}})
+    .observe(sec,{attributes:true,attributeFilter:["class"]});
+  fix();
+}
+watch();
+/* 保険: 表示中なのに高さ0/不可視なら再適用（軽量・表示中のみ） */
+setInterval(function(){
+  var sec=document.getElementById("scr-event");
+  if(!sec||!sec.classList.contains("active"))return;
+  var r=sec.getBoundingClientRect();
+  if(r.height<100||r.top>window.innerHeight||getComputedStyle(sec).opacity==="0")fix();
+},800);
+}catch(e){try{console.error("event-blankfix2",e);}catch(_){}}})();
+</script>
+
 </body>
 </html>
