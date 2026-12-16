@@ -8297,8 +8297,8 @@ function confirmBulkUnequip(){
 }
 function renderFormation(){
   if(!equipChar||!S.chars[equipChar])equipChar=S.party[0];
-  if(formationSlot<0||formationSlot>=S.party.length)formationSlot=0;
-  const slots=S.party.map((id,i)=>{
+  if(formationSlot<0||formationSlot>=5)formationSlot=0;
+  const slots=[0,1,2,3,4].map(i=>{const id=S.party[i];if(!id)return '<button class="sg-slot fa-slot'+(i===formationSlot?" sel":"")+'" data-slot="'+i+'"><span class="fc">＋</span><div class="nm">空き枠</div><div class="meta">タップして選択</div></button>';
     const r=charRarity(id);
     return '<button class="sg-slot fa-slot rar rar-'+r+(i===formationSlot?" sel":"")+'" data-slot="'+i+'" aria-label="'+esc(charName(id))+'（'+(i+1)+'枠目）">'
      +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
@@ -8313,7 +8313,8 @@ function renderFormation(){
   $s("#sg-formation-body").innerHTML=
    '<div class="fa-power"><span class="fa-bulk-btns">'
    +'<button class="sg-btn primary fa-bulk" id="sg-bulk-equip">⚔️ 一括装備（最適）</button>'
-   +'<button class="sg-btn fa-bulk" id="sg-bulk-unequip">🧹 一括外し</button></span>'
+   +'<button class="sg-btn fa-bulk" id="sg-bulk-unequip">🧹 一括外し</button>'
+   +'<button class="sg-btn fa-bulk" id="sg-party-remove">編成から外す</button></span>'
    +'<span>合計戦力 <b>'+fmtPower(partyPower())+'</b></span></div>'
    +'<div class="fa-party">'+slots+'</div>'
    +'<div class="sg-list fa-owned">'+cards+'</div>'+(__faSorted.length>window.__faShown?'<button class="sg-btn fa-more" id="fa-more-btn">もっと見る（残り'+(__faSorted.length-window.__faShown)+'件）</button>':"");
@@ -8322,7 +8323,7 @@ function renderFormation(){
     const id=b.dataset.card,cur=S.party.indexOf(id);
     if(cur===formationSlot){equipChar=id;/* heat-loop-20261214-41 */$$s("#sg-formation-body [data-card]").forEach(x=>x.classList.toggle("sel",x.dataset.card===equipChar));return;}
     if(cur>=0){const tmp=S.party[formationSlot];S.party[formationSlot]=id;S.party[cur]=tmp;}
-    else S.party[formationSlot]=id;
+    else if(formationSlot<S.party.length)S.party[formationSlot]=id;else S.party.push(id);
     equipChar=id;saveGame();try{sfx.select();}catch(e){}
     toast(charName(id)+" を"+(formationSlot+1)+"枠目に編成");
     renderFormation();
@@ -8330,6 +8331,7 @@ function renderFormation(){
   /* bulk-equip-restore-20261214: 一括装備・一括外し復活 */
   $s("#sg-bulk-equip").addEventListener("click",bulkEquipOptimal);
   $s("#sg-bulk-unequip").addEventListener("click",confirmBulkUnequip);
+  $s("#sg-party-remove").addEventListener("click",()=>{if(S.party.length<=1){toast("最低1体は必要です");return;}const removed=S.party[formationSlot];if(!removed){toast("空き枠です");return;}S.party.splice(formationSlot,1);equipChar=S.party[0];saveGame();toast(charName(removed)+" を編成から外しました（現在"+S.party.length+"体）");renderFormation();});
   renderWallets();
 }
 function openEquipPicker(charId,slotId){
@@ -24831,7 +24833,7 @@ window.__gachaMovie={play:play,pick:pick,pools:POOLS,enabled:enabled};
    var id=b.dataset.card,cur=S.party.indexOf(id);
    if(cur===formationSlot){equipChar=id;/* heat-loop-20261214-41 */document.querySelectorAll("#sg-formation-body [data-card]").forEach(function(x){x.classList.toggle("sel",x.dataset.card===equipChar);});return;}
    if(cur>=0){var tmp=S.party[formationSlot];S.party[formationSlot]=id;S.party[cur]=tmp;}
-   else S.party[formationSlot]=id;
+   else if(formationSlot<S.party.length)S.party[formationSlot]=id;else S.party.push(id);
    equipChar=id;saveGame();try{sfx.select();}catch(e){}
    toast(charName(id)+" を"+(formationSlot+1)+"枠目に編成");
    renderFormation();
