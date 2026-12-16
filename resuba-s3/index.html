@@ -31651,5 +31651,54 @@ body[data-screen="scr-story"] #c51-readchip,#c51-readchip{top:calc(78px + env(sa
  },500);
 })();
 </script>
+<style id="badge-event-fix-20261217-css">
+/* バッジ画面: 画面カラムは最大480pxなのに、広いビューポートで
+   @media(min-width:560px) の2カラムが効いてカードが窮屈・切れていた。
+   カラム内では常に1カラムにする。 */
+#scr-badge .badge-grid{grid-template-columns:minmax(0,1fr)!important}
+#scr-badge .badge-card{box-sizing:border-box!important;width:100%!important}
+#scr-badge .badge-card .row>div:last-child{min-width:0!important;flex:1 1 auto!important}
+#scr-badge .badge-card h3,#scr-badge .badge-card .catch,#scr-badge .badge-card p{overflow-wrap:anywhere!important}
+/* バッジ画面ヘッダー: ウォレットの巨大な数値(1,000,000,000,000,000)が
+   nowrapでタイトルを押し潰して折り返していた。ウォレットを2段目へ回す。 */
+#scr-badge .sg-head{flex-wrap:wrap!important}
+#scr-badge .sg-title{white-space:nowrap!important}
+#scr-badge .sg-sub{white-space:nowrap!important}
+#scr-badge .sg-wallet{order:3!important;flex:1 1 100%!important;margin-left:0!important;
+  flex-wrap:wrap!important;justify-content:flex-end!important;white-space:normal!important}
+/* イベント画面: 下部ナビが空のまま高さ13pxに潰れていた（中身はJSで補完）。
+   ナビ分の余白を確保し、チャプター一覧の下半分空白はノードを伸ばして埋める。 */
+#scr-event.active #ev-body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
+#scr-event.active #ev-body:has(>.ev-node){display:flex!important;flex-direction:column!important}
+#scr-event #ev-body:has(>.ev-node)>.ev-node{flex:1 1 auto!important;min-height:98px!important}
+#scr-event .ev-node>span{min-width:0!important;overflow-wrap:anywhere!important}
+#scr-event .ev-node img{max-width:34%!important}
+</style>
+<script id="badge-event-fix-20261217-js">
+(function(){
+ /* イベント画面の下部ナビ補完: renderNavs() は初期化時に一度だけ走るため、
+    後から動的生成される #scr-event の nav[data-nav] が空のままだった。
+    他画面と同じ6項目を入れ、クリックは sgGo 経由で遷移させる。 */
+ var NAV=[["scr-home","🏠","ホーム"],["scr-sgstory","📖","ストーリー"],
+          ["scr-formation","👥","編成"],["scr-enhance","🔨","強化"],
+          ["scr-gacha","🎰","ガチャ"],["scr-quest","⛏️","素材集め"]];
+ function fill(){
+  var nav=document.querySelector('#scr-event .sg-bottomnav');
+  if(!nav||nav.children.length)return;
+  nav.innerHTML=NAV.map(function(n){
+    return '<button data-evnav="'+n[0]+'"><span>'+n[1]+'</span>'+n[2]+'</button>';
+  }).join("");
+  nav.querySelectorAll("[data-evnav]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(typeof window.sgGo==="function")window.sgGo(b.dataset.evnav);
+      else if(typeof window.showScreen==="function")window.showScreen(b.dataset.evnav);
+    });
+  });
+ }
+ fill();
+ /* 画面生成が後になる場合に備え、表示切替のたびに軽く確認する */
+ document.addEventListener("click",function(){setTimeout(fill,60);},true);
+})();
+</script>
 </body>
 </html>
