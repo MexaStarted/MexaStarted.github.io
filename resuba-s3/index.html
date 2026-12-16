@@ -5205,7 +5205,7 @@ function abDamage(src,dst,mult,opts){
     abNum(dst,"癒し +"+Math.round(AB.edenGauge)+"%","heal");
     return 0;
   }
-  if(!opts.noDodge&&Math.random()<dst.dodge){abNum(dst,"回避","dodge");return 0;}
+  if(!opts.noDodge&&Math.random()<dst.dodge){abNum(dst,"回避","dodge");if(dst.xrLegs){dst.ultGauge=Math.min(100,dst.ultGauge+20);abNum(dst,"👢 光速！ゲージ+20%","heal");}return 0;}
   const crit=Math.random()<src.crit+(opts.critBonus||0);
   let dmg=src.atk*mult*(src.side==="enemy"?.72:1)*rnd(.86,1.16)*(crit?1.85:1)*(1-dst.def*.72);
   if(src.side==="ally")dmg*=AB_FORMATIONS[AB.formation].atk;
@@ -5216,7 +5216,11 @@ function abDamage(src,dst,mult,opts){
   }
   /* 封印戦：闇ねこは殺さず殻を砕く＝HP下限で止める */
   if(AB.cfg.mode==="seal"&&dst.boss)dmg=Math.min(dmg,Math.max(0,dst.hp-dst.maxhp*.04));
+  if(dst.xrHead)dmg*=.1;
   dst.hp-=dmg;src.dealt+=dmg;
+  if(src.xrWeapon&&dst.alive){var _rd=dst.maxhp*.01;dst.hp-=_rd;abNum(dst,"🌌 終焉剣 "+abFmt(_rd),"crit");}
+  if(src.xrAcc&&crit){dst.ultGauge=0;abNum(dst,"🔮 運命改変！ゲージ0","crit");}
+  if(dst.hp<=0&&dst.xrHead&&!dst.xrHeadUsed){dst.xrHeadUsed=true;dst.hp=1;abNum(dst,"👑 王冠が砕けた！HP1で耐えた","crit");if(window.__xrEquipFx)__xrEquipFx("無限城の王冠");}
   if(src.side==="ally")AB.dmgDealt+=dmg;
   if(!opts.noGauge){dst.ultGauge=Math.min(100,dst.ultGauge+(dst.uchiTransformed?4.5:3));
   src.ultGauge=Math.min(100,src.ultGauge+(src.uchiTransformed?3:2));} /* uchichin-fix-ult-20261214 */
@@ -5247,7 +5251,8 @@ function abAttack(u,t,f){
   }
   if(t.side===u.side){abHeal(u,t,1.95,.15);abLog(u.name+"「"+u.skill+"」で回復");return;}
   if(u.range>20)abProj(u,t,u.kind==="healer"?"✦":"◆",u.color);
-  abDamage(u,t,abNormalMult(u,t),{normal:true});
+  if(u.xrArms){AB.units.filter(x=>x.side!==u.side&&x.alive).forEach(x=>abDamage(u,x,abNormalMult(u,x),{normal:true}));abNum(u,"🧤 次元断裂！全体攻撃","crit");}
+  else abDamage(u,t,abNormalMult(u,t),{normal:true});
 }
 /* normal-atk-20261215: 通常攻撃は攻撃者の最大HPの1%基準（たろ指示 2026-12-15 19:02）。
    同じ強さの相手には約1%＝100回で倒れる。技・必殺技・パッシブで削るのが基本。
@@ -8483,6 +8488,12 @@ function lrOpening(){
       else if(ab.type==="shield"){allies.forEach(m=>m.shield=Math.min(m.maxhp*.5,Math.max(m.shield,m.maxhp*.5)));abLog("味方全員にバリア！");}
       else if(ab.type==="revive"){allies.forEach(m=>m.sgRevive=true);abLog("味方全員に復活の加護！");}
       else if(ab.type==="allBuff"){u.atk*=1.8;u.def=Math.min(.75,u.def+.2);u.crit=Math.min(.95,u.crit+.3);u.dodge=Math.min(.7,u.dodge+.25);abLog(u.name+" 全能力大幅UP！");}
+      else if(ab.type==="xrWeapon"){u.xrWeapon=true;enemies.forEach(t=>t.passiveOffT=10);abLog(u.name+" XR終焉剣！敵パッシブ10秒無効化");if(window.__xrEquipFx)__xrEquipFx("宇宙崩壊の終焉剣");}
+      else if(ab.type==="xrHead"){u.xrHead=true;u.xrHeadUsed=false;allies.forEach(m=>m.def=Math.min(.9,m.def*1.5));abLog(u.name+" XR王冠！被ダメ90%軽減");if(window.__xrEquipFx)__xrEquipFx("無限城の王冠");}
+      else if(ab.type==="xrBody"){u.xrBody=true;u.maxhp*=3;u.hp=u.maxhp;abLog(u.name+" XR天地創造の鎧！最大HP+200%");if(window.__xrEquipFx)__xrEquipFx("天地創造の鎧");}
+      else if(ab.type==="xrArms"){u.xrArms=true;u.spd*=2;abLog(u.name+" XR次元断裂の籠手！攻撃速度+100%・全体攻撃");if(window.__xrEquipFx)__xrEquipFx("次元断裂の籠手");}
+      else if(ab.type==="xrLegs"){u.xrLegs=true;u.dodge=Math.min(.95,u.dodge+.5);abLog(u.name+" XR光速のブーツ！回避+50%");if(window.__xrEquipFx)__xrEquipFx("光速のブーツ");}
+      else if(ab.type==="xrAcc"){u.xrAcc=true;u.crit=Math.min(.99,u.crit+.5);abLog(u.name+" XR運命改変の宝玉！会心+50%");if(window.__xrEquipFx)__xrEquipFx("運命改変の宝玉");}
     });
   });
   /* 特殊LR武器「ちくわ」は他LR能力の後に発動 */
@@ -8552,6 +8563,7 @@ const _abStep=abStep;
 abStep=function(dt){
   _abStep(dt);
   chikuwaTick(dt);
+  AB.units.filter(u=>u.alive&&u.xrBody).forEach(u=>{u.hp=Math.min(u.maxhp,u.hp+u.maxhp*.05*dt);});
 };
 const _abStart=abStart;
 abStart=function(){
