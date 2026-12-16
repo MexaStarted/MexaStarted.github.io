@@ -21284,7 +21284,11 @@ applySettings();scan();
 setInterval(function(){if(document.hidden)return;scan()},900);
 window.SG_UPGRADE51={playMovie:playMovie,mapMovie:mapMovie,capUnit:capUnit,simulate:simulate,
  toast:toast,settings:function(){return{movie:set.movie,big:set.big,lite:set.lite,buzz:set.buzz}},
- stamps:function(){return stamps.slice()},cacheSize:function(){return cacheOrder.length}};
+ stamps:function(){return stamps.slice()},cacheSize:function(){return cacheOrder.length},
+ /* mute-unify-fix-20261217: ホーム「LR必殺ムービー」をバトル側トグルと双方向同期するための窓口 */
+ setMovie:function(v){set.movie=!!v;save('c51-movie',set.movie);
+  var b=document.querySelector('[data-set="movie"]');
+  if(b)b.setAttribute('aria-pressed',String(set.movie));return set.movie}};
 }catch(e){}})();
 </script>
 
@@ -21467,6 +21471,7 @@ function playVoice(c,kind,force){
  if(!force&&(now-lastVoiceAt<1100||now-(lastByChar[c]||0)<4200))return false;
  lastVoiceAt=now;lastByChar[c]=now;
  fetchAudio(voicePath(c,kind)).then(function(url){
+  if(set.muted){voiceBusy=false;return} /* mute-unify-fix-20261217: 読込中にミュートされたら鳴らさない */
   if(voiceEl){try{voiceEl.pause()}catch(e){}}
   voiceEl=new Audio(url);voiceEl.volume=set.voiceVol;voiceBusy=true;
   voiceEl.onended=function(){voiceBusy=false};
@@ -21530,7 +21535,7 @@ function updateChip(){buildChip();
 function applyAudio(){save();updateChip();syncCard();
  if(bgmEl)rampTo(bgmEl,bgmTarget(),350);
  if(unlocked&&(set.bgm&&!set.muted))playScene(sceneFor(activeScreen()),true);
- if(voiceEl)voiceEl.volume=set.voiceVol}
+ if(voiceEl)voiceEl.volume=set.muted?0:set.voiceVol} /* mute-unify-fix-20261217 */
 /* ---- settings card on home ---- */
 var card=null;
 function syncCard(){if(!card)return;
@@ -21542,7 +21547,9 @@ function syncCard(){if(!card)return;
  if(now)now.textContent='再生中：'+(set.muted?'ミュート中':BGM_LABEL[curScene||'field'])+
   '／LRボイス '+(set.voice?'ON（必殺・攻撃・勝利）':'OFF')}
 function buildCard(){
- var home=document.getElementById('scr-home');if(!home||card)return;
+ var home=document.getElementById('scr-home');
+ if(!home||(card&&document.body.contains(card)))return; /* mute-unify-fix-20261217: ホーム再描画でカードが破棄されても作り直す */
+ card=null;
  card=document.createElement('section');card.className='c52-card';
  card.setAttribute('aria-label','BGMとLRボイス設定');
  var grid=CHARS.map(function(c){
@@ -21570,11 +21577,15 @@ function buildCard(){
  card.querySelector('#c52-voicevol').addEventListener('input',function(e){
   set.voiceVol=e.target.value/100;save();if(voiceEl)voiceEl.volume=set.voiceVol});
  card.querySelectorAll('[data-c52-preview]').forEach(function(b){
-  b.addEventListener('click',function(){unlock();set.bgm=true;set.muted=false;
+  b.addEventListener('click',function(){
+   if(set.muted){toast('🔇 ミュート中です。試聴するにはミュートを解除してください');return} /* mute-unify-fix-20261217: 試聴でミュートを勝手に解除しない */
+   unlock();set.bgm=true;
    playScene(b.getAttribute('data-c52-preview'),true);applyAudio();
    toast(BGM_LABEL[b.getAttribute('data-c52-preview')]+' 試聴中')})});
  card.querySelectorAll('[data-c52-voice]').forEach(function(b){
-  b.addEventListener('click',function(){unlock();set.voice=true;set.muted=false;save();
+  b.addEventListener('click',function(){
+   if(set.muted){toast('🔇 ミュート中です。試聴するにはミュートを解除してください');return} /* mute-unify-fix-20261217 */
+   unlock();set.voice=true;save();
    var c=b.getAttribute('data-c52-voice');
    playVoice(c,'ult',true);toast('🎙 '+LABEL[c]+' 必殺ボイス')})});
  syncCard()}
@@ -21602,7 +21613,9 @@ window.SG_UPGRADE52={mapVoice:mapVoice,charFromText:charFromText,sceneFor:sceneF
  chars:CHARS.slice(),voicePath:voicePath,bgm:BGM,
  settings:function(){return{bgm:set.bgm,voice:set.voice,muted:set.muted,
   bgmVol:set.bgmVol,voiceVol:set.voiceVol}},
- cacheSize:function(){return order.length}};
+ cacheSize:function(){return order.length},
+ /* mute-unify-fix-20261217: 上部#btn-sound等から全系統ミュートを一本化するための窓口 */
+ setMuted:function(v){set.muted=!!v;applyAudio();return set.muted}};
 }catch(e){}})();
 </script>
 
@@ -31812,5 +31825,110 @@ html body #scr-event #ev-body.ev-has-nodes>.ev-node{flex:1 1 auto!important;min-
  setInterval(tick,900);
 }catch(e){try{console.error("residual-fix2",e);}catch(_){}}})();
 </script>
+<script id="mute-unify-fix-20261217-js">
+/* mute-unify-fix-20261217: サウンドのミュート分裂を一本化する。
+   正の状態は既存の保存キー c52-audio-v1 の muted（ファイルBGM/ボイス側で永続化済み）。
+   上部#btn-sound（シンセ効果音）・c52チップ・c52設定カードのミュート・動画音声を
+   双方向に同期し、どのUIで切り替えても全系統が同じ状態になる。
+   あわせてホーム設定カードの死んだ「LR必殺ムービー」トグル（c51-movie）を
+   実際に効くバトル画面トグル（resuba-ult-movie-v2 / window.__ultMovieOff）と双方向同期する。
+   競合時は実際に効いている側（ミュート=c52、ムービー=resuba-ult-movie-v2）を正として他方へ移行する。 */
+(function(){try{
+ if(window.__MUTE_UNIFY_FIX)return;window.__MUTE_UNIFY_FIX=true;
+ function c52muted(){
+  try{if(window.SG_UPGRADE52&&window.SG_UPGRADE52.settings)
+   return !!window.SG_UPGRADE52.settings().muted;}catch(e){}
+  try{var p=JSON.parse(localStorage.getItem('c52-audio-v1')||'{}');
+   return !!p.muted;}catch(e){return false;}
+ }
+ function synthMuted(){try{return !!muted;}catch(e){return false;}}
+ function unifiedMuted(){return synthMuted()||c52muted();}
+ /* 装飾用フレーム動画（常時muted前提）は対象外。音声を持つ動画だけ同期する */
+ function audibleVideo(v){
+  return v&&v.tagName==='VIDEO'&&!v.classList.contains('xr-frame-video')
+   &&!v.hasAttribute('data-xr-video');
+ }
+ function applyVideos(m){
+  document.querySelectorAll('video').forEach(function(v){
+   if(audibleVideo(v))v.muted=!!m;
+  });
+ }
+ function renderTopBtn(m){
+  var bs=document.getElementById('btn-sound');if(!bs)return;
+  bs.textContent=m?'🔇':'🔊';
+  bs.setAttribute('aria-pressed',String(!!m));
+  bs.setAttribute('aria-label',m?'サウンドOFF（タップでON）':'サウンドON（タップでOFF）');
+ }
+ function applySynth(m){
+  try{muted=!!m;}catch(e){}
+  try{if(typeof BGM!=='undefined'&&BGM&&BGM.gain&&typeof AC!=='undefined'&&AC)
+   BGM.gain.gain.setTargetAtTime(m?0:0.9,AC.currentTime,0.05);}catch(e){}
+  renderTopBtn(m);
+ }
+ function applyC52(m){
+  try{if(window.SG_UPGRADE52&&window.SG_UPGRADE52.setMuted)
+   window.SG_UPGRADE52.setMuted(!!m);}catch(e){}
+ }
+ /* 上部ボタン由来: シンセ側は既存ハンドラが切替済み。c52と動画へ伝播 */
+ function syncFromTop(){
+  var m=synthMuted();applyC52(m);renderTopBtn(m);applyVideos(m);
+ }
+ /* c52チップ/カード由来: c52側は既存ハンドラが切替済み。シンセと動画へ伝播 */
+ function syncFromC52(){
+  var m=c52muted();applySynth(m);applyVideos(m);
+ }
+ /* ---- LR必殺ムービー: ホーム(c51) <-> バトル(bc-ult-toggle) ---- */
+ function renderBattleBtn(){
+  var btn=document.getElementById('bc-ult-toggle');if(!btn)return;
+  var off=!!window.__ultMovieOff;
+  btn.classList.toggle('off',off);
+  btn.innerHTML='🎬 必殺ムービー<small>'+(off?'OFF（カットインのみ）':'ON')+'</small>';
+  btn.setAttribute('aria-pressed',String(!off));
+ }
+ function syncMovieFromHome(){
+  var b=document.querySelector('[data-set="movie"]');if(!b)return;
+  var on=b.getAttribute('aria-pressed')==='true';
+  window.__ultMovieOff=!on;
+  try{localStorage.setItem('resuba-ult-movie-v2',on?'on':'off');}catch(e){}
+  renderBattleBtn();
+ }
+ function syncMovieFromBattle(){
+  var on=!window.__ultMovieOff;
+  try{if(window.SG_UPGRADE51&&window.SG_UPGRADE51.setMovie)
+   window.SG_UPGRADE51.setMovie(on);}catch(e){}
+ }
+ /* 既存ハンドラ実行後に同期する（captureで拾い、dispatch完了後のtimeoutで反映。
+    途中でstopPropagationされても取りこぼさない） */
+ document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#btn-sound'))setTimeout(syncFromTop,0);
+  else if(t.closest('#c52-mute')||t.closest('[data-c52-tog="muted"]'))
+   setTimeout(syncFromC52,0);
+  else if(t.closest('[data-set="movie"]'))setTimeout(syncMovieFromHome,0);
+  else if(t.closest('#bc-ult-toggle'))setTimeout(syncMovieFromBattle,0);
+ },true);
+ /* ミュート中に後から再生開始/音量復帰する動画を即座に黙らせる
+    （必殺動画の「再生後に音を戻す」試行や新規動画のmuted=false上書き対策） */
+ document.addEventListener('play',function(e){
+  if(unifiedMuted()&&audibleVideo(e.target))e.target.muted=true;
+ },true);
+ document.addEventListener('volumechange',function(e){
+  if(unifiedMuted()&&audibleVideo(e.target)&&!e.target.muted)e.target.muted=true;
+ },true);
+ /* 初期同期: 保存済みミュートをシンセ・上部ボタン・動画へ反映。
+    ムービーは実際に効く resuba-ult-movie-v2 を正としてホーム側(c51-movie)へ移行。 */
+ var m0=c52muted();applySynth(m0);if(m0)applyVideos(true);
+ syncMovieFromBattle();
+ window.__muteUnify={muted:unifiedMuted,syncFromTop:syncFromTop,syncFromC52:syncFromC52};
+}catch(e){try{console.error('mute-unify-fix',e);}catch(_){}}})();
+</script>
+<style id="wallet-overflow-fix-20261217">
+/* 全画面デバッグ2026-12-17: フリー対戦等でヘッダーのウォレットが右端からはみ出す問題。
+   タイトル側を縮小可能にし、収まらない場合はウォレットを2段目へ折り返す。 */
+.sg-head{flex-wrap:wrap!important;box-sizing:border-box!important;max-width:100%!important}
+.sg-head>div:not(.sg-wallet){flex:1 1 auto!important;min-width:0!important}
+.sg-head .sg-wallet{margin-left:auto!important;max-width:100%!important;box-sizing:border-box!important}
+.sg-head .sg-title{white-space:nowrap!important}
+</style>
 </body>
 </html>
