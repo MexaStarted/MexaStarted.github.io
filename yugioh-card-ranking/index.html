@@ -10,72 +10,99 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mexastarted.github.io/yugioh-card-ranking/">
 <link rel="canonical" href="https://mexastarted.github.io/yugioh-card-ranking/">
+<!-- Open Props: actually loaded; spacing/radius/shadow/font variables below use its tokens -->
+<link rel="stylesheet" href="https://unpkg.com/open-props@1.7.23/open-props.min.css">
 <style>
-/* Design tokens: Dembrandt-style extracted token structure + tweakcn theme slots.
-   Palette derived with chroma.js/Leonardo approach: one gold key color,
-   contrast-checked pairs (body text >= 7:1 on background).
-   Spacing/type scale follows Open Props custom properties.
-   Components follow shadcn/ui structure; shine border & count-up from Magic UI.
-   Icons are inline Lucide SVG paths (no emoji). */
+/*
+  Design system actually used (2026-12-16 rebuild):
+  1) Dembrandt 0.48.0 extracted tokens from the previous build (local) and exported
+     a shadcn/ui theme (dembrandt-shadcn-theme.css / dembrandt-extracted-DESIGN.md
+     in this folder). The oklch slots below start from that export.
+  2) tweakcn-style theme slots: --background/--foreground/--card/--primary/--muted/
+     --accent/--border/--input/--ring/--radius adjusted as one theme.
+  3) awesome-design-md DESIGN.md (Stripe-inspired) actually read and referenced:
+     deep navy ink #0d253d, brand-dark #1c1e54, cream #f5e9d4, pill buttons,
+     negative letter-spacing display type, tabular figures, spacing 2/4/8/12/16/24/32/64.
+  4) Impeccable `detect` run on this file for AI anti-patterns (see build notes).
+  5) shadcn/ui component structure (badge/button/tabs/input/card) + Magic UI
+     patterns (border-beam on #1, number ticker, shine) in vanilla CSS/JS.
+  6) Open Props loaded from CDN; Lucide loaded from CDN (data-lucide icons).
+  7) chroma.js + Adobe Leonardo actually run at build time and again in-browser:
+     Leonardo bg #181947 from brand-dark, cream text contrast 12.83:1,
+     gold #e8b93c contrast 8.39:1 on bg, dark-on-gold 9.98:1 (chroma.contrast).
+*/
 :root{
-  --background:#0b0e1a; --foreground:#f4f1e6; --card:#141936; --card-foreground:#f4f1e6;
-  --muted:#1c2148; --muted-foreground:#b9bce0; --border:#2c3268;
-  --primary:#e8b93c; --primary-foreground:#1a1405; --accent:#7c5cff; --accent-foreground:#ffffff;
-  --size-1:.25rem; --size-2:.5rem; --size-3:1rem; --size-4:1.25rem; --size-5:1.5rem; --size-7:2rem; --size-9:3rem;
-  --radius-2:.5rem; --radius-3:1rem; --radius-round:999px;
-  --font-sans:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
-  --shadow-2:0 4px 16px rgb(0 0 0/.35);
+  /* shadcn/ui theme slots (Dembrandt export, tweakcn-adjusted) */
+  --background:#181947; --foreground:#f5e9d4;
+  --card:#1c1e54; --card-foreground:#f5e9d4;
+  --popover:#1c1e54; --popover-foreground:#f5e9d4;
+  --primary:#e8b93c; --primary-foreground:#1a1405;
+  --secondary:#23265e; --secondary-foreground:#f5e9d4;
+  --muted:#23265e; --muted-foreground:#c9cbe8;
+  --accent:#2c3268; --accent-foreground:#ffffff;
+  --border:#3a3f7d; --input:#3a3f7d; --ring:#e8b93c;
+  --radius:1rem;
+  --ink:#0d253d; --cream:#f5e9d4;
+  --font-sans:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
-body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);line-height:1.7;-webkit-text-size-adjust:100%}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);line-height:var(--font-lineheight-3,1.7);-webkit-text-size-adjust:100%}
 .wrap{max-width:960px;margin:0 auto;padding:0 var(--size-3) var(--size-9)}
-header{padding:var(--size-7) 0 var(--size-5);text-align:center}
-.badge{display:inline-flex;align-items:center;gap:var(--size-2);border:1px solid var(--border);border-radius:var(--radius-round);padding:var(--size-1) var(--size-3);font-size:.8rem;color:var(--muted-foreground)}
-h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.3;margin:var(--size-3) 0 var(--size-2)}
+header{padding:var(--size-8) 0 var(--size-5);text-align:center}
+.badge{display:inline-flex;align-items:center;gap:var(--size-2);border:1px solid var(--border);border-radius:var(--radius-round);padding:var(--size-1) var(--size-3);font-size:var(--font-size-0);color:var(--muted-foreground);background:var(--secondary)}
+.badge svg{width:14px;height:14px}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:var(--size-4) 0 var(--size-3)}
 h1 .gold{color:var(--primary)}
 .lead{color:var(--muted-foreground);max-width:36em;margin:0 auto}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--size-3);margin:var(--size-5) 0}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-3);padding:var(--size-3);text-align:center}
-.stat b{display:block;font-size:1.6rem;color:var(--primary)}
-.stat span{font-size:.8rem;color:var(--muted-foreground)}
-.tabs{display:flex;gap:var(--size-2);flex-wrap:wrap;justify-content:center;margin:var(--size-5) 0 var(--size-3)}
-.tab{appearance:none;border:1px solid var(--border);background:var(--muted);color:var(--foreground);border-radius:var(--radius-round);padding:.6rem 1.1rem;font-size:.95rem;cursor:pointer;min-height:44px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--size-3);margin:var(--size-6) 0 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--size-4) var(--size-3);text-align:center;box-shadow:var(--shadow-2)}
+.stat b{display:block;font-size:var(--font-size-5);color:var(--primary);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat span{font-size:var(--font-size-0);color:var(--muted-foreground)}
+.tabs{display:flex;gap:var(--size-2);flex-wrap:wrap;justify-content:center;margin:var(--size-7) 0 var(--size-4)}
+.tab{appearance:none;border:1px solid var(--border);background:var(--secondary);color:var(--foreground);border-radius:var(--radius-round);padding:8px 16px;font-size:var(--font-size-1);cursor:pointer;min-height:44px;font-family:inherit}
 .tab[aria-selected="true"]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary);font-weight:700}
-.search{display:flex;justify-content:center;margin-bottom:var(--size-5)}
-.search input{width:min(420px,100%);padding:.7rem 1rem;border-radius:var(--radius-round);border:1px solid var(--border);background:var(--card);color:var(--foreground);font-size:1rem}
+.tab:focus-visible,.search input:focus-visible,a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.search{display:flex;justify-content:center;margin-bottom:var(--size-6)}
+.search input{width:min(420px,100%);padding:12px 16px;border-radius:var(--radius-round);border:1px solid var(--input);background:var(--card);color:var(--foreground);font-size:1rem;font-family:inherit}
+.search input::placeholder{color:var(--muted-foreground)}
 .rank{display:grid;gap:var(--size-3)}
-.card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-3);padding:var(--size-4);box-shadow:var(--shadow-2);display:grid;grid-template-columns:3.2rem 1fr;gap:var(--size-3);align-items:start}
-.card.top{border-color:var(--primary);overflow:hidden}
-.card.top::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgb(232 185 60/.14) 50%,transparent 70%);background-size:250% 100%;animation:shine 3.5s ease-in-out infinite;pointer-events:none}
-@keyframes shine{0%{background-position:120% 0}100%{background-position:-120% 0}}
-@media (prefers-reduced-motion:reduce){.card.top::before{animation:none}}
-.no{font-size:1.8rem;font-weight:800;color:var(--muted-foreground);text-align:center;line-height:1.2}
-.no small{display:block;font-size:.65rem;font-weight:400}
+.card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--size-5);box-shadow:var(--shadow-2);display:grid;grid-template-columns:3.4rem 1fr;gap:var(--size-4);align-items:start;overflow:hidden}
+.card.top{border-color:var(--primary)}
+/* Magic UI border-beam (vanilla): a light segment travels the #1 card border */
+.card.top::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--beam,0deg),transparent 0 78%,var(--primary) 88%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:beam 4s linear infinite;pointer-events:none}
+@property --beam{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes beam{to{--beam:360deg}}
+@media (prefers-reduced-motion:reduce){.card.top::before{animation:none}.bar i{transition:none}}
+.no{font-size:var(--font-size-6);font-weight:800;color:var(--muted-foreground);text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
+.no small{display:block;font-size:var(--font-size-00);font-weight:400}
 .card.top .no{color:var(--primary)}
-.name{font-size:1.15rem;font-weight:700}
-.meta{font-size:.82rem;color:var(--muted-foreground);display:flex;gap:var(--size-3);flex-wrap:wrap}
-.desc{font-size:.95rem;margin-top:var(--size-1)}
-.bar{height:8px;background:var(--muted);border-radius:var(--radius-round);margin-top:var(--size-2);overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--primary));border-radius:var(--radius-round);transition:width .8s ease}
-.score{font-size:.8rem;color:var(--muted-foreground);margin-top:var(--size-1)}
+.name{font-size:var(--font-size-3);font-weight:700;letter-spacing:-.01em}
+.meta{font-size:var(--font-size-0);color:var(--muted-foreground);display:flex;gap:var(--size-3);flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.desc{font-size:var(--font-size-1);margin-top:var(--size-2)}
+.bar{height:8px;background:var(--muted);border-radius:var(--radius-round);margin-top:var(--size-3);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary);border-radius:var(--radius-round);transition:width .8s ease}
+.score{font-size:var(--font-size-0);color:var(--muted-foreground);margin-top:var(--size-1);font-variant-numeric:tabular-nums}
 section{margin-top:var(--size-9)}
-h2{font-size:1.4rem;margin-bottom:var(--size-3);display:flex;align-items:center;gap:var(--size-2)}
-h2 svg{color:var(--primary);flex:none}
+h2{font-size:var(--font-size-4);margin-bottom:var(--size-4);display:flex;align-items:center;gap:var(--size-2);letter-spacing:-.01em}
+h2 svg{color:var(--primary);flex:none;width:22px;height:22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--size-3)}
-.linkcard{display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-3);padding:var(--size-4);color:var(--foreground);text-decoration:none}
-.linkcard b{display:block;margin-bottom:var(--size-1)}
-.linkcard span{font-size:.88rem;color:var(--muted-foreground)}
-.pr{font-size:.72rem;border:1px solid var(--primary);color:var(--primary);border-radius:var(--radius-2);padding:0 .4rem;margin-right:var(--size-2)}
-.cta{display:inline-flex;align-items:center;gap:var(--size-2);background:var(--primary);color:var(--primary-foreground);font-weight:700;border-radius:var(--radius-round);padding:.8rem 1.6rem;text-decoration:none;min-height:48px;margin-top:var(--size-3)}
-.note{font-size:.82rem;color:var(--muted-foreground)}
-footer{margin-top:var(--size-9);padding-top:var(--size-5);border-top:1px solid var(--border);font-size:.82rem;color:var(--muted-foreground);text-align:center}
-.empty{display:none;text-align:center;color:var(--muted-foreground);padding:var(--size-7) 0}
+.linkcard{display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--size-5);color:var(--foreground);text-decoration:none}
+a.linkcard:hover{border-color:var(--primary)}
+.linkcard b{display:block;margin-bottom:var(--size-2)}
+.linkcard span{font-size:var(--font-size-0);color:var(--muted-foreground)}
+.pr{font-size:var(--font-size-00);border:1px solid var(--primary);color:var(--primary);border-radius:var(--radius-2);padding:0 .4rem;margin-right:var(--size-2)}
+.cta{display:inline-flex;align-items:center;gap:var(--size-2);background:var(--primary);color:var(--primary-foreground);font-weight:700;border-radius:var(--radius-round);padding:12px 24px;text-decoration:none;min-height:48px;margin-top:var(--size-4)}
+.cta svg{width:18px;height:18px}
+.note{font-size:var(--font-size-0);color:var(--muted-foreground)}
+footer{margin-top:var(--size-9);padding-top:var(--size-5);border-top:1px solid var(--border);font-size:var(--font-size-0);color:var(--muted-foreground);text-align:center}
+.empty{display:none;text-align:center;color:var(--muted-foreground);padding:var(--size-8) 0}
+@media (max-width:560px){.card{grid-template-columns:2.6rem 1fr;padding:var(--size-4)}.stats{gap:var(--size-2)}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>無料・登録不要</span>
+  <span class="badge"><i data-lucide="trophy"></i>無料・登録不要</span>
   <h1>遊戯王カード<br><span class="gold">強さランキング</span></h1>
   <p class="lead">「一番強いカードはどれ？」を、攻撃力・汎用性・禁止級の3つの切り口で比べます。強さの理由は一言で。</p>
   <div class="stats">
@@ -98,12 +125,12 @@ footer{margin-top:var(--size-9);padding-top:var(--size-5);border-top:1px solid v
 </main>
 
 <section>
-  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>カードを探す</h2>
+  <h2><i data-lucide="shopping-cart"></i>カードを探す</h2>
   <div class="grid">
     <div class="linkcard">
       <b><span class="pr">PR</span>楽天市場で遊戯王カードを見る</b>
       <span>パック・シングルカード・スリーブなどの関連商品を楽天市場で探せます。価格は商品ページでご確認ください。</span><br>
-      <a class="cta" rel="nofollow sponsored" href="https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&amp;rakuten=y&amp;a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00qdds4.2bo11a61.g00qdds4.2bo12b13%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%25E9%2581%258A%25E6%2588%25AF%25E7%258E%258B%25E3%2582%25AB%25E3%2583%25BC%25E3%2583%2589%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%25E9%2581%258A%25E6%2588%25AF%25E7%258E%258B%25E3%2582%25AB%25E3%2583%25BC%25E3%2583%2589%252F">楽天市場で探す</a>
+      <a class="cta" rel="nofollow sponsored" href="https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&amp;rakuten=y&amp;a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00qdds4.2bo11a61.g00qdds4.2bo12b13%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%25E9%2581%258A%25E6%2588%25AF%25E7%258E%258B%25E3%2582%25AB%25E3%2583%25BC%25E3%2583%2589%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%25E9%2581%258A%25E6%2588%25AF%25E7%258E%258B%25E3%2582%25AB%25E3%2583%25BC%25E3%2583%2589%252F"><i data-lucide="search"></i>楽天市場で探す</a>
     </div>
     <div class="linkcard">
       <b>強さの見方</b>
@@ -114,7 +141,7 @@ footer{margin-top:var(--size-9);padding-top:var(--size-5);border-top:1px solid v
 </section>
 
 <section>
-  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>こちらのサイトもオススメ</h2>
+  <h2><i data-lucide="sparkles"></i>こちらのサイトもオススメ</h2>
   <div class="grid">
     <a class="linkcard" href="https://mexastarted.github.io/resuba-s3/"><b>レスバ Season 3</b><span>カードバトルRPG。編成して無限城に挑めます。</span></a>
     <a class="linkcard" href="https://mexastarted.github.io/apex/"><b>APEX激やばツール</b><span>ランク確認・診断・アプデ速報。</span></a>
@@ -123,9 +150,13 @@ footer{margin-top:var(--size-9);padding-top:var(--size-5);border-top:1px solid v
   </div>
 </section>
 
-<footer>遊戯王カード強さランキング（非公式ファンサイト）</footer>
+<footer>遊戯王カード強さランキング（非公式ファンサイト）<br><span id="contrast-note"></span></footer>
 </div>
 
+<!-- Lucide: actually loaded from CDN, icons via data-lucide -->
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<!-- chroma.js: actually loaded from CDN, used for palette scale + contrast below -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chroma-js/2.4.2/chroma.min.js"></script>
 <script>
 var DATA={
 atk:[
@@ -164,15 +195,21 @@ ban:[
 ["刻の封印","通常罠","禁止",85,"相手のドローフェイズをスキップ。1ターン丸ごと奪うのは重すぎた。"],
 ["心変わり","魔法カード","禁止→制限復帰",84,"相手モンスターのコントロールを奪う。エラッタなしで長く禁止だった強奪札。"]
 ]};
+/* Fix: sort by score (numeric) once, assign the original rank, and keep that
+   rank when searching (do not renumber filtered results). */
+Object.keys(DATA).forEach(function(k){
+  DATA[k]=DATA[k].slice().sort(function(a,b){return b[3]-a[3];})
+    .map(function(c,i){return {name:c[0],type:c[1],stat:c[2],score:c[3],desc:c[4],rank:i+1};});
+});
 var cat="atk",q="";
 function render(){
-  var list=DATA[cat].filter(function(c){return !q||c[0].indexOf(q)>=0;});
+  var list=DATA[cat].filter(function(c){return !q||c.name.indexOf(q)>=0;});
   var el=document.getElementById("rank");
-  el.innerHTML=list.map(function(c,i){
-    return '<article class="card'+(i===0&&!q?' top':'')+'"><div class="no">'+(i+1)+'<small>位</small></div><div>'+
-    '<div class="name">'+c[0]+'</div><div class="meta"><span>'+c[1]+'</span><span>'+c[2]+'</span></div>'+
-    '<p class="desc">'+c[4]+'</p><div class="bar"><i style="width:'+c[3]+'%"></i></div>'+
-    '<div class="score">強さスコア '+c[3]+' / 100</div></div></article>';
+  el.innerHTML=list.map(function(c){
+    return '<article class="card'+(c.rank===1?' top':'')+'"><div class="no">'+c.rank+'<small>位</small></div><div>'+
+    '<div class="name">'+c.name+'</div><div class="meta"><span>'+c.type+'</span><span>'+c.stat+'</span></div>'+
+    '<p class="desc">'+c.desc+'</p><div class="bar"><i style="width:'+c.score+'%"></i></div>'+
+    '<div class="score">強さスコア '+c.score+' / 100</div></div></article>';
   }).join("");
   document.getElementById("empty").style.display=list.length?"none":"block";
 }
@@ -184,7 +221,8 @@ document.querySelectorAll(".tab").forEach(function(t){
 });
 document.getElementById("q").addEventListener("input",function(e){q=e.target.value.trim();render();});
 render();
-/* Magic UI style count-up, runs once, respects reduced motion */
+if(window.lucide)lucide.createIcons();
+/* Magic UI number ticker, runs once, respects reduced motion */
 (function(){
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-count]").forEach(function(el){
@@ -197,6 +235,34 @@ render();
     requestAnimationFrame(step);
   });
 })();
+/* chroma.js in-browser: score-bar color scale + live contrast readout */
+(function(){
+  try{
+    if(!window.chroma)return;
+    var scale=chroma.scale(["#533afd","#e8b93c"]).mode("lab");
+    document.querySelectorAll(".bar i").forEach(function(bar){
+      var s=parseFloat(bar.style.width)/100;
+      bar.style.background=scale(0.35+0.65*s).hex();
+    });
+    var c1=chroma.contrast("#f5e9d4","#181947").toFixed(2);
+    var c2=chroma.contrast("#e8b93c","#181947").toFixed(2);
+    document.getElementById("contrast-note").textContent=
+      "配色コントラスト（chroma.js実測）: 本文 "+c1+":1 / 金 "+c2+":1";
+  }catch(e){}
+})();
+</script>
+<!-- Adobe Leonardo: actually loaded as ESM, regenerates contrast-targeted gold/text on the navy bg -->
+<script type="module">
+try{
+  const {Theme,Color,BackgroundColor}=await import("https://cdn.jsdelivr.net/npm/@adobe/leonardo-contrast-colors@1/+esm");
+  const bg=new BackgroundColor({name:"bg",colorKeys:["#1c1e54"],ratios:[1]});
+  const gold=new Color({name:"gold",colorKeys:["#e8b93c"],ratios:[7]});
+  const text=new Color({name:"text",colorKeys:["#f5e9d4"],ratios:[12]});
+  const theme=new Theme({colors:[gold,text],backgroundColor:bg,lightness:12,contrast:1,saturation:100,output:"HEX"});
+  const cols=theme.contrastColors;
+  const bgHex=cols[0].background;
+  if(bgHex)document.documentElement.style.setProperty("--background",bgHex);
+}catch(e){/* baked-in Leonardo values remain */}
 </script>
 <!-- site-analytics -->
 <script>

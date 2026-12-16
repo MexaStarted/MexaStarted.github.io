@@ -1,0 +1,36 @@
+/* shadcn/ui theme, measured from http://localhost:8765/yugioh-card-ranking/.
+ * Written by dembrandt 0.48.0.
+ * 10 of 18 slots were observed on the page.
+ * Not observed, so left to shadcn defaults: card, card-foreground, popover, popover-foreground, secondary, secondary-foreground, destructive, ring.
+ */
+
+:root {
+  --background: oklch(16.7262% 0.02572 272.634);
+  --foreground: oklch(95.7462% 0.01492 94.2);
+  --primary: oklch(80.6951% 0.14574 87.223);
+  --primary-foreground: oklch(0% 0 0);
+  --muted: oklch(0% 0 0 / 0);
+  --muted-foreground: oklch(80.4688% 0.05077 281.435);
+  --accent: oklch(22.6121% 0.05641 273.684);
+  --accent-foreground: oklch(100% 0 0);
+  --border: oklch(34.2385% 0.09345 275.545);
+  --input: oklch(34.2385% 0.09345 275.545);
+  --radius: 999px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --radius-sm: max(0px, calc(var(--radius) - 4px));
+  --radius-md: max(0px, calc(var(--radius) - 2px));
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
