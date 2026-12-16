@@ -8336,7 +8336,7 @@ function renderFormation(){
     const id=b.dataset.card,cur=S.party.indexOf(id);
     if(cur===formationSlot){equipChar=id;/* heat-loop-20261214-41 */$$s("#sg-formation-body [data-card]").forEach(x=>x.classList.toggle("sel",x.dataset.card===equipChar));return;}
     if(cur>=0){const tmp=S.party[formationSlot];S.party[formationSlot]=id;S.party[cur]=tmp;}
-    else if(formationSlot<S.party.length)S.party[formationSlot]=id;else S.party.push(id);
+    else if(formationSlot<S.party.length)S.party[formationSlot]=id;else S.party.push(id); S.party=S.party.filter(Boolean);
     equipChar=id;saveGame();try{sfx.select();}catch(e){}
     toast(charName(id)+" を"+(formationSlot+1)+"枠目に編成");
     renderFormation();
@@ -23086,7 +23086,7 @@ function openDetail(id,art,slotIdx){
      var party=SG.save.party,cur=party.indexOf(id);
      if(cur===formationSlot){equipChar=id;__heatNoChange=true;}
      else if(cur>=0){var tmp=party[formationSlot];party[formationSlot]=id;party[cur]=tmp;equipChar=id;}
-     else{party[formationSlot]=id;equipChar=id;}
+     else{party.push(id);equipChar=id;} party=party.filter(Boolean);
      if(typeof saveGame==="function")saveGame();
      if(typeof toast==="function")toast(c.name+" を"+(formationSlot+1)+"枠目に編成");
    }catch(e){}
@@ -23441,7 +23441,7 @@ function addSwapButton(dlg,id){
     try{
       var party=SG.save.party,cur=party.indexOf(id);
       if(cur>=0&&cur!==formationSlot){var tmp=party[formationSlot];party[formationSlot]=id;party[cur]=tmp;}
-      else party[formationSlot]=id;
+      else party.push(id);
       equipChar=id;
       if(typeof saveGame==="function")saveGame();
       if(typeof toast==="function")toast(SG.charName(id)+" を"+(formationSlot+1)+"枠目に編成");
@@ -24853,7 +24853,7 @@ window.__gachaMovie={play:play,pick:pick,pools:POOLS,enabled:enabled};
    var id=b.dataset.card,cur=S.party.indexOf(id);
    if(cur===formationSlot){equipChar=id;/* heat-loop-20261214-41 */document.querySelectorAll("#sg-formation-body [data-card]").forEach(function(x){x.classList.toggle("sel",x.dataset.card===equipChar);});return;}
    if(cur>=0){var tmp=S.party[formationSlot];S.party[formationSlot]=id;S.party[cur]=tmp;}
-   else if(formationSlot<S.party.length)S.party[formationSlot]=id;else S.party.push(id);
+   else if(formationSlot<S.party.length)S.party[formationSlot]=id;else S.party.push(id); S.party=S.party.filter(Boolean);
    equipChar=id;saveGame();try{sfx.select();}catch(e){}
    toast(charName(id)+" を"+(formationSlot+1)+"枠目に編成");
    renderFormation();
