@@ -22441,7 +22441,7 @@ function playLR(name,title){
     else if(p2&&p2.catch)p2.catch(function(){finish(false)});
    });}
   fetchMovie(name).then(function(url){if(done)return;
-   loadEl.classList.remove('on');video.src=url;tryPlay();
+   titleEl.textContent=title||'必殺技';loadEl.classList.remove('on');video.src=url;tryPlay();
   }).catch(function(){finish(false)});
  })}
 window.__lrUltPlay=playLR;window.__lrUltMovieForUnit=movieForUnit;
