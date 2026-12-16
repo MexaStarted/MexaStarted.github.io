@@ -30561,7 +30561,7 @@ function ensureScreen(){
  if(document.getElementById("scr-event"))return;
  var sec=document.createElement("section");sec.id="scr-event";sec.className="screen sg-screen";
  sec.innerHTML='<div class="sg-head"><button class="sg-back" id="ev-back" aria-label="戻る">←</button><div><div class="sg-title">イベント</div><div class="sg-sub">コラボ・キャラ深掘り</div></div><div class="sg-wallet" data-wallet></div></div><div class="sg-scroll" id="ev-body"></div><nav class="sg-bottomnav" data-nav="main"></nav>';
- document.body.appendChild(sec);
+ (document.getElementById("game")||document.body).appendChild(sec);
  var st=document.createElement("style");st.textContent=
  "#scr-event{max-width:480px;margin:0 auto}#scr-event .sg-scroll{scroll-behavior:auto}#scr-event .ev-banner{position:relative;width:100%;border:0;padding:0;border-radius:16px;overflow:hidden;background:#1b1e2a;color:#fff;text-align:left;cursor:pointer}"+
  "#scr-event .ev-banner img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}"+
@@ -30818,6 +30818,700 @@ if(stage){
   });
 }
 }catch(e){try{console.error("event-fix",e);}catch(_){}}})();
+</script>
+
+<!-- event-archive-20261216: イベント「終焉の記録者アーカイブ ― 最後のページ」 -->
+<script id="event-archive-20261216-js">
+(function(){
+"use strict";
+try{
+if(window.__EVENT_ARCHIVE)return; window.__EVENT_ARCHIVE=true;
+if(typeof CHARS!=="undefined"&&CHARS&&!Array.isArray(CHARS)){
+ CHARS.arc={name:"アーカイブ",sub:"終焉の記録者",emoji:"🌌",color:"#b18cff",img:"img/event-archive-standing.txt"};
+ CHARS.tam={name:"田村くん",sub:"アース1",emoji:"🥋",color:"#ffb066",img:"img/event-archive-tamura.txt"};
+ CHARS.moth={name:"記録喰い",sub:"終焉の羽虫",emoji:"🦋",color:"#ff5470",img:"img/event-archive-enemy1.txt"};
+ CHARS.beast={name:"終焉獣",sub:"記録を喰らう獣",emoji:"🐺",color:"#ff5470",img:"img/event-archive-enemy2.txt"};
+ CHARS.mirror={name:"もう一人のアーカイブ",sub:"最後のページの番人",emoji:"🌌",color:"#e8e4ff",img:"img/event-archive-enemy3.txt"};
+}
+function L(arr){return arr.map(function(s){var i=s.indexOf("|");return{w:s.slice(0,i),t:s.slice(i+1)};});}
+var CH=[
+{id:1,title:"最深部の書庫",img:"img/event-archive-ch1.txt",rec:"推奨戦力 9,999,999",reward:"💎300＋コイン5,000",gems:300,coins:5000,
+ syn:"マルチバース最深部。終わる世界の記録も、始まる世界の記録も眠る書庫で、アーカイブは今日も終わった世界の最後のページを読み続けていた。そこへ田村くんが迷い込む。",
+ allies:["watcher"],enemies:["pien95"],enemyNames:["記録喰いの群れ"],allyName:"終焉の記録者アーカイブ",scale:1,buff:6,ehp:11,eatk:.5,ahp:1.5,aatk:4,
+ win:"記録喰いは退いた。ページは、まだ残っている。",lose:"記録は、まだ終わっていない。",
+ pre:L([
+ "narr|マルチバース最深部。そこに、書庫があった。",
+ "narr|終わる世界の記録も、始まる世界の記録も、ここに眠る。",
+ "narr|棚は銀河を越え、天井は星雲に届いていた。",
+ "arc|……第４億２１９３万７７７１世界。終焉、確定。",
+ "arc|最後のページを、読み終えた。",
+ "narr|フードの影で、金の仮面が僅かに光った。",
+ "arc|次は、第４億２１９３万７７７２世界。",
+ "tam|す、すみません！　ここ、どこですか！？",
+ "arc|……客か。珍しい。",
+ "tam|田村くんって言います！　特訓してたら、なんか変な扉があって……",
+ "arc|ここは最深部の書庫。全ての世界の記録の保管庫だ。",
+ "tam|全ての世界！？　すげぇ……本が、星みたいに光ってる。",
+ "arc|触るな。それは一つの世界の、一生だ。",
+ "tam|一生……？　この一冊が、世界一個分なんですか？",
+ "arc|そうだ。生まれて、栄えて、終わるまで。全て書いてある。",
+ "tam|じゃあ、俺の世界の本もあるんですか？",
+ "arc|ある。だが、まだ途中だ。お前は生きているからな。",
+ "tam|そっか……。あの、アーカイブさん？",
+ "arc|アーカイブでいい。",
+ "tam|アーカイブは、ずっとここで本を読んでるんですか？",
+ "arc|記録を保管し、読み、閉じる。それが私の役目だ。",
+ "tam|終わった世界の本ばっかり読んでて、楽しいんですか？",
+ "arc|楽しい、か。考えたことがなかった。",
+ "tam|だって、結末分かってるじゃないですか。世界が終わるって。",
+ "arc|結末は知っている。だが、途中の全ては知らない。",
+ "arc|誰が笑い、誰が泣き、誰が誰を守ろうとしたか。",
+ "arc|それを読まずに閉じるのは、記録への冒涜だ。",
+ "tam|……なんか、すごいこと言ってますね。",
+ "narr|その時、遠くで紙を齧る音がした。",
+ "tam|ん？　なんの音ですか？",
+ "arc|……記録喰いだ。",
+ "narr|黒い羽虫の群れが、光るページに群がっていた。",
+ "moth|カリカリ……カリカリ……",
+ "tam|うわ！　本を食べてる！",
+ "arc|終わった世界の記録を喰らう、終焉の羽虫だ。",
+ "arc|喰われれば、その世界は「無かったこと」になる。",
+ "tam|無かったことに！？　それはダメだ！",
+ "arc|ああ。だから、私が居る。",
+ "narr|アーカイブの周囲で、記録板が一斉に浮かび上がった。",
+ "arc|田村くん。下がっていろ。",
+ "tam|いや、俺も戦います！　特訓の成果、見せますよ！",
+ "arc|……いいだろう。だが、記録には触るな。",
+ "arc|終わった世界にも、守る価値はある。"
+ ]),
+ post:L([
+ "narr|記録喰いの群れは、闇の奥へ退いていった。",
+ "tam|やった……！　追い払った！",
+ "arc|よくやった、田村くん。",
+ "tam|へへ。でも、なんで記録喰いは終わった世界の本を食べるんですか？",
+ "arc|終わったものは、要らない。そう考える存在が居るからだ。",
+ "tam|要らない……？",
+ "arc|世界が終われば、誰も覚えていない。覚えていないものは、消えても同じだ。",
+ "tam|そんなことないですよ！",
+ "arc|ほう。",
+ "tam|だって、その世界で生きた人たちが居たんでしょう？",
+ "tam|笑ったり、泣いたり、特訓したり。俺みたいに。",
+ "arc|……そうだな。",
+ "narr|アーカイブは、齧られたページをそっと撫でた。",
+ "arc|この世界は、最後の日に祭りをしたそうだ。",
+ "arc|終わることを知りながら、踊り、歌い、子を抱いた。",
+ "tam|すげぇな……。",
+ "arc|誰も覚えていない。私以外は。",
+ "tam|アーカイブが覚えてれば、それでいいじゃないですか。",
+ "arc|私が忘れれば、終わりだ。だから読み続ける。",
+ "tam|……一人で、ずっと？",
+ "arc|一人で、ずっとだ。",
+ "narr|書庫の奥で、また紙を齧る音がした。今度は、もっと大きい。",
+ "tam|また来た！？",
+ "arc|群れの親だ。終焉獣。記録そのものを喰らう獣。",
+ "tam|でかそうな名前ですね……。",
+ "arc|あれが来れば、棚ごと消える。",
+ "tam|棚ごと！？　何個の世界が消えるんですか！",
+ "arc|数えるな。数えれば、諦める理由になる。",
+ "tam|アーカイブ……。",
+ "arc|来るぞ、田村くん。心の準備をしろ。",
+ "tam|はい！　俺、逃げませんから！",
+ "arc|なぜだ。これはお前の世界ではない。",
+ "tam|関係ないですよ。守りたいものがある人の隣に居る。それだけです。",
+ "narr|金の仮面の奥で、何かが僅かに動いた気がした。",
+ "arc|……記録しておこう。田村くん、という男を。",
+ "tam|え？　俺のことも書くんですか？",
+ "arc|お前の物語は、まだ途中だ。良い途中だ。",
+ "narr|地響きと共に、書庫の闇が裂けた。",
+ "beast|グオオオオ……！",
+ "arc|来たな、終焉獣。",
+ "arc|私の書庫で、勝手は許さん。"
+ ])},
+{id:2,title:"終わった世界の祭り",img:"img/event-archive-ch2.txt",rec:"推奨戦力 9,999,999",reward:"💎500＋コイン10,000",gems:500,coins:10000,
+ syn:"記録を喰らう終焉獣が書庫を襲う。アーカイブは、終わることを知りながら祭りをした世界の記録を守るため、田村くんと共に立ち向かう。",
+ allies:["watcher"],enemies:["pien"],enemyNames:["終焉獣"],allyName:"終焉の記録者アーカイブ",scale:1,buff:6,ehp:.55,eatk:.5,
+ win:"終焉獣は退いた。祭りの記録は、守られた。",lose:"記録は、まだ終わっていない。",
+ pre:L([
+ "narr|書庫が、燃えていた。",
+ "narr|記録が灰になり、光になって、星屑のように舞い上がる。",
+ "tam|うわぁ……本が、世界が、燃えてる……！",
+ "beast|グオオオ……！",
+ "narr|破れたページで出来た巨獣が、棚を薙ぎ倒していた。",
+ "arc|終焉獣。終わった記録を喰らい、無へ還す獣だ。",
+ "tam|あんなの、どうやって倒すんですか！？",
+ "arc|倒すのではない。退かせる。記録は、殺し合いの道具ではない。",
+ "beast|終わッタモノハ、要ラナイ……！",
+ "tam|しゃべった！？",
+ "beast|誰モ覚エテイナイ。誰モ悲シマナイ。ナラ、消エレバイイ。",
+ "arc|違う。",
+ "beast|何ガ違ウ、記録者。",
+ "arc|覚えている者が、ここに居る。",
+ "narr|アーカイブは一冊の記録を、胸に抱えていた。",
+ "tam|それ、さっきの祭りの世界の本ですか？",
+ "arc|ああ。最後の日に祭りをした世界の記録だ。",
+ "arc|彼らは終わることを知っていた。それでも踊った。",
+ "beast|愚カダ。踊ッテモ、世界ハ終ワル。",
+ "arc|終わる。だが、踊ったことは消えない。",
+ "arc|消えないように、私が読む。何度でも読む。",
+ "tam|アーカイブ……！",
+ "beast|ナラ、オ前ゴト喰ラウ。記録者ガ消エレバ、全テ終ワル。",
+ "arc|私が消えれば、全ての記録が無に還る。分かっている。",
+ "tam|だったら絶対に守らなきゃ！　アーカイブも、本も！",
+ "arc|田村くん。お前はなぜ、そこまでする。",
+ "tam|さっき言ったじゃないですか。守りたいものがある人の隣に居るって。",
+ "tam|それに……祭り、楽しそうじゃないですか。",
+ "tam|終わるって分かってて踊る人たち、俺、嫌いじゃないです。",
+ "narr|アーカイブは、僅かに笑った気がした。",
+ "arc|……記録しておこう。その言葉も。",
+ "beast|グオオオオ！",
+ "narr|終焉獣が、炎をまとって突っ込んできた。",
+ "arc|来るぞ。記録板よ、私の盾となれ。",
+ "tam|俺が前に出ます！　特訓パンチ、行きますよ！",
+ "arc|無茶をするな。お前の記録は、まだ途中だ。",
+ "tam|途中だからこそ、ここで終わらせないんです！",
+ "arc|……いいだろう。共に守ろう、田村くん。",
+ "arc|終わった世界の祭りを、無かったことにはさせない。",
+ "narr|二人の前に、無数の記録板が光の壁を作った。"
+ ]),
+ post:L([
+ "narr|終焉獣は、灰の向こうへ消えていった。",
+ "tam|はぁ……はぁ……退いた、のか……？",
+ "arc|ああ。だが、書庫は傷ついた。",
+ "narr|燃えた棚。灰になった記録。数え切れない世界が、消えていた。",
+ "tam|……守れなかった本も、ありますね。",
+ "arc|ある。私の力不足だ。",
+ "tam|アーカイブのせいじゃないですよ！",
+ "arc|記録者は、私一人だ。守れなかった記録は、私の罪だ。",
+ "narr|アーカイブは灰を掬い、静かに見つめた。",
+ "arc|この灰は、ある世界の海だった。ある世界の、歌だった。",
+ "tam|……。",
+ "arc|田村くん。聞いてもいいか。",
+ "tam|なんですか？",
+ "arc|お前の世界が終わる時、お前はどうする。",
+ "tam|え……考えたことなかったです。",
+ "tam|でも、きっと……誰かと一緒に居たいです。",
+ "tam|特訓して、ご飯食べて、笑って。いつも通りで終わりたい。",
+ "arc|いつも通り、か。",
+ "arc|祭りの世界の人々も、そう言っていた。",
+ "arc|「いつも通りが、一番の祭りだ」と。",
+ "tam|いい言葉ですね。",
+ "arc|ああ。だから、この記録は守りたかった。",
+ "narr|その時、書庫の最奥で、扉が開く音がした。",
+ "tam|なんですか、今の……。",
+ "arc|……最後のページの部屋だ。",
+ "tam|最後のページ？",
+ "arc|全ての記録の、最後に置かれた一冊。",
+ "arc|私自身の記録だ。",
+ "tam|アーカイブの！？",
+ "arc|記録者にも、終わりがある。私の物語にも、最後のページがある。",
+ "tam|じゃあ、その本を読めば……。",
+ "arc|読めば、私の終わりが分かる。読まなければ、終わりは来ない。",
+ "tam|それって、ずっと読まないでいれば……。",
+ "arc|永遠にここで、読み続けられる。だが、それは逃げだ。",
+ "narr|扉の向こうは、真っ白な光に満ちていた。",
+ "mirror|来たか、記録者。",
+ "tam|誰ですか！？　アーカイブと、同じ声……！",
+ "arc|最後のページの番人。もう一人の、私だ。",
+ "mirror|お前の物語を閉じる時が来た。さあ、最後のページを開け。",
+ "arc|……田村くん。ここからは、私一人で行く。",
+ "tam|嫌です！　一人で終わらせたりしません！",
+ "arc|これは私の記録だ。お前が背負うものではない。",
+ "tam|背負うんじゃないです。隣に居るだけです。さっきと同じです！",
+ "narr|アーカイブは、長い沈黙の後に頷いた。",
+ "arc|……いいだろう。見届けてくれ、私の最後のページを。"
+ ])},
+{id:3,title:"最後のページ",img:"img/event-archive-ch3.txt",rec:"推奨戦力 9,999,999",reward:"💎1,000＋コイン20,000",gems:1000,coins:20000,
+ syn:"全ての記録の最後に置かれた一冊、アーカイブ自身の記録。最後のページの番人、もう一人のアーカイブが立ちはだかる。記録者の物語は、どう閉じられるのか。",
+ allies:["watcher"],enemies:["michael"],enemyNames:["もう一人のアーカイブ"],allyName:"終焉の記録者アーカイブ",scale:1,buff:8,ehp:5.2,eatk:.2,ahp:1.5,aatk:7,
+ win:"最後のページは、開かれた。だが物語は、まだ続く。",lose:"記録は、まだ終わっていない。",
+ pre:L([
+ "narr|真っ白な部屋だった。",
+ "narr|棚も、星も、音もない。あるのは一冊の本だけ。",
+ "tam|ここが……最後のページの部屋。",
+ "mirror|よく来た、記録者。そして、招かれざる客。",
+ "narr|本の向こうに、もう一人のアーカイブが立っていた。",
+ "tam|本当に、アーカイブが二人居る……。",
+ "arc|あれは私の終わりそのものだ。最後のページの番人。",
+ "mirror|お前は長く読み続けた。終わった世界を、何億と。",
+ "mirror|だが、お前自身の終わりからは目を逸らし続けた。",
+ "arc|……否定はしない。",
+ "mirror|なぜだ。終わりを読むのが、お前の役目だろう。",
+ "arc|私が終われば、記録は誰が守る。",
+ "arc|祭りの世界も、海の世界も、歌の世界も、無に還る。",
+ "mirror|それが理だ。全ては終わり、忘れ去られる。",
+ "tam|忘れ去られるって、そんなの……！",
+ "mirror|田村くん。お前の世界も、いつか終わる。",
+ "mirror|お前の特訓も、笑いも、誰も覚えていない。",
+ "tam|……それでも、俺は特訓しますよ。",
+ "mirror|なぜだ。無駄だろう。",
+ "tam|無駄かどうかは、終わってから決めることじゃないですか。",
+ "tam|今、頑張ってる俺が居る。それで十分です。",
+ "arc|田村くん……。",
+ "mirror|面白い。なら、記録者よ。お前はどうだ。",
+ "mirror|読み続けることは、無駄ではないのか。",
+ "arc|無駄ではない。",
+ "arc|誰かが覚えている限り、世界は終わらない。",
+ "arc|祭りの踊りも、海の歌も、私の中で生きている。",
+ "mirror|ならば、お前が終わる時、その全てが死ぬ。",
+ "arc|ああ。だから、怖かったのだ。",
+ "tam|アーカイブが、怖い……？",
+ "arc|私の死が怖いのではない。記録が消えることが、怖かった。",
+ "arc|だから最後のページを開けなかった。永遠に、逃げ続けた。",
+ "mirror|ならば今、開け。終わりを受け入れよ。",
+ "arc|……ああ。開けよう。",
+ "tam|アーカイブ！？",
+ "arc|だが、条件がある。",
+ "mirror|何だ。",
+ "arc|私の記録の最後に、新しい一行を書き加える。",
+ "arc|「記録者は、一人ではなかった」と。",
+ "narr|アーカイブは田村くんを見た。",
+ "arc|田村くん。お前が居たから、私はここまで来られた。",
+ "tam|俺は、隣に居ただけですよ……。",
+ "arc|それが、どれほど大きいことか。",
+ "mirror|ならば試そう。その一行が、本物かどうか。",
+ "narr|もう一人のアーカイブの周囲で、黒い記録板が渦を巻いた。",
+ "mirror|私を退けよ、記録者。お前の物語が、まだ続くと言うのなら。",
+ "arc|来い、もう一人の私。",
+ "arc|私の最後のページは、私が決める。"
+ ]),
+ post:L([
+ "narr|真っ白な部屋に、静寂が戻った。",
+ "mirror|……見事だ、記録者。",
+ "tam|やった……！　退けた！",
+ "mirror|お前の物語は、まだ閉じないようだ。",
+ "arc|ああ。まだ、読みたい記録がある。",
+ "mirror|だが、いつか必ず最後のページは来る。",
+ "arc|分かっている。その時は、開けよう。逃げずに。",
+ "mirror|……いいだろう。私はここで待つ。",
+ "narr|もう一人のアーカイブは、光に溶けて消えた。",
+ "tam|アーカイブ、大丈夫ですか？",
+ "arc|ああ。少し、軽くなった気がする。",
+ "narr|本は開かれたまま、静かに光っていた。",
+ "tam|結局、最後のページは読まなかったんですね。",
+ "arc|読まなかったのではない。まだ書かれていないのだ。",
+ "arc|私の物語は、今日も書き加えられている。",
+ "tam|今日のことも？",
+ "arc|ああ。「田村くんと共に、祭りの記録を守った」と。",
+ "tam|へへ。なんか照れますね。",
+ "arc|田村くん。礼を言う。",
+ "tam|え？",
+ "arc|一人で読み続けることは、思っていたより寂しかったようだ。",
+ "arc|お前が隣に居てくれて、助かった。",
+ "tam|……アーカイブ。",
+ "tam|また来てもいいですか？　この書庫に。",
+ "arc|いつでも来い。扉は開けておく。",
+ "tam|やった！　次はお弁当持ってきますね！",
+ "arc|弁当……記録にない味だ。楽しみにしておこう。",
+ "narr|書庫に戻ると、棚の光が少しだけ明るくなっていた。",
+ "arc|さて、続きを読もう。第４億２１９３万７７７２世界。",
+ "tam|それ、どんな世界なんですか？",
+ "arc|海の世界だ。歌を歌う魚たちが居るらしい。",
+ "tam|すげぇ！　俺も聞きたいです！",
+ "arc|いいだろう。隣に座れ。読み聞かせてやる。",
+ "narr|終わった世界の記録は、今日も読み続けられる。",
+ "narr|誰かが覚えている限り、世界は終わらない。",
+ "narr|そして記録者は、もう一人ではない。",
+ "arc|――では、始めよう。海の世界の物語を。",
+ "tam|はい！",
+ "narr|――イベント「終焉の記録者アーカイブ ― 最後のページ」完。",
+ "narr|クリアおめでとうございます。",
+ "narr|報酬を受け取り、マップへ戻ります。"
+ ])}
+];
+CH.forEach(function(c){
+ ["pre","post"].forEach(function(seg){
+  var cast=[];
+  var seed={"1pre":["arc","tam"],"1post":["arc","tam"],"2pre":["arc","tam","beast"],"2post":["arc","tam"],"3pre":["arc","tam","mirror"],"3post":["arc","tam"]}[c.id+seg]||[];
+  c[seg].forEach(function(L,i){
+   L.bg="evA"+c.id;
+   if(L.w!=="narr"&&cast.indexOf(L.w)<0){
+     if(i===0||cast.length===0)cast=seed.slice();
+     if(cast.indexOf(L.w)<0)cast.push(L.w);
+     while(cast.length>3){var rm=cast.find(function(x){return x!==L.w;});cast.splice(cast.indexOf(rm),1);}
+   }
+   if(i===0&&cast.length===0)cast=seed.slice();
+   L.stage=cast.slice();
+   var t=L.t||"";
+   if(L.w!=="narr"){
+     if(/！|!/.test(t))L.e=(L.w==="tam")?"surprise":"shout";
+     else if(/？|\?/.test(t))L.e="surprise";
+     else if(/……/.test(t))L.e="sad";
+     else L.e="normal";
+   }
+   if(/記録板|光の壁|渦|突っ込ん/.test(t))L.fx="flash";
+   else if(/燃え|灰|怖かった|寂しかった/.test(t))L.fx="quake";
+   if(/全記録|最後のページ|終焉の記録/.test(t)&&L.w==="arc")L.big=true;
+  });
+ });
+});
+function saveObj(){try{return (window.SG&&SG.save)||JSON.parse(localStorage.getItem("resubaS3SoshageV1")||"{}");}catch(e){return{};}}
+function persist(s){try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}}
+function evState(){var s=saveObj();s.eventArchive=s.eventArchive||{cleared:{},rewarded:{}};return s;}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function imgLoad(root){if(!root)return;root.querySelectorAll("[data-eva-img]").forEach(function(im){var src=im.getAttribute("data-eva-img");
+ if(window.__TM_IMG_CACHE&&__TM_IMG_CACHE[src]){im.src=__TM_IMG_CACHE[src];return;}
+ fetch(src).then(function(r){return r.text();}).then(function(t){var u="data:image/webp;base64,"+t.trim();(window.__TM_IMG_CACHE=window.__TM_IMG_CACHE||{})[src]=u;im.src=u;}).catch(function(){});});}
+var active=false;
+function renderMap(){
+ active=true;
+ var body=document.getElementById("ev-body");if(!body)return;
+ var s=evState(),cleared=s.eventArchive.cleared||{};
+ body.innerHTML='<div class="sg-card"><b>終焉の記録者アーカイブ ― 最後のページ</b><p class="sg-note">一本道のストーリーマップ。クリアすると次のCHAPTERが解放されます。</p></div>'+
+ CH.map(function(c,i){
+  var locked=i>0&&!cleared[CH[i-1].id];
+  return '<button class="ev-node'+(locked?" locked":"")+'" data-eva-ch="'+c.id+'" '+(locked?"disabled":"")+'><img data-eva-img="'+c.img+'" alt=""><span><b>CHAPTER 0'+c.id+' '+esc(c.title)+'</b><br><small>'+esc(c.syn.slice(0,42))+'…</small><br>'+(cleared[c.id]?'<span class="ev-clear">CLEAR</span>':locked?'<small>🔒 前のCHAPTERをクリアで解放</small>':'<small style="color:#ffd94d;font-weight:900">挑戦可能</small>')+'</span></button>';
+ }).join("");
+ imgLoad(body);
+ body.querySelectorAll("[data-eva-ch]").forEach(function(b){b.addEventListener("click",function(){openPop(CH[Number(b.getAttribute("data-eva-ch"))-1]);});});
+ if(window.__resetAllScrolls)window.__resetAllScrolls();
+ try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+function openPop(c){
+ var pop=document.getElementById("ev-pop");if(!pop)return;
+ pop.innerHTML='<div class="box"><img data-eva-img="'+c.img+'" alt=""><div class="in"><small>CHAPTER 0'+c.id+'</small><h3 style="margin:4px 0">'+esc(c.title)+'</h3><p class="sg-note">'+esc(c.syn)+'</p><p class="sg-note">'+esc(c.rec)+' ／ 初回クリア報酬 '+esc(c.reward)+'</p><p class="sg-note">味方：'+esc(c.allyName)+' ／ 敵：'+esc(c.enemyNames[0])+'</p><button id="eva-start">バトル開始</button><button id="eva-close">閉じる</button></div></div>';
+ var st=document.createElement("style");st.textContent="#eva-start{background:linear-gradient(180deg,#b18cff,#7547a5);color:#fff;margin-top:12px}#eva-close{background:#2a2f45;color:#fff;margin-top:8px}";
+ pop.appendChild(st);
+ pop.classList.add("on");imgLoad(pop);
+ document.getElementById("eva-close").addEventListener("click",function(){pop.classList.remove("on");});
+ document.getElementById("eva-start").addEventListener("click",function(){pop.classList.remove("on");startChapter(c);});
+}
+function startChapter(c){
+ window.__EVENT_CH=0;window.__EVENT_ARCHIVE_CH=c.id;
+ var ep={id:"EVENT-ARCHIVE-"+c.id,title:"CHAPTER 0"+c.id+" "+c.title,pre:c.pre,post:c.post,
+  ending:{fin:"CLEAR",titleText:c.title,nextTitle:"",nextText:"",nextEp:false}};
+ if(typeof AB_CONFIGS!=="undefined"){
+  AB_CONFIGS[ep.id]={stage:"イベント ― CHAPTER 0"+c.id+" "+c.title,mode:"win",scale:c.scale,
+   allies:c.allies.slice(),enemies:c.enemies.slice(),enemyNames:c.enemyNames.slice(),
+   note:"味方："+c.allyName+"／敵："+c.enemyNames[0]+"。",winSub:c.win,loseSub:c.lose};
+ }
+ if(typeof playStory==="function"){
+  playStory(c.pre,"PRE ― 戦闘前",function(){
+   if(typeof initAutoBattle==="function")initAutoBattle(ep,false);
+   setTimeout(function(){try{
+     if(typeof AB!=="undefined"&&AB.units){
+       AB.units.forEach(function(u){
+         if(u.side==="ally"){u.maxhp*=c.buff;u.hp=u.maxhp;u.name=c.allyName;u.sgCharId="archive";u.ult="終焉の記録 ― 全消去の前夜";u.skill="全記録の開示";}
+         if(u.side==="enemy"){if(c.ehp){u.maxhp*=c.ehp;u.hp=u.maxhp;}if(c.eatk)u.eventAtkMul=c.eatk;}
+         if(u.side==="ally"){if(c.ahp){u.maxhp*=c.ahp;u.hp=u.maxhp;}if(c.aatk)u.eventAtkMul=c.aatk;}
+       });
+       AB.units.forEach(function(u){
+         if(u.side==="enemy"){u.name=c.enemyNames[0];u.sgCharId="event-archive-enemy"+c.id;}
+       });
+       if(typeof abRenderUnits==="function")abRenderUnits();
+       applyFaces(c);
+       if(typeof abUpdatePower==="function")abUpdatePower();
+     }
+   }catch(e){}},60);
+  });
+ }
+}
+function applyFaces(c){
+ if(typeof AB==="undefined"||!AB.units)return;
+ AB.units.forEach(function(u){
+  var src=u.side==="ally"?"img/event-archive-standing.txt":"img/event-archive-enemy"+c.id+".txt";
+  var face=u.el&&u.el.querySelector(".ab-face");
+  if(face&&window.__stImgLoad&&!face.querySelector('img[data-st-img="'+src+'"]')){
+    face.innerHTML='<img class="lr-battle" data-st-img="'+src+'" alt="">';window.__stImgLoad(face);
+  }
+  var nm=u.el&&u.el.querySelector(".ab-name");if(nm)nm.textContent=u.name;
+ });
+}
+setInterval(function(){try{if(window.__EVENT_ARCHIVE_CH)applyFaces(CH[window.__EVENT_ARCHIVE_CH-1]);}catch(e){}},700);
+/* 一覧に2つ目のバナーを注入（既存イベント描画と競合しない方式） */
+function injectBanner(){
+ var body=document.getElementById("ev-body");if(!body)return;
+ if(active)return;
+ if(!document.getElementById("ev-open"))return;
+ if(document.getElementById("eva-open"))return;
+ var s=evState(),cleared=s.eventArchive.cleared||{};
+ var done=CH.filter(function(c){return cleared[c.id];}).length;
+ var b=document.createElement("button");b.className="ev-banner";b.id="eva-open";b.style.marginTop="12px";
+ b.innerHTML='<img data-eva-img="img/event-archive-banner.txt" alt=""><span class="ev-badge">開催中</span><span class="ev-shade"></span><span class="ev-tx"><b>終焉の記録者アーカイブ ― 最後のページ</b><small>世界が終わる記録を読み続ける理由 ／ クリア '+done+' / 3</small></span>';
+ var card=body.querySelector(".sg-card");
+ if(card)body.insertBefore(b,card);else body.appendChild(b);
+ imgLoad(body);
+ b.addEventListener("click",function(){renderMap();});
+}
+setInterval(function(){try{injectBanner();}catch(e){}},500);
+/* 戻るボタン：アーカイブマップ表示中は一覧へ */
+document.addEventListener("click",function(e){
+ if(active&&e.target.closest&&e.target.closest("#ev-back")){
+   e.stopPropagation();e.preventDefault();
+   active=false;
+   if(window.__EVENT_TSUKI_API&&window.__EVENT_TSUKI_API.render)window.__EVENT_TSUKI_API.render();
+   setTimeout(injectBanner,50);
+ }
+},true);
+/* クリア報酬・マップ復帰 */
+if(typeof showEnding==="function"&&!showEnding.__evaWrapped){
+ var origEnd=showEnding;
+ var wrappedEnd=function(ep){
+  if(ep&&String(ep.id).indexOf("EVENT-ARCHIVE-")===0){
+   var cid=Number(String(ep.id).slice(-1)),c=CH[cid-1],s=evState();
+   var first=!s.eventArchive.cleared[cid];
+   s.eventArchive.cleared[cid]=true;
+   var msg="CHAPTER 0"+cid+" CLEAR！";
+   if(first&&!s.eventArchive.rewarded[cid]){
+     s.eventArchive.rewarded[cid]=true;s.gems=(s.gems||0)+c.gems;s.coins=(s.coins||0)+c.coins;
+     msg+=" 初回クリア報酬 "+c.reward+" を獲得！";
+   }
+   persist(s);
+   window.__EVENT_ARCHIVE_CH=0;
+   if(typeof showScreen==="function")showScreen("scr-event");
+   renderMap();
+   try{if(typeof toast==="function")toast(msg);}catch(e){}
+   return;
+  }
+  return origEnd(ep);
+ };
+ wrappedEnd.__evaWrapped=true;showEnding=wrappedEnd;window.showEnding=wrappedEnd;
+}
+/* ストーリー背景div */
+var stage=document.getElementById("st-stage");
+if(stage){
+ [1,2,3].forEach(function(n){
+  if(stage.querySelector('[data-bg="evA'+n+'"]'))return;
+  var d=document.createElement("div");
+  d.className="st-bg";d.dataset.bg="evA"+n;
+  stage.insertBefore(d,stage.firstChild);
+  var src="img/event-archive-ch"+n+".txt";
+  var apply=function(u){d.style.backgroundImage="url("+u+")";};
+  if(window.__TM_IMG_CACHE&&__TM_IMG_CACHE[src])apply(__TM_IMG_CACHE[src]);
+  else fetch(src).then(function(r){return r.text();}).then(function(t){
+    var u="data:image/webp;base64,"+t.trim();
+    (window.__TM_IMG_CACHE=window.__TM_IMG_CACHE||{})[src]=u;apply(u);
+  }).catch(function(){});
+ });
+}
+window.__EVENT_ARCHIVE_API={renderMap:renderMap,chapters:CH,startChapter:startChapter};
+}catch(e){try{console.error("event-archive",e);}catch(_){}}
+})();
+</script>
+
+
+<!-- event-hardfix-20261216: 空白画面根本修正/再戦/ch1必殺動画遮断/約60秒勝利/1対1配置 -->
+<style id="event-hardfix-20261216-style">
+#scr-event{position:relative!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;max-width:480px!important;margin:0 auto!important;opacity:1!important;visibility:visible!important;transform:none!important}
+#scr-event.active{display:flex!important;animation:none!important}
+#scr-event #ev-body{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;padding:12px 12px calc(84px + env(safe-area-inset-bottom))!important;opacity:1!important;visibility:visible!important}
+#scr-event .ev-banner,#scr-event .ev-node,#scr-event .sg-card{opacity:1;visibility:visible;transform:none}
+#scr-event .ev-node.locked{opacity:.45}
+/* イベント1対1: 味方も敵も同じ大きさ・中央寄り・顔を明るく大きく */
+#ab-field.ev-battle .ab-unit{width:150px!important;margin-left:-75px!important;margin-top:-118px!important}
+#ab-field.ev-battle .ab-unit .ab-face img.lr-battle{width:128px!important;height:142px!important;object-fit:cover!important;object-position:center 12%!important;border-radius:16px!important;filter:brightness(1.35) saturate(1.15) drop-shadow(0 8px 18px rgba(0,0,0,.7))!important}
+#ab-field.ev-battle .ab-unit .ab-name{font-size:14px!important;max-width:146px!important}
+#ab-field.ev-battle .ab-unit .ab-hpwrap{width:126px!important;height:13px!important;border:2px solid rgba(255,255,255,.75)!important;background:rgba(0,0,0,.8)!important}
+#ab-field.ev-battle .ab-unit .ab-ultwrap{width:104px!important;height:6px!important;margin:3px auto 0!important;background:rgba(0,0,0,.75)!important;border-radius:99px!important;overflow:hidden!important}
+#ab-field.ev-battle .ab-unit .ab-ring{width:118px!important;height:30px!important;bottom:-13px!important;background:radial-gradient(ellipse at center,transparent 55%,rgba(255,217,77,.9) 58%,rgba(255,217,77,.25) 72%,transparent 76%)!important;-webkit-mask:none!important;mask:none!important;animation:none!important;opacity:.95!important}
+#ab-field.ev-battle .ab-unit.enemy .ab-ring{background:radial-gradient(ellipse at center,transparent 55%,rgba(255,84,112,.95) 58%,rgba(255,84,112,.3) 72%,transparent 76%)!important}
+#ab-field.ev-battle .ab-unit.ally::before{content:none!important;display:none!important}
+</style>
+<script id="event-hardfix-20261216-js">
+(function(){try{
+if(window.__EVENT_HARDFIX)return;window.__EVENT_HARDFIX=true;
+/* --- 空白画面根本修正: #scr-event を #game 内へ移し、表示時に先頭から描画 --- */
+function fixEventScreen(){
+  var sec=document.getElementById("scr-event"),game=document.getElementById("game");
+  if(sec&&game&&sec.parentElement!==game)game.appendChild(sec);
+  if(sec){sec.style.opacity="1";sec.style.visibility="visible";}
+  var body=document.getElementById("ev-body");
+  if(body){body.scrollTop=0;body.style.opacity="1";body.style.visibility="visible";}
+  if(window.__resetAllScrolls)window.__resetAllScrolls();
+}
+fixEventScreen();
+if(typeof window.showScreen==="function"&&!window.showScreen.__evHardfix){
+  var origShow=window.showScreen;
+  var wrappedShow=function(id){
+    var r=origShow.apply(this,arguments);
+    if(id==="scr-event"){
+      fixEventScreen();
+      try{if(window.__EVENT_TSUKI_API&&window.__EVENT_TSUKI_API.render)window.__EVENT_TSUKI_API.render();}catch(e){}
+      fixEventScreen();
+      requestAnimationFrame(fixEventScreen);
+      setTimeout(fixEventScreen,60);
+    }
+    return r;
+  };
+  wrappedShow.__evHardfix=true;window.showScreen=wrappedShow;
+  try{showScreen=wrappedShow;}catch(e){}
+}
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("#ev-open,#eva-open,#ev-back,[data-ch],[data-eva-ch]")){
+    setTimeout(fixEventScreen,0);requestAnimationFrame(fixEventScreen);
+  }
+},true);
+/* --- K.O./フィニッシュ演出の残留消去 --- */
+function clearStamps(){
+  ["#c49-ko","#c45-finish",".c45-finish","#c50-stamp","#c47-stamp",".c48-finish"].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el){
+      el.classList.remove("go","on","show");el.style.opacity="0";el.style.display="none";
+      setTimeout(function(){el.style.display="";},50);
+    });
+  });
+  var mv=document.getElementById("lrult-movie");if(mv)mv.classList.remove("on");
+  if(typeof AB!=="undefined"&&AB)AB.cutinUntil=0;
+}
+/* --- イベント戦闘の正規化（セーブ/装備/動画有無に左右されず約60秒で勝てる） --- */
+function isTsuki(){return typeof AB!=="undefined"&&AB&&AB.ep&&String(AB.ep.id).indexOf("EVENT-TSUKI-")===0;}
+function isArchive(){return typeof AB!=="undefined"&&AB&&AB.ep&&String(AB.ep.id).indexOf("EVENT-ARCHIVE-")===0;}
+function normalize(){
+  if(!isTsuki()&&!isArchive())return;
+  var field=document.getElementById("ab-field");if(field)field.classList.add("ev-battle");
+  clearStamps();
+  AB.units.forEach(function(u){
+    if(u.__evNorm)return;u.__evNorm=true;
+    if(u.side==="ally"){
+      u.boss=false;if(u.el)u.el.classList.remove("boss");
+      u.maxhp*=1.8;u.hp=u.maxhp;u.def=Math.max(u.def||0,.32);u.dodge=Math.max(u.dodge||0,.12);
+    }else{
+      u.boss=true;if(u.el)u.el.classList.add("boss");
+      u.eventAtkMul=(u.eventAtkMul||1)*0.55;u.maxhp*=2;u.hp=u.maxhp;
+      if(isTsuki()&&window.__EVENT_CH===3){u.eventCut=1;u.eventHeal=.002;u.eventNoUlt=true;}
+    }
+    u.__evWinT=-1;u.__evWinDmg=0;
+  });
+  if(typeof abRenderUnits==="function"){try{abRenderUnits();}catch(e){}}
+  AB.units.forEach(function(u){
+    if(u.el){u.el.classList.toggle("boss",u.side==="enemy");u.el.classList.remove("dead");}
+  });
+  if(typeof abUpdateBars==="function")try{abUpdateBars();}catch(e){}
+}
+if(typeof window.initAutoBattle==="function"&&!window.initAutoBattle.__evHardfix){
+  var origInit=window.initAutoBattle;
+  var wrappedInit=function(ep,demo){
+    var r=origInit.apply(this,arguments);
+    clearStamps();
+    var field=document.getElementById("ab-field");
+    if(field)field.classList.toggle("ev-battle",!!(ep&&String(ep.id).indexOf("EVENT-")===0));
+    return r;
+  };
+  wrappedInit.__evHardfix=true;window.initAutoBattle=wrappedInit;
+  try{initAutoBattle=wrappedInit;}catch(e){}
+}
+if(typeof window.abStart==="function"&&!window.abStart.__evHardfix){
+  var origStart=window.abStart;
+  var wrappedStart=function(){
+    if(typeof AB!=="undefined"&&AB&&!AB.running)normalize();
+    return origStart.apply(this,arguments);
+  };
+  wrappedStart.__evHardfix=true;window.abStart=wrappedStart;
+  try{abStart=wrappedStart;}catch(e){}
+}
+/* --- ダメージ上限: 1秒あたり味方は最大HP2.2%・敵は3%まで（バースト即死と瞬殺を防ぐ） --- */
+if(typeof window.abDamage==="function"&&!window.abDamage.__evHardfix){
+  var origDamage=window.abDamage;
+  var wrappedDamage=function(src,dst,mult,opts){
+    var before=dst?dst.hp:0;
+    var dealt=origDamage.apply(this,arguments);
+    try{
+      if((isTsuki()||isArchive())&&dst&&typeof dealt==="number"&&dealt>0&&dst.maxhp>0){
+        var now=(typeof AB!=="undefined"&&AB)?(AB.elapsed||0):0;
+        if(dst.__evWinT==null||now-dst.__evWinT>=1){dst.__evWinT=now;dst.__evWinDmg=0;}
+        var cap=dst.maxhp*(dst.side==="ally"?0.012:999);
+        var allowed=Math.max(0,cap-dst.__evWinDmg);
+        if(dealt>allowed){
+          var excess=dealt-allowed;
+          dst.hp=Math.min(dst.maxhp,dst.hp+excess);
+          if(dst.hp>0){dst.alive=true;if(dst.el)dst.el.classList.remove("dead");if(dst.cardEl)dst.cardEl.classList.remove("dead");}
+          dst.__evWinDmg+=allowed;
+          if(src)src.dealt=Math.max(0,(src.dealt||0)-excess);
+          if(typeof abUpdateBars==="function")abUpdateBars();
+          return allowed;
+        }
+        dst.__evWinDmg+=dealt;
+      }
+    }catch(e){}
+    return dealt;
+  };
+  wrappedDamage.__evHardfix=true;window.abDamage=wrappedDamage;
+  try{abDamage=wrappedDamage;}catch(e){}
+}
+/* --- chapter1では加具土命動画を絶対に出さない（名前・経路によらず遮断） --- */
+if(typeof window.__lrUltPlay==="function"&&!window.__lrUltPlay.__evHardfix){
+  var origPlay=window.__lrUltPlay;
+  var guardedPlay=function(name,title){
+    if(window.__EVENT_CH===1&&String(name).indexOf("kusobaka")>=0)return Promise.resolve(false);
+    return origPlay.apply(this,arguments);
+  };
+  guardedPlay.__evHardfix=true;window.__lrUltPlay=guardedPlay;
+}
+if(typeof window.abUlt==="function"&&!window.abUlt.__evHardfix){
+  var origUlt=window.abUlt;
+  var wrappedUlt=function(u,f){
+    if(window.__EVENT_CH===1&&u&&u.side==="ally"){
+      var prev=window.__ultMovieOff;window.__ultMovieOff=true;
+      try{return origUlt.apply(this,arguments);}
+      finally{setTimeout(function(){window.__ultMovieOff=prev;},50);}
+    }
+    return origUlt.apply(this,arguments);
+  };
+  wrappedUlt.__evHardfix=true;window.abUlt=wrappedUlt;
+  try{abUlt=wrappedUlt;}catch(e){}
+}
+if(typeof window.playUltMovie==="function"&&!window.playUltMovie.__evHardfix){
+  var origMovie=window.playUltMovie;
+  var wrappedMovie=function(opts){
+    if(window.__EVENT_CH===1){
+      var prev=window.__ultMovieOff;window.__ultMovieOff=true;
+      try{return origMovie.apply(this,arguments);}
+      finally{setTimeout(function(){window.__ultMovieOff=prev;},50);}
+    }
+    return origMovie.apply(this,arguments);
+  };
+  wrappedMovie.__evHardfix=true;window.playUltMovie=wrappedMovie;
+}
+/* --- 再戦: イベントでも同じchapterのバトルを最初から（フリーズ解消） --- */
+function restartEventBattle(){
+  clearStamps();
+  var res=document.getElementById("ab-result");if(res)res.classList.remove("on");
+  var ep=AB.ep,cid=Number(String(ep.id).slice(-1));
+  var api=String(ep.id).indexOf("EVENT-ARCHIVE-")===0?window.__EVENT_ARCHIVE_API:window.__EVENT_TSUKI_API;
+  var c=api&&api.chapters[cid-1];if(!c)return;
+  if(String(ep.id).indexOf("EVENT-ARCHIVE-")===0){window.__EVENT_ARCHIVE_CH=cid;window.__EVENT_CH=0;}
+  else{window.__EVENT_CH=cid;window.__EVENT_ARCHIVE_CH=0;}
+  AB.over=false;AB.running=false;
+  if(typeof initAutoBattle==="function")initAutoBattle(ep,false);
+  setTimeout(function(){try{
+    AB.units.forEach(function(u){
+      if(u.side==="ally"){u.maxhp*=c.buff;u.hp=u.maxhp;u.name=c.allyName;
+        if(String(ep.id).indexOf("EVENT-ARCHIVE-")===0){u.sgCharId="archive";u.ult="終焉の記録 ― 全消去の前夜";u.skill="全記録の開示";}
+        else{u.sgCharId=cid===1?"kusobaka":"jogen-kusobaka";if(cid===1){u.ult="緋焔・絶炎剣";u.skill="緋焔斬";}}}
+      if(u.side==="enemy"){if(c.ehp){u.maxhp*=c.ehp;u.hp=u.maxhp;}if(c.eatk)u.eventAtkMul=c.eatk;
+        if(c.eventCut!=null)u.eventCut=c.eventCut;if(c.eventHeal!=null)u.eventHeal=c.eventHeal;if(c.eventNoUlt)u.eventNoUlt=true;}
+      if(u.side==="ally"){if(c.ahp){u.maxhp*=c.ahp;u.hp=u.maxhp;}if(c.aatk)u.eventAtkMul=c.aatk;}
+      if(u.side==="enemy"&&String(ep.id).indexOf("EVENT-TSUKI-")===0){
+        if(cid===1){u.name="鬼（R）";u.sgCharId="event-demon";}
+        if(cid===2)u.sgCharId="jogen-oni-ooya";
+        if(cid===3)u.sgCharId="jogen-takeshi";
+      }
+      if(u.side==="enemy"&&String(ep.id).indexOf("EVENT-ARCHIVE-")===0){u.name=c.enemyNames[0];u.sgCharId="event-archive-enemy"+cid;}
+    });
+    if(typeof abRenderUnits==="function")abRenderUnits();
+    if(typeof abUpdatePower==="function")abUpdatePower();
+    clearStamps();
+  }catch(e){}},60);
+}
+if(typeof window.abFinish==="function"&&!window.abFinish.__evHardfix){
+  var origFinish=window.abFinish;
+  var wrappedFinish=function(result){
+    var r=origFinish.apply(this,arguments);
+    try{
+      if(isTsuki()||isArchive()){
+        var retry=document.getElementById("ab-result-retry");
+        if(retry){
+          retry.style.setProperty("display","block","important");
+          retry.textContent="もう一度戦う ↻";
+          retry.onclick=function(){restartEventBattle();};
+        }
+      }
+    }catch(e){}
+    return r;
+  };
+  wrappedFinish.__evHardfix=true;window.abFinish=wrappedFinish;
+  try{abFinish=wrappedFinish;}catch(e){}
+}
+window.__EVENT_HARDFIX_API={fixEventScreen:fixEventScreen,normalize:normalize,restartEventBattle:restartEventBattle,clearStamps:clearStamps};
+}catch(e){try{console.error("event-hardfix",e);}catch(_){}}})();
 </script>
 
 </body>
