@@ -8608,7 +8608,7 @@ initAutoBattle=function(ep,demo){
 };
 window.initAutoBattle=initAutoBattle;
 
-function lrOpening(){ /* atk-cap-999-20261216: 通常モード開始時攻撃力上限999（闘技場は1500）、HP防御据え置き、パッシブ等開始後上昇は従来通り（闘技場のみ1500上限をstat-capで継続適用） */ AB.units.forEach(u=>{const cap=(u.arena||(AB.ep&&AB.ep.id==="ARENA"))?1500:999;if(u.atk>cap)u.atk=cap;});
+function lrOpening(){ /* atk-cap-order-20261216: 攻撃力上限はstat-cap側で戦闘開始直前に1回だけ適用（通常999／闘技場1500）。ここで再適用すると開幕パッシブ等の開始後倍率を潰すため上限処理は置かない。装備開幕効果は開始後効果としてそのまま乗る。 */
   /* god-developer-implement-20261215: GOD (開発者)技1はLR武器開幕・ちくわより早く発動 */
   if(typeof abGodDevOpening==="function")AB.units.filter(u=>u.alive&&typeof abIsGodDev==="function"&&abIsGodDev(u)).forEach(u=>{try{initUnit(u);}catch(e){} abGodDevOpening(u);});
   const allies=AB.units.filter(u=>u.side==="ally"&&u.alive);
@@ -30811,7 +30811,7 @@ if(sec&&game&&sec.parentElement!==game)game.appendChild(sec);
 </style>
 <!-- arena-20261216: 闘技場（たろ指示 2026-12-16 21:06）
      メイン画面パネル→闘技場トップ（SSR以上カード一覧）→VS確認→バトル→結果→闘技場へ戻る。
-     敵は単体のみ。敵味方ともHP1000万・攻撃力10（上限1500）・防御100万、その他全ステータス均一で開始。
+     敵は単体のみ。敵味方ともHP1000万・攻撃力10（開始時上限1500）・防御100万、その他全ステータス均一で開始。
      装備不可（装備能力・LR武器・クソダサバッチは発動しない）。編成画面のパーティで挑む。
      防御は内部的には軽減率のため、名目防御100万（arenaDef）を保持しつつ実効defは全員一律0.5
      （精神と時の部屋「全ステ一律100」でdef=.5とした既存方式に合わせる）。 -->
@@ -30868,7 +30868,7 @@ if(sec&&game&&sec.parentElement!==game)game.appendChild(sec);
 (function(){
 try{
 if(window.__ARENA)return;
-var HP=10000000,ATK=10,ATK_CAP=1500,DEF=1000000,DEF_RATE=.5; /* stat-cap-20261216 / atk-cap-999-20261216: 闘技場のみHP1000万・攻撃力10開始/上限1500、防御100万・軽減率上限70%以内 */
+var HP=10000000,ATK=10,ATK_CAP=1500,DEF=1000000,DEF_RATE=.5; /* stat-cap-20261216 / atk-cap-999-20261216: 闘技場のみHP1000万・攻撃力10開始/開始時上限1500、防御100万・軽減率上限70%以内 */
 var state={active:false,enemyId:null,filter:"ALL",query:"",shown:90};
 function esc(t){return String(t).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function save(){return (window.SG&&SG.save)||null;}
@@ -30932,7 +30932,7 @@ function render(){
   '<div class="ar-hero"><img data-arena-img="img/panel-arena.txt" alt=""><span class="shade"></span><span class="tx"><b>🏟️ 闘技場</b><small>敵は単体のみ。育成も装備も関係ない、<br>純粋な技とパッシブの勝負。</small></span></div>'
   +'<div class="ar-rules">'
   +'<div class="ar-rule"><small>HP（全員）</small><b>1000万</b></div>'
-  +'<div class="ar-rule"><small>攻撃力（全員）</small><b>10<small> / 上限1500</small></b></div>'
+  +'<div class="ar-rule"><small>攻撃力（全員）</small><b>10<small> / 開始時上限1500</small></b></div>'
   +'<div class="ar-rule"><small>防御（全員）</small><b>100万</b></div>'
   +'</div>'
   +'<div class="ar-party"><div class="grow"><b>挑戦パーティ（編成画面）</b><div class="names">'+esc(partyNames||"編成がありません")+'</div></div>'
@@ -30977,7 +30977,7 @@ function openVs(charId){
   +'<div class="vs"><div class="side"><span class="emo">👥</span><b>挑戦パーティ '+p.length+'体</b><small>'+partyHtml+'</small></div>'
   +'<div class="mark">VS</div>'
   +'<div class="side"><span class="emo">'+esc(c.emoji||"❓")+'</span><b>'+esc(c.name)+'</b><small>敵は単体のみ</small></div></div>'
-  +'<p class="sg-note">全員 HP1000万／攻撃力10（上限1500）／防御100万、その他ステータスも全て同じで開始します。装備・レベル・覚醒・バッチは反映されません。</p>'
+  +'<p class="sg-note">全員 HP1000万／攻撃力10（開始時上限1500）／防御100万、その他ステータスも全て同じで開始します。装備・レベル・覚醒・バッチは反映されません。</p>'
   +'<button id="arena-start">⚔️ 戦闘開始</button><button id="arena-close">キャンセル</button></div></div>';
  pop.classList.add("on");imgLoad(pop);
  document.getElementById("arena-close").addEventListener("click",function(){pop.classList.remove("on");});
@@ -31016,7 +31016,7 @@ function startArena(charId){
   allies:p.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
   enemies:[(window.__AB_ID&&__AB_ID[charId])||"x-"+charId],
   enemyNames:[c.name],
-  note:"闘技場：敵は単体のみ。全員HP1000万・攻撃力10（上限1500）・防御100万、その他も全ステ均一。装備不可。",
+  note:"闘技場：敵は単体のみ。全員HP1000万・攻撃力10（開始時上限1500）・防御100万、その他も全ステ均一。装備不可。",
   winSub:c.name+" を倒した！ 闘技場勝利。",loseSub:c.name+" に敗れた……。編成を変えて再挑戦しよう。"};
  try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
  initAutoBattle({id:"ARENA",title:"闘技場 "+c.name,pre:[],post:[],ending:null},false);
@@ -31026,7 +31026,7 @@ function startArena(charId){
  var note=document.getElementById("ab-prep-note");
  if(note)note.textContent=AB_CONFIGS["ARENA"].note;
  try{abRenderUnits();abUpdatePower();}catch(e){}
- if(typeof abLog==="function")abLog("🏟️ 闘技場 ― "+c.name+"（単体）／全員HP1000万・攻撃10（上限1500）・防御100万・装備不可");
+ if(typeof abLog==="function")abLog("🏟️ 闘技場 ― "+c.name+"（単体）／全員HP1000万・攻撃10（開始時上限1500）・防御100万・装備不可");
  setTimeout(function(){
   if(!state.active||AB.over)return;
   try{abStart();}catch(e){}
@@ -31177,12 +31177,14 @@ window.__EVDEBUG_FIX_API={version:"20261216"};
 
 <!-- stat-cap-20261216: ステータス上限（たろ指示 2026-12-16 21:15-21:16、訂正2含む）
      通常モード: HP最大100万・防御最大100万・防御軽減率上限70%。
-     闘技場のみ: HP1000万均一・攻撃力上限1500・防御100万（実効def=.5で軽減率上限70%以内）。
+     闘技場のみ: HP1000万均一・攻撃力開始時上限1500・防御100万（実効def=.5で軽減率上限70%以内）。
+     atk-cap-order-20261216: 攻撃力上限（通常999／闘技場1500）はレベル・覚醒・装備を付けた開始時点の値に1回だけ適用。
+     バトル開始後に乗る倍率・加算（全ステ200倍、ユグドラシル+500、バフ、技・必殺の倍率等）は上限で潰さずそのまま適用する。
      被ダメージ99%カット等のカット効果は防御軽減とは別枠として維持する。 -->
 <script id="stat-cap-20261216-js">
 (function(){try{
 if(window.__STAT_CAP)return;
-var HP_CAP=1000000,ARENA_HP_CAP=10000000,ARENA_ATK_CAP=1500,DEF_CAP=1000000,DEF_RATE_CAP=.70; /* atk-cap-999-20261216: 通常開始時999はlrOpening、闘技場1500は戦闘中も継続 */
+var HP_CAP=1000000,ARENA_HP_CAP=10000000,ATK_CAP=999,ARENA_ATK_CAP=1500,DEF_CAP=1000000,DEF_RATE_CAP=.70; /* atk-cap-order-20261216: 攻撃力上限は開始直前に1回だけ（通常999／闘技場1500）。開始後の倍率・加算はそのまま */
 function finite(v){return typeof v==="number"&&isFinite(v);}
 function isArena(u){
   return !!((u&&u.arena)||(typeof AB!=="undefined"&&AB&&AB.ep&&AB.ep.id==="ARENA"));
@@ -31214,7 +31216,6 @@ function clampUnit(u){
     u.hp=Math.min(u.hp,hpCap);
     if(finite(u.maxhp)&&u.maxhp>0)u.hp=Math.min(u.hp,u.maxhp);
   }
-  if(isArena(u)&&finite(u.atk))u.atk=Math.min(ARENA_ATK_CAP,u.atk); /* 闘技場はパッシブ等でも攻撃力1500上限 */
   if(finite(u.def))u.def=Math.max(0,Math.min(DEF_RATE_CAP,u.def));
   if(finite(u.arenaDef))u.arenaDef=Math.max(0,Math.min(DEF_CAP,u.arenaDef));
   if(isArena(u)){
@@ -31235,6 +31236,21 @@ function clampAll(){
     if(typeof AB!=="undefined"&&AB&&Array.isArray(AB.units))AB.units.forEach(clampUnit);
   }catch(e){}
 }
+function applyStartAtkCap(){
+  /* 開始時点（レベル・覚醒・装備込み）の攻撃力にだけ上限を1回適用する。
+     ユニット単位のフラグで二重適用を防ぎ、開幕パッシブ・バフ・技倍率など
+     開始後に乗る倍率・加算は一切潰さない。召喚・分身など開始後に増えた
+     ユニットは対象外（継承した開始後ステータスをそのまま使う）。 */
+  try{
+    if(typeof AB==="undefined"||!AB||!Array.isArray(AB.units))return;
+    AB.units.forEach(function(u){
+      if(!u||u.__atkCapApplied)return;
+      u.__atkCapApplied=true;
+      var cap=isArena(u)?ARENA_ATK_CAP:ATK_CAP;
+      if(finite(u.atk)&&u.atk>cap)u.atk=cap;
+    });
+  }catch(e){}
+}
 function wrap(name,before,after){
   try{
     var orig=window[name]||eval(name);
@@ -31252,22 +31268,24 @@ function wrap(name,before,after){
   }catch(e){return null;}
 }
 wrap("initAutoBattle",null,clampAll);
-var wrappedStart=wrap("abStart",clampAll,clampAll);
+var wrappedStart=wrap("abStart",function(){applyStartAtkCap();clampAll();},clampAll);
 try{
   var challengeBtn=document.getElementById("ab-btn-challenge");
   if(challengeBtn&&wrappedStart){
     /* 既存リスナーは旧abStart参照のため、最終ラッパーへ付け替える。
        旧参照は特定できない場合があるので、onclick方式ではなく追加登録し、
        abStart側の二重開始ガード（AB.running）に任せる。 */
-    challengeBtn.addEventListener("click",function(){clampAll();});
+    challengeBtn.addEventListener("click",function(){applyStartAtkCap();clampAll();});
   }
 }catch(e){}
+wrap("openPassives",applyStartAtkCap,null);
+wrap("lrOpening",applyStartAtkCap,null);
 wrap("abStep",clampAll,clampAll);
 wrap("abDamage",function(src,dst){clampUnit(src);clampUnit(dst);clampAll();},clampAll);
 clampAll();
 window.__STAT_CAP={
-  HP_CAP:HP_CAP,ARENA_HP_CAP:ARENA_HP_CAP,ARENA_ATK_CAP:ARENA_ATK_CAP,DEF_CAP:DEF_CAP,DEF_RATE_CAP:DEF_RATE_CAP,
-  clampUnit:clampUnit,clampAll:clampAll,isArena:isArena,hellEnemyHpCap:hellEnemyHpCap
+  HP_CAP:HP_CAP,ARENA_HP_CAP:ARENA_HP_CAP,ATK_CAP:ATK_CAP,ARENA_ATK_CAP:ARENA_ATK_CAP,DEF_CAP:DEF_CAP,DEF_RATE_CAP:DEF_RATE_CAP,
+  clampUnit:clampUnit,clampAll:clampAll,applyStartAtkCap:applyStartAtkCap,isArena:isArena,hellEnemyHpCap:hellEnemyHpCap
 };
 }catch(e){try{console.error("stat-cap",e);}catch(_){}}})();
 </script>
