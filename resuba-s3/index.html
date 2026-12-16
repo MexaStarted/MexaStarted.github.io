@@ -31898,11 +31898,15 @@ function applyFaces(c){
 }
 setInterval(function(){try{if(window.__EVENT_JOGEN_CH)applyFaces(CH[window.__EVENT_JOGEN_CH-1]);}catch(e){}},700);
 /* 一覧に2つ目のバナーを注入（既存イベント描画と競合しない方式） */
+var __evjInjecting=false;
 function injectBanner(){
+ if(__evjInjecting)return;
  var body=document.getElementById("ev-body");if(!body)return;
  if(active)return;
  if(!document.getElementById("ev-open"))return;
  if(document.getElementById("evj-open"))return;
+ __evjInjecting=true;
+ try{
  var s=evState(),cleared=s.eventJogen.cleared||{};
  var done=CH.filter(function(c){return cleared[c.id];}).length;
  var b=document.createElement("button");b.className="ev-banner";b.id="evj-open";b.style.marginTop="12px";
@@ -31914,14 +31918,12 @@ function injectBanner(){
  else if(card)body.insertBefore(b,card);else body.appendChild(b);
  imgLoad(body);
  b.addEventListener("click",function(){renderMap();});
+ }finally{__evjInjecting=false;}
 }
+/* event-jogen-crashfix-20261216: ev-body MutationObserverは自己発火＋
+   body全体監視56個の全走査を誘発しタップ直後クラッシュの疑いが強いため撤去。
+   再注入は500ms間隔のsetIntervalのみ（注入済みなら即return、再入ガード付き） */
 setInterval(function(){try{injectBanner();}catch(e){}},500);
-[0,100,300,1000].forEach(function(ms){setTimeout(function(){try{injectBanner();}catch(e){}},ms);});
-/* 一覧が再描画されたら即座に再注入（500ms待ち・キャッシュ描画対策） */
-(function(){var tries=0;var watch=function(){var body=document.getElementById("ev-body");
- if(!body){if(++tries<40)setTimeout(watch,300);return;}
- new MutationObserver(function(){try{injectBanner();}catch(e){}}).observe(body,{childList:true});
- try{injectBanner();}catch(e){}};watch();})();
 /* 戻るボタン：アーカイブマップ表示中は一覧へ */
 document.addEventListener("click",function(e){
  if(active&&e.target.closest&&e.target.closest("#ev-back")){
