@@ -7773,6 +7773,14 @@ RARITIES.forEach(r=>{(W_NAMES[r]||[]).forEach((n,i)=>{ /* XR武器なし */
    10秒後に味方全員HP10%で復活、さらに10秒後に再び犠牲……を繰り返す。ガチャ対象外・初期所持。 */
 EQUIP["w-LR-chikuwa"]={id:"w-LR-chikuwa",slot:"weapon",rarity:"LR",name:"ちくわ",icon:"🍢",zeroStats:true,gacha:false,
   ability:{type:"chikuwa",desc:"特殊：攻撃力アップ0%。戦闘開始時、自身以外の味方全員のHPを0にし、自身の攻撃力を10秒間+1000%。10秒後に死亡中の味方全員をHP10%で復活させ、さらに10秒後に再び味方全員をHP0にして攻撃力+1000%。これを繰り返す（装備者が倒れると停止）"}};
+
+/* xr-equip-20261216 */
+EQUIP["w-XR-0"]={id:"w-XR-0",slot:"weapon",rarity:"XR",name:"宇宙崩壊の終焉剣",icon:"🌌",ability:{type:"xrWeapon",desc:"XR：開幕に敵全員のパッシブ10秒無効化。攻撃のたび敵の最大HP1%リアルダメージ。必殺ゲージ速度+100%。演出：攻撃のたび宇宙の亀裂と星が砕ける"}};
+EQUIP["a-head-XR-0"]={id:"a-head-XR-0",slot:"head",rarity:"XR",name:"無限城の王冠",icon:"👑",ability:{type:"xrHead",desc:"XR：被ダメージ90%軽減。致命傷を1回だけHP1で耐える。味方全員防御+50%。演出：被弾で宝石が光りバリアの輪"}};
+EQUIP["a-body-XR-0"]={id:"a-body-XR-0",slot:"body",rarity:"XR",name:"天地創造の鎧",icon:"🛡️",ability:{type:"xrBody",desc:"XR：最大HP+200%。1秒ごとに最大HP5%回復。デバフ無効。演出：光の粒子と緑の回復光"}};
+EQUIP["a-arms-XR-0"]={id:"a-arms-XR-0",slot:"arms",rarity:"XR",name:"次元断裂の籠手",icon:"🧤",ability:{type:"xrArms",desc:"XR：攻撃速度+100%。通常攻撃が敵全体に当たる。演出：次元の裂け目から斬撃が全敵へ"}};
+EQUIP["a-legs-XR-0"]={id:"a-legs-XR-0",slot:"legs",rarity:"XR",name:"光速のブーツ",icon:"👢",ability:{type:"xrLegs",desc:"XR：回避率+50%。回避成功のたび必殺ゲージ+20%。演出：残像と光の軌跡"}};
+EQUIP["a-accessory-XR-0"]={id:"a-accessory-XR-0",slot:"accessory",rarity:"XR",name:"運命改変の宝玉",icon:"🔮",ability:{type:"xrAcc",desc:"XR：会心率+50%。会心時、敵の必殺ゲージを0にする。演出：宝玉が虹色に光りゲージが砕ける"}};
 ARMOR_SLOTS.forEach(slot=>{["R","SR","SSR","UR"].forEach(r=>{A_NAMES[slot.id].forEach((n,i)=>{
   const id="a-"+slot.id+"-"+r+"-"+i;
   EQUIP[id]={id,slot:slot.id,rarity:r,name:R_PREFIX[r]+n,icon:slot.icon,ability:null};
@@ -30166,6 +30174,18 @@ document.addEventListener("click",function(e){
    document.querySelectorAll("#sg-formation-body [data-slot]").forEach(function(x){x.classList.toggle("sel",Number(x.dataset.slot)===formationSlot);});
  }
 },true);
+</script>
+<style id="xr-equip-fx-style">
+.xr-fx{position:fixed;inset:0;pointer-events:none;z-index:9998;background:radial-gradient(circle at 50% 40%,transparent 40%,rgba(80,0,160,.35));animation:xrFx 1.2s ease-out forwards}
+@keyframes xrFx{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.xr-banner{position:fixed;top:18%;left:50%;transform:translateX(-50%);z-index:9999;background:linear-gradient(90deg,#2a0a4a,#7b2ff7,#2a0a4a);color:#fff;padding:10px 18px;border:2px solid #ffd700;border-radius:12px;font-weight:900;animation:xrFx 2s forwards}
+</style>
+<script id="xr-equip-fx-20261216">
+window.__xrEquipFx=function(name){
+ var d=document.createElement("div");d.className="xr-fx";document.body.appendChild(d);
+ var b=document.createElement("div");b.className="xr-banner";b.textContent="🌌 XR装備「"+name+"」発動！";document.body.appendChild(b);
+ setTimeout(function(){d.remove();b.remove();},2200);
+};
 </script>
 </body>
 </html>
