@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在宅勤務の電気代・経費計算｜国税庁FAQの算式で業務分を算出</title>
+<meta name="description" content="電気代・通信費・仕事部屋の面積・在宅日数を入れると、国税庁FAQの算式で業務使用分（経費・実費精算の目安）を計算。無料・登録不要。">
+<meta property="og:title" content="在宅勤務の電気代・経費計算｜国税庁FAQの算式で業務分を算出">
+<meta property="og:description" content="電気代・通信費・仕事部屋の面積・在宅日数を入れると、国税庁FAQの算式で業務使用分（経費・実費精算の目安）を計算。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/zaitaku-kinmu-hiyou/">
+<link rel="canonical" href="https://mexastarted.github.io/zaitaku-kinmu-hiyou/">
+<style>:root{--accent:#059669;--soft:#e2f5ec;--bg:#f5fdf9;--ink:#123529;--muted:#5b7a6a;--line:#c3ead6;--card:#fff;--input:#fff;--track:#e2f5ec;--hero:linear-gradient(135deg,#065f46,#059669 55%,#34d399);--em:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--input);color:var(--ink);font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+button.main{display:block;width:100%;max-width:400px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">REMOTE WORK</span><h1>在宅勤務の経費、月<em>いくら</em>？</h1><p class="sub">電気代と通信費を入れるだけで、業務で使った分の目安が国税庁の算式で出ます。</p>
+<a class="cta" href="#tool">無料で計算する</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>国税庁算式</b><span>根拠</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>月額＋年額</b><span>結果</span></div></div>
+<section class="card" id="tool"><h2>電気代と通信費を入れるだけ<span class="tag">約1分</span></h2>
+<div class="grid"><div><label for="elec">月の電気代（円）</label><input type="number" id="elec" value="9000" min="0" step="500"></div>
+<div><label for="comm">月の通信費（円）</label><input type="number" id="comm" value="5000" min="0" step="500"></div>
+<div><label for="room">仕事部屋の床面積（㎡）</label><input type="number" id="room" value="10" min="0" step="1"></div>
+<div><label for="home">自宅全体の床面積（㎡）</label><input type="number" id="home" value="60" min="1" step="1"></div>
+<div><label for="wfh">月の在宅勤務日数（日）</label><input type="number" id="wfh" value="20" min="0" max="31"></div>
+<div><label for="days">その月の日数（日）</label><input type="number" id="days" value="30" min="28" max="31"></div></div>
+<p class="hint" style="text-align:left">国税庁FAQの算式：電気代は「電気代×仕事部屋÷自宅全体×在宅日数÷月の日数×1/2」、通信費は「通信費×在宅日数÷月の日数×1/2」です。</p>
+<button class="main" id="mainBtn">業務使用分を計算する</button><p class="hint">押すとすぐ下に結果が出ます。入力は送信されません。</p></section>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>経費・精算の考え方</h2><ul class="tips"><li><b>負担方法は会社ごとに決める</b>通信費・電気代を誰が負担するかは法律で一律に決まっておらず、就業規則などで定めるのが一般的です。</li><li><b>実費精算と定額手当は扱いが違う</b>業務分を計算して精算する方法と、定額の在宅勤務手当では、所得税や社会保険料の扱いが変わります。</li><li><b>フリーランスは家事按分</b>事業と私生活で共用する費用は、面積や使用時間などの合理的な割合で分けて必要経費にします。</li></ul>
+<p class="note">※国税庁「在宅勤務に係る費用負担等に関するFAQ」の算式による目安です。実際に経費・精算として認められるかは勤務先の規定や申告内容によります。</p></section>
+<section class="card"><h2>よくある質問</h2><ul class="tips"><li><b>算式の「1/2」は何ですか？</b>睡眠8時間を除く16時間のうち労働時間が8時間、という割合から来ています。</li><li><b>エアコン代は別に計算できますか？</b>電気代全体に含まれる前提の算式です。季節で電気代が変わるため、夏冬の月でも計算し直してください。</li><li><b>家賃も経費になりますか？</b>フリーランスの家事按分では対象になり得ますが、会社員の実費精算では会社の規定によります。</li></ul></section>
+<script>
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
+function val(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+document.getElementById('mainBtn').addEventListener('click',function(){
+var elec=Math.max(0,val('elec')),comm=Math.max(0,val('comm')),room=Math.max(0,val('room')),home=Math.max(1,val('home')),wfh=Math.max(0,val('wfh')),days=Math.max(1,val('days'));
+var elecBiz=elec*(room/home)*(wfh/days)*0.5, commBiz=comm*(wfh/days)*0.5, total=elecBiz+commBiz;
+document.getElementById('result').innerHTML='<h2>業務使用分の目安</h2><p class="big">月 '+yen(total)+'</p>'
++'<div class="row"><span>電気代の業務分</span><span class="num">'+yen(elecBiz)+'</span></div>'
++'<div class="row"><span>通信費の業務分</span><span class="num">'+yen(commBiz)+'</span></div>'
++'<div class="row"><span>年間換算（12か月）</span><span class="num">'+yen(total*12)+'</span></div>'
++'<div class="row"><span>在宅1日あたり</span><span class="num">'+(wfh>0?yen(total/wfh):'—')+'</span></div>'
++'<p class="note">会社から在宅勤務手当が出ている場合は、この金額と比べて不足分を確認してください。手当の課税扱いは支給方法で変わります。</p>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+</script>
+
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../denki-plan-hikaku/">電気料金プラン乗り換え節約計算</a><span class="desc">月額差と特典で損得判定</span></li><li><a href="../hikari-kaisen-hikaku/">光回線乗り換え節約計算</a><span class="desc">解約金込みで元が取れる月を計算</span></li><li><a href="../fukugyo-zeikin-keisan/">副業の税金・確定申告要否チェッカー</a><span class="desc">20万円ルールを判定</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../denki-plan-hikaku/">電気料金プラン乗り換え節約計算</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../denki-plan-hikaku/">電気料金プラン乗り換え節約計算</a><span class="desc">月額差と特典で損得判定</span></li><li><a href="../hikari-kaisen-hikaku/">光回線乗り換え節約計算</a><span class="desc">解約金込みで元が取れる月を計算</span></li><li><a href="../fukugyo-zeikin-keisan/">副業の税金・確定申告要否チェッカー</a><span class="desc">20万円ルールを判定</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["denki-plan-hikaku", "電気料金プラン乗り換え節約計算"], ["hikari-kaisen-hikaku", "光回線乗り換え節約計算"], ["fukugyo-zeikin-keisan", "副業の税金・確定申告要否チェッカー"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜結果は算式による目安です</footer>
+</div>
+<div class="sticky"><span class="sum">入力6つ・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で計算する</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='zaitaku-kinmu-hiyou';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

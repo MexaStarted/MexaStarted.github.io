@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>介護費用の目安計算｜在宅・施設の月額と総額を試算</title>
+<meta name="description" content="介護の月額・期間・一時費用・年金額を入れると、総額と年金でまかなえない自己負担の目安を計算。在宅・施設の平均額つき、無料・登録不要。">
+<meta property="og:title" content="介護費用の目安計算｜在宅・施設の月額と総額を試算">
+<meta property="og:description" content="介護の月額・期間・一時費用・年金額を入れると、総額と年金でまかなえない自己負担の目安を計算。在宅・施設の平均額つき、無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/kaigo-hiyou-meyasu/">
+<link rel="canonical" href="https://mexastarted.github.io/kaigo-hiyou-meyasu/">
+<style>:root{--accent:#0e7490;--soft:#e4f3f7;--bg:#f4fbfd;--ink:#12303a;--muted:#5b7a85;--line:#c7e6ef;--card:#fff;--input:#fff;--track:#e4f3f7;--hero:linear-gradient(135deg,#164e63,#0e7490 55%,#2dd4bf);--em:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--input);color:var(--ink);font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+button.main{display:block;width:100%;max-width:400px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">CARE COST</span><h1>介護費用、総額<em>いくら</em>見込む？</h1><p class="sub">月額と期間を入れるだけで、総額と年金との差額が見えます。在宅と施設の平均も比べられます。</p>
+<a class="cta" href="#tool">無料で計算する</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>月額×期間</b><span>総額</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>年金差引</b><span>結果</span></div></div>
+<section class="card" id="tool"><h2>月額と期間を入れるだけ<span class="tag">約1分</span></h2>
+<div class="grid"><div><label for="monthly">介護の月額費用（円）</label><input type="number" id="monthly" value="90000" min="0" step="5000"></div>
+<div><label for="years">介護期間の見込み（年）</label><input type="number" id="years" value="5" min="0" max="30" step="0.5"></div>
+<div><label for="initial">一時費用（住宅改修・用品など・円）</label><input type="number" id="initial" value="470000" min="0" step="10000"></div>
+<div><label for="pension">本人の年金など月額収入（円）</label><input type="number" id="pension" value="140000" min="0" step="10000"></div></div>
+<p class="hint" style="text-align:left">初期値は生命保険文化センター2024年度調査の平均（月9.0万円・一時費用47.2万円・期間4年7か月）に近い値です。在宅の平均は月約5.3万円、施設は月約13.8万円でした。</p>
+<button class="main" id="mainBtn">介護費用の総額を計算する</button><p class="hint">押すとすぐ下に結果が出ます。入力は送信されません。</p></section>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>費用が変わる3つの要因</h2><ul class="tips"><li><b>在宅か施設か</b>調査平均では在宅月約5.3万円、施設月約13.8万円と2倍以上の差がありました。施設は居住費・食費が毎月かかります。</li><li><b>要介護度と自己負担割合</b>介護保険サービスの自己負担は所得により1〜3割です。要介護度が上がると使えるサービス量も増えます。</li><li><b>一時費用の備え</b>住宅改修や介護用品などの一時費用は平均47.2万円でした。最初にまとまった支出が来る前提で備えてください。</li></ul>
+<p class="note">※平均値は生命保険文化センター「生命保険に関する全国実態調査」2024年度の公表値です。実際の費用は要介護度・地域・施設の種類・自己負担割合で大きく変わります。制度の最新条件は市区町村やケアマネジャーに確認してください。</p></section>
+<section class="card"><h2>よくある質問</h2><ul class="tips"><li><b>施設の月額には何が含まれますか？</b>介護サービスの自己負担に加え、居住費・食費・日常生活費などが含まれます。施設の種類で金額は大きく変わります。</li><li><b>高額介護サービス費とは？</b>介護保険の自己負担が月額上限を超えた分が払い戻される制度です。所得区分で上限が変わります。</li><li><b>親の年金で足りない場合は？</b>不足分は貯蓄や家族の負担になります。まず毎月の不足額を出し、期間を延ばした場合も試してください。</li></ul></section>
+<script>
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
+function val(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+document.getElementById('mainBtn').addEventListener('click',function(){
+var m=Math.max(0,val('monthly')),y=Math.max(0,val('years')),init=Math.max(0,val('initial')),pen=Math.max(0,val('pension'));
+var months=y*12,total=m*months+init,pensionTotal=pen*months,net=Math.max(0,total-pensionTotal),short=Math.max(0,m-pen);
+document.getElementById('result').innerHTML='<h2>介護費用の目安</h2><p class="big">総額 '+yen(total)+'</p>'
++'<div class="row"><span>月額費用の合計（'+y+'年）</span><span class="num">'+yen(m*months)+'</span></div>'
++'<div class="row"><span>一時費用</span><span class="num">'+yen(init)+'</span></div>'
++'<div class="row"><span>年金など収入の合計</span><span class="num">'+yen(pensionTotal)+'</span></div>'
++'<div class="row"><span>年金でまかなえない分（貯蓄等から）</span><span class="num">'+yen(net)+'</span></div>'
++'<div class="row"><span>毎月の不足額</span><span class="num">'+yen(short)+'</span></div>'
++'<p class="note">計算式：月額×期間＋一時費用。年金は生活費にも使うため、介護費に全額回せる前提ではありません。生活費分を差し引いた額で計算し直すと、より現実に近くなります。</p>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+</script>
+
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../hoken-minaoshi-shindan/">保険見直し診断（入りすぎチェック）</a><span class="desc">保険料の入りすぎをチェック</span></li><li><a href="../ideco-setsuzei-sim/">iDeCo節税シミュレーター</a><span class="desc">掛金で税金がいくら減るか計算</span></li><li><a href="../koteihi-minaoshi/">固定費見直し診断</a><span class="desc">毎月の固定費の無駄をチェック</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../hoken-minaoshi-shindan/">保険見直し診断（入りすぎチェック）</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../hoken-minaoshi-shindan/">保険見直し診断（入りすぎチェック）</a><span class="desc">保険料の入りすぎをチェック</span></li><li><a href="../ideco-setsuzei-sim/">iDeCo節税シミュレーター</a><span class="desc">掛金で税金がいくら減るか計算</span></li><li><a href="../koteihi-minaoshi/">固定費見直し診断</a><span class="desc">毎月の固定費の無駄をチェック</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["hoken-minaoshi-shindan", "保険見直し診断（入りすぎチェック）"], ["ideco-setsuzei-sim", "iDeCo節税シミュレーター"], ["koteihi-minaoshi", "固定費見直し診断"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜結果は入力条件での概算です</footer>
+</div>
+<div class="sticky"><span class="sum">入力4つ・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で計算する</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='kaigo-hiyou-meyasu';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>
