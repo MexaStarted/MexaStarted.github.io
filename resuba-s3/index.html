@@ -31902,18 +31902,26 @@ function injectBanner(){
  var body=document.getElementById("ev-body");if(!body)return;
  if(active)return;
  if(!document.getElementById("ev-open"))return;
- if(document.querySelector("[data-eva-ch],[data-evj-ch]"))return;
  if(document.getElementById("evj-open"))return;
  var s=evState(),cleared=s.eventJogen.cleared||{};
  var done=CH.filter(function(c){return cleared[c.id];}).length;
  var b=document.createElement("button");b.className="ev-banner";b.id="evj-open";b.style.marginTop="12px";
- b.innerHTML='<img data-evj-img="img/event-jogen-banner.txt" alt=""><span class="ev-badge">開催中</span><span class="ev-shade"></span><span class="ev-tx"><b>上弦の日常</b><small>世界が終わる記録を読み続ける理由 ／ クリア '+done+' / 3</small></span>';
+ b.innerHTML='<img data-evj-img="img/event-jogen-banner.txt" alt=""><span class="ev-badge">開催中</span><span class="ev-shade"></span><span class="ev-tx"><b>上弦の日常</b><small>鬼大家・星1・クソバカの騒がしい日常 ／ クリア '+done+' / 3</small></span>';
+ b.style.display="block";b.style.opacity="1";b.style.visibility="visible";
+ var eva=document.getElementById("eva-open");
  var card=body.querySelector(".sg-card");
- if(card)body.insertBefore(b,card);else body.appendChild(b);
+ if(eva&&eva.parentElement===body)body.insertBefore(b,eva.nextSibling);
+ else if(card)body.insertBefore(b,card);else body.appendChild(b);
  imgLoad(body);
  b.addEventListener("click",function(){renderMap();});
 }
 setInterval(function(){try{injectBanner();}catch(e){}},500);
+[0,100,300,1000].forEach(function(ms){setTimeout(function(){try{injectBanner();}catch(e){}},ms);});
+/* 一覧が再描画されたら即座に再注入（500ms待ち・キャッシュ描画対策） */
+(function(){var tries=0;var watch=function(){var body=document.getElementById("ev-body");
+ if(!body){if(++tries<40)setTimeout(watch,300);return;}
+ new MutationObserver(function(){try{injectBanner();}catch(e){}}).observe(body,{childList:true});
+ try{injectBanner();}catch(e){}};watch();})();
 /* 戻るボタン：アーカイブマップ表示中は一覧へ */
 document.addEventListener("click",function(e){
  if(active&&e.target.closest&&e.target.closest("#ev-back")){
@@ -31951,7 +31959,7 @@ if(typeof showEnding==="function"&&!showEnding.__evjWrapped){
 var stage=document.getElementById("st-stage");
 if(stage){
  [1,2,3].forEach(function(n){
-  if(stage.querySelector('[data-bg="evA'+n+'"]'))return;
+  if(stage.querySelector('[data-bg="evJ'+n+'"]'))return;
   var d=document.createElement("div");
   d.className="st-bg";d.dataset.bg="evJ"+n;
   stage.insertBefore(d,stage.firstChild);
@@ -31964,7 +31972,7 @@ if(stage){
   }).catch(function(){});
  });
 }
-window.__EVENT_JOGEN_API={renderMap:renderMap,chapters:CH,startChapter:startChapter};
+window.__EVENT_JOGEN_API={renderMap:renderMap,chapters:CH,startChapter:startChapter,injectBanner:injectBanner};
 }catch(e){try{console.error("event-jogen",e);}catch(_){}}
 })();
 </script>
