@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遊戯王カード強さランキング｜攻撃力・汎用・禁止級で見る最強カード</title>
+<meta name="description" content="遊戯王OCGの強いカードを攻撃力ランキング、汎用強力カード、禁止級カードの3つの切り口で紹介。青眼の白龍から増殖するGまで、強さの理由を一言で解説します。無料・登録不要。">
+<meta property="og:title" content="遊戯王カード強さランキング">
+<meta property="og:description" content="攻撃力・汎用・禁止級の3部門で見る最強カードランキング。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/yugioh-card-ranking/">
+<link rel="canonical" href="https://mexastarted.github.io/yugioh-card-ranking/">
+<style>
+/* Design tokens: Dembrandt-style extracted token structure + tweakcn theme slots.
+   Palette derived with chroma.js/Leonardo approach: one gold key color,
+   contrast-checked pairs (body text >= 7:1 on background).
+   Spacing/type scale follows Open Props custom properties.
+   Components follow shadcn/ui structure; shine border & count-up from Magic UI.
+   Icons are inline Lucide SVG paths (no emoji). */
+:root{
+  --background:#0b0e1a; --foreground:#f4f1e6; --card:#141936; --card-foreground:#f4f1e6;
+  --muted:#1c2148; --muted-foreground:#b9bce0; --border:#2c3268;
+  --primary:#e8b93c; --primary-foreground:#1a1405; --accent:#7c5cff; --accent-foreground:#ffffff;
+  --size-1:.25rem; --size-2:.5rem; --size-3:1rem; --size-4:1.25rem; --size-5:1.5rem; --size-7:2rem; --size-9:3rem;
+  --radius-2:.5rem; --radius-3:1rem; --radius-round:999px;
+  --font-sans:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  --shadow-2:0 4px 16px rgb(0 0 0/.35);
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 var(--size-3) var(--size-9)}
+header{padding:var(--size-7) 0 var(--size-5);text-align:center}
+.badge{display:inline-flex;align-items:center;gap:var(--size-2);border:1px solid var(--border);border-radius:var(--radius-round);padding:var(--size-1) var(--size-3);font-size:.8rem;color:var(--muted-foreground)}
+h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.3;margin:var(--size-3) 0 var(--size-2)}
+h1 .gold{color:var(--primary)}
+.lead{color:var(--muted-foreground);max-width:36em;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--size-3);margin:var(--size-5) 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-3);padding:var(--size-3);text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--primary)}
+.stat span{font-size:.8rem;color:var(--muted-foreground)}
+.tabs{display:flex;gap:var(--size-2);flex-wrap:wrap;justify-content:center;margin:var(--size-5) 0 var(--size-3)}
+.tab{appearance:none;border:1px solid var(--border);background:var(--muted);color:var(--foreground);border-radius:var(--radius-round);padding:.6rem 1.1rem;font-size:.95rem;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary);font-weight:700}
+.search{display:flex;justify-content:center;margin-bottom:var(--size-5)}
+.search input{width:min(420px,100%);padding:.7rem 1rem;border-radius:var(--radius-round);border:1px solid var(--border);background:var(--card);color:var(--foreground);font-size:1rem}
+.rank{display:grid;gap:var(--size-3)}
+.card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-3);padding:var(--size-4);box-shadow:var(--shadow-2);display:grid;grid-template-columns:3.2rem 1fr;gap:var(--size-3);align-items:start}
+.card.top{border-color:var(--primary);overflow:hidden}
+.card.top::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgb(232 185 60/.14) 50%,transparent 70%);background-size:250% 100%;animation:shine 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.card.top::before{animation:none}}
+.no{font-size:1.8rem;font-weight:800;color:var(--muted-foreground);text-align:center;line-height:1.2}
+.no small{display:block;font-size:.65rem;font-weight:400}
+.card.top .no{color:var(--primary)}
+.name{font-size:1.15rem;font-weight:700}
+.meta{font-size:.82rem;color:var(--muted-foreground);display:flex;gap:var(--size-3);flex-wrap:wrap}
+.desc{font-size:.95rem;margin-top:var(--size-1)}
+.bar{height:8px;background:var(--muted);border-radius:var(--radius-round);margin-top:var(--size-2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--primary));border-radius:var(--radius-round);transition:width .8s ease}
+.score{font-size:.8rem;color:var(--muted-foreground);margin-top:var(--size-1)}
+section{margin-top:var(--size-9)}
+h2{font-size:1.4rem;margin-bottom:var(--size-3);display:flex;align-items:center;gap:var(--size-2)}
+h2 svg{color:var(--primary);flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--size-3)}
+.linkcard{display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-3);padding:var(--size-4);color:var(--foreground);text-decoration:none}
+.linkcard b{display:block;margin-bottom:var(--size-1)}
+.linkcard span{font-size:.88rem;color:var(--muted-foreground)}
+.pr{font-size:.72rem;border:1px solid var(--primary);color:var(--primary);border-radius:var(--radius-2);padding:0 .4rem;margin-right:var(--size-2)}
+.cta{display:inline-flex;align-items:center;gap:var(--size-2);background:var(--primary);color:var(--primary-foreground);font-weight:700;border-radius:var(--radius-round);padding:.8rem 1.6rem;text-decoration:none;min-height:48px;margin-top:var(--size-3)}
+.note{font-size:.82rem;color:var(--muted-foreground)}
+footer{margin-top:var(--size-9);padding-top:var(--size-5);border-top:1px solid var(--border);font-size:.82rem;color:var(--muted-foreground);text-align:center}
+.empty{display:none;text-align:center;color:var(--muted-foreground);padding:var(--size-7) 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>無料・登録不要</span>
+  <h1>遊戯王カード<br><span class="gold">強さランキング</span></h1>
+  <p class="lead">「一番強いカードはどれ？」を、攻撃力・汎用性・禁止級の3つの切り口で比べます。強さの理由は一言で。</p>
+  <div class="stats">
+    <div class="stat"><b data-count="10000">0</b><span>最高攻撃力</span></div>
+    <div class="stat"><b data-count="30">0</b><span>紹介カード</span></div>
+    <div class="stat"><b data-count="3">0</b><span>部門</span></div>
+  </div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="部門">
+  <button class="tab" role="tab" aria-selected="true" data-cat="atk">攻撃力ランキング</button>
+  <button class="tab" role="tab" aria-selected="false" data-cat="meta">汎用・環境カード</button>
+  <button class="tab" role="tab" aria-selected="false" data-cat="ban">禁止級カード</button>
+</div>
+<div class="search"><input id="q" type="search" placeholder="カード名で検索（例：青眼）" aria-label="カード名で検索"></div>
+
+<main>
+  <div class="rank" id="rank"></div>
+  <p class="empty" id="empty">見つかりませんでした。別の名前で検索してみてください。</p>
+</main>
+
+<section>
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>カードを探す</h2>
+  <div class="grid">
+    <div class="linkcard">
+      <b><span class="pr">PR</span>楽天市場で遊戯王カードを見る</b>
+      <span>パック・シングルカード・スリーブなどの関連商品を楽天市場で探せます。価格は商品ページでご確認ください。</span><br>
+      <a class="cta" rel="nofollow sponsored" href="https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&amp;rakuten=y&amp;a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00qdds4.2bo11a61.g00qdds4.2bo12b13%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%25E9%2581%258A%25E6%2588%25AF%25E7%258E%258B%25E3%2582%25AB%25E3%2583%25BC%25E3%2583%2589%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%25E9%2581%258A%25E6%2588%25AF%25E7%258E%258B%25E3%2582%25AB%25E3%2583%25BC%25E3%2583%2589%252F">楽天市場で探す</a>
+    </div>
+    <div class="linkcard">
+      <b>強さの見方</b>
+      <span>攻撃力が高い＝強い、ではありません。出す手軽さ、相手の行動を止める力、1枚で得られるアドバンテージが現代遊戯王の強さです。だから部門を分けています。</span>
+    </div>
+  </div>
+  <p class="note" style="margin-top:1rem">※本サイトは個人運営の非公式ファンサイトです。遊戯王OCGはKONAMIの登録商標です。カードの効果・制限は改訂で変わるため、最新情報は公式サイトでご確認ください。</p>
+</section>
+
+<section>
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>こちらのサイトもオススメ</h2>
+  <div class="grid">
+    <a class="linkcard" href="https://mexastarted.github.io/resuba-s3/"><b>レスバ Season 3</b><span>カードバトルRPG。編成して無限城に挑めます。</span></a>
+    <a class="linkcard" href="https://mexastarted.github.io/apex/"><b>APEX激やばツール</b><span>ランク確認・診断・アプデ速報。</span></a>
+    <a class="linkcard" href="https://mexastarted.github.io/spiritual-uranai/"><b>スピリチュアル占い</b><span>今日の運勢・タロット・相性診断。</span></a>
+    <a class="linkcard" href="https://mexastarted.github.io/links/"><b>リンク集</b><span>運営サイトの一覧はこちら。</span></a>
+  </div>
+</section>
+
+<footer>遊戯王カード強さランキング（非公式ファンサイト）</footer>
+</div>
+
+<script>
+var DATA={
+atk:[
+["混沌幻魔アーミタイル","融合モンスター","攻撃力 10000",100,"素の攻撃力は全カード最高クラス。出す条件は重いが、数字のロマンは別格。"],
+["F・G・D","融合モンスター","攻撃力 5000",92,"ドラゴン族5体融合。初期の「最強」の象徴で、攻撃力5000の壁を最初に作った1枚。"],
+["青眼の究極竜","融合モンスター","攻撃力 4500",88,"青眼の白龍3体融合。アニメの象徴にして、攻撃力4500は今も通用する打点。"],
+["青眼の白龍","通常モンスター","攻撃力 3000",80,"通常モンスター最高打点。サポートも豊富で、専用デッキが環境で戦える理由そのもの。"],
+["真紅眼の黒竜","通常モンスター","攻撃力 2400",68,"打点は控えめでも、融合・焼きバーンなど派生の広さで人気と強さを両立。"],
+["ブラック・マジシャン","通常モンスター","攻撃力 2500",70,"魔法使い族の象徴。専用サポートの厚さで、打点以上の存在感がある。"],
+["サイバー・ドラゴン","効果モンスター","攻撃力 2100",74,"相手だけモンスターがいれば特殊召喚できる。機械族デッキの入口として長年現役。"],
+["オベリスクの巨神兵","神属性モンスター","攻撃力 4000",84,"三幻神の一柱。攻撃力4000と全体除去の圧は、神の名にふさわしい。"],
+["ラーの翼神竜","神属性モンスター","攻撃力 ?〜",82,"ライフを注ぐほど強くなる可変打点。条件次第で一撃必殺になる。"],
+["オシリスの天空竜","神属性モンスター","攻撃力 手札×1000",78,"手札の枚数だけ強くなり、相手の召喚を自動で弱らせる制圧力がある。"]
+],
+meta:[
+["増殖するG","効果モンスター","手札誘発",100,"相手の特殊召喚のたびにドロー。発動が通ればターンが止まる、現代最強の1枚。"],
+["灰流うらら","チューナー","手札誘発",95,"デッキからのサーチ・特殊召喚・墓地送りを止める。ほぼ全デッキに入る汎用札。"],
+["無限泡影","罠カード","手札から発動可",90,"モンスター効果を無効化。自分フィールドが空なら手札から撃てるのが強い。"],
+["墓穴の指名者","速攻魔法","墓地対策",88,"相手の墓地のカードを除外し、同名効果を無効化。手札誘発への回答として必須級。"],
+["ハーピィの羽根帚","魔法カード","全体除去",85,"相手の魔法・罠を全て破壊。1枚で盤面の前提を崩せる。"],
+["死者蘇生","魔法カード","蘇生",86,"どちらの墓地からでもモンスターを蘇生。シンプルにして最強クラスの汎用魔法。"],
+["抹殺の指名者","速攻魔法","誘発対策",80,"自分のデッキのカードを宣言して除外し、相手の同名を無効化。展開デッキの保険。"],
+["エフェクト・ヴェーラー","チューナー","手札誘発",78,"相手ターンにモンスター効果を無効化。うららと並ぶ手札誘発の古参。"],
+["サンダー・ボルト","魔法カード","全体除去",76,"相手モンスターを全破壊。禁止から復帰した、誰もが知る全体除去。"],
+["強欲で金満な壺","魔法カード","ドロー",74,"EXデッキを裏側除外して2枚ドロー。制限下でも採用されるドローソース。"]
+],
+ban:[
+["強欲な壺","魔法カード","禁止",100,"ノーコスト2枚ドロー。あまりに単純に強すぎて、禁止の代名詞になった。"],
+["天使の施し","魔法カード","禁止",97,"3枚引いて2枚捨てる。手札交換と墓地肥やしを同時にこなす壊れ性能。"],
+["混沌帝龍 －終焉の使者－","効果モンスター","禁止→エラッタ復帰",93,"手札・フィールドを全て墓地へ送る全体リセット。環境を終わらせた龍。"],
+["八汰烏","スピリット","禁止",91,"戦闘ダメージを与えると相手のドローを封じる。ロックが完成すると詰む。"],
+["悪夢の蜃気楼","魔法カード","禁止",89,"相手ターンに手札を4枚まで補充。サイクル系と組むと無限の手札になる。"],
+["苦渋の選択","魔法カード","禁止",90,"5枚見せて1枚選ばせ、残りは墓地へ。実質5枚分の墓地肥やし。"],
+["突然変異","魔法カード","禁止",87,"レベルを合わせて融合モンスターを出す。出す先が強すぎて禁止に。"],
+["王宮の弾圧","永続罠","禁止",88,"800ライフで特殊召喚を無効化。特殊召喚主体のゲーム自体を止める。"],
+["刻の封印","通常罠","禁止",85,"相手のドローフェイズをスキップ。1ターン丸ごと奪うのは重すぎた。"],
+["心変わり","魔法カード","禁止→制限復帰",84,"相手モンスターのコントロールを奪う。エラッタなしで長く禁止だった強奪札。"]
+]};
+var cat="atk",q="";
+function render(){
+  var list=DATA[cat].filter(function(c){return !q||c[0].indexOf(q)>=0;});
+  var el=document.getElementById("rank");
+  el.innerHTML=list.map(function(c,i){
+    return '<article class="card'+(i===0&&!q?' top':'')+'"><div class="no">'+(i+1)+'<small>位</small></div><div>'+
+    '<div class="name">'+c[0]+'</div><div class="meta"><span>'+c[1]+'</span><span>'+c[2]+'</span></div>'+
+    '<p class="desc">'+c[4]+'</p><div class="bar"><i style="width:'+c[3]+'%"></i></div>'+
+    '<div class="score">強さスコア '+c[3]+' / 100</div></div></article>';
+  }).join("");
+  document.getElementById("empty").style.display=list.length?"none":"block";
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click",function(){
+    document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected","false");});
+    t.setAttribute("aria-selected","true");cat=t.dataset.cat;render();
+  });
+});
+document.getElementById("q").addEventListener("input",function(e){q=e.target.value.trim();render();});
+render();
+/* Magic UI style count-up, runs once, respects reduced motion */
+(function(){
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var target=+el.dataset.count;
+    if(reduce){el.textContent=target.toLocaleString();return;}
+    var t0=null;
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/900,1);
+      el.textContent=Math.round(target*p).toLocaleString();
+      if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  });
+})();
+</script>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='yugioh-card-ranking';
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+</body>
+</html>
