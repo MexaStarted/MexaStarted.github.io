@@ -5294,17 +5294,13 @@ function abAttack(u,t,f){
   if(u.xrArms){AB.units.filter(x=>x.side!==u.side&&x.alive).forEach(x=>abDamage(u,x,abNormalMult(u,x),{normal:true}));abNum(u,"🧤 次元断裂！全体攻撃","crit");}
   else abDamage(u,t,abNormalMult(u,t),{normal:true});
 }
-/* normal-atk-20261215: 通常攻撃は攻撃者の最大HPの1%基準（たろ指示 2026-12-15 19:02）。
-   同じ強さの相手には約1%＝100回で倒れる。技・必殺技・パッシブで削るのが基本。
-   技・必殺技・パッシブの倍率は不変（skill:true 経路には一切触れない）。 */
-const AB_NORMAL_ATK_FRAC=.01;
+/* normal-atk-20261216: 通常攻撃は自身の現在攻撃力100%分（たろ指示 2026-12-16 21:12）。
+   最大HP1%正規化は廃止。技・必殺技も攻撃力×倍率のまま。攻撃力上限50は仕様として維持。 */
 function abNormalMult(u,t){
-  if(!u||!(u.atk>0)||!(u.maxhp>0))return 0;
-  const defFactor=Math.max(.2,1-((t&&t.def)||0)*.72); /* 防御軽減を補正し全キャラ約1%に揃える */
-  const sideMul=u.side==="enemy"?1/.72:1; /* abDamage内の敵0.72倍を通常攻撃だけ打ち消す */
-  return (u.kind==="tank"?.82:1)*AB_NORMAL_ATK_FRAC*(u.maxhp/u.atk)*sideMul/defFactor;
+  if(!u||!(u.atk>0))return 0;
+  return 1;
 }
-window.__NORMAL_ATK={frac:AB_NORMAL_ATK_FRAC,multFor:abNormalMult};
+window.__NORMAL_ATK={frac:1,multFor:abNormalMult};
 
 /* tier-boost-20261214: 技・必殺本体の爆発倍率（味方フル / 敵はボーナス分35%） */
 const AB_TIER_ID={"the-dev-ab":"the-dev","pien":"pien","pien95":"pien","kaeru":"frog-true","neko":"cat-eden",
@@ -6516,20 +6512,12 @@ function abStar1Ult(u){
 }
 /* クソバカ：日の呼吸 kusobaka-20261216 */
 function abKusoBaseAtk(u){
-  /* evdebug-fix-20261216: 開始時攻撃力上限50で基礎が50に潰れ、技倍率(1000%×13/3000%)が
-     数百ダメージしか出なかった。通常攻撃は最大HP1%基準なのに技だけ atk50 基準だったのが原因。
-     基礎攻撃力の実効スケールを最大HPの0.1%（通常攻撃1発=最大HP1%の1/10）に揃える。
-     技1の1発=基礎×1000%=最大HP1%、13連撃=最大HP13%相当。必殺=最大HP3%相当/体。
-     パッシブ成長（1回+10%）もこのスケールで増えるため実戦で効く。 */
+  /* normal-atk-20261216: 技は攻撃力×倍率が仕様（たろ指示 2026-12-16 21:12）。
+     最大HP基準スケールは廃止。基礎攻撃力は開幕時点の現在攻撃力（上限50適用後）。 */
   if(u.kusoBaseAtk==null||!(u.kusoBaseAtk>0)){
-    u.kusoBaseAtk=Math.max(1,u.atk||1,(u.maxhp||0)*.001);
-    u.kusoScale=Math.max(1,u.kusoBaseAtk/Math.max(1,u.atk||1));
+    u.kusoBaseAtk=Math.max(1,u.atk||1);
   }
   return u.kusoBaseAtk;
-}
-function abKusoMult(u,mult){
-  abKusoBaseAtk(u);
-  return mult*(u.kusoScale||1);
 }
 function abKusoOnDamage(src,dst,dealt){
   /* パッシブ追加：ダメージを与えるたび基礎攻撃力+10%累積（回数×10%） */
@@ -6540,9 +6528,7 @@ function abKusoOnDamage(src,dst,dealt){
   src.kusoHitCount=(src.kusoHitCount||0)+1;
   const gain=base*.1;
   src.kusoAtkBonus=(src.kusoAtkBonus||0)+gain;
-  /* evdebug-fix-20261216: 実効攻撃力=atk×kusoScale のため、atkへの加算はscaleで割る
-     （割らないと成長がscale倍に膨張する）。実効値は1回ごとに基礎+10%で線形に伸びる。 */
-  src.atk=Math.min(1e300,(src.atk||0)+gain/(src.kusoScale||1));
+  src.atk=Math.min(1e300,(src.atk||0)+gain);
   if(src.kusoHitCount%10===0){
     abNum(src,"☀️ 基礎攻撃力+"+(src.kusoHitCount*10)+"%（"+src.kusoHitCount+"回）","buff");
     abLog(src.name+"「日の呼吸」―― 与ダメージ"+src.kusoHitCount+"回、基礎攻撃力が累計+"+(src.kusoHitCount*10)+"%上昇した！");
@@ -6612,7 +6598,7 @@ function abKusoSkill(u){
     }
     if(AB.paused||document.hidden)return;
     hits++;
-    const dealt=abDamage(u,t,abKusoMult(u,10),{skill:true,quiet:hits%5!==0})||0; /* evdebug-fix-20261216 */
+    const dealt=abDamage(u,t,10,{skill:true,quiet:hits%5!==0})||0; /* evdebug-fix-20261216 */
     total+=dealt;
     if(hits===13)abNum(t,"🔥 13連撃 合計 "+abFmt(total),"crit",{keep:true});
     abUpdateBars();abCheckEnd();
@@ -6622,7 +6608,7 @@ function abKusoUlt(u){
   abJogenVoice(u,"ult");
   abLog(u.name+"「日の呼吸最終奥義！加具土命」―― 敵全体に攻撃力3000%＋フィールドが溶岩になった！");
   abNum(u,"🌋 加具土命！","crit",{keep:true});
-  abJogenFoes(u).forEach(t=>{if(t.alive)abDamage(u,t,abKusoMult(u,30),{skill:true,noDodge:true});}); /* evdebug-fix-20261216 */
+  abJogenFoes(u).forEach(t=>{if(t.alive)abDamage(u,t,30,{skill:true,noDodge:true});}); /* evdebug-fix-20261216 */
   AB.lavaBy=u;AB.lavaT=0;
   abLog("溶岩：1秒毎に敵の攻撃力が10%下がり続ける（永続・複利）");
   abUpdateBars();abCheckEnd();
