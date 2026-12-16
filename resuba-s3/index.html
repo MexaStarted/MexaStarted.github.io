@@ -30493,6 +30493,7 @@ var CH=[
 ];
 function saveObj(){try{return (window.SG&&SG.save)||JSON.parse(localStorage.getItem("resubaS3SoshageV1")||"{}");}catch(e){return{};}}
 function persist(s){try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}}
+function evScrollTop(){var e=document.querySelector("#scr-event .sg-scroll");if(e)e.scrollTop=0;window.scrollTo(0,0);}
 function evState(){var s=saveObj();s.eventTsuki=s.eventTsuki||{cleared:{},rewarded:{}};return s;}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function imgLoad(root){root.querySelectorAll("[data-ev-img]").forEach(function(im){var src=im.getAttribute("data-ev-img");
@@ -30505,7 +30506,7 @@ function ensureScreen(){
  sec.innerHTML='<div class="sg-head"><button class="sg-back" id="ev-back" aria-label="戻る">←</button><div><div class="sg-title">イベント</div><div class="sg-sub">コラボ・キャラ深掘り</div></div><div class="sg-wallet" data-wallet></div></div><div class="sg-scroll" id="ev-body"></div><nav class="sg-bottomnav" data-nav="main"></nav>';
  document.body.appendChild(sec);
  var st=document.createElement("style");st.textContent=
- "#scr-event .ev-banner{position:relative;width:100%;border:0;padding:0;border-radius:16px;overflow:hidden;background:#1b1e2a;color:#fff;text-align:left;cursor:pointer}"+
+ "#scr-event{max-width:480px;margin:0 auto}#scr-event .sg-scroll{scroll-behavior:auto}#scr-event .ev-banner{position:relative;width:100%;border:0;padding:0;border-radius:16px;overflow:hidden;background:#1b1e2a;color:#fff;text-align:left;cursor:pointer}"+
  "#scr-event .ev-banner img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}"+
  "#scr-event .ev-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85))}"+
  "#scr-event .ev-tx{position:absolute;left:14px;right:14px;bottom:12px}"+
