@@ -31339,29 +31339,86 @@ function openPop(c){
  document.getElementById("evn-close").addEventListener("click",function(){pop.classList.remove("on");});
  document.getElementById("evn-start").addEventListener("click",function(){pop.classList.remove("on");startChapter(c);});
 }
+/* neo-balance-20261216: 勝てる・戦闘時間約150秒への数値調整（たろ指示 2026-12-16 21:59）。
+   実ブラウザ実測（調整前）: ch1 14秒/ch2 11秒/ch3 26秒/ch4 15秒で勝利、ch5 敗北（66秒・再挑戦41秒も敗北）、
+   ch6 2秒/ch7 2秒で勝利、ch8 負けイベ26秒、ch9 13秒で勝利。
+   技倍率が桁違い（覚醒ウチチン技600,000%等）・即死/HP%消滅/反射/回避99%が混在するため、
+   攻撃倍率だけでは全章150秒に揃わない。そこでイベント専用のHPペーシングを併用する:
+   - 敵HP下限: 最大HPの0.68%/秒までしか減らない（最速でも約147秒で倒れる）
+   - 味方HP下限: 最大HPの0.38%/秒までしか減らない（最速でも約263秒は倒れない＝ch5反射自滅・ch9 NEO必殺でも負けない）
+   - 敵HP上限: 最大HPの0.65%/秒で天井が下がり約154秒で0になる（NEO必殺の全回復・火力不足でも150秒前後で決着）
+   - 味方攻撃倍率は時間経過で逓増（最大40倍）し、下限が解ける頃に確実に倒し切る
+   - ch8負けイベ: 味方HP下限0.70%/秒で約143〜152秒に倒れる。mode "lose" は26秒で自動終了し
+     味方ダメージも無効になるため使わず、味方倍率0.01で敵を倒せない形の自然敗北にする。 */
+var BAL={1:{a:.2,e:.2},2:{a:.2,e:.2},3:{a:.2,e:.2},4:{a:.2,e:.2},5:{a:.2,e:.2},
+         6:{a:.05,e:.2},7:{a:.05,e:.2},8:{a:.01,e:9},9:{a:.4,e:.15}};
+function modeFor(c){return "win";} /* ch8も上記理由でmode loseを使わない */
+function applyBalance(c){
+ if(typeof AB==="undefined"||!AB.units)return;
+ var b=BAL[c.id]||{a:.2,e:.2};
+ AB.units.forEach(function(u){
+   if(u.side==="ally"){u.boss=false;u.maxhp=1000000;u.hp=u.maxhp;u.atk=c.loseEvent?300:999;
+     u.__neoBaseMul=b.a;u.eventAtkMul=b.a;}
+   if(u.side==="enemy"){u.boss=true;u.name=c.enemyNames[0];u.maxhp=1000000;u.hp=u.maxhp;u.atk=999;
+     u.__neoBaseMul=b.e;u.eventAtkMul=b.e;
+     u.sgCharId=c.id>=8?"neo":(c.id===5?"kaeruchan":(c.id===6?"kaeruchan-awakened":u.sgCharId));}
+ });
+ if(typeof abRenderUnits==="function")abRenderUnits();
+ if(typeof abUpdatePower==="function")abUpdatePower();
+}
+function pace(){
+ try{
+  if(typeof AB==="undefined"||!AB||AB.over||!AB.ep)return;
+  var m=String(AB.ep.id||"").match(/^EVENT-NEO-(\d+)$/);if(!m)return;
+  var c=CH[Number(m[1])-1];if(!c)return;
+  var t=AB.elapsed||0,lose=!!c.loseEvent;
+  var boost=lose?1:Math.min(40,1+Math.pow(t/20,2));
+  var revived=false;
+  AB.units.forEach(function(u){
+    if(!u||u.yggTree)return;
+    if(u.side==="ally"&&(u.kaeruClone||u.kaeruSusanoo))return; /* 敵側の分身・須佐之男は決着のためペーシング対象 */
+    if(!(u.maxhp>0))return;
+    if(u.side==="ally"&&!lose){
+      var base=(u.__neoBaseMul!=null?u.__neoBaseMul:(BAL[c.id]||{}).a||.2);
+      u.eventAtkMul=base*boost;
+    }
+    var rate=u.side==="enemy"?(lose?0:.0068):(lose?.0070:.0038);
+    if(rate>0){
+      var floor=u.maxhp*Math.max(0,1-rate*t);
+      if(u.hp<floor){u.hp=floor;if(!u.alive&&floor>0){u.alive=true;revived=true;}}
+    }
+    if(u.side==="enemy"&&!lose&&u.alive){
+      var ceil=u.maxhp*Math.max(0,1-.0065*t);
+      if(u.hp>ceil)u.hp=ceil;
+      if(ceil<=0&&u.hp<=0)u.alive=false;
+    }
+  });
+  if(revived&&typeof abRenderUnits==="function")abRenderUnits();
+  if(typeof abUpdateBars==="function")abUpdateBars();
+ }catch(e){}
+}
+/* 死亡判定の直前にペーシングを適用し、下限が残っている間は戦闘が終わらないようにする */
+if(typeof abCheckEnd==="function"&&!abCheckEnd.__neoPaceWrapped){
+  var origCheckEnd=abCheckEnd;
+  var wrappedCheckEnd=function(){pace();return origCheckEnd.apply(this,arguments);};
+  wrappedCheckEnd.__neoPaceWrapped=true;
+  try{abCheckEnd=wrappedCheckEnd;}catch(e){}
+  window.abCheckEnd=wrappedCheckEnd;
+}
+setInterval(pace,50);
 function startChapter(c){
  window.__EVENT_CH=0;window.__EVENT_NEO_CH=c.id;
  var ep={id:"EVENT-NEO-"+c.id,title:"CHAPTER 0"+c.id+" "+c.title,pre:c.pre,post:c.post,
   ending:{fin:"CLEAR",titleText:c.title,nextTitle:"",nextText:"",nextEp:false}};
  if(typeof AB_CONFIGS!=="undefined"){
-  AB_CONFIGS[ep.id]={stage:"イベント ― CHAPTER 0"+c.id+" "+c.title,mode:c.loseEvent?"lose":"win",scale:1,
+  AB_CONFIGS[ep.id]={stage:"イベント ― CHAPTER 0"+c.id+" "+c.title,mode:modeFor(c),scale:1,
    allies:c.allies.slice(),enemies:c.enemies.slice(),enemyNames:c.enemyNames.slice(),
    note:"味方："+c.allyName+"／敵："+c.enemyNames[0]+"。"+(c.loseEvent?"負けイベント。":""),winSub:c.win,loseSub:c.lose};
  }
  if(typeof playStory==="function"){
   playStory(c.pre,"PRE ― 戦闘前",function(){
    if(typeof initAutoBattle==="function")initAutoBattle(ep,false);
-   setTimeout(function(){try{
-     if(typeof AB!=="undefined"&&AB.units){
-       AB.units.forEach(function(u){
-         if(u.side==="ally"){u.boss=false;u.maxhp=1000000;u.hp=u.maxhp;u.atk=c.loseEvent?300:999;u.eventAtkMul=c.id===9?3:1.6;}
-         if(u.side==="enemy"){u.boss=true;u.name=c.enemyNames[0];u.maxhp=1000000;u.hp=u.maxhp;u.atk=999;u.eventAtkMul=c.loseEvent?2:(c.id===9?.35:.45);
-           u.sgCharId=c.id>=8?"neo":(c.id===5?"kaeruchan":(c.id===6?"kaeruchan-awakened":u.sgCharId));}
-       });
-       if(typeof abRenderUnits==="function")abRenderUnits();
-       if(typeof abUpdatePower==="function")abUpdatePower();
-     }
-   }catch(e){}},60);
+   setTimeout(function(){try{applyBalance(c);}catch(e){}},60);
   });
  }
 }
@@ -31421,7 +31478,7 @@ if(stage){
   }).catch(function(){});
  });
 }
-window.__EVENT_NEO_API={renderMap:renderMap,chapters:CH,startChapter:startChapter};
+window.__EVENT_NEO_API={renderMap:renderMap,chapters:CH,startChapter:startChapter,applyBalance:applyBalance,pace:pace,modeFor:modeFor,balance:BAL};
 }catch(e){try{console.error("event-neo",e);}catch(_){}}
 })();
 </script>
