@@ -75,7 +75,8 @@ var items=[
 [-1,'冷蔵庫の電源を切って水抜き','洗濯機の水抜きも前日までに'],
 [0,'引越し当日','旧居の最終確認（忘れ物・ブレーカー・鍵の返却）'],
 [14,'転入届の期限','引越し日から14日以内に新住所の市区町村へ。マイナンバーカードの住所変更も']];
-var lis=items.map(function(it){return '<li><b>'+at(it[0])+'まで：'+it[1]+'</b>'+it[2]+'</li>';}).join('');
+var today=new Date();today.setHours(0,0,0,0);
+var lis=items.map(function(it){var d=new Date(base);d.setDate(d.getDate()+it[0]);var over=d<today?'（期限を過ぎています。すぐ確認を）':'';return '<li><b>'+at(it[0])+'まで：'+it[1]+over+'</b>'+it[2]+'</li>';}).join('');
 document.getElementById('result').innerHTML='<h2>'+fmt(base)+'の引越しチェックリスト</h2><ul class="tips">'+lis+'</ul>'
 +'<p class="note">期限は一般的な目安です。解約予告の期間は契約書、届出の方法は自治体で確認してください。スクリーンショットで保存すると便利です。</p>';
 document.getElementById('result').scrollIntoView({behavior:'smooth'});});
