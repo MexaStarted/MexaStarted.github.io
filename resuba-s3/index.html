@@ -8468,7 +8468,7 @@ initAutoBattle=function(ep,demo){
 };
 window.initAutoBattle=initAutoBattle;
 
-function lrOpening(){ /* atk-cap-50-20261216: 開始時攻撃力上限50、HP防御据え置き、パッシブ上昇はその後 */ AB.units.forEach(u=>{if(u.atk>50)u.atk=50;});
+function lrOpening(){ /* atk-cap-50-20261216: 開始時攻撃力上限50、HP防御据え置き、パッシブ上昇はその後 */ AB.units.forEach(u=>{if(u.atk>0.5)u.atk=0.5;});
   /* god-developer-implement-20261215: GOD (開発者)技1はLR武器開幕・ちくわより早く発動 */
   if(typeof abGodDevOpening==="function")AB.units.filter(u=>u.alive&&typeof abIsGodDev==="function"&&abIsGodDev(u)).forEach(u=>{try{initUnit(u);}catch(e){} abGodDevOpening(u);});
   const allies=AB.units.filter(u=>u.side==="ally"&&u.alive);
