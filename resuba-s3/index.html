@@ -6516,8 +6516,20 @@ function abStar1Ult(u){
 }
 /* クソバカ：日の呼吸 kusobaka-20261216 */
 function abKusoBaseAtk(u){
-  if(u.kusoBaseAtk==null||!(u.kusoBaseAtk>0))u.kusoBaseAtk=Math.max(1,u.atk||1);
+  /* evdebug-fix-20261216: 開始時攻撃力上限50で基礎が50に潰れ、技倍率(1000%×13/3000%)が
+     数百ダメージしか出なかった。通常攻撃は最大HP1%基準なのに技だけ atk50 基準だったのが原因。
+     基礎攻撃力の実効スケールを最大HPの0.1%（通常攻撃1発=最大HP1%の1/10）に揃える。
+     技1の1発=基礎×1000%=最大HP1%、13連撃=最大HP13%相当。必殺=最大HP3%相当/体。
+     パッシブ成長（1回+10%）もこのスケールで増えるため実戦で効く。 */
+  if(u.kusoBaseAtk==null||!(u.kusoBaseAtk>0)){
+    u.kusoBaseAtk=Math.max(1,u.atk||1,(u.maxhp||0)*.001);
+    u.kusoScale=Math.max(1,u.kusoBaseAtk/Math.max(1,u.atk||1));
+  }
   return u.kusoBaseAtk;
+}
+function abKusoMult(u,mult){
+  abKusoBaseAtk(u);
+  return mult*(u.kusoScale||1);
 }
 function abKusoOnDamage(src,dst,dealt){
   /* パッシブ追加：ダメージを与えるたび基礎攻撃力+10%累積（回数×10%） */
@@ -6528,7 +6540,9 @@ function abKusoOnDamage(src,dst,dealt){
   src.kusoHitCount=(src.kusoHitCount||0)+1;
   const gain=base*.1;
   src.kusoAtkBonus=(src.kusoAtkBonus||0)+gain;
-  src.atk=Math.min(1e300,(src.atk||0)+gain);
+  /* evdebug-fix-20261216: 実効攻撃力=atk×kusoScale のため、atkへの加算はscaleで割る
+     （割らないと成長がscale倍に膨張する）。実効値は1回ごとに基礎+10%で線形に伸びる。 */
+  src.atk=Math.min(1e300,(src.atk||0)+gain/(src.kusoScale||1));
   if(src.kusoHitCount%10===0){
     abNum(src,"☀️ 基礎攻撃力+"+(src.kusoHitCount*10)+"%（"+src.kusoHitCount+"回）","buff");
     abLog(src.name+"「日の呼吸」―― 与ダメージ"+src.kusoHitCount+"回、基礎攻撃力が累計+"+(src.kusoHitCount*10)+"%上昇した！");
@@ -6571,6 +6585,10 @@ function abKusoSkill(u){
   u.kusoSkill1At=now;
   abJogenVoice(u,"skill1");
   const t=foes.slice().sort((a,b)=>b.hp-a.hp)[0];
+  /* evdebug-fix-20261216: 吹き飛ばしで四隅へ飛んだ敵を追い切れず通常攻撃が届かない問題対策。
+     日輪乱舞で敵の懐へ踏み込む（タケシ零之型のワープと同方式）。 */
+  u.x=Math.max(6,Math.min(94,t.x+(u.side==="ally"?-9:9)));u.y=Math.max(15,Math.min(84,t.y));
+  if(typeof abPlace==="function")abPlace(u);
   abLog(u.name+"「日の呼吸・拾参連撃『日輪乱舞』」―― "+t.name+" へ攻撃力1000%×13連撃！");
   abNum(u,"🔥 日輪乱舞！","crit",{keep:true});
   let hits=0,total=0,buffed=false;
@@ -6594,7 +6612,7 @@ function abKusoSkill(u){
     }
     if(AB.paused||document.hidden)return;
     hits++;
-    const dealt=abDamage(u,t,10,{skill:true,noGauge:true,quiet:hits%5!==0})||0;
+    const dealt=abDamage(u,t,abKusoMult(u,10),{skill:true,quiet:hits%5!==0})||0; /* evdebug-fix-20261216 */
     total+=dealt;
     if(hits===13)abNum(t,"🔥 13連撃 合計 "+abFmt(total),"crit",{keep:true});
     abUpdateBars();abCheckEnd();
@@ -6604,7 +6622,7 @@ function abKusoUlt(u){
   abJogenVoice(u,"ult");
   abLog(u.name+"「日の呼吸最終奥義！加具土命」―― 敵全体に攻撃力3000%＋フィールドが溶岩になった！");
   abNum(u,"🌋 加具土命！","crit",{keep:true});
-  abJogenFoes(u).forEach(t=>{if(t.alive)abDamage(u,t,30,{skill:true,noDodge:true});});
+  abJogenFoes(u).forEach(t=>{if(t.alive)abDamage(u,t,abKusoMult(u,30),{skill:true,noDodge:true});}); /* evdebug-fix-20261216 */
   AB.lavaBy=u;AB.lavaT=0;
   abLog("溶岩：1秒毎に敵の攻撃力が10%下がり続ける（永続・複利）");
   abUpdateBars();abCheckEnd();
@@ -8743,7 +8761,7 @@ abFinish=function(result){
     }
     btn.textContent="フリー対戦へ戻る";
     btn.onclick=()=>{document.getElementById("ab-result").classList.remove("on");try{BGM.setMode("story");}catch(e){}goScreen("scr-free");};
-  }else if(epId&&!AB.demo&&(result==="win"||result==="seal"||result==="eden")){
+  }else if(epId&&!AB.demo&&!String(epId).startsWith("EVENT-")&&(result==="win"||result==="seal"||result==="eden")){ /* evdebug-fix-20261216: イベントは専用報酬のみ（二重付与防止） */
     const first=!S.cleared[epId];
     const gems=first?300:30,mats=first?800:120;
     S.cleared[epId]=true;S.gems+=gems;S.mats+=mats;addExp(60);saveGame();
@@ -21084,9 +21102,11 @@ function timerTick(){if(!timerEl){timerEl=document.createElement('div');timerEl.
  if(vis){var sec=Math.floor((Date.now()-battleStart)/1000);
   timerEl.textContent='⏱ '+Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)}}
 function resultScan(){var els=document.querySelectorAll('#ab-result-title,#bf-result-title');
+ var _anyVis=false;for(var _i=0;_i<els.length;_i++){if(els[_i].offsetParent!==null&&(els[_i].textContent||'').trim())_anyVis=true}
+ if(!_anyVis)seenResult=''; /* evdebug-fix-20261216 */
  for(var i=0;i<els.length;i++){var t=(els[i].textContent||'').trim();if(!t)continue;
   var vis=els[i].offsetParent!==null;if(!vis)continue;
-  var key=t+'|'+Math.floor(Date.now()/4000);if(seenResult===key)continue;seenResult=key;
+  var key=t;if(seenResult===key)continue;seenResult=key; /* evdebug-fix-20261216: 結果表示中4秒毎に逆転勝利スタンプが再発火していた */
   if(/VICTORY|勝利|クリア|WIN/i.test(t)){rec.w++;rec.streak++;rec.best=Math.max(rec.best,rec.streak);
    if(wasLow){stats.comebacks++;stamp('逆転勝利！')}
    bumpMission('win')}
@@ -27154,7 +27174,8 @@ var PANELS=[
  {id:"badge",img:"img/panel-badge.txt",name:"🏅 クソダサバッチ",sub:"10種から1つ装備・全戦闘で発動",act:"badge",badge:"NEW"},
  {id:"gradeup",img:"img/panel-gradeup.txt",name:"🚀 グレードアップ",sub:"ミッション・プレゼント・天井",act:"gradeup"},
  {id:"farm",img:"img/panel-farm.txt",name:"🌱 畑",sub:"たまごっち式育成・XR/LR会話",act:"farm",badge:"NEW"}, /* hatake-20261215 */
- {id:"event",img:"img/panel-event.txt",name:"🎪 イベント",sub:"コラボ・キャラ深掘り",go:"scr-event",badge:"NEW"} /* event-20261216 */
+ {id:"event",img:"img/panel-event.txt",name:"🎪 イベント",sub:"コラボ・キャラ深掘り",go:"scr-event",badge:"NEW"}, /* event-20261216 */
+ {id:"arena",img:"img/panel-arena.txt",name:"🏟️ 闘技場",sub:"SSR以上・単体敵／全ステ均一・装備不可",go:"scr-arena",badge:"NEW"} /* arena-20261216 */
 ];
 function esc(t){return String(t).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function tokiLocked(){return !(window.__TOKI&&__TOKI.unlocked());}
@@ -32151,5 +32172,370 @@ if(sec&&game&&sec.parentElement!==game)game.appendChild(sec);
 @keyframes abKanaShake{from{transform:rotate(-4deg) translateX(-2px)}to{transform:rotate(4deg) translateX(2px)}}
 @media (prefers-reduced-motion: reduce){.ab-kana-chain{animation:none}}
 </style>
+<!-- arena-20261216: 闘技場（たろ指示 2026-12-16 21:06）
+     メイン画面パネル→闘技場トップ（SSR以上カード一覧）→VS確認→バトル→結果→闘技場へ戻る。
+     敵は単体のみ。敵味方ともHP100億・攻撃力10・防御100億、その他全ステータス均一で開始。
+     装備不可（装備能力・LR武器・クソダサバッチは発動しない）。編成画面のパーティで挑む。
+     防御は内部的には軽減率のため、名目防御100億（arenaDef）を保持しつつ実効defは全員一律0.5
+     （精神と時の部屋「全ステ一律100」でdef=.5とした既存方式に合わせる）。 -->
+<style id="arena-20261216-style">
+#scr-arena.active{position:fixed!important;left:0!important;right:0!important;top:57px!important;bottom:0!important;height:auto!important;width:100%!important;max-width:480px!important;margin:0 auto!important;display:flex!important;flex-direction:column!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;z-index:30!important;background:linear-gradient(180deg,#141026,#070714 58%,#04050d)!important}
+#scr-arena.active>*{opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important}
+#scr-arena.active .sg-head{flex:0 0 auto!important;display:flex!important;position:relative!important;z-index:2!important}
+#scr-arena.active #arena-body{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;display:block!important;position:relative!important;z-index:1!important;padding:12px 12px calc(84px + env(safe-area-inset-bottom))!important}
+#scr-arena.active .sg-bottomnav{position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:60!important;display:grid!important}
+#scr-arena .ar-hero{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,215,106,.45);margin-bottom:12px;background:#14172a}
+#scr-arena .ar-hero img{width:100%;aspect-ratio:16/6.2;object-fit:cover;object-position:center right;display:block}
+#scr-arena .ar-hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,16,.92),rgba(5,6,16,.55) 48%,rgba(5,6,16,.05) 80%)}
+#scr-arena .ar-hero .tx{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#fff}
+#scr-arena .ar-hero .tx b{display:block;font-size:28px;font-weight:900;text-shadow:0 2px 10px #000}
+#scr-arena .ar-hero .tx small{display:block;font-size:12px;line-height:1.5;text-shadow:0 1px 6px #000}
+#scr-arena .ar-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+#scr-arena .ar-rule{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 6px;text-align:center;color:#fff}
+#scr-arena .ar-rule small{display:block;opacity:.8;font-size:11px}
+#scr-arena .ar-rule b{display:block;font-size:17px;margin-top:2px}
+#scr-arena .ar-party{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;margin-bottom:12px;color:#fff}
+#scr-arena .ar-party .grow{flex:1;min-width:0}
+#scr-arena .ar-party .names{font-size:12px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr-arena .ar-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#scr-arena .ar-chip{min-height:44px;padding:8px 14px}
+#scr-arena .ar-search{width:100%;min-height:48px;border-radius:12px;border:1px solid #454d78;background:#0d1022;color:#fff;padding:10px 14px;font-size:16px;box-sizing:border-box}
+#scr-arena .ar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+#scr-arena .ar-card{position:relative;border-radius:16px;overflow:hidden;padding:0;cursor:pointer;background:#1b1e2a;color:#fff;text-align:left;border:2px solid #3a4060;content-visibility:auto;contain-intrinsic-size:auto 190px}
+#scr-arena .ar-card.rar-SSR{border-color:#9b6bff}#scr-arena .ar-card.rar-UR{border-color:#ffd94d}
+#scr-arena .ar-card.rar-LR{border-color:#ff3b57;box-shadow:0 0 12px rgba(255,59,87,.45)}
+#scr-arena .ar-card.rar-XR{border-color:#7df9ff;box-shadow:0 0 14px rgba(125,249,255,.55)}
+#scr-arena .ar-card .art{position:relative;aspect-ratio:3/3.4;background:radial-gradient(ellipse at 50% 35%,#3a4066,#14172a 78%);display:flex;align-items:center;justify-content:center;font-size:52px}
+#scr-arena .ar-card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+#scr-arena .ar-card .rar-badge{position:absolute;top:6px;left:6px;z-index:2;background:rgba(5,6,16,.82);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900}
+#scr-arena .ar-card .nm{padding:8px 8px 2px;font-size:13px;font-weight:900;line-height:1.35;min-height:36px}
+#scr-arena .ar-card .meta{padding:0 8px 9px;font-size:11px;opacity:.85}
+#scr-arena .ar-more{width:100%;min-height:52px;margin-top:12px}
+#arena-pop{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9998;display:none;align-items:center;justify-content:center;padding:18px}
+#arena-pop.on{display:flex}
+#arena-pop .box{background:#171a26;color:#fff;border:1px solid #3a4060;border-radius:18px;max-width:440px;width:100%;overflow:hidden;max-height:92dvh;overflow-y:auto}
+#arena-pop .box img.hero{width:100%;aspect-ratio:16/6.2;object-fit:cover;object-position:center right;display:block}
+#arena-pop .in{padding:16px}
+#arena-pop .vs{display:flex;align-items:center;gap:10px;text-align:center;margin:10px 0}
+#arena-pop .vs .side{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 6px}
+#arena-pop .vs .side .emo{font-size:40px;line-height:1.1}
+#arena-pop .vs .side b{display:block;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#arena-pop .vs .mark{font-size:22px;font-weight:900;color:#ffd94d}
+#arena-pop button{width:100%;min-height:52px;border-radius:12px;border:0;font-weight:900;font-size:16px;cursor:pointer}
+#arena-start{background:linear-gradient(180deg,#ffe97a,#e8b90f);color:#1a1402;margin-top:12px}
+#arena-close{background:#2a2f45;color:#fff;margin-top:8px}
+@media (prefers-reduced-motion:reduce){#scr-arena *{animation:none!important;transition:none!important}}
+</style>
+<script id="arena-20261216-js">
+"use strict";
+(function(){
+try{
+if(window.__ARENA)return;
+var HP=10000000000,ATK=10,DEF=10000000000,DEF_RATE=.5;
+var state={active:false,enemyId:null,filter:"ALL",query:"",shown:90};
+function esc(t){return String(t).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function save(){return (window.SG&&SG.save)||null;}
+function codex(){return (window.SG&&SG.CODEX)||[];}
+function charOf(id){return codex().find(function(c){return c.id===id;});}
+function rarityOf(id){var g=(window.SG&&SG.GACHA_RARITY)||{};if(g[id])return g[id];var c=charOf(id);return c?c.rarity:"R";}
+function party(){var s=save();return (s&&Array.isArray(s.party)?s.party:[]).filter(Boolean).slice(0,5);}
+function enemies(){
+ var order={XR:4,LR:3,UR:2,SSR:1};
+ return codex().filter(function(c){return !!order[rarityOf(c.id)];})
+  .sort(function(a,b){return (order[rarityOf(b.id)]-order[rarityOf(a.id)])||((b.bp||0)-(a.bp||0));});
+}
+function imgLoad(root){
+ var imgs=root.querySelectorAll("[data-arena-img]");
+ function load(im){
+  var src=im.getAttribute("data-arena-img");if(!src||im.dataset.loaded)return;im.dataset.loaded="1";
+  if(window.__TM_IMG_CACHE&&__TM_IMG_CACHE[src]){im.src=__TM_IMG_CACHE[src];return;}
+  fetch(src).then(function(r){return r.text();}).then(function(t){
+   var u="data:image/webp;base64,"+t.trim();
+   (window.__TM_IMG_CACHE=window.__TM_IMG_CACHE||{})[src]=u;im.src=u;
+  }).catch(function(){});
+ }
+ if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:"240px"});
+  imgs.forEach(function(im){io.observe(im);});
+ }else imgs.forEach(load);
+}
+function cardArt(id){
+ try{if(window.__HATAKE&&__HATAKE.cardArtFor)return __HATAKE.cardArtFor(id);}catch(e){}
+ return "";
+}
+function ensureScreen(){
+ if(document.getElementById("scr-arena"))return;
+ var sec=document.createElement("section");sec.id="scr-arena";sec.className="screen sg-screen";
+ sec.innerHTML='<div class="sg-head"><button class="sg-back" id="arena-back" aria-label="戻る">←</button><div><div class="sg-title">🏟️ 闘技場</div><div class="sg-sub">SSR以上・単体敵／全ステ均一・装備不可</div></div><div class="sg-wallet" data-wallet></div></div><div class="sg-scroll" id="arena-body"></div><nav class="sg-bottomnav" data-nav="main"></nav>';
+ (document.getElementById("game")||document.body).appendChild(sec);
+ var pop=document.createElement("div");pop.id="arena-pop";document.body.appendChild(pop);
+ document.getElementById("arena-back").addEventListener("click",function(){
+  if(typeof showScreen==="function")showScreen("scr-title");
+ });
+}
+function render(){
+ ensureScreen();
+ var body=document.getElementById("arena-body");if(!body)return;
+ var all=enemies();
+ var counts={ALL:all.length};
+ all.forEach(function(c){var r=rarityOf(c.id);counts[r]=(counts[r]||0)+1;});
+ var list=all.filter(function(c){
+  if(state.filter!=="ALL"&&rarityOf(c.id)!==state.filter)return false;
+  if(state.query&&c.name.indexOf(state.query)<0)return false;
+  return true;
+ });
+ var total=list.length;
+ list=list.slice(0,state.shown);
+ var p=party();
+ var partyNames=p.map(function(id){var c=charOf(id);return c?c.emoji+" "+c.name:id;}).join(" ／ ");
+ var chips=["ALL","XR","LR","UR","SSR"].filter(function(r){return counts[r];}).map(function(r){
+  return '<button type="button" class="sg-btn ar-chip'+(state.filter===r?" pink":"")+'" data-arena-filter="'+r+'">'+(r==="ALL"?"SSR以上すべて":r)+' '+(counts[r]||0)+'</button>';
+ }).join("");
+ body.innerHTML=
+  '<div class="ar-hero"><img data-arena-img="img/panel-arena.txt" alt=""><span class="shade"></span><span class="tx"><b>🏟️ 闘技場</b><small>敵は単体のみ。育成も装備も関係ない、<br>純粋な技とパッシブの勝負。</small></span></div>'
+  +'<div class="ar-rules">'
+  +'<div class="ar-rule"><small>HP（全員）</small><b>100億</b></div>'
+  +'<div class="ar-rule"><small>攻撃力（全員）</small><b>10</b></div>'
+  +'<div class="ar-rule"><small>防御（全員）</small><b>100億</b></div>'
+  +'</div>'
+  +'<div class="ar-party"><div class="grow"><b>挑戦パーティ（編成画面）</b><div class="names">'+esc(partyNames||"編成がありません")+'</div></div>'
+  +'<button type="button" class="sg-btn" id="arena-formation">編成を変更</button></div>'
+  +'<p class="sg-note">対戦相手を選んでください（SSR以上のみ・全'+all.length+'体）。カードをタップするとVS確認へ進みます。装備・レベル・覚醒・バッチは反映されません。その他ステータスも全員同じです。</p>'
+  +'<input class="ar-search" id="arena-search" type="search" placeholder="名前で検索" value="'+esc(state.query)+'">'
+  +'<div class="ar-chips">'+chips+'</div>'
+  +'<p class="sg-note">'+total+'体中 '+list.length+'体を表示（強い順）</p>'
+  +'<div class="ar-grid">'
+  +list.map(function(c){
+    var r=rarityOf(c.id),art=cardArt(c.id);
+    return '<button type="button" class="ar-card rar-'+r+'" data-arena-enemy="'+esc(c.id)+'" aria-label="'+esc(c.name)+'と戦う">'
+     +'<span class="art">'+esc(c.emoji||"❓")+(art?'<img data-arena-img="'+esc(art)+'" alt="" decoding="async">':"")+'<span class="rar-badge">'+r+'</span></span>'
+     +'<div class="nm">'+esc(c.name)+'</div><div class="meta">タップで対戦 ▶</div></button>';
+   }).join("")
+  +'</div>'
+  +(total>list.length?'<button type="button" class="sg-btn primary ar-more" id="arena-more">もっと見る（残り'+(total-list.length)+'体）</button>':"");
+ imgLoad(body);
+ body.querySelectorAll("[data-arena-filter]").forEach(function(b){
+  b.addEventListener("click",function(){state.filter=b.getAttribute("data-arena-filter");state.shown=90;render();});
+ });
+ body.querySelectorAll("[data-arena-enemy]").forEach(function(b){
+  b.addEventListener("click",function(){openVs(b.getAttribute("data-arena-enemy"));});
+ });
+ var search=document.getElementById("arena-search");
+ if(search)search.addEventListener("input",function(){state.query=search.value.trim();state.shown=90;render();
+  var s2=document.getElementById("arena-search");if(s2){s2.focus();s2.setSelectionRange(s2.value.length,s2.value.length);}});
+ var more=document.getElementById("arena-more");
+ if(more)more.addEventListener("click",function(){state.shown+=90;render();});
+ var form=document.getElementById("arena-formation");
+ if(form)form.addEventListener("click",function(){if(typeof showScreen==="function")showScreen("scr-formation");});
+ try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+function openVs(charId){
+ ensureScreen();
+ var c=charOf(charId);if(!c)return;
+ var p=party();
+ var pop=document.getElementById("arena-pop");
+ var partyHtml=p.length?p.map(function(id){var pc=charOf(id);return pc?pc.emoji+" "+esc(pc.name):esc(id);}).join("<br>"):"編成がありません";
+ pop.innerHTML='<div class="box"><img class="hero" data-arena-img="img/panel-arena.txt" alt=""><div class="in">'
+  +'<small>闘技場 ― 対戦確認</small><h3 style="margin:4px 0">'+esc(c.name)+'（'+rarityOf(c.id)+'）</h3>'
+  +'<div class="vs"><div class="side"><span class="emo">👥</span><b>挑戦パーティ '+p.length+'体</b><small>'+partyHtml+'</small></div>'
+  +'<div class="mark">VS</div>'
+  +'<div class="side"><span class="emo">'+esc(c.emoji||"❓")+'</span><b>'+esc(c.name)+'</b><small>敵は単体のみ</small></div></div>'
+  +'<p class="sg-note">全員 HP100億／攻撃力10／防御100億、その他ステータスも全て同じで開始します。装備・レベル・覚醒・バッチは反映されません。</p>'
+  +'<button id="arena-start">⚔️ 戦闘開始</button><button id="arena-close">キャンセル</button></div></div>';
+ pop.classList.add("on");imgLoad(pop);
+ document.getElementById("arena-close").addEventListener("click",function(){pop.classList.remove("on");});
+ document.getElementById("arena-start").addEventListener("click",function(){
+  pop.classList.remove("on");startArena(charId);
+ });
+}
+function normalizeUnits(enemyId){
+ var p=party();
+ AB.units.forEach(function(u){
+  var cid=u.side==="ally"?p[u.idx]:enemyId;
+  var c=cid?charOf(cid):null;
+  if(cid){u.sgCharId=cid;u.sgCodexId=cid;}
+  if(c){u.name=c.name;u.emoji=c.emoji;}
+  u.maxhp=HP;u.hp=HP;u.atk=ATK;u.arenaDef=DEF;u.def=DEF_RATE;
+  u.spd=10;u.crit=.1;u.dodge=.1;u.range=18;u.kind="melee";
+  u.shield=0;u.ultGauge=0;u.cd=.5;u.skillCd=4;u.dealt=0;u.alive=true;u.boss=false;
+  u.sgAbilities=[];u.sgLR=false;u.sgRevive=false;
+  ["xrWeapon","xrHead","xrBody","xrArms","xrLegs","xrAcc","sgChikuwa"].forEach(function(k){delete u[k];});
+  u.arena=true;
+ });
+}
+function disableBadge(){
+ try{if(window.SG_BADGES&&SG_BADGES.state){SG_BADGES.state.id=null;SG_BADGES.state.started=false;}}catch(e){}
+}
+function startArena(charId){
+ var c=charOf(charId);if(!c)return;
+ var p=party();
+ if(!p.length){
+  try{if(typeof toast==="function")toast("⚠️ 編成画面でパーティを組んでください");}catch(e){}
+  if(typeof showScreen==="function")showScreen("scr-formation");
+  return;
+ }
+ state.active=true;state.enemyId=charId;
+ AB_CONFIGS["ARENA"]={stage:"🏟️ 闘技場 ― "+c.name,mode:"win",scale:1,
+  allies:p.map(function(id){return (window.__AB_ID&&__AB_ID[id])||"x-"+id;}),
+  enemies:[(window.__AB_ID&&__AB_ID[charId])||"x-"+charId],
+  enemyNames:[c.name],
+  note:"闘技場：敵は単体のみ。全員HP100億・攻撃力10・防御100億、その他も全ステ均一。装備不可。",
+  winSub:c.name+" を倒した！ 闘技場勝利。",loseSub:c.name+" に敗れた……。編成を変えて再挑戦しよう。"};
+ try{if(typeof ac==="function")ac();if(typeof BGM!=="undefined")BGM.start("battle");}catch(e){}
+ initAutoBattle({id:"ARENA",title:"闘技場 "+c.name,pre:[],post:[],ending:null},false);
+ AB.demo=true;
+ normalizeUnits(charId);
+ disableBadge();
+ var note=document.getElementById("ab-prep-note");
+ if(note)note.textContent=AB_CONFIGS["ARENA"].note;
+ try{abRenderUnits();abUpdatePower();}catch(e){}
+ if(typeof abLog==="function")abLog("🏟️ 闘技場 ― "+c.name+"（単体）／全員HP100億・攻撃10・防御100億・装備不可");
+ setTimeout(function(){
+  if(!state.active||AB.over)return;
+  try{abStart();}catch(e){}
+ },60);
+}
+function openArena(){
+ ensureScreen();render();
+ if(typeof showScreen==="function")showScreen("scr-arena");
+}
+/* バッチは装備扱いのため闘技場では発動させない（abStart側のresetBattleで再装備される分を打ち消す） */
+if(typeof abStart==="function"&&!abStart.__arenaWrapped){
+ var origStart=abStart;
+ var wrappedStart=function(){
+  var r=origStart.apply(this,arguments);
+  if(state.active&&AB.ep&&AB.ep.id==="ARENA")disableBadge();
+  return r;
+ };
+ wrappedStart.__arenaWrapped=true;abStart=wrappedStart;window.abStart=wrappedStart;
+ var challengeBtn=document.getElementById("ab-btn-challenge");
+ if(challengeBtn){challengeBtn.removeEventListener("click",origStart);challengeBtn.addEventListener("click",wrappedStart);}
+}
+if(typeof abFinish==="function"&&!abFinish.__arenaWrapped){
+ var origFinish=abFinish;
+ var wrappedFinish=function(result){
+  var isArena=state.active&&AB.ep&&AB.ep.id==="ARENA";
+  var enemyId=state.enemyId;
+  var r=origFinish.apply(this,arguments);
+  if(isArena){
+   state.active=false;
+   var btn=document.getElementById("ab-result-btn");
+   if(btn){btn.textContent="闘技場へ戻る";
+    btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
+     try{if(typeof BGM!=="undefined")BGM.setMode("story");}catch(e){}openArena();};}
+   var retry=document.getElementById("ab-result-retry");
+   if(retry){retry.style.display="";retry.textContent="もう一度戦う ↻";
+    retry.onclick=function(){document.getElementById("ab-result").classList.remove("on");startArena(enemyId);};}
+  }
+  return r;
+ };
+ wrappedFinish.__arenaWrapped=true;abFinish=wrappedFinish;window.abFinish=wrappedFinish;
+}
+if(typeof showScreen==="function"&&!showScreen.__arenaWrapped){
+ var origShow=showScreen;
+ var wrappedShow=function(id){
+  if(id==="scr-arena"){ensureScreen();var r=origShow(id);render();return r;}
+  return origShow(id);
+ };
+ wrappedShow.__arenaWrapped=true;showScreen=wrappedShow;window.showScreen=wrappedShow;
+}
+ensureScreen();
+window.__ARENA={open:openArena,render:render,start:startArena,enemies:enemies,
+ normalizeUnits:normalizeUnits,state:state,HP:HP,ATK:ATK,DEF:DEF,DEF_RATE:DEF_RATE};
+}catch(e){try{console.error("arena",e);}catch(_){}}
+})();
+</script>
+
+<!-- evdebug-fix-20261216: イベント全体デバッグ修正（表示系） -->
+<style id="evdebug-fix-20261216-style">
+/* 1) 逆転勝利/フィニッシュスタンプ: MVP欄に重ならず、はみ出さず、必ず消える */
+#c50-stamp{top:26%!important;max-width:92vw!important;font-size:clamp(26px,8vw,44px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#c50-stamp.go{animation:c50stamp 1.4s cubic-bezier(.2,1.5,.4,1) forwards!important}
+.c45-finish{opacity:0!important;max-width:92vw!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:clamp(24px,8vw,44px)!important}
+.c45-finish.go{animation:c45Stamp .85s cubic-bezier(.2,1.4,.4,1) forwards!important}
+#c49-ko{max-width:92vw!important;white-space:nowrap!important}
+@media (prefers-reduced-motion:reduce){#c50-stamp.go,.c45-finish.go{animation-duration:.01s!important}}
+/* 結果パネルが画面内に収まる */
+#ab-result{padding:12px 12px calc(12px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
+#ab-result .ab-result-box,#ab-result>div{max-height:calc(100dvh - 24px - env(safe-area-inset-bottom))!important;overflow-y:auto!important;box-sizing:border-box!important}
+/* 3) バトル下部ボタン見切れ */
+.ab-bottom{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important}
+#ab-battle-ui,#ab-prep-ui{flex-wrap:wrap!important;gap:6px!important;justify-content:center!important;box-sizing:border-box!important}
+#ab-battle-ui button,#ab-prep-ui button{min-height:44px!important;flex:1 1 auto!important;max-width:31%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+/* 4) 1対1バトルでカード重なり・味方が隠れる */
+#ab-field.ev-battle .ab-unit{width:132px!important;margin-left:-66px!important}
+#ab-field.ev-battle .ab-unit .ab-face img.lr-battle{width:112px!important;height:124px!important}
+/* 9) 名前表示切れ: 2行まで表示して省略しない */
+#ab-field.ev-battle .ab-unit .ab-name{max-width:132px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25!important;word-break:break-all!important}
+.ab-unit .ab-name{max-width:104px!important}
+.ab-unit.boss .ab-name{max-width:140px!important}
+/* 7) イベント一覧: バナー3つが画面内に収まり順序固定 */
+#scr-event #ev-body .ev-banner{margin-top:10px!important}
+#scr-event #ev-body .ev-banner img{aspect-ratio:16/6!important}
+#scr-event #ev-body{display:flex!important;flex-direction:column!important}
+#ev-open{order:1!important}#eva-open{order:2!important}#evj-open{order:3!important}
+#scr-event #ev-body .sg-card{order:4!important}
+#scr-event #ev-body .ev-node{order:5!important}
+/* 8) マップ上部ヘッダー空箱: 空のwallet/カードを潰す */
+#scr-event .sg-wallet:empty{display:none!important}
+#scr-event .sg-head{min-height:0!important}
+#scr-event #ev-body>.sg-card:first-child{margin-top:0!important}
+/* 6) セリフ枠: スキップ誤タップ防止（ボタン領域を明確化） */
+#btn-skip{position:relative!important;z-index:9!important;min-height:40px!important;padding:6px 14px!important}
+#st-box{touch-action:manipulation!important}
+</style>
+<script id="evdebug-fix-20261216-js">
+(function(){try{
+if(window.__EVDEBUG_FIX)return;window.__EVDEBUG_FIX=true;
+/* 1) 結果表示中はスタンプを消す（MVP欄を覆わない） */
+setInterval(function(){
+  try{
+    var res=document.getElementById("ab-result");
+    if(res&&res.classList.contains("on")){
+      ["#c50-stamp","#c49-ko",".c45-finish","#c47-stamp",".c48-finish"].forEach(function(sel){
+        document.querySelectorAll(sel).forEach(function(el){
+          if(el.classList.contains("go")){el.classList.remove("go");el.style.opacity="0";}
+        });
+      });
+    }
+  }catch(e){}
+},400);
+/* 5) ストーリーカウンタずれ: 表示中の行と同期（遅延更新モジュールの上書きを補正） */
+setInterval(function(){
+  try{
+    var story=document.getElementById("scr-story");
+    if(!story||story.offsetParent===null)return;
+    if(typeof ST==="undefined"||!ST||!ST.lines||!ST.lines.length)return;
+    var sc=document.getElementById("st-count");
+    var want=(Math.min(ST.idx,ST.lines.length-1)+1)+" / "+ST.lines.length;
+    if(sc&&sc.textContent!==want)sc.textContent=want;
+    var bar=document.getElementById("st-bar");
+    if(bar)bar.style.width=((Math.min(ST.idx,ST.lines.length-1)+1)/ST.lines.length*100)+"%";
+  }catch(e){}
+},250);
+/* 6) セリフ枠中央クリックの誤タップ: スキップ確認モーダル表示中は送りを止め、
+      スキップボタン以外のボタン上クリックでは送らない */
+document.addEventListener("click",function(e){
+  try{
+    var box=document.getElementById("st-box");
+    if(!box||!box.contains(e.target))return;
+    var btn=e.target.closest?e.target.closest("button"):null;
+    if(btn&&btn.id!=="btn-auto"){e.stopPropagation();}
+  }catch(_){}
+},true);
+/* 7) 一覧に戻った時に先頭から・3バナー順序を保証 */
+document.addEventListener("click",function(e){
+  try{
+    if(e.target.closest&&e.target.closest("#ev-back")){
+      setTimeout(function(){
+        var body=document.getElementById("ev-body");
+        if(body)body.scrollTop=0;
+      },80);
+    }
+  }catch(_){}
+},true);
+window.__EVDEBUG_FIX_API={version:"20261216"};
+}catch(e){try{console.error("evdebug-fix",e);}catch(_){}}})();
+</script>
 </body>
 </html>
