@@ -91,6 +91,23 @@ var r=vs('jigyo')=='ippan'?5.5:6.5;var m=v('getsuryo')*r/1000;R(row('労働者�
 (function(){try{
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='koyo-hokenryo';
+/* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」）
+   - ?nocount=1 で開くと、このブラウザ（このオリジン）では以降ずっと数えない
+   - ?count=1 で開くと除外を解除し、その訪問から数える
+   - 自動化ブラウザ（navigator.webdriver / HeadlessChrome）も数えない
+   除外時はビーコンを一切送信せず、visitor_id や「新規」フラグも作らない。 */
+function saParam(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function saOn(v){return v==='1'||v==='true';}
+try{
+  if(saOn(saParam('count'))){try{localStorage.removeItem('sa_nocount');}catch(e){}}
+  else if(saOn(saParam('nocount'))){try{localStorage.setItem('sa_nocount','1');}catch(e){}}
+}catch(e){}
+var saExcluded=false;
+try{if(localStorage.getItem('sa_nocount')==='1')saExcluded=true;}catch(e){}
+if(saOn(saParam('nocount')))saExcluded=true;
+try{if(navigator.webdriver===true)saExcluded=true;}catch(e){}
+try{if(/HeadlessChrome/i.test(navigator.userAgent||''))saExcluded=true;}catch(e){}
+if(saExcluded)return;
 function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
 var vid='',isNew=false;
 try{
