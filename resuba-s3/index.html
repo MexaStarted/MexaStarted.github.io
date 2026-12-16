@@ -8456,13 +8456,14 @@ abRenderUnits=function(){
 const _initAutoBattle=initAutoBattle;
 initAutoBattle=function(ep,demo){
   const isQuest=!!(ep&&String(ep.id).startsWith("QUEST-"));
-  if(!isQuest&&AB_CONFIGS[ep.id]){
+  const isEvent=!!(ep&&String(ep.id).startsWith("EVENT-")); /* event-tsuki-20261216 */
+  if(!isQuest&&!isEvent&&AB_CONFIGS[ep.id]){
     /* ストーリー戦闘にも編成を反映（敵・決着モードは原稿通り） */
     AB_CONFIGS[ep.id].allies=S.party.map(id=>AB_ID[id]||"dev");
   }
   _initAutoBattle(ep,demo);
   document.getElementById("ab-field").classList.remove("sg-battling");
-  applyPartyToBattle(isQuest);
+  if(!isEvent)applyPartyToBattle(isQuest); /* event-tsuki-20261216 */
   const note=document.getElementById("ab-prep-note");
   if(note)note.textContent=AB.cfg.note+" 編成戦力 "+fmtPower(partyPower())+"。";
 };
@@ -30208,6 +30209,412 @@ setInterval(function(){
  if(typeof AB!=="undefined"&&AB&&AB.running&&!AB.over){el.style.display="block";el.textContent="総ダメージ "+(typeof abFmt==="function"?abFmt(AB.dmgDealt||0):Math.floor(AB.dmgDealt||0));}
  else el.style.display="none";
 },200);
+</script>
+<script id="event-tsuki-20261216">
+/* event-tsuki-20261216: イベント「上弦の弐 月の呼吸ヲ極めし者」 */
+(function(){
+"use strict";
+try{
+if(window.__EVENT_TSUKI)return; window.__EVENT_TSUKI=true;
+if(typeof CHARS!=="undefined"){
+ CHARS.farmer={name:"農民",sub:"アース1334",emoji:"🧑‍🌾",color:"#b8d98a"};
+ CHARS.oniking={name:"鬼の王",sub:"アース1334",emoji:"👑",color:"#ff5470"};
+ CHARS.demon={name:"鬼",sub:"アース1334",emoji:"👹",color:"#c98aff"};
+ if(CHARS.kusobaka)CHARS.kusobaka.sub="日の呼吸の剣士";
+ if(CHARS.takeshi)CHARS.takeshi.sub="上弦の弐／月の呼吸";
+}
+function L(arr){return arr.map(function(s){var i=s.indexOf("|");return{w:s.slice(0,i),t:s.slice(i+1)};});}
+var CH=[
+{id:1,title:"鬼狩りについて",img:"img/event-ch1.txt",rec:"推奨戦力 5,560",reward:"💎300＋コイン5,000",gems:300,coins:5000,
+ syn:"アース1334、西暦965年。鬼は人間を遥かに凌ぐパワーとスピードで人を襲って喰らう。目の前で人が食われているその時、天下一の剣士クソバカが現れる。",
+ allies:["kusobaka"],enemies:["pien95"],enemyNames:["鬼（R）"],allyName:"クソバカ（UR・Lv1・装備R）",scale:1,buff:3,
+ win:"鬼は斬り伏せられた。村に、朝が戻る。",lose:"それでも剣は、折れていない。",
+ pre:L([
+ "narr|アース1334。西暦965年。",
+ "narr|その世界には、鬼と呼ばれる存在が居た。",
+ "narr|鬼は人間を遥かに凌ぐパワーとスピードで、人を襲って喰らう。",
+ "narr|夜の農村。月明かりだけが、血の匂いを照らしていた。",
+ "farmer|た、助けてくれぇ！　鬼だ！　鬼が出たぁ！",
+ "demon|グヘヘ……人の肉は、やっぱり柔らかくて旨いなぁ。",
+ "farmer|やめろ！　その人は、俺の父ちゃんだ！",
+ "demon|次はお前だ。骨までしゃぶってやる。",
+ "narr|農民の目の前で、人が食われている。",
+ "farmer|誰か……誰か助けてくれ……！",
+ "narr|その時だった。風が、止んだ。",
+ "kusobaka|――そこまでだ。",
+ "demon|あ？　誰だてめぇ。",
+ "kusobaka|通りすがりの剣士だ。……いや、鬼狩りだ。",
+ "farmer|あんた……一人で来たのか？　逃げろ、そいつは人間じゃねぇ！",
+ "kusobaka|分かってる。だから俺が来た。",
+ "demon|ククク……人間風情が。俺の速さが見えるか？",
+ "narr|鬼が消えた。次の瞬間、農民の背後に爪が迫る。",
+ "farmer|ひぃっ！",
+ "kusobaka|遅い。",
+ "narr|音が、遅れて届いた。",
+ "narr|クソバカの刀は既に鞘に戻っており、鬼の腕だけが宙を舞っていた。",
+ "demon|な……何だ今のは……腕が、無い……？",
+ "kusobaka|抜刀、斬撃、納刀。お前が瞬きする間に、三つ終わってる。",
+ "farmer|み、見えなかった……剣を抜くところすら、見えなかった……",
+ "demon|ふざけるなぁ！　俺は鬼だぞ！　人間より何倍も速いんだぞ！",
+ "kusobaka|速さの話をしてるんじゃない。無駄の話をしてる。",
+ "narr|鬼が跳ぶ。屋根を蹴り、壁を蹴り、三方向から同時に襲いかかる残像。",
+ "kusobaka|一。",
+ "narr|一閃。残像が二つ、霧散した。",
+ "kusobaka|二。",
+ "narr|二閃目。鬼の脚が、膝から下だけ地面に残った。",
+ "demon|ぐあああ！　なんで……なんで当たらない！",
+ "kusobaka|お前の動きは全部、殺意が先に来る。読めるんだよ、来る場所が。",
+ "farmer|すげぇ……あんた、本当に人間か……？",
+ "kusobaka|人間だ。ただ、剣だけは天下一だと思ってる。",
+ "demon|クソが……クソがぁ！　こうなったら村ごと道連れに――",
+ "kusobaka|させない。",
+ "narr|クソバカが一歩踏み込んだ。それだけで、地面の砂が円形に吹き飛んだ。",
+ "kusobaka|日の呼吸。構えは要らない。お前程度、呼吸を整えるまでもない。",
+ "demon|ひ……ひぃ……！",
+ "kusobaka|来い。最後くらい、鬼らしく散れ。"
+ ]),
+ post:L([
+ "narr|斬撃の音だけが、夜の村に残った。",
+ "farmer|お、終わった……？　本当に、鬼を倒したのか……？",
+ "kusobaka|ああ。もう大丈夫だ。怪我人は家の中へ運んでくれ。",
+ "farmer|ありがとう……ありがとうございます！　あんたは命の恩人だ！",
+ "kusobaka|礼はいい。それより、聞きたいことがある。",
+ "farmer|な、何でも聞いてくれ！",
+ "narr|クソバカは懐から、一枚の絵を取り出した。",
+ "kusobaka|こういう人を探してます。俺の妹、タケシだ。",
+ "farmer|妹さん……？　絵を見せてくれ。",
+ "narr|絵の中の少女は、長い黒髪を束ね、静かに微笑んでいた。",
+ "farmer|……あ。",
+ "kusobaka|知ってるのか？",
+ "farmer|見た事ある！　確かに、この顔だ！",
+ "kusobaka|どこで！？",
+ "farmer|山の上だ。あの屋敷を指差すしかねぇが……",
+ "narr|農民は震える指で、山の上の屋敷を指差した。",
+ "farmer|あの屋敷には、鬼の王に最も見初められた最恐の鬼が居るとの事だ。",
+ "kusobaka|最恐の鬼……？",
+ "farmer|誰も近づかねぇ。近づいた者は、誰も帰って来ねぇ。",
+ "kusobaka|その鬼が、タケシなのか？",
+ "farmer|分からねぇ。だが、あの屋敷の窓に、その顔が映ってたって噂だ。",
+ "narr|クソバカの手が、僅かに震えた。",
+ "kusobaka|……生きてる。タケシは、生きてるんだな。",
+ "farmer|待ってくれ！　行く気か！？　あそこは鬼の巣窟だぞ！",
+ "kusobaka|妹が居るなら、行くしかないだろう。",
+ "farmer|あんたが死んだら、誰が村を守るんだ！",
+ "kusobaka|俺は妹を探すために剣を取った。それだけだ。",
+ "narr|クソバカは絵を丁寧に畳み、懐に戻した。",
+ "kusobaka|タケシ。待ってろ。今、迎えに行く。",
+ "farmer|……あんたの名前を、聞いてもいいか？",
+ "kusobaka|クソバカだ。覚えなくていい。",
+ "farmer|クソバカさん。どうか、生きて帰って来てくれ。",
+ "kusobaka|ああ。妹を連れて、必ず帰る。",
+ "narr|夜明け前。クソバカは山道を登り始めた。",
+ "narr|屋敷の窓には、確かに灯りが点いていた。",
+ "kusobaka|あそこか。……近いようで、遠いな。",
+ "narr|風が、血の匂いを運んできた。",
+ "kusobaka|鬼の匂いだ。しかも、さっきのとは格が違う。",
+ "narr|それでも足は止まらない。止める理由が、無いからだ。",
+ "kusobaka|タケシ。もうすぐだ。もうすぐ、会える。"
+ ])},
+{id:2,title:"十二鬼月",img:"img/event-ch2.txt",rec:"推奨戦力 9,999,999",reward:"💎500＋コイン10,000",gems:500,coins:10000,
+ syn:"道中で、明らかに他の鬼とは強さの次元が違う鬼大家と対峙する。必死に戦うが全く勝てず、ボロボロに。不意に近くの鬼の死体から血液を舐めて、クソバカは鬼化する。",
+ allies:["x-jogen-kusobaka"],enemies:["x-jogen-oni-ooya"],enemyNames:["上弦の参 鬼大家（XR）"],allyName:"クソバカ（XR・鬼化）",scale:1,buff:6,
+ win:"鬼化した剣が、鬼大家を退けた。だが代償は、大きすぎた。",lose:"それでも、妹の元へ行かねばならない。",
+ pre:L([
+ "narr|山道。屋敷まで、あと少しの場所だった。",
+ "kusobaka|……静かすぎる。",
+ "narr|鳥の声がしない。虫の声もしない。",
+ "oniooya|おやおや。こんな所まで登って来るとはねぇ。",
+ "kusobaka|誰だ。",
+ "narr|闇の中から、鍵束の音がした。ジャラ、ジャラと。",
+ "oniooya|上弦の参、鬼大家。あの屋敷の管理人さ。",
+ "kusobaka|管理人？　タケシを返せ。",
+ "oniooya|タケシ？　ああ、あの子ね。あの子はもう、王様の物だよ。",
+ "kusobaka|物だと……？",
+ "oniooya|鬼の王に最も見初められた、最恐の鬼。上弦の弐さ。",
+ "kusobaka|タケシが……鬼に……？",
+ "oniooya|そう。あんたの妹は、もう人間じゃない。",
+ "kusobaka|嘘だ。タケシは、そんな子じゃない。",
+ "oniooya|嘘かどうか、会えば分かる。……会えればね。",
+ "narr|鬼大家が一歩踏み出した。地面が、軋んだ。",
+ "kusobaka|通せ。通さないなら、斬る。",
+ "oniooya|天下一の剣士だって？　面白いねぇ。",
+ "narr|抜刀。一閃。だが刀は、鬼大家の皮膚で止まった。",
+ "kusobaka|な……！？",
+ "oniooya|硬いだろう？　上弦の鬼は、格が違うんだよ。",
+ "narr|反撃の拳が、クソバカを岩壁まで吹き飛ばした。",
+ "kusobaka|ぐはっ……！",
+ "oniooya|どうした、天下一。もう終わりかい？",
+ "kusobaka|まだだ……まだ、立てる……！",
+ "narr|二閃、三閃、十閃。斬撃は全て、皮膚の表面で弾かれた。",
+ "oniooya|速いねぇ。でも、軽い。",
+ "narr|鍵束が鞭のようにしなり、クソバカの肩を裂いた。",
+ "kusobaka|くそ……届かない……！",
+ "oniooya|人間の限界だよ。諦めて、帰りな。",
+ "kusobaka|帰れるか……妹が、あそこに居るんだ……！",
+ "narr|何度倒れても立ち上がる。だが、差は縮まらない。",
+ "oniooya|しつこいねぇ。じゃあ、殺すしかないか。",
+ "narr|クソバカはボロボロだった。肋は折れ、視界は赤く滲んでいた。",
+ "kusobaka|タケシ……ごめん……兄ちゃん、弱くて……",
+ "narr|その時、足元に転がる鬼の死体が目に入った。",
+ "narr|さっき斬った、屋敷の門番の鬼。まだ、血が流れていた。",
+ "kusobaka|……鬼の血を飲めば、鬼になれるって聞いたことがある。",
+ "oniooya|おや？　何をする気だい？",
+ "kusobaka|人間じゃ勝てないなら……鬼になってでも、勝つ。",
+ "narr|クソバカは震える手で、鬼の血液を舐めた。"
+ ]),
+ post:L([
+ "narr|体の中で、何かが弾けた。",
+ "kusobaka|ぐ……ああああ！",
+ "narr|骨が軋み、筋肉が膨れ、瞳が赤黒く染まっていく。",
+ "oniooya|おやおや、本当に鬼化しちまったよ。",
+ "kusobaka|はぁ……はぁ……力が……溢れてくる……",
+ "narr|折れた肋が、音を立てて繋がっていく。",
+ "kusobaka|これが……鬼の力か……",
+ "oniooya|でもねぇ、その力には代償があるんだよ。",
+ "kusobaka|代償？",
+ "oniooya|自我さ。鬼化が進めば、あんたはあんたじゃなくなる。",
+ "narr|頭の中で、誰かの声がした。血を寄越せ、肉を寄越せと。",
+ "kusobaka|うるさい……黙れ……！",
+ "oniooya|ほら、もう始まってる。",
+ "kusobaka|俺は……クソバカだ。タケシの、兄だ……！",
+ "narr|自我が保てなくなったら、今度は自分が鬼に操られてしまう。",
+ "narr|ウイルスに感染した人間が、最後の最後まで人としてあがく様だった。",
+ "kusobaka|どんどん変わっていく……自分が、自分じゃなくなる……",
+ "narr|爪が伸び、牙が生え、血の匂いに喉が鳴る。",
+ "kusobaka|違う……俺が欲しいのは血じゃない。妹だ……！",
+ "oniooya|面白いねぇ。どこまで保つか、見物だよ。",
+ "kusobaka|保つさ。タケシに会うまでは、絶対に保つ。",
+ "narr|重い足を引きずり、精神をすり減らしながら、クソバカは城へ向かった。",
+ "kusobaka|一歩……また一歩……",
+ "narr|一歩ごとに、鬼の声が大きくなる。",
+ "kusobaka|タケシ……タケシ……タケシ……",
+ "narr|妹の名前だけが、自我を繋ぎ止めていた。",
+ "kusobaka|名前を……忘れるな……俺は、兄だ……",
+ "narr|城の門が見えた。あの向こうに、タケシが居る。",
+ "kusobaka|待ってろ……今、行くから……",
+ "narr|門番は居なかった。まるで、招かれているようだった。",
+ "kusobaka|余興のつもりか、鬼の王……",
+ "narr|城の中は、甘い香りと血の匂いが混ざっていた。",
+ "kusobaka|この匂い……タケシの、匂いだ……",
+ "narr|心臓が跳ねた。人間の心臓か、鬼の心臓か、もう分からない。",
+ "kusobaka|会える……やっと、会える……",
+ "narr|大広間の扉が、ゆっくりと開いた。",
+ "kusobaka|タケシ……！",
+ "narr|玉座の横に、彼女は居た。",
+ "kusobaka|……タケシ、本当に、タケシなのか……？"
+ ])},
+{id:3,title:"生き別れ",img:"img/event-ch3.txt",rec:"推奨戦力 9,999,999",reward:"💎1,000＋コイン20,000",gems:1000,coins:20000,
+ syn:"城へ到着したクソバカを待っていたのは、鬼の王と、鬼にされている妹タケシだった。タケシは鬼の王にゾッコンでメロメロ、クソバカの事など眼中に無い。兄弟対決が始まる。",
+ allies:["x-jogen-kusobaka"],enemies:["x-jogen-takeshi"],enemyNames:["上弦の弐 タケシ（XR）"],allyName:"クソバカ（XR・鬼化）",scale:1,buff:8,
+ win:"ギリギリの戦いで、タケシを切り伏せた。",lose:"それでも、兄は妹を諦めない。",
+ pre:L([
+ "narr|城の大広間。玉座に座る男が、鬼の王だった。",
+ "oniking|よく来たね、剣士。いや、今は鬼か。",
+ "kusobaka|タケシを返せ。",
+ "narr|玉座の横に、タケシが居た。鬼にされている妹が。",
+ "kusobaka|タケシ！　兄ちゃんだ！　迎えに来たぞ！",
+ "takeshi|……誰？",
+ "kusobaka|な……？",
+ "takeshi|王様、あの人、誰ですか？",
+ "oniking|お前の兄だそうだよ、タケシ。",
+ "takeshi|兄……？　知りません。私の家族は、王様だけです。",
+ "narr|タケシは鬼の王にゾッコンでメロメロだった。クソバカの事など眼中に無い。",
+ "kusobaka|タケシ……嘘だろ……俺だよ、クソバカだよ……",
+ "takeshi|うるさい。私の名前を、気安く呼ぶな。",
+ "kusobaka|何をされたんだ……何をされたら、こんな……",
+ "oniking|何もしていない。彼女が選んだんだよ、私をね。",
+ "kusobaka|選んだ……？",
+ "oniking|鬼の力も、永遠の命も、私の隣も。全て彼女の望みだ。",
+ "takeshi|そうです。王様の隣が、私の居場所です。",
+ "kusobaka|違う……タケシは、そんな子じゃなかった……",
+ "narr|クソバカの声が、震えていた。",
+ "oniking|余興を見せてみろ、タケシ。",
+ "narr|鬼の王はタケシの顎を取り、キスをした。",
+ "takeshi|ん……王様……",
+ "narr|タケシの目がトロンと虚ろになり、すぐさまクソバカを睨み付けた。",
+ "takeshi|王様の命なら、殺します。",
+ "kusobaka|タケシ、やめろ！　俺と戦うな！",
+ "takeshi|月の呼吸を極めし者、上弦の弐タケシ。参ります。",
+ "narr|刀が抜かれた。眼の浮かぶ、異形の刀だった。",
+ "kusobaka|その刀……お前が持つ物じゃない……！",
+ "takeshi|これは私の刀です。王様から賜った、私の力です。",
+ "kusobaka|くそ……どうすれば、目を覚ましてくれるんだ……",
+ "oniking|目覚める？　彼女は目覚めているよ。鬼としてね。",
+ "kusobaka|鬼の王……！",
+ "takeshi|王様を侮辱する者は、許しません。",
+ "narr|殺気が、大広間を満たした。",
+ "kusobaka|タケシ……本当に、やるしかないのか……",
+ "takeshi|来なさい。兄と名乗る、鬼よ。",
+ "narr|そして、兄弟対決が始まる。",
+ "kusobaka|ごめん、タケシ。……ごめん。",
+ "narr|二つの呼吸が、衝突した。日の呼吸と、月の呼吸が。"
+ ]),
+ post:L([
+ "narr|ギリギリの戦いだった。",
+ "narr|クソバカはタケシを切り伏せ、膝から崩れ落ちた。",
+ "kusobaka|タケシ……タケシ……！",
+ "narr|号泣だった。声を上げて、子供のように泣いた。",
+ "kusobaka|救ってやれなくてごめん……ごめん、タケシ……！",
+ "oniking|ククク……ハハハハ！　見事な余興だったよ、剣士。",
+ "kusobaka|笑うな……笑うなぁ！",
+ "oniking|次は貴様が私の物になる番だ！",
+ "narr|クソバカはもう限界だった。",
+ "narr|意識はほとんど鬼に侵食され、体はウイルスに犯されていた。",
+ "kusobaka|ぐ……あ……血が……欲しい……",
+ "narr|体から触手が飛び出し、目の色は赤黒くなり、血や肉を欲していた。",
+ "oniking|ほら、鬼化が完成する。私の新しい上弦だ。",
+ "kusobaka|そうは……させない……",
+ "oniking|何？",
+ "kusobaka|俺は……タケシの兄だ。鬼の、道具じゃない……！",
+ "narr|クソバカは意を決して、自身の首を跳ねた。",
+ "oniking|な……！？",
+ "narr|刀が、静かに床へ落ちた。",
+ "kusobaka|はは……これで……終わりか……",
+ "narr|薄れゆく意識の中で、クソバカは思う。",
+ "kusobaka|タケシ……聞こえるか……",
+ "narr|妹の亡骸は、もう動かない。",
+ "kusobaka|天国に行けたら、必ずまたお前を探し出すよ。タケシ。",
+ "narr|それが、兄の最後の言葉だった。",
+ "oniking|……愚かな。永遠の命を捨てるとは。",
+ "narr|鬼の王の声は、もう届かない。",
+ "narr|クソバカの魂は、死者の国へ向かっていた。",
+ "narr|そこでは、かえるとの出会いが待っている。",
+ "narr|そして、妹タケシの魂をすくい上げる約束が、未回収のまま残る。",
+ "kusobaka|待ってろよ、タケシ。必ず、探し出すから。",
+ "narr|兄妹の物語は、ここで終わらない。",
+ "narr|死者の国で、再び幕が開く。",
+ "narr|――イベント「上弦の弐 月の呼吸ヲ極めし者」完。",
+ "narr|クリアおめでとうございます。",
+ "narr|報酬を受け取り、マップへ戻ります。",
+ "kusobaka|タケシ……また、会おうな。",
+ "narr|月明かりが、城を静かに照らしていた。",
+ "narr|月の呼吸ヲ極めし者の物語は、ここに幕を閉じる。"
+ ])}
+];
+function saveObj(){try{return (window.SG&&SG.save)||JSON.parse(localStorage.getItem("resubaS3SoshageV1")||"{}");}catch(e){return{};}}
+function persist(s){try{localStorage.setItem("resubaS3SoshageV1",JSON.stringify(s));}catch(e){}}
+function evState(){var s=saveObj();s.eventTsuki=s.eventTsuki||{cleared:{},rewarded:{}};return s;}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function imgLoad(root){root.querySelectorAll("[data-ev-img]").forEach(function(im){var src=im.getAttribute("data-ev-img");
+ if(window.__TM_IMG_CACHE&&__TM_IMG_CACHE[src]){im.src=__TM_IMG_CACHE[src];return;}
+ fetch(src).then(function(r){return r.text();}).then(function(t){var u="data:image/webp;base64,"+t.trim();(window.__TM_IMG_CACHE=window.__TM_IMG_CACHE||{})[src]=u;im.src=u;}).catch(function(){});});}
+var view="list";
+function ensureScreen(){
+ if(document.getElementById("scr-event"))return;
+ var sec=document.createElement("section");sec.id="scr-event";sec.className="screen sg-screen";
+ sec.innerHTML='<div class="sg-head"><button class="sg-back" id="ev-back" aria-label="戻る">←</button><div><div class="sg-title">イベント</div><div class="sg-sub">コラボ・キャラ深掘り</div></div><div class="sg-wallet" data-wallet></div></div><div class="sg-scroll" id="ev-body"></div><nav class="sg-bottomnav" data-nav="main"></nav>';
+ document.body.appendChild(sec);
+ var st=document.createElement("style");st.textContent=
+ "#scr-event .ev-banner{position:relative;width:100%;border:0;padding:0;border-radius:16px;overflow:hidden;background:#1b1e2a;color:#fff;text-align:left;cursor:pointer}"+
+ "#scr-event .ev-banner img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}"+
+ "#scr-event .ev-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85))}"+
+ "#scr-event .ev-tx{position:absolute;left:14px;right:14px;bottom:12px}"+
+ "#scr-event .ev-tx b{font-size:20px;display:block;text-shadow:0 2px 8px #000}"+
+ "#scr-event .ev-tx small{color:#ffd9a8}"+
+ "#scr-event .ev-badge{position:absolute;top:10px;left:10px;background:#e83e6b;color:#fff;font-weight:900;padding:4px 10px;border-radius:999px;font-size:12px}"+
+ "#scr-event .ev-node{display:flex;gap:12px;width:100%;text-align:left;background:#1b1e2a;color:#fff;border:1px solid #2e3247;border-radius:16px;padding:10px;margin-top:12px;cursor:pointer;align-items:center}"+
+ "#scr-event .ev-node img{width:110px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;flex:none}"+
+ "#scr-event .ev-node.locked{opacity:.45}"+
+ "#scr-event .ev-clear{color:#7dffb0;font-weight:900}"+
+ "#ev-pop{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9998;display:none;align-items:center;justify-content:center;padding:18px}"+
+ "#ev-pop.on{display:flex}#ev-pop .box{background:#171a26;color:#fff;border:1px solid #3a4060;border-radius:18px;max-width:440px;width:100%;overflow:hidden}"+
+ "#ev-pop img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}"+
+ "#ev-pop .in{padding:16px}#ev-pop button{width:100%;min-height:52px;border-radius:12px;border:0;font-weight:900;font-size:16px;cursor:pointer}"+
+ "#ev-start{background:linear-gradient(180deg,#ffb347,#f08a1d);color:#231300;margin-top:12px}"+
+ "#ev-close{background:#2a2f45;color:#fff;margin-top:8px}";
+ document.head.appendChild(st);
+ var pop=document.createElement("div");pop.id="ev-pop";document.body.appendChild(pop);
+ document.getElementById("ev-back").addEventListener("click",function(){
+   if(view==="map"){view="list";render();return;}
+   if(typeof showScreen==="function")showScreen("scr-title");
+ });
+}
+function render(){
+ ensureScreen();
+ var body=document.getElementById("ev-body");if(!body)return;
+ var s=evState(),cleared=s.eventTsuki.cleared||{};
+ if(view==="list"){
+  var done=CH.filter(function(c){return cleared[c.id];}).length;
+  body.innerHTML='<button class="ev-banner" id="ev-open"><img data-ev-img="img/event-banner.txt" alt=""><span class="ev-badge">開催中</span><span class="ev-shade"></span><span class="ev-tx"><b>上弦の弐 月の呼吸ヲ極めし者</b><small>クソバカとタケシ、生き別れた兄妹の物語 ／ クリア '+done+' / 3</small></span></button>'+
+  '<div class="sg-card" style="margin-top:12px"><b>イベントについて</b><p class="sg-note">コラボやキャラの深掘り用モード。バナーをタップしてチャプター選択へ。バトルは今まで通りのオートバトルです。</p></div>';
+  imgLoad(body);
+  document.getElementById("ev-open").addEventListener("click",function(){view="map";render();});
+ }else{
+  body.innerHTML='<div class="sg-card"><b>上弦の弐 月の呼吸ヲ極めし者</b><p class="sg-note">一本道のストーリーマップ。クリアすると次のCHAPTERが解放されます。</p></div>'+
+  CH.map(function(c,i){
+   var locked=i>0&&!cleared[CH[i-1].id];
+   return '<button class="ev-node'+(locked?" locked":"")+'" data-ch="'+c.id+'" '+(locked?"disabled":"")+'><img data-ev-img="'+c.img+'" alt=""><span><b>CHAPTER 0'+c.id+' '+esc(c.title)+'</b><br><small>'+esc(c.syn.slice(0,42))+'…</small><br>'+(cleared[c.id]?'<span class="ev-clear">CLEAR</span>':locked?'<small>🔒 前のCHAPTERをクリアで解放</small>':'<small style="color:#ffd94d;font-weight:900">挑戦可能</small>')+'</span></button>';
+  }).join("");
+  imgLoad(body);
+  body.querySelectorAll("[data-ch]").forEach(function(b){b.addEventListener("click",function(){openPop(CH[Number(b.getAttribute("data-ch"))-1]);});});
+ }
+ try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
+}
+function openPop(c){
+ var pop=document.getElementById("ev-pop");
+ pop.innerHTML='<div class="box"><img data-ev-img="'+c.img+'" alt=""><div class="in"><small>CHAPTER 0'+c.id+'</small><h3 style="margin:4px 0">'+esc(c.title)+'</h3><p class="sg-note">'+esc(c.syn)+'</p><p class="sg-note">'+esc(c.rec)+' ／ 初回クリア報酬 '+esc(c.reward)+'</p><p class="sg-note">味方：'+esc(c.allyName)+' ／ 敵：'+esc(c.enemyNames[0])+'</p><button id="ev-start">バトル開始</button><button id="ev-close">閉じる</button></div></div>';
+ pop.classList.add("on");imgLoad(pop);
+ document.getElementById("ev-close").addEventListener("click",function(){pop.classList.remove("on");});
+ document.getElementById("ev-start").addEventListener("click",function(){pop.classList.remove("on");startChapter(c);});
+}
+function startChapter(c){
+ var ep={id:"EVENT-TSUKI-"+c.id,title:"CHAPTER 0"+c.id+" "+c.title,pre:c.pre,post:c.post,
+  ending:{fin:"CLEAR",titleText:c.title,nextTitle:"",nextText:"",nextEp:false}};
+ if(typeof AB_CONFIGS!=="undefined"){
+  AB_CONFIGS[ep.id]={stage:"イベント ― CHAPTER 0"+c.id+" "+c.title,mode:"win",scale:c.scale,
+   allies:c.allies.slice(),enemies:c.enemies.slice(),enemyNames:c.enemyNames.slice(),
+   note:"味方："+c.allyName+"／敵："+c.enemyNames[0]+"。",winSub:c.win,loseSub:c.lose};
+ }
+ if(typeof playStory==="function"){
+  playStory(c.pre,"PRE ― 戦闘前",function(){
+   if(typeof initAutoBattle==="function")initAutoBattle(ep,false);
+   setTimeout(function(){try{
+     if(typeof AB!=="undefined"&&AB.units){
+       AB.units.forEach(function(u){
+         if(u.side==="ally"){u.maxhp*=c.buff;u.hp=u.maxhp;u.name=c.allyName;u.sgCharId=c.id===1?"jogen-kusobaka":"jogen-kusobaka";}
+         if(u.side==="enemy"&&c.id===3){u.maxhp*=.6;u.hp=u.maxhp;}
+       });
+       if(typeof abRenderUnits==="function")abRenderUnits();
+       if(typeof abUpdatePower==="function")abUpdatePower();
+     }
+   }catch(e){}},60);
+  });
+ }
+}
+/* クリア報酬・マップ復帰（showEndingをイベント時のみ差し替え） */
+if(typeof showEnding==="function"&&!showEnding.__evWrapped){
+ var origEnd=showEnding;
+ var wrappedEnd=function(ep){
+  if(ep&&String(ep.id).indexOf("EVENT-TSUKI-")===0){
+   var cid=Number(String(ep.id).slice(-1)),c=CH[cid-1],s=evState();
+   var first=!s.eventTsuki.cleared[cid];
+   s.eventTsuki.cleared[cid]=true;
+   var msg="CHAPTER 0"+cid+" CLEAR！";
+   if(first&&!s.eventTsuki.rewarded[cid]){
+     s.eventTsuki.rewarded[cid]=true;s.gems=(s.gems||0)+c.gems;s.coins=(s.coins||0)+c.coins;
+     msg+=" 初回クリア報酬 "+c.reward+" を獲得！";
+   }
+   persist(s);
+   view="map";render();
+   if(typeof showScreen==="function")showScreen("scr-event");
+   try{if(typeof toast==="function")toast(msg);}catch(e){}
+   return;
+  }
+  return origEnd(ep);
+ };
+ wrappedEnd.__evWrapped=true;showEnding=wrappedEnd;window.showEnding=wrappedEnd;
+}
+/* イベント画面表示時に描画 */
+if(typeof showScreen==="function"&&!showScreen.__evWrapped){
+ var origShow=showScreen;
+ var wrappedShow=function(id){var r=origShow(id);if(id==="scr-event"){ensureScreen();render();}return r;};
+ wrappedShow.__evWrapped=true;showScreen=wrappedShow;window.showScreen=wrappedShow;
+}
+ensureScreen();
+window.__EVENT_TSUKI_API={render:render,chapters:CH};
+}catch(e){try{console.error("event-tsuki",e);}catch(_){}}
+})();
+
 </script>
 </body>
 </html>
