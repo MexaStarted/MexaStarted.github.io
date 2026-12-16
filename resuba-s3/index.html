@@ -4796,11 +4796,11 @@ function fxgRender(){
   list.slice(0, FXG.shown).forEach(f=>{
     const b=document.createElement("button"); b.className="fxg-item";
     b.innerHTML = '<div class="no">'+f.id+' ・ '+f.src+'</div><div class="nm"></div><div class="ct"></div>';
-    b.querySelector(".nm").textContent = f.glyph+" "+f.name;
+    b.querySelector(".nm").textContent = (f.glyph||"✨")+" "+f.name;
     b.querySelector(".ct").textContent = f.cat;
     b.addEventListener("click",()=>{
       const stage=document.getElementById("fxg-stage");
-      document.getElementById("fxg-face").textContent = f.glyph;
+      document.getElementById("fxg-face").textContent = f.glyph||"✨";
       document.getElementById("fxg-now").innerHTML = "";
       const t=document.createElement("span"); t.textContent=f.id+" "+f.name;
       const s=document.createElement("small"); s.textContent=f.cat+" ／ "+f.src+" ／ 強さ"+f.power;
@@ -4824,7 +4824,7 @@ document.getElementById("fxg-random").addEventListener("click",()=>{
   const list = fxgFiltered(); if(!list.length) return;
   const f = list[Math.floor(Math.random()*list.length)];
   const stage=document.getElementById("fxg-stage");
-  document.getElementById("fxg-face").textContent = f.glyph;
+  document.getElementById("fxg-face").textContent = f.glyph||"✨";
   const now=document.getElementById("fxg-now"); now.innerHTML="";
   const t=document.createElement("span"); t.textContent=f.id+" "+f.name;
   const s=document.createElement("small"); s.textContent=f.cat+" ／ "+f.src+" ／ 強さ"+f.power;
@@ -21451,6 +21451,7 @@ function playScene(scene,force){
   var p=bgmEl.play();if(p&&p.catch)p.catch(function(){});
   rampTo(bgmEl,bgmTarget(),900);updateChip();
  }).catch(function(){/* offline: stay silent, game unaffected */})}
+window.__c52playVoice=playVoice;window.__c52mapVoice=mapVoice;
 function duck(ms){duckUntil=Date.now()+ms;if(bgmEl)rampTo(bgmEl,bgmTarget(),180);
  setTimeout(function(){if(bgmEl&&Date.now()>=duckUntil)rampTo(bgmEl,bgmTarget(),700)},ms+60)}
 /* ---- LR voice ---- */
@@ -31511,15 +31512,15 @@ window.__EVENT_NEO_API={renderMap:renderMap,chapters:CH,startChapter:startChapte
 #scr-auto #ab-field{min-height:0!important}
 /* 準備画面ボタン: evdebugのmax-width:31%がグリッドセル基準で効きボタンが潰れていたのを解除 */
 #scr-auto .ab-bottom{box-sizing:border-box!important;width:100%!important}
-#ab-prep-ui .ab-prep-btns{display:grid!important;grid-template-columns:1fr 1fr 1.3fr!important;gap:8px!important;width:100%!important;box-sizing:border-box!important}
-#ab-prep-ui .ab-prep-btns button{max-width:none!important;width:100%!important;min-width:0!important;min-height:52px!important;padding:8px 4px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;box-sizing:border-box!important;line-height:1.3!important}
-#ab-prep-ui .ab-prep-btns button small{white-space:normal!important;line-height:1.35!important}
+#scr-auto #ab-prep-ui .ab-prep-btns{display:grid!important;grid-template-columns:1fr 1fr 1.3fr!important;gap:8px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#scr-auto #ab-prep-ui .ab-prep-btns button{max-width:none!important;width:100%!important;min-width:0!important;flex:none!important;min-height:52px!important;padding:8px 4px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;box-sizing:border-box!important;line-height:1.3!important}
+#scr-auto #ab-prep-ui .ab-prep-btns button small{white-space:normal!important;line-height:1.35!important}
 #ab-prep-ui .ab-prep-note{font-size:12.5px!important;line-height:1.65!important;margin-bottom:10px!important;word-break:normal!important}
 /* 1対1: ユニット中心を下げ、リング/影をゲージの下（足元）へ分離 */
-#ab-field.ev-duel .ab-unit{margin-top:-104px!important}
-#ab-field.ev-duel .ab-unit .ab-ring{bottom:-38px!important;width:104px!important;height:26px!important}
-#ab-field.ev-duel .ab-unit .ab-shadow{bottom:-36px!important;width:96px!important;height:22px!important}
-#ab-field.ev-duel .ab-unit .ab-power-num{margin-top:4px!important}
+#ab-field.ev-battle.ev-duel .ab-unit{margin-top:-104px!important}
+#ab-field.ev-battle.ev-duel .ab-unit .ab-ring{bottom:-38px!important;width:104px!important;height:26px!important}
+#ab-field.ev-battle.ev-duel .ab-unit .ab-shadow{bottom:-36px!important;width:96px!important;height:22px!important}
+#ab-field.ev-battle.ev-duel .ab-unit .ab-power-num{margin-top:4px!important}
 </style>
 <script id="evprep-fix-20261217-js">
 (function(){try{
@@ -31535,7 +31536,7 @@ function placeDuel(){
   if(!isDuel()){field.classList.remove("ev-duel");return;}
   field.classList.add("ev-duel");
   AB.units.forEach(function(u){
-    u.homeX=(u.side==="ally"?27:73);u.homeY=60;
+    u.homeX=(u.side==="ally"?27:73);u.homeY=62;
     if(!AB.running){u.x=u.homeX;u.y=u.homeY;}
     if(typeof abPlace==="function")abPlace(u);
   });
@@ -31560,9 +31561,95 @@ if(typeof window.abPositions==="function"&&!window.abPositions.__evprep){
   wrappedPos.__evprep=true;window.abPositions=wrappedPos;
   try{abPositions=wrappedPos;}catch(e){}
 }
+/* 実ブラウザで後付け処理に配置を戻される場合の見張り（準備画面表示中のみ・軽量） */
+var evprepBusy=false;
+function evprepWatch(){
+  if(evprepBusy)return;
+  var scr=document.getElementById("scr-auto");
+  if(!scr||!scr.classList.contains("active"))return;
+  if(typeof AB==="undefined"||!AB||AB.running)return;
+  if(!isDuel())return;
+  var need=AB.units.some(function(u){return u.homeY!==62||u.y!==62;});
+  var field=document.getElementById("ab-field");
+  if(need||(field&&!field.classList.contains("ev-duel"))){
+    evprepBusy=true;try{placeDuel();}catch(e){}evprepBusy=false;
+  }
+}
+setInterval(evprepWatch,600);
+window.addEventListener("resize",function(){setTimeout(evprepWatch,60);});
 }catch(e){try{console.error("evprep-fix",e);}catch(_){}}
 })();
 </script>
 
+<!-- screen-audit-fix-20261217: 全画面チェック共通修正 -->
+<style id="screen-audit-fix-20261217-css">
+/* primary/btn-main: 暗いテクスチャに濃色文字で読めない問題。金背景＋濃色文字へ戻す */
+body.ui-img-on .sg-btn.primary,body.ui-img-on .btn-main{background-image:linear-gradient(180deg,#fff3c4,#ffd94d 60%,#e8a812)!important;color:#231203!important;text-shadow:none!important}
+/* 下部ナビ下104px空白（固定ナビ前提パディング残存） */
+#scr-home,#scr-gacha,#scr-story,#scr-formation,#scr-enhance,#scr-free,#scr-quest{padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
+/* バッジ画面: [class*=badge] nowrap がグリッド/カードに当たり横998px化 */
+.badge-grid,.badge-card{white-space:normal!important;min-width:0!important;max-width:100%!important;flex:initial!important}
+.badge-card *{white-space:normal!important;min-width:0!important}
+/* 会話劇 読了率チップが上部バーに隠れる */
+body[data-screen="scr-story"] #c51-readchip,#c51-readchip{top:calc(78px + env(safe-area-inset-top))!important}
+/* 必殺ムービートグル文字切れ */
+#bc-ult-toggle{white-space:normal!important;max-width:48vw!important;font-size:12px!important;line-height:1.25!important}
+#bc-ult-toggle small{white-space:normal!important}
+/* バトル中キャラ名が消える（仕様: 名前・HP・必殺が読める） */
+#ab-field.sg-battling .ab-name{display:inline-block!important}
+/* ヘッダーウォレット2段化で副題が折れる */
+.sg-wallet{flex-wrap:nowrap!important;white-space:nowrap!important}
+.sg-head .sg-sub{word-break:keep-all}
+</style>
+<style id="screen-audit-fix2-20261217-css">
+/* 会話劇 dim立ち絵が真っ黒（二重brightness） */
+.st-char.dim{filter:brightness(.82) saturate(.85)!important}
+.st-char.dim .st-face-img{filter:brightness(.92) saturate(.92) drop-shadow(0 10px 16px rgba(0,0,0,.6))!important}
+/* 会話劇3人時の画面外はみ出し防止 */
+#st-chars{max-width:100%!important;overflow:hidden}
+.st-char{max-width:34%!important}
+</style>
+<script id="screen-audit-fix2-20261217-js">
+(function(){ /* イベント一覧: 「イベントについて」カードを常に末尾へ */
+ function fix(){var b=document.getElementById('ev-body');if(!b)return;
+  var cards=b.querySelectorAll('.sg-card');
+  for(var i=0;i<cards.length;i++){var t=cards[i].querySelector('b');
+   if(t&&t.textContent.trim()==='イベントについて'&&cards[i]!==b.lastElementChild){b.appendChild(cards[i]);}}}
+ var mo=new MutationObserver(function(){fix();});
+ function start(){var b=document.getElementById('ev-body');if(b){mo.observe(b,{childList:true});fix();}else setTimeout(start,800);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<script id="sound-audit-fix-20261217-js">
+(function(){
+ /* BGM二重再生防止: ファイルBGM(c52)を正とし、シンセBGMを停止・再開禁止 */
+ try{ if(typeof BGM!=="undefined"&&BGM&&BGM.stop){BGM.stop();BGM.start=function(){};BGM.setMode=function(){};} }catch(e){}
+ /* 通常LR必殺ボイス: abUltに汎用呼び出しが無く鳴らなかった分を追加（特殊キャラはムービー側で再生済みのため除外） */
+ try{
+  if(typeof abUlt==="function"&&!abUlt.__sndfix){
+   var orig=abUlt;
+   var wrapped=function(u,f){
+    try{
+     if(u&&window.__c52playVoice&&window.__c52mapVoice){
+      var c=window.__c52mapVoice({title:String(u.ult||"")+" "+String(u.name||"")});
+      var plain=["neko","kaeru","michael","salmon","tamura","hakase","archive","shin-dev","the-dev","pienters"];
+      if(plain.indexOf(c)>=0)window.__c52playVoice(c,"ult",true);
+     }
+    }catch(e){}
+    return orig.apply(this,arguments);
+   };
+   wrapped.__sndfix=true; abUlt=wrapped;
+  }
+ }catch(e){}
+ /* ミュート一本化(部分): 上部サウンドボタンでミュート中は動画音声も止める */
+ setInterval(function(){
+  try{
+   var bs=document.getElementById("btn-sound");
+   var mutedAll=bs&&bs.textContent.indexOf("🔇")>=0;
+   if(mutedAll){document.querySelectorAll("video").forEach(function(v){v.muted=true;});}
+  }catch(e){}
+ },500);
+})();
+</script>
 </body>
 </html>
