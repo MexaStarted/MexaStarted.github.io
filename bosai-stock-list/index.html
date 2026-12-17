@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>防災備蓄リスト生成｜人数・日数で水・食料・トイレの量を計算</title>
+<meta name="description" content="家族の人数と備蓄日数を入れると、水・食事・携帯トイレ・カセットボンベの必要量と、非常用持ち出しのチェックリストを生成。無料・登録不要。">
+<meta property="og:title" content="防災備蓄リスト生成｜人数・日数で水・食料・トイレの量を計算">
+<meta property="og:description" content="家族の人数と備蓄日数を入れると、水・食事・携帯トイレ・カセットボンベの必要量と、非常用持ち出しのチェックリストを生成。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/bosai-stock-list/">
+<link rel="canonical" href="https://mexastarted.github.io/bosai-stock-list/">
+<style>:root{--accent:#b45309;--soft:#fdf0e0;--bg:#fffaf3;--ink:#3a2a12;--muted:#8a7452;--line:#f2ddbd;--card:#fff;--input:#fff;--track:#fdf0e0;--hero:linear-gradient(135deg,#78350f,#b45309 55%,#f59e0b);--em:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--input);color:var(--ink);font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+button.main{display:block;width:100%;max-width:400px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">DISASTER STOCK</span><h1>備蓄は家族分で<em>どれだけ</em>必要？</h1><p class="sub">人数と日数を入れるだけで、水・食事・トイレの量が分かります。最低3日分、できれば1週間分が目安です。</p>
+<a class="cta" href="#tool">無料でリストを作る</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>人数×日数</b><span>計算</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>量＋持ち物</b><span>結果</span></div></div>
+<section class="card" id="tool"><h2>人数と日数を入れるだけ<span class="tag">約1分</span></h2>
+<div class="grid"><div><label for="people">家族の人数（人）</label><input type="number" id="people" value="4" min="1" max="20"></div>
+<div><label for="days">備蓄する日数（日）</label><input type="number" id="days" value="7" min="1" max="30"></div></div>
+<label class="check"><input type="checkbox" id="baby"><span>赤ちゃん・介護が必要な家族・ペットがいる（追加リストを表示）</span></label>
+<p class="hint" style="text-align:left">目安は1人1日で水3L・食事3食・携帯トイレ5回、カセットボンベは1人1週間で約6本です。</p>
+<button class="main" id="mainBtn">備蓄リストを生成する</button><p class="hint">押すとすぐ下に結果が出ます。入力は送信されません。</p></section>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>備蓄の考え方3点</h2><ul class="tips"><li><b>最低3日分、できれば1週間分</b>支援物資が届くまでや、電気・水道・ガスの復旧には数日かかることがあります。都市部では1週間分が推奨されることもあります。</li><li><b>普段の食品を多めに買う</b>レトルトや缶詰など普段食べる物を多めに置き、食べながら補充する「ローリングストック」だと賞味期限切れを防げます。</li><li><b>置き場所を分ける</b>玄関近くに持ち出し袋、家の中の複数か所に備蓄を分けると、1か所が使えなくても残ります。</li></ul>
+<p class="note">※量は内閣府などが示す一般的な目安（水1人1日3L、食事3食など）による計算です。持病・アレルギー・乳幼児など家族の事情や、住んでいる自治体の案内に合わせて調整してください。</p></section>
+<section class="card"><h2>よくある質問</h2><ul class="tips"><li><b>水は飲む分だけですか？</b>1日3Lは飲料と調理の分です。トイレを流す水や手洗いの水は別に、風呂の残り湯などを活用する想定になります。</li><li><b>携帯トイレはなぜ必要ですか？</b>断水や排水管の損傷で水洗トイレが使えないことがあります。1人1日5回分が目安です。</li><li><b>賞味期限の管理はどうしますか？</b>半年に1回、期限の近い物から普段の食事で消費して補充すると無駄が減ります。</li></ul></section>
+<script>
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
+function val(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+document.getElementById('mainBtn').addEventListener('click',function(){
+var p=Math.max(1,Math.floor(val('people'))),d=Math.max(1,Math.floor(val('days')));
+var water=3*p*d,meals=3*p*d,toilet=5*p*d,bombe=Math.ceil(6*p*d/7);
+var extra=document.getElementById('baby').checked?'<li><b>家族に合わせて追加</b>粉ミルク・離乳食・おむつ、介護食・常備薬の予備、ペットフードと水。手に入りにくい物は2週間分が目安です。</li>':'';
+document.getElementById('result').innerHTML='<h2>'+p+'人・'+d+'日分の備蓄リスト</h2><p class="big">水 '+water+'L ／ 食事 '+meals+'食</p>'
++'<div class="row"><span>飲料水（1人1日3L）</span><span class="num">'+water+'L（2Lボトル約'+Math.ceil(water/2)+'本）</span></div>'
++'<div class="row"><span>食事（1人1日3食）</span><span class="num">'+meals+'食</span></div>'
++'<div class="row"><span>携帯トイレ（1人1日5回）</span><span class="num">'+toilet+'回分</span></div>'
++'<div class="row"><span>カセットボンベ（1人1週間約6本）</span><span class="num">約'+bombe+'本</span></div>'
++'<ul class="tips"><li><b>非常用持ち出し袋（1人1つ）</b>水1Lほど、調理なしで食べられる食料、持病の薬、眼鏡、懐中電灯、モバイルバッテリー、小銭、連絡先のメモ。</li>'
++'<li><b>家に備えるもの</b>ランタン・ラジオと予備電池、ウェットティッシュ、ゴミ袋、毛布、カセットコンロ、救急用品。</li>'+extra+'</ul>'
++'<p class="note">そろわない時は、水→携帯トイレ→食事→熱源の順に、まず全部を3日分にしてから1週間分へ延ばすのが現実的です。スクリーンショットで保存すると買い物で使えます。</p>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+</script>
+
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../camp-mochimono-list/">キャンプ持ち物チェックリスト生成</a><span class="desc">泊数・季節別に持ち物を生成</span></li><li><a href="../hyakkin-list/">100均で揃うリスト生成</a><span class="desc">100均で揃う防災・生活用品リスト</span></li><li><a href="../hikkoshi-yarukoto-list/">引越しやることリスト生成（日付逆算）</a><span class="desc">引越し日から期限を逆算</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../camp-mochimono-list/">キャンプ持ち物チェックリスト生成</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../camp-mochimono-list/">キャンプ持ち物チェックリスト生成</a><span class="desc">泊数・季節別に持ち物を生成</span></li><li><a href="../hyakkin-list/">100均で揃うリスト生成</a><span class="desc">100均で揃う防災・生活用品リスト</span></li><li><a href="../hikkoshi-yarukoto-list/">引越しやることリスト生成（日付逆算）</a><span class="desc">引越し日から期限を逆算</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["camp-mochimono-list", "キャンプ持ち物チェックリスト生成"], ["hyakkin-list", "100均で揃うリスト生成"], ["hikkoshi-yarukoto-list", "引越しやることリスト生成（日付逆算）"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜量は一般的な目安です。自治体の案内も確認を</footer>
+</div>
+<div class="sticky"><span class="sum">入力2つ・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料でリストを作る</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='bosai-stock-list';
+/* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」）
+   - ?nocount=1 で開くと、このブラウザ（このオリジン）では以降ずっと数えない
+   - ?count=1 で開くと除外を解除し、その訪問から数える
+   - 自動化ブラウザ（navigator.webdriver / HeadlessChrome）も数えない
+   除外時はビーコンを一切送信せず、visitor_id や「新規」フラグも作らない。 */
+function saParam(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function saOn(v){return v==='1'||v==='true';}
+try{
+  if(saOn(saParam('count'))){try{localStorage.removeItem('sa_nocount');}catch(e){}}
+  else if(saOn(saParam('nocount'))){try{localStorage.setItem('sa_nocount','1');}catch(e){}}
+}catch(e){}
+var saExcluded=false;
+try{if(localStorage.getItem('sa_nocount')==='1')saExcluded=true;}catch(e){}
+if(saOn(saParam('nocount')))saExcluded=true;
+try{if(navigator.webdriver===true)saExcluded=true;}catch(e){}
+try{if(/HeadlessChrome/i.test(navigator.userAgent||''))saExcluded=true;}catch(e){}
+if(saExcluded)return;
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

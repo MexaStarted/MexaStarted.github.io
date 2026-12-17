@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マラソン目標タイム・ペース計算｜通過タイム表つき</title>
+<meta name="description" content="目標タイムと距離（フル・ハーフ・10km・5km）を入れると、1kmあたりのペースと5kmごとの通過タイムを計算。サブ4は5分41秒/km、無料・登録不要。">
+<meta property="og:title" content="マラソン目標タイム・ペース計算｜通過タイム表つき">
+<meta property="og:description" content="目標タイムと距離（フル・ハーフ・10km・5km）を入れると、1kmあたりのペースと5kmごとの通過タイムを計算。サブ4は5分41秒/km、無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/marathon-pace-keisan/">
+<link rel="canonical" href="https://mexastarted.github.io/marathon-pace-keisan/">
+<style>:root{--accent:#2563eb;--soft:#e8eefc;--bg:#f5f8ff;--ink:#16264a;--muted:#5d6f94;--line:#d3def7;--card:#fff;--input:#fff;--track:#e8eefc;--hero:linear-gradient(135deg,#1e3a8a,#2563eb 55%,#38bdf8);--em:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--input);color:var(--ink);font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+button.main{display:block;width:100%;max-width:400px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">MARATHON PACE</span><h1>目標タイムには<em>何分/km</em>が必要？</h1><p class="sub">目標タイムを入れるだけで、必要な平均ペースと通過タイムの目安が分かります。</p>
+<a class="cta" href="#tool">無料で計算する</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>ペース計算</b><span>結果</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>通過表</b><span>対応</span></div></div>
+<section class="card" id="tool"><h2>目標タイムを入れるだけ<span class="tag">約1分</span></h2>
+<label for="dist">距離</label>
+<select id="dist"><option value="42.195" selected>フルマラソン（42.195km）</option><option value="21.0975">ハーフ（21.0975km）</option><option value="10">10km</option><option value="5">5km</option></select>
+<div class="grid"><div><label for="hours">目標タイム・時間</label><input type="number" id="hours" value="4" min="0" max="12"></div>
+<div><label for="mins">目標タイム・分</label><input type="number" id="mins" value="0" min="0" max="59"></div></div>
+<p class="hint" style="text-align:left">例：フル4時間（サブ4）は平均5分41秒/km、ハーフ地点の通過は約2時間です。</p>
+<button class="main" id="mainBtn">ペースと通過タイムを計算する</button><p class="hint">押すとすぐ下に結果が出ます。入力は送信されません。</p></section>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>ペース配分の考え方</h2><ul class="tips"><li><b>序盤は抑える</b>最初の数kmは混雑でペースが上がりにくく、無理に取り返そうとすると後半に失速しやすくなります。</li><li><b>目標は3段階で</b>本命・現実的・最低限の3段階の目標を用意すると、当日の体調や天候に合わせて切り替えられます。</li><li><b>直近の記録から逆算</b>5km・10km・ハーフの記録からフルを予測する方法もありますが、長い距離の練習量が足りないと楽観的になりがちです。</li></ul>
+<p class="note">※計算は目標タイム÷距離の単純計算です。ペース目標はトレーニングの目安であり、医学的な助言ではありません。体調に不安がある場合は無理をせず、医師に相談してください。</p></section>
+<section class="card"><h2>よくある質問</h2><ul class="tips"><li><b>サブ4に必要なペースは？</b>フルマラソン4時間は平均5分41秒/kmです。ハーフ地点を約2時間で通過する計算になります。</li><li><b>サブ3.5とサブ3は？</b>3時間30分は4分59秒/km、3時間は4分16秒/kmが平均ペースの目安です。</li><li><b>給水の時間は含まれますか？</b>含まれていません。給水や混雑で止まる分は、走行ペースを少し速めるか目標に余裕を持たせてください。</li></ul></section>
+<script>
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
+function val(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+function fmtT(sec){sec=Math.round(sec);var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;function z(n){return (n<10?'0':'')+n;}return h>0?h+':'+z(m)+':'+z(s):m+':'+z(s);}
+document.getElementById('mainBtn').addEventListener('click',function(){
+var dist=parseFloat(document.getElementById('dist').value),total=Math.max(60,val('hours')*3600+val('mins')*60);
+var pace=total/dist,speed=3600/pace;
+var points=[5,10,15,20,21.0975,25,30,35,40,42.195].filter(function(d){return d<dist;});
+var rows=points.map(function(d){var label=d===21.0975?'ハーフ地点':d+'km';return '<div class="row"><span>'+label+' 通過</span><span class="num">'+fmtT(pace*d)+'</span></div>';}).join('');
+document.getElementById('result').innerHTML='<h2>必要な平均ペース</h2><p class="big">'+fmtT(pace)+' /km</p>'
++'<div class="row"><span>時速</span><span class="num">'+speed.toFixed(1)+' km/h</span></div>'
++'<div class="row"><span>目標タイム（'+dist+'km）</span><span class="num">'+fmtT(total)+'</span></div>'+rows
++'<p class="note">一定ペースで走った場合の計算です。スタートの混雑、給水、コースの高低差で実際の通過は前後します。序盤は目標ペースより少し遅めに入るのが一般的です。</p>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+</script>
+
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../kintore-menu-maker/">筋トレメニュー生成（部位・器具別）</a><span class="desc">部位と器具でメニューを生成</span></li><li><a href="../shohi-calorie/">消費カロリー計算</a><span class="desc">運動・活動の消費カロリーを計算</span></li><li><a href="../suimin-cycle/">睡眠サイクル計算</a><span class="desc">90分周期で起床・就寝時刻を逆算</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../kintore-menu-maker/">筋トレメニュー生成（部位・器具別）</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../kintore-menu-maker/">筋トレメニュー生成（部位・器具別）</a><span class="desc">部位と器具でメニューを生成</span></li><li><a href="../shohi-calorie/">消費カロリー計算</a><span class="desc">運動・活動の消費カロリーを計算</span></li><li><a href="../suimin-cycle/">睡眠サイクル計算</a><span class="desc">90分周期で起床・就寝時刻を逆算</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["kintore-menu-maker", "筋トレメニュー生成（部位・器具別）"], ["shohi-calorie", "消費カロリー計算"], ["suimin-cycle", "睡眠サイクル計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜一定ペース前提の目安です</footer>
+</div>
+<div class="sticky"><span class="sum">入力3つ・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で計算する</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='marathon-pace-keisan';
+/* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」）
+   - ?nocount=1 で開くと、このブラウザ（このオリジン）では以降ずっと数えない
+   - ?count=1 で開くと除外を解除し、その訪問から数える
+   - 自動化ブラウザ（navigator.webdriver / HeadlessChrome）も数えない
+   除外時はビーコンを一切送信せず、visitor_id や「新規」フラグも作らない。 */
+function saParam(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function saOn(v){return v==='1'||v==='true';}
+try{
+  if(saOn(saParam('count'))){try{localStorage.removeItem('sa_nocount');}catch(e){}}
+  else if(saOn(saParam('nocount'))){try{localStorage.setItem('sa_nocount','1');}catch(e){}}
+}catch(e){}
+var saExcluded=false;
+try{if(localStorage.getItem('sa_nocount')==='1')saExcluded=true;}catch(e){}
+if(saOn(saParam('nocount')))saExcluded=true;
+try{if(navigator.webdriver===true)saExcluded=true;}catch(e){}
+try{if(/HeadlessChrome/i.test(navigator.userAgent||''))saExcluded=true;}catch(e){}
+if(saExcluded)return;
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

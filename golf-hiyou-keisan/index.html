@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゴルフ1回あたり費用計算｜プレー代・交通費・飲食込みの総額</title>
+<meta name="description" content="プレー料金・交通費・飲食・ボール代などを入れると、ゴルフ1ラウンドの総額と月・年の見込みを計算。平日・土日の相場目安つき、無料・登録不要。">
+<meta property="og:title" content="ゴルフ1回あたり費用計算｜プレー代・交通費・飲食込みの総額">
+<meta property="og:description" content="プレー料金・交通費・飲食・ボール代などを入れると、ゴルフ1ラウンドの総額と月・年の見込みを計算。平日・土日の相場目安つき、無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/golf-hiyou-keisan/">
+<link rel="canonical" href="https://mexastarted.github.io/golf-hiyou-keisan/">
+<style>:root{--accent:#047857;--soft:#e2f5ec;--bg:#f5fdf9;--ink:#123529;--muted:#5b7a6a;--line:#c3ead6;--card:#fff;--input:#fff;--track:#e2f5ec;--hero:linear-gradient(135deg,#064e3b,#047857 55%,#a3e635);--em:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}.tag{background:var(--accent);color:#fff;font-size:.66rem;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--input);color:var(--ink);font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+button.main{display:block;width:100%;max-width:400px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">GOLF COST</span><h1>ゴルフ1回、総額<em>いくら</em>かかる？</h1><p class="sub">プレー代だけでは終わりません。交通費や飲食まで入れた1回の総額を出します。</p>
+<a class="cta" href="#tool">無料で計算する</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>総額計算</b><span>結果</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>月・年換算</b><span>対応</span></div></div>
+<section class="card" id="tool"><h2>かかる費用を入れるだけ<span class="tag">約1分</span></h2>
+<div class="grid"><div><label for="play">プレー料金（円・昼食込みならその額）</label><input type="number" id="play" value="12000" min="0" step="1000"></div>
+<div><label for="transport">交通費（円・高速・ガソリン・電車）</label><input type="number" id="transport" value="3000" min="0" step="500"></div>
+<div><label for="food">飲食・売店（円）</label><input type="number" id="food" value="1500" min="0" step="500"></div>
+<div><label for="goods">ボール・消耗品（円）</label><input type="number" id="goods" value="1000" min="0" step="500"></div>
+<div><label for="rental">レンタル・キャディ分担（円）</label><input type="number" id="rental" value="0" min="0" step="500"></div>
+<div><label for="freq">月に何回行くか（回）</label><input type="number" id="freq" value="2" min="0" step="0.5"></div></div>
+<p class="hint" style="text-align:left">目安：関東近郊のセルフ・昼食付きは平日5,000〜15,000円、土日祝10,000〜25,000円ほど。調査では1ラウンド平均約1.7〜1.8万円という結果もあります。</p>
+<button class="main" id="mainBtn">1回あたりの総額を計算する</button><p class="hint">押すとすぐ下に結果が出ます。入力は送信されません。</p></section>
+<section class="card" id="result" aria-live="polite"></section>
+<section class="card"><h2>費用を抑える3つの工夫</h2><ul class="tips"><li><b>平日・午後スルー・早朝</b>同じコースでも曜日と時間帯で料金が大きく変わります。平日や午後スタートは安いプランが多いです。</li><li><b>ボールは事前に用意</b>コースの売店で買い足すと割高になりがちです。初心者は1ラウンドで数個なくすこともあるため、事前に1ダースほど用意すると安心です。</li><li><b>交通費は相乗りで分担</b>高速代とガソリン代を人数で割ると1人あたりが下がります。電車＋クラブバスが使えるコースもあります。</li></ul>
+<p class="note">※相場は地域・季節・コースの格・予約方法で大きく変わります。ゴルフ場利用税の扱いもプランにより異なります。実際の料金は予約時に確認してください。</p></section>
+<section class="card"><h2>よくある質問</h2><ul class="tips"><li><b>初心者の初期費用はどれくらいですか？</b>クラブセットは新品で数万円〜、中古なら2万〜5万円ほどが目安と言われます。シューズ・グローブ・バッグも別にかかります。最初はレンタルで試す方法もあります。</li><li><b>練習場代はどれくらいですか？</b>調査では年間平均5万円前後という結果があります。通う頻度と単価で大きく変わります。</li><li><b>キャディ付きは高いですか？</b>キャディフィーは1組あたりでかかることが多く、4人で割ると1人3,000〜4,000円ほどが目安です。</li></ul></section>
+<script>
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
+function val(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+document.getElementById('mainBtn').addEventListener('click',function(){
+var play=Math.max(0,val('play')),tr=Math.max(0,val('transport')),food=Math.max(0,val('food')),goods=Math.max(0,val('goods')),rent=Math.max(0,val('rental')),freq=Math.max(0,val('freq'));
+var total=play+tr+food+goods+rent,extra=total-play;
+document.getElementById('result').innerHTML='<h2>ゴルフ1回の総額</h2><p class="big">'+yen(total)+'</p>'
++'<div class="row"><span>プレー料金</span><span class="num">'+yen(play)+'</span></div>'
++'<div class="row"><span>プレー代以外（交通・飲食・消耗品等）</span><span class="num">'+yen(extra)+'</span></div>'
++'<div class="row"><span>月換算（月'+freq+'回）</span><span class="num">'+yen(total*freq)+'</span></div>'
++'<div class="row"><span>年換算</span><span class="num">'+yen(total*freq*12)+'</span></div>'
++'<p class="note">予約サイトの表示額に、交通費・飲食・ボール補充で4,000〜9,000円ほど上乗せされることが多いです。予算は表示額＋5,000円ほどで見ると安心です。</p>';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+</script>
+
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../koteihi-minaoshi/">固定費見直し診断</a><span class="desc">毎月の固定費の無駄をチェック</span></li><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a><span class="desc">趣味の予算配分を計画</span></li><li><a href="../subsc-tanaoroshi/">サブスク棚卸しチェッカー</a><span class="desc">使っていないサブスクを洗い出し</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../koteihi-minaoshi/">固定費見直し診断</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../koteihi-minaoshi/">固定費見直し診断</a><span class="desc">毎月の固定費の無駄をチェック</span></li><li><a href="../oshikatsu-yosan/">推し活予算プランナー</a><span class="desc">趣味の予算配分を計画</span></li><li><a href="../subsc-tanaoroshi/">サブスク棚卸しチェッカー</a><span class="desc">使っていないサブスクを洗い出し</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["koteihi-minaoshi", "固定費見直し診断"], ["oshikatsu-yosan", "推し活予算プランナー"], ["subsc-tanaoroshi", "サブスク棚卸しチェッカー"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜結果は入力条件での概算です</footer>
+</div>
+<div class="sticky"><span class="sum">入力6つ・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で計算する</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='golf-hiyou-keisan';
+/* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」）
+   - ?nocount=1 で開くと、このブラウザ（このオリジン）では以降ずっと数えない
+   - ?count=1 で開くと除外を解除し、その訪問から数える
+   - 自動化ブラウザ（navigator.webdriver / HeadlessChrome）も数えない
+   除外時はビーコンを一切送信せず、visitor_id や「新規」フラグも作らない。 */
+function saParam(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function saOn(v){return v==='1'||v==='true';}
+try{
+  if(saOn(saParam('count'))){try{localStorage.removeItem('sa_nocount');}catch(e){}}
+  else if(saOn(saParam('nocount'))){try{localStorage.setItem('sa_nocount','1');}catch(e){}}
+}catch(e){}
+var saExcluded=false;
+try{if(localStorage.getItem('sa_nocount')==='1')saExcluded=true;}catch(e){}
+if(saOn(saParam('nocount')))saExcluded=true;
+try{if(navigator.webdriver===true)saExcluded=true;}catch(e){}
+try{if(/HeadlessChrome/i.test(navigator.userAgent||''))saExcluded=true;}catch(e){}
+if(saExcluded)return;
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>
