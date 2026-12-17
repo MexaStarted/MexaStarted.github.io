@@ -31930,5 +31930,18 @@ html body #scr-event #ev-body.ev-has-nodes>.ev-node{flex:1 1 auto!important;min-
 .sg-head .sg-wallet{margin-left:auto!important;max-width:100%!important;box-sizing:border-box!important}
 .sg-head .sg-title{white-space:nowrap!important}
 </style>
+<style id="screen-audit-fix3-20261217-css">
+/* 全画面デバッグ2026-12-17 11:31回: イベント1対1バトル中、両ユニットが近接してカード・名前・HPバーが重なる */
+#ab-field.ev-duel.sg-battling .ab-face img.lr-battle{width:92px!important;height:104px!important}
+#scr-auto #ab-field.ev-duel.ev-battle .ab-unit .ab-name{max-width:124px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:12px!important}
+#scr-auto #ab-field.ev-duel.ev-battle.sg-battling .ab-unit{width:104px!important;margin-left:-52px!important}
+#ab-field.ev-duel.sg-battling .ab-hpwrap{width:92px!important}
+#ab-field.ev-duel.sg-battling .ab-ultwrap{width:76px!important}
+/* 必殺ムービートグル「必殺ムー…」と省略される問題 */
+#bc-ult-toggle{max-width:none!important;flex:0 0 auto!important;font-size:11px!important;padding:6px 10px!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+#bc-ult-toggle small{white-space:nowrap!important;font-size:9px!important}
+/* 畑キャラ選択の絞り込みセレクト文字切れ（LR・XRのみ） */
+#scr-farm select{font-size:12.5px!important;padding-left:8px!important;padding-right:22px!important;max-width:100%!important;box-sizing:border-box!important}
+</style>
 </body>
 </html>
