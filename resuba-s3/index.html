@@ -31971,5 +31971,13 @@ html body #scr-event #ev-body.ev-has-nodes>.ev-node{flex:1 1 auto!important;min-
 #scr-auto #ab-field.ev-duel.ev-battle.sg-battling .ab-unit.ally .ab-name{transform:translateX(-24px)}
 #scr-auto #ab-field.ev-duel.ev-battle.sg-battling .ab-unit.enemy .ab-name{transform:translateX(16px)}
 </style>
+<style id="screen-audit-fix7-20261217-css">
+/* イベント一覧: ev-bodyがblockに戻りorder無効だったためflex復元＋4件目バナー(evn-open)を「イベントについて」より前に固定 */
+html body #scr-event.active #ev-body{display:flex!important;flex-direction:column!important}
+#scr-event #ev-body>*{flex:0 0 auto!important}
+#evn-open{order:4!important}
+#scr-event #ev-body .sg-card{order:5!important}
+#scr-event #ev-body .ev-node{order:6!important}
+</style>
 </body>
 </html>
