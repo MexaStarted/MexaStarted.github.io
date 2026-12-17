@@ -23491,6 +23491,15 @@ function pool(r){
 }
 function pick(r,used){
   var p=pool(r).filter(function(c){return !used[c.id];});
+  /* screen-audit-fix8-20261217: Nは1体しかおらず使い切ると同キャラ4体重複していた。
+     帯のプールを使い切ったら隣の帯（N→R→SR…）から未使用キャラを補い、重複させない */
+  if(!p.length){
+    var order=["N","R","SR","SSR","UR","LR"],idx=order.indexOf(r);
+    for(var k=1;k<order.length&&!p.length;k++){
+      if(idx+k<order.length)p=pool(order[idx+k]).filter(function(c){return !used[c.id];});
+      if(!p.length&&idx-k>=0)p=pool(order[idx-k]).filter(function(c){return !used[c.id];});
+    }
+  }
   if(!p.length)p=pool(r);
   if(!p.length)p=codex().filter(function(c){return c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened";});
   var c=p[Math.floor(Math.random()*p.length)];
@@ -29592,7 +29601,8 @@ document.addEventListener("click",function(e){
 },true);
 /* イベントバトルは絵文字でなくカード画像／立ち絵で表示（再描画のたびに再注入） */
 function evBattleFaces(){
-  if(!window.__EVENT_CH||typeof AB==="undefined"||!AB.units)return;
+  /* evface-leak-fix-20261217: イベント途中離脱で__EVENT_CHが残ると無限城等の全ユニット顔がイベント立ち絵（敵=タケシ等）に上書きされ続けるため、現在の戦闘が当該イベントの時だけ適用する */
+  if(!window.__EVENT_CH||typeof AB==="undefined"||!AB.units||!AB.ep||String(AB.ep.id).indexOf("EVENT-TSUKI-")!==0)return;
   AB.units.forEach(function(u){
     var src=u.side==="ally"
       ?(window.__EVENT_CH===1?"img/event-kusobaka.txt":"img/event-kusobaka-demon.txt")
@@ -29615,7 +29625,7 @@ setInterval(function(){try{evBattleFaces();}catch(e){}},700);
 var cutinFace=document.getElementById("ab-cutin-face");
 if(cutinFace&&window.MutationObserver){
   new MutationObserver(function(){
-    if(!window.__EVENT_CH)return;
+    if(!window.__EVENT_CH||typeof AB==="undefined"||!AB.ep||String(AB.ep.id).indexOf("EVENT-TSUKI-")!==0)return; /* evface-leak-fix-20261217 */
     if(cutinFace.querySelector("img"))return;
     var by=document.getElementById("ab-cutin-by");
     var isEnemy=by&&/鬼大家|タケシ|鬼（R）/.test(by.textContent||"");
@@ -29630,7 +29640,7 @@ if(cutinFace&&window.MutationObserver){
 if(typeof window.__lrUltPlay==="function"&&!window.__lrUltPlay.__evCh1Guard){
   var origUltPlay=window.__lrUltPlay;
   var guardedUltPlay=function(name,title){
-    if(window.__EVENT_CH===1&&name==="jogen-kusobaka")return Promise.resolve(false);
+    if(window.__EVENT_CH===1&&typeof AB!=="undefined"&&AB.ep&&String(AB.ep.id).indexOf("EVENT-TSUKI-")===0&&name==="jogen-kusobaka")return Promise.resolve(false); /* evface-leak-fix-20261217 */
     return origUltPlay.apply(this,arguments);
   };
   guardedUltPlay.__evCh1Guard=true;window.__lrUltPlay=guardedUltPlay;
@@ -30051,7 +30061,7 @@ function applyFaces(c){
   var nm=u.el&&u.el.querySelector(".ab-name");if(nm)nm.textContent=u.name;
  });
 }
-setInterval(function(){try{if(window.__EVENT_ARCHIVE_CH)applyFaces(CH[window.__EVENT_ARCHIVE_CH-1]);}catch(e){}},700);
+setInterval(function(){try{if(window.__EVENT_ARCHIVE_CH&&typeof AB!=="undefined"&&AB.ep&&String(AB.ep.id).indexOf("EVENT-ARCHIVE-")===0)applyFaces(CH[window.__EVENT_ARCHIVE_CH-1]);}catch(e){}},700); /* evface-leak-fix-20261217 */
 /* 一覧に2つ目のバナーを注入（既存イベント描画と競合しない方式） */
 function injectBanner(){
  var body=document.getElementById("ev-body");if(!body)return;
@@ -30264,7 +30274,7 @@ if(typeof window.abDamage==="function"&&!window.abDamage.__evHardfix){
 if(typeof window.__lrUltPlay==="function"&&!window.__lrUltPlay.__evHardfix){
   var origPlay=window.__lrUltPlay;
   var guardedPlay=function(name,title){
-    if(window.__EVENT_CH===1&&String(name).indexOf("kusobaka")>=0)return Promise.resolve(false);
+    if(window.__EVENT_CH===1&&typeof AB!=="undefined"&&AB.ep&&String(AB.ep.id).indexOf("EVENT-TSUKI-")===0&&String(name).indexOf("kusobaka")>=0)return Promise.resolve(false); /* evface-leak-fix-20261217 */
     return origPlay.apply(this,arguments);
   };
   guardedPlay.__evHardfix=true;window.__lrUltPlay=guardedPlay;
@@ -30272,7 +30282,7 @@ if(typeof window.__lrUltPlay==="function"&&!window.__lrUltPlay.__evHardfix){
 if(typeof window.abUlt==="function"&&!window.abUlt.__evHardfix){
   var origUlt=window.abUlt;
   var wrappedUlt=function(u,f){
-    if(window.__EVENT_CH===1&&u&&u.side==="ally"){
+    if(window.__EVENT_CH===1&&typeof AB!=="undefined"&&AB.ep&&String(AB.ep.id).indexOf("EVENT-TSUKI-")===0&&u&&u.side==="ally"){ /* evface-leak-fix-20261217 */
       var prev=window.__ultMovieOff;window.__ultMovieOff=true;
       try{return origUlt.apply(this,arguments);}
       finally{setTimeout(function(){window.__ultMovieOff=prev;},50);}
@@ -30285,7 +30295,7 @@ if(typeof window.abUlt==="function"&&!window.abUlt.__evHardfix){
 if(typeof window.playUltMovie==="function"&&!window.playUltMovie.__evHardfix){
   var origMovie=window.playUltMovie;
   var wrappedMovie=function(opts){
-    if(window.__EVENT_CH===1){
+    if(window.__EVENT_CH===1&&typeof AB!=="undefined"&&AB.ep&&String(AB.ep.id).indexOf("EVENT-TSUKI-")===0){ /* evface-leak-fix-20261217 */
       var prev=window.__ultMovieOff;window.__ultMovieOff=true;
       try{return origMovie.apply(this,arguments);}
       finally{setTimeout(function(){window.__ultMovieOff=prev;},50);}
@@ -30730,7 +30740,7 @@ function applyFaces(c){
   var nm=u.el&&u.el.querySelector(".ab-name");if(nm)nm.textContent=u.name;
  });
 }
-setInterval(function(){try{if(window.__EVENT_JOGEN_CH)applyFaces(CH[window.__EVENT_JOGEN_CH-1]);}catch(e){}},700);
+setInterval(function(){try{if(window.__EVENT_JOGEN_CH&&typeof AB!=="undefined"&&AB.ep&&String(AB.ep.id).indexOf("EVENT-JOGEN-")===0)applyFaces(CH[window.__EVENT_JOGEN_CH-1]);}catch(e){}},700); /* evface-leak-fix-20261217 */
 /* 一覧に2つ目のバナーを注入（既存イベント描画と競合しない方式） */
 var __evjInjecting=false;
 function injectBanner(){
