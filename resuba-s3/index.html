@@ -7280,6 +7280,13 @@ function abTakeshiOpening(u){
   if(u.takeshiOpened||!u.alive||AB.over)return;u.takeshiOpened=true;
   abNum(u,"🌟 月の呼吸をマスターする者","buff",{keep:true});
   abLog(u.name+"「月の呼吸をマスターする者」―― 味方への攻撃を全て代わりに受ける。");
+  /* takeshi-opening-movie-20261217: 開幕強制発動の伍ノ型も動画再生（再生中は戦闘停止、終了後に効果。ムービーOFF時は即時発動） */
+  if(!window.__ultMovieOff&&typeof window.__lrUltPlay==="function"&&!AB.over){
+    AB.cutinUntil=performance.now()+120000;
+    var __opDone=function(){AB.cutinUntil=0;if(AB.over||!u.alive)return;abTakeshiSkill5(u,true);};
+    window.__lrUltPlay("jogen-takeshi-skill5","伍ノ型 月魄災禍").then(__opDone).catch(__opDone);
+    return;
+  }
   abTakeshiSkill5(u,true);
 }
 
