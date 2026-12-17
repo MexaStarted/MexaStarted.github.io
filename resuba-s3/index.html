@@ -5919,16 +5919,17 @@ function abSS3Dispel(t){
 }
 /* xr-skill-movie-20261218: たろ承認済み覚醒かえるちゃん／覚醒ウチチン技動画。再生中は戦闘停止、終了後に技効果。ムービーOFF時は即時発動 */
 function abXrSkillMovie(name,title,fn){
-  if(window.__ultMovieOff||typeof window.__lrUltPlay!=="function"||AB.over){fn();return;}
+  if(window.__ultMovieOff||typeof window.__lrUltPlay!=="function"||AB.over){if(!AB.over)fn();return;}
   AB.cutinUntil=performance.now()+120000;
-  var done=function(){AB.cutinUntil=0;if(AB.over)return;fn();};
+  var iv=setInterval(function(){if(AB.over){clearInterval(iv);var sk=document.getElementById("lrult-skip");if(sk)sk.click();}},200); /* xr-skill-movie-20261218: 決着したら動画を閉じて結果画面に重ねない */
+  var done=function(){clearInterval(iv);AB.cutinUntil=0;if(AB.over)return;fn();};
   window.__lrUltPlay(name,title).then(done).catch(done);
 }
 /* 技1「破壊の象徴！超 大玉螺旋丸！」6倍サイズ・攻撃力600,000%・解除・CT5秒 */
 function abSS3Rasengan(u,__movieDone){
   const foes=abAlive(u.side==="ally"?"enemy":"ally");
   if(!foes.length)return;
-  if(!__movieDone){abXrSkillMovie("uchichin-ss3-skill1","破壊の象徴！超 大玉螺旋丸！",()=>{if(u.alive)abSS3Rasengan(u,true);});return;} /* xr-skill-movie-20261218 */
+  if(!__movieDone){abXrSkillMovie("uchichin-ss3-skill1","破壊の象徴！超 大玉螺旋丸！",()=>{if(u.alive){abSS3Rasengan(u,true);u.skillCd=Math.max(u.skillCd||0,1.5);}}) /* xr-skill-movie-20261218: 螺旋丸の着弾前に次技動画を重ねない */;return;} /* xr-skill-movie-20261218 */
   u.ss3RasenganAt=AB.elapsed||0;
   abSS3Voice("skill1");
   const target=foes.slice().sort((a,b)=>Math.hypot(a.x-u.x,(a.y-u.y)*1.35)-Math.hypot(b.x-u.x,(b.y-u.y)*1.35))[0];
@@ -6263,7 +6264,7 @@ function abAwKaeruOdin(u,__movieDone){
   if(u.awKaeruOdinAt!=null&&now<u.awKaeruOdinAt+5)return;
   const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo&&!t.yggTree); /* yggdrasil-tree-hp-20261214 */
   if(!foes.length)return;
-  if(!__movieDone){abXrSkillMovie("kaeruchan-awakened-skill2","真 オーディンソード",()=>{if(u.alive)abAwKaeruOdin(u,true);});return;} /* xr-skill-movie-20261218 */
+  if(!__movieDone){abXrSkillMovie("kaeruchan-awakened-skill2","真 オーディンソード",()=>{if(u.alive){abAwKaeruOdin(u,true);u.skillCd=Math.max(u.skillCd||0,2);}}) /* xr-skill-movie-20261218 */;return;} /* xr-skill-movie-20261218 */
   u.awKaeruOdinAt=now;
   abAwKaeruVoice("skill2");
   const target=foes.slice().sort((a,b)=>b.hp-a.hp)[0];
