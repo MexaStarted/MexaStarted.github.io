@@ -5917,10 +5917,18 @@ function abSS3Dispel(t){
   t.ss3DispelUntil=(AB.elapsed||0)+10;
   abNum(t,"🌀 強化・パッシブ解除（10秒）","debuff",{keep:true});
 }
+/* xr-skill-movie-20261218: たろ承認済み覚醒かえるちゃん／覚醒ウチチン技動画。再生中は戦闘停止、終了後に技効果。ムービーOFF時は即時発動 */
+function abXrSkillMovie(name,title,fn){
+  if(window.__ultMovieOff||typeof window.__lrUltPlay!=="function"||AB.over){fn();return;}
+  AB.cutinUntil=performance.now()+120000;
+  var done=function(){AB.cutinUntil=0;if(AB.over)return;fn();};
+  window.__lrUltPlay(name,title).then(done).catch(done);
+}
 /* 技1「破壊の象徴！超 大玉螺旋丸！」6倍サイズ・攻撃力600,000%・解除・CT5秒 */
-function abSS3Rasengan(u){
+function abSS3Rasengan(u,__movieDone){
   const foes=abAlive(u.side==="ally"?"enemy":"ally");
   if(!foes.length)return;
+  if(!__movieDone){abXrSkillMovie("uchichin-ss3-skill1","破壊の象徴！超 大玉螺旋丸！",()=>{if(u.alive)abSS3Rasengan(u,true);});return;} /* xr-skill-movie-20261218 */
   u.ss3RasenganAt=AB.elapsed||0;
   abSS3Voice("skill1");
   const target=foes.slice().sort((a,b)=>Math.hypot(a.x-u.x,(a.y-u.y)*1.35)-Math.hypot(b.x-u.x,(b.y-u.y)*1.35))[0];
@@ -5963,9 +5971,10 @@ function abSS3Rasengan(u){
   setTimeout(finish,900);
 }
 /* 技2「世界を断つ攻撃！オメガかめはめ波」6倍サイズ・1秒5回×10秒=50ヒット・1ヒット攻撃力2,000,000%・CT5秒（終了後） */
-function abSS3Kamehameha(u){
+function abSS3Kamehameha(u,__movieDone){
   const foes0=abAlive(u.side==="ally"?"enemy":"ally");
   if(!foes0.length||u.ss3KameActive)return;
+  if(!__movieDone){abXrSkillMovie("uchichin-ss3-skill2","世界を断つ攻撃！オメガかめはめ波",()=>{if(u.alive)abSS3Kamehameha(u,true);});return;} /* xr-skill-movie-20261218 */
   u.ss3KameActive=true;
   abSS3Voice("skill2");
   u.x=u.side==="ally"?8:92;u.y=80;abPlace(u);abNum(u,"🐄 ワープ","buff");
@@ -6165,8 +6174,9 @@ function abAwKaeruTreeHit(tree,dealt,src){
   abUpdateBars();abCheckEnd();
 }
 /* yggdrasil-tree-hp-20261214: クールタイム30秒後の再発動（再び99%封印＋世界樹HP再設定） */
-function abAwKaeruRecast(u){
+function abAwKaeruRecast(u,__movieDone){
   if(!u.alive||AB.over)return;
+  if(!__movieDone){abXrSkillMovie("kaeruchan-awakened-skill1","仙法 ユグドラシル",()=>abAwKaeruRecast(u,true));return;} /* xr-skill-movie-20261218 */
   const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo&&!t.yggTree);
   abAwKaeruVoice("skill1");
   abLog(u.name+"「仙法 ユグドラシル」再発動―― 世界樹が再びそびえ、敵全員の攻撃力を再び99%封印する！");
@@ -6201,8 +6211,9 @@ function abAwKaeruSeal(u,t){ if(typeof abIsGodDev==="function"&&abIsGodDev(t)){a
   if(!(AB.earthSuppress>0)&&typeof abEarthCounter==="function")abEarthCounter(u,_earthBefore,"ユグドラシルの攻撃力封印"); /* earth1995-developer-implement-20261215 */
 }
 /* 開幕：無限月読（パッシブ書き換え1分）＋仙法ユグドラシル（攻撃力99%封印） */
-function abAwKaeruOpening(u){
+function abAwKaeruOpening(u,__movieDone){
   if(u.awKaeruOpened||!u.alive||AB.over)return;
+  if(!__movieDone){abXrSkillMovie("kaeruchan-awakened-skill1","仙法 ユグドラシル",()=>abAwKaeruOpening(u,true));return;} /* xr-skill-movie-20261218: 開幕ユグドラシル動画→無限月読／封印 */
   u.awKaeruOpened=true;
   const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo&&!t.yggTree); /* yggdrasil-tree-hp-20261214 */
   abAwKaeruVoice("skill1");
@@ -6234,7 +6245,7 @@ function abAwKaeruOpening(u){
 /* 開幕順序：覚醒ウチチンの必殺技を優先し、その後に無限月読／ユグドラシル */
 function abAwKaeruOpeningScheduled(u){
   if(u.awKaeruScheduled)return;u.awKaeruScheduled=true;
-  const enemySS3=AB.units.some(x=>x.alive&&x.side!==u.side&&typeof abIsSS3==="function"&&abIsSS3(x));
+  const enemySS3=AB.units.some(x=>x.alive&&typeof abIsSS3==="function"&&abIsSS3(x)); /* xr-skill-movie-20261218: 味方覚醒ウチチン必殺ムービーとも順序を保つ */
   if(!enemySS3){abAwKaeruOpening(u);return;}
   abLog(u.name+" は覚醒ウチチンの必殺技の後に「無限月読」を発動する…");
   let waited=0;
@@ -6247,11 +6258,12 @@ function abAwKaeruOpeningScheduled(u){
   setTimeout(wait,60);
 }
 /* 技2「真 オーディンソード」：左上へ瞬間移動→最もHPの多い敵へ、封印攻撃力200%×10回・CT5秒 */
-function abAwKaeruOdin(u){
+function abAwKaeruOdin(u,__movieDone){
   const now=AB.elapsed||0;
   if(u.awKaeruOdinAt!=null&&now<u.awKaeruOdinAt+5)return;
   const foes=abAlive(u.side==="ally"?"enemy":"ally").filter(t=>!t.kaeruSusanoo&&!t.yggTree); /* yggdrasil-tree-hp-20261214 */
   if(!foes.length)return;
+  if(!__movieDone){abXrSkillMovie("kaeruchan-awakened-skill2","真 オーディンソード",()=>{if(u.alive)abAwKaeruOdin(u,true);});return;} /* xr-skill-movie-20261218 */
   u.awKaeruOdinAt=now;
   abAwKaeruVoice("skill2");
   const target=foes.slice().sort((a,b)=>b.hp-a.hp)[0];
@@ -21079,7 +21091,7 @@ function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.i
 /* ---- LR ult real movie ---- */
 var MOVIES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt?v=20261218xrmovie','kaeruchan-awakened':'ult/kaeruchan-awakened.txt?v=20261218xrmovie','kaeruchan-awakened-skill1':'ult/kaeruchan-awakened-skill1.txt?v=20261218xrmovie','kaeruchan-awakened-skill2':'ult/kaeruchan-awakened-skill2.txt?v=20261218xrmovie','uchichin-ss3-skill1':'ult/uchichin-ss3-skill1.txt?v=20261218xrmovie','uchichin-ss3-skill2':'ult/uchichin-ss3-skill2.txt?v=20261218xrmovie', /* xr-skill-movie-20261218 */'jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 function mapMovie(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts.face||'');
  if(opts.movie&&MOVIES[opts.movie])return opts.movie;
  if(/みんなを守る/.test(t))return 'uchichin-ss3';
@@ -22277,7 +22289,7 @@ details.dbg-fold{display:none!important}
 if(window.__lrUltFix)return;window.__lrUltFix=true;
 var FILES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt','kaeruchan-awakened':'ult/kaeruchan-awakened.txt','jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt?v=20261218xrmovie','kaeruchan-awakened':'ult/kaeruchan-awakened.txt?v=20261218xrmovie','kaeruchan-awakened-skill1':'ult/kaeruchan-awakened-skill1.txt?v=20261218xrmovie','kaeruchan-awakened-skill2':'ult/kaeruchan-awakened-skill2.txt?v=20261218xrmovie','uchichin-ss3-skill1':'ult/uchichin-ss3-skill1.txt?v=20261218xrmovie','uchichin-ss3-skill2':'ult/uchichin-ss3-skill2.txt?v=20261218xrmovie', /* xr-skill-movie-20261218 */'jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 var BY_ID={'the-dev':'the-dev','x-the-dev':'the-dev',pien:'pienters','x-pien':'pienters',pienters:'pienters','x-pienters':'pienters',
  kaeru:'kaeru','frog-true':'kaeru','x-frog-true':'kaeru',neko:'neko','cat-eden':'neko','x-cat-eden':'neko',
  michael:'michael','x-michael':'michael',tamura:'tamura','x-tamura':'tamura',salmon:'salmon','x-salmon':'salmon',
