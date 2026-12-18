@@ -74,7 +74,7 @@ for(var i=0;i<26;i++){ctx.beginPath();ctx.arc((i*173)%1080,(i*311)%1080,14+(i%5)
 ctx.textAlign='center';ctx.fillStyle='#fff';
 ctx.font='bold 64px sans-serif';ctx.fillText(name+'の誕生日まで',540,300);
 if(days===0){ctx.font='bold 150px sans-serif';ctx.fillText('今日が',540,520);ctx.fillText('誕生日！',540,700);}
-else{ctx.font='bold 300px sans-serif';ctx.fillText('あと'+days+'日',540,640);}
+else{var txt='あと'+days+'日';var fs=300;ctx.font='bold '+fs+'px sans-serif';while(ctx.measureText(txt).width>940&&fs>80){fs-=10;ctx.font='bold '+fs+'px sans-serif';}ctx.fillText(txt,540,640);}
 ctx.font='56px sans-serif';ctx.fillText(m+'月'+d+'日',540,800);
 ctx.font='40px sans-serif';ctx.globalAlpha=.85;ctx.fillText('mexastarted.github.io/birthday-countdown-maker',540,990);ctx.globalAlpha=1;
 cv.style.display='block';
