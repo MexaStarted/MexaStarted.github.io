@@ -31506,10 +31506,11 @@ function injectBanner(){
  if(document.getElementById("evn-open"))return;
  var s=evState(),cleared=s.eventNeo.cleared||{};
  var done=CH.filter(function(c){return cleared[c.id];}).length;
- var b=document.createElement("button");b.className="ev-banner";b.id="evn-open";b.style.marginTop="12px";
- b.innerHTML='<img data-evn-img="img/event-neo-banner-v2.txt" alt=""><span class="ev-badge">開催中</span><span class="ev-shade"></span><span class="ev-tx"><b>ウチチンウォーズ 外伝 全ての悪意を孕む者</b><small>主人公ウチチン・全9章・ラスボスNEO ／ クリア '+done+' / 9</small></span>';
+ var b=document.createElement("button");b.className="ev-banner ev-locked";b.id="evn-open";b.style.marginTop="12px";
+ /* 2026-12-19 たろ指示: ウチチンウォーズ外伝は今後追加予定のためロック表示（進行データeventNeoは保持） */
+ b.disabled=true;b.setAttribute("aria-disabled","true");b.style.cursor="default";b.style.opacity=".78";b.style.pointerEvents="none";
+ b.innerHTML='<img data-evn-img="img/event-neo-banner-v2.txt" alt="" style="filter:brightness(.5) saturate(.55)"><span class="ev-badge" style="background:#3a3f52">COMING SOON</span><span class="ev-shade"></span><span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);width:54px;height:54px;border-radius:50%;background:rgba(10,12,20,.72);border:2px solid rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2" fill="rgba(255,255,255,.18)"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.2" r="1.6" fill="#fff" stroke="none"/></svg></span><span class="ev-tx"><b>ウチチンウォーズ 外伝 全ての悪意を孕む者</b><small>COMING SOON ／ 主人公ウチチン・全9章・ラスボスNEO</small></span>';
  body.appendChild(b);imgLoad(body);
- b.addEventListener("click",function(){renderMap();});
 }
 setInterval(function(){try{injectBanner();}catch(e){}},500);
 document.addEventListener("click",function(e){
