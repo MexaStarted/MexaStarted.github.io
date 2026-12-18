@@ -32231,5 +32231,131 @@ setInterval(function(){try{if(typeof AB!=="undefined"&&AB&&AB.units&&!AB.over)su
 window.__GOKUSHIN={castRinne:castRinne,castEnkan:castEnkan,tryCast:tryCast,ownedLRIds:ownedLRIds};
 })();
 </script>
+<!-- tsuki-final-movie-20261218: タケシイベント最終章バトル後90秒動画（スキップ可→後半会話劇） -->
+<style id="tsuki-final-movie-style">
+#tfm-overlay{position:fixed;inset:0;z-index:99999;background:#000;display:none;align-items:center;justify-content:center}
+#tfm-overlay.on{display:flex}
+#tfm-video{width:100%;height:100%;object-fit:contain;background:#000}
+#tfm-skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;min-width:104px;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,233,168,.9);background:rgba(0,0,0,.62);color:#ffe9a8;font:900 15px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#tfm-skip:active{transform:scale(.95)}
+#tfm-sound{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.62);color:#fff;font:900 14px system-ui,sans-serif;cursor:pointer;display:none;touch-action:manipulation}
+#tfm-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ffe9a8;font:900 16px system-ui,sans-serif;text-shadow:0 2px 12px #000;display:none;text-align:center}
+#tfm-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22)}
+#tfm-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b18cff,#ffd94d)}
+</style>
+<script>
+(function(){try{
+if(window.__TFM)return;
+var PARTS=[];for(var pi=1;pi<=12;pi++)PARTS.push("movie/kusobaka-vs-takeshi-90s-"+(pi<10?"0":"")+pi+".txt?v=20261218");var blobUrl=null,loadPromise=null;
+var overlay=null,video=null,skipBtn=null,soundBtn=null,loadEl=null,barEl=null,playing=false,preloaded=false;
+function isMuted(){try{if(window.SG_UPGRADE52&&SG_UPGRADE52.settings)return !!SG_UPGRADE52.settings().muted;}catch(e){}
+ try{return !!muted;}catch(e){return false;}}
+function build(){
+ if(overlay)return;
+ overlay=document.createElement("div");overlay.id="tfm-overlay";overlay.setAttribute("aria-hidden","true");
+ overlay.innerHTML='<video id="tfm-video" playsinline webkit-playsinline preload="auto"></video>'+
+  '<div id="tfm-loading">ムービー読込中…</div>'+
+  '<button id="tfm-sound" type="button">🔊 音を出す</button>'+
+  '<button id="tfm-skip" type="button">スキップ ≫</button>'+
+  '<div id="tfm-bar"><i></i></div>';
+ document.body.appendChild(overlay);
+ video=overlay.querySelector("#tfm-video");
+ skipBtn=overlay.querySelector("#tfm-skip");
+ soundBtn=overlay.querySelector("#tfm-sound");
+ loadEl=overlay.querySelector("#tfm-loading");
+ barEl=overlay.querySelector("#tfm-bar i");
+}
+function loadBlob(){
+ if(blobUrl)return Promise.resolve(blobUrl);
+ if(loadPromise)return loadPromise;
+ loadPromise=Promise.all(PARTS.map(function(u){return fetch(u,{cache:"force-cache"}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text();});}))
+ .then(function(parts){
+  var b64=parts.join("").replace(/\s+/g,"");
+  var bin=atob(b64);var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  blobUrl=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
+  return blobUrl;
+ });
+ return loadPromise;
+}
+function preload(){
+ if(preloaded)return;preloaded=true;build();
+ loadBlob().then(function(u){if(video&&!video.getAttribute("src")){video.src=u;try{video.load();}catch(e){}}}).catch(function(){});
+}
+function play(after){
+ if(playing){if(after)after();return;}
+ playing=true;build();
+ var done=false;
+ function finish(){
+  if(done)return;done=true;playing=false;
+  try{video.pause();}catch(e){}
+  overlay.classList.remove("on");overlay.setAttribute("aria-hidden","true");
+  loadEl.style.display="none";soundBtn.style.display="none";
+  if(after)after();
+ }
+ skipBtn.onclick=function(){finish();};
+ soundBtn.onclick=function(){video.muted=false;video.volume=0.95;soundBtn.style.display="none";};
+ video.onended=finish;
+ video.onerror=finish;
+ video.onwaiting=function(){loadEl.style.display="block";};
+ video.onplaying=function(){loadEl.style.display="none";};
+ video.ontimeupdate=function(){if(video.duration>0)barEl.style.width=Math.min(100,video.currentTime/video.duration*100)+"%";};
+ overlay.classList.add("on");overlay.setAttribute("aria-hidden","false");
+ loadEl.style.display="block";barEl.style.width="0";
+ var wantMute=isMuted();
+ video.muted=wantMute;video.volume=0.95;
+ loadBlob().then(function(u){
+  if(done)return;
+  if(!video.getAttribute("src"))video.src=u;
+  try{video.currentTime=0;}catch(e){}
+  var p=video.play();
+  if(p&&p.catch)p.catch(function(){
+   video.muted=true;
+   if(!wantMute)soundBtn.style.display="block";
+   var p2=video.play();
+   if(p2&&p2.catch)p2.catch(function(){finish();});
+  });
+ }).catch(function(){finish();});
+}
+window.__TFM={play:play,preload:preload};
+/* 最終章バトル開始時に先読みして、終了直後にすぐ再生できるようにする */
+if(typeof initAutoBattle==="function"&&!initAutoBattle.__tfmWrapped){
+ var origInit=initAutoBattle;
+ var wrappedInit=function(ep,demo){
+  var r=origInit(ep,demo);
+  try{if(ep&&ep.id==="EVENT-TSUKI-3")preload();}catch(e){}
+  return r;
+ };
+ wrappedInit.__tfmWrapped=true;initAutoBattle=wrappedInit;window.initAutoBattle=wrappedInit;
+}
+/* 最終章勝利時: 結果表示直後に動画→後半会話劇→既存の報酬フロー */
+if(typeof abFinish==="function"&&!abFinish.__tfmWrapped){
+ var origFinish=abFinish;
+ var wrappedFinish=function(result){
+  var r=origFinish(result);
+  try{
+   var ep=(typeof AB!=="undefined"&&AB)?AB.ep:null;
+   if(result==="win"&&ep&&ep.id==="EVENT-TSUKI-3"){
+    var btn=document.getElementById("ab-result-btn");
+    var started=false;
+    var go=function(){
+     if(started)return;started=true;
+     var res=document.getElementById("ab-result");
+     if(res)res.classList.remove("on");
+     play(function(){
+      try{BGM.setMode("story");}catch(e){}
+      playStory(ep.post,"POST ― 戦闘後",function(){try{BGM.setMode("story");}catch(e){}showEnding(ep);});
+     });
+    };
+    if(btn){btn.textContent="ムービーへ ▶";btn.onclick=go;}
+    setTimeout(go,1400);
+   }
+  }catch(e){}
+  return r;
+ };
+ wrappedFinish.__tfmWrapped=true;abFinish=wrappedFinish;window.abFinish=wrappedFinish;
+}
+}catch(e){try{console.error("tsuki-final-movie",e);}catch(_){}}})();
+</script>
 </body>
 </html>
