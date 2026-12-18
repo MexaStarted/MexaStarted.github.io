@@ -21092,7 +21092,7 @@ function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.i
 /* ---- LR ult real movie ---- */
 var MOVIES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt?v=20261218xrmovie','kaeruchan-awakened':'ult/kaeruchan-awakened.txt?v=20261218xrmovie','kaeruchan-awakened-skill1':'ult/kaeruchan-awakened-skill1.txt?v=20261218xrmovie','kaeruchan-awakened-skill2':'ult/kaeruchan-awakened-skill2.txt?v=20261218xrmovie','uchichin-ss3-skill1':'ult/uchichin-ss3-skill1.txt?v=20261218xrmovie','uchichin-ss3-skill2':'ult/uchichin-ss3-skill2.txt?v=20261218xrmovie', /* xr-skill-movie-20261218 */'jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt?v=20261218xrmovie','kaeruchan-awakened':'ult/kaeruchan-awakened.txt?v=20261218xrmovie','kaeruchan-awakened-skill1':'ult/kaeruchan-awakened-skill1.txt?v=20261218xrmovie','kaeruchan-awakened-skill2':'ult/kaeruchan-awakened-skill2.txt?v=20261218xrmovie','uchichin-ss3-skill1':'ult/uchichin-ss3-skill1.txt?v=20261218xrmovie','uchichin-ss3-skill2':'ult/uchichin-ss3-skill2.txt?v=20261218xrmovie','kaeruchan-awakened-gokushin':'ult/kaeruchan-awakened-gokushin.txt?v=20261218gokushin','uchichin-ss3-gokushin':'ult/uchichin-ss3-gokushin.txt?v=20261218gokushin', /* gokushin-20261218 */ /* xr-skill-movie-20261218 */'jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 function mapMovie(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts.face||'');
  if(opts.movie&&MOVIES[opts.movie])return opts.movie;
  if(/みんなを守る/.test(t))return 'uchichin-ss3';
@@ -22290,7 +22290,7 @@ details.dbg-fold{display:none!important}
 if(window.__lrUltFix)return;window.__lrUltFix=true;
 var FILES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt?v=20261218xrmovie','kaeruchan-awakened':'ult/kaeruchan-awakened.txt?v=20261218xrmovie','kaeruchan-awakened-skill1':'ult/kaeruchan-awakened-skill1.txt?v=20261218xrmovie','kaeruchan-awakened-skill2':'ult/kaeruchan-awakened-skill2.txt?v=20261218xrmovie','uchichin-ss3-skill1':'ult/uchichin-ss3-skill1.txt?v=20261218xrmovie','uchichin-ss3-skill2':'ult/uchichin-ss3-skill2.txt?v=20261218xrmovie', /* xr-skill-movie-20261218 */'jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt?v=20261218xrmovie','kaeruchan-awakened':'ult/kaeruchan-awakened.txt?v=20261218xrmovie','kaeruchan-awakened-skill1':'ult/kaeruchan-awakened-skill1.txt?v=20261218xrmovie','kaeruchan-awakened-skill2':'ult/kaeruchan-awakened-skill2.txt?v=20261218xrmovie','uchichin-ss3-skill1':'ult/uchichin-ss3-skill1.txt?v=20261218xrmovie','uchichin-ss3-skill2':'ult/uchichin-ss3-skill2.txt?v=20261218xrmovie','kaeruchan-awakened-gokushin':'ult/kaeruchan-awakened-gokushin.txt?v=20261218gokushin','uchichin-ss3-gokushin':'ult/uchichin-ss3-gokushin.txt?v=20261218gokushin', /* gokushin-20261218 */ /* xr-skill-movie-20261218 */'jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt'} /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 var BY_ID={'the-dev':'the-dev','x-the-dev':'the-dev',pien:'pienters','x-pien':'pienters',pienters:'pienters','x-pienters':'pienters',
  kaeru:'kaeru','frog-true':'kaeru','x-frog-true':'kaeru',neko:'neko','cat-eden':'neko','x-cat-eden':'neko',
  michael:'michael','x-michael':'michael',tamura:'tamura','x-tamura':'tamura',salmon:'salmon','x-salmon':'salmon',
@@ -32002,5 +32002,233 @@ html body #scr-event.active #ev-body{display:flex!important;flex-direction:colum
 #scr-event #ev-body .sg-card{order:5!important}
 #scr-event #ev-body .ev-node{order:6!important}
 </style>
+<style id="gokushin-20261218-css">
+#ab-field.enkan-arrows{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:23}
+#ab-field.enkan-arrows i{position:absolute;top:-12%;width:3px;height:84px;border-radius:2px;background:linear-gradient(180deg,transparent,#fff7cc,#ffd94d);opacity:0;will-change:transform,opacity;animation:enkanArrowFall 1s linear infinite}
+@keyframes enkanArrowFall{0%{transform:translateY(0) rotate(12deg);opacity:0}12%{opacity:.95}88%{opacity:.95}100%{transform:translateY(560px) rotate(12deg);opacity:0}}
+#ab-field.enkan-arrows.paused i{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){#ab-field.enkan-arrows i{animation:none;opacity:.35}}
+</style>
+<script>
+/* gokushin-20261218: 極神秘奥義（覚醒かえるちゃん／覚醒ウチチン、たろ承認済み）
+共通: バトル20秒超え＋必殺ゲージMAXで発動、1バトル1回、動画あり */
+(function(){
+"use strict";
+function isKaeru(u){return typeof abIsAwKaeru==="function"&&abIsAwKaeru(u);}
+function isUchi(u){return typeof abIsSS3==="function"&&abIsSS3(u);}
+function log(m){try{abLog(m);}catch(e){}}
+function num(u,t,c){try{abNum(u,t,c||"crit",{keep:true});}catch(e){}}
+
+/* キャラ詳細に極神秘奥義の説明を追加 */
+try{
+var descs={
+"kaeruchan-awakened":" バトル20秒超え＋必殺ゲージMAXで発動可能、バトル中1度のみ。所持LRキャラをランダムで10体、味方として召喚する。召喚されたキャラは常時無敵でパッシブは無効化される。覚醒かえるちゃんが死亡したら召喚キャラも全員死亡する。",
+"uchichin-ss3":" バトル20秒超え＋必殺ゲージMAXで発動可能、バトル中1度のみ。自身のHPを0にし、フィールド全キャラの攻撃力を永久0に固定し続ける。毎秒、光の矢が画面内のランダム位置に数百個降り、当たったキャラは味方HP20%・敵40%削れる（運次第で全滅もあり得る）。全キャラに円環の理デバフを永久付与し、デバフ持ちはHP0で敵チームとして復活する（技使用不可、復活時もデバフ付与、復活は1体につき最大3回まで）。"
+};
+Object.keys(descs).forEach(function(id){
+var c=(window.SG&&SG.CODEX)&&SG.CODEX.find(function(x){return x.id===id;});
+if(c&&c.skills&&c.skills.length){
+var last=c.skills[c.skills.length-1];
+if(last.d.indexOf("極神秘奥義")<0)last.d+=descs[id];
+}
+});
+}catch(e){}
+
+/* ---- 外道・輪廻天生の術 ---- */
+function ownedLRIds(){
+var ids=[];
+try{
+if(typeof ownedChars==="function"&&typeof charRarity==="function")
+ids=ownedChars().filter(function(id){return charRarity(id)==="LR";});
+}catch(e){}
+if(!ids.length&&typeof CODEX!=="undefined")
+ids=CODEX.filter(function(c){return c.rarity==="LR";}).map(function(c){return c.id;});
+return ids;
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function castRinne(u){
+var pool=ownedLRIds();
+if(!pool.length){log(u.name+"「外道・輪廻天生の術」― 蘇らせるLRがいない…");return;}
+var picks=[];
+while(picks.length<10)picks=picks.concat(shuffle(pool));
+picks=picks.slice(0,10);
+var names=[];
+picks.forEach(function(cid,i){
+var abId=(window.__AB_ID&&window.__AB_ID[cid])||"dev";
+var s;
+try{s=abMakeUnit(abId,u.side,30+AB.units.length,AB.cfg||{});}
+catch(e){return;}
+var c=(window.SG&&SG.CODEX)?SG.CODEX.find(function(x){return x.id===cid;}):null;
+if(c){s.name=c.name;s.emoji=c.emoji;}
+s.sgCharId=cid;s.sgCodexId=cid;
+s.gokushinSummon=true;s.gokushinOwner=u;
+s.sgOpened=true;s.passiveOffT=1e9;
+s.sgProfile={passive:{name:"外道・輪廻天生（パッシブ無効）",type:"none",value:0},skillFx:[],ultFx:[]};
+s.sgFx=[{k:"invuln",key:"gokushin-invuln",left:99999,icon:"⚰️",label:"無敵（輪廻天生）",src:u,value:0}];
+s.sgPassiveState={timer:0,cleanseT:0,shieldT:0,growth:0,allyDeath:0,guardUsed:false,reviveUsed:false,chainCd:0,counterCd:0};
+s.ultGauge=0;s.skillCd=2+i*0.7;s.cd=0.5+i*0.15;
+var col=i%5,row=Math.floor(i/5);
+s.x=u.side==="ally"?10+col*9:90-col*9;
+s.y=22+row*34+(col%2)*8;
+s.homeX=s.x;s.homeY=s.y;
+AB.units.push(s);
+if(typeof abKaeruMakeEl==="function")abKaeruMakeEl(s,null,"gokushin-summon");
+if(s.el){
+s.el.style.filter="saturate(.55) hue-rotate(35deg) drop-shadow(0 0 10px rgba(199,125,255,.9))";
+try{s.el.animate([{transform:"scale(.3)",opacity:0},{transform:"scale(1.12)",opacity:1,offset:.6},{transform:"scale(1)",opacity:1}],{duration:620,easing:"ease-out"});}catch(e){}
+}
+names.push(s.name);
+});
+num(u,"⚰️ 外道・輪廻天生の術！LR10体召喚","crit");
+log(u.name+" 極神秘奥義「外道・輪廻天生の術」！！棺から"+names.join("、")+" がツギハギだらけで蘇った！（常時無敵・パッシブ無効）");
+try{sfx.ult();}catch(e){}
+try{abUpdateBars();abUpdatePower();}catch(e){}
+}
+
+/* ---- 円環の理 ---- */
+function applyEnkanDebuff(t){
+t.enkanDebuff=true;
+if(!t.sgFx)t.sgFx=[];
+if(!t.sgFx.some(function(f){return f.key==="enkan-kotowari";}))
+t.sgFx.push({k:"status",status:"enkan",key:"enkan-kotowari",left:99999,icon:"⭕",label:"円環の理",src:null,value:0});
+}
+function arrowRainOn(){
+var field=document.getElementById("ab-field");
+if(!field||field.querySelector(".enkan-arrows"))return;
+var ov=document.createElement("div");
+ov.className="enkan-arrows";ov.setAttribute("aria-hidden","true");
+var html="";
+for(var i=0;i<80;i++){
+html+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()).toFixed(2)+'s;animation-duration:'+(0.7+Math.random()*0.6).toFixed(2)+'s"></i>';
+}
+ov.innerHTML=html;
+field.appendChild(ov);
+if(typeof IntersectionObserver!=="undefined"){
+var io=new IntersectionObserver(function(en){
+ov.classList.toggle("paused",!(en[0]&&en[0].isIntersecting)||document.hidden);
+});
+io.observe(field);ov._io=io;
+}
+}
+function arrowRainOff(){
+var ov=document.querySelector("#ab-field.enkan-arrows");
+if(ov){if(ov._io)ov._io.disconnect();ov.remove();}
+}
+function enkanRevive(t){
+t.enkanReviveCount=(t.enkanReviveCount||0)+1;
+t.side=t.side==="ally"?"enemy":"ally";
+t.alive=true;t.hp=t.maxhp*0.5;t.shield=0;
+t.enkanSkillBan=true;t.skillCd=99999;t.ultGauge=0;
+applyEnkanDebuff(t);
+if(t.el)t.el.classList.remove("dead");
+num(t,"⭕ 円環の理で復活（敵チーム化・技不可）","crit");
+log(t.name+" は円環の理により"+(t.side==="ally"?"味方":"敵")+"チームとして復活した！（技使用不可／復活"+t.enkanReviveCount+"回目）");
+}
+function castEnkan(u){
+AB.enkan={by:u,side:u.side,t:0};
+AB.units.forEach(function(t){
+if(t.yggTree||t.kaeruSusanoo)return;
+t.atk=0;applyEnkanDebuff(t);
+});
+arrowRainOn();
+num(u,"⭕ 円環の理 ― 現実が書き換わる","crit");
+log(u.name+" 極神秘奥義「円環の理」！！全キャラの攻撃力が永久に0となり、光の矢が降り注ぐ！");
+try{sfx.ult();}catch(e){}
+/* 自身のHPを0に → 円環の理デバフで敵チームとして復活 */
+u.hp=0;u.alive=false;
+enkanRevive(u);
+try{abUpdateBars();abUpdatePower();}catch(e){}
+}
+function enkanTick(dt){
+if(!AB.enkan)return;
+if(AB.over){arrowRainOff();return;}
+var ov=document.querySelector("#ab-field.enkan-arrows");
+if(ov)ov.classList.toggle("paused",document.hidden);
+AB.units.forEach(function(t){
+if(t.yggTree||t.kaeruSusanoo)return;
+t.atk=0; /* 攻撃力永久0固定 */
+if(t.alive)applyEnkanDebuff(t);
+if(t.enkanSkillBan){t.skillCd=99999;t.ultGauge=0;}
+});
+AB.enkan.t+=dt;
+while(AB.enkan.t>=1&&!AB.over){
+AB.enkan.t-=1;
+/* 光の矢: 数百個がランダム位置に降る表現として各キャラ35%で命中判定 */
+AB.units.slice().forEach(function(t){
+if(!t.alive||t.yggTree||t.kaeruSusanoo)return;
+if(Math.random()>=0.35)return;
+var frac=(t.side===AB.enkan.side)?0.20:0.40;
+var dmg=t.maxhp*frac;
+t.hp-=dmg;
+num(t,"🏹 光の矢 -"+Math.round(frac*100)+"%","crit");
+if(t.hp<=0){
+t.hp=0;t.alive=false;
+log(t.name+" は光の矢に貫かれた！");
+}
+});
+}
+/* 円環の理デバフ持ちの死亡 → 敵チームとして復活（1体最大3回で無限化防止） */
+AB.units.forEach(function(t){
+if(t.alive||!t.enkanDebuff||t.yggTree||t.kaeruSusanoo||t.kaeruClone)return;
+if(t.sgChikuwaDown)return;
+if((t.enkanReviveCount||0)>=3)return;
+enkanRevive(t);
+});
+try{abUpdateBars();}catch(e){}
+}
+
+/* ---- 共通: 発動判定と召喚消滅 ---- */
+function tryCast(u){
+if(!u.alive||AB.over||u.gokushinUsed||u.gokushinSummon||u.kaeruClone)return false;
+if(!isKaeru(u)&&!isUchi(u))return false;
+if(!((AB.elapsed||0)>20))return false;
+if(!((u.ultGauge||0)>=100))return false;
+u.gokushinUsed=true;u.ultGauge=0;
+if(isKaeru(u)){
+log(u.name+" 極神秘奥義「外道・輪廻天生の術」発動条件を満たした！");
+if(typeof abXrSkillMovie==="function")abXrSkillMovie("kaeruchan-awakened-gokushin","極神秘奥義 外道・輪廻天生の術",function(){if(u.alive)castRinne(u);});
+else castRinne(u);
+}else{
+log(u.name+" 極神秘奥義「円環の理」発動条件を満たした！");
+if(typeof abXrSkillMovie==="function")abXrSkillMovie("uchichin-ss3-gokushin","極神秘奥義 円環の理",function(){if(u.alive)castEnkan(u);});
+else castEnkan(u);
+}
+return true;
+}
+function summonTick(){
+AB.units.forEach(function(s){
+if(!s.gokushinSummon)return;
+/* パッシブ無効・常時無敵を維持（initUnit等の上書き対策） */
+s.passiveOffT=1e9;s.sgOpened=true;s.ultGauge=0;s.skillCd=99999; /* 召喚は通常攻撃のみ（技ムービー連発防止） */
+s.sgProfile={passive:{name:"外道・輪廻天生（パッシブ無効）",type:"none",value:0},skillFx:[],ultFx:[]};
+if(!s.sgFx)s.sgFx=[];
+if(s.alive&&!s.sgFx.some(function(f){return f.key==="gokushin-invuln";}))
+s.sgFx.push({k:"invuln",key:"gokushin-invuln",left:99999,icon:"⚰️",label:"無敵（輪廻天生）",src:s.gokushinOwner,value:0});
+var owner=s.gokushinOwner;
+if(s.alive&&owner&&!owner.alive){
+s.hp=0;s.alive=false;s.enkanDebuff=false;
+num(s,"⚰️ 術者死亡 ― 消滅","immune");
+log(s.name+" は術者の死と共に消滅した…");
+}
+});
+}
+
+var _step=abStep;
+abStep=function(dt){
+if(!AB.over){
+for(var i=0;i<AB.units.length;i++){
+if(tryCast(AB.units[i]))return; /* 動画再生中は戦闘停止（abXrSkillMovie側） */
+}
+}
+_step(dt);
+summonTick();
+enkanTick(dt);
+if(AB.over)arrowRainOff();
+};
+window.abStep=abStep;
+setInterval(function(){try{if(typeof AB!=="undefined"&&AB&&AB.units&&!AB.over)summonTick();}catch(e){}},400); /* ムービー中も術者死亡で消滅 */
+window.__GOKUSHIN={castRinne:castRinne,castEnkan:castEnkan,tryCast:tryCast,ownedLRIds:ownedLRIds};
+})();
+</script>
 </body>
 </html>
