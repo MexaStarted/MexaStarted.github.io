@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>睡眠負債チェッカー｜直近7日の睡眠から不足分と回復の目安を計算</title>
+<meta name="description" content="直近7日の睡眠時間と自分に必要な睡眠時間を入れると、睡眠負債（不足の合計）と、1日30分〜1時間多く寝た場合の回復にかかる日数の目安が分かります。無料・登録不要。">
+<meta property="og:title" content="睡眠負債チェッカー｜直近7日の睡眠から不足分と回復の目安を計算">
+<meta property="og:description" content="直近7日の睡眠時間と自分に必要な睡眠時間を入れると、睡眠負債（不足の合計）と、1日30分〜1時間多く寝た場合の回復にかかる日数の目安が分かります。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/sleep-debt-check/">
+<link rel="canonical" href="https://mexastarted.github.io/sleep-debt-check/">
+<style>:root{--accent:#818cf8;--soft:#2a2750;--bg:#14121f;--ink:#ece9f7;--muted:#a49ec2;--line:#37325a;--card:#201d33;--hero:linear-gradient(135deg,#0f0c29,#302b63 55%,#4f46e5);--em:#c7d2fe}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.15rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:#fff;color:#222;font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{border:1.5px solid var(--line);background:var(--soft);border-radius:999px;padding:9px 16px;font-weight:bold;cursor:pointer;min-height:44px;font-family:inherit}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.main{display:block;width:100%;max-width:420px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0;text-align:center}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+canvas{max-width:100%;height:auto;border-radius:16px;display:block;margin:12px auto}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}.grid3{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">SLEEP DEBT</span><h1>あなたの睡眠負債、<em>何時間</em>たまってる？</h1><p class="sub">直近7日の睡眠時間を入れるだけで、不足の合計と回復の目安が分かります。</p>
+<a class="cta" href="#tool">無料で睡眠負債を計算する</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>7日分</b><span>入力</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>回復目安</b><span>つき</span></div></div>
+<main class="card" id="tool"><h2>直近7日の睡眠時間を入れてください</h2><label for="need">自分に必要な睡眠時間（時間）</label><select id="need"><option value="7">7時間</option><option value="7.5">7.5時間</option><option value="8" selected>8時間</option><option value="8.5">8.5時間</option><option value="9">9時間</option></select>
+<div class="grid" style="margin-top:6px"><div><label for="d1">1日前の睡眠（時間）</label><input id="d1" type="number" inputmode="decimal" value="6" min="0" max="16" step="0.5"></div><div><label for="d2">2日前の睡眠（時間）</label><input id="d2" type="number" inputmode="decimal" value="6.5" min="0" max="16" step="0.5"></div><div><label for="d3">3日前の睡眠（時間）</label><input id="d3" type="number" inputmode="decimal" value="7" min="0" max="16" step="0.5"></div><div><label for="d4">4日前の睡眠（時間）</label><input id="d4" type="number" inputmode="decimal" value="5.5" min="0" max="16" step="0.5"></div><div><label for="d5">5日前の睡眠（時間）</label><input id="d5" type="number" inputmode="decimal" value="6" min="0" max="16" step="0.5"></div><div><label for="d6">6日前の睡眠（時間）</label><input id="d6" type="number" inputmode="decimal" value="8" min="0" max="16" step="0.5"></div><div><label for="d7">7日前の睡眠（時間）</label><input id="d7" type="number" inputmode="decimal" value="7" min="0" max="16" step="0.5"></div></div>
+<button class="main" type="button" id="go">無料で睡眠負債を計算する</button>
+<p class="hint">成人は7〜9時間が推奨されることが多いです。寝床にいた時間ではなく、実際に眠っていた時間で入れてください。</p>
+<div id="result" aria-live="polite"></div></main>
+<section class="card"><h2>睡眠負債の考え方</h2><ul class="tips"><li><b>睡眠負債とは？</b>必要な睡眠時間に対して足りなかった分の積み重ねです。週末に長く寝ても、平日の不足がすべて消えるわけではないとされています。</li><li><b>回復にはどれくらいかかる？</b>不足分を1日30分〜1時間ずつ上乗せして返す計算が目安になります。ただし体の回復は単純な足し算ではないので、数字は計画の目安として見てください。</li><li><b>長く寝ても疲れが取れない場合は？</b>いびきが大きい、朝頭痛がする、日中強い眠気がある場合は、睡眠時無呼吸など別の原因のこともあります。気になる場合は医療機関に相談してください。</li></ul></section>
+<script>document.getElementById('go').addEventListener('click',function(){
+var need=parseFloat(document.getElementById('need').value),debt=0,surplus=0,sum=0,short=0;
+for(var i=1;i<=7;i++){var v=parseFloat(document.getElementById('d'+i).value);if(isNaN(v)||v<0)v=0;if(v>16)v=16;sum+=v;if(v<need){debt+=need-v;short++;}else surplus+=v-need;}
+var avg=sum/7,net=Math.max(0,debt-surplus);
+var level=debt<2?'少なめ':debt<5?'やや多め':debt<10?'多め':'かなり多め';
+var r=document.getElementById('result');
+r.innerHTML='<p class="big">睡眠負債 約'+debt.toFixed(1)+'時間（'+level+'）</p>'
++'<div class="row"><span>7日間の平均睡眠</span><span class="num">'+avg.toFixed(1)+'時間</span></div>'
++'<div class="row"><span>必要時間に届かなかった日</span><span class="num">'+short+'日 / 7日</span></div>'
++'<div class="row"><span>長く寝た分の合計</span><span class="num">'+surplus.toFixed(1)+'時間</span></div>'
++'<div class="row"><span>差し引きの不足（目安）</span><span class="num">'+net.toFixed(1)+'時間</span></div>'
++(debt>0?'<div class="row"><span>毎日+1時間で返すと</span><span class="num">約'+Math.ceil(debt)+'日</span></div><div class="row"><span>毎日+30分で返すと</span><span class="num">約'+Math.ceil(debt*2)+'日</span></div>':'')
++'<p class="note">週末の寝だめだけで一気に戻すより、就寝を30分早める日を続ける方がリズムを崩しにくいとされています。これは診断ではなく、生活を見直すための目安です。</p>';
+r.scrollIntoView({behavior:'smooth'});});</script>
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../suimin-cycle/">睡眠サイクル計算</a><span class="desc">90分周期で起床・就寝時刻を逆算</span></li><li><a href="../screen-time-check/">スマホ使用時間・人生換算チェッカー</a><span class="desc">1日のスマホ時間を人生の年数に換算</span></li><li><a href="../kintore-menu-maker/">筋トレメニュー生成（部位・器具別）</a><span class="desc">部位と器具でメニューを生成</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../suimin-cycle/">睡眠サイクル計算</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../suimin-cycle/">睡眠サイクル計算</a><span class="desc">90分周期で起床・就寝時刻を逆算</span></li><li><a href="../screen-time-check/">スマホ使用時間・人生換算チェッカー</a><span class="desc">1日のスマホ時間を人生の年数に換算</span></li><li><a href="../kintore-menu-maker/">筋トレメニュー生成（部位・器具別）</a><span class="desc">部位と器具でメニューを生成</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["suimin-cycle", "睡眠サイクル計算"], ["screen-time-check", "スマホ使用時間・人生換算チェッカー"], ["kintore-menu-maker", "筋トレメニュー生成（部位・器具別）"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜診断ではなく目安です</footer>
+</div>
+<div class="sticky"><span class="sum">入力7日分・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で睡眠負債を計算する</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='sleep-debt-check';
+/* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」）
+   - ?nocount=1 で開くと、このブラウザ（このオリジン）では以降ずっと数えない
+   - ?count=1 で開くと除外を解除し、その訪問から数える
+   - 自動化ブラウザ（navigator.webdriver / HeadlessChrome）も数えない
+   除外時はビーコンを一切送信せず、visitor_id や「新規」フラグも作らない。 */
+function saParam(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function saOn(v){return v==='1'||v==='true';}
+try{
+  if(saOn(saParam('count'))){try{localStorage.removeItem('sa_nocount');}catch(e){}}
+  else if(saOn(saParam('nocount'))){try{localStorage.setItem('sa_nocount','1');}catch(e){}}
+}catch(e){}
+var saExcluded=false;
+try{if(localStorage.getItem('sa_nocount')==='1')saExcluded=true;}catch(e){}
+if(saOn(saParam('nocount')))saExcluded=true;
+try{if(navigator.webdriver===true)saExcluded=true;}catch(e){}
+try{if(/HeadlessChrome/i.test(navigator.userAgent||''))saExcluded=true;}catch(e){}
+if(saExcluded)return;
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

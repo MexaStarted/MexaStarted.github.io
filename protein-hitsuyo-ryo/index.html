@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>たんぱく質必要量・食事プラン計算｜体重と目的から1日の目安を算出</title>
+<meta name="description" content="体重と目的（維持・筋トレ・減量・増量）を選ぶと、1日に必要なたんぱく質の目安と、卵・鶏むね肉・ヨーグルトなど食品に換算した食事プランを計算。無料・登録不要。">
+<meta property="og:title" content="たんぱく質必要量・食事プラン計算｜体重と目的から1日の目安を算出">
+<meta property="og:description" content="体重と目的（維持・筋トレ・減量・増量）を選ぶと、1日に必要なたんぱく質の目安と、卵・鶏むね肉・ヨーグルトなど食品に換算した食事プランを計算。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/protein-hitsuyo-ryo/">
+<link rel="canonical" href="https://mexastarted.github.io/protein-hitsuyo-ryo/">
+<style>:root{--accent:#ea580c;--soft:#fff1e6;--bg:#faf7f2;--ink:#2b2118;--muted:#8a7a6a;--line:#eadfce;--card:#fff;--hero:linear-gradient(135deg,#7c2d12,#ea580c 55%,#f59e0b);--em:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.15rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:#fff;color:#222;font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{border:1.5px solid var(--line);background:var(--soft);border-radius:999px;padding:9px 16px;font-weight:bold;cursor:pointer;min-height:44px;font-family:inherit}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.main{display:block;width:100%;max-width:420px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0;text-align:center}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+canvas{max-width:100%;height:auto;border-radius:16px;display:block;margin:12px auto}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}.grid3{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">PROTEIN PLAN</span><h1>たんぱく質、<em>1日何グラム</em>とればいい？</h1><p class="sub">体重と目的を選ぶだけで、1日の目安と「食品でいうとどれくらいか」が分かります。</p>
+<a class="cta" href="#tool">無料で必要量を計算する</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>目的別</b><span>4パターン</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>食品換算</b><span>つき</span></div></div>
+<main class="card" id="tool"><h2>体重と目的を入れてください</h2><div class="grid"><div><label for="w">体重（kg）</label><input id="w" type="number" inputmode="decimal" value="60" min="30" max="200" step="0.5"></div>
+<div><label for="goal">目的</label><select id="goal"><option value="1.0">運動はあまりしない（維持）</option><option value="1.6" selected>筋トレ中（筋肉を保つ・増やす土台）</option><option value="2.0">減量中（筋肉を残して絞る）</option><option value="2.2">増量中（多めに）</option></select></div></div>
+<label for="now">今の食事でとれている量（ざっくり・任意）</label><select id="now"><option value="0">分からない</option><option value="50">1日50gくらい</option><option value="70">1日70gくらい</option><option value="90">1日90gくらい</option><option value="110">1日110g以上</option></select>
+<button class="main" type="button" id="go">無料で必要量を計算する</button>
+<p class="hint">目安は体重1kgあたりの係数で計算します。持病がある場合は医師に相談してください。</p>
+<div id="result" aria-live="polite"></div></main>
+<section class="card"><h2>たんぱく質の目安について</h2><ul class="tips"><li><b>係数の根拠は？</b>運動しない人は体重1kgあたり約1.0g（国の推奨量は成人男性65g・女性50gが目安）、筋トレする人は約1.6g前後が研究でよく使われる土台です。減量中は筋肉を保つため多め（約2.0g）が目安になります。</li><li><b>1回でまとめてとってもいい？</b>1日量を3〜4回に分ける方が体に使いやすいとされています。1食あたり20〜40gを目安に、朝・昼・夜＋間食で分けると届きやすくなります。</li><li><b>とりすぎは大丈夫？</b>健康な人では目安の範囲で大きな問題は報告されていませんが、腎臓の病気がある人や健診で腎機能を指摘された人は、増やす前に医師に相談してください。</li></ul></section>
+<script>document.getElementById('go').addEventListener('click',function(){
+var w=parseFloat(document.getElementById('w').value),k=parseFloat(document.getElementById('goal').value),now=parseFloat(document.getElementById('now').value);
+var r=document.getElementById('result');
+if(!w||w<30||w>200){r.innerHTML='<p class="note">体重は30〜200kgの範囲で入れてください。</p>';return;}
+var total=Math.round(w*k),per=Math.round(total/3);
+var foods=[['卵（1個・約6g）',6],['鶏むね肉100g（約23g）',23],['ギリシャヨーグルト100g（約10g）',10],['納豆1パック（約8g）',8],['プロテイン1杯（約20g）',20],['豆腐150g（約10g）',10]];
+var rows=foods.map(function(f){return '<div class="row"><span>'+f[0]+'だけでまかなうと</span><span class="num">約'+(total/f[1]).toFixed(1)+'個分</span></div>';}).join('');
+var gap=now>0?'<div class="row"><span>今との差（あと何g）</span><span class="num">'+Math.max(0,total-now)+'g</span></div>':'';
+r.innerHTML='<p class="big">1日 約'+total+'g</p><p class="small">体重'+w+'kg × '+k.toFixed(1)+'g ／ 1食あたり約'+per+'g × 3食が目安</p>'+gap+rows
++'<p class="note">例：朝＝卵2個＋ヨーグルト、昼＝鶏むね肉100g、夜＝魚や豆腐、足りない分をプロテイン1杯、のように分けると無理なく届きます。あくまで目安で、効果を保証するものではありません。</p>';
+r.scrollIntoView({behavior:'smooth'});});</script>
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../kintore-menu-maker/">筋トレメニュー生成（部位・器具別）</a><span class="desc">部位と器具でメニューを生成</span></li><li><a href="../shohi-calorie/">消費カロリー計算</a><span class="desc">運動・活動の消費カロリーを計算</span></li><li><a href="../marathon-pace-keisan/">マラソン目標タイム・ペース計算</a><span class="desc">目標タイムからペースを逆算</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../kintore-menu-maker/">筋トレメニュー生成（部位・器具別）</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../kintore-menu-maker/">筋トレメニュー生成（部位・器具別）</a><span class="desc">部位と器具でメニューを生成</span></li><li><a href="../shohi-calorie/">消費カロリー計算</a><span class="desc">運動・活動の消費カロリーを計算</span></li><li><a href="../marathon-pace-keisan/">マラソン目標タイム・ペース計算</a><span class="desc">目標タイムからペースを逆算</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["kintore-menu-maker", "筋トレメニュー生成（部位・器具別）"], ["shohi-calorie", "消費カロリー計算"], ["marathon-pace-keisan", "マラソン目標タイム・ペース計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜目安の計算です。持病がある場合は医師に相談してください</footer>
+</div>
+<div class="sticky"><span class="sum">入力2つ・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で必要量を計算する</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='protein-hitsuyo-ryo';
+/* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」）
+   - ?nocount=1 で開くと、このブラウザ（このオリジン）では以降ずっと数えない
+   - ?count=1 で開くと除外を解除し、その訪問から数える
+   - 自動化ブラウザ（navigator.webdriver / HeadlessChrome）も数えない
+   除外時はビーコンを一切送信せず、visitor_id や「新規」フラグも作らない。 */
+function saParam(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function saOn(v){return v==='1'||v==='true';}
+try{
+  if(saOn(saParam('count'))){try{localStorage.removeItem('sa_nocount');}catch(e){}}
+  else if(saOn(saParam('nocount'))){try{localStorage.setItem('sa_nocount','1');}catch(e){}}
+}catch(e){}
+var saExcluded=false;
+try{if(localStorage.getItem('sa_nocount')==='1')saExcluded=true;}catch(e){}
+if(saOn(saParam('nocount')))saExcluded=true;
+try{if(navigator.webdriver===true)saExcluded=true;}catch(e){}
+try{if(/HeadlessChrome/i.test(navigator.userAgent||''))saExcluded=true;}catch(e){}
+if(saExcluded)return;
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

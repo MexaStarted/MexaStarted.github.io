@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>誕生日カウントダウン画像メーカー｜「あと○日」のシェア画像を無料作成</title>
+<meta name="description" content="名前と誕生日（月日）を入れると、次の誕生日まであと何日かを計算し、SNSに貼れるカウントダウン画像（PNG）を作成・保存できます。推しの誕生日にも。無料・登録不要。">
+<meta property="og:title" content="誕生日カウントダウン画像メーカー｜「あと○日」のシェア画像を無料作成">
+<meta property="og:description" content="名前と誕生日（月日）を入れると、次の誕生日まであと何日かを計算し、SNSに貼れるカウントダウン画像（PNG）を作成・保存できます。推しの誕生日にも。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/birthday-countdown-maker/">
+<link rel="canonical" href="https://mexastarted.github.io/birthday-countdown-maker/">
+<style>:root{--accent:#7c3aed;--soft:#f3efff;--bg:#faf7f2;--ink:#2b2118;--muted:#8a7a6a;--line:#eadfce;--card:#fff;--hero:linear-gradient(135deg,#4c1d95,#7c3aed 55%,#ec4899);--em:#fde68a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.15rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:#fff;color:#222;font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{border:1.5px solid var(--line);background:var(--soft);border-radius:999px;padding:9px 16px;font-weight:bold;cursor:pointer;min-height:44px;font-family:inherit}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.main{display:block;width:100%;max-width:420px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0;text-align:center}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+canvas{max-width:100%;height:auto;border-radius:16px;display:block;margin:12px auto}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}.grid3{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">BIRTHDAY COUNTDOWN</span><h1>誕生日まで<em>あと何日</em>、画像にしよう</h1><p class="sub">名前と誕生日を入れると、カウントダウン画像を作って保存できます。推しの誕生日にもどうぞ。</p>
+<a class="cta" href="#tool">無料でカウントダウン画像を作る</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>PNG保存</b><span>対応</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>色</b><span>4パターン</span></div></div>
+<main class="card" id="tool"><h2>名前と誕生日を入れてください</h2><label for="name">名前（推しの名前でもOK）</label><input id="name" type="text" placeholder="例：○○ちゃん" maxlength="20">
+<div class="grid"><div><label for="month">誕生月</label><select id="month"><option value="1">1月</option><option value="2">2月</option><option value="3">3月</option><option value="4">4月</option><option value="5">5月</option><option value="6">6月</option><option value="7">7月</option><option value="8">8月</option><option value="9">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option></select></div><div><label for="day">誕生日</label><select id="day"><option value="1">1日</option><option value="2">2日</option><option value="3">3日</option><option value="4">4日</option><option value="5">5日</option><option value="6">6日</option><option value="7">7日</option><option value="8">8日</option><option value="9">9日</option><option value="10">10日</option><option value="11">11日</option><option value="12">12日</option><option value="13">13日</option><option value="14">14日</option><option value="15">15日</option><option value="16">16日</option><option value="17">17日</option><option value="18">18日</option><option value="19">19日</option><option value="20">20日</option><option value="21">21日</option><option value="22">22日</option><option value="23">23日</option><option value="24">24日</option><option value="25">25日</option><option value="26">26日</option><option value="27">27日</option><option value="28">28日</option><option value="29">29日</option><option value="30">30日</option><option value="31">31日</option></select></div></div><label>画像の色</label><div class="chips" id="colors">
+<button type="button" class="chip on" data-c="0">パープル</button><button type="button" class="chip" data-c="1">ピンク</button><button type="button" class="chip" data-c="2">ブルー</button><button type="button" class="chip" data-c="3">ミント</button></div>
+<canvas id="cv" width="1080" height="1080" style="display:none"></canvas>
+<button class="main" type="button" id="go">無料でカウントダウン画像を作る</button>
+<p class="hint">画像はこの端末の中で作られます。名前が外部に送られることはありません。</p>
+<div id="result" aria-live="polite"></div></main>
+<section class="card"><h2>使い方</h2><ul class="tips"><li><b>画像はどう保存する？</b>「作る」ボタンを押すと画像が表示され、保存用リンクが出ます。スマホでは画像を長押しして保存もできます。</li><li><b>誕生日が今日の場合は？</b>「今日が誕生日！」の画像になります。過ぎた誕生日は来年の誕生日までの日数で計算します。</li><li><b>推しの誕生日に使っていい？</b>個人で楽しむ範囲でどうぞ。公式画像など他人の写真は使わず、名前と日数だけの画像になっています。</li></ul></section>
+<script>var PALETTES=[['#4c1d95','#ec4899'],['#9d174d','#f59e0b'],['#1e3a8a','#06b6d4'],['#065f46','#84cc16']];
+var colorIdx=0;
+document.querySelectorAll('#colors .chip').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('#colors .chip').forEach(function(x){x.classList.remove('on');});b.classList.add('on');colorIdx=parseInt(b.getAttribute('data-c'),10);});});
+document.getElementById('go').addEventListener('click',function(){
+var name=document.getElementById('name').value.trim()||'だれか';
+var m=parseInt(document.getElementById('month').value,10),d=parseInt(document.getElementById('day').value,10);
+var now=new Date();now.setHours(0,0,0,0);
+var next=new Date(now.getFullYear(),m-1,d);
+if(next<now)next=new Date(now.getFullYear()+1,m-1,d);
+var days=Math.round((next-now)/86400000);
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var g=ctx.createLinearGradient(0,0,1080,1080);g.addColorStop(0,PALETTES[colorIdx][0]);g.addColorStop(1,PALETTES[colorIdx][1]);
+ctx.fillStyle=g;ctx.fillRect(0,0,1080,1080);
+ctx.fillStyle='rgba(255,255,255,.14)';
+for(var i=0;i<26;i++){ctx.beginPath();ctx.arc((i*173)%1080,(i*311)%1080,14+(i%5)*10,0,7);ctx.fill();}
+ctx.textAlign='center';ctx.fillStyle='#fff';
+ctx.font='bold 64px sans-serif';ctx.fillText(name+'の誕生日まで',540,300);
+if(days===0){ctx.font='bold 150px sans-serif';ctx.fillText('今日が',540,520);ctx.fillText('誕生日！',540,700);}
+else{ctx.font='bold 300px sans-serif';ctx.fillText('あと'+days+'日',540,640);}
+ctx.font='56px sans-serif';ctx.fillText(m+'月'+d+'日',540,800);
+ctx.font='40px sans-serif';ctx.globalAlpha=.85;ctx.fillText('mexastarted.github.io/birthday-countdown-maker',540,990);ctx.globalAlpha=1;
+cv.style.display='block';
+var r=document.getElementById('result');
+r.innerHTML='<p class="big">'+(days===0?name+'、今日が誕生日！':name+'の誕生日まで あと'+days+'日')+'</p>'
++'<p class="small"><a href="'+cv.toDataURL('image/png')+'" download="birthday-countdown.png" style="color:var(--accent);font-weight:bold">画像を保存する（PNG）</a>／スマホは画像の長押しでも保存できます</p>';
+cv.scrollIntoView({behavior:'smooth'});});</script>
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../kinenbi-present-shindan/">記念日プレゼント診断（相手タイプ別）</a><span class="desc">相手タイプと予算から候補を提案</span></li><li><a href="../oshikatsu-calendar/">推し活カレンダー・現場カウントダウン</a><span class="desc">次の現場までの日数を一覧表示</span></li><li><a href="../seiza-ranking-maker/">星座ランキング・メーカー</a><span class="desc">日替わりテーマの12星座TOP5</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../kinenbi-present-shindan/">記念日プレゼント診断（相手タイプ別）</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../kinenbi-present-shindan/">記念日プレゼント診断（相手タイプ別）</a><span class="desc">相手タイプと予算から候補を提案</span></li><li><a href="../oshikatsu-calendar/">推し活カレンダー・現場カウントダウン</a><span class="desc">次の現場までの日数を一覧表示</span></li><li><a href="../seiza-ranking-maker/">星座ランキング・メーカー</a><span class="desc">日替わりテーマの12星座TOP5</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["kinenbi-present-shindan", "記念日プレゼント診断（相手タイプ別）"], ["oshikatsu-calendar", "推し活カレンダー・現場カウントダウン"], ["seiza-ranking-maker", "星座ランキング・メーカー"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜画像は個人で楽しむ範囲でどうぞ</footer>
+</div>
+<div class="sticky"><span class="sum">名前と月日だけ・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料でカウントダウン画像を作る</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='birthday-countdown-maker';
+/* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」）
+   - ?nocount=1 で開くと、このブラウザ（このオリジン）では以降ずっと数えない
+   - ?count=1 で開くと除外を解除し、その訪問から数える
+   - 自動化ブラウザ（navigator.webdriver / HeadlessChrome）も数えない
+   除外時はビーコンを一切送信せず、visitor_id や「新規」フラグも作らない。 */
+function saParam(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function saOn(v){return v==='1'||v==='true';}
+try{
+  if(saOn(saParam('count'))){try{localStorage.removeItem('sa_nocount');}catch(e){}}
+  else if(saOn(saParam('nocount'))){try{localStorage.setItem('sa_nocount','1');}catch(e){}}
+}catch(e){}
+var saExcluded=false;
+try{if(localStorage.getItem('sa_nocount')==='1')saExcluded=true;}catch(e){}
+if(saOn(saParam('nocount')))saExcluded=true;
+try{if(navigator.webdriver===true)saExcluded=true;}catch(e){}
+try{if(/HeadlessChrome/i.test(navigator.userAgent||''))saExcluded=true;}catch(e){}
+if(saExcluded)return;
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>

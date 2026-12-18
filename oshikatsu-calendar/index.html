@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推し活カレンダー・現場カウントダウン｜次の現場まであと何日を一覧表示</title>
+<meta name="description" content="推しの名前と現場・配信・発売日などの予定を入れると、次の予定までのカウントダウンと、近い順の一覧を表示。予定はこの端末に保存され、次回もそのまま見られます。無料・登録不要。">
+<meta property="og:title" content="推し活カレンダー・現場カウントダウン｜次の現場まであと何日を一覧表示">
+<meta property="og:description" content="推しの名前と現場・配信・発売日などの予定を入れると、次の予定までのカウントダウンと、近い順の一覧を表示。予定はこの端末に保存され、次回もそのまま見られます。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mexastarted.github.io/oshikatsu-calendar/">
+<link rel="canonical" href="https://mexastarted.github.io/oshikatsu-calendar/">
+<style>:root{--accent:#db2777;--soft:#fdf2f8;--bg:#faf7f2;--ink:#2b2118;--muted:#8a7a6a;--line:#eadfce;--card:#fff;--hero:linear-gradient(135deg,#831843,#db2777 55%,#f472b6);--em:#fbcfe8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+.hero{border-radius:26px;padding:34px 24px 28px;text-align:center;background:var(--hero);color:#fff;box-shadow:0 14px 34px rgba(30,20,60,.14)}
+.kicker{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:bold;letter-spacing:.14em;border-radius:999px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.32;margin:.5em 0 .35em}h1 em{font-style:normal;color:var(--em)}
+.sub{margin:0 auto;max-width:560px;font-size:.96rem;opacity:.94}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);text-decoration:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.assure{font-size:.8rem;margin-top:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.15rem;color:var(--accent)}.stat span{font-size:.74rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{font-size:1.08rem;margin:0 0 12px}
+label{display:block;font-size:.88rem;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:#fff;color:#222;font-family:inherit;min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{border:1.5px solid var(--line);background:var(--soft);border-radius:999px;padding:9px 16px;font-weight:bold;cursor:pointer;min-height:44px;font-family:inherit}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.main{display:block;width:100%;max-width:420px;margin:20px auto 6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:1.06rem;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);min-height:52px}
+.hint,.small{font-size:.82rem;color:var(--muted);text-align:center}
+#result:empty{display:none}.big{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.3;margin:.2em 0;text-align:center}
+.row{display:flex;justify-content:space-between;font-size:.95rem;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.tips{list-style:none;padding:0;margin:0}.tips li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}.tips b{display:block}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.circ h2{font-size:1.02rem;margin:0 0 10px}.circ ul{margin:0;padding:0;list-style:none}.circ li{margin:8px 0}
+.circ a{color:var(--accent);font-weight:bold;text-decoration:none}.circ .desc{display:block;font-size:.8rem;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:50}
+.sticky button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;cursor:pointer;white-space:nowrap;font-size:.95rem;min-height:48px}
+.sticky .sum{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:26px}
+canvas{max-width:100%;height:auto;border-radius:16px;display:block;margin:12px auto}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:28px 18px 24px}.big{font-size:1.6rem}.grid3{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="kicker">OSHI CALENDAR</span><h1>次の現場まで、<em>あと何日</em>？</h1><p class="sub">予定を入れるとカウントダウンと近い順の一覧を表示。保存されるので次に開いてもそのままです。</p>
+<a class="cta" href="#tool">無料で予定を追加する</a><p class="assure">無料・登録不要・入力はこの端末の中だけで処理されます</p></header>
+<div class="stats"><div class="stat"><b>保存</b><span>端末内</span></div><div class="stat"><b>約1分</b><span>所要時間</span></div><div class="stat"><b>近い順</b><span>一覧</span></div></div>
+<main class="card" id="tool"><h2>推しと予定を入れてください</h2><label for="oshi">推しの名前</label><input id="oshi" type="text" placeholder="例：○○ちゃん" maxlength="30">
+<div class="grid"><div><label for="evname">予定の名前</label><input id="evname" type="text" placeholder="例：ライブ・配信・発売日" maxlength="40"></div>
+<div><label for="evdate">日付</label><input id="evdate" type="date"></div></div>
+<div id="saved"></div>
+<button class="main" type="button" id="go">無料で予定を追加する</button>
+<p class="hint">予定はこの端末のブラウザにだけ保存されます（サーバーには送られません）。ブラウザのデータを消すと予定も消えます。</p>
+<div id="result" aria-live="polite"></div></main>
+<section class="card"><h2>使い方</h2><ul class="tips"><li><b>予定はいくつまで入れられる？</b>この端末の中に保存する方式なので、件数の制限は特にありません。現場・配信・グッズ発売・申込締切など、種類を問わず入れられます。</li><li><b>通知は来る？</b>通知機能はありません。ブックマークやホーム画面に追加しておくと、開くたびに次の予定までの日数がすぐ分かります。</li><li><b>推しが複数いる場合は？</b>予定の名前の頭に推しの名前を付けると、一覧で見分けやすくなります（例：「A ライブ」「B 配信」）。</li></ul></section>
+<script>var KEY='oshikatsu-calendar-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{oshi:'',events:[]};}catch(e){return{oshi:'',events:[]};}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function daysTo(ds){var t=new Date();t.setHours(0,0,0,0);var d=new Date(ds+'T00:00:00');return Math.round((d-t)/86400000);}
+function render(){
+var d=load();document.getElementById('oshi').value=d.oshi||'';
+var evs=d.events.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+var box=document.getElementById('saved'),r=document.getElementById('result');
+if(!evs.length){box.innerHTML='<p class="note">まだ予定がありません。上の欄から最初の予定を追加してください。</p>';r.innerHTML='';return;}
+var next=evs.filter(function(e){return daysTo(e.date)>=0;})[0];
+var head=next?'<p class="big">'+(d.oshi?d.oshi+'の':'')+'次の予定まで あと'+daysTo(next.date)+'日</p><p class="small">'+next.name+'（'+next.date+'）</p>':'<p class="big">今後の予定はまだありません</p>';
+var rows=evs.map(function(e,i){var dd=daysTo(e.date);var lab=dd===0?'今日！':dd>0?'あと'+dd+'日':Math.abs(dd)+'日前';
+return '<div class="row"><span>'+e.name+'<span class="small"> '+e.date+'</span></span><span class="num">'+lab+' <button type="button" data-del="'+e.date+'|'+e.name+'" style="border:0;background:none;color:inherit;cursor:pointer;font-size:1rem" aria-label="削除">×</button></span></div>';}).join('');
+r.innerHTML=head+rows+'<p class="note">予定はこの端末に保存されています。×で削除できます。</p>';
+box.innerHTML='';
+r.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){var p=b.getAttribute('data-del').split('|');var d2=load();d2.events=d2.events.filter(function(e){return !(e.date===p[0]&&e.name===p.slice(1).join('|'));});save(d2);render();});});
+}
+document.getElementById('go').addEventListener('click',function(){
+var d=load();d.oshi=document.getElementById('oshi').value.trim();
+var name=document.getElementById('evname').value.trim(),date=document.getElementById('evdate').value;
+if(name&&date){d.events.push({name:name,date:date});document.getElementById('evname').value='';}
+save(d);render();
+if(!name||!date){document.getElementById('saved').innerHTML='<p class="note">予定の名前と日付の両方を入れると追加されます。</p>';}
+document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+render();</script>
+<section class="circ" id="circNext" style="display:none"><h2>次はこれもおすすめ</h2><ul><li><a href="../fanclub-koshin-counter/">ファンクラブ更新日・会費カウンター</a><span class="desc">更新日までの日数と会費を管理</span></li><li><a href="../live-mochimono-list/">ライブ・遠征持ち物チェックリスト生成</a><span class="desc">現場の持ち物をリスト化</span></li><li><a href="../oshi-type-shindan/">推しタイプ診断（推し方スタイル）</a><span class="desc">8問で推し方スタイルを診断</span></li></ul></section>
+<section class="circ"><h2>今日のおすすめ</h2><p id="circDailyPick" style="font-size:1.05rem;margin:4px 0"><a href="../fanclub-koshin-counter/">ファンクラブ更新日・会費カウンター</a></p><p class="small" style="text-align:left">日替わりでほかのサイトも紹介しています。</p></section>
+<nav class="circ"><h2>こちらのサイトもオススメ</h2><ul><li><a href="../fanclub-koshin-counter/">ファンクラブ更新日・会費カウンター</a><span class="desc">更新日までの日数と会費を管理</span></li><li><a href="../live-mochimono-list/">ライブ・遠征持ち物チェックリスト生成</a><span class="desc">現場の持ち物をリスト化</span></li><li><a href="../oshi-type-shindan/">推しタイプ診断（推し方スタイル）</a><span class="desc">8問で推し方スタイルを診断</span></li><li><a href="https://mexastarted.github.io/">サイト集ハブ（全サイト一覧）</a><span class="desc">診断・占い・便利ツールをまとめて探せます</span></li></ul></nav>
+<script>(function(){var pool=[["fanclub-koshin-counter", "ファンクラブ更新日・会費カウンター"], ["live-mochimono-list", "ライブ・遠征持ち物チェックリスト生成"], ["oshi-type-shindan", "推しタイプ診断（推し方スタイル）"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[seed%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick)el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var chk=function(){if(r.innerHTML.replace(/\s/g,"")!=="")n.style.display="";};if("MutationObserver" in window)new MutationObserver(chk).observe(r,{childList:true,subtree:true});chk();}})();</script>
+<footer>© MexaStarted｜予定はこの端末にだけ保存されます</footer>
+</div>
+<div class="sticky"><span class="sum">予定を入れるだけ・約1分</span><button type="button" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">無料で予定を追加する</button></div>
+<!-- site-analytics -->
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var SITE='oshikatsu-calendar';
+/* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」）
+   - ?nocount=1 で開くと、このブラウザ（このオリジン）では以降ずっと数えない
+   - ?count=1 で開くと除外を解除し、その訪問から数える
+   - 自動化ブラウザ（navigator.webdriver / HeadlessChrome）も数えない
+   除外時はビーコンを一切送信せず、visitor_id や「新規」フラグも作らない。 */
+function saParam(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function saOn(v){return v==='1'||v==='true';}
+try{
+  if(saOn(saParam('count'))){try{localStorage.removeItem('sa_nocount');}catch(e){}}
+  else if(saOn(saParam('nocount'))){try{localStorage.setItem('sa_nocount','1');}catch(e){}}
+}catch(e){}
+var saExcluded=false;
+try{if(localStorage.getItem('sa_nocount')==='1')saExcluded=true;}catch(e){}
+if(saOn(saParam('nocount')))saExcluded=true;
+try{if(navigator.webdriver===true)saExcluded=true;}catch(e){}
+try{if(/HeadlessChrome/i.test(navigator.userAgent||''))saExcluded=true;}catch(e){}
+if(saExcluded)return;
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+var vid='',isNew=false;
+try{
+  vid=localStorage.getItem('sa_vid')||'';
+  if(!localStorage.getItem('sa_seen')){isNew=true;try{localStorage.setItem('sa_seen','1');}catch(e){}}
+  if(!vid){vid=rnd();try{localStorage.setItem('sa_vid',vid);}catch(e){}}
+}catch(e){if(!vid)vid=rnd();}
+var sid=rnd(),t0=Date.now(),ev=[],fails=0,sentEnd=false;
+var ua=navigator.userAgent||'';
+var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone|iPod/i.test(ua)?'mobile':'desktop');
+var os=/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Mac OS|Macintosh/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'other';
+var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'other')));
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function send(phase){
+  if(fails>=3)return;
+  var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  var body=JSON.stringify(p),ok=false;
+  try{
+    if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
+    if(!ok&&window.fetch){fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});ok=true;}
+  }catch(e){}
+  if(!ok)fails++;
+}
+function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
+document.addEventListener('click',function(e){
+  try{
+    if(ev.length>=30)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.href||'';
+    if(!href||href.indexOf('http')!==0)return;
+    var h=host(href);
+    var rel=a.getAttribute('rel')||'';
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(h==='mexastarted.github.io'){
+      var seg=href.split('/')[3]||'';
+      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      return;
+    }
+    if(h&&h!==location.hostname)ev.push(['out',h]);
+  }catch(x){}
+},true);
+setTimeout(function(){send('start');},5000);
+function end(){if(sentEnd)return;sentEnd=true;send('end');}
+window.addEventListener('pagehide',end);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+}catch(e){}})();
+</script>
+
+</body></html>
