@@ -22356,8 +22356,8 @@ function fetchMovie(name){
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
   cache[name]=url;order.push(name);
-  while(order.length>3){var old=order.shift();
-   if(old!==name&&cache[old]){URL.revokeObjectURL(cache[old]);delete cache[old]}}
+  while(order.length>8){var old=order.shift();
+   if(old!==name&&cache[old]&&(!video||video.src!==cache[old])){URL.revokeObjectURL(cache[old]);delete cache[old]}}
   delete pending[name];return url}).catch(function(e){delete pending[name];throw e});
  return pending[name]}
 var el=null,video=null,titleEl=null,loadEl=null,tapEl=null,barEl=null,playing=false,unlocked=false,playQueueResolve=null;
@@ -22376,15 +22376,15 @@ function build(){if(el)return;
  barEl=el.querySelector('#lrult-bar i')}
 /* ユーザー操作のタイミングで動画要素を解錠しておく（iOSの音付き自動再生対策） */
 document.addEventListener('pointerdown',function(){
- try{prefetchFromBattle()}catch(e){}
  if(unlocked||playing)return;build();
  var any=order.length?cache[order[order.length-1]]:null;
  if(!any)return;
  try{video.muted=true;video.src=any;var p=video.play();
-  if(p&&p.then)p.then(function(){try{video.pause();video.currentTime=0;video.muted=false;unlocked=true}catch(e){}}).catch(function(){});
+  if(p&&p.then)p.then(function(){if(playing)return;try{video.pause();video.currentTime=0;video.muted=false;unlocked=true}catch(e){}}).catch(function(){});
  }catch(e){}
 },true);
 function prefetchFromBattle(){
+ if(playing)return;
  if(typeof AB==='undefined'||!AB||!AB.units)return;
  AB.units.forEach(function(u){var m=movieForUnit(u);if(m)fetchMovie(m).catch(function(){})})}
 var playQueue=Promise.resolve();
@@ -22397,8 +22397,8 @@ function playLR(name,title){
  el.classList.add('on');el.setAttribute('aria-hidden','false');
  loadEl.classList.add('on');tapEl.classList.remove('on');barEl.style.width='0';
  return new Promise(function(resolve){
-  var done=false,timer=0;
-  function finish(ok){if(done)return;done=true;playing=false;clearTimeout(timer);
+  var done=false,timer=0,loadTimer=0;
+  function finish(ok){if(done)return;done=true;playing=false;clearTimeout(timer);clearTimeout(loadTimer);
    if(playQueueResolve){var qr=playQueueResolve;playQueueResolve=null;setTimeout(function(){qr(ok)},0);}
    try{video.pause()}catch(e){}
    el.classList.remove('on');el.setAttribute('aria-hidden','true');
@@ -22411,6 +22411,7 @@ function playLR(name,title){
   video.ontimeupdate=function(){if(video.duration>0)
    barEl.style.width=Math.min(100,video.currentTime/video.duration*100)+'%';};
   timer=setTimeout(function(){finish(true)},16000);
+  loadTimer=setTimeout(function(){if(loadEl.classList.contains('on'))finish(false)},4000); /* movie-blackscreen-fix-20261218 */
   function tryPlay(){
    video.muted=false;video.volume=1;
    var p=video.play();
@@ -22454,7 +22455,7 @@ if(typeof abUlt==='function'&&!abUlt.__lrUlt){
  wrapped.__lrUlt=true;abUlt=wrapped;window.abUlt=wrapped;}
 if(typeof abStart==='function'&&!abStart.__lrUlt){
  var origStart=abStart;
- var wrappedStart=function(){try{prefetchFromBattle()}catch(e){}return origStart.apply(this,arguments)};
+ var wrappedStart=function(){var r=origStart.apply(this,arguments);try{prefetchFromBattle()}catch(e){}return r};
  wrappedStart.__lrUlt=true;abStart=wrappedStart;window.abStart=wrappedStart;}
 }catch(e){}})();
 </script>
