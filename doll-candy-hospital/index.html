@@ -33,7 +33,7 @@ img{display:block;max-width:100%;background:#241239;opacity:0;transition:opacity
 img.loaded{opacity:1}
 a{color:inherit}
 .wrap{max-width:480px;margin:0 auto;padding:0 var(--s3)}
-section{padding:var(--s8) 0;position:relative}
+section{padding:40px 0;position:relative}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--pink);text-transform:uppercase}
 h2{font-size:32px;line-height:1.3;margin:var(--s1) 0 var(--s2)}
 .lead{font-size:17px;opacity:.92}
@@ -73,9 +73,9 @@ header{position:sticky;top:0;z-index:50;background:#17101f;
 h1{font-size:33px;line-height:1.25;font-weight:900;text-align:center}
 h1 .hl{color:var(--pink)}
 .sub{text-align:center;margin:var(--s2) 0 var(--s3);font-size:16px;color:var(--pink-pale)}
-.hero{border:4px solid var(--ink);outline:3px solid var(--pink);border-radius:180px 180px 24px 24px;
+ .hero{background:#241239;aspect-ratio:4/5;border:4px solid var(--ink);outline:3px solid var(--pink);border-radius:180px 180px 24px 24px;
  overflow:hidden;box-shadow:0 0 44px rgba(255,46,154,.45)}
-.hero img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
 .hero-cap{text-align:center;font-size:13px;color:var(--pink-pale);margin-top:var(--s1)}
 .cta{display:block;text-align:center;background:var(--pink-deep);color:#fff;font-weight:900;
  font-size:19px;text-decoration:none;border-radius:999px;padding:16px var(--s3);
@@ -118,14 +118,14 @@ h1 .hl{color:var(--pink)}
 .prod-head{display:flex;align-items:baseline;gap:8px;margin-top:var(--s3)}
 .prod-head h4{font-size:16px}
 .prod-head span{font-size:12px;color:#5a4a63}
-.prod-row{display:flex;gap:12px;overflow-x:auto;padding:12px 2px 14px;scroll-snap-type:x mandatory;
+.prod-row{display:flex;gap:12px;overflow-x:auto;padding:12px 24px 14px 2px;scroll-padding-left:2px;scroll-snap-type:x mandatory;
  -webkit-overflow-scrolling:touch;scrollbar-width:none}
 .prod-row::-webkit-scrollbar{display:none}
-.prod{flex:0 0 132px;scroll-snap-align:start;text-align:center}
+.prod{flex:0 0 116px;scroll-snap-align:start;text-align:center}
 .prod .stage{border:3px solid var(--ink);border-radius:18px;background:linear-gradient(180deg,#fff,#ffeef7);
  padding:10px 8px 6px}
 .prod svg{width:100%;height:auto;display:block}
-.prod figcaption{font-size:13.5px;font-weight:700;margin-top:6px;color:var(--ink)}
+.prod figcaption{font-size:13.5px;font-weight:700;margin-top:8px;padding-bottom:2px;color:var(--ink)}
 .prod-note{font-size:12px;color:#5a4a63;margin-top:2px}
 #shop .prod figcaption{color:var(--paper)}
 #shop .prod-head span,#shop .prod-note{color:var(--pink-pale)}
@@ -156,7 +156,7 @@ h1 .hl{color:var(--pink)}
  font-weight:900;font-size:13px;border-radius:999px;padding:1px 12px;border:2px solid var(--paper)}
 .panel h3{font-size:16.5px;margin-bottom:4px}
 .panel p{font-size:14.5px;color:var(--pink-pale)}
-.bubble{margin-top:var(--s2);background:#fff;color:var(--ink);border:3px solid var(--ink);
+.bubble{margin-top:var(--s2);margin-bottom:14px;background:#fff;color:var(--ink);border:3px solid var(--ink);
  border-radius:18px;padding:10px 14px;font-weight:700;font-size:16px;position:relative}
 .bubble::after{content:"";position:absolute;left:34px;bottom:-13px;border:7px solid transparent;
  border-top-color:var(--ink)}
@@ -165,7 +165,7 @@ h1 .hl{color:var(--pink)}
 .rules b{color:var(--pink)}
 /* shop */
 .shop-hero{border:4px solid var(--pink);border-radius:24px;overflow:hidden}
-.shop-hero img{width:100%;aspect-ratio:1;object-fit:cover}
+.shop-hero img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
 .items{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s3)}
 .items span{border:2px solid var(--pink-pale);border-radius:999px;padding:5px 14px;
  font-size:14px;font-weight:700}
@@ -174,7 +174,7 @@ h1 .hl{color:var(--pink)}
 .note-card{border:4px solid var(--ink);border-radius:24px;background:#fff;padding:var(--s3);
  box-shadow:8px 8px 0 var(--pink)}
 .note-card .big{font-size:26px;font-weight:900;line-height:1.4}
-.prep{display:inline-block;margin-top:var(--s2);background:var(--ink);color:var(--mint);
+.prep{display:inline-block;margin-top:var(--s2);background:#efe6f5;color:#5a4a63;border:2px dashed #8a7a99;
  font-weight:900;border-radius:999px;padding:8px 20px;font-size:15px}
 /* access infographic */
 .clock{font-size:56px;font-weight:900;line-height:1.1;letter-spacing:.01em}
@@ -202,7 +202,7 @@ h1 .hl{color:var(--pink)}
 .door .keep{font-weight:900;letter-spacing:.35em;color:var(--red);margin-top:var(--s1)}
 #doorMsg{min-height:30px;text-align:center;margin-top:var(--s2);color:var(--pink-pale);font-weight:700}
 /* footer */
-footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(--pink)}
+footer{padding:48px 0 40px;text-align:center;border-top:3px solid var(--pink)}
 .matane{font-size:64px;font-weight:900;color:var(--pink);line-height:1.2}
 .foot-links{display:flex;justify-content:center;gap:var(--s2);margin:var(--s3) 0;flex-wrap:wrap}
 .foot-links a{border:2px solid var(--paper);border-radius:999px;padding:10px 22px;
@@ -217,18 +217,21 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
 .hub-card b{display:block;font-size:18px;line-height:1.35}
 .hub-card span{display:block;font-size:13px;margin-top:4px;opacity:.85}
 .hub-card.main{grid-column:1/-1;background:var(--pink-deep);color:#fff;border-color:var(--ink)}
-.hub-card.prep{box-shadow:4px 4px 0 var(--purple);color:var(--ink)}.hub-card.prep b{color:var(--purple)}
+.hub-card.prep{box-shadow:none;border-style:dashed;background:#efe6f5;color:#5a4a63}.hub-card.prep b{color:var(--purple)}
 .hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
 .hub-card{display:block;border:3px solid var(--ink);border-radius:18px;padding:16px;text-decoration:none;background:#fff;box-shadow:4px 4px 0 var(--pink);min-height:96px}
 .hub-card b{display:block;font-size:18px;line-height:1.35}
 .hub-card span{display:block;font-size:13px;margin-top:4px;opacity:.85}
 .hub-card.main{grid-column:1/-1;background:var(--pink-deep);color:#fff;border-color:var(--ink)}
-.hub-card.prep{box-shadow:4px 4px 0 var(--purple);color:var(--ink)}.hub-card.prep b{color:var(--purple)}
+.hub-card.prep{box-shadow:none;border-style:dashed;background:#efe6f5;color:#5a4a63}.hub-card.prep b{color:var(--purple)}
+h2,.lead,.hub-card span,.panel p{text-wrap:balance}
+.foot-prep{border:2px dashed rgba(255,215,236,.5);color:var(--pink-pale);border-radius:999px;padding:10px 22px;font-weight:700;min-height:48px;display:inline-flex;align-items:center}
+@media (min-width:700px){header{max-width:480px;margin:0 auto;border-left:3px solid var(--pink);border-right:3px solid var(--pink)}}
 </style>
 <script>
 /* 画像txtを先読み（スクロール中のバタつき防止 2026-12-22） */
 window.__imgFetch={};
-['kokoro','synapse','mochi','hai','rokka','guru','seki','kan','jin','new91','new93','new95'].forEach(function(n){
+['kokoro','new91','new93','new95'].forEach(function(n){
  var u='img/'+n+'.txt?v=20261222b';
  window.__imgFetch[u]=fetch(u).then(function(r){return r.text();}).catch(function(){return '';});
 });
@@ -249,13 +252,13 @@ window.__imgFetch={};
  <div class="hero"><img data-img="img/kokoro.txt?v=20261222b" alt="ココロ（リボン心臓聖猫）"></div>
  <p class="hero-cap">受付担当・ココロ「うそつくと、ぼくの心臓がうるさいんだ」</p>
  <a class="cta" href="https://suzuri.jp/MEALY">SUZURI公式ショップでお迎えする ↗</a>
- <a class="cta-sub" href="#characters">キャラ図鑑を見る ↓</a>
+ <a class="cta-sub" href="#new">今日の新作を見る ↓</a>
  <button id="soundBtn">開院する（音が鳴ります）</button>
  <nav class="chips" aria-label="入口">
-  <a href="#characters">心が痛い<span>→ ココロの診察</span></a>
+  <a href="#hub">受付へ行く<span>→ 全チャネル入口</span></a>
   <a href="#new">新作が見たい<span>→ 今日のデザイン</span></a>
   <a href="#shop">グッズが欲しい<span>→ 公式ショップ</span></a>
-  <a href="#access">入り方を知りたい<span>→ 開院時間</span></a>
+  <a href="#note">毎日更新<span>→ note新作まとめ</span></a>
  </nav>
  <div class="stats" aria-label="医院の数字">
   <div class="stat"><div class="num">95<small> デザイン</small></div>
@@ -264,8 +267,8 @@ window.__imgFetch={};
    <div class="lbl">全デザイン×7アイテム</div><div class="bar"><i style="width:100%"></i></div></div>
   <div class="stat"><div class="num">15<small> /日</small></div>
    <div class="lbl">毎日の新作（朝・昼・夜）</div><div class="bar"><i style="width:60%"></i></div></div>
-  <div class="stat"><div class="num">11<small> キャラ</small></div>
-   <div class="lbl">医院の仲間たち</div><div class="bar"><i style="width:44%"></i></div></div>
+  <div class="stat"><div class="num">7<small> アイテム</small></div>
+   <div class="lbl">1デザインあたり</div><div class="bar"><i style="width:100%"></i></div></div>
  </div>
  <p class="asof">数字は2026年12月21日時点の実数です。</p>
  <a class="next" href="#new">今日の新作を見る →</a>
@@ -274,14 +277,14 @@ window.__imgFetch={};
 <div class="fril" aria-hidden="true"></div>
 <section id="hub" class="light"><div class="wrap">
  <p class="eyebrow">Official Hub</p>
- <h2>ここが、ドールキャンディ医院の受付です</h2>
- <p class="lead">新作も、グッズも、動画も。全部ここから行けます。どこから来ても、次に行く場所があります。</p>
+ <h2>ここが受付です</h2>
+ <p class="lead">新作もグッズも動画も、全部ここから。</p>
  <nav class="hub-grid" aria-label="公式チャネル">
-  <a class="hub-card main" href="https://suzuri.jp/MEALY" data-hub="suzuri"><b>SUZURI公式ショップ ↗</b><span>グッズをお迎えする。毎日新商品大量に追加中</span></a>
+  <a class="hub-card main" href="https://suzuri.jp/MEALY" data-hub="suzuri"><b>SUZURI公式ショップ ↗</b><span>毎日新商品大量に追加中</span></a>
   <span class="hub-card prep" aria-disabled="true"><b>note 毎日0時更新</b><span>新作まとめ（準備中 — まもなく公開）</span></span>
   <a class="hub-card" href="https://www.instagram.com/riiiinnnmd/" data-hub="instagram"><b>Instagram ↗</b><span>毎日の新作とリール動画</span></a>
   <a class="hub-card" href="https://www.threads.com/@riiiinnnmd" data-hub="threads"><b>Threads ↗</b><span>商品画像で毎日宣伝中</span></a>
-  <a class="hub-card" href="https://www.instagram.com/riiiinnnmd/reels/" data-hub="reels"><b>リール動画 ↗</b><span>朝8時・昼13時・夜20時に新しい治療記録</span></a>
+  <a class="hub-card" href="https://www.instagram.com/riiiinnnmd/reels/" data-hub="reels"><b>リール動画 ↗</b><span>朝8時・昼13時・夜20時更新</span></a>
  </nav>
  <a class="next" href="#new">今日の新作を見る →</a>
 </div></section>
@@ -289,7 +292,7 @@ window.__imgFetch={};
 <section id="new" class="light"><div class="wrap">
  <p class="eyebrow">New Designs</p>
  <h2>今日の新作</h2>
- <p class="lead">毎日15デザイン、朝・昼・夜に5つずつ増えます。今日の主役はこの1件。</p>
+ <p class="lead">毎日15デザイン追加。今日の主役はこの1件。</p>
  <article class="new-main" style="margin-top:24px">
   <img data-img="img/new95.txt?v=20261222b" alt="水晶体キャンディの宝玉ドール">
   <div class="new-body"><span class="tag">今日の1件</span>
@@ -337,39 +340,10 @@ window.__imgFetch={};
    <p class="meta">12月21日 夜 ／ 全7アイテム</p></div></article>
  </div>
  <p class="voice"><b>院長より</b>「壊れたものは、終わったものではない。今夜も新しい子たちが生まれました」</p>
- <a class="next" href="#characters">作った仲間たちを見る →</a>
+ <a class="next" href="#shop">公式ショップを見る →</a>
 </div></section>
 
-<section id="characters"><div class="wrap">
- <p class="eyebrow">Characters</p>
- <h2>医院の仲間たち</h2>
- <p class="lead">全11キャラ。カードをタップすると口癖が出ます。形のタグは性格の記号（丸＝柔らかい／三角＝動的／四角＝頑丈）。</p>
- <div class="char-grid" id="charGrid"></div>
- <a class="next" href="#story">この医院の物語を読む →</a>
-</div></section>
 
-<section id="story"><div class="wrap">
- <p class="eyebrow">Story</p>
- <h2>この医院のこと</h2>
- <p class="lead">修理店だった場所が、キャンディと祈りで大聖堂になった。4コマでどうぞ。</p>
- <div class="panels">
-  <div class="panel big"><span class="no">1</span><h3>夜0時、路地裏に現れる</h3>
-   <p>原宿の路地裏、地図にない角。蛍光ピンクのネオン十字と目玉キャンディの看板が灯るのは、夜0時から朝4時44分までだけ。</p></div>
-  <div class="panel"><span class="no">2</span><h3>患者は人形だけ</h3>
-   <p>壊れた人形・ぬいぐるみ・忘れられたおもちゃ。人間は夢の中でだけ入れる。</p></div>
-  <div class="panel"><span class="no">3</span><h3>治療費は思い出</h3>
-   <p>お金は要らない。一番大事だった思い出を1つ、キャンディに変えて置いていく。</p></div>
-  <div class="panel big"><span class="no">4</span><h3>縫い目が残る</h3>
-   <p>治った場所にはX字の縫い目が残る。隠すものじゃない、生き延びた印。</p>
-   <div class="bubble">「さようなら」は言わない。必ず「またね」。</div></div>
- </div>
- <ul class="rules">
-  <li><b>ルール1</b>　院内で「さようなら」と言うと、二度と戻れない</li>
-  <li><b>ルール2</b>　院長の姿は見えない。声だけがオルゴールに混ざる</li>
-  <li><b>ルール3</b>　地下の未完成病棟には、誰も入ってはいけない</li>
- </ul>
- <a class="next" href="#shop">グッズをお迎えする →</a>
-</div></section>
 
 
 <section id="shop"><div class="wrap">
@@ -420,46 +394,13 @@ window.__imgFetch={};
  <h2>毎日0時更新note</h2>
  <div class="note-card">
   <p class="big">ドールキャンディ医院<br>新作まとめ</p>
-  <p style="margin-top:8px">その日の新作15デザインと商品を、毎晩0時にまとめて無料公開。世界観とキャラ紹介も一緒に入っています。</p>
+  <p style="margin-top:8px">新作15デザインと商品を毎晩0時に無料公開。</p>
   <span class="prep">準備中 — まもなく公開</span>
  </div>
- <a class="next" href="#access">開院時間と入り方 →</a>
+ <a class="next" href="#comic">最後に四コマを読む →</a>
 </div></section>
 
-<section id="access"><div class="wrap">
- <p class="eyebrow">Access</p>
- <h2>開院時間と入り方</h2>
- <p class="clock">0:00<small> – </small>4:44</p>
- <div class="timeline">
-  <div class="tl-bar"><div class="tl-open"></div></div>
-  <div class="tl-lbl"><span>0時</span><span>6時</span><span>12時</span><span>18時</span><span>24時</span></div>
-  <p class="tl-note">斜線の部分だけ開院中（1日の約2割）。今の状態は上のバッジで確認できます。</p>
- </div>
- <dl class="access-list">
-  <div><dt>場所</dt><dd>原宿の路地裏、地図にない角</dd></div>
-  <div><dt>目印</dt><dd>蛍光ピンクのネオン十字と目玉キャンディの看板</dd></div>
-  <div><dt>患者</dt><dd>壊れた人形・ぬいぐるみ・忘れられたおもちゃだけ</dd></div>
-  <div><dt>人間は</dt><dd>夢の中でだけ入れる</dd></div>
-  <div><dt>治療費</dt><dd>一番大事だった思い出を1つ、キャンディに変えて置いていくこと</dd></div>
- </dl>
- <div class="faq">
-  <details><summary>グッズはどこで買える？</summary><p>SUZURI公式ショップで。全デザイン7アイテム、毎日15デザイン追加中です。</p></details>
-  <details><summary>新作はいつ増える？</summary><p>毎日、朝・昼・夜に5デザインずつ。まとめは毎晩0時のnoteで。</p></details>
-  <details><summary>人間も入れる？</summary><p>夢の中でだけ。起きたら縫い目の夢だけが残ります。</p></details>
- </div>
- <a class="next" href="#basement">地下へ降りる →</a>
-</div></section>
 
-<section id="basement"><div class="wrap">
- <p class="eyebrow">Basement</p>
- <h2>地下未完成病棟</h2>
- <p class="lead">この扉の向こうは、まだ完成していない。院長以外、誰も入ってはいけない。</p>
- <button class="door" id="doorBtn" aria-label="地下未完成病棟の扉">
-  <div class="key">✕</div><div class="keep">入 室 禁 止</div>
- </button>
- <p id="doorMsg" role="status"></p>
- <a class="next" href="#top">受付に戻る ↑</a>
-</div></section>
 
 <footer id="footer"><div class="wrap">
  <p class="matane">またね</p>
@@ -469,37 +410,29 @@ window.__imgFetch={};
   <a href="https://www.instagram.com/riiiinnnmd/" data-hub="instagram">Instagram ↗</a>
   <a href="https://www.threads.com/@riiiinnnmd" data-hub="threads">Threads ↗</a>
   <a href="https://www.instagram.com/riiiinnnmd/reels/" data-hub="reels">リール動画 ↗</a>
-  <span>note毎日0時更新（準備中）</span>
+  <span class="foot-prep">note毎日0時更新（準備中）</span>
  </div>
  <p class="official">ドールキャンディ医院 公式サイト／ グッズ販売はSUZURI公式ショップで行っています。<br>
  本サイトの「治療」は物語上の設定であり、現実の医療行為・助言ではありません。</p>
 </div></footer>
 
+<section id="comic"><div class="wrap">
+ <p class="eyebrow">Comic</p>
+ <h2>四コマ「またね」</h2>
+ <div class="panels">
+  <div class="panel big"><span class="no">1</span><h3>夜0時、路地裏に現れる</h3>
+   <p>原宿の路地裏、地図にない角。蛍光ピンクのネオン十字と目玉キャンディの看板が灯るのは、夜0時から朝4時44分までだけ。</p></div>
+  <div class="panel"><span class="no">2</span><h3>患者は人形だけ</h3>
+   <p>壊れた人形・ぬいぐるみ・忘れられたおもちゃ。人間は夢の中でだけ入れる。</p></div>
+  <div class="panel"><span class="no">3</span><h3>治療費は思い出</h3>
+   <p>お金は要らない。一番大事だった思い出を1つ、キャンディに変えて置いていく。</p></div>
+  <div class="panel big"><span class="no">4</span><h3>縫い目が残る</h3>
+   <p>治った場所にはX字の縫い目が残る。隠すものじゃない、生き延びた印。</p>
+   <div class="bubble">「さようなら」は言わない。必ず「またね」。</div></div>
+ </div>
+</div></section>
+
 <script>
-var CHARS=[
- ["ココロ","リボン心臓聖猫／心の診察・ブランドの顔","丸＝柔らかい","うそつくと、ぼくの心臓がうるさいんだ","img/kokoro.jpg"],
- ["シナプス","脳ドール少女／副院長・手術担当","三角＝動的","感情はデータ。でも、捨てるデータじゃない","img/synapse.jpg"],
- ["モチ","胃袋うさぎ／話を聞く係","丸＝柔らかい","言えなかったこと、ぼくのお腹に入れていいよ","img/mochi.jpg"],
- ["ハイ","肺天使／呼吸指導・屋上温室","丸＝柔らかい","すって、はいて。生きてる音だね","img/hai.jpg"],
- ["ロッカ","肋骨大聖堂猫／礼拝堂管理・夜警","四角＝頑丈","……またね","img/rokka.jpg"],
- ["グル","腸キャンディ猫／薬局・調合","三角＝動的","ぐちゃぐちゃな気持ちは、並べ直せばいいんだよ","img/guru.jpg"],
- ["セキ","脊椎キャンディ蛇／リハビリ","三角＝動的","背筋伸ばして。あんたは折れてないよ","img/seki.jpg"],
- ["カン","肝臓宝石猫／浄化・我慢の診察","四角＝頑丈","我慢は、宝石になる前に出して","img/kan.jpg"],
- ["ジン＆ジン子","腎臓ツインズ／受付・告解室","丸×2＝対","本音は右へ／建前は左へ〜","img/jin.jpg"],
- ["メダマ","目玉キャンディ猫／検査・真実の目","丸＝一点集中","見ちゃった。見ちゃったよ",null],
- ["院長","姿なき声／創設者","影＝不定形","壊れたものは、終わったものではない",null]
-];
-var grid=document.getElementById('charGrid');
-CHARS.forEach(function(c){
- var b=document.createElement('button');b.className='char';
- b.innerHTML=(c[4]?'<img data-img="'+c[4].replace('.jpg','.txt?v=20261222b')+'" alt="'+c[0]+'">'
-   :'<div class="ph" aria-label="'+c[0]+'（画像準備中）">✕</div>')
-  +'<div class="cb"><h3>'+c[0]+'</h3><p class="role">'+c[1]+'</p>'
-  +'<span class="shape">'+c[2]+'</span>'
-  +'<p class="quote">「'+c[3]+'」</p><p class="more">タップで口癖</p></div>';
- b.addEventListener('click',function(){b.classList.toggle('open');se(660,.06);});
- grid.appendChild(b);
-});
 function jstNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));}
 function openState(){
  var n=jstNow(),m=n.getHours()*60+n.getMinutes(),open=m<284,b=document.getElementById('openBadge');
@@ -530,10 +463,6 @@ function setSound(on){
 }
 soundBtn.addEventListener('click',function(){setSound(muted);});
 muteBtn.addEventListener('click',function(){setSound(muted);});
-document.getElementById('doorBtn').addEventListener('click',function(){
- document.getElementById('doorMsg').textContent='……まだ、開かない。遠くでオルゴールが途切れた。';
- if(AC&&!muted){tone(523.25,AC.currentTime,1.2,.05);tone(392,AC.currentTime+.5,1.4,.04);}
-});
 if(location.hash){document.documentElement.style.scrollBehavior='auto';
  var el=document.querySelector(location.hash);if(el)setTimeout(function(){el.scrollIntoView();},50);}
 </script>
@@ -603,8 +532,6 @@ document.addEventListener('click',function(e){
  var a=e.target.closest?e.target.closest('a[href],button'):null;if(!a)return;
  if(a.id==='soundBtn'){push('click','open-btn');return;}
  if(a.id==='muteBtn'){push('click','mute');return;}
- if(a.id==='doorBtn'){push('click','basement-door');return;}
- if(a.classList&&a.classList.contains('char')){var h=a.querySelector('h3');push('click','char:'+(h?h.textContent:''));return;}
  var href=a.href||'';
  var hubDest=a.getAttribute&&a.getAttribute('data-hub');
  if(hubDest)push('hub',src+'>'+hubDest);
