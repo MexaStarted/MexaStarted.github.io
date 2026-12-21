@@ -221,7 +221,19 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
  *,*::before,*::after{animation:none!important;transition:none!important}
  html{scroll-behavior:auto}
 }
-.anim-paused,.anim-paused *{animation-play-state:paused!important}
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.hub-card{display:block;border:3px solid var(--ink);border-radius:18px;padding:16px;text-decoration:none;background:#fff;box-shadow:4px 4px 0 var(--pink);min-height:96px}
+.hub-card b{display:block;font-size:18px;line-height:1.35}
+.hub-card span{display:block;font-size:13px;margin-top:4px;opacity:.85}
+.hub-card.main{grid-column:1/-1;background:var(--pink-deep);color:#fff;border-color:var(--ink)}
+.hub-card.prep{box-shadow:4px 4px 0 var(--purple);color:var(--ink)}.hub-card.prep b{color:var(--purple)}
+.anim-paused,.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.hub-card{display:block;border:3px solid var(--ink);border-radius:18px;padding:16px;text-decoration:none;background:#fff;box-shadow:4px 4px 0 var(--pink);min-height:96px}
+.hub-card b{display:block;font-size:18px;line-height:1.35}
+.hub-card span{display:block;font-size:13px;margin-top:4px;opacity:.85}
+.hub-card.main{grid-column:1/-1;background:var(--pink-deep);color:#fff;border-color:var(--ink)}
+.hub-card.prep{box-shadow:4px 4px 0 var(--purple);color:var(--ink)}.hub-card.prep b{color:var(--purple)}
+.anim-paused *{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -262,6 +274,20 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
 </div></section>
 
 <div class="fril" aria-hidden="true"></div>
+<section id="hub" class="light"><div class="wrap">
+ <p class="eyebrow">Official Hub</p>
+ <h2>ここが、ドールキャンディ医院の受付です</h2>
+ <p class="lead">新作も、グッズも、動画も。全部ここから行けます。どこから来ても、次に行く場所があります。</p>
+ <nav class="hub-grid" aria-label="公式チャネル">
+  <a class="hub-card main" href="https://suzuri.jp/MEALY" data-hub="suzuri"><b>SUZURI公式ショップ ↗</b><span>グッズをお迎えする。毎日新商品大量に追加中</span></a>
+  <span class="hub-card prep" aria-disabled="true"><b>note 毎日0時更新</b><span>新作まとめ（準備中 — まもなく公開）</span></span>
+  <a class="hub-card" href="https://www.instagram.com/riiiinnnmd/" data-hub="instagram"><b>Instagram ↗</b><span>毎日の新作とリール動画</span></a>
+  <a class="hub-card" href="https://www.threads.com/@riiiinnnmd" data-hub="threads"><b>Threads ↗</b><span>商品画像で毎日宣伝中</span></a>
+  <a class="hub-card" href="https://www.instagram.com/riiiinnnmd/reels/" data-hub="reels"><b>リール動画 ↗</b><span>朝8時・昼13時・夜20時に新しい治療記録</span></a>
+ </nav>
+ <a class="next" href="#new">今日の新作を見る →</a>
+</div></section>
+
 <section id="new" class="light"><div class="wrap">
  <p class="eyebrow">New Designs</p>
  <h2>今日の新作</h2>
@@ -464,9 +490,12 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
  <p>壊れたままでも、また会えますように。</p>
  <div class="foot-links">
   <a href="https://suzuri.jp/MEALY">SUZURI公式ショップ ↗</a>
-  <a href="https://www.instagram.com/riiiinnnmd/">Instagram ↗</a>
+  <a href="https://www.instagram.com/riiiinnnmd/" data-hub="instagram">Instagram ↗</a>
+  <a href="https://www.threads.com/@riiiinnnmd" data-hub="threads">Threads ↗</a>
+  <a href="https://www.instagram.com/riiiinnnmd/reels/" data-hub="reels">リール動画 ↗</a>
+  <span>note毎日0時更新（準備中）</span>
  </div>
- <p class="official">ドールキャンディ医院 公式サイト（モックv2）／ グッズ販売はSUZURI公式ショップで行っています。<br>
+ <p class="official">ドールキャンディ医院 公式サイト／ グッズ販売はSUZURI公式ショップで行っています。<br>
  本サイトの「治療」は物語上の設定であり、現実の医療行為・助言ではありません。</p>
 </div></footer>
 
@@ -587,7 +616,10 @@ document.addEventListener('click',function(e){
  if(a.id==='doorBtn'){push('click','basement-door');return;}
  if(a.classList&&a.classList.contains('char')){var h=a.querySelector('h3');push('click','char:'+(h?h.textContent:''));return;}
  var href=a.href||'';
- if(href.indexOf('suzuri.jp')>=0){push('ad','suzuri-cta');push('click','suzuri');}
+ var hubDest=a.getAttribute&&a.getAttribute('data-hub');
+ if(hubDest)push('hub',src+'>'+hubDest);
+ if(href.indexOf('threads.com')>=0){push('circ','threads');push('click','threads');}
+ else if(href.indexOf('suzuri.jp')>=0){push('ad','suzuri-cta');push('click','suzuri');}
  else if(href.indexOf('instagram.com')>=0){push('circ','instagram');push('click','instagram');}
  else if(href.indexOf('note.com')>=0){push('circ','note');push('click','note');}
  else if(a.closest&&a.closest('.prod-row'))push('click','product');
