@@ -227,12 +227,21 @@ footer{padding:48px 0 40px;text-align:center;border-top:3px solid var(--pink)}
 h2,.lead,.hub-card span,.panel p{text-wrap:balance}
 .foot-prep{border:2px dashed rgba(255,215,236,.5);color:var(--pink-pale);border-radius:999px;padding:10px 22px;font-weight:700;min-height:48px;display:inline-flex;align-items:center}
 @media (min-width:700px){header{max-width:480px;margin:0 auto;border-left:3px solid var(--pink);border-right:3px solid var(--pink)}}
+.d-head{font-size:22px;margin:28px 0 4px}
+.d-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.d-card{display:block;background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);min-height:44px}
+.d-card img{width:100%;aspect-ratio:1;object-fit:cover}
+.d-card b{display:block;font-size:12.5px;line-height:1.4;padding:6px 8px 0}
+.d-no{display:block;font-size:10.5px;font-weight:900;color:var(--pink-deep);padding:6px 8px 0}
+.d-desc{display:block;font-size:11px;color:#5a4a63;line-height:1.45;padding:2px 8px 0}
+.d-link{display:block;font-size:11px;font-weight:900;color:var(--pink-deep);padding:4px 8px 8px}
+@media (max-width:360px){.d-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 <script>
 /* 画像txtを先読み（スクロール中のバタつき防止 2026-12-22） */
 window.__imgFetch={};
-['kokoro','new91','new93','new95'].forEach(function(n){
- var u='img/'+n+'.txt?v=20261222b';
+['kokoro','new81','new82','new83','new84','new85','new86','new87','new88','new89','new90','new91','new92','new93','new94','new95'].forEach(function(n){
+ var u='img/'+n+'.txt?v=20261222c';
  window.__imgFetch[u]=fetch(u).then(function(r){return r.text();}).catch(function(){return '';});
 });
 </script>
@@ -249,7 +258,7 @@ window.__imgFetch={};
  <p>OPEN 0:00 – 4:44</p></div>
  <h1>壊れた心と体を、<br><span class="hl">キャンディ</span>で縫い直す<br>夜だけ開く医院</h1>
  <p class="sub">ドールキャンディ医院 公式サイト。<br>グッズはSUZURI、新作は毎日noteで更新中。</p>
- <div class="hero"><img data-img="img/kokoro.txt?v=20261222b" alt="ココロ（リボン心臓聖猫）"></div>
+ <div class="hero"><img data-img="img/kokoro.txt?v=20261222c" alt="ココロ（リボン心臓聖猫）"></div>
  <p class="hero-cap">受付担当・ココロ「うそつくと、ぼくの心臓がうるさいんだ」</p>
  <a class="cta" href="https://suzuri.jp/MEALY">SUZURI公式ショップでお迎えする ↗</a>
  <a class="cta-sub" href="#new">今日の新作を見る ↓</a>
@@ -294,7 +303,7 @@ window.__imgFetch={};
  <h2>今日の新作</h2>
  <p class="lead">毎日15デザイン追加。今日の主役はこの1件。</p>
  <article class="new-main" style="margin-top:24px">
-  <img data-img="img/new95.txt?v=20261222b" alt="水晶体キャンディの宝玉ドール">
+  <img data-img="img/new95.txt?v=20261222c" alt="水晶体キャンディの宝玉ドール">
   <div class="new-body"><span class="tag">今日の1件</span>
    <h3>水晶体キャンディの宝玉ドール</h3>
    <p>見たいものだけ、宝玉みたいに閉じ込めておくドール。</p>
@@ -305,19 +314,19 @@ window.__imgFetch={};
      <defs><clipPath id="p95tee"><rect x="62" y="62" width="76" height="76" rx="10"/></clipPath></defs>
      <path d="M70 28 L34 52 L52 86 L66 76 L66 172 L134 172 L134 76 L148 86 L166 52 L130 28 Q100 48 70 28Z"
       fill="#17101f" stroke="#17101f" stroke-width="5" stroke-linejoin="round"/>
-     <image data-img="img/new95.txt?v=20261222b" x="62" y="62" width="76" height="76" clip-path="url(#p95tee)" preserveAspectRatio="xMidYMid slice"/>
+     <image data-img="img/new95.txt?v=20261222c" x="62" y="62" width="76" height="76" clip-path="url(#p95tee)" preserveAspectRatio="xMidYMid slice"/>
     </svg></div><figcaption>Tシャツ</figcaption></figure>
     <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="マグカップの商品イメージ">
      <defs><clipPath id="p95mug"><rect x="58" y="66" width="66" height="66" rx="10"/></clipPath></defs>
      <path d="M142 74 q42 4 38 34 q-4 32 -40 30" fill="none" stroke="#17101f" stroke-width="13"/>
      <path d="M142 74 q42 4 38 34 q-4 32 -40 30" fill="none" stroke="#fff" stroke-width="6"/>
      <rect x="42" y="48" width="102" height="112" rx="14" fill="#fff" stroke="#17101f" stroke-width="5"/>
-     <image data-img="img/new95.txt?v=20261222b" x="58" y="66" width="66" height="66" clip-path="url(#p95mug)" preserveAspectRatio="xMidYMid slice"/>
+     <image data-img="img/new95.txt?v=20261222c" x="58" y="66" width="66" height="66" clip-path="url(#p95mug)" preserveAspectRatio="xMidYMid slice"/>
     </svg></div><figcaption>マグカップ</figcaption></figure>
     <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="ステッカーの商品イメージ">
      <defs><clipPath id="p95stk"><circle cx="100" cy="100" r="66"/></clipPath></defs>
      <circle cx="100" cy="100" r="80" fill="#fff" stroke="#17101f" stroke-width="5"/>
-     <image data-img="img/new95.txt?v=20261222b" x="34" y="34" width="132" height="132" clip-path="url(#p95stk)" preserveAspectRatio="xMidYMid slice"/>
+     <image data-img="img/new95.txt?v=20261222c" x="34" y="34" width="132" height="132" clip-path="url(#p95stk)" preserveAspectRatio="xMidYMid slice"/>
      <circle cx="100" cy="100" r="66" fill="none" stroke="#ff2e9a" stroke-width="4" stroke-dasharray="8 7"/>
     </svg></div><figcaption>ステッカー</figcaption></figure>
     <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="タンブラーの商品イメージ">
@@ -325,19 +334,30 @@ window.__imgFetch={};
      <rect x="58" y="30" width="84" height="18" rx="8" fill="#ff2e9a" stroke="#17101f" stroke-width="5"/>
      <path d="M60 48 L140 48 L132 172 Q131 182 120 182 L80 182 Q69 182 68 172Z"
       fill="#fff" stroke="#17101f" stroke-width="5" stroke-linejoin="round"/>
-     <image data-img="img/new95.txt?v=20261222b" x="66" y="72" width="68" height="68" clip-path="url(#p95tum)" preserveAspectRatio="xMidYMid slice"/>
+     <image data-img="img/new95.txt?v=20261222c" x="66" y="72" width="68" height="68" clip-path="url(#p95tum)" preserveAspectRatio="xMidYMid slice"/>
     </svg></div><figcaption>タンブラー</figcaption></figure>
    </div>
    <p class="prod-note">※商品イメージです。実際の色・配置はSUZURIの商品ページで確認してください。</p>
-   <a class="next" href="https://suzuri.jp/MEALY">SUZURIで見る ↗</a></div>
+   <a class="next" href="https://suzuri.jp/MEALY/designs/21811037" data-design="95">SUZURIで見る ↗</a></div>
  </article>
- <div class="new-grid">
-  <article class="new-card"><img data-img="img/new91.txt?v=20261222b" alt="脛骨キャンディの橋猫">
-   <div><span class="tag">NEW</span><h3>脛骨キャンディの橋猫</h3>
-   <p class="meta">12月21日 夜 ／ 全7アイテム</p></div></article>
-  <article class="new-card"><img data-img="img/new93.txt?v=20261222b" alt="結腸キャンディの花冠うさぎ">
-   <div><span class="tag">NEW</span><h3>結腸キャンディの花冠うさぎ</h3>
-   <p class="meta">12月21日 夜 ／ 全7アイテム</p></div></article>
+ <h3 class="d-head">最新15デザイン一覧</h3>
+ <p class="meta">2026年12月21日公開分（朝・昼・夜 各5件）。全95デザイン・665アイテム（2026年12月21日時点）。各デザイン7アイテム、毎日15デザイン追加中。</p>
+ <div class="d-grid">
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21811037" data-design="95"><img data-img="img/new95.txt?v=20261222c" alt="水晶体キャンディの宝玉ドール"><span class="d-no">No.95・12/21夜</span><b>水晶体キャンディの宝玉ドール</b><span class="d-desc">瞳の祈りを映す宝玉</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21810974" data-design="94"><img data-img="img/new94.txt?v=20261222c" alt="肺静脈キャンディの灯天使"><span class="d-no">No.94・12/21夜</span><b>肺静脈キャンディの灯天使</b><span class="d-desc">血の巡りを照らす灯</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21810913" data-design="93"><img data-img="img/new93.txt?v=20261222c" alt="結腸キャンディの花冠うさぎ"><span class="d-no">No.93・12/21夜</span><b>結腸キャンディの花冠うさぎ</b><span class="d-desc">腹の奥の祈りを温める輪</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21810872" data-design="92"><img data-img="img/new92.txt?v=20261222c" alt="尺骨キャンディの櫂ドール"><span class="d-no">No.92・12/21夜</span><b>尺骨キャンディの櫂ドール</b><span class="d-desc">手首の祈りを漕ぐ櫂</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21810772" data-design="91"><img data-img="img/new91.txt?v=20261222c" alt="脛骨キャンディの橋猫"><span class="d-no">No.91・12/21夜</span><b>脛骨キャンディの橋猫</b><span class="d-desc">足元の祈りを支える橋</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21801275" data-design="90"><img data-img="img/new90.txt?v=20261222c" alt="虹彩キャンディの窓ドール"><span class="d-no">No.90・12/21昼</span><b>虹彩キャンディの窓ドール</b><span class="d-desc">瞳の祈りを映す円窓</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21801196" data-design="89"><img data-img="img/new89.txt?v=20261222c" alt="大静脈キャンディの川天使"><span class="d-no">No.89・12/21昼</span><b>大静脈キャンディの川天使</b><span class="d-desc">血の巡りの祈りを運ぶ川</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21801119" data-design="88"><img data-img="img/new88.txt?v=20261222c" alt="空腸キャンディの迷路うさぎ"><span class="d-no">No.88・12/21昼</span><b>空腸キャンディの迷路うさぎ</b><span class="d-desc">腹の奥の祈りの迷路</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21801034" data-design="87"><img data-img="img/new87.txt?v=20261222c" alt="橈骨キャンディの鍵ドール"><span class="d-no">No.87・12/21昼</span><b>橈骨キャンディの鍵ドール</b><span class="d-desc">手首の祈りを守る鍵</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21800900" data-design="86"><img data-img="img/new86.txt?v=20261222c" alt="大腿骨キャンディの柱猫"><span class="d-no">No.86・12/21昼</span><b>大腿骨キャンディの柱猫</b><span class="d-desc">祈りを支えるピンクの柱</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21796711" data-design="85"><img data-img="img/new85.txt?v=20261222c" alt="大動脈キャンディの鳥居猫"><span class="d-no">No.85・12/21朝</span><b>大動脈キャンディの鳥居猫</b><span class="d-desc">血の巡りの祈りの鳥居</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21796702" data-design="84"><img data-img="img/new84.txt?v=20261222c" alt="回腸キャンディの渦巻き天使"><span class="d-no">No.84・12/21朝</span><b>回腸キャンディの渦巻き天使</b><span class="d-desc">腹の奥の祈りを温める渦</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21796687" data-design="83"><img data-img="img/new83.txt?v=20261222c" alt="尿管キャンディの巡礼うさぎ"><span class="d-no">No.83・12/21朝</span><b>尿管キャンディの巡礼うさぎ</b><span class="d-desc">祈りへ続く聖なる小道</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21796672" data-design="82"><img data-img="img/new82.txt?v=20261222c" alt="頸椎キャンディの塔猫"><span class="d-no">No.82・12/21朝</span><b>頸椎キャンディの塔猫</b><span class="d-desc">首元の祈りを守る塔</span><span class="d-link">SUZURIで見る ↗</span></a>
+  <a class="d-card" href="https://suzuri.jp/MEALY/designs/21796618" data-design="81"><img data-img="img/new81.txt?v=20261222c" alt="上腕骨キャンディの杖ドール"><span class="d-no">No.81・12/21朝</span><b>上腕骨キャンディの杖ドール</b><span class="d-desc">腕の祈りを支える杖</span><span class="d-link">SUZURIで見る ↗</span></a>
  </div>
  <p class="voice"><b>院長より</b>「壊れたものは、終わったものではない。今夜も新しい子たちが生まれました」</p>
  <a class="next" href="#shop">公式ショップを見る →</a>
@@ -350,7 +370,7 @@ window.__imgFetch={};
  <p class="eyebrow">Official Shop</p>
  <h2>公式ショップ</h2>
  <p class="lead">全デザインに7アイテム。マグカップ・タンブラー・ステッカーも全部入り。</p>
- <div class="shop-hero" style="margin-top:24px"><img data-img="img/kokoro.txt?v=20261222b" alt="ココロのデザイン"></div>
+ <div class="shop-hero" style="margin-top:24px"><img data-img="img/kokoro.txt?v=20261222c" alt="ココロのデザイン"></div>
  <div class="items"><span>Tシャツ</span><span>マグカップ</span><span>タンブラー</span>
  <span>ステッカー</span><span>トートバッグ</span><span>スマホケース</span><span>アクリルキーホルダー</span></div>
  <div class="prod-head"><h4>商品になった姿</h4><span>横にスクロール →</span></div>
@@ -359,19 +379,19 @@ window.__imgFetch={};
    <defs><clipPath id="koktee"><rect x="62" y="62" width="76" height="76" rx="10"/></clipPath></defs>
    <path d="M70 28 L34 52 L52 86 L66 76 L66 172 L134 172 L134 76 L148 86 L166 52 L130 28 Q100 48 70 28Z"
     fill="#17101f" stroke="#17101f" stroke-width="5" stroke-linejoin="round"/>
-   <image data-img="img/kokoro.txt?v=20261222b" x="62" y="62" width="76" height="76" clip-path="url(#koktee)" preserveAspectRatio="xMidYMid slice"/>
+   <image data-img="img/kokoro.txt?v=20261222c" x="62" y="62" width="76" height="76" clip-path="url(#koktee)" preserveAspectRatio="xMidYMid slice"/>
   </svg></div><figcaption>Tシャツ</figcaption></figure>
   <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="マグカップの商品イメージ">
    <defs><clipPath id="kokmug"><rect x="58" y="66" width="66" height="66" rx="10"/></clipPath></defs>
    <path d="M142 74 q42 4 38 34 q-4 32 -40 30" fill="none" stroke="#17101f" stroke-width="13"/>
    <path d="M142 74 q42 4 38 34 q-4 32 -40 30" fill="none" stroke="#fff" stroke-width="6"/>
    <rect x="42" y="48" width="102" height="112" rx="14" fill="#fff" stroke="#17101f" stroke-width="5"/>
-   <image data-img="img/kokoro.txt?v=20261222b" x="58" y="66" width="66" height="66" clip-path="url(#kokmug)" preserveAspectRatio="xMidYMid slice"/>
+   <image data-img="img/kokoro.txt?v=20261222c" x="58" y="66" width="66" height="66" clip-path="url(#kokmug)" preserveAspectRatio="xMidYMid slice"/>
   </svg></div><figcaption>マグカップ</figcaption></figure>
   <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="ステッカーの商品イメージ">
    <defs><clipPath id="kokstk"><circle cx="100" cy="100" r="66"/></clipPath></defs>
    <circle cx="100" cy="100" r="80" fill="#fff" stroke="#17101f" stroke-width="5"/>
-   <image data-img="img/kokoro.txt?v=20261222b" x="34" y="34" width="132" height="132" clip-path="url(#kokstk)" preserveAspectRatio="xMidYMid slice"/>
+   <image data-img="img/kokoro.txt?v=20261222c" x="34" y="34" width="132" height="132" clip-path="url(#kokstk)" preserveAspectRatio="xMidYMid slice"/>
    <circle cx="100" cy="100" r="66" fill="none" stroke="#ff2e9a" stroke-width="4" stroke-dasharray="8 7"/>
   </svg></div><figcaption>ステッカー</figcaption></figure>
   <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="タンブラーの商品イメージ">
@@ -379,7 +399,7 @@ window.__imgFetch={};
    <rect x="58" y="30" width="84" height="18" rx="8" fill="#ff2e9a" stroke="#17101f" stroke-width="5"/>
    <path d="M60 48 L140 48 L132 172 Q131 182 120 182 L80 182 Q69 182 68 172Z"
     fill="#fff" stroke="#17101f" stroke-width="5" stroke-linejoin="round"/>
-   <image data-img="img/kokoro.txt?v=20261222b" x="66" y="72" width="68" height="68" clip-path="url(#koktum)" preserveAspectRatio="xMidYMid slice"/>
+   <image data-img="img/kokoro.txt?v=20261222c" x="66" y="72" width="68" height="68" clip-path="url(#koktum)" preserveAspectRatio="xMidYMid slice"/>
   </svg></div><figcaption>タンブラー</figcaption></figure>
  </div>
  <p class="prod-note">※商品イメージです。実際の色・配置はSUZURIの商品ページで確認してください。</p>
@@ -532,6 +552,7 @@ document.addEventListener('click',function(e){
  var a=e.target.closest?e.target.closest('a[href],button'):null;if(!a)return;
  if(a.id==='soundBtn'){push('click','open-btn');return;}
  if(a.id==='muteBtn'){push('click','mute');return;}
+ var dn=a.getAttribute&&a.getAttribute('data-design');if(dn)push('click','design:'+dn);
  var href=a.href||'';
  var hubDest=a.getAttribute&&a.getAttribute('data-hub');
  if(hubDest)push('hub',src+'>'+hubDest);
@@ -606,7 +627,8 @@ document.addEventListener('click',function(e){
     if(ev.length>=30)return;
     var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
     if(!a)return;
-    var href=a.href||'';
+    var dn=a.getAttribute&&a.getAttribute('data-design');if(dn)push('click','design:'+dn);
+ var href=a.href||'';
     if(!href||href.indexOf('http')!==0)return;
     var h=host(href);
     var rel=a.getAttribute('rel')||'';
