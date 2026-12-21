@@ -29,7 +29,8 @@
 html{scroll-behavior:smooth}
 body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
  background:var(--ink);color:var(--paper);font-size:17px;line-height:1.75;overflow-x:hidden}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;background:#241239;opacity:0;transition:opacity .25s ease}
+img.loaded{opacity:1}
 a{color:inherit}
 .wrap{max-width:480px;margin:0 auto;padding:0 var(--s3)}
 section{padding:var(--s8) 0;position:relative}
@@ -41,7 +42,7 @@ h2{font-size:32px;line-height:1.3;margin:var(--s1) 0 var(--s2)}
 .light{background:var(--paper);color:var(--ink)}
 .light .next{color:var(--pink-deep);border-color:var(--pink-deep)}
 /* header */
-header{position:sticky;top:0;z-index:50;background:rgba(23,16,31,.94);backdrop-filter:blur(6px);
+header{position:sticky;top:0;z-index:50;background:#17101f;
  border-bottom:3px solid var(--pink)}
 .hbar{max-width:480px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
 .logo{font-weight:900;font-size:15px;white-space:nowrap;letter-spacing:.04em}
@@ -162,16 +163,6 @@ h1 .hl{color:var(--pink)}
 .rules{margin-top:var(--s4);display:grid;gap:var(--s1)}
 .rules li{list-style:none;border-left:5px solid var(--pink);padding:4px 0 4px 14px;font-size:16px}
 .rules b{color:var(--pink)}
-/* menu */
-.menu-list{display:grid;gap:var(--s2);margin-top:var(--s3)}
-.treat{border:3px solid var(--ink);border-radius:20px;background:#fff;padding:var(--s2);
- box-shadow:6px 6px 0 var(--pink-pale)}
-.treat h3{font-size:20px}
-.treat .for{color:var(--pink-deep);font-weight:700;font-size:14.5px}
-.treat p{font-size:15px}
-.treat .side{font-size:13.5px;color:#5a4a63}
-.note-line{font-size:13.5px;border:2px dashed var(--purple);color:var(--purple);
- border-radius:14px;padding:8px 12px;margin-top:var(--s2);font-weight:700}
 /* shop */
 .shop-hero{border:4px solid var(--pink);border-radius:24px;overflow:hidden}
 .shop-hero img{width:100%;aspect-ratio:1;object-fit:cover}
@@ -227,14 +218,21 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
 .hub-card span{display:block;font-size:13px;margin-top:4px;opacity:.85}
 .hub-card.main{grid-column:1/-1;background:var(--pink-deep);color:#fff;border-color:var(--ink)}
 .hub-card.prep{box-shadow:4px 4px 0 var(--purple);color:var(--ink)}.hub-card.prep b{color:var(--purple)}
-.anim-paused,.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
 .hub-card{display:block;border:3px solid var(--ink);border-radius:18px;padding:16px;text-decoration:none;background:#fff;box-shadow:4px 4px 0 var(--pink);min-height:96px}
 .hub-card b{display:block;font-size:18px;line-height:1.35}
 .hub-card span{display:block;font-size:13px;margin-top:4px;opacity:.85}
 .hub-card.main{grid-column:1/-1;background:var(--pink-deep);color:#fff;border-color:var(--ink)}
 .hub-card.prep{box-shadow:4px 4px 0 var(--purple);color:var(--ink)}.hub-card.prep b{color:var(--purple)}
-.anim-paused *{animation-play-state:paused!important}
 </style>
+<script>
+/* 画像txtを先読み（スクロール中のバタつき防止 2026-12-22） */
+window.__imgFetch={};
+['kokoro','synapse','mochi','hai','rokka','guru','seki','kan','jin','new91','new93','new95'].forEach(function(n){
+ var u='img/'+n+'.txt?v=20261222b';
+ window.__imgFetch[u]=fetch(u).then(function(r){return r.text();}).catch(function(){return '';});
+});
+</script>
 </head>
 <body>
 <header><div class="hbar">
@@ -248,7 +246,7 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
  <p>OPEN 0:00 – 4:44</p></div>
  <h1>壊れた心と体を、<br><span class="hl">キャンディ</span>で縫い直す<br>夜だけ開く医院</h1>
  <p class="sub">ドールキャンディ医院 公式サイト。<br>グッズはSUZURI、新作は毎日noteで更新中。</p>
- <div class="hero"><img data-img="img/kokoro.txt" alt="ココロ（リボン心臓聖猫）"></div>
+ <div class="hero"><img data-img="img/kokoro.txt?v=20261222b" alt="ココロ（リボン心臓聖猫）"></div>
  <p class="hero-cap">受付担当・ココロ「うそつくと、ぼくの心臓がうるさいんだ」</p>
  <a class="cta" href="https://suzuri.jp/MEALY">SUZURI公式ショップでお迎えする ↗</a>
  <a class="cta-sub" href="#characters">キャラ図鑑を見る ↓</a>
@@ -293,7 +291,7 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
  <h2>今日の新作</h2>
  <p class="lead">毎日15デザイン、朝・昼・夜に5つずつ増えます。今日の主役はこの1件。</p>
  <article class="new-main" style="margin-top:24px">
-  <img data-img="img/new95.txt" alt="水晶体キャンディの宝玉ドール">
+  <img data-img="img/new95.txt?v=20261222b" alt="水晶体キャンディの宝玉ドール">
   <div class="new-body"><span class="tag">今日の1件</span>
    <h3>水晶体キャンディの宝玉ドール</h3>
    <p>見たいものだけ、宝玉みたいに閉じ込めておくドール。</p>
@@ -304,19 +302,19 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
      <defs><clipPath id="p95tee"><rect x="62" y="62" width="76" height="76" rx="10"/></clipPath></defs>
      <path d="M70 28 L34 52 L52 86 L66 76 L66 172 L134 172 L134 76 L148 86 L166 52 L130 28 Q100 48 70 28Z"
       fill="#17101f" stroke="#17101f" stroke-width="5" stroke-linejoin="round"/>
-     <image data-img="img/new95.txt" x="62" y="62" width="76" height="76" clip-path="url(#p95tee)" preserveAspectRatio="xMidYMid slice"/>
+     <image data-img="img/new95.txt?v=20261222b" x="62" y="62" width="76" height="76" clip-path="url(#p95tee)" preserveAspectRatio="xMidYMid slice"/>
     </svg></div><figcaption>Tシャツ</figcaption></figure>
     <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="マグカップの商品イメージ">
      <defs><clipPath id="p95mug"><rect x="58" y="66" width="66" height="66" rx="10"/></clipPath></defs>
      <path d="M142 74 q42 4 38 34 q-4 32 -40 30" fill="none" stroke="#17101f" stroke-width="13"/>
      <path d="M142 74 q42 4 38 34 q-4 32 -40 30" fill="none" stroke="#fff" stroke-width="6"/>
      <rect x="42" y="48" width="102" height="112" rx="14" fill="#fff" stroke="#17101f" stroke-width="5"/>
-     <image data-img="img/new95.txt" x="58" y="66" width="66" height="66" clip-path="url(#p95mug)" preserveAspectRatio="xMidYMid slice"/>
+     <image data-img="img/new95.txt?v=20261222b" x="58" y="66" width="66" height="66" clip-path="url(#p95mug)" preserveAspectRatio="xMidYMid slice"/>
     </svg></div><figcaption>マグカップ</figcaption></figure>
     <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="ステッカーの商品イメージ">
      <defs><clipPath id="p95stk"><circle cx="100" cy="100" r="66"/></clipPath></defs>
      <circle cx="100" cy="100" r="80" fill="#fff" stroke="#17101f" stroke-width="5"/>
-     <image data-img="img/new95.txt" x="34" y="34" width="132" height="132" clip-path="url(#p95stk)" preserveAspectRatio="xMidYMid slice"/>
+     <image data-img="img/new95.txt?v=20261222b" x="34" y="34" width="132" height="132" clip-path="url(#p95stk)" preserveAspectRatio="xMidYMid slice"/>
      <circle cx="100" cy="100" r="66" fill="none" stroke="#ff2e9a" stroke-width="4" stroke-dasharray="8 7"/>
     </svg></div><figcaption>ステッカー</figcaption></figure>
     <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="タンブラーの商品イメージ">
@@ -324,17 +322,17 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
      <rect x="58" y="30" width="84" height="18" rx="8" fill="#ff2e9a" stroke="#17101f" stroke-width="5"/>
      <path d="M60 48 L140 48 L132 172 Q131 182 120 182 L80 182 Q69 182 68 172Z"
       fill="#fff" stroke="#17101f" stroke-width="5" stroke-linejoin="round"/>
-     <image data-img="img/new95.txt" x="66" y="72" width="68" height="68" clip-path="url(#p95tum)" preserveAspectRatio="xMidYMid slice"/>
+     <image data-img="img/new95.txt?v=20261222b" x="66" y="72" width="68" height="68" clip-path="url(#p95tum)" preserveAspectRatio="xMidYMid slice"/>
     </svg></div><figcaption>タンブラー</figcaption></figure>
    </div>
    <p class="prod-note">※商品イメージです。実際の色・配置はSUZURIの商品ページで確認してください。</p>
    <a class="next" href="https://suzuri.jp/MEALY">SUZURIで見る ↗</a></div>
  </article>
  <div class="new-grid">
-  <article class="new-card"><img data-img="img/new91.txt" alt="脛骨キャンディの橋猫">
+  <article class="new-card"><img data-img="img/new91.txt?v=20261222b" alt="脛骨キャンディの橋猫">
    <div><span class="tag">NEW</span><h3>脛骨キャンディの橋猫</h3>
    <p class="meta">12月21日 夜 ／ 全7アイテム</p></div></article>
-  <article class="new-card"><img data-img="img/new93.txt" alt="結腸キャンディの花冠うさぎ">
+  <article class="new-card"><img data-img="img/new93.txt?v=20261222b" alt="結腸キャンディの花冠うさぎ">
    <div><span class="tag">NEW</span><h3>結腸キャンディの花冠うさぎ</h3>
    <p class="meta">12月21日 夜 ／ 全7アイテム</p></div></article>
  </div>
@@ -370,37 +368,15 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
   <li><b>ルール2</b>　院長の姿は見えない。声だけがオルゴールに混ざる</li>
   <li><b>ルール3</b>　地下の未完成病棟には、誰も入ってはいけない</li>
  </ul>
- <a class="next" href="#treatment">治療メニューを見る →</a>
-</div></section>
-
-<div class="fril" aria-hidden="true"></div>
-<section id="treatment" class="light"><div class="wrap">
- <p class="eyebrow">Treatment</p>
- <h2>今夜の治療メニュー</h2>
- <p class="lead">悩みの言葉から選べます。治療費は思い出キャンディ1つ。</p>
- <p class="note-line">これは物語の中の治療です。現実の医療ではありません。</p>
- <div class="menu-list">
-  <article class="treat"><p class="for">失恋・孤独に</p><h3>心臓キャンディ縫合</h3>
-   <p>割れた心臓を蛍光ピンクのリボンで縫い直す。</p>
-   <p class="side">副作用：うそをつくと心臓がうるさくなる ／ 担当：ココロ</p></article>
-  <article class="treat"><p class="for">忘れたい記憶に</p><h3>記憶の瓶詰め</h3>
-   <p>忘れたい記憶を瓶に詰めて、地下の棚で眠らせる。</p>
-   <p class="side">副作用：瓶を振ると懐かしい音がする ／ 担当：シナプス</p></article>
-  <article class="treat"><p class="for">飲み込んだ言葉に</p><h3>胃袋キャンディ回収</h3>
-   <p>言えなかった言葉をお腹からそっと取り出す。</p>
-   <p class="side">副作用：取り出した言葉は甘い ／ 担当：モチ</p></article>
-  <article class="treat"><p class="for">眠れない夜に</p><h3>肋骨大聖堂の子守唄</h3>
-   <p>大聖堂の鐘と呼吸を合わせて、眠りの底へ案内する。</p>
-   <p class="side">副作用：夢の中でだけ医院に戻れる ／ 担当：ロッカ＆ハイ</p></article>
- </div>
  <a class="next" href="#shop">グッズをお迎えする →</a>
 </div></section>
+
 
 <section id="shop"><div class="wrap">
  <p class="eyebrow">Official Shop</p>
  <h2>公式ショップ</h2>
  <p class="lead">全デザインに7アイテム。マグカップ・タンブラー・ステッカーも全部入り。</p>
- <div class="shop-hero" style="margin-top:24px"><img data-img="img/kokoro.txt" alt="ココロのデザイン"></div>
+ <div class="shop-hero" style="margin-top:24px"><img data-img="img/kokoro.txt?v=20261222b" alt="ココロのデザイン"></div>
  <div class="items"><span>Tシャツ</span><span>マグカップ</span><span>タンブラー</span>
  <span>ステッカー</span><span>トートバッグ</span><span>スマホケース</span><span>アクリルキーホルダー</span></div>
  <div class="prod-head"><h4>商品になった姿</h4><span>横にスクロール →</span></div>
@@ -409,19 +385,19 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
    <defs><clipPath id="koktee"><rect x="62" y="62" width="76" height="76" rx="10"/></clipPath></defs>
    <path d="M70 28 L34 52 L52 86 L66 76 L66 172 L134 172 L134 76 L148 86 L166 52 L130 28 Q100 48 70 28Z"
     fill="#17101f" stroke="#17101f" stroke-width="5" stroke-linejoin="round"/>
-   <image data-img="img/kokoro.txt" x="62" y="62" width="76" height="76" clip-path="url(#koktee)" preserveAspectRatio="xMidYMid slice"/>
+   <image data-img="img/kokoro.txt?v=20261222b" x="62" y="62" width="76" height="76" clip-path="url(#koktee)" preserveAspectRatio="xMidYMid slice"/>
   </svg></div><figcaption>Tシャツ</figcaption></figure>
   <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="マグカップの商品イメージ">
    <defs><clipPath id="kokmug"><rect x="58" y="66" width="66" height="66" rx="10"/></clipPath></defs>
    <path d="M142 74 q42 4 38 34 q-4 32 -40 30" fill="none" stroke="#17101f" stroke-width="13"/>
    <path d="M142 74 q42 4 38 34 q-4 32 -40 30" fill="none" stroke="#fff" stroke-width="6"/>
    <rect x="42" y="48" width="102" height="112" rx="14" fill="#fff" stroke="#17101f" stroke-width="5"/>
-   <image data-img="img/kokoro.txt" x="58" y="66" width="66" height="66" clip-path="url(#kokmug)" preserveAspectRatio="xMidYMid slice"/>
+   <image data-img="img/kokoro.txt?v=20261222b" x="58" y="66" width="66" height="66" clip-path="url(#kokmug)" preserveAspectRatio="xMidYMid slice"/>
   </svg></div><figcaption>マグカップ</figcaption></figure>
   <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="ステッカーの商品イメージ">
    <defs><clipPath id="kokstk"><circle cx="100" cy="100" r="66"/></clipPath></defs>
    <circle cx="100" cy="100" r="80" fill="#fff" stroke="#17101f" stroke-width="5"/>
-   <image data-img="img/kokoro.txt" x="34" y="34" width="132" height="132" clip-path="url(#kokstk)" preserveAspectRatio="xMidYMid slice"/>
+   <image data-img="img/kokoro.txt?v=20261222b" x="34" y="34" width="132" height="132" clip-path="url(#kokstk)" preserveAspectRatio="xMidYMid slice"/>
    <circle cx="100" cy="100" r="66" fill="none" stroke="#ff2e9a" stroke-width="4" stroke-dasharray="8 7"/>
   </svg></div><figcaption>ステッカー</figcaption></figure>
   <figure class="prod"><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="タンブラーの商品イメージ">
@@ -429,7 +405,7 @@ footer{padding:var(--s8) 0 var(--s6);text-align:center;border-top:3px solid var(
    <rect x="58" y="30" width="84" height="18" rx="8" fill="#ff2e9a" stroke="#17101f" stroke-width="5"/>
    <path d="M60 48 L140 48 L132 172 Q131 182 120 182 L80 182 Q69 182 68 172Z"
     fill="#fff" stroke="#17101f" stroke-width="5" stroke-linejoin="round"/>
-   <image data-img="img/kokoro.txt" x="66" y="72" width="68" height="68" clip-path="url(#koktum)" preserveAspectRatio="xMidYMid slice"/>
+   <image data-img="img/kokoro.txt?v=20261222b" x="66" y="72" width="68" height="68" clip-path="url(#koktum)" preserveAspectRatio="xMidYMid slice"/>
   </svg></div><figcaption>タンブラー</figcaption></figure>
  </div>
  <p class="prod-note">※商品イメージです。実際の色・配置はSUZURIの商品ページで確認してください。</p>
@@ -516,7 +492,7 @@ var CHARS=[
 var grid=document.getElementById('charGrid');
 CHARS.forEach(function(c){
  var b=document.createElement('button');b.className='char';
- b.innerHTML=(c[4]?'<img data-img="'+c[4].replace('.jpg','.txt')+'" alt="'+c[0]+'">'
+ b.innerHTML=(c[4]?'<img data-img="'+c[4].replace('.jpg','.txt?v=20261222b')+'" alt="'+c[0]+'">'
    :'<div class="ph" aria-label="'+c[0]+'（画像準備中）">✕</div>')
   +'<div class="cb"><h3>'+c[0]+'</h3><p class="role">'+c[1]+'</p>'
   +'<span class="shape">'+c[2]+'</span>'
@@ -560,22 +536,36 @@ document.getElementById('doorBtn').addEventListener('click',function(){
 });
 if(location.hash){document.documentElement.style.scrollBehavior='auto';
  var el=document.querySelector(location.hash);if(el)setTimeout(function(){el.scrollIntoView();},50);}
-/* 画面外アニメーション停止（熱対策） */
-try{var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anim-paused',!e.isIntersecting);});},{rootMargin:'80px'});
-document.querySelectorAll('section,header').forEach(function(el){io.observe(el);});}catch(e){}
 </script>
 <script>
-/* 画像ローダー: img/*.txt はbase64テキスト（push基盤がUTF-8のみのため） */
-(function(){var cache={};
-function load(el){var u=el.getAttribute('data-img');if(!u)return;
- if(cache[u]){apply(el,cache[u]);return;}
- fetch(u).then(function(r){return r.text();}).then(function(b){
-  var d='data:image/jpeg;base64,'+b.trim();cache[u]=d;
-  document.querySelectorAll('[data-img="'+u+'"]').forEach(function(e){apply(e,d);});
- }).catch(function(){});}
-function apply(el,d){if(el.tagName.toLowerCase()==='image'){el.setAttribute('href',d);}else{el.src=d;}}
-window.__loadImgs=function(){document.querySelectorAll('[data-img]').forEach(load);};
-window.__loadImgs();})();
+/* 画像ローダー: img/*.txt はbase64テキスト。先読み済みテキストを使い、
+   デコード完了後に一度だけ適用する（スクロール中の差し替え・再描画防止） */
+(function(){var done={};
+function applyAll(u,d){
+ document.querySelectorAll('[data-img="'+u+'"]').forEach(function(e){
+  if(e.dataset.applied)return; e.dataset.applied='1';
+  if(e.tagName.toLowerCase()==='image'){e.setAttribute('href',d);}
+  else{e.src=d;e.classList.add('loaded');}
+ });
+}
+function load(u){
+ if(done[u])return; done[u]=1;
+ var pr=(window.__imgFetch&&window.__imgFetch[u])||fetch(u).then(function(r){return r.text();}).catch(function(){return '';});
+ pr.then(function(b){
+  if(!b){applyAll(u,'');document.querySelectorAll('img[data-img="'+u+'"]').forEach(function(e){e.classList.add('loaded');});return;}
+  var d='data:image/jpeg;base64,'+b.trim();
+  var im=new Image();
+  var finish=function(){applyAll(u,d);};
+  if(im.decode){im.src=d;im.decode().then(finish).catch(finish);}
+  else{im.onload=finish;im.onerror=finish;im.src=d;}
+ });
+}
+var urls={};
+document.querySelectorAll('[data-img]').forEach(function(e){urls[e.getAttribute('data-img')]=1;});
+Object.keys(urls).forEach(load);
+/* 保険: 何があっても4秒後に画像枠を表示状態にする */
+setTimeout(function(){document.querySelectorAll('img[data-img]:not(.loaded)').forEach(function(e){e.classList.add('loaded');});},4000);
+})();
 </script>
 <script>
 /* ドール医院 計測拡張（2026-12-22 たろ指示）
