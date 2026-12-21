@@ -89,6 +89,13 @@ footer{text-align:center;font-size:11px;color:#9a93b8;margin-top:18px}
 </section>
 
 <section class="card" style="margin-bottom:16px">
+  <h2 style="font-size:15px;margin-bottom:10px">ドールキャンディ医院サイト（SiteAnalytics実測・確認用訪問除外後）</h2>
+  <div class="nums" id="dollnums" style="margin-top:0"><div class="num"><b>取得中…</b><span>ドール医院データ</span></div></div>
+  <div id="dolldetail" style="font-size:13px;margin-top:12px;line-height:1.9"></div>
+  <div style="font-size:11px;color:#7a7396;margin-top:6px">確認用アクセス（?nocount=1／自動化ブラウザ）は数えていません。セクション表示・滞在・流入分類・クリック詳細はeventsに記録され、集計表示はGAS集計拡張後に追加予定です。</div>
+</section>
+
+<section class="card" style="margin-bottom:16px">
   <h2 style="font-size:15px;margin-bottom:10px">来ているコメント・メッセージ</h2>
   <ul id="comments" style="list-style:none"></ul>
 </section>
@@ -189,6 +196,20 @@ function renderComments(cs){
     '<b>'+c.source+'</b>　'+c.who+' <span style="color:#9a93b8">'+c.at+'</span><br>'+c.text+
     (c.target?' <span style="color:#9a93b8">（'+c.target+'）</span>':'')+'</li>'}).join('')||'<li>コメントなし</li>';
 }
+function renderDoll(d){
+  var el=document.getElementById('dollnums'),det=document.getElementById('dolldetail');
+  var s=d.sites&&d.sites['doll-candy-hospital'];
+  var upd=d.generated_at?new Date(d.generated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}):'-';
+  if(!s){el.innerHTML='<div class="num"><b>0</b><span>訪問（まだ計測データなし）</span></div>';
+    det.textContent='更新: '+upd+' 時点。公開直後は一般訪問が来るまで0のままです（確認用アクセスは除外）。';return;}
+  var items=[[s.today.pv,'今日の訪問 PV'],[s.today.uu,'今日の訪問者 UU'],[s.d7.pv,'直近7日 PV'],
+    [s.total.pv,'累計 PV'],[s.total.avgDur+'秒','平均滞在（累計）'],[s.active30||0,'アクティブ（直近30分）'],
+    [s.total.adClicks,'SUZURI CTAクリック（累計）'],[s.total.circClicks,'外部導線クリック（累計）']];
+  el.innerHTML=items.map(function(x){return '<div class="num"><b>'+fmt(x[0])+'</b><span>'+x[1]+'</span></div>'}).join('');
+  var refs=(s.referrers||[]).slice(0,5).map(function(r){return r[0]+' '+r[1]}).join(' / ')||'なし';
+  var dev=s.devices||{};
+  det.innerHTML='<b>流入元（累計・上位）</b> '+refs+'<br><b>デバイス</b> スマホ '+(dev.mobile||0)+' / PC '+(dev.desktop||0)+' / タブレット '+(dev.tablet||0)+'<br>更新: '+upd+' 時点（SiteAnalytics集計）';
+}
 function fetchVisits(){
   fetch('https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec')
   .then(function(r){return r.json()}).then(function(d){
@@ -200,6 +221,7 @@ function fetchVisits(){
       [t.d7.pv,'直近7日 PV'],[t.total.pv,'累計 PV'],[t.sites,'計測中サイト数']];
     document.getElementById('visits').innerHTML=items.map(function(x){
       return '<div class="num"><b>'+fmt(x[0])+'</b><span>'+x[1]+'</span></div>'}).join('');
+    renderDoll(d);
     document.getElementById('topsites').innerHTML='<b>サイト別 上位</b><br>'+rows.slice(0,8).map(function(r){
       return r[0]+'：今日 '+r[1]+' / 累計 '+r[2]+' PV'+(r[3]?' / アクティブ '+r[3]:'')}).join('<br>');
   }).catch(function(){
