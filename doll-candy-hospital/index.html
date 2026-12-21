@@ -148,18 +148,6 @@ h1 .hl{color:var(--pink)}
  border-left:4px solid var(--pink);padding:6px 9px;border-radius:0 10px 10px 0}
 .char.open .quote{display:block}
 .char .more{font-size:12px;font-weight:700;color:var(--pink-deep)}
-/* comic world */
-.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:var(--s3)}
-.panel{border:4px solid var(--paper);border-radius:6px;padding:var(--s2);background:#241239;position:relative}
-.panel.big{grid-column:1/-1;background:linear-gradient(160deg,#3a1660,#241239)}
-.panel .no{position:absolute;top:-14px;left:10px;background:var(--pink-deep);color:#fff;
- font-weight:900;font-size:13px;border-radius:999px;padding:1px 12px;border:2px solid var(--paper)}
-.panel h3{font-size:16.5px;margin-bottom:4px}
-.panel p{font-size:14.5px;color:var(--pink-pale)}
-.bubble{margin-top:var(--s2);margin-bottom:14px;background:#fff;color:var(--ink);border:3px solid var(--ink);
- border-radius:18px;padding:10px 14px;font-weight:700;font-size:16px;position:relative}
-.bubble::after{content:"";position:absolute;left:34px;bottom:-13px;border:7px solid transparent;
- border-top-color:var(--ink)}
 .rules{margin-top:var(--s4);display:grid;gap:var(--s1)}
 .rules li{list-style:none;border-left:5px solid var(--pink);padding:4px 0 4px 14px;font-size:16px}
 .rules b{color:var(--pink)}
@@ -224,7 +212,7 @@ footer{padding:48px 0 40px;text-align:center;border-top:3px solid var(--pink)}
 .hub-card span{display:block;font-size:12px;margin-top:2px;opacity:.85;line-height:1.45}
 .hub-card.main{grid-column:1/-1;background:var(--pink-deep);color:#fff;border-color:var(--ink)}
 .hub-card.prep{box-shadow:none;border-style:dashed;background:#efe6f5;color:#5a4a63}.hub-card.prep b{color:var(--purple)}
-h2,h3,.lead,.hub-card span,.panel p,.d-card b,.d-desc{text-wrap:balance}
+h2,h3,.lead,.hub-card span,.d-card b,.d-desc{text-wrap:balance}
 p,.meta,.prod-note,.after,.voice,.official{text-wrap:pretty;line-break:strict}
 .foot-prep{border:2px dashed rgba(255,215,236,.5);color:var(--pink-pale);border-radius:999px;padding:10px 22px;font-weight:700;min-height:48px;display:inline-flex;align-items:center}
 @media (min-width:700px){header{max-width:480px;margin:0 auto;border-left:3px solid var(--pink);border-right:3px solid var(--pink)}}
@@ -418,7 +406,6 @@ window.__imgFetch={};
   <p style="margin-top:8px">新作15件と商品を毎晩0時に無料公開。</p>
   <a class="cta" href="https://note.com/famous_broom714/n/nc3f77553ee4b" data-hub="note">noteで新作まとめを読む ↗</a>
  </div>
- <a class="next" href="#comic">最後に四コマを読む →</a>
 </div></section>
 
 
@@ -437,21 +424,6 @@ window.__imgFetch={};
  本サイトの「治療」は物語上の設定であり、現実の医療行為・助言ではありません。</p>
 </div></footer>
 
-<section id="comic"><div class="wrap">
- <p class="eyebrow">Comic</p>
- <h2>四コマ「またね」</h2>
- <div class="panels">
-  <div class="panel big"><span class="no">1</span><h3>夜0時、路地裏に現れる</h3>
-   <p>原宿の路地裏、地図にない角。蛍光ピンクのネオン十字と目玉キャンディの看板が灯るのは、夜0時から朝4時44分までだけ。</p></div>
-  <div class="panel"><span class="no">2</span><h3>患者は人形だけ</h3>
-   <p>壊れた人形・ぬいぐるみ・忘れられたおもちゃ。人間は夢の中でだけ入れる。</p></div>
-  <div class="panel"><span class="no">3</span><h3>治療費は思い出</h3>
-   <p>お金は要らない。一番大事だった思い出を1つ、キャンディに変えて置いていく。</p></div>
-  <div class="panel big"><span class="no">4</span><h3>縫い目が残る</h3>
-   <p>治った場所にはX字の縫い目が残る。隠すものじゃない、生き延びた印。</p>
-   <div class="bubble">「さようなら」は言わない。必ず「またね」。</div></div>
- </div>
-</div></section>
 
 <script>
 function jstNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));}
