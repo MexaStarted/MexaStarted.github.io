@@ -25,7 +25,7 @@ button{width:100%;padding:14px;margin-top:16px;font-size:1.1em;font-weight:bold;
 <body>
 <div class="wrap">
 <header><div class="big">💖</div><h1>推し活相性占い</h1><p>推し活のスタイルは人それぞれ。2人がそれぞれ自分の推し活スタイルに一番近いものを選んでください。相性％と一緒に、推し活デートや布教のしやすさの傾向も表示します。</p></header>
-<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" alt=""></section>
+<section class="ad-slot" data-ad-slot="a8">PR／広告<!-- ad placeholder --><br><a href="https://px.a8.net/svt/ejp?a8mat=4B880V+AWY41E+22QA+NTRMQ" rel="nofollow">【Pappy】最短当日出会える(月額3,400円〜)</a><script>/*a8-pixel-nocount-gate*/(function(){try{var q=new URLSearchParams(location.search);if(localStorage.getItem("sa_nocount")==="1")return;if(q.get("nocount")||q.get("diag")||q.get("debug")||q.get("internal"))return;if(navigator.webdriver)return;if(/bot|crawler|spider|headless|phantom|selenium|puppeteer|playwright|lighthouse/i.test(navigator.userAgent||""))return;var i=new Image(1,1);i.alt="";i.src="https://www19.a8.net/0.gif?a8mat=4B880V+AWY41E+22QA+NTRMQ";(document.body||document.documentElement).appendChild(i);}catch(e){}})();</script><br><a href="https://px.a8.net/svt/ejp?a8mat=4BIND4+3X3R5E+5N7K+5YRHE" rel="nofollow">Hariqua-ハリックァ-</a><script>/*a8-pixel-nocount-gate*/(function(){try{var q=new URLSearchParams(location.search);if(localStorage.getItem("sa_nocount")==="1")return;if(q.get("nocount")||q.get("diag")||q.get("debug")||q.get("internal"))return;if(navigator.webdriver)return;if(/bot|crawler|spider|headless|phantom|selenium|puppeteer|playwright|lighthouse/i.test(navigator.userAgent||""))return;var i=new Image(1,1);i.alt="";i.src="https://www19.a8.net/0.gif?a8mat=4BIND4+3X3R5E+5N7K+5YRHE";(document.body||document.documentElement).appendChild(i);}catch(e){}})();</script></section>
 <main class="card">
 <h2>💖 2人の好みを選んでください</h2>
 <label for="p1">1人目：自分の推し活スタイルは？</label>
@@ -66,22 +66,93 @@ function uranai(){
 (function(){try{
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='oshikatsu-aisho';
-/* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」）
-   - ?nocount=1 で開くと、このブラウザ（このオリジン）では以降ずっと数えない
-   - ?count=1 で開くと除外を解除し、その訪問から数える
-   - 自動化ブラウザ（navigator.webdriver / HeadlessChrome）も数えない
-   除外時はビーコンを一切送信せず、visitor_id や「新規」フラグも作らない。 */
-function saParam(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
-function saOn(v){return v==='1'||v==='true';}
+/* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」、
+   2026-12-22 たろ指示「確認用PVは絶対に入れない。全てに対してその処置を」で強化）
+   除外時はビーコンを一切送信せず、visitor_id や「新規」フラグも作らない。
+   window.__saExcluded に判定結果を置き、後続の固有計測（レスバ統計等）も同じゲートを通す。
+
+   [永続化する除外] localStorage sa_nocount=1 を立て、以降このブラウザ
+   （このオリジン＝全サイト共通）ではずっと数えない。
+   - ?nocount=1 / ?no_count=1 / ?sa_nocount=1（値なし・true・yes・on・任意の診断値も可、0/false/no/off は無効）
+   - ?diag=… / ?diagnostic=… / ?debug=… / ?internal=… / ?qa=…（同上）
+     理由: これらは運営・診断専用の明示パラメータで、一般訪問者向けリンクに
+     付くことがない。診断したブラウザを一度で免疫化し、次回パラメータ無しの
+     確認訪問が漏れる事故を防ぐ。
+   - URLハッシュ内の #nocount=1 等も同扱い。
+   [その訪問だけ除外・永続化しない]
+   - ?test=1 / ?preview=1（1/true/yes/on/値なしのみ。test=ab 等の一般向け
+     バリアント値は数える）
+   - utm_source / utm_medium / utm_campaign / utm の値が診断トークン
+     （diag/test/internal/nocount/debug/preview/qa/check/verify/apexdiag/apexfp 等を
+     区切り付きで含む。contest/latest 等の部分一致は数える）
+     理由: test/preview/utm付きリンクは共有・転送され得る。踏んだ一般訪問者の
+     ブラウザを永久除外すると実PVを恒常的に undercount するため、その訪問だけ止める。
+     診断訪問自体は確実に止まるので「確認用PVが入る」事故は防げる。
+   - 自動化UA（bot/crawler/spider/headless/phantom/selenium/puppeteer/playwright/
+     webdriver/lighthouse 等。CUBOT端末・Instagram/Facebook/LINEアプリ内ブラウザ・
+     Yandex Browser等の実ブラウザは誤除外しない）
+   - navigator.webdriver === true / PhantomJS痕跡
+   - document.referrer が localhost / 127.0.0.1 / [::1] / file:（ローカル確認からの遷移）
+   - 自ページ自体が localhost / 127.0.0.1 / [::1] / file:（ローカルプレビュー）
+     理由: UA・webdriver・referrerは訪問ごとに判定でき、永続化しなくても漏れない。
+     プロファイル流用時に実訪問まで止める副作用を避ける。
+   [解除] ?count=1 で sa_nocount を消し、その訪問から数える。
+     ただし同じURLに除外パラメータも付いている場合は除外を優先する（安全側）。 */
+function saParams(){try{return new URLSearchParams(location.search);}catch(e){return null;}}
+var saQ=saParams();
+function saRaw(k){try{return saQ&&saQ.has(k)?(saQ.get(k)||''):null;}catch(e){return null;}}
+function saOff(v){v=String(v).toLowerCase();return v==='0'||v==='false'||v==='no'||v==='off';}
+function saOn(v){v=String(v).toLowerCase();return v===''||v==='1'||v==='true'||v==='yes'||v==='on';}
+/* 運営専用パラメータ: 存在し、明示offでなければ有効（diag=apexdiag-… 等も拾う） */
+function saOpParam(k){var v=saRaw(k);return v!==null&&!saOff(v);}
+/* 汎用パラメータ: 1/true/yes/on/値なしのときだけ有効 */
+function saGenParam(k){var v=saRaw(k);return v!==null&&saOn(v);}
+var saHash='';
+try{saHash=String(location.hash||'');}catch(e){}
+var saHashOp=/(?:^|[#&?])(?:nocount|no_count|sa_nocount|diag|diagnostic|debug|internal|qa)=([^&#]*)/i.exec(saHash);
+var saPersistParam=
+  saOpParam('nocount')||saOpParam('no_count')||saOpParam('sa_nocount')||
+  saOpParam('diag')||saOpParam('diagnostic')||saOpParam('debug')||
+  saOpParam('internal')||saOpParam('qa')||
+  !!(saHashOp&&!saOff(saHashOp[1]));
+var saVisitParam=saGenParam('test')||saGenParam('preview');
+/* utm診断値: 区切り（先頭/末尾/-/_）付きトークン一致のみ。部分一致では止めない */
+var saUtmDiag=false;
 try{
-  if(saOn(saParam('count'))){try{localStorage.removeItem('sa_nocount');}catch(e){}}
-  else if(saOn(saParam('nocount'))){try{localStorage.setItem('sa_nocount','1');}catch(e){}}
+  var saUtmKeys=['utm_source','utm_medium','utm_campaign','utm'];
+  var saUtmRe=/(^|[-_])(diag|diagnostic|diagnostics|test|testing|internal|nocount|no-count|debug|preview|qa|check|verify|verification|self|owner|muse|apexdiag|apexfp)([-_]|$)/i;
+  for(var i=0;i<saUtmKeys.length;i++){
+    var uv=saRaw(saUtmKeys[i]);
+    if(uv&&saUtmRe.test(uv)){saUtmDiag=true;break;}
+  }
+}catch(e){}
+try{
+  if(saPersistParam){try{localStorage.setItem('sa_nocount','1');}catch(e){}}
+  else if(saOn(saRaw('count')||'' )&&saRaw('count')!==null){try{localStorage.removeItem('sa_nocount');}catch(e){}}
 }catch(e){}
 var saExcluded=false;
 try{if(localStorage.getItem('sa_nocount')==='1')saExcluded=true;}catch(e){}
-if(saOn(saParam('nocount')))saExcluded=true;
+if(saPersistParam||saVisitParam||saUtmDiag)saExcluded=true;
 try{if(navigator.webdriver===true)saExcluded=true;}catch(e){}
-try{if(/HeadlessChrome/i.test(navigator.userAgent||''))saExcluded=true;}catch(e){}
+try{if(window.callPhantom||window._phantom||window.__nightmare)saExcluded=true;}catch(e){}
+try{
+  var saUA=navigator.userAgent||'';
+  /* 実ブラウザを誤除外しない: botは既知bot名か単独トークンのみ（CUBOT端末対策）、
+     アプリ内ブラウザ（FBAN/FBAV/Instagram/Line）は対象にしない */
+  if(/googlebot|bingbot|duckduckbot|baiduspider|yandexbot|applebot|petalbot|semrushbot|ahrefsbot|mj12bot|dotbot|rogerbot|exabot|twitterbot|linkedinbot|discordbot|slackbot|telegrambot|facebot|facebookexternalhit|skypeuripreview|slurp|ia_archiver|archive\.org_bot|spider|crawler|crawl|headless|phantomjs|selenium|puppeteer|playwright|webdriver|chromedriver|geckodriver|cypress|jsdom|nightmare|zombie\.js|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|statuscake|site24x7|bingpreview|google-inspectiontool|chrome-lighthouse|prerender|rendertron|scrapy|nutch|heritrix|python-requests|python-urllib|curl\/|wget\/|go-http-client|libwww|httpclient|okhttp/i.test(saUA))saExcluded=true;
+  else if(/(^|[\s\/;(_-])bot([\s\/;)_-]|$)/i.test(saUA))saExcluded=true;
+  else if(/^WhatsApp\//i.test(saUA))saExcluded=true;
+}catch(e){}
+try{
+  var saHost=String(location.hostname||'').toLowerCase();
+  var saProto=String(location.protocol||'').toLowerCase();
+  if(saProto==='file:'||saHost==='localhost'||saHost==='127.0.0.1'||saHost==='::1'||saHost==='[::1]')saExcluded=true;
+}catch(e){}
+try{
+  var saRef=String(document.referrer||'');
+  if(/^file:/i.test(saRef)||/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])([:\/]|$)/i.test(saRef))saExcluded=true;
+}catch(e){}
+try{window.__saExcluded=saExcluded;}catch(e){}
 if(saExcluded)return;
 function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
 var vid='',isNew=false;
@@ -98,7 +169,15 @@ var br=/Edg\//i.test(ua)?'Edge':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.te
 function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
 function send(phase){
   if(fails>=3)return;
+  try{if(window.__saExcluded)return;}catch(e){}
   var p={id:sid,site:SITE,vid:vid,isNew:isNew,t0:t0,dur:Date.now()-t0,phase:phase,ref:document.referrer||'',utm:qs('utm_source')||qs('utm'),lang:navigator.language||'',dev:dev,os:os,br:br,sw:(window.screen?screen.width:0),sh:(window.screen?screen.height:0),ev:(phase==='end'?ev:[])};
+  /* サイト固有イベント（ドール医院のセクション表示/滞在/CTA等）はこの共通ビーコンに
+     相乗りさせる。除外時はここまで到達しないため固有イベントも数字に入らない。
+     inject.pyで全サイトへ配っても固有計測が消えないよう、フックはテンプレート側に置く。 */
+  try{
+    var saExtra=window.__saExtraEvents||window.__dollEvents;
+    if(saExtra){var de=saExtra(phase);if(de&&de.length)p.ev=(p.ev||[]).concat(de).slice(0,100);}
+  }catch(e){}
   var body=JSON.stringify(p),ok=false;
   try{
     if(navigator.sendBeacon){ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}
