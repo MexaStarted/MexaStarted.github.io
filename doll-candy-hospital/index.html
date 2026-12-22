@@ -680,6 +680,43 @@ else if(/suzuri\.jp/.test(host))src='suzuri';
 else if(/mexastarted\.github\.io/.test(host))src='internal';
 else if(host)src='other:'+host;
 push('src',src);
+/* 大まかなロケーション（2026-12-22 たろ指示）: 国・地域のみ。IP・都市・緯度経度は保存しない。
+   除外判定（__ex）を通過した訪問だけここに来るため、確認用ではAPI問い合わせ自体しない。 */
+(function(){
+  var done=false;
+  function tzCountry(){
+    try{
+      var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'';
+      var map={'Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Shanghai':'CN','Asia/Taipei':'TW','Asia/Hong_Kong':'HK','Asia/Singapore':'SG','Asia/Bangkok':'TH','Asia/Jakarta':'ID','Asia/Manila':'PH','Asia/Kolkata':'IN','Asia/Dubai':'AE','Europe/London':'GB','Europe/Paris':'FR','Europe/Berlin':'DE','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/Moscow':'RU','America/New_York':'US','America/Chicago':'US','America/Denver':'US','America/Los_Angeles':'US','America/Toronto':'CA','America/Vancouver':'CA','America/Mexico_City':'MX','America/Sao_Paulo':'BR','Australia/Sydney':'AU','Australia/Melbourne':'AU','Pacific/Auckland':'NZ'};
+      if(map[tz])return map[tz];
+      var m=/-([A-Za-z]{2})$/.exec(navigator.language||'');
+      if(m)return m[1].toUpperCase();
+    }catch(e){}
+    return '';
+  }
+  function fallback(){
+    if(done)return;done=true;
+    var c=tzCountry();
+    push('geo',c?c+'||tz':'unknown||none');
+  }
+  try{
+    if(!window.fetch){fallback();return;}
+    var ctl=window.AbortController?new AbortController():null;
+    var to=setTimeout(function(){try{if(ctl)ctl.abort();}catch(e){}fallback();},2500);
+    fetch('https://ipwho.is/',ctl?{signal:ctl.signal}:undefined)
+      .then(function(r){return r.json();})
+      .then(function(d){
+        clearTimeout(to);
+        if(done)return;
+        if(d&&d.success!==false&&d.country_code){
+          done=true;
+          var region=String(d.region||'').replace(/[|\n\r]/g,' ').slice(0,40);
+          push('geo',String(d.country_code).toUpperCase()+'|'+region+'|ip');
+        }else fallback();
+      })
+      .catch(function(){clearTimeout(to);fallback();});
+  }catch(e){fallback();}
+})();
 try{var q=new URLSearchParams(location.search);
  ['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))push(k,q.get(k));});}catch(e){}
 var secs=document.querySelectorAll('section[id],footer[id]');

@@ -202,14 +202,29 @@ function renderDoll(d){
   var s=d.sites&&d.sites['doll-candy-hospital'];
   var upd=d.generated_at?new Date(d.generated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}):'-';
   if(!s){el.innerHTML='<div class="num"><b>0</b><span>訪問（まだ計測データなし）</span></div>';
-    det.textContent='更新: '+upd+' 時点。公開直後は一般訪問が来るまで0のままです（確認用アクセスは除外）。';return;}
+    det.innerHTML='<b>訪問元ロケーション（累計・確認用除外後）</b> データなし（訪問が来ると国・地域がここに表示されます）<br>更新: '+upd+' 時点。公開直後は一般訪問が来るまで0のままです（確認用アクセスは除外）。';return;}
   var items=[[s.today.pv,'今日の訪問 PV'],[s.today.uu,'今日の訪問者 UU'],[s.d7.pv,'直近7日 PV'],
     [s.total.pv,'累計 PV'],[s.total.avgDur+'秒','平均滞在（累計）'],[s.active30||0,'アクティブ（直近30分）'],
     [s.total.adClicks,'SUZURI CTAクリック（累計）'],[s.total.circClicks,'外部導線クリック（累計）']];
   el.innerHTML=items.map(function(x){return '<div class="num"><b>'+fmt(x[0])+'</b><span>'+x[1]+'</span></div>'}).join('');
   var refs=(s.referrers||[]).slice(0,5).map(function(r){return r[0]+' '+r[1]}).join(' / ')||'なし';
   var dev=s.devices||{};
-  det.innerHTML='<b>流入元（累計・上位）</b> '+refs+'<br><b>デバイス</b> スマホ '+(dev.mobile||0)+' / PC '+(dev.desktop||0)+' / タブレット '+(dev.tablet||0)+'<br>更新: '+upd+' 時点（SiteAnalytics集計）';
+  var esc=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+  var CN={JP:'日本',US:'アメリカ',KR:'韓国',CN:'中国',TW:'台湾',HK:'香港',SG:'シンガポール',TH:'タイ',ID:'インドネシア',PH:'フィリピン',IN:'インド',AE:'UAE',GB:'イギリス',FR:'フランス',DE:'ドイツ',ES:'スペイン',IT:'イタリア',NL:'オランダ',RU:'ロシア',CA:'カナダ',MX:'メキシコ',BR:'ブラジル',AU:'オーストラリア',NZ:'ニュージーランド',unknown:'不明'};
+  var loc=s.locations,locHtml;
+  if(!loc){locHtml='<b>訪問元ロケーション（累計・確認用除外後）</b> 集計準備中（GAS反映後に表示）';}
+  else{
+    var cs=(loc.countries||[]).map(function(r){return esc(CN[r[0]]||r[0])+' '+r[1]}).join(' / ');
+    var rs=(loc.regions||[]).slice(0,5).map(function(r){return esc(r[0])+' '+r[1]}).join(' / ');
+    var m=loc.methods||{};
+    if(!cs&&!loc.unrecorded){locHtml='<b>訪問元ロケーション（累計・確認用除外後）</b> データなし（訪問が来ると国・地域がここに表示されます）';}
+    else{
+      locHtml='<b>訪問元ロケーション（累計・確認用除外後）</b> '+(cs||'データなし');
+      if(rs)locHtml+='<br><b>地域（上位）</b> '+rs;
+      locHtml+='<br><span style="color:#7a7396">国・地域のみ（IP・都市は保存しません）。IP判定 '+(m.ip||0)+' / タイムゾーン・言語からの推定 '+(m.tz||0)+(loc.unrecorded?' / ロケーション未記録（2026-12-22以前） '+loc.unrecorded:'')+'</span>';
+    }
+  }
+  det.innerHTML='<b>流入元（累計・上位）</b> '+refs+'<br>'+locHtml+'<br><b>デバイス</b> スマホ '+(dev.mobile||0)+' / PC '+(dev.desktop||0)+' / タブレット '+(dev.tablet||0)+'<br>更新: '+upd+' 時点（SiteAnalytics集計）';
 }
 var DIAG_SLUG_RE=/^(apexdiag|apexfp|apexest|apexnew|apexrep|diag|test|debug|preview|healthcheck)(-|$)/;
 function fetchVisits(){
