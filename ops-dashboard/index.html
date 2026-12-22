@@ -86,13 +86,14 @@ footer{text-align:center;font-size:11px;color:#9a93b8;margin-top:18px}
   <h2 style="font-size:15px;margin-bottom:10px">サイト訪問数（全サイト合計・SiteAnalytics実測）</h2>
   <div class="nums" id="visits" style="margin-top:0"><div class="num"><b>取得中…</b><span>訪問データ</span></div></div>
   <div id="topsites" style="font-size:13px;margin-top:12px;line-height:1.9"></div>
+  <div id="visitsnote" style="font-size:11px;color:#7a7396;margin-top:6px">確認用訪問（?nocount=1・自動化・診断用）は除外。2026-12-17以前の累計・7日値は確認用混入のため上限値。</div>
 </section>
 
 <section class="card" style="margin-bottom:16px">
   <h2 style="font-size:15px;margin-bottom:10px">ドールキャンディ医院サイト（SiteAnalytics実測・確認用訪問除外後）</h2>
   <div class="nums" id="dollnums" style="margin-top:0"><div class="num"><b>取得中…</b><span>ドール医院データ</span></div></div>
   <div id="dolldetail" style="font-size:13px;margin-top:12px;line-height:1.9"></div>
-  <div style="font-size:11px;color:#7a7396;margin-top:6px">確認用アクセス（?nocount=1／自動化ブラウザ）は数えていません。セクション表示・滞在・流入分類・クリック詳細はeventsに記録され、集計表示はGAS集計拡張後に追加予定です。</div>
+  <div style="font-size:11px;color:#7a7396;margin-top:6px">確認用訪問（?nocount=1・自動化・診断用）は除外。2026-12-17以前の累計・7日値は確認用混入のため上限値。セクション表示・滞在・流入分類・クリック詳細はeventsに記録され、集計表示はGAS集計拡張後に追加予定です。</div>
 </section>
 
 <section class="card" style="margin-bottom:16px">
@@ -210,11 +211,15 @@ function renderDoll(d){
   var dev=s.devices||{};
   det.innerHTML='<b>流入元（累計・上位）</b> '+refs+'<br><b>デバイス</b> スマホ '+(dev.mobile||0)+' / PC '+(dev.desktop||0)+' / タブレット '+(dev.tablet||0)+'<br>更新: '+upd+' 時点（SiteAnalytics集計）';
 }
+var DIAG_SLUG_RE=/^(apexdiag|apexfp|apexest|apexnew|apexrep|diag|test|debug|preview|healthcheck)(-|$)/;
 function fetchVisits(){
   fetch('https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec')
-  .then(function(r){return r.json()}).then(function(d){
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){
+    if(!d||d.ok!==true||!d.totals||!d.sites)throw new Error('bad response');
     var t=d.totals,active=0,rows=[];
-    Object.keys(d.sites).forEach(function(k){active+=d.sites[k].active30||0;
+    Object.keys(d.sites).forEach(function(k){
+      if(DIAG_SLUG_RE.test(k))return; /* 診断用slugは表示にも入れない（GAS側除外の二重防御） */
+      active+=d.sites[k].active30||0;
       if(d.sites[k].total.pv>0)rows.push([k,d.sites[k].today.pv,d.sites[k].total.pv,d.sites[k].active30||0])});
     rows.sort(function(a,b){return b[2]-a[2]});
     var items=[[t.today.pv,'今日の訪問（PV）'],[t.today.uu,'今日の訪問者（UU）'],[active,'アクティブ訪問（直近30分）'],
@@ -224,8 +229,17 @@ function fetchVisits(){
     renderDoll(d);
     document.getElementById('topsites').innerHTML='<b>サイト別 上位</b><br>'+rows.slice(0,8).map(function(r){
       return r[0]+'：今日 '+r[1]+' / 累計 '+r[2]+' PV'+(r[3]?' / アクティブ '+r[3]:'')}).join('<br>');
+    if(d.excluded&&typeof d.excluded.sessions==='number'){
+      document.getElementById('visitsnote').textContent=
+        '確認用訪問（?nocount=1・自動化・診断用）は除外（診断・確認用セッション累計'+fmt(d.excluded.sessions)+'件を集計から除外済み）。'+
+        '2026-12-17以前の累計・7日値は確認用混入のため上限値。';
+    }
   }).catch(function(){
+    /* 取得失敗時に「取得中…」のまま残さない（全カードにエラー表示） */
     document.getElementById('visits').innerHTML='<div class="num"><b>取得不可</b><span>SiteAnalytics応答なし</span></div>';
+    document.getElementById('topsites').textContent='サイト別データ取得不可（SiteAnalytics応答なし）';
+    document.getElementById('dollnums').innerHTML='<div class="num"><b>取得不可</b><span>ドール医院データ応答なし</span></div>';
+    document.getElementById('dolldetail').textContent='ドール医院データ取得不可（SiteAnalytics応答なし）';
   });
 }
 function fetchData(){
