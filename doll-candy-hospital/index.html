@@ -55,6 +55,11 @@ header{position:sticky;top:0;z-index:50;background:#17101f;
 @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.45)}24%{transform:scale(1)}36%{transform:scale(1.3)}}
 #muteBtn{background:none;border:2px solid var(--paper);color:var(--paper);border-radius:999px;
  min-width:52px;min-height:36px;font-size:12.5px;padding:0 8px;white-space:nowrap;font-weight:700;cursor:pointer}
+#langBtn{background:var(--pink-deep);border:2px solid var(--paper);color:#fff;border-radius:999px;
+ min-width:46px;min-height:36px;font-size:12.5px;padding:0 8px;white-space:nowrap;font-weight:900;cursor:pointer}
+@media (max-width:480px){.logo{font-size:13px}.badge{font-size:10px;padding:2px 6px}
+ #muteBtn{min-width:44px;padding:0 4px;font-size:11px}#langBtn{min-width:44px;padding:0 4px;font-size:11.5px}
+ .hbar{gap:5px;padding:10px 8px}html[lang="en"] .logo{font-size:12px;letter-spacing:0}}
 /* FV: layout_designer Z型 / 主役=ココロ1点 */
 #top{padding-top:var(--s4);background:
  radial-gradient(2px 2px at 12% 8%,#fff 50%,transparent 51%),
@@ -238,16 +243,17 @@ window.__imgFetch={};
 </head>
 <body>
 <header><div class="hbar">
- <div class="logo">ドール<b>キャンディ</b>医院</div>
+ <div class="logo" data-en-html="Doll <b>Candy</b> Hospital">ドール<b>キャンディ</b>医院</div>
  <div class="badge" id="openBadge">確認中</div>
  <button id="muteBtn" aria-label="音のオンオフ">音 OFF</button>
+ <button id="langBtn" aria-label="Switch language / 言語切り替え">EN</button>
 </div></header>
 
 <section id="top"><div class="wrap">
  <div class="sign"><span class="cross" aria-hidden="true"></span>
  <p>OPEN 0:00 – 4:44</p></div>
- <h1>壊れた心と体を、<br><span class="hl">キャンディ</span>で縫い直す<br>夜だけ開く医院</h1>
- <p class="sub">ドールキャンディ医院 公式サイト。<br>グッズはSUZURI、新作は毎日noteで更新中。</p>
+ <h1 data-en-html="We stitch broken hearts<br>and bodies back together<br>with <span class=&quot;hl&quot;>candy</span> —<br>a clinic that opens only at night">壊れた心と体を、<br><span class="hl">キャンディ</span>で縫い直す<br>夜だけ開く医院</h1>
+ <p class="sub" data-en-html="The official Doll Candy Hospital site.<br>Merch on SUZURI, new designs on note every day.">ドールキャンディ医院 公式サイト。<br>グッズはSUZURI、新作は毎日noteで更新中。</p>
  <div class="hero"><img data-img="img/kokoro.txt?v=20261222c" alt="ココロ（リボン心臓聖猫）"></div>
  <p class="hero-cap">受付担当・ココロ「うそつくと、ぼくの心臓がうるさいんだ」</p>
  <a class="cta" href="https://suzuri.jp/MEALY">SUZURI公式ショップでお迎えする ↗</a>
@@ -403,7 +409,7 @@ window.__imgFetch={};
  <p class="eyebrow">Daily Note</p>
  <h2>毎日0時更新note</h2>
  <div class="note-card">
-  <p class="big">ドールキャンディ医院<br>新作まとめ</p>
+  <p class="big" data-en-html="Doll Candy Hospital<br>Daily New Designs">ドールキャンディ医院<br>新作まとめ</p>
   <p style="margin-top:8px">新作15件と商品を毎晩0時に無料公開。</p>
   <a class="cta" href="https://note.com/famous_broom714/n/nc3f77553ee4b" data-hub="note">noteで新作まとめを読む ↗</a>
  </div>
@@ -421,7 +427,7 @@ window.__imgFetch={};
   <a href="https://www.instagram.com/riiiinnnmd/reels/" data-hub="reels">リール動画 ↗</a>
   <a href="https://note.com/famous_broom714/n/nc3f77553ee4b" data-hub="note">note毎日0時更新 ↗</a>
  </div>
- <p class="official">ドールキャンディ医院 公式サイト／ グッズ販売はSUZURI公式ショップで行っています。<br>
+ <p class="official" data-en-html="Doll Candy Hospital — official site. Merch is sold at the official SUZURI shop.<br>The “treatment” on this site is part of a fictional story, not real medical care or advice.">ドールキャンディ医院 公式サイト／ グッズ販売はSUZURI公式ショップで行っています。<br>
  本サイトの「治療」は物語上の設定であり、現実の医療行為・助言ではありません。</p>
 </div></footer>
 
@@ -430,8 +436,9 @@ window.__imgFetch={};
 function jstNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));}
 function openState(){
  var n=jstNow(),m=n.getHours()*60+n.getMinutes(),open=m<284,b=document.getElementById('openBadge');
- if(open){b.className='badge';b.innerHTML='<span class="dot"></span>開院中 〜4:44';}
- else{b.className='badge closed';b.textContent='閉院中 次は0:00';}
+ var en=document.documentElement.lang==='en';
+ if(open){b.className='badge';b.innerHTML='<span class="dot"></span>'+(en?'Open –4:44':'開院中 〜4:44');}
+ else{b.className='badge closed';b.textContent=en?'Closed · 0:00':'閉院中 次は0:00';}
 }
 openState();setInterval(openState,30000);
 /* sound: WebAudio合成のみ、自動再生なし */
@@ -448,8 +455,9 @@ function loop(){if(!AC||muted)return;var t=AC.currentTime;
  step++;}
 var soundBtn=document.getElementById('soundBtn'),muteBtn=document.getElementById('muteBtn');
 function setSound(on){
- muted=!on;muteBtn.textContent=on?'音 ON':'音 OFF';
- soundBtn.textContent=on?'閉院する（音を止める）':'開院する（音が鳴ります）';
+ muted=!on;var en=document.documentElement.lang==='en';
+ muteBtn.textContent=en?(on?'♪ ON':'♪ OFF'):(on?'音 ON':'音 OFF');
+ soundBtn.textContent=en?(on?'Close the clinic (stop sound)':'Open the clinic (sound on)'):(on?'閉院する（音を止める）':'開院する（音が鳴ります）');
  if(on){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();
   AC.resume();loop();timer=setInterval(loop,840);}
  else if(timer){clearInterval(timer);timer=null;}
@@ -488,6 +496,136 @@ document.querySelectorAll('[data-img]').forEach(function(e){urls[e.getAttribute(
 Object.keys(urls).forEach(load);
 /* 保険: 何があっても4秒後に画像枠を表示状態にする */
 setTimeout(function(){document.querySelectorAll('img[data-img]:not(.loaded)').forEach(function(e){e.classList.add('loaded');});},4000);
+})();
+</script>
+<script>
+/* 言語切り替え JA/EN（2026-12-22 たろ指示）
+   初期: ?lang= > localStorage dollSiteLang > ブラウザ言語。手動切替を保存。
+   計測・確認用PV除外ゲートには一切触れない。 */
+(function(){
+var DICT={
+"確認中":"Checking…","音 OFF":"Sound OFF","音 ON":"Sound ON",
+"受付担当・ココロ「うそつくと、ぼくの心臓がうるさいんだ」":"Receptionist Kokoro: “Lie to me, and my heart gets loud.”",
+"SUZURI公式ショップでお迎えする ↗":"Adopt yours at the official SUZURI shop ↗",
+"今日の新作を見る ↓":"See today’s new designs ↓","今日の新作を見る →":"See today’s new designs →",
+"開院する（音が鳴ります）":"Open the clinic (sound on)","閉院する（音を止める）":"Close the clinic (stop sound)",
+"受付へ行く":"Go to reception","→ 全チャネル入口":"→ All channels",
+"新作が見たい":"I want the new designs","→ 今日のデザイン":"→ Today’s designs",
+"グッズが欲しい":"I want merch","→ 公式ショップ":"→ Official shop",
+"毎日更新":"Updated daily","→ note新作まとめ":"→ Daily designs on note",
+"デザイン":" designs","SUZURI公開デザイン":"Designs live on SUZURI","アイテム":" items",
+"全デザイン×7アイテム":"Every design × 7 items","/日":"/day",
+"毎日の新作（朝・昼・夜）":"New designs daily (morning / noon / night)",
+"1デザインあたり":"Per design",
+"数字は2026年12月21日時点の実数です。":"Figures as of December 21, 2026.",
+"ここが受付です":"This is the front desk",
+"SUZURI公式ショップ ↗":"Official SUZURI shop ↗","毎日新商品大量に追加中":"Tons of new merch added every day",
+"note 毎日0時更新 ↗":"note — updated daily at midnight ↗","新作まとめ #1 公開中":"Daily roundup #1 now live",
+"新作とリール":"New designs & reels","商品画像で宣伝中":"Merch photos, daily",
+"リール動画 ↗":"Reels ↗","朝8時・昼13時・夜20時更新":"New reels at 8:00 / 13:00 / 20:00 JST",
+"今日の新作":"Today’s New Designs",
+"毎日15デザイン追加。今日の主役はこの1件。":"15 new designs every day. Today’s star is this one.",
+"今日の1件":"Today’s pick",
+"水晶体キャンディの宝玉ドール":"Lens-Candy Jewel Doll",
+"見たいものだけを閉じ込める宝玉ドール。":"A jewel doll that keeps only what it wants to see.",
+"2026年12月21日 夜の新作 ／ 全7アイテム":"New on the night of Dec 21, 2026 / 7 items",
+"商品になった姿":"See it as merch","横にスクロール →":"Scroll sideways →",
+"Tシャツ":"T-shirt","マグカップ":"Mug","ステッカー":"Sticker","タンブラー":"Tumbler",
+"トートバッグ":"Tote bag","スマホケース":"Phone case","アクリルキーホルダー":"Acrylic keychain",
+"※商品イメージです。色・配置はSUZURIで確認を。":"*Mockups. Check colors and placement on SUZURI.",
+"SUZURIで見る ↗":"View on SUZURI ↗","最新15デザイン一覧":"The Latest 15 Designs",
+"12月21日公開分（朝・昼・夜 各5件）。":"Released Dec 21 (5 each: morning / noon / night).",
+"全95デザイン・665点（同日時点）。":"95 designs / 665 items as of that day.",
+"各7種、毎日15件追加。":"7 items each, 15 more added daily.",
+"瞳の祈りを映す宝玉":"A jewel reflecting the eye’s prayer",
+"肺静脈キャンディの灯天使":"Pulmonary-Vein Candy Lantern Angel","血の巡りを照らす灯":"A lantern lighting the flow of blood",
+"結腸キャンディの花冠うさぎ":"Colon-Candy Flower-Crown Bunny","腹の祈りを温める輪":"A wreath warming the belly’s prayer",
+"尺骨キャンディの櫂ドール":"Ulna-Candy Oar Doll","手首の祈りを漕ぐ櫂":"An oar rowing the wrist’s prayer",
+"脛骨キャンディの橋猫":"Tibia-Candy Bridge Cat","足元の祈りの橋":"A bridge of prayer at your feet",
+"虹彩キャンディの窓ドール":"Iris-Candy Window Doll","瞳の祈りを映す円窓":"A round window reflecting the eye’s prayer",
+"大静脈キャンディの川天使":"Vena-Cava Candy River Angel","血の祈りを運ぶ川":"A river carrying the blood’s prayer",
+"空腸キャンディの迷路うさぎ":"Jejunum-Candy Maze Bunny","腹の奥の祈りの迷路":"A prayer maze deep in the belly",
+"橈骨キャンディの鍵ドール":"Radius-Candy Key Doll","手首の祈りを守る鍵":"A key guarding the wrist’s prayer",
+"大腿骨キャンディの柱猫":"Femur-Candy Pillar Cat","ピンクの祈りの柱":"A pillar of pink prayer",
+"大動脈キャンディの鳥居猫":"Aorta-Candy Torii Cat","血の祈りの鳥居":"A torii gate of blood-prayer",
+"回腸キャンディの渦巻き天使":"Ileum-Candy Spiral Angel","腹の祈りを温める渦":"A spiral warming the belly’s prayer",
+"尿管キャンディの巡礼うさぎ":"Ureter-Candy Pilgrim Bunny","祈りへ続く小道":"A small path leading to prayer",
+"頸椎キャンディの塔猫":"Cervical-Candy Tower Cat","首元の祈りを守る塔":"A tower guarding the neck’s prayer",
+"上腕骨キャンディの杖ドール":"Humerus-Candy Cane Doll","腕の祈りを支える杖":"A cane supporting the arm’s prayer",
+"院長より":"From the Director",
+"「壊れたものは、終わったものではない。今夜も新しい子たちが生まれました」":"“Broken does not mean finished. New children were born again tonight.”",
+"公式ショップを見る →":"See the official shop →","公式ショップ":"Official Shop",
+"全デザイン7アイテム。マグ・タンブラー・ステッカー入り。":"7 items for every design — mugs, tumblers and stickers included.",
+"SUZURI公式ショップを開く ↗":"Open the official SUZURI shop ↗",
+"押すとSUZURIが開きます。価格はショップで確認を。":"Opens SUZURI. Check prices in the shop.",
+"毎日の新作まとめを見る →":"See the daily roundup →",
+"毎日0時更新note":"Daily note, updated at midnight",
+"新作15件と商品を毎晩0時に無料公開。":"15 new designs and merch, free every night at midnight (JST).",
+"noteで新作まとめを読む ↗":"Read the roundup on note ↗",
+"またね":"See you soon","壊れたままでも、また会えますように。":"Even broken, may we meet again.",
+"note毎日0時更新 ↗":"note — daily at midnight ↗",
+"音のオンオフ":"Toggle sound","ココロ（リボン心臓聖猫）":"Kokoro, the ribbon-heart saint cat",
+"入口":"Entrances","医院の数字":"Clinic in numbers","公式チャネル":"Official channels",
+"水晶体キャンディの宝玉ドールの商品イメージ":"Lens-Candy Jewel Doll merch mockup",
+"Tシャツの商品イメージ":"T-shirt mockup","マグカップの商品イメージ":"Mug mockup",
+"ステッカーの商品イメージ":"Sticker mockup","タンブラーの商品イメージ":"Tumbler mockup",
+"ココロのデザイン":"Kokoro design","ココロの商品イメージ":"Kokoro merch mockup"
+};
+var SLOT_RE=/^No\.(\d+)・12\/21(朝|昼|夜)$/;
+var SLOT_EN={"朝":"morning","昼":"noon","夜":"night"};
+var nodes=[],attrs=[],blocks=[];
+function collect(){
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var t=n.parentNode&&n.parentNode.tagName;
+  if(t==='SCRIPT'||t==='STYLE')return NodeFilter.FILTER_REJECT;
+  if(n.parentNode.closest&&n.parentNode.closest('[data-en-html]'))return NodeFilter.FILTER_REJECT;
+  return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+ var n;while(n=w.nextNode())nodes.push({node:n,ja:n.nodeValue});
+ document.querySelectorAll('[alt],[aria-label]').forEach(function(e){
+  ['alt','aria-label'].forEach(function(a){if(e.hasAttribute(a))attrs.push({e:e,a:a,ja:e.getAttribute(a)});});});
+ document.querySelectorAll('[data-en-html]').forEach(function(e){blocks.push({e:e,ja:e.innerHTML,en:e.getAttribute('data-en-html')});});
+}
+var TITLES={ja:document.title,
+ en:"Doll Candy Hospital | A night-only clinic that stitches broken hearts and bodies back together with candy"};
+var META=document.querySelector('meta[name="description"]');
+var META_JA=META?META.getAttribute('content'):'';
+var META_EN="A night-only clinic that stitches broken hearts and bodies back together with candy. Merch on SUZURI, new designs on note every day.";
+function apply(lang){
+ document.documentElement.lang=lang;
+ var en=lang==='en';
+ nodes.forEach(function(o){
+  if(!en){o.node.nodeValue=o.ja;return;}
+  var key=o.ja.trim(),m=SLOT_RE.exec(key);
+  var v=m?('No.'+m[1]+' · Dec 21 '+SLOT_EN[m[2]]):DICT[key];
+  if(v)o.node.nodeValue=o.ja.replace(key,v);
+ });
+ attrs.forEach(function(o){o.e.setAttribute(o.a,en?(DICT[o.ja]||o.ja):o.ja);});
+ blocks.forEach(function(o){o.e.innerHTML=en?o.en:o.ja;});
+ document.title=en?TITLES.en:TITLES.ja;
+ if(META)META.setAttribute('content',en?META_EN:META_JA);
+ var btn=document.getElementById('langBtn');
+ if(btn)btn.textContent=en?'日本語':'EN';
+ if(typeof openState==='function')openState();
+ var mb=document.getElementById('muteBtn'),sb=document.getElementById('soundBtn');
+ if(mb)mb.textContent=en?((typeof muted!=='undefined'&&!muted)?'♪ ON':'♪ OFF'):((typeof muted!=='undefined'&&!muted)?'音 ON':'音 OFF');
+ if(sb)sb.textContent=en?((typeof muted!=='undefined'&&!muted)?'Close the clinic (stop sound)':'Open the clinic (sound on)'):((typeof muted!=='undefined'&&!muted)?'閉院する（音を止める）':'開院する（音が鳴ります）');
+}
+function initial(){
+ try{var q=new URLSearchParams(location.search).get('lang');
+  if(q==='en'||q==='ja')return q;}catch(e){}
+ try{var s=localStorage.getItem('dollSiteLang');
+  if(s==='en'||s==='ja')return s;}catch(e){}
+ return /^ja/i.test(navigator.language||'')?'ja':'en';
+}
+collect();
+var cur=initial();
+apply(cur);
+var btn=document.getElementById('langBtn');
+if(btn)btn.addEventListener('click',function(){
+ cur=cur==='en'?'ja':'en';
+ try{localStorage.setItem('dollSiteLang',cur);}catch(e){}
+ apply(cur);
+});
 })();
 </script>
 <script>
