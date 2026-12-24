@@ -32879,5 +32879,53 @@ window.__EVENT_HOSHI1_API={renderMap:renderMap,chapters:CH,startChapter:startCha
 })();
 </script>
 
+<!-- retry-fix-20261224: 星1つ/上弦の日常/NEOイベント結果画面「もう一度戦う」が結果を消すだけで終了済みバトルに固まる不具合修正（全画面デバッグ2026-12-24再現: TIME停止80秒） -->
+<script id="retry-fix-20261224-js">
+(function(){
+"use strict";
+try{
+if(window.__RETRY_FIX_20261224)return;window.__RETRY_FIX_20261224=true;
+function restart(api,cid,ep,neo){
+  var c=api&&api.chapters&&api.chapters[cid-1];if(!c||typeof initAutoBattle!=="function")return;
+  document.getElementById("ab-result").classList.remove("on");
+  if(neo)window.__EVENT_NEO_CH=cid;
+  initAutoBattle(ep,false);
+  setTimeout(function(){try{
+    if(neo){if(api.applyBalance)api.applyBalance(c);return;}
+    var ei=0;
+    AB.units.forEach(function(u){
+      if(u.side==="ally"){if(c.buff){u.maxhp*=c.buff;u.hp=u.maxhp;}if(c.ahp){u.maxhp*=c.ahp;u.hp=u.maxhp;}u.name=c.allyName;if(c.allySg)u.sgCharId=c.allySg;if(c.aatk)u.eventAtkMul=c.aatk;}
+      if(u.side==="enemy"){if(c.ehp){u.maxhp*=c.ehp;u.hp=u.maxhp;}if(c.eatk)u.eventAtkMul=c.eatk;
+        u.name=c.enemyNames[Math.min(ei,c.enemyNames.length-1)];
+        var sg=c.enemySgs?c.enemySgs[Math.min(ei,c.enemySgs.length-1)]:c.enemySg;
+        if(sg)u.sgCharId=sg;ei++;}
+    });
+    if(typeof abRenderUnits==="function")abRenderUnits();
+    if(typeof abUpdatePower==="function")abUpdatePower();
+  }catch(e){}},60);
+}
+if(typeof window.abFinish==="function"&&!window.abFinish.__retryFix20261224){
+  var origFinish=window.abFinish;
+  var wrappedFinish=function(result){
+    var r=origFinish.apply(this,arguments);
+    try{
+      var id=AB&&AB.ep?String(AB.ep.id||""):"";
+      var m=id.match(/^EVENT-(HOSHI1|JOGEN|NEO)-(\d+)$/);
+      if(m){
+        var retry=document.getElementById("ab-result-retry");
+        var api=m[1]==="HOSHI1"?window.__EVENT_HOSHI1_API:(m[1]==="JOGEN"?window.__EVENT_JOGEN_API:window.__EVENT_NEO_API);
+        var cid=Number(m[2]),ep=AB.ep,neo=m[1]==="NEO";
+        if(retry){retry.style.setProperty("display","block","important");retry.textContent="もう一度戦う ↻";
+          retry.onclick=function(){restart(api,cid,ep,neo);};}
+      }
+    }catch(e){}
+    return r;
+  };
+  wrappedFinish.__retryFix20261224=true;window.abFinish=wrappedFinish;
+  try{abFinish=wrappedFinish;}catch(e){}
+}
+}catch(e){try{console.error("retry-fix-20261224",e);}catch(_){}}
+})();
+</script>
 </body>
 </html>
