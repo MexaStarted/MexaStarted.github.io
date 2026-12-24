@@ -32464,7 +32464,7 @@ html body #scr-event.active #ev-body{display:flex!important;flex-direction:colum
 </style>
 <style id="gokushin-20261218-css">
 #ab-field.enkan-arrows{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:23}
-#ab-field.enkan-arrows i{position:absolute;top:-12%;width:3px;height:84px;border-radius:2px;background:linear-gradient(180deg,transparent,#fff7cc,#ffd94d);opacity:0;will-change:transform,opacity;animation:enkanArrowFall 1s linear infinite}
+#ab-field.enkan-arrows i{position:absolute;top:-12%;width:2px;height:34px; /* enkan-20261225: 矢はかなり小さい */border-radius:2px;background:linear-gradient(180deg,transparent,#fff7cc,#ffd94d);opacity:0;will-change:transform,opacity;animation:enkanArrowFall 1s linear infinite}
 @keyframes enkanArrowFall{0%{transform:translateY(0) rotate(12deg);opacity:0}12%{opacity:.95}88%{opacity:.95}100%{transform:translateY(560px) rotate(12deg);opacity:0}}
 #ab-field.enkan-arrows.paused i{animation-play-state:paused}
 @media (prefers-reduced-motion: reduce){#ab-field.enkan-arrows i{animation:none;opacity:.35}}
@@ -32483,7 +32483,7 @@ function num(u,t,c){try{abNum(u,t,c||"crit",{keep:true});}catch(e){}}
 try{
 var descs={
 "kaeruchan-awakened":" バトル20秒超え＋必殺ゲージMAXで発動可能、バトル中1度のみ。所持LRキャラをランダムで10体、味方として召喚する。召喚されたキャラは常時無敵でパッシブは無効化される。覚醒かえるちゃんが死亡したら召喚キャラも全員死亡する。",
-"uchichin-ss3":" バトル20秒超え＋必殺ゲージMAXで発動可能、バトル中1度のみ。自身のHPを0にし、フィールド全キャラの攻撃力を永久0に固定し続ける。毎秒、光の矢が画面内のランダム位置に数百個降り、当たったキャラは味方HP20%・敵40%削れる（運次第で全滅もあり得る）。全キャラに円環の理デバフを永久付与し、デバフ持ちはHP0で敵チームとして復活する（技使用不可、復活時もデバフ付与、復活は1体につき最大3回まで）。"
+"uchichin-ss3":" 極神秘奥義「円環の理」：バトル開始時に強制発動。自身のHPを1にし、以降ダメージを受けなくなる。敵のHPの総数分を自身の防御力に転換して吸収する。全キャラの攻撃力を永久1にする（自身の攻撃力は毎秒10%ずつ増える例外）。光の矢が毎秒ランダムに降り、味方には当たらず、無敵・回避を貫通して自身の攻撃力の1000%ダメージを与える。HP0になったキャラは陣営を反転して復活する（最大3回）。自身以外の味方が全員死亡・不在になると強制敗北。敵味方全て、バフ・デバフいかなる効果も受け付けない（GODの必殺技でさえも）。" /* enkan-20261225 */
 };
 Object.keys(descs).forEach(function(id){
 var c=(window.SG&&SG.CODEX)&&SG.CODEX.find(function(x){return x.id===id;});
@@ -32558,7 +32558,7 @@ if(!field||field.querySelector(".enkan-arrows"))return;
 var ov=document.createElement("div");
 ov.className="enkan-arrows";ov.setAttribute("aria-hidden","true");
 var html="";
-for(var i=0;i<80;i++){
+for(var i=0;i<36;i++){ /* enkan-20261225: 小さい矢 */
 html+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()).toFixed(2)+'s;animation-duration:'+(0.7+Math.random()*0.6).toFixed(2)+'s"></i>';
 }
 ov.innerHTML=html;
@@ -32578,25 +32578,32 @@ function enkanRevive(t){
 t.enkanReviveCount=(t.enkanReviveCount||0)+1;
 t.side=t.side==="ally"?"enemy":"ally";
 t.alive=true;t.hp=t.maxhp*0.5;t.shield=0;
-t.enkanSkillBan=true;t.skillCd=99999;t.ultGauge=0;
+t.enkanSkillBan=false; /* enkan-20261225: 新仕様に技不可なし */
 applyEnkanDebuff(t);
 if(t.el)t.el.classList.remove("dead");
-num(t,"⭕ 円環の理で復活（敵チーム化・技不可）","crit");
-log(t.name+" は円環の理により"+(t.side==="ally"?"味方":"敵")+"チームとして復活した！（技使用不可／復活"+t.enkanReviveCount+"回目）");
+num(t,"⭕ 円環の理で復活（陣営反転）","crit");
+log(t.name+" は円環の理により"+(t.side==="ally"?"味方":"敵")+"チームとして復活した！（復活"+t.enkanReviveCount+"回目）");
 }
 function castEnkan(u){
-AB.enkan={by:u,side:u.side,t:0};
+/* enkan-20261225: たろ新仕様（訂正反映）。順序: (1)全キャラ攻撃力を永久1に固定 (2)敵HP総数分を自身の防御力へ転換して吸収 (3)自身の攻撃力は1から毎秒+10%複利で増える（1固定の例外）。
+   仮置き: 吸収は開幕一括、敵HP自体は減らさない。攻撃力+10%/秒は複利。矢は毎秒、敵陣営からランダム1体へ確定命中。復活時HPは最大HPの50%。 */
+var enemyHpTotal=0;
 AB.units.forEach(function(t){
 if(t.yggTree||t.kaeruSusanoo)return;
-t.atk=0;applyEnkanDebuff(t);
+if(t.side!==u.side&&t.alive)enemyHpTotal+=Math.max(0,t.hp||0);
 });
+AB.enkan={by:u,side:u.side,t:0,ownerAtk:1,ownerDef:(u.def||0)+enemyHpTotal,atkTimer:0};
+AB.units.forEach(function(t){
+if(t.yggTree||t.kaeruSusanoo)return;
+t.atk=1;applyEnkanDebuff(t);
+t.sgFx=(t.sgFx||[]).filter(function(f){return f.key==="enkan-kotowari"||f.key==="gokushin-invuln";});
+});
+u.atk=1;u.def=AB.enkan.ownerDef;
+u.godDevHpBypass=true;u.hp=1;u.godDevHpBypass=false;u.alive=true;u.shield=0;
 arrowRainOn();
 num(u,"⭕ 円環の理 ― 現実が書き換わる","crit");
-log(u.name+" 極神秘奥義「円環の理」！！全キャラの攻撃力が永久に0となり、光の矢が降り注ぐ！");
+log(u.name+" 極神秘奥義「円環の理」！！自身のHPは1となりダメージを受けなくなる。敵のHP総数 "+Math.round(enemyHpTotal)+" を防御力に転換して吸収し、全キャラの攻撃力は永久1（自身は毎秒+10%）。光の矢が毎秒降り注ぐ！");
 try{sfx.ult();}catch(e){}
-/* 自身のHPを0に → 円環の理デバフで敵チームとして復活 */
-u.hp=0;u.alive=false;
-enkanRevive(u);
 try{abUpdateBars();abUpdatePower();}catch(e){}
 }
 function enkanTick(dt){
@@ -32604,36 +32611,49 @@ if(!AB.enkan)return;
 if(AB.over){arrowRainOff();return;}
 var ov=document.querySelector("#ab-field.enkan-arrows");
 if(ov)ov.classList.toggle("paused",document.hidden);
+var owner=AB.enkan.by;
 AB.units.forEach(function(t){
 if(t.yggTree||t.kaeruSusanoo)return;
-t.atk=0; /* 攻撃力永久0固定 */
+/* enkan-20261225: 全キャラ攻撃力永久1（所有者は毎秒+10%複利の例外）。バフ・デバフ・いかなる効果も受け付けない */
+t.atk=(t===owner)?AB.enkan.ownerAtk:1;
+if(t===owner)t.def=AB.enkan.ownerDef;
 if(t.alive)applyEnkanDebuff(t);
-if(t.enkanSkillBan){t.skillCd=99999;t.ultGauge=0;}
+t.sgFx=(t.sgFx||[]).filter(function(f){return f.key==="enkan-kotowari"||f.key==="gokushin-invuln";});
 });
+/* 所有者はHP1・ダメージを受けない */
+if(owner&&owner.alive){owner.godDevHpBypass=true;owner.hp=1;owner.godDevHpBypass=false;}
 AB.enkan.t+=dt;
+AB.enkan.atkTimer=(AB.enkan.atkTimer||0)+dt;
+while(AB.enkan.atkTimer>=1){AB.enkan.atkTimer-=1;AB.enkan.ownerAtk*=1.1;if(owner)owner.atk=AB.enkan.ownerAtk;} /* enkan-20261225: 自身攻撃力 毎秒+10%複利 */
 while(AB.enkan.t>=1&&!AB.over){
 AB.enkan.t-=1;
-/* 光の矢: 数百個がランダム位置に降る表現として各キャラ35%で命中判定 */
-AB.units.slice().forEach(function(t){
-if(!t.alive||t.yggTree||t.kaeruSusanoo)return;
-if(Math.random()>=0.35)return;
-var frac=(t.side===AB.enkan.side)?0.20:0.40;
-var dmg=t.maxhp*frac;
-t.hp-=dmg;
-num(t,"🏹 光の矢 -"+Math.round(frac*100)+"%","crit");
-if(t.hp<=0){
-t.hp=0;t.alive=false;
-log(t.name+" は光の矢に貫かれた！");
+/* 光の矢: 毎秒ランダム、味方には当たらない。無敵・回避貫通、所有者の攻撃力1000% */
+var targets=AB.units.filter(function(t){return t.alive&&t.side!==AB.enkan.side&&!t.yggTree&&!t.kaeruSusanoo;});
+if(targets.length&&owner){
+var t=targets[Math.floor(Math.random()*targets.length)];
+var dmg=AB.enkan.ownerAtk*10;
+t.godDevHpBypass=true;t.hp-=dmg;t.godDevHpBypass=false;
+num(t,"🏹 光の矢 -"+Math.round(dmg),"crit");
+if(t.hp<=0){t.hp=0;t.alive=false;log(t.name+" は光の矢に貫かれた！");}
 }
-});
 }
-/* 円環の理デバフ持ちの死亡 → 敵チームとして復活（1体最大3回で無限化防止） */
+/* HP0 → 陣営反転して復活（1体最大3回） */
 AB.units.forEach(function(t){
 if(t.alive||!t.enkanDebuff||t.yggTree||t.kaeruSusanoo||t.kaeruClone)return;
 if(t.sgChikuwaDown)return;
 if((t.enkanReviveCount||0)>=3)return;
 enkanRevive(t);
 });
+/* 自身以外の味方が全員死亡・不在 → 強制敗北 */
+if(owner&&!AB.over){
+var mates=AB.units.filter(function(t){return t!==owner&&t.side===AB.enkan.side&&t.alive&&!t.yggTree&&!t.kaeruSusanoo;});
+if(!mates.length){
+log(owner.name+" 以外の味方が全員いなくなった―― 円環の理により強制敗北！");
+arrowRainOff();
+try{abFinish(AB.enkan.side==="ally"?"lose":"win");}catch(e){}
+return;
+}
+}
 try{abUpdateBars();}catch(e){}
 }
 
@@ -32641,6 +32661,15 @@ try{abUpdateBars();}catch(e){}
 function tryCast(u){
 if(!u.alive||AB.over||u.gokushinUsed||u.gokushinSummon||u.kaeruClone)return false;
 if(!isKaeru(u)&&!isUchi(u))return false;
+/* enkan-20261225: 円環の理はバトル開始時に強制発動（20秒・ゲージ条件なし）。外道は従来条件 */
+if(isUchi(u)&&!AB.enkan){
+u.gokushinUsed=true;
+log(u.name+" 極神秘奥義「円環の理」バトル開始時に強制発動！");
+if(typeof abXrSkillMovie==="function")abXrSkillMovie("uchichin-ss3-gokushin","極神秘奥義 円環の理",function(){if(u.alive&&!AB.enkan)castEnkan(u);});
+else castEnkan(u);
+return true;
+}
+if(isUchi(u))return false;
 if(!((AB.elapsed||0)>20))return false;
 if(!((u.ultGauge||0)>=100))return false;
 u.gokushinUsed=true;u.ultGauge=0;
@@ -32649,7 +32678,7 @@ log(u.name+" 極神秘奥義「外道・輪廻天生の術」発動条件を満�
 if(typeof abXrSkillMovie==="function")abXrSkillMovie("kaeruchan-awakened-gokushin","極神秘奥義 外道・輪廻天生の術",function(){if(u.alive)castRinne(u);});
 else castRinne(u);
 }else{
-log(u.name+" 極神秘奥義「円環の理」発動条件を満たした！");
+log(u.name+" 極神秘奥義「円環の理」発動！");
 if(typeof abXrSkillMovie==="function")abXrSkillMovie("uchichin-ss3-gokushin","極神秘奥義 円環の理",function(){if(u.alive)castEnkan(u);});
 else castEnkan(u);
 }
@@ -32673,8 +32702,22 @@ log(s.name+" は術者の死と共に消滅した…");
 });
 }
 
+/* enkan-20261225: 円環の理の所有者はダメージを受けない */
+if(typeof abDamage==="function"&&!abDamage.__enkanWrapped){
+var _abDamageEnkan=abDamage;
+abDamage=function(src,dst,mult,opts){
+if(AB.enkan&&dst===AB.enkan.by&&dst.alive&&src&&src.side!==dst.side){
+num(dst,"⭕ 円環の理 ダメージ無効","immune");
+return 0;
+}
+return _abDamageEnkan(src,dst,mult,opts);
+};
+abDamage.__enkanWrapped=true;
+window.abDamage=abDamage;
+}
 var _step=abStep;
 abStep=function(dt){
+if(AB.enkan&&AB.units.indexOf(AB.enkan.by)<0)AB.enkan=null; /* enkan-20261225: 前バトルの残留解除 */
 if(!AB.over){
 for(var i=0;i<AB.units.length;i++){
 if(tryCast(AB.units[i]))return; /* 動画再生中は戦闘停止（abXrSkillMovie側） */
