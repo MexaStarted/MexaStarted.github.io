@@ -78,7 +78,18 @@ function calc(){var t=vs('text');var out;if(vs('mode')=='toHalf'){out=t.replace(
 </script>
 <script>(function(){var pool=[["sosuu-check", "素数判定"], ["text-shuffle", "行シャッフル・逆順ツール"], ["timestamp-henkan", "UNIXタイムスタンプ変換"], ["waribiki-keisan", "割引計算"], ["bunsuu-keisan", "分数計算"], ["chusen-tool", "抽選ツール"], ["gacha-kakuritsu", "ガチャ確率計算"], ["gcd-lcm", "最大公約数・最小公倍数計算"], ["birthday-number", "誕生数占い"], ["favorite-number-uranai", "好きな数字占い"], ["name-initial-uranai", "イニシャル占い"], ["name-love-uranai", "名前で見る恋愛傾向"], ["name-sound-uranai", "名前の響き占い"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+636)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
 <script>
-(function(){try{
+(function saInit(){try{
+/* prerender対策（2026-12-25、Chrome公式Speculation Rules仕様）:
+   prerender中はJSが実行されるため、そのままでは未訪問ページが訪問として
+   数えられ、vid/isNewも汚れる。activation（prerenderingchange）まで
+   初期化全体を遅らせ、実際に表示された時だけ数える。
+   Chromeのアドレスバー予測prerenderでも同じ問題が起きる。 */
+try{
+  if(document.prerendering){
+    document.addEventListener('prerenderingchange',function(){saInit();},{once:true});
+    return;
+  }
+}catch(e){}
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='zenkaku-henkan';
 /* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」、
