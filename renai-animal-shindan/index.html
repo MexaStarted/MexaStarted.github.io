@@ -20,7 +20,18 @@ document.getElementById('rname').textContent=name;document.getElementById('rdesc
 <section class="circ-box circ-daily"><h2>🌟 今日のおすすめ</h2><p class="pick" id="circDailyPick"><a href="../dokidoki-shindan/">ドキドキ感度診断</a></p><p style="font-size:13px;color:#666">日替わりでほかのサイトも紹介しています。</p></section><section><h2>こちらのサイトもオススメ</h2><ul class="rec"><li><a href="../sos/">SOS緊急支援アプリ</a></li><li><a href="../resuba-s3/">レスバ Season 3</a></li><li><a href="../renai-season-shindan/">恋の季節診断</a></li><li><a href="../renai-power-shindan/">恋愛パワー診断</a></li><li><a href="../suki-signal-shindan/">好きサイン感度診断</a></li><li><a href="../renai-timing-shindan/">恋愛タイミング診断</a></li><li><a href="../koi-aji-shindan/">恋の味診断</a></li></ul></section>
 </main><footer>© MexaStarted</footer><script>(function(){var pool=[["dokidoki-shindan", "ドキドキ感度診断"], ["ikinari-love-shindan", "一目惚れ体質診断"], ["koi-aji-shindan", "恋の味診断"], ["koibito-muki-shindan", "恋人向き度診断"], ["kokuhaku-style-shindan", "告白スタイル診断"], ["love-type-shindan", "恋愛タイプ診断"], ["moteru-do-shindan", "モテ度診断"], ["renai-brake-shindan", "恋愛ブレーキ診断"], ["shohi-calorie", "運動の消費カロリー計算"], ["taiju-kanri", "ダイエット期間計算"], ["yosan-haibun", "家計の予算配分チェック"], ["gakuhi-meyasu", "教育費シミュレーション"], ["sentaku-meyasu", "洗濯物の量と洗剤の目安計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+841)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
 <script>
-(function(){try{
+(function saInit(){try{
+/* prerender対策（2026-12-25、Chrome公式Speculation Rules仕様）:
+   prerender中はJSが実行されるため、そのままでは未訪問ページが訪問として
+   数えられ、vid/isNewも汚れる。activation（prerenderingchange）まで
+   初期化全体を遅らせ、実際に表示された時だけ数える。
+   Chromeのアドレスバー予測prerenderでも同じ問題が起きる。 */
+try{
+  if(document.prerendering){
+    document.addEventListener('prerenderingchange',function(){saInit();},{once:true});
+    return;
+  }
+}catch(e){}
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='renai-animal-shindan';
 /* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」、

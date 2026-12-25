@@ -91,7 +91,18 @@ var years=v('jumyo');var total=v('syoki')+(v('shoku')*12+v('iryo'))*years;R(row(
 </script>
 <script>(function(){var pool=[["car-ijihi", "車の維持費シミュレーション"], ["denkidai-keisan", "電気代計算"], ["gasorindai-keisan", "ガソリン代・燃費計算"], ["gasudai-meyasu", "ガス代の目安計算"], ["kekkon-hiyou", "結婚式費用の目安計算"], ["myhome-shohiyou", "住宅購入の諸費用計算"], ["nomikai-hiyou", "飲み会の会費計算"], ["ryokou-yosan", "旅行予算計算"], ["kyou-no-unsei", "今日の運勢占い"], ["lucky-color-today", "今日のラッキーカラー"], ["lucky-food-today", "今日のラッキーフード"], ["lucky-item-today", "今日のラッキーアイテム"], ["lucky-number-today", "今日のラッキーナンバー"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+414)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
 <script>
-(function(){try{
+(function saInit(){try{
+/* prerender対策（2026-12-25、Chrome公式Speculation Rules仕様）:
+   prerender中はJSが実行されるため、そのままでは未訪問ページが訪問として
+   数えられ、vid/isNewも汚れる。activation（prerenderingchange）まで
+   初期化全体を遅らせ、実際に表示された時だけ数える。
+   Chromeのアドレスバー予測prerenderでも同じ問題が起きる。 */
+try{
+  if(document.prerendering){
+    document.addEventListener('prerenderingchange',function(){saInit();},{once:true});
+    return;
+  }
+}catch(e){}
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='pet-shogai-hiyou';
 /* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」、
