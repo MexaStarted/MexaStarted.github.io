@@ -33331,5 +33331,68 @@ if(typeof window.abFinish==="function"&&!window.abFinish.__retryFix20261224){
 #sg-formation-body .fa-slot.sg-slot.rar-SSR,#sg-formation-body .fa-mini.sg-mini.rar-SSR{box-shadow:0 0 10px rgba(200,160,255,.45),inset 0 0 12px rgba(155,92,255,.18)!important}
 .rar-UR::after{background:conic-gradient(from var(--rar-ang),#8a6a00,#ffd700,#fff3b0,#d4af37,#8a6a00,#ffd700,#8a6a00)!important}
 </style>
+<!-- xr-visible-gif-20261225: たろ指示「編成してなくてもXRのGIFはアニメーション動いておいて」。従来は編成中5枚のみGIF・所持一覧/図鑑は静止、かつヨンジュンはGIF素材自体が無くFILES/NAMESにも未登録だった。ヨンジュンGIF(img/yonjun-gif.txt、承認済み技1動画v2から200x302/38f/130msで作成)を追加し、XR全6体を編成枠・所持一覧・図鑑・詳細/強化カードで、画面内に見えている分だけGIF再生する。画面外・タブ非表示・prefers-reduced-motionでは静止画へ戻す(熱対策)。畑の情景アートは対象外。表示のみ、バトルロジック不変 -->
+<script id="xr-visible-gif-20261225">
+(function(){try{
+var GIF={"uchichin-ss3":"img/uchichin-ss3-lightning.txt","kaeruchan-awakened":"img/kaeruchan-awakened-gif.txt","earth1995-developer":"img/earth1995-developer-gif.txt","god-developer":"img/god-developer-gif.txt","neo":"img/neo-gif.txt","yonjun":"img/yonjun-gif.txt"};
+var STATIC={"uchichin-ss3":"img/uchichin-ss3-card.txt","kaeruchan-awakened":"img/kaeruchan-awakened-card.txt","earth1995-developer":"img/earth1995-developer-card.txt","god-developer":"img/god-developer-card.txt","neo":"img/neo-card.txt","yonjun":"img/yonjun-card.txt"};
+var NAMES=[["覚醒した才能","uchichin-ss3"],["覚醒ウチチン","uchichin-ss3"],["覚醒かえるちゃん","kaeruchan-awakened"],["アース1995 開発者","earth1995-developer"],["GOD (開発者)","god-developer"],["NEO (ウチチンウォーズより)","neo"],["鬼の王 ヨンジュン","yonjun"]];
+if(window.__XR_GIF&&window.__XR_GIF.files){window.__XR_GIF.files.yonjun=GIF.yonjun;window.__XR_GIF.files["uchichin-ss3"]=GIF["uchichin-ss3"];}
+if(window.__XR_FORMATION_GIF&&window.__XR_FORMATION_GIF.files)window.__XR_FORMATION_GIF.files.yonjun=GIF.yonjun;
+var cache={},pending={},recs=[];
+function reduced(){return typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;}
+function fetchGif(id){
+ if(cache[id])return Promise.resolve(cache[id]);
+ if(!pending[id])pending[id]=fetch(GIF[id],{cache:"force-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+  .then(function(t){var bin=atob(t.replace(/\s+/g,"")),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([arr],{type:"image/gif"}));cache[id]=url;return url;});
+ return pending[id];
+}
+function apply(rec){
+ if(!document.body.contains(rec.img))return;
+ if(rec.visible&&!document.hidden&&!reduced()){
+  if(rec.img.dataset.xrGifState==="gif")return;
+  rec.img.dataset.xrGifState="loading";
+  fetchGif(rec.id).then(function(url){
+   if(document.body.contains(rec.img)&&rec.visible&&!document.hidden&&!reduced()){rec.img.src=url;rec.img.dataset.xrGifState="gif";}
+   else if(document.body.contains(rec.img))rec.img.dataset.xrGifState="";
+  }).catch(function(){rec.img.dataset.xrGifState="";});
+ }else{
+  if(rec.img.dataset.xrGifState==="static")return;
+  rec.img.dataset.xrGifState="static";
+  rec.img.src=STATIC[rec.id];
+ }
+}
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){recs.forEach(function(rec){if(rec.el===e.target){rec.visible=!!e.isIntersecting;apply(rec);}});});
+},{rootMargin:"40px",threshold:0.01}):null;
+function idOf(el){
+ var id=el.dataset&&(el.dataset.id||el.dataset.card||el.dataset.cdx);
+ if(id&&GIF[id])return id;
+ var nm=el.querySelector(".nm,.uchi-upg-bar")||el;
+ var text=(nm.textContent||"").trim();
+ for(var i=0;i<NAMES.length;i++)if(text.indexOf(NAMES[i][0])>=0)return NAMES[i][1];
+ return null;
+}
+function scan(){
+ document.querySelectorAll(".cdx-card[data-id],.sg-mini[data-card],.sg-slot,.uchi-upg-card,.uchi-upg-row[data-cdx]").forEach(function(el){
+  if(el.closest&&el.closest("#scr-farm"))return;
+  var id=idOf(el);if(!id)return;
+  var img=el.querySelector("img.jogen-art,img.ss3-art,img.awkaeru-art")||el.querySelector("img:not(.xr-ai-frame):not(.xr-frame-video)");
+  if(!img||img.dataset.xrVisibleGif)return;
+  img.dataset.xrVisibleGif=id;
+  var rec={el:el,img:img,id:id,visible:!io};
+  recs.push(rec);
+  if(io)io.observe(el);else apply(rec);
+ });
+ recs=recs.filter(function(rec){return document.body.contains(rec.img);});
+}
+var scheduled=false;
+function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;scan();});}
+if(window.MutationObserver)new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("visibilitychange",function(){recs.forEach(apply);});
+window.__XR_VISIBLE_GIF={files:GIF,scan:scan,recs:function(){return recs.slice();}};
+scan();
+}catch(e){try{console.warn("xr-visible-gif",e);}catch(_){}}})();
+</script>
 </body>
 </html>
