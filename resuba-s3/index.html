@@ -33312,5 +33312,24 @@ if(typeof window.abFinish==="function"&&!window.abFinish.__retryFix20261224){
 }catch(e){try{console.error("retry-fix-20261224",e);}catch(_){}}
 })();
 </script>
+<!-- lr-frame-color-fix-20261225: LR(上弦4体)の枠・下部バーをXR虹色からLR赤へ復旧。原因は旧XR装飾.jogen-lrの虹色border-image/紫グロー/.xr-tag虹バーで、2026-12-15の降格上書きが図鑑.cdx-cardと所持一覧.sg-miniの一部にしか無く、編成中スロット.sg-slot/.fa-slotと下部バーが漏れていた。rar-LRで絞るためXR(覚醒ウチチン/覚醒かえるちゃん/GOD(開発者)/アース1995/NEO/ヨンジュン)の虹色は不変。あわせてSSR枠を紫、UR回転リングを金へ統一(R緑/SR青/LR赤/XR虹は既存通り)。表示CSSのみ、バトルロジック・数値不変 -->
+<style id="lr-frame-color-fix-20261225">
+.neko-lr.jogen-lr.rar-LR{background:#120005!important;border-color:#ff2020!important;box-shadow:0 0 22px rgba(255,32,32,.8),0 0 44px rgba(255,80,0,.45),inset 0 0 26px rgba(255,32,32,.35)!important}
+.neko-lr.jogen-lr.rar-LR .neko-band{background:none!important;border:3px solid rgba(255,32,32,.95)!important;border-image:none!important}
+.neko-lr.jogen-lr.rar-LR .neko-innerline{border-color:rgba(255,120,90,.85)!important;box-shadow:inset 0 0 0 1px rgba(255,32,32,.8),0 0 14px rgba(255,32,32,.7)!important}
+.neko-lr.jogen-lr.rar-LR .neko-bolt .b-crimson{stroke:#ff2020}
+.neko-lr.jogen-lr.rar-LR .neko-bolt .b-thin{stroke:#ff7847}
+.neko-lr.jogen-lr.rar-LR .neko-bolt .b-fork{stroke:#ffd94d}
+.neko-lr.jogen-lr.rar-LR .neko-bolt .b-peri{stroke:#8f0000}
+.cdx-card.jogen-lr.rar-LR .neko-bolt polyline{filter:drop-shadow(0 0 7px rgba(255,32,32,.95))}
+.neko-lr.jogen-lr.rar-LR .xr-ai-frame{display:none!important}
+.neko-lr.jogen-lr.rar-LR .xr-tag{background:linear-gradient(90deg,#7a0008,#ff2020,#ff7847,#ff2020,#7a0008)!important}
+#sg-formation-body .fa-slot.sg-slot.jogen-lr.rar-LR,#sg-formation-body .fa-mini.sg-mini.jogen-lr.rar-LR{border-color:#ff2020!important;box-shadow:0 0 14px rgba(255,32,32,.85),0 0 24px rgba(255,80,0,.5),inset 0 0 14px rgba(255,32,32,.4)!important}
+#sg-formation-body .fa-slot.sg-slot.jogen-lr.rar-LR .neko-innerline,#sg-formation-body .fa-mini.sg-mini.jogen-lr.rar-LR .neko-innerline{border-color:rgba(255,120,90,.85)!important;box-shadow:inset 0 0 0 1px rgba(255,32,32,.8),0 0 10px rgba(255,32,32,.8)!important}
+.rar-SSR{border-color:rgba(200,160,255,.95)!important;box-shadow:0 0 14px rgba(200,160,255,.45),inset 0 0 18px rgba(155,92,255,.18)!important}
+.rar-SSR .ic{border-color:#c8a0ff!important;box-shadow:0 0 16px rgba(200,160,255,.75)!important}
+#sg-formation-body .fa-slot.sg-slot.rar-SSR,#sg-formation-body .fa-mini.sg-mini.rar-SSR{box-shadow:0 0 10px rgba(200,160,255,.45),inset 0 0 12px rgba(155,92,255,.18)!important}
+.rar-UR::after{background:conic-gradient(from var(--rar-ang),#8a6a00,#ffd700,#fff3b0,#d4af37,#8a6a00,#ffd700,#8a6a00)!important}
+</style>
 </body>
 </html>
