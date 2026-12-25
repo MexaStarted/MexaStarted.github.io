@@ -31,7 +31,18 @@ button.main{display:block;width:100%;padding:14px;font-weight:bold}
 </main><footer>© MexaStarted</footer>
 <script>var D=[{"s": "★★★★★", "t": "笑顔が福を呼ぶ一日", "love": "思い切った一言が距離を縮めそうです。", "color": "コーラルピンク"}, {"s": "★★★★☆", "t": "小さな親切が実を結ぶ日", "love": "相手の話をよく聞く姿勢が好印象です。", "color": "ミントグリーン"}, {"s": "★★★★☆", "t": "新しい発見がありそうな日", "love": "共通の趣味の話題で盛り上がれそうです。", "color": "スカイブルー"}, {"s": "★★★☆☆", "t": "マイペースが心地よい日", "love": "焦らず自然体でいることが魅力になります。", "color": "ラベンダー"}, {"s": "★★★★★", "t": "うれしい偶然に恵まれる日", "love": "偶然の再会や連絡を大切にしてみてください。", "color": "ゴールド"}, {"s": "★★★☆☆", "t": "整えることで運気が整う日", "love": "身だしなみを整えると自信が湧いてきます。", "color": "ホワイト"}, {"s": "★★★★☆", "t": "言葉が心に届く日", "love": "感謝の言葉が相手の心を温めそうです。", "color": "ピーチ"}, {"s": "★★★☆☆", "t": "ゆっくり充電できる日", "love": "無理せず、穏やかなやり取りを心がけて。", "color": "ベージュ"}, {"s": "★★★★☆", "t": "背中を押してもらえる日", "love": "友人のアドバイスが恋のヒントになりそうです。", "color": "ターコイズ"}, {"s": "★★★★★", "t": "キラキラ輝ける一日", "love": "笑顔と明るさが最大の武器になります。", "color": "ローズレッド"}];function seed(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}function pick(a){var x=seed();x=(x*9301+49297)%233280;return a[Math.floor(x/233280*a.length)]}document.getElementById('today').textContent='📅 '+new Date().toLocaleDateString('ja-JP')+' のあなたへ';function show(){var d=pick(D);var r=document.getElementById('r');r.innerHTML='<h3>☀️ 今日の運勢</h3><p class="stars">総合運 '+d.s+'</p><p><strong>'+d.t+'</strong></p><p>💗 恋愛運：'+d.love+'</p><p>🎨 ラッキーカラー：'+d.color+'</p><p>結果がどうであれ、今日一日を大切に過ごすことが一番の開運行動です。</p>';r.classList.add('show')}</script><script>(function(){var pool=[["lucky-color-today", "今日のラッキーカラー"], ["lucky-food-today", "今日のラッキーフード"], ["lucky-item-today", "今日のラッキーアイテム"], ["lucky-number-today", "今日のラッキーナンバー"], ["omikuji-today", "今日のおみくじ"], ["yume-uranai-animal", "夢占い（動物編）"], ["yume-uranai-love", "夢占い（恋愛編）"], ["yume-uranai-place", "夢占い（場所編）"], ["baby-getsurei", "赤ちゃんの月齢計算"], ["kijitsu-keisan", "期日計算"], ["kinenbi-countdown", "記念日カウントダウン"], ["kinmu-jikan", "勤務時間計算"], ["nenrei-keisan", "年齢計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+643)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("r");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
 <script>
-(function(){try{
+(function saInit(){try{
+/* prerender対策（2026-12-25、Chrome公式Speculation Rules仕様）:
+   prerender中はJSが実行されるため、そのままでは未訪問ページが訪問として
+   数えられ、vid/isNewも汚れる。activation（prerenderingchange）まで
+   初期化全体を遅らせ、実際に表示された時だけ数える。
+   Chromeのアドレスバー予測prerenderでも同じ問題が起きる。 */
+try{
+  if(document.prerendering){
+    document.addEventListener('prerenderingchange',function(){saInit();},{once:true});
+    return;
+  }
+}catch(e){}
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='kyou-no-unsei';
 /* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」、
