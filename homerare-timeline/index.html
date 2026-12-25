@@ -36,7 +36,18 @@ const P=[["ゆき","@yuki_night","それ、普通にすごいと思う。今日�
 document.getElementById('go').onclick=()=>{const v=document.getElementById('post').value.trim()||'今日もなんとか生きてる';const shuffled=[...P].sort(()=>Math.random()-.5).slice(0,4);let h='<div class="post"><span class="name">あなた</span> <span class="handle">@you</span><br>'+v.replace(/</g,'&lt;')+'</div>';shuffled.forEach(p=>{h+='<div class="post"><span class="name">'+p[0]+'</span> <span class="handle">'+p[1]+'</span><br>'+p[2]+'</div>'});document.getElementById('tl').innerHTML=h;const likes=128+Math.floor(Math.random()*800);document.getElementById('likes').textContent='いいね '+likes+'件（フィクションです）';document.getElementById('res').classList.add('show');const t='ほめられタイムラインで褒められた\n「'+v+'」\nいいね'+likes+'件';document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t+'\nhttps://mexastarted.github.io/homerare-timeline/');document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writeText(t+'\nhttps://mexastarted.github.io/homerare-timeline/');alert('コピーしました');};document.getElementById('res').scrollIntoView({behavior:'smooth'});};
 </script><!-- site-analytics -->
 <script>
-(function(){try{
+(function saInit(){try{
+/* prerender対策（2026-12-25、Chrome公式Speculation Rules仕様）:
+   prerender中はJSが実行されるため、そのままでは未訪問ページが訪問として
+   数えられ、vid/isNewも汚れる。activation（prerenderingchange）まで
+   初期化全体を遅らせ、実際に表示された時だけ数える。
+   Chromeのアドレスバー予測prerenderでも同じ問題が起きる。 */
+try{
+  if(document.prerendering){
+    document.addEventListener('prerenderingchange',function(){saInit();},{once:true});
+    return;
+  }
+}catch(e){}
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='homerare-timeline';
 /* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」、
