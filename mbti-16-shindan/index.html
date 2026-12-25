@@ -16,7 +16,18 @@ function ans(i){axes[Q[cur][2]]+=i;cur++;render();}
 function show(){const code=(axes.EI<=1?'E':'I')+(axes.SN<=1?'S':'N')+(axes.TF<=1?'T':'F')+(axes.JP<=1?'J':'P');const order=['ENFJ','ENFP','ENTJ','ENTP','ESFJ','ESFP','ESTJ','ESTP','INFJ','INFP','INTJ','INTP','ISFJ','ISFP','ISTJ','ISTP'];const t=T[order.indexOf(code)];document.getElementById('quiz').style.display='none';const r=document.getElementById('result');r.style.display='block';r.innerHTML='<p>あなたの軸：'+code+'</p><h2>'+t[0]+'</h2><p><strong>恋愛傾向：</strong>'+t[1]+'</p><p>4つの軸のバランスを知ることで、相手との違いも楽しめるようになります。タイプは目安として、実際のコミュニケーションを大切にしてみてください。</p><button onclick="location.reload()">もう一度診断する</button>';}
 render();</script><script>(function(){var pool=[["mbti-love-uranai", "MBTI恋愛占い"], ["mbti-seiza", "MBTI×星座占い"], ["mbti-aisho", "MBTI相性占い"], ["shinsuu-henkan", "進数変換"], ["sosuu-check", "素数判定"], ["text-shuffle", "行シャッフル・逆順ツール"], ["timestamp-henkan", "UNIXタイムスタンプ変換"], ["waribiki-keisan", "割引計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+691)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
 <script>
-(function(){try{
+(function saInit(){try{
+/* prerender対策（2026-12-25、Chrome公式Speculation Rules仕様）:
+   prerender中はJSが実行されるため、そのままでは未訪問ページが訪問として
+   数えられ、vid/isNewも汚れる。activation（prerenderingchange）まで
+   初期化全体を遅らせ、実際に表示された時だけ数える。
+   Chromeのアドレスバー予測prerenderでも同じ問題が起きる。 */
+try{
+  if(document.prerendering){
+    document.addEventListener('prerenderingchange',function(){saInit();},{once:true});
+    return;
+  }
+}catch(e){}
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='mbti-16-shindan';
 /* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」、

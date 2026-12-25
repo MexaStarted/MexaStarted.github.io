@@ -31,7 +31,18 @@ label{font-weight:700;display:block;margin-bottom:8px}input,select,button{width:
 </main><footer>© MexaStarted</footer>
 <script>const D=[["素直アプローチ型", "気持ちを素直に伝えることで距離が縮まりやすいタイプです。"], ["じっくり信頼型", "焦らず関係を育てる恋愛が向いています。"], ["笑顔コミュニケーション型", "明るい会話が魅力。楽しい時間を共有しましょう。"], ["思いやり先行型", "相手を気遣う優しさが伝わりやすいタイプです。"], ["マイペース型", "自分のペースを守りながら心地よい関係を築けます。"], ["ロマンチック型", "小さなサプライズや言葉を大切にするタイプです。"], ["聞き上手型", "相手の話に耳を傾ける姿勢が好印象です。"], ["情熱チャレンジ型", "好きな気持ちを行動で示すと伝わりやすいでしょう."]];document.getElementById('btn').onclick=()=>{const v=document.getElementById('nm').value.trim();if(!v){alert('名前を入力してください');return}let h=0;for(let i=0;i<v.length;i++)h+=v.charCodeAt(i)*(i+3);const r=D[h%8];const el=document.getElementById('result');el.style.display='block';el.innerHTML='<h2>'+r[0]+'</h2><p>'+r[1]+'</p>';};</script><script>(function(){var pool=[["birthday-number", "誕生数占い"], ["favorite-number-uranai", "好きな数字占い"], ["name-initial-uranai", "イニシャル占い"], ["name-sound-uranai", "名前の響き占い"], ["name-uranai-kakusu", "名前占い（文字数タイプ）"], ["numerology-life-path", "運命数占い"], ["numerology-love", "数秘恋愛占い"], ["numerology-personality", "数秘性格占い"], ["renban-gen", "連番生成ツール"], ["roma-suuji", "ローマ数字変換"], ["shinsuu-henkan", "進数変換"], ["sosuu-check", "素数判定"], ["text-shuffle", "行シャッフル・逆順ツール"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+670)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("result");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
 <script>
-(function(){try{
+(function saInit(){try{
+/* prerender対策（2026-12-25、Chrome公式Speculation Rules仕様）:
+   prerender中はJSが実行されるため、そのままでは未訪問ページが訪問として
+   数えられ、vid/isNewも汚れる。activation（prerenderingchange）まで
+   初期化全体を遅らせ、実際に表示された時だけ数える。
+   Chromeのアドレスバー予測prerenderでも同じ問題が起きる。 */
+try{
+  if(document.prerendering){
+    document.addEventListener('prerenderingchange',function(){saInit();},{once:true});
+    return;
+  }
+}catch(e){}
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='name-love-uranai';
 /* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」、

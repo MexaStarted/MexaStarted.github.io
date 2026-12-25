@@ -31,7 +31,18 @@ button.main{display:block;width:100%;padding:14px;font-weight:bold}
 </main><footer>© MexaStarted</footer>
 <script>var D=[{"n": "いちごのショートケーキ", "tip": "甘いご褒美で笑顔に。誰かと分け合うと楽しさ倍増です。"}, {"n": "温かいコーンスープ", "tip": "ほっと温まる味が、心も体もゆるめてくれます。"}, {"n": "柑橘のサラダ", "tip": "爽やかな酸味で気分リフレッシュ。明るい会話のお供に。"}, {"n": "たまごサンド", "tip": "やさしい味わいが安心感をくれます。ピクニック気分でどうぞ。"}, {"n": "抹茶プリン", "tip": "ほろ苦さと甘さのバランスが大人の魅力を引き出します。"}, {"n": "焼きたてクロワッサン", "tip": "サクサクの食感で朝から気分が上がりそうです。"}, {"n": "旬のフルーツ盛り合わせ", "tip": "彩り豊かで会話も弾みます。シェアするのがおすすめ。"}, {"n": "チーズオムレツ", "tip": "ふわふわの食感に癒やされる一品。笑顔の食卓に。"}, {"n": "はちみつレモンティー", "tip": "甘酸っぱさが恋のドキドキに似ているかも。"}, {"n": "野菜たっぷりミネストローネ", "tip": "彩りと栄養のバランスが取れた、元気をくれる一杯です。"}];function seed(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}function pick(a){var x=seed();x=(x*9301+49297)%233280;return a[Math.floor(x/233280*a.length)]}document.getElementById('today').textContent='📅 '+new Date().toLocaleDateString('ja-JP')+' のあなたへ';function show(){var d=pick(D);var r=document.getElementById('r');r.innerHTML='<h3>🍽️ 今日のラッキーフード</h3><p class="big">😋</p><p style="text-align:center;font-size:1.2rem"><strong>'+d.n+'</strong></p><p>✨ 楽しみ方：'+d.tip+'</p><p class="note">体調やアレルギーに合わせて、無理のない範囲でお楽しみください。</p>';r.classList.add('show')}</script><script>(function(){var pool=[["lucky-color-today", "今日のラッキーカラー"], ["lucky-item-today", "今日のラッキーアイテム"], ["lucky-number-today", "今日のラッキーナンバー"], ["omikuji-today", "今日のおみくじ"], ["yume-uranai-animal", "夢占い（動物編）"], ["yume-uranai-love", "夢占い（恋愛編）"], ["yume-uranai-place", "夢占い（場所編）"], ["coin-uranai", "コイン占い"], ["pet-nenrei", "ペット年齢換算"], ["suimin-cycle", "睡眠サイクル計算"], ["wareki-henkan", "和暦・西暦変換"], ["youbi-keisan", "曜日計算"], ["baby-getsurei", "赤ちゃんの月齢計算"]];var d=new Date();var seed=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var pick=pool[(seed+987)%pool.length];var el=document.getElementById("circDailyPick");if(el&&pick){el.innerHTML='<a href="../'+pick[0]+'/">'+pick[1]+"</a>";}var n=document.getElementById("circNext"),r=document.getElementById("r");if(n&&r){var ob=null;var chk=function(){if(r.innerHTML.replace(/\s/g,"")!==""&&window.getComputedStyle(r).display!=="none"){n.style.display="";if(ob)ob.disconnect();}};if("MutationObserver" in window){ob=new MutationObserver(chk);ob.observe(r,{childList:true,subtree:true,attributes:true,characterData:true});}chk();setTimeout(chk,400);setTimeout(chk,1500);}})();</script><!-- site-analytics -->
 <script>
-(function(){try{
+(function saInit(){try{
+/* prerender対策（2026-12-25、Chrome公式Speculation Rules仕様）:
+   prerender中はJSが実行されるため、そのままでは未訪問ページが訪問として
+   数えられ、vid/isNewも汚れる。activation（prerenderingchange）まで
+   初期化全体を遅らせ、実際に表示された時だけ数える。
+   Chromeのアドレスバー予測prerenderでも同じ問題が起きる。 */
+try{
+  if(document.prerendering){
+    document.addEventListener('prerenderingchange',function(){saInit();},{once:true});
+    return;
+  }
+}catch(e){}
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='lucky-food-today';
 /* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」、

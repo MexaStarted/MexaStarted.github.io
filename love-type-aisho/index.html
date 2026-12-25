@@ -36,7 +36,9 @@ footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:24px}
 .check input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:0 0 auto}
 @media(max-width:520px){.grid,.bento{grid-template-columns:1fr}h1{font-size:1.5rem}}
 </style>
-</head><body><div class="wrap">
+</head><body>
+<div class="pr-disclosure" role="note" style="display:block;max-width:760px;margin:10px auto;padding:8px 14px;font-size:14px;font-weight:700;text-align:center;border:1px solid currentColor;border-radius:8px;">PR／広告：本ページには広告・アフィリエイトリンクを含みます</div>
+<div class="wrap">
 
 <header><span class="kicker">恋愛診断・エンタメ</span>
 <h1>2人の<em>らぶタイプ相性</em>、何％？</h1>
@@ -114,7 +116,18 @@ document.querySelectorAll("input,select").forEach(function(e){e.addEventListener
 calc(false);</script>
 <!-- site-analytics -->
 <script>
-(function(){try{
+(function saInit(){try{
+/* prerender対策（2026-12-25、Chrome公式Speculation Rules仕様）:
+   prerender中はJSが実行されるため、そのままでは未訪問ページが訪問として
+   数えられ、vid/isNewも汚れる。activation（prerenderingchange）まで
+   初期化全体を遅らせ、実際に表示された時だけ数える。
+   Chromeのアドレスバー予測prerenderでも同じ問題が起きる。 */
+try{
+  if(document.prerendering){
+    document.addEventListener('prerenderingchange',function(){saInit();},{once:true});
+    return;
+  }
+}catch(e){}
 var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
 var SITE='love-type-aisho';
 /* 確認用訪問の除外（2026-12-17 たろ指示「確認用の訪問は数えない」、
