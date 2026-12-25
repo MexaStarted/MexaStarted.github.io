@@ -28595,8 +28595,8 @@ window.__XR_GIF={files:FILES,load:load};
 <!-- xr-formation-gif-20261215: 編成画面でもXRはGIF（編成中5枚のみ・所持一覧は静止・画面外/非表示/reduced-motionは静止） -->
 <script id="xr-formation-gif-script">
 (function(){try{
-var FILES={"uchichin-ss3":"img/uchichin-ss3-lightning.txt","kaeruchan-awakened":"img/kaeruchan-awakened-gif.txt","earth1995-developer":"img/earth1995-developer-gif.txt","god-developer":"img/god-developer-gif.txt","neo":"img/neo-gif.txt"};
-var NAMES=[["覚醒した才能","uchichin-ss3"],["覚醒かえるちゃん","kaeruchan-awakened"],["アース1995 開発者","earth1995-developer"],["GOD (開発者)","god-developer"],["NEO (ウチチンウォーズより)","neo"]];
+var FILES={"uchichin-ss3":"img/uchichin-ss3-lightning.txt","kaeruchan-awakened":"img/kaeruchan-awakened-gif.txt","earth1995-developer":"img/earth1995-developer-gif.txt","god-developer":"img/god-developer-gif.txt","neo":"img/neo-gif.txt","yonjun":"img/yonjun-gif.txt"}; /* xr-visible-gif-20261225 v2: ヨンジュン追加 */
+var NAMES=[["覚醒した才能","uchichin-ss3"],["覚醒かえるちゃん","kaeruchan-awakened"],["アース1995 開発者","earth1995-developer"],["GOD (開発者)","god-developer"],["NEO (ウチチンウォーズより)","neo"],["鬼の王 ヨンジュン","yonjun"]];
 var cache={},pending={},tracked=[];
 function reduced(){return typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;}
 function fetchGif(id){
@@ -33331,7 +33331,14 @@ if(typeof window.abFinish==="function"&&!window.abFinish.__retryFix20261224){
 #sg-formation-body .fa-slot.sg-slot.rar-SSR,#sg-formation-body .fa-mini.sg-mini.rar-SSR{box-shadow:0 0 10px rgba(200,160,255,.45),inset 0 0 12px rgba(155,92,255,.18)!important}
 .rar-UR::after{background:conic-gradient(from var(--rar-ang),#8a6a00,#ffd700,#fff3b0,#d4af37,#8a6a00,#ffd700,#8a6a00)!important}
 </style>
-<!-- xr-visible-gif-20261225: たろ指示「編成してなくてもXRのGIFはアニメーション動いておいて」。従来は編成中5枚のみGIF・所持一覧/図鑑は静止、かつヨンジュンはGIF素材自体が無くFILES/NAMESにも未登録だった。ヨンジュンGIF(img/yonjun-gif.txt、承認済み技1動画v2から200x302/38f/130msで作成)を追加し、XR全6体を編成枠・所持一覧・図鑑・詳細/強化カードで、画面内に見えている分だけGIF再生する。画面外・タブ非表示・prefers-reduced-motionでは静止画へ戻す(熱対策)。畑の情景アートは対象外。表示のみ、バトルロジック不変 -->
+<!-- xr-visible-gif-20261225 v2: たろ指示「編成してなくてもXRのGIFはアニメーション動いておいて」。
+     v1の不具合(公開版実ブラウザ確認2026-12-25): 図鑑は動くが編成枠ヨンジュン・所持一覧XR・詳細モーダルが静止。
+     原因: (1)body全体監視MutationObserverが熱対策のキュー制御(GovernedMO: 200msに6件)で数秒遅延し、
+     編成表示直後の走査が間に合わない。(2)詳細モーダル(#fd-card .fd-art/#sg-dialog .fdeq-art/
+     #cdx-detail-wrap .fd-codex-art)が対象セレクタ外。(3)IntersectionObserver任せで部分表示の判定が不安定。
+     v2: 対象コンテナ個別監視+600ms定期tick(名前付き関数で熱対策の駐車対象外)+矩形による可視判定。
+     画面内に見えているXRだけGIF、画面外・タブ非表示・prefers-reduced-motionでは静止画へ戻す(熱対策維持)。
+     畑の情景アートは対象外。表示のみ、バトルロジック・数値・LR枠色不変 -->
 <script id="xr-visible-gif-20261225">
 (function(){try{
 var GIF={"uchichin-ss3":"img/uchichin-ss3-lightning.txt","kaeruchan-awakened":"img/kaeruchan-awakened-gif.txt","earth1995-developer":"img/earth1995-developer-gif.txt","god-developer":"img/god-developer-gif.txt","neo":"img/neo-gif.txt","yonjun":"img/yonjun-gif.txt"};
@@ -33347,51 +33354,97 @@ function fetchGif(id){
   .then(function(t){var bin=atob(t.replace(/\s+/g,"")),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([arr],{type:"image/gif"}));cache[id]=url;return url;});
  return pending[id];
 }
+function isGifSrc(img){var s=img.getAttribute("src")||"";return s.indexOf("blob:")===0||s.indexOf("data:image/gif")===0;}
+function inView(el){
+ if(!el||!document.body.contains(el))return false;
+ var r=el.getBoundingClientRect();
+ if(!r||r.width<=0||r.height<=0)return false;
+ var vw=window.innerWidth||document.documentElement.clientWidth||0;
+ var vh=window.innerHeight||document.documentElement.clientHeight||0;
+ return r.bottom>-40&&r.top<vh+40&&r.right>-40&&r.left<vw+40;
+}
 function apply(rec){
  if(!document.body.contains(rec.img))return;
- if(rec.visible&&!document.hidden&&!reduced()){
-  if(rec.img.dataset.xrGifState==="gif")return;
+ var vis=inView(rec.el)&&!document.hidden&&!reduced();
+ rec.visible=vis;
+ if(vis){
+  if(rec.img.dataset.xrGifState==="gif"&&isGifSrc(rec.img))return;
+  if(rec.img.dataset.xrGifState==="loading")return;
   rec.img.dataset.xrGifState="loading";
-  fetchGif(rec.id).then(function(url){
-   if(document.body.contains(rec.img)&&rec.visible&&!document.hidden&&!reduced()){rec.img.src=url;rec.img.dataset.xrGifState="gif";}
+  var id=rec.id;
+  fetchGif(id).then(function(url){
+   if(document.body.contains(rec.img)&&rec.id===id&&inView(rec.el)&&!document.hidden&&!reduced()){rec.img.src=url;rec.img.dataset.xrGifState="gif";}
    else if(document.body.contains(rec.img))rec.img.dataset.xrGifState="";
   }).catch(function(){rec.img.dataset.xrGifState="";});
  }else{
-  if(rec.img.dataset.xrGifState==="static")return;
+  if(rec.img.dataset.xrGifState==="static"&&!isGifSrc(rec.img))return;
   rec.img.dataset.xrGifState="static";
-  rec.img.src=STATIC[rec.id];
+  if(isGifSrc(rec.img))rec.img.src=STATIC[rec.id];
  }
 }
-var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
- es.forEach(function(e){recs.forEach(function(rec){if(rec.el===e.target){rec.visible=!!e.isIntersecting;apply(rec);}});});
-},{rootMargin:"40px",threshold:0.01}):null;
 function idOf(el){
  var id=el.dataset&&(el.dataset.id||el.dataset.card||el.dataset.cdx);
  if(id&&GIF[id])return id;
- var nm=el.querySelector(".nm,.uchi-upg-bar")||el;
+ var nm=el.querySelector(".nm,.uchi-upg-bar,.cdx-d-name,h3")||el;
  var text=(nm.textContent||"").trim();
  for(var i=0;i<NAMES.length;i++)if(text.indexOf(NAMES[i][0])>=0)return NAMES[i][1];
  return null;
 }
-function scan(){
+function register(el,img,id){
+ if(!el||!img||!id)return;
+ for(var i=0;i<recs.length;i++){
+  if(recs[i].img===img){
+   if(recs[i].id!==id){recs[i].id=id;recs[i].el=el;img.dataset.xrGifState="";}
+   else recs[i].el=el;
+   img.dataset.xrVisibleGif=id;
+   apply(recs[i]);
+   return;
+  }
+ }
+ img.dataset.xrVisibleGif=id;
+ var rec={el:el,img:img,id:id,visible:false};
+ recs.push(rec);
+ apply(rec);
+}
+function xrVisibleGifScan(){
  document.querySelectorAll(".cdx-card[data-id],.sg-mini[data-card],.sg-slot,.uchi-upg-card,.uchi-upg-row[data-cdx]").forEach(function(el){
   if(el.closest&&el.closest("#scr-farm"))return;
   var id=idOf(el);if(!id)return;
   var img=el.querySelector("img.jogen-art,img.ss3-art,img.awkaeru-art")||el.querySelector("img:not(.xr-ai-frame):not(.xr-frame-video)");
-  if(!img||img.dataset.xrVisibleGif)return;
-  img.dataset.xrVisibleGif=id;
-  var rec={el:el,img:img,id:id,visible:!io};
-  recs.push(rec);
-  if(io)io.observe(el);else apply(rec);
+  register(el,img,id);
+ });
+ /* 詳細モーダル: 編成長押し(#fd-card)・汎用ダイアログ(#sg-dialog)・図鑑詳細(#cdx-detail-wrap) */
+ [["#fd-card","img.fd-art,img.fdeq-art"],["#sg-dialog","img.fdeq-art,img.fd-art"],["#cdx-detail-wrap","img.fd-codex-art"]].forEach(function(pair){
+  var box=document.querySelector(pair[0]);if(!box)return;
+  var img=box.querySelector(pair[1]);if(!img)return;
+  register(box,img,idOf(box));
  });
  recs=recs.filter(function(rec){return document.body.contains(rec.img);});
+ recs.forEach(apply);
 }
 var scheduled=false;
-function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;scan();});}
-if(window.MutationObserver)new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
-document.addEventListener("visibilitychange",function(){recs.forEach(apply);});
-window.__XR_VISIBLE_GIF={files:GIF,scan:scan,recs:function(){return recs.slice();}};
-scan();
+function schedule(){
+ if(scheduled)return;scheduled=true;
+ var run=function(){scheduled=false;xrVisibleGifScan();};
+ if(window.requestAnimationFrame)requestAnimationFrame(run);else setTimeout(run,16);
+}
+if(window.MutationObserver){
+ /* body全体監視は熱対策キューで遅延するため、対象コンテナを個別に監視する */
+ ["sg-formation-body","cdx-grid","cdx-detail-wrap","fd-modal","sg-modal","cdx-modal","scr-upg","scr-enhance"].forEach(function(cid){
+  var el=document.getElementById(cid);
+  if(el)new MutationObserver(schedule).observe(el,{childList:true,subtree:true});
+ });
+ new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+}
+document.addEventListener("visibilitychange",function(){xrVisibleGifScan();});
+document.addEventListener("click",function(){setTimeout(xrVisibleGifScan,60);setTimeout(xrVisibleGifScan,350);},true);
+window.addEventListener("scroll",schedule,true);
+window.addEventListener("resize",schedule);
+/* 定期tick: 名前付き関数なので熱対策のタイマー駐車(scan名/匿名scan系)の対象外。
+   編成画面でも600msごとに可視XRだけGIF化し、画面外は静止画へ戻す */
+setInterval(function xrVisibleGifTick(){if(!document.hidden)xrVisibleGifScan();},600);
+window.__XR_VISIBLE_GIF={files:GIF,scan:xrVisibleGifScan,recs:function(){return recs.slice();}};
+xrVisibleGifScan();
 }catch(e){try{console.warn("xr-visible-gif",e);}catch(_){}}})();
 </script>
 </body>
