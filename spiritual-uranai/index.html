@@ -596,7 +596,7 @@ function showSignDetail(i){
    "<tr><td class='k'>ラッキーカラー</td><td>"+esc(f.color)+"</td></tr></table>"+
    "<p style='font-size:13px'>"+esc(s.trait)+"</p>";
   box.classList.add("open");
-  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  box.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'),block:"nearest"});
 }
 (function(){
   var d=new Date();
@@ -630,7 +630,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".menu-btn"),function(b){
     var g=b.getAttribute("data-goto");
     if(g==="shop"){switchView("shop");return;}
     switchView("uranai");
-    setTimeout(function(){var el=$("sec-"+g);if(el)el.scrollIntoView({behavior:"smooth"});},60);
+    setTimeout(function(){var el=$("sec-"+g);if(el)el.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')});},60);
   });
 });
 
@@ -749,7 +749,7 @@ $("mbti-btn").addEventListener("click",function(){
   var info=MBTI_TYPES[type],box=$("mbti-result");
   box.innerHTML="<h3>あなたのタイプは「"+type+"（"+esc(info.t)+"）」</h3><p><b>恋愛の傾向：</b>"+esc(info.m)+"</p><p style='font-size:12.5px;color:var(--muted);margin-top:6px'>※この診断は簡易版です。公式のMBTI診断とは異なります。エンターテインメントとしてお楽しみください。</p>";
   box.classList.add("open");
-  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  box.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'),block:"nearest"});
 });
 
 /* ---------- 相性占い ---------- */
@@ -1093,6 +1093,26 @@ var PRODUCTS=[
 {"id": "t71", "cat": "tarot", "catLabel": "タロット・オラクルカード", "name": "キッパーカード", "desc": "ドイツ発祥とされるキッパーカード。日常の出来事を読み解く占いに、朝の一枚引きとして使いたい場面で選ばれています。", "price": "4,400円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00qcxx4.2bo11cff.g00qcxx4.2bo12155%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fhrtg%252Ft1308%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fhrtg%252Fi%252F10002609%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/hrtg/cabinet/tarot5/t1308box-t.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/hrtg/cabinet/tarot5/t1308box-t.jpg?_ex=275x275", "retailer": "楽天市場（タロット直輸入専門店 ヘリテイジ）", "alt": "キッパーカード"},
 {"id": "t72", "cat": "tarot", "catLabel": "タロット・オラクルカード", "name": "ジプシー オラクルカード", "desc": "ジプシーの伝承をテーマにしたオラクルカード。旅先や休日に、気軽に一枚引いて楽しみたい場面で選ばれています。", "price": null, "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00t4qn4.2bo1187d.g00t4qn4.2bo1239d%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fitem-island%252F10000289%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fitem-island%252Fi%252F10000289%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/item-island/cabinet/compass1576841268.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/item-island/cabinet/compass1576841268.jpg?_ex=275x275", "retailer": "楽天市場（クロノスゲート -楽天市場店-）", "alt": "ジプシー オラクルカード"},
 {"id": "t73", "cat": "tarot", "catLabel": "タロット・オラクルカード", "name": "タロット・ゼット（ゾンビのタロットカード）", "desc": "ゾンビをテーマにしたユニークなタロットデッキ。友達と集まる夜に、話題のきっかけとして引いて楽しみたい場面で選ばれています。", "price": "4,620円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00qcxx4.2bo11cff.g00qcxx4.2bo12155%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fhrtg%252Ft1067%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fhrtg%252Fi%252F10002264%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/hrtg/cabinet/10977428/t1067box-t.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/hrtg/cabinet/10977428/t1067box-t.jpg?_ex=275x275", "retailer": "楽天市場（タロット直輸入専門店 ヘリテイジ）", "alt": "ゾンビのタロットカード"}
+{"id": "s74", "cat": "stone", "catLabel": "パワーストーン", "name": "ストロベリークォーツ ブレスレット 6.5mm", "desc": "いちごのような粒々模様が特徴とされる石。約6.5mm玉で、朝、出かける前に身につけたい場面に。天然石のため色味に個体差があります。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "880円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00qj0p4.2bo118fd.g00qj0p4.2bo12388%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fholonshop%252Fbr-st-qu0601%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fholonshop%252Fi%252F10000897%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/holonshop/cabinet/powerstone/bracelet/tennenseki4/strawberryquart6_new.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/holonshop/cabinet/powerstone/bracelet/tennenseki4/strawberryquart6_new.jpg?_ex=275x275", "retailer": "楽天市場（ホロンショップ）", "alt": "ストロベリークォーツのブレスレット"},
+{"id": "s75", "cat": "stone", "catLabel": "パワーストーン", "name": "ピーターサイト ブレスレット", "desc": "嵐のような模様が特徴とされる石の一連ブレスレット。節目に気持ちを切り替えたい朝に身につける場面に。天然石のため模様は一点ごとに異なります。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "9,500円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00uj874.2bo11f86.g00uj874.2bo12b01%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Flipatti%252Fcompass1705040444%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Flipatti%252Fi%252F10000203%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/lipatti/cabinet/compass1705040317.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/lipatti/cabinet/compass1705040317.jpg?_ex=275x275", "retailer": "楽天市場（Lipattijewelry）", "alt": "ピーターサイトのブレスレット"},
+{"id": "s76", "cat": "stone", "catLabel": "パワーストーン", "name": "ピンクアンデシン ブレスレット 6mm", "desc": "変化と調和の石とされるアンデシン、約6mm玉・33珠前後。新しい環境に慣れたい時期の朝に身につける場面に。シラーの出方には個体差があります。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "3,300円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00qwna4.2bo11631.g00qwna4.2bo1271e%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fs-sakura%252Fbl-311098-s%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fs-sakura%252Fi%252F10058060%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/s-sakura/cabinet/12791560/imgrc0104298264.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/s-sakura/cabinet/12791560/imgrc0104298264.jpg?_ex=275x275", "retailer": "楽天市場（ComRose）", "alt": "ピンクアンデシンのブレスレット"},
+{"id": "s77", "cat": "stone", "catLabel": "パワーストーン", "name": "クリソプレーズ ブレスレット 8mm", "desc": "アップルグリーンの色合いが特徴とされる石、8mm玉。気分を明るく整えたい休日の外出前に身につける場面に。天然石のため色の濃淡に個体差があります。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "1,980円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00tnhg4.2bo112f7.g00tnhg4.2bo12e18%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fharuitibann%252Fb18%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fharuitibann%252Fi%252F10000235%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/haruitibann/cabinet/07028507/imgrc0073680241.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/haruitibann/cabinet/07028507/imgrc0073680241.jpg?_ex=275x275", "retailer": "楽天市場（haruitibann 春一番 楽天市場店）", "alt": "クリソプレーズのブレスレット"},
+{"id": "s78", "cat": "stone", "catLabel": "パワーストーン", "name": "アズライトマラカイト ブレスレット 6mm", "desc": "青と緑が混ざり合う模様が特徴とされる石、6mm玉。集中したい仕事の朝に身につける場面に。天然石のため模様の出方は一点ごとに異なります。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "1,980円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00qe7k4.2bo11359.g00qe7k4.2bo12f70%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fac-jewel%252Fb1azurite001%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fac-jewel%252Fi%252F10055573%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/ac-jewel/cabinet/bres/abc/b1azurite001-1.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/ac-jewel/cabinet/bres/abc/b1azurite001-1.jpg?_ex=275x275", "retailer": "楽天市場（ラベンダーストーン）", "alt": "アズライトマラカイトのブレスレット"},
+{"id": "j74", "cat": "jouka", "catLabel": "浄化グッズ", "name": "ヒノキ精油 10ml", "desc": "木の香りが楽しめるヒノキ精油10ml。寝る前に部屋の空気を整えたい夜、ディフューザーで香らせる場面に。原液を肌に直接付けないでください。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "1,136円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00sk0v4.2bo11127.g00sk0v4.2bo12626%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fcoona%252Fe036na081f-10%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fcoona%252Fi%252F10000061%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/coona/cabinet/05197939/05207814/36-10-z.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/coona/cabinet/05197939/05207814/36-10-z.jpg?_ex=275x275", "retailer": "楽天市場（アロマ&石けん専門店COONA）", "alt": "ヒノキ精油の瓶"},
+{"id": "j75", "cat": "jouka", "catLabel": "浄化グッズ", "name": "ティートゥリー精油 10ml", "desc": "すっきりした香りとされるティートゥリー精油10ml。朝、部屋を開けて空気を入れ替えたい場面に。原液を肌に直接付けないでください。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "1,870円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00u2kd4.2bo11d70.g00u2kd4.2bo12019%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Ftreeoflife-official%252F084403690%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Ftreeoflife-official%252Fi%252F10000029%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/treeoflife-official/cabinet/essentialoil/singleoil/084743690_l_3.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/treeoflife-official/cabinet/essentialoil/singleoil/084743690_l_3.jpg?_ex=275x275", "retailer": "楽天市場（生活の木 公式楽天市場店）", "alt": "ティートゥリー精油の瓶"},
+{"id": "j76", "cat": "jouka", "catLabel": "浄化グッズ", "name": "ユーカリ・ラディアータ精油 10ml", "desc": "清涼感のある香りとされるユーカリ精油10ml。在宅ワークの合間に気分を切り替えたい場面に。原液を肌に直接付けないでください。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "1,870円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00u2kd4.2bo11d70.g00u2kd4.2bo12019%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Ftreeoflife-official%252F084403940%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Ftreeoflife-official%252Fi%252F10000329%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/treeoflife-official/cabinet/essentialoil/singleoil/084743940_l_3.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/treeoflife-official/cabinet/essentialoil/singleoil/084743940_l_3.jpg?_ex=275x275", "retailer": "楽天市場（生活の木 公式楽天市場店）", "alt": "ユーカリ精油の瓶"},
+{"id": "j77", "cat": "jouka", "catLabel": "浄化グッズ", "name": "レモングラス精油 10ml", "desc": "柑橘に似た爽やかな香りとされるレモングラス精油10ml。夕方、帰宅後に部屋の雰囲気を変えたい場面に。原液を肌に直接付けないでください。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "828円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00sk0v4.2bo11127.g00sk0v4.2bo12626%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fcoona%252Fe055-10%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fcoona%252Fi%252F10000243%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/coona/cabinet/05197939/05207835/56-10-z.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/coona/cabinet/05197939/05207835/56-10-z.jpg?_ex=275x275", "retailer": "楽天市場（アロマ&石けん専門店COONA）", "alt": "レモングラス精油の瓶"},
+{"id": "j78", "cat": "jouka", "catLabel": "浄化グッズ", "name": "イランイラン精油 5ml", "desc": "甘く濃厚な香りとされるイランイラン精油5ml。休日の夜、ゆっくり過ごす時間に少量香らせる場面に。香りが強いため使いすぎにご注意ください。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "949円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00sk0v4.2bo11127.g00sk0v4.2bo12626%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fcoona%252Fe001na075d-05%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fcoona%252Fi%252F10000003%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/coona/cabinet/05197939/05207783/001-05-z.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/coona/cabinet/05197939/05207783/001-05-z.jpg?_ex=275x275", "retailer": "楽天市場（アロマ&石けん専門店COONA）", "alt": "イランイラン精油の瓶"},
+{"id": "o74", "cat": "omamori", "catLabel": "お守り・開運", "name": "虚空蔵菩薩 金属仏像 7cm", "desc": "十二支の守り本尊とされる虚空蔵菩薩の高岡銅器・金属仏像、高さ7cm。机の片隅に置いて、朝の支度で目に入る場面に。小さいため置き場所の安定をご確認ください。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "5,500円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00rhq84.2bo11029.g00rhq84.2bo12d23%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fauc-designshop%252F2171000002474%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fauc-designshop%252Fi%252F10012887%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/auc-designshop/cabinet/2171000002474.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/auc-designshop/cabinet/2171000002474.jpg?_ex=275x275", "retailer": "楽天市場（designshop）", "alt": "虚空蔵菩薩の金属仏像"},
+{"id": "o75", "cat": "omamori", "catLabel": "お守り・開運", "name": "勢至菩薩 仏像 7cm 高岡銅器", "desc": "午年の守り本尊とされる勢至菩薩の金属仏像、高さ7cm。玄関や棚に飾り、出かける前に手を合わせたい場面に。金属製のため重さをご確認ください。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "5,500円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00r0cn4.2bo118e8.g00r0cn4.2bo125d0%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fginga-do%252Fseishi7%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fginga-do%252Fi%252F10000201%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/ginga-do/cabinet/shouhin/butsuzo/main_seishi7-01.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/ginga-do/cabinet/shouhin/butsuzo/main_seishi7-01.jpg?_ex=275x275", "retailer": "楽天市場（ナガエ堂）", "alt": "勢至菩薩の仏像"},
+{"id": "o76", "cat": "omamori", "catLabel": "お守り・開運", "name": "厄除け三開仏 日光菩薩・布袋様・月光菩薩", "desc": "柘植製の三開仏、高さ10cm×直径5.5cm。持ち歩いて、移動中に開いて眺めたい場面に。木製のため水濡れにご注意ください。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "7,966円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00u45g4.2bo11830.g00u45g4.2bo120dd%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Froofshop%252Fzwb10228aukjm31vw%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Froofshop%252Fi%252F10074615%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/roofshop/cabinet/0228-400872-4/zw110228aukjm31vw_0.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/roofshop/cabinet/0228-400872-4/zw110228aukjm31vw_0.jpg?_ex=275x275", "retailer": "楽天市場（ゴールドルーフショップ）", "alt": "三開仏の置物"},
+{"id": "o77", "cat": "omamori", "catLabel": "お守り・開運", "name": "金月光菩薩 陶器置物（小）", "desc": "静かな月明かりの象徴とされる月光菩薩の陶器置物。寝室の棚に置いて、夜に眺めたい場面に。陶器のため落下・衝撃にご注意ください。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "1,650円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00pna24.2bo11b69.g00pna24.2bo12f9a%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fsetomonoichiba%252F09-160%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fsetomonoichiba%252Fi%252F10003202%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/setomonoichiba/cabinet/neko/img57357850.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/setomonoichiba/cabinet/neko/img57357850.jpg?_ex=275x275", "retailer": "楽天市場（干支お雛様のせともの市場）", "alt": "月光菩薩の陶器置物"},
+{"id": "o78", "cat": "omamori", "catLabel": "お守り・開運", "name": "愛染明王 木彫り坐像 総高70mm", "desc": "縁結びの仏とされる愛染明王の柘植製ミニ坐像、総高70mm。恋愛について考える夜、デスクに置いて眺めたい場面に。小さいため紛失にご注意ください。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "4,510円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00usdp4.2bo11603.g00usdp4.2bo129af%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fmiyarabi10513%252Fgr-e90sftv2tp%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fmiyarabi10513%252Fi%252F10004178%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/miyarabi10513/cabinet/g/2/e90sftv2tp-1.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/miyarabi10513/cabinet/g/2/e90sftv2tp-1.jpg?_ex=275x275", "retailer": "楽天市場（みやらび）", "alt": "愛染明王の木彫り坐像"},
+{"id": "t74", "cat": "tarot", "catLabel": "タロット・オラクルカード", "name": "トートタロット スタンダード 78枚", "desc": "クロウリーの体系に基づくとされるトートタロット78枚、日本語解説書付き。週末にじっくりカードを引いて振り返る場面に。象徴が多く、慣れるまで解説書が必要です。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "4,400円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00t4qn4.2bo1187d.g00t4qn4.2bo1239d%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fitem-island%252F10000299%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fitem-island%252Fi%252F10000299%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/item-island/cabinet/crowleystadagm2024.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/item-island/cabinet/crowleystadagm2024.jpg?_ex=275x275", "retailer": "楽天市場（クロノスゲート -楽天市場店-）", "alt": "トートタロットのカード"},
+{"id": "t75", "cat": "tarot", "catLabel": "タロット・オラクルカード", "name": "ハロウィンタロット 78枚", "desc": "ハロウィンの世界観を描いたウェイト版準拠とされるタロット78枚、日本語解説書付き。友達と集まる夜に一枚引きを楽しむ場面に。季節感のある絵柄です。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "3,650円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00u9ld4.2bo11086.g00u9ld4.2bo126bd%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fffieldstore%252F1332-000095%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fffieldstore%252Fi%252F10000224%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/ffieldstore/cabinet/11_us_games_tarot_3/imgrc0091985502.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/ffieldstore/cabinet/11_us_games_tarot_3/imgrc0091985502.jpg?_ex=275x275", "retailer": "楽天市場（F-Field Store）", "alt": "ハロウィンタロットのカード"},
+{"id": "t76", "cat": "tarot", "catLabel": "タロット・オラクルカード", "name": "ダークウッドタロット 78枚", "desc": "森の闇をテーマにしたウェイト版準拠とされるタロット78枚、日本語解説書付き。静かな夜に自分の気持ちを振り返る場面に。暗めの絵柄が苦手な方はご注意ください。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "5,240円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00t4qn4.2bo1187d.g00t4qn4.2bo1239d%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fitem-island%252Fry20070002%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fitem-island%252Fi%252F10000507%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/item-island/cabinet/compass1594956794.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/item-island/cabinet/compass1594956794.jpg?_ex=275x275", "retailer": "楽天市場（クロノスゲート -楽天市場店-）", "alt": "ダークウッドタロットのカード"},
+{"id": "t77", "cat": "tarot", "catLabel": "タロット・オラクルカード", "name": "オスタラタロット 78枚", "desc": "春と女神をテーマにしたタロット78枚、日本語解説書付き。新しい季節の始まりに、目標を振り返る場面に。絵柄の好みが分かれるデッキです。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "4,380円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00t4qn4.2bo1187d.g00t4qn4.2bo1239d%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fitem-island%252Fa25050007%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fitem-island%252Fi%252F10000949%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/item-island/cabinet/pagegazo/ostaratarot.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/item-island/cabinet/pagegazo/ostaratarot.jpg?_ex=275x275", "retailer": "楽天市場（クロノスゲート -楽天市場店-）", "alt": "オスタラタロットのカード"},
+{"id": "t78", "cat": "tarot", "catLabel": "タロット・オラクルカード", "name": "ネクロノミコンタロット 78枚", "desc": "ラヴクラフトの世界観をテーマにしたタロット78枚、日本語解説書付き。物語好き同士で集まる夜に引いて楽しむ場面に。ホラー調の絵柄です。価格は2026年12月29日確認。送料を含む総額は購入画面でご確認ください。", "price": "4,250円", "url": "https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00u9ld4.2bo11086.g00u9ld4.2bo126bd%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fffieldstore%252F11000579%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fffieldstore%252Fi%252F10000563%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/ffieldstore/cabinet/6_insight/imgrc0093011907.jpg?_ex=275x275", "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/ffieldstore/cabinet/6_insight/imgrc0093011907.jpg?_ex=275x275", "retailer": "楽天市場（F-Field Store）", "alt": "ネクロノミコンタロットのカード"},
 ];
 var CATEMOJI={stone:"🔮",jouka:"🌿",omamori:"🧧",tarot:"🃏"};
 function renderShop(){
@@ -1156,7 +1176,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(el
     if(target){
       setTimeout(function(){
         var e=document.getElementById(target);
-        if(e)e.scrollIntoView({behavior:"smooth"});
+        if(e)e.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')});
       },90);
     }
   });
@@ -1165,7 +1185,7 @@ var logo=document.getElementById("hdr-home");
 if(logo)logo.addEventListener("click",function(ev){
   ev.preventDefault();
   var t=tabBtn("home");if(t)t.click();
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')});
 });
 /* twinkling stars (CSS animation only; positions/sizes set once) */
 function stars(id,n){
@@ -1335,28 +1355,64 @@ function send(phase){
   if(!ok)fails++;
 }
 function host(u){try{return new URL(u,location.href).hostname;}catch(e){return '';}}
-document.addEventListener('click',function(e){
+/* クリック計測の重複・誤タップ対策（2026-12-26）:
+   同じPV・同じ種別・同じ宛先は1回だけ数える（連打・ダブルクリック・
+   戻っての再タップで送客人数が水増しされない。adClicks/circClicksは
+   「延べクリック数」でなく「その宛先へ進んだPV数」として読む）。
+   主ボタン以外のclick（右クリック等）は数えず、中ボタン（新規タブ）は
+   auxclickで拾う。自動遷移（meta refresh等）はクリックでないため数えない。 */
+function pushEv(type,dest){
+  if(ev.length>=30)return;
+  for(var i=0;i<ev.length;i++){if(ev[i][0]===type&&ev[i][1]===dest)return;}
+  ev.push([type,dest]);
+}
+function onLinkActivate(e){
   try{
-    if(ev.length>=30)return;
+    if(e.type==='click'&&typeof e.button==='number'&&e.button!==0)return;
+    if(e.type==='auxclick'&&e.button!==1)return;
     var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
     if(!a)return;
     var href=a.href||'';
     if(!href||href.indexOf('http')!==0)return;
     var h=host(href);
     var rel=a.getAttribute('rel')||'';
-    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){ev.push(['ad',h]);return;}
+    if(href.indexOf('a8.net')>=0||rel.indexOf('sponsored')>=0){pushEv('ad',h);return;}
     if(h==='mexastarted.github.io'){
       var seg=href.split('/')[3]||'';
-      if(seg&&seg!==SITE)ev.push(['circ',seg]);
+      if(seg&&seg!==SITE)pushEv('circ',seg);
       return;
     }
-    if(h&&h!==location.hostname)ev.push(['out',h]);
+    if(h&&h!==location.hostname)pushEv('out',h);
   }catch(x){}
-},true);
-setTimeout(function(){send('start');},5000);
+}
+document.addEventListener('click',onLinkActivate,true);
+document.addEventListener('auxclick',onLinkActivate,true);
+/* bfcache対策（2026-12-26、web.dev一次）: 戻る／進むで復元されると
+   loadは再実行されず、sentEnd=true・古いsid/t0のまま残るため、その後の
+   閲覧とクリックが一切記録されず、durにも凍結時間が混ざる。
+   pageshowのpersisted=trueを新しい1PVとして sid/t0/ev を切り直す。
+   startタイマーは世代（sid）で照合し、離脱後に復元した旧タイマーが
+   同じsidの行を二重に作らないようにする。 */
+function scheduleStart(){
+  var mySid=sid;
+  setTimeout(function(){if(sid===mySid&&!sentEnd)send('start');},5000);
+}
+scheduleStart();
 function end(){if(sentEnd)return;sentEnd=true;send('end');}
 window.addEventListener('pagehide',end);
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end();});
+window.addEventListener('pageshow',function(e){
+  if(!e||!e.persisted)return;
+  sid=rnd();t0=Date.now();ev=[];fails=0;sentEnd=false;isNew=false;
+  scheduleStart();
+});
+/* タブ切替・新規タブ送客でhidden→end送信後、戻ってきた後のクリックが
+   sentEnd=trueのまま永久に送られない欠陥の修正（2026-12-26）。
+   受け側は同じsidの行を上書き更新するため、visible復帰でsentEndを戻し、
+   次のhidden/pagehideで fuller なevを再送しても行は増えない。 */
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden')end();
+  else if(document.visibilityState==='visible')sentEnd=false;
+});
 }catch(e){}})();
 </script>
 </body>
