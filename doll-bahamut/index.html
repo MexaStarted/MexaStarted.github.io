@@ -1,0 +1,140 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ドールキャンディ医院 ― 夜病棟のバハムート</title>
+<meta name="description" content="SIRENと日本の精神病棟内部をイメージした、ドールキャンディ医院のカードバトルRPG。SUZURI販売キャラクターで編成し、夜の病棟を進む。">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#050607;color:#e8e0d0;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+body{background:radial-gradient(ellipse at 50% -10%,#2a3430 0,#101614 42%,#050607 78%)}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;position:relative;overflow:hidden;background:linear-gradient(180deg,#18201d 0,#0b100e 30%,#070908 100%);box-shadow:0 0 60px #000}
+#app:before{content:"";position:fixed;inset:0;max-width:480px;margin:auto;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 3px,#000 3px 4px);mix-blend-mode:multiply;z-index:50}
+#app:after{content:"";position:fixed;inset:0;max-width:480px;margin:auto;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.78) 100%);z-index:51}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(#2b2118,#17110c);border-bottom:2px solid #8a6d3b;padding:8px 10px}
+.logo{font-size:15px;letter-spacing:.18em;color:#f3d98b;text-align:center;text-shadow:0 2px 8px #000}
+.status{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:5px;margin-top:7px;font-size:11px}
+.stat{background:#0d0b08;border:1px solid #6d5730;border-radius:4px;padding:4px 6px}.bar{height:6px;background:#33151d;border:1px solid #000;margin-top:3px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8e1f35,#e04a68)}
+main{padding:12px 12px 92px;position:relative;z-index:2}
+h1{font-size:22px;color:#f3d98b;letter-spacing:.12em;text-align:center;margin:14px 0 6px;text-shadow:0 3px 10px #000}
+h2{font-size:16px;color:#e9cf8f;border-bottom:1px solid #6d5730;padding-bottom:5px;letter-spacing:.1em}
+.sub{text-align:center;color:#b9ad93;font-size:12px;line-height:1.8}
+.panel{background:linear-gradient(180deg,rgba(43,36,26,.94),rgba(18,15,11,.96));border:1px solid #8a6d3b;outline:1px solid #000;border-radius:6px;padding:12px;margin:10px 0;box-shadow:inset 0 0 30px #000,0 4px 14px rgba(0,0,0,.6)}
+.ward{height:210px;border:1px solid #55665d;position:relative;overflow:hidden;background:linear-gradient(90deg,#111a17 0 18%,#26332d 18% 34%,#0a0f0d 34% 66%,#26332d 66% 82%,#111a17 82%);perspective:300px}
+.ward:before{content:"";position:absolute;inset:38% 28% 0;background:repeating-linear-gradient(90deg,#1c2420 0 22px,#0d1210 22px 44px);transform:rotateX(58deg);transform-origin:top}
+.ward:after{content:"第 三 病 棟";position:absolute;top:18px;left:50%;transform:translateX(-50%);background:#20352b;color:#cfe5d2;border:1px solid #7fa08b;padding:4px 18px;letter-spacing:.5em;font-size:12px;box-shadow:0 0 18px rgba(140,255,190,.25);animation:flick 4s infinite}
+@keyframes flick{0%,92%,96%,100%{opacity:1}94%,98%{opacity:.35}}
+.door{position:absolute;bottom:24px;width:52px;height:118px;background:linear-gradient(#33413a,#17211c);border:2px solid #0a0d0b;box-shadow:inset 0 0 0 4px #46564d}
+.door:before{content:"";position:absolute;top:18px;left:10px;right:10px;height:34px;background:#050807;border:1px solid #6d7d72}
+.btn{display:block;width:100%;margin:8px 0;padding:13px;border:1px solid #d9b96a;border-radius:5px;background:linear-gradient(#7a1f2e,#45101b);color:#fff3d6;font:700 15px inherit;letter-spacing:.12em;cursor:pointer;box-shadow:inset 0 1px #ffffff55,0 3px 8px #000}
+.btn:active{transform:translateY(1px)}.btn.gold{background:linear-gradient(#a87f2e,#5e4313)}.btn.dark{background:linear-gradient(#33413a,#141c18);border-color:#7fa08b}.btn:disabled{opacity:.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.menuBtn{padding:13px 4px;text-align:center;background:linear-gradient(#2e2a20,#14110c);border:1px solid #8a6d3b;border-radius:5px;color:#f3d98b;font:700 13px inherit;cursor:pointer}
+.banner{border:1px solid #a33;border-radius:5px;padding:10px;background:linear-gradient(90deg,#2a0d14,#17110c);margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{background:#111;border:2px solid #8a6d3b;border-radius:7px;overflow:hidden;cursor:pointer;position:relative;box-shadow:0 4px 12px #000}
+.card img{width:100%;aspect-ratio:.78;object-fit:cover;display:block;filter:saturate(.72) contrast(1.08) brightness(.88)}
+.card .nm{font-size:11px;padding:5px;background:linear-gradient(#2b2118,#100c08);min-height:34px}
+.rar{position:absolute;top:4px;left:4px;background:#000c;border:1px solid #d9b96a;color:#f3d98b;padding:1px 6px;font-weight:700;font-size:12px}
+.realm{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#20352b;border:1px solid #cfe5d2;font-size:12px}
+.bigcard{max-width:300px;margin:auto}.bigcard img{width:100%;display:block;border:3px solid #d9b96a;border-radius:9px;filter:saturate(.78) contrast(1.07)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #55452a;padding:7px 4px;text-align:left}
+.row{display:flex;gap:10px;align-items:center}.thumb{width:58px;height:72px;object-fit:cover;border:1px solid #d9b96a;border-radius:4px;filter:saturate(.75)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:linear-gradient(#2b2118,#0f0b07);border-top:2px solid #8a6d3b}
+nav button{background:none;border:0;border-right:1px solid #55452a;color:#e9cf8f;padding:11px 1px 13px;font:700 11px inherit;cursor:pointer}nav button.on{background:#5e1420;color:#fff}
+.log{background:#050706;border:1px solid #3d4a42;padding:10px;height:210px;overflow:auto;font-size:13px;line-height:1.9;white-space:pre-wrap}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}.vs img{width:100%;aspect-ratio:.78;object-fit:cover;border:2px solid #d9b96a;border-radius:7px;filter:saturate(.7) brightness(.85)}
+.hp{height:12px;background:#2a0d14;border:1px solid #000}.hp i{display:block;height:100%;background:linear-gradient(90deg,#8e1f35,#ff5d78);transition:width .5s}
+.shake{animation:shake .45s}@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.toast{position:fixed;z-index:80;left:50%;top:76px;transform:translateX(-50%);background:#100c08;border:1px solid #d9b96a;color:#fff3d6;padding:10px 16px;border-radius:5px;box-shadow:0 6px 20px #000}
+.small{font-size:11px;color:#b9ad93;line-height:1.7}.red{color:#ff8296}.gold{color:#f3d98b}
+input,select{width:100%;padding:10px;background:#0d0b08;color:#fff;border:1px solid #8a6d3b;border-radius:4px;font:inherit}
+</style></head><body><div id="app"><header><div class="logo">ドールキャンディ医院 ― 夜病棟</div><div class="status" id="status"></div></header><main id="main"></main><nav id="nav"></nav></div>
+<script src="cards-img.js"></script><script>
+function imgSrc(f){return (window.CARD_IMG&&window.CARD_IMG[f])||("img/"+f)}
+const CARDS=[
+["miren","ミレン（未練）","L","魔",9800,7600,38,"既読がつかない夜：敵全体の防御を大きく下げる"],
+["dokumi","ドクミ","SSR","魔",8600,6900,34,"カルテは私だけ見て：味方全体の攻撃上昇"],
+["05-cracked-doll-girl","ひび割れドール少女","SSR","魔",8200,6400,32,"縫い直しの笑顔：大ダメージと自己回復"],
+["08-many-eyes-angel","多眼の天使","SSR","神",7900,8100,33,"見逃さない瞳：味方全体の防御上昇"],
+["01-eyeball-candy-cat","目玉キャンディ猫","SR","魔",6500,5200,26,"まばたき禁止：敵のスキル封印"],
+["02-heart-jar-bunny","心臓瓶うさぎ","SR","人",6100,5900,25,"鼓動の瓶：味方を回復"],
+["06-ribcage-ribbon-cat","肋骨リボン猫","SR","神",5900,6800,25,"肋骨の大聖堂：防御特化"],
+["09-brain-cupcake","脳カップケーキ","SR","魔",6800,4800,26,"甘い再配線：敵の攻撃低下"],
+["14-brain-pudding-nun-doll","脳プリンの修道女ドール","SR","神",6300,6100,26,"告解の甘さ：回復と浄化"],
+["15-ribcage-stainedglass-cathedral-cat","肋骨ステンドグラス猫","SR","神",6000,7000,26,"心臓の窓：結界"],
+["03-doll-parts-teaparty","ドールパーツのお茶会","HR","魔",4800,4200,20,"部品の招待状"],
+["04-bandage-eyeball-wand","包帯目玉ステッキ","HR","人",4500,4300,19,"点眼の魔法"],
+["07-eyeball-moth-rose","目玉蛾と薔薇","HR","魔",5000,3900,20,"標本の羽音"],
+["05-brain-ribbon-doll","脳リボンドール","HR","人",4700,4500,20,"忘れたい記憶"],
+["13-lung-wings-confession-angel","肺翼の告解天使","HR","神",4600,5200,20,"呼吸の告解"],
+["20-eyeball-candy-choir","目玉キャンディ聖歌隊","HR","神",4400,5000,19,"瞬きの合唱"],
+["01-ribbon-heart-character","リボン心臓","R","人",3400,3200,14,"縫い目の鼓動"],
+["02-candy-intestine-cat","腸キャンディ猫","R","魔",3600,3000,14,"ぐちゃぐちゃな気持ち"],
+["03-heart-stomach-bunny","心臓胃袋うさぎ","R","人",3200,3500,14,"飲み込んだ言葉"],
+["04-winged-lungs-angel","肺天使","R","神",3300,3600,14,"呼吸の花"],
+["06-ribcage-flower-cat","肋骨花猫","R","神",3100,3700,14,"守られたい気持ち"],
+["07-spine-candy-snake","脊椎キャンディ蛇","R","魔",3800,2900,15,"背筋の矯正"],
+["08-liver-jewel-cat","肝臓宝石猫","R","人",3500,3300,14,"涙の宝石"],
+["09-kidney-twins","腎臓ツインズ","R","人",3000,3800,14,"本音の濾過"],
+["11-heart-chalice-mass-cat","心臓聖杯ミサ猫","HN","神",2400,2600,10,"またねの祈り"],
+["12-intestine-candy-rosary-bunny","腸キャンディ数珠うさぎ","HN","魔",2600,2300,10,"数珠の甘さ"],
+["16-spine-candy-pilgrim-snake","脊椎巡礼蛇","HN","魔",2700,2200,10,"巡礼の背骨"],
+["17-stomach-omamori-pouch-bunny","胃袋お守りうさぎ","HN","人",2300,2700,10,"言葉のお守り"],
+["18-liver-gem-shrine-maiden-cat","肝臓宝石巫女猫","HN","神",2500,2500,10,"浄化の鈴"],
+["19-kidney-twins-praying-dolls","腎臓ツインズ祈りドール","N","人",1800,2000,8,"双子の祈り"]
+].map((a,i)=>({id:i,img:a[0]+".jpg",name:a[1],rar:a[2],realm:a[3],atk:a[4],def:a[5],cost:a[6],skill:a[7]}));
+const QUESTS=[
+["第一病棟・受付","腎臓ツインズの受付を抜け、消灯後の廊下へ。",5,1],
+["第二病棟・保護室","格子窓の向こうで、誰かが瞬きを数えている。",8,4],
+["第三病棟・隔離室","鍵の音がする。開けるのは、こちらではない。",12,7],
+["地下・未完成病棟","作りかけの人形たちが、オルゴールに合わせて首を傾げる。",16,9],
+["屋上・温室","呼吸の花が開く。肺天使の羽音が、サイレンのように遠い。",20,2],
+["礼拝堂・またねの祈り","肋骨のアーチの下で、心臓ステンドグラスが鼓動する。",24,14]
+];
+let S=JSON.parse(localStorage.getItem("doll-bahamut")||"null")||{lv:1,exp:0,stam:60,maxStam:60,bp:30,rupi:12000,candy:300,owned:[0,1,4,5,10,16,24,29],deck:[0,1,4,5,10],levels:{},quest:0,prog:0,presents:3,cleared:0,wins:0};
+const $=id=>document.getElementById(id);let screen="title",sel=null,opp=null;
+function save(){localStorage.setItem("doll-bahamut",JSON.stringify(S))}
+function toast(t){let d=document.createElement("div");d.className="toast";d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)}
+function status(){$("status").innerHTML=`<div class="stat">Lv ${S.lv}　夜の騎士<div class="bar"><i style="width:${S.exp%100}%"></i></div></div><div class="stat">体力 ${S.stam}/${S.maxStam}</div><div class="stat">BP ${S.bp}</div><div class="stat">ルピ ${S.rupi.toLocaleString()}<br>飴玉 ${S.candy}</div>`;
+$("nav").innerHTML=[["mypage","マイページ"],["quest","クエスト"],["battle","バトル"],["cards","カード"],["gacha","ガチャ"],["menu","メニュー"]].map(x=>`<button class="${screen==x[0]?"on":""}" onclick="go('${x[0]}')">${x[1]}</button>`).join("")}
+function go(s){screen=s;render();scrollTo(0,0)}
+function cardHTML(c,click=true){return `<div class="card" ${click?`onclick="detail(${c.id})"`:""}><span class="rar">${c.rar}</span><span class="realm">${c.realm}</span><img src="${imgSrc(c.img)}" alt="${c.name}"><div class="nm">${c.name}<br><span class="small">攻${c.atk} 防${c.def} コスト${c.cost}</span></div></div>`}
+function deckPower(){return S.deck.reduce((a,id)=>a+CARDS[id].atk+(S.levels[id]||0)*120,0)}
+function render(){status();const m=$("main");
+if(screen=="title"){m.innerHTML=`<h1>ドールキャンディ医院</h1><p class="sub">― 夜病棟のバハムート ―<br>午前0時、サイレンが鳴る。消灯した精神病棟の廊下で、<br>人形たちはカードになって目を覚ます。</p><div class="ward"><div class="door" style="left:18px"></div><div class="door" style="right:18px"></div></div><div class="panel"><img src="${imgSrc('miren.jpg')}" style="width:100%;border:1px solid #d9b96a;filter:saturate(.75) brightness(.9)"><p class="sub">「既読、ついた？」<br>ミレンが、割れた心臓キャンディを抱えて待っている。</p><button class="btn" onclick="go('mypage')">ゲームスタート</button><button class="btn dark" onclick="go('help')">遊び方・画面一覧</button><p class="small">※本作はドールキャンディ医院のオリジナル作品です。既存ゲームの素材・名称は使用していません。</p></div>`;return}
+if(screen=="mypage"){m.innerHTML=`<h1>マイページ</h1><div class="ward"><div class="door" style="left:18px"></div><div class="door" style="right:18px"></div></div>
+<div class="banner"><b class="gold">開催中イベント</b><br>「消灯後の聖戦 ― 第三病棟の鐘」<br><span class="small">期間限定レイドボス出現中</span><button class="btn gold" onclick="go('event')">イベントへ</button></div>
+<div class="panel"><h2>リーダーカード</h2><div class="row"><img class="thumb" src="${imgSrc(CARDS[S.deck[0]].img)}"><div><b>${CARDS[S.deck[0]].name}</b>（${CARDS[S.deck[0]].rar}）<br><span class="small">デッキ攻撃力 ${deckPower().toLocaleString()}／クエスト進行 ${S.quest+1}章 ${S.prog}%／バトル勝利 ${S.wins}回</span></div></div></div>
+<div class="grid3">${[["quest","クエスト"],["battle","バトル"],["deck","編成"],["enhance","強化"],["evolve","進化"],["gacha","ガチャ"],["presents","プレゼント"+(S.presents?"("+S.presents+")":"")],["shop","ショップ"],["event","イベント"],["order","騎士団"],["holy","聖戦"],["raid","レイドボス"],["ranking","ランキング"],["archive","図鑑"],["help","ヘルプ"]].map(x=>`<button class="menuBtn" onclick="go('${x[0]}')">${x[1]}</button>`).join("")}</div>
+<div class="panel"><h2>お知らせ</h2><p class="small">・夜病棟クエスト第${S.quest+1}章が進行中です。<br>・プレゼントボックスに未受取が${S.presents}件あります。<br>・消灯後は廊下の人形に話しかけないでください。</p></div>`;return}
+if(screen=="quest"){m.innerHTML=`<h1>クエスト</h1><p class="sub">体力を消費して病棟を進み、カードとルピを集める。</p>`+QUESTS.map((q,i)=>`<div class="panel"><h2>${i+1}. ${q[0]}</h2><p class="small">${q[1]}</p><p>消費体力 ${q[2]}　進行 ${i<S.quest?100:i==S.quest?S.prog:0}%</p><button class="btn" ${i>S.quest?"disabled":""} onclick="doQuest(${i})">${i<S.quest?"再び進む":"クエストへ進む"}</button></div>`).join("");return}
+if(screen=="battle"){const opps=[2,3,8,9,12,20];m.innerHTML=`<h1>バトル</h1><p class="sub">BPを消費して、夜病棟の患者デッキと戦う。勝てばルピと宝物。</p>`+opps.map(id=>{let c=CARDS[id];return `<div class="panel row"><img class="thumb" src="${imgSrc(c.img)}"><div style="flex:1"><b>${c.name}</b>（${c.rar}・${c.realm}）<br><span class="small">攻${c.atk} 防${c.def}／${c.skill}</span></div><button class="btn gold" style="width:92px" onclick="startBattle(${id})">対戦</button></div>`}).join("");return}
+if(screen=="cards"){m.innerHTML=`<h1>カード一覧</h1><p class="sub">所持 ${S.owned.length}枚／全${CARDS.length}種</p><div class="cards">${S.owned.map(id=>cardHTML(CARDS[id])).join("")}</div>`;return}
+if(screen=="detail"&&sel!=null){let c=CARDS[sel];m.innerHTML=`<h1>カード詳細</h1><div class="bigcard"><img src="${imgSrc(c.img)}"></div><div class="panel"><h2>${c.rar} ${c.name}</h2><table><tr><th>属性</th><td>${c.realm}</td></tr><tr><th>攻撃力</th><td>${c.atk+(S.levels[c.id]||0)*120}</td></tr><tr><th>防御力</th><td>${c.def+(S.levels[c.id]||0)*100}</td></tr><tr><th>コスト</th><td>${c.cost}</td></tr><tr><th>強化Lv</th><td>${S.levels[c.id]||0}</td></tr><tr><th>スキル</th><td>${c.skill}</td></tr></table><button class="btn" onclick="toggleDeck(${c.id})">${S.deck.includes(c.id)?"デッキから外す":"デッキに入れる"}</button><button class="btn dark" onclick="go('cards')">一覧へ戻る</button></div>`;return}
+if(screen=="deck"){m.innerHTML=`<h1>デッキ編成</h1><p class="sub">攻撃デッキ5枚。カード詳細から入れ替え。</p><div class="cards">${S.deck.map(id=>cardHTML(CARDS[id])).join("")}</div><div class="panel">合計攻撃力 <b class="gold">${deckPower().toLocaleString()}</b><br><span class="small">リーダーは1枚目。属性を揃えるとスキルが発動しやすくなる。</span></div>`;return}
+if(screen=="enhance"){m.innerHTML=`<h1>強化</h1><p class="sub">ルピを使ってカードを強化する。</p>`+S.owned.map(id=>{let c=CARDS[id];return `<div class="panel row"><img class="thumb" src="${imgSrc(c.img)}"><div style="flex:1"><b>${c.name}</b><br><span class="small">強化Lv ${S.levels[id]||0}／費用1,000ルピ</span></div><button class="btn gold" style="width:92px" onclick="enhance(${id})">強化</button></div>`}).join("");return}
+if(screen=="evolve"){m.innerHTML=`<h1>進化</h1><div class="panel"><p>同じカードを重ねて進化させる画面。現在の所持カードに重複はないため、ガチャやクエストで同じ患者を迎えると進化できる。</p><button class="btn" onclick="go('gacha')">ガチャへ</button></div>`;return}
+if(screen=="gacha"){m.innerHTML=`<h1>ガチャ</h1><div class="ward"><div class="door" style="left:38%"></div></div><div class="panel"><h2>夜病棟ガチャ</h2><p class="small">SUZURI販売キャラクターのみ排出。新規キャラクターは出ない。<br>L 3%／SSR 10%／SR 27%／HR以下 60%</p><button class="btn gold" onclick="gacha(1)">1回引く（飴玉30）</button><button class="btn" onclick="gacha(10)">10回引く（飴玉300）</button><div id="gachaResult"></div></div>`;return}
+if(screen=="presents"){m.innerHTML=`<h1>プレゼント</h1><div class="panel"><p>未受取 ${S.presents}件</p><button class="btn" onclick="claim()">一括受け取り</button></div>`;return}
+if(screen=="shop"){m.innerHTML=`<h1>ショップ</h1><div class="panel"><h2>回復薬</h2><p class="small">体力・BPを回復する。課金要素はなく、ルピで購入。</p><button class="btn" onclick="buy('stam')">体力全回復（2,000ルピ）</button><button class="btn" onclick="buy('bp')">BP全回復（2,000ルピ）</button><button class="btn gold" onclick="buy('candy')">飴玉30個（5,000ルピ）</button></div><div class="panel"><h2>公式ショップ</h2><p class="small">キャラクターグッズはSUZURIで販売中。</p><a class="btn dark" style="text-align:center;text-decoration:none" href="https://suzuri.jp/MEALY" target="_blank" rel="noopener">SUZURIショップへ</a></div>`;return}
+if(screen=="event"||screen=="holy"||screen=="raid"){let t=screen=="event"?"イベント":screen=="holy"?"聖戦":"レイドボス";m.innerHTML=`<h1>${t}</h1><div class="panel"><img src="${imgSrc('08-many-eyes-angel.jpg')}" style="width:100%;border:1px solid #d9b96a;filter:saturate(.65) brightness(.82)"><h2>消灯後の聖戦 ― 第三病棟の鐘</h2><p class="small">多眼の天使が隔離室の天井から見下ろしている。BPを消費して挑戦し、貢献度で報酬を得る。</p><button class="btn" onclick="startBattle(3)">挑戦する</button></div>`;return}
+if(screen=="order"){m.innerHTML=`<h1>騎士団</h1><div class="panel"><h2>夜病棟騎士団</h2><p class="small">団員は全員、退院できない患者たち。聖戦では団員同士で力を合わせる。</p><table><tr><th>団長</th><td>ミレン（未練）</td></tr><tr><th>副団長</th><td>ドクミ</td></tr><tr><th>団員数</th><td>30人</td></tr></table></div>`;return}
+if(screen=="ranking"){m.innerHTML=`<h1>ランキング</h1><div class="panel"><table><tr><th>順位</th><th>名前</th><th>勝利</th></tr><tr><td>1</td><td>ミレン（未練）</td><td>128</td></tr><tr><td>2</td><td>ドクミ</td><td>117</td></tr><tr><td>3</td><td>あなた</td><td>${S.wins}</td></tr></table></div>`;return}
+if(screen=="archive"){m.innerHTML=`<h1>カード図鑑</h1><p class="sub">全${CARDS.length}種。未所持も表示。</p><div class="cards">${CARDS.map(c=>cardHTML(c)).join("")}</div>`;return}
+if(screen=="menu"){m.innerHTML=`<h1>メニュー</h1><div class="grid3">${[["mypage","マイページ"],["quest","クエスト"],["battle","バトル"],["cards","カード"],["deck","編成"],["enhance","強化"],["evolve","進化"],["gacha","ガチャ"],["presents","プレゼント"],["shop","ショップ"],["event","イベント"],["order","騎士団"],["holy","聖戦"],["raid","レイド"],["ranking","ランキング"],["archive","図鑑"],["help","ヘルプ"],["settings","設定"]].map(x=>`<button class="menuBtn" onclick="go('${x[0]}')">${x[1]}</button>`).join("")}</div>`;return}
+if(screen=="settings"){m.innerHTML=`<h1>設定</h1><div class="panel"><label>プレイヤー名<input value="夜の騎士"></label><button class="btn" onclick="toast('保存しました')">保存</button><button class="btn dark" onclick="if(confirm('データを初期化しますか')){localStorage.removeItem('doll-bahamut');location.reload()}">データ初期化</button></div>`;return}
+if(screen=="help"){m.innerHTML=`<h1>遊び方・画面一覧</h1><div class="panel"><p class="small">タイトル／マイページ／クエスト／クエスト進行／バトル相手選択／バトル／カード一覧／カード詳細／デッキ編成／強化／進化／ガチャ／プレゼント／ショップ／イベント／騎士団／聖戦／レイドボス／ランキング／図鑑／メニュー／設定／ヘルプの全画面を実装。</p><p>クエストで体力を消費して病棟を進み、カードを集め、編成・強化してバトルに勝つ。ガチャはSUZURI販売キャラクターのみ排出。</p><button class="btn" onclick="go('mypage')">マイページへ</button></div>`;return}
+}
+function detail(id){sel=id;screen="detail";render();scrollTo(0,0)}
+function toggleDeck(id){if(S.deck.includes(id)){if(S.deck.length<=1)return toast("最低1枚必要です");S.deck=S.deck.filter(x=>x!=id)}else{if(S.deck.length>=5)return toast("デッキは5枚までです");S.deck.push(id)}save();render()}
+function doQuest(i){let q=QUESTS[i];if(S.stam<q[2])return toast("体力が足りません");S.stam-=q[2];let gain=20+Math.floor(Math.random()*16);if(i==S.quest){S.prog=Math.min(100,S.prog+gain);if(S.prog>=100){S.quest=Math.min(QUESTS.length-1,S.quest+1);S.prog=0;S.presents++;toast("章クリア！プレゼントが届きました")}}S.rupi+=300+Math.floor(Math.random()*500);S.exp+=gain;if(S.exp>=100){S.lv++;S.exp-=100;S.maxStam+=5;S.stam=S.maxStam;toast("レベルアップ！")}if(Math.random()<.35&&!S.owned.includes(q[3])){S.owned.push(q[3]);toast(CARDS[q[3]].name+"が仲間になった")}save();
+$("main").innerHTML=`<h1>${q[0]}</h1><div class="ward"><div class="door" style="left:18px"></div><div class="door" style="right:18px"></div></div><div class="panel"><img src="${imgSrc(CARDS[q[3]].img)}" style="width:100%;filter:saturate(.65) brightness(.82)"><p>${q[1]}</p><p class="small">廊下の奥で心拍音が速くなる。視界の端で、人形の影がこちらを見ていた。</p><p>進行 ${i==S.quest?S.prog:100}%／ルピ獲得</p><button class="btn" onclick="go('quest')">クエストへ戻る</button><button class="btn gold" onclick="startBattle(${q[3]})">ボスと戦う</button></div>`;status()}
+function startBattle(id){if(S.bp<5)return toast("BPが足りません");S.bp-=5;opp=CARDS[id];save();let myHp=100,opHp=100;const my=CARDS[S.deck[0]];
+$("main").innerHTML=`<h1>バトル</h1><div class="vs"><div><img id="myImg" src="${imgSrc(my.img)}"><b>${my.name}</b><div class="hp"><i id="myHp" style="width:100%"></i></div></div><div class="gold" style="font-size:24px">VS</div><div><img id="opImg" src="${imgSrc(opp.img)}"><b>${opp.name}</b><div class="hp"><i id="opHp" style="width:100%"></i></div></div></div><div class="panel"><div class="log" id="blog">サイレンが鳴り、病棟の明かりが落ちた。\n</div><button class="btn" id="atkBtn">攻撃する</button><button class="btn dark" onclick="go('battle')">逃げる</button></div>`;status();
+$("atkBtn").onclick=()=>{let dmg=Math.max(8,Math.round(deckPower()/900+Math.random()*14));opHp-=dmg;$("opImg").classList.remove("shake");void $("opImg").offsetWidth;$("opImg").classList.add("shake");$("blog").textContent+=`味方デッキの攻撃！ ${opp.name}に${dmg}ダメージ。スキル「${my.skill}」\n`;
+if(opHp<=0){$("opHp").style.width="0%";S.wins++;S.rupi+=1500;S.presents++;save();$("blog").textContent+="勝利！ ルピ1,500とプレゼントを獲得。\n";$("atkBtn").textContent="マイページへ";$("atkBtn").onclick=()=>go("mypage");status();return}
+let rd=Math.max(5,Math.round(opp.atk/650+Math.random()*10));myHp-=rd;$("blog").textContent+=`${opp.name}の反撃！ ${rd}ダメージ。廊下の人形たちが一斉にこちらを向いた。\n`;$("myHp").style.width=Math.max(0,myHp)+"%";$("opHp").style.width=Math.max(0,opHp)+"%";$("blog").scrollTop=9999;
+if(myHp<=0){$("blog").textContent+="敗北…。目覚めると、ベッドの上だった。\n";$("atkBtn").textContent="マイページへ";$("atkBtn").onclick=()=>go("mypage")}}}
+function enhance(id){if(S.rupi<1000)return toast("ルピが足りません");S.rupi-=1000;S.levels[id]=(S.levels[id]||0)+1;save();toast(CARDS[id].name+"を強化しました");render()}
+function gacha(n){let cost=n*30;if(S.candy<cost)return toast("飴玉が足りません");S.candy-=cost;let got=[];for(let i=0;i<n;i++){let r=Math.random();let pool=CARDS.filter(c=>r<.03?c.rar=="L":r<.13?c.rar=="SSR":r<.4?c.rar=="SR":true);let c=pool[Math.floor(Math.random()*pool.length)];got.push(c);if(!S.owned.includes(c.id))S.owned.push(c.id)}save();status();$("gachaResult").innerHTML=`<h2>結果</h2><div class="cards">${got.map(c=>cardHTML(c)).join("")}</div>`}
+function claim(){if(!S.presents)return toast("プレゼントはありません");S.rupi+=S.presents*1000;S.candy+=S.presents*30;S.presents=0;save();toast("受け取りました");render()}
+function buy(k){let cost=k=="candy"?5000:2000;if(S.rupi<cost)return toast("ルピが足りません");S.rupi-=cost;if(k=="stam")S.stam=S.maxStam;if(k=="bp")S.bp=30;if(k=="candy")S.candy+=30;save();toast("購入しました");render()}
+render();
+</script></body></html>
