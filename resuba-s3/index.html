@@ -24242,7 +24242,8 @@ function fmtBattle(n){
 /* 階ごとの敵レアリティ帯：1階はN〜R級の弱い雑魚→SR→SSR→UR→800〜LR→1000〜LR2体→2000〜LR3体→3000〜LR4体→4000〜LR5体（5000階MAX） */
 function band(f){
   if(f>=MAXF)return{boss:"LR",second:"LR",third:"LR",fourth:"LR",fifth:"LR",minion:"LR",label:"Hell最終階 LRボス＋LR4体（全員LR）"};
-  if(f>NORMAL_MAX)return{boss:"LR",second:"LR",third:"LR",fourth:"LR",fifth:"LR",minion:"LR",label:"難易度Hell LRボス＋LR4体（全員LR）"};
+  if(f===NORMAL_MAX+1)return{boss:"XR",second:"XR",third:"LR",fourth:"LR",fifth:"LR",minion:"LR",label:"難易度Hell 1階 紡がれた希望の絆 カエル＆ネコ＋鬼の王 ヨンジュン＋LR3体"}; /* mugen-hell1-kaeruneko-yonjun-20261229: たろ指示でHell1階に固定出現 */
+  if(f>NORMAL_MAX)return{boss:"LR",second:"LR",third:"LR",fourth:"LR",fifth:"LR",minion:"LR",label:"難易度Hell LRボス＋LR4体（カエル＆ネコ・ヨンジュンも混ざる）"}; /* mugen-hell1-kaeruneko-yonjun-20261229 */
   if(f>=5000)return{boss:"XR",second:"UR",third:"LR",fourth:"LR",fifth:"LR",minion:"UR",label:"通常最終階 紡がれた希望の絆 カエル＆ネコ＋開発者GX＋上弦の弐 タケシ×2＋上弦の陸 クソバカ／突破で難易度Hell突入"}; /* kaeru-neko-mugen-final-20261226: たろ確定編成 */
   if(f>=4000)return{boss:"LR",second:"LR",third:"LR",fourth:"LR",fifth:"LR",minion:"UR",label:"LRボス＋LR4体（LR5体）"};
   if(f>=3000)return{boss:"LR",second:"LR",third:"LR",fourth:"LR",minion:"UR",label:"LRボス＋LR3体＋UR1体"};
@@ -24254,27 +24255,27 @@ function band(f){
   if(f>=100)return{boss:"SR",minion:"R",label:"SRボス＋R4体"};
   return{boss:"R",minion:"N",label:"Rボス＋N4体"};
 }
-function pool(r){
+function pool(r,f){ /* mugen-hell1-kaeruneko-yonjun-20261229: Hellではカエル＆ネコ・ヨンジュンもLR帯敵プールに混ざる */
   /* ウチチン・かえるちゃん・覚醒ウチチン・覚醒かえるちゃんは無限城の敵として出さない（たろ指示）。
      鬼大家・星1レビュアー・クソバカはLR降格後も無限城の敵で出してよい（jogen-lr-demote-20261215）ためLR帯プールに含める。
      GOD (開発者)は最終階専用のため通常プールには入れない（god-developer-implement-20261215） */
-  var p=codex().filter(function(c){return (rarityOf(c)===r||(r==="LR"&&["jogen-oni-ooya","jogen-star1","jogen-kusobaka","jogen-takeshi"].includes(c.id) /* takeshi-implement-20261216 */ /* neo-implement-20261215: NEOは無限城の敵として出現可 */))&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened"&&c.id!=="god-developer"&&c.id!=="earth1995-developer"&&c.id!=="neo";}); /* neo-enemy-exclude-20261216 */ /* jogen-xr-implement-20261214 */ /* earth1995-developer-implement-20261215: 主人公側のため通常敵プールに入れない */
+  var p=codex().filter(function(c){return (rarityOf(c)===r||(r==="LR"&&["jogen-oni-ooya","jogen-star1","jogen-kusobaka","jogen-takeshi"].concat((f>NORMAL_MAX&&f<MAXF)?["kaeru-neko","yonjun"]:[]).includes(c.id) /* mugen-hell1-kaeruneko-yonjun-20261229 */ /* takeshi-implement-20261216 */ /* neo-implement-20261215: NEOは無限城の敵として出現可 */))&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened"&&c.id!=="god-developer"&&c.id!=="earth1995-developer"&&c.id!=="neo";}); /* neo-enemy-exclude-20261216 */ /* jogen-xr-implement-20261214 */ /* earth1995-developer-implement-20261215: 主人公側のため通常敵プールに入れない */
   if(!p.length)p=codex().filter(function(c){return c.rarity===r&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened"&&c.id!=="neo";});
   if(!p.length&&r==="N")p=codex().filter(function(c){return rarityOf(c)==="R";});
   return p;
 }
-function pick(r,used){
-  var p=pool(r).filter(function(c){return !used[c.id];});
+function pick(r,used,f){
+  var p=pool(r,f).filter(function(c){return !used[c.id];});
   /* screen-audit-fix8-20261217: Nは1体しかおらず使い切ると同キャラ4体重複していた。
      帯のプールを使い切ったら隣の帯（N→R→SR…）から未使用キャラを補い、重複させない */
   if(!p.length){
     var order=["N","R","SR","SSR","UR","LR"],idx=order.indexOf(r);
     for(var k=1;k<order.length&&!p.length;k++){
-      if(idx+k<order.length)p=pool(order[idx+k]).filter(function(c){return !used[c.id];});
-      if(!p.length&&idx-k>=0)p=pool(order[idx-k]).filter(function(c){return !used[c.id];});
+      if(idx+k<order.length)p=pool(order[idx+k],f).filter(function(c){return !used[c.id];});
+      if(!p.length&&idx-k>=0)p=pool(order[idx-k],f).filter(function(c){return !used[c.id];});
     }
   }
-  if(!p.length)p=pool(r);
+  if(!p.length)p=pool(r,f);
   if(!p.length)p=codex().filter(function(c){return c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened";});
   var c=p[Math.floor(Math.random()*p.length)];
   used[c.id]=1;return c;
@@ -24294,12 +24295,20 @@ function rollEnemies(f){
       .map(function(id){return codex().find(function(c){return c.id===id;});})
       .filter(Boolean);
   }
-  var b=band(f),used={},out=[pick(b.boss,used)];
-  if(b.second)out.push(pick(b.second,used));
-  if(b.third)out.push(pick(b.third,used));
-  if(b.fourth)out.push(pick(b.fourth,used));
-  if(b.fifth)out.push(pick(b.fifth,used));
-  while(out.length<5)out.push(pick(b.minion,used));
+  /* mugen-hell1-kaeruneko-yonjun-20261229: Hell1階（通算5001階）は
+     紡がれた希望の絆 カエル＆ネコ＋鬼の王 ヨンジュンを必ず出し、残り3体はHell敵プール（LR帯）から抽選 */
+  if(f===NORMAL_MAX+1){
+    var usedH={"kaeru-neko":1,"yonjun":1};
+    var fixedH=["kaeru-neko","yonjun"].map(function(id){return codex().find(function(c){return c.id===id;});}).filter(Boolean);
+    while(fixedH.length<5)fixedH.push(pick("LR",usedH,f));
+    return fixedH;
+  }
+  var b=band(f),used={},out=[pick(b.boss,used,f)];
+  if(b.second)out.push(pick(b.second,used,f));
+  if(b.third)out.push(pick(b.third,used,f));
+  if(b.fourth)out.push(pick(b.fourth,used,f));
+  if(b.fifth)out.push(pick(b.fifth,used,f));
+  while(out.length<5)out.push(pick(b.minion,used,f));
   return out;
 }
 /* 次階の敵は事前に抽選して保持し、プレビュー表示と実際の戦闘で同じ敵を使う */
@@ -24310,7 +24319,8 @@ function previewEnemies(f){
     /* 旧プレビューに除外キャラが残っていたら抽選し直す */
     /* kaeru-neko-mugen-final-20261226: 通常5000階は固定編成と一致するプレビューだけ使う */
     if(f===NORMAL_MAX&&state.preview.ids.join(",")==="kaeru-neko,dev-gx,jogen-takeshi,jogen-takeshi,jogen-kusobaka"&&found.every(Boolean))return found;
-    if(f!==NORMAL_MAX&&found.every(function(c){return !!c&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened"&&c.id!=="earth1995-developer"&&c.id!=="neo"&&(f>=MAXF||c.id!=="god-developer");}))return found; /* earth1995-developer-implement-20261215 */ /* god-developer-implement-20261215 */
+    if(f===NORMAL_MAX+1&&state.preview.ids.includes("kaeru-neko")&&state.preview.ids.includes("yonjun")&&found.every(Boolean))return found; /* mugen-hell1-kaeruneko-yonjun-20261229: 旧プレビュー（2体なし）は使わず抽選し直す */
+    if(f!==NORMAL_MAX&&f!==NORMAL_MAX+1&&found.every(function(c){return !!c&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened"&&c.id!=="earth1995-developer"&&c.id!=="neo"&&(f>=MAXF||c.id!=="god-developer");}))return found; /* earth1995-developer-implement-20261215 */ /* god-developer-implement-20261215 */
   }
   var out=rollEnemies(f);
   state.preview={floor:f,ids:out.map(function(c){return c.id;})};
@@ -24357,7 +24367,7 @@ function openEnemyDetail(c,f,i){
     +'防御（ダメージ軽減） '+pct(st.def)+' ／ 速度 '+st.spd+'<br>'
     +'会心 '+pct(st.crit)+' ／ 回避 '+pct(st.dodge)
     +(st.role?'<br>役割：'+esc(st.role):"")+'</p>'
-    +'<p class="sg-note">'+"無限城は全キャラ攻撃力100固定（全階）・1階の敵HP1000で、1階ごとに敵HPのみ+10%（複利）。"+(isHell(f)?"難易度Hellは敵が全員LR。":"")+'上記はパッシブ・バフを除く基礎値です。</p></div>'
+    +'<p class="sg-note">'+"無限城は全キャラ攻撃力100固定（全階）・1階の敵HP1000で、1階ごとに敵HPのみ+10%（複利）。"+(isHell(f)?"難易度Hellは敵がLR中心で、カエル＆ネコ・ヨンジュンも出る。":"")+'上記はパッシブ・バフを除く基礎値です。</p></div>'
     +(pr&&pr.passive?'<div class="sg-card" style="margin:10px 0"><b>🌟 固有パッシブ「'
       +esc(pr.passive.name)+'」</b><p class="sg-note">'+esc(pr.passive.desc)+'</p></div>':"")
     +'<div class="sg-card" style="margin:10px 0">'+skills+'</div>'
@@ -24471,8 +24481,8 @@ function renderMugen(){
   var bestF=Math.min(MAXF,m.best||0); /* 旧上限超え記録は表示のみ上限に丸める */
   var bestHtml=isHell(bestF)?'Hell '+fmt(hellFloor(bestF))+'<small style="font-size:24px"> 階</small>':fmt(bestF)+'<small style="font-size:24px"> 階</small>';
   var statusText=m.cleared?"🏆 Hell1000000階制覇済み ― 無限城完全制覇（通算1005000階）！"
-    :(isHell(bestF)?"🔥 難易度Hell挑戦中 ／ Hell全1000000階・敵は全員LR・全キャラ攻撃力100固定・敵HP1000×1.1^(階-1)・上限突破表記"
-    :(m.cleared5000?"🏆 5000階制覇済み ／ 次は難易度Hell1階から（敵全員LR・攻撃力100固定・敵HPは+10%/階複利）"
+    :(isHell(bestF)?"🔥 難易度Hell挑戦中 ／ Hell全1000000階・敵はLR中心（カエル＆ネコ・ヨンジュンも出る）・全キャラ攻撃力100固定・敵HP1000×1.1^(階-1)・上限突破表記"
+    :(m.cleared5000?"🏆 5000階制覇済み ／ 次は難易度Hell1階から（カエル＆ネコ＋ヨンジュン＋LR3体・攻撃力100固定・敵HPは+10%/階複利）"
     :(m.cleared3000?"🏆 3000階制覇済み ／ 全5000階＋Hell1000000階・3000階からLR4体・4000階からLR5体"
     :(m.cleared2000?"🏆 2000階制覇済み ／ 全5000階＋Hell1000000階・2000階からLR3体・3000階からLR4体・4000階からLR5体"
     :(m.cleared1000?"🏆 1000階制覇済み ／ 全5000階＋Hell1000000階・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体"
@@ -24482,7 +24492,7 @@ function renderMugen(){
     +'<div class="mg-floor">'+bestHtml+'</div>'
     +'<div class="mg-sub">'+statusText+'</div>'
     +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+floorLabel(nextF)+'</b>（'+b.label+'）<br>'
-    +('無限城は全キャラ攻撃力100固定（全階）・1階の敵HP1000で、1階ごとに敵HPのみ+10%（複利）。圧勝すると最大10000階スキップしますが、通常最終階5000階で必ず止まります（敵：カエル＆ネコ＋開発者GX＋タケシ×2＋クソバカ）。'+(isHell(nextF)?'難易度Hellは敵が全員LRです。':'5000階突破で難易度Hell突入。')+'<br>') /* kaeru-neko-mugen-final-20261226 */
+    +('無限城は全キャラ攻撃力100固定（全階）・1階の敵HP1000で、1階ごとに敵HPのみ+10%（複利）。圧勝すると最大10000階スキップしますが、通常最終階5000階で必ず止まります（敵：カエル＆ネコ＋開発者GX＋タケシ×2＋クソバカ）。'+(isHell(nextF)?'難易度Hellは敵がLR中心で、カエル＆ネコ・ヨンジュンも出ます。':'5000階突破で難易度Hell突入。')+'<br>') /* kaeru-neko-mugen-final-20261226 */
     +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
     +'<p class="sg-note" style="text-align:center">編成戦力 '+fmt(power)+' ／ '
     +party.map(function(id){var c=codex().find(function(x){return x.id===id;});return esc(c?c.emoji+" "+c.name:id);}).join(" ／ ")+'</p>'
@@ -24641,7 +24651,7 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
         +(clearedTo>f?" 圧勝のため <b>"+floorLabel(clearedTo)+"までスキップ</b>！":"")
         +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
         +(clearedTo>=MAXF?"<br><b>🏆 Hell1000000階制覇！無限城、完全制覇（通算1005000階）！</b><br>"+runRewardText()
-          :(clearedTo===NORMAL_MAX?"<br><b>🔥 5000階制覇！難易度Hellに突入する！</b><br>次はHell 1階 ― 敵は全員LR、攻撃力100固定・敵HPは+10%/階複利。":""));
+          :(clearedTo===NORMAL_MAX?"<br><b>🔥 5000階制覇！難易度Hellに突入する！</b><br>次はHell 1階 ― カエル＆ネコ＋ヨンジュン＋LR3体、攻撃力100固定・敵HPは+10%/階複利。":""));
       if(btn){btn.textContent=clearedTo>=MAXF?"無限城へ戻る":"次の階へ ▶";
         btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
           if(clearedTo>=MAXF){state.active=false;removeStopButton();openMugen();}
