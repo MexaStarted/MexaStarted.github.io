@@ -5316,6 +5316,11 @@ function abLoop(now){
   const rawDt=Math.min(.05,(now-AB.last)/1000);AB.last=now;
   try{ /* battle-softlock-fix-20261217: 例外・演出待ちで戦闘が止まらないようにする */
     var __mv=document.querySelector("#lrult-movie.on");
+    if(window.__ultMovieOff){ /* ultoff-freeze-fix-20270101: OFF切替で再生中/キュー済みムービーと戦場GIFを止め、戦闘停止を解く */
+      if(__mv){var __sk=document.getElementById("lrult-skip");if(__sk)__sk.click();__mv=null;}
+      var __fx=document.getElementById("ab-neo-final-fx");if(__fx)__fx.remove();
+      if(AB.cutinUntil&&AB.cutinUntil-now>5000)AB.cutinUntil=0;
+    }
     if(!__mv&&AB.cutinUntil&&now-AB.cutinUntil>20000)AB.cutinUntil=0;
     if(!AB.paused&&now>=AB.cutinUntil&&!__mv){ /* ult-pause-20261216 */
       const dt=rawDt*AB.speed;
@@ -7482,7 +7487,7 @@ function abTakeshiSlash(kind){
     if(document.hidden)return;
     var field=document.getElementById("ab-field");if(!field)return;
     var show=function(url){
-      if(document.hidden||!document.getElementById("ab-field"))return;
+      if(window.__ultMovieOff||document.hidden||!document.getElementById("ab-field"))return; /* ultoff-freeze-fix-20270101 */
       var old=document.getElementById("ab-takeshi-slash");if(old)old.remove();
       var wrap=document.createElement("div");wrap.id="ab-takeshi-slash";wrap.dataset.kind=String(kind);
       var img=document.createElement("img");img.alt="";img.src=url;
@@ -8307,11 +8312,12 @@ function abNeoFinalMovie(name,title,fn){
 var AB_NEOFINAL_FX_CACHE={};
 function abNeoFinalBattleFx(kind,ms){
   try{
+    if(window.__ultMovieOff)return; /* ultoff-freeze-fix-20270101: 必殺ムービーOFF時は動画由来GIFも流さない */
     if(typeof RM!=="undefined"&&RM)return;
     if(document.hidden)return;
     var field=document.getElementById("ab-field");if(!field)return;
     var show=function(url){
-      if(document.hidden||!document.getElementById("ab-field"))return;
+      if(window.__ultMovieOff||document.hidden||!document.getElementById("ab-field"))return; /* ultoff-freeze-fix-20270101: fetch完了時点でOFFなら表示しない */
       var old=document.getElementById("ab-neo-final-fx");if(old)old.remove();
       var wrap=document.createElement("div");wrap.id="ab-neo-final-fx";wrap.dataset.kind=String(kind);
       var img=document.createElement("img");img.alt="";img.src=url;
@@ -23455,6 +23461,7 @@ function prefetchFromBattle(){
  AB.units.forEach(function(u){var m=movieForUnit(u);if(m)fetchMovie(m).catch(function(){})})}
 var playQueue=Promise.resolve();
 function playLR(name,title){
+ if(window.__ultMovieOff)return Promise.resolve(false); /* ultoff-freeze-fix-20270101: OFF時は経路によらず動画を流さない（キュー済み分もここで捨てる） */
  if(!FILES[name])return Promise.resolve(false);
  if(/^(yonjun|kaeru-neko|neo-final)/.test(name)&&!playLR.__ok){ /* kaeru-neko-xr-implement-20261226 */ /* yonjun-implement-20261225: 後付け動画が無い場合は画面を出さず即フォールバック */
   playLR.__ok={};
@@ -23589,6 +23596,9 @@ function buildBtn(){
  btn.setAttribute('aria-label','必殺技ムービーのON/OFF切替');
  btn.onclick=function(){window.__ultMovieOff=!window.__ultMovieOff;
   try{localStorage.setItem(KEY,window.__ultMovieOff?'off':'on')}catch(e){}
+  if(window.__ultMovieOff){var sk=document.getElementById('lrult-skip');if(sk&&document.querySelector('#lrult-movie.on'))sk.click();
+   var fx=document.getElementById('ab-neo-final-fx');if(fx)fx.remove();
+   try{if(typeof AB!=='undefined'&&AB&&AB.cutinUntil&&AB.cutinUntil-performance.now()>5000)AB.cutinUntil=0;}catch(e){}} /* ultoff-freeze-fix-20270101 */
   renderBtn();};
  var cards=row.querySelector('.ab-cards');
  if(cards)row.insertBefore(btn,cards);else row.appendChild(btn);
@@ -34130,6 +34140,355 @@ setInterval(function xrVisibleGifTick(){if(!document.hidden)xrVisibleGifScan();}
 window.__XR_VISIBLE_GIF={files:GIF,scan:xrVisibleGifScan,recs:function(){return recs.slice();}};
 xrVisibleGifScan();
 }catch(e){try{console.warn("xr-visible-gif",e);}catch(_){}}})();
+</script>
+<script id="char-table-20270101-js">
+/* ============================================================
+   char-table-20270101: キャラ・技・必殺動画・戦場GIF・OFF判定の共通テーブル管理
+   たろ指示2027-01-01「テーブル管理で共通化しないと、毎回新キャラ出す度に同じようなミスおこるよ」
+
+   【新キャラ追加手順】下の CHAR_TABLE に1行追加するだけ。
+   例:
+   {id:"new-char", name:"新キャラ", aliases:["x-new-char"], nameMatch:["新キャラ"],
+    ultMovie:"new-char", ultMovieFile:"ult/new-char.txt",
+    skillMovies:["new-char-skill1"], battleFx:{skill1:"fx/new-char-skill1.txt",ult:"fx/new-char-ult.txt"},
+    gif:"img/new-char-gif.txt", card:"img/new-char-card.txt", sprite:"img/new-char-sprite.txt",
+    skill:"abNewCharSkill", ult:"abNewCharUlt", dispatchUlt:true, fastSkillCd:true}
+   これで効く経路:
+   - 技ディスパッチ（abSkill）: row.skill の関数を呼ぶ
+   - 必殺ディスパッチ（dispatchUlt:true の行）: カットイン→（OFF時は動画なし）→row.ult
+   - 必殺/技動画: playCharMovie() がOFF判定・戦闘停止・終了後コールバックを一元管理。
+     既存FILESに無い動画は ultMovieFile / skillMovieFiles から直接再生する
+   - 戦場GIF: showCharBattleFx() がOFF判定・fetch・単一オーバーレイ・自動消去を一元管理
+   - 図鑑/編成GIF: row.gif を既存GIFテーブルへ注入する
+   - OFF切替: stopCharMovies() で再生中動画・戦場GIF・長い戦闘停止を即解除する
+   既存キャラの行は dispatchUlt:false（従来ディスパッチのまま）で挙動を変えない。
+   ============================================================ */
+(function(){try{
+if(window.__CHAR_TABLE)return;
+var CHAR_TABLE=[
+ {id:"uchichin-ss3",name:"覚醒ウチチン",aliases:["x-uchichin-ss3"],nameMatch:["覚醒ウチチン","覚醒した才能"],ultMovie:"uchichin-ss3",ultMovieFile:"ult/uchichin-ss3.txt",skillMovies:["uchichin-ss3-skill1","uchichin-ss3-skill2"],gif:"img/uchichin-ss3-gif.txt",card:"img/uchichin-ss3-card.txt",sprite:"img/uchichin-ss3-sprite.txt",skill:"abSS3Skill",fastSkillCd:true},
+ {id:"kaeruchan-awakened",name:"覚醒かえるちゃん",aliases:["x-kaeruchan-awakened"],nameMatch:["覚醒かえるちゃん"],ultMovie:"kaeruchan-awakened",ultMovieFile:"ult/kaeruchan-awakened.txt",skillMovies:["kaeruchan-awakened-skill1","kaeruchan-awakened-skill2"],gif:"img/kaeruchan-awakened-gif.txt",card:"img/kaeruchan-awakened-card.txt",sprite:"img/kaeruchan-awakened-sprite.txt",skill:"abAwKaeruOdin",ult:"abAwKaeruUlt",fastSkillCd:true},
+ {id:"earth1995-developer",name:"アース1995 開発者",aliases:["x-earth1995-developer"],nameMatch:["アース1995"],ultMovie:"earth1995-developer",ultMovieFile:"ult/earth1995-developer.txt",gif:"img/earth1995-developer-gif.txt",card:"img/earth1995-developer-card.txt",sprite:"img/earth1995-developer-sprite.txt",skill:"abEarthSkill",ult:"abEarthUlt",fastSkillCd:true},
+ {id:"god-developer",name:"GOD (開発者)",aliases:["x-god-developer"],nameMatch:["GOD (開発者)"],ultMovie:"god-developer",ultMovieFile:"ult/god-developer.txt",gif:"img/god-developer-gif.txt",card:"img/god-developer-card.txt",sprite:"img/god-developer-sprite.txt",skill:"abGodDevSkill",ult:"abGodDevUlt",fastSkillCd:true},
+ {id:"neo",name:"NEO",aliases:["x-neo"],nameMatch:["NEO (ウチチンウォーズより)"],ultMovie:"neo",ultMovieFile:"ult/neo.txt",gif:"img/neo-gif.txt",card:"img/neo-card.txt",sprite:"img/neo-sprite.txt",skill:"abNeoSkill",ult:"abNeoUlt",fastSkillCd:true},
+ {id:"yonjun",name:"鬼の王 ヨンジュン",aliases:["x-yonjun"],nameMatch:["ヨンジュン"],ultMovie:"yonjun",ultMovieFile:"ult/yonjun.txt",skillMovies:["yonjun-skill1","yonjun-skill2","yonjun-skill3","yonjun-skill4","yonjun-skill5","yonjun-skill6","yonjun-skill7"],gif:"img/yonjun-gif.txt",card:"img/yonjun-card.txt",sprite:"img/yonjun-sprite.txt",skill:"abYonjunSkill",ult:"abYonjunUlt",fastSkillCd:true},
+ {id:"kaeru-neko",name:"紡がれた希望の絆 カエル＆ネコ",aliases:["x-kaeru-neko"],nameMatch:["カエル＆ネコ"],ultMovie:"kaeru-neko",ultMovieFile:"ult/kaeru-neko.txt",skillMovies:["kaeru-neko-skill1","kaeru-neko-skill2","kaeru-neko-skill3","kaeru-neko-skill4"],gif:"img/kaeru-neko-gif.txt",card:"img/kaeru-neko-card.txt",sprite:"img/kaeru-neko-sprite.txt",skill:"abKaeruNekoSkill",ult:"abKaeruNekoUlt",fastSkillCd:true},
+ {id:"neo-final",name:"NEO 最終形態",aliases:["x-neo-final"],nameMatch:["NEO 最終形態"],ultMovie:"neo-final",ultMovieFile:["ult/neo-final.txt","ult/neo-final-2.txt"],skillMovies:["neo-final-skill1","neo-final-skill2","neo-final-skill3","neo-final-skill4"],battleFx:{skill1:"fx/neo-final-skill1.txt",skill2:"fx/neo-final-skill2.txt",skill3:"fx/neo-final-skill3.txt",skill4:"fx/neo-final-skill4.txt",ult:"fx/neo-final-ult.txt"},fxOverlayId:"ab-neo-final-fx",gif:"img/neo-final-gif.txt",card:"img/neo-final-card.txt",sprite:"img/neo-final-sprite.txt",skill:"abNeoFinalSkill",ult:"abNeoFinalUlt",fastSkillCd:true},
+ {id:"jogen-takeshi",name:"タケシ",aliases:["x-jogen-takeshi"],nameMatch:["タケシ"],ultMovie:"jogen-takeshi",ultMovieFile:"ult/jogen-takeshi.txt",battleFx:{"slash-1":"fx/takeshi-slash-1.txt","slash-2":"fx/takeshi-slash-2.txt","slash-3":"fx/takeshi-slash-3.txt","slash-4":"fx/takeshi-slash-4.txt","slash-5":"fx/takeshi-slash-5.txt","slash-6":"fx/takeshi-slash-6.txt","slash-7":"fx/takeshi-slash-7.txt","slash-8":"fx/takeshi-slash-8.txt","slash-9":"fx/takeshi-slash-9.txt","slash-10":"fx/takeshi-slash-10.txt","slash-11":"fx/takeshi-slash-11.txt","slash-ult":"fx/takeshi-slash-ult.txt"},fxOverlayId:"ab-takeshi-slash",card:"img/jogen-takeshi-card.txt",sprite:"img/jogen-takeshi-sprite.txt",skill:"abTakeshiSkill",ult:"abTakeshiUlt",fastSkillCd:true},
+ {id:"jogen-oni-ooya",name:"鬼大家",aliases:["x-jogen-oni-ooya"],ultMovie:"jogen-oni-ooya",ultMovieFile:"ult/jogen-oni-ooya.txt",skill:"abOniSkill",ult:"abOniUlt",fastSkillCd:true},
+ {id:"jogen-star1",name:"星1",aliases:["x-jogen-star1"],ultMovie:"jogen-star1",ultMovieFile:"ult/jogen-star1.txt",skill:"abStar1Skill",ult:"abStar1Ult",fastSkillCd:true},
+ {id:"jogen-kusobaka",name:"クソバカ",aliases:["x-jogen-kusobaka"],ultMovie:"jogen-kusobaka",ultMovieFile:"ult/jogen-kusobaka-v13.txt",skill:"abKusoSkill",ult:"abKusoUlt",fastSkillCd:true}
+];
+var BY_ID={};
+CHAR_TABLE.forEach(function(r){BY_ID[r.id]=r;(r.aliases||[]).forEach(function(a){BY_ID[a]=r;});});
+function charTableRow(u){
+ if(!u)return null;
+ if(typeof u==="string")return BY_ID[u]||BY_ID["x-"+u]||null;
+ var keys=[u.sgCharId,u.neoOwnUltId,u.id];
+ for(var i=0;i<keys.length;i++){if(keys[i]&&BY_ID[keys[i]])return BY_ID[keys[i]];}
+ var n=String(u.name||"");
+ for(var j=0;j<CHAR_TABLE.length;j++){var ms=CHAR_TABLE[j].nameMatch||[];
+  for(var k=0;k<ms.length;k++)if(n.indexOf(ms[k])>=0)return CHAR_TABLE[j];}
+ return null;
+}
+function movieFileFor(name){
+ for(var i=0;i<CHAR_TABLE.length;i++){var r=CHAR_TABLE[i];
+  if(r.ultMovie===name&&r.ultMovieFile)return r.ultMovieFile;
+  if(r.skillMovieFiles&&r.skillMovieFiles[name])return r.skillMovieFiles[name];
+  if((r.skillMovies||[]).indexOf(name)>=0)return "ult/"+name+".txt";}
+ return null;
+}
+/* 既存FILESに無い動画を同じオーバーレイで再生するフォールバック（新キャラ用） */
+function playMovieFile(file,title){
+ return new Promise(function(resolve){
+  if(window.__ultMovieOff||!file){resolve(false);return;}
+  var parts=Array.isArray(file)?file:[file];
+  Promise.all(parts.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});}))
+  .then(function(ts){
+   if(window.__ultMovieOff){resolve(false);return;}
+   var b64=ts.join("").replace(/\s+/g,""),bin=atob(b64),bytes=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+   var url=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
+   var el=document.getElementById("lrult-movie"),video=document.getElementById("lrult-video");
+   if(!el||!video){URL.revokeObjectURL(url);resolve(false);return;}
+   var done=false,timer=setTimeout(function(){finish(true);},16000);
+   function finish(ok){if(done)return;done=true;clearTimeout(timer);
+    try{video.pause();video.removeAttribute("src");video.load();}catch(e){}
+    el.classList.remove("on");URL.revokeObjectURL(url);resolve(ok);}
+   var t=document.getElementById("lrult-title");if(t)t.textContent=title||"必殺技";
+   var sk=document.getElementById("lrult-skip");if(sk)sk.onclick=function(){finish(true);};
+   video.onended=function(){finish(true);};video.onerror=function(){finish(false);};
+   el.classList.add("on");video.src=url;
+   var p=video.play();if(p&&p.catch)p.catch(function(){video.muted=true;var p2=video.play();if(p2&&p2.catch)p2.catch(function(){finish(false);});});
+  }).catch(function(){resolve(false);});
+ });
+}
+/* 動画再生の共通経路: OFF判定は入口・再生直前・キュー実行時の全てでここを通る */
+function playCharMovie(name,title,fn){
+ fn=fn||function(){};
+ if(window.__ultMovieOff||typeof AB==="undefined"||AB.over){if(typeof AB==="undefined"||!AB.over)fn();return;}
+ AB.cutinUntil=performance.now()+120000;
+ var iv=setInterval(function(){if(AB.over){clearInterval(iv);var sk=document.getElementById("lrult-skip");if(sk)sk.click();}},200);
+ var done=function(){clearInterval(iv);AB.cutinUntil=0;if(!AB.over)fn();};
+ var play=function(){
+  if(window.__ultMovieOff){done();return;}
+  if(typeof window.__lrUltPlay==="function"){
+   window.__lrUltPlay(name,title).then(function(ok){
+    if(ok===false&&!window.__ultMovieOff&&!AB.over){
+     playMovieFile(movieFileFor(name),title).then(done).catch(done);
+    }else done();
+   }).catch(done);
+  }else playMovieFile(movieFileFor(name),title).then(done).catch(done);
+ };
+ play();
+}
+/* 戦場GIFの共通経路: OFF時は出さない・fetch完了時点でOFFなら出さない・単一オーバーレイ */
+var FX_CACHE={};
+function showCharBattleFx(rowOrId,kind,ms){
+ try{
+  if(window.__ultMovieOff)return;
+  if(typeof RM!=="undefined"&&RM)return;
+  if(document.hidden)return;
+  var row=charTableRow(rowOrId);if(!row||!row.battleFx||!row.battleFx[kind])return;
+  var field=document.getElementById("ab-field");if(!field)return;
+  var overlayId=row.fxOverlayId||"ab-char-fx";
+  var show=function(url){
+   if(window.__ultMovieOff||document.hidden||!document.getElementById("ab-field"))return;
+   var old=document.getElementById(overlayId);if(old)old.remove();
+   var wrap=document.createElement("div");wrap.id=overlayId;wrap.dataset.kind=String(kind);wrap.dataset.char=row.id;
+   if(overlayId==="ab-char-fx")wrap.style.cssText="position:absolute;inset:0;z-index:24;pointer-events:none;display:flex;align-items:center;justify-content:center";
+   var img=document.createElement("img");img.alt="";img.src=url;
+   if(overlayId==="ab-char-fx")img.style.cssText="height:min(100%,720px);max-width:100%;max-height:100%;object-fit:contain;opacity:.92";
+   wrap.appendChild(img);field.appendChild(wrap);
+   setTimeout(function(){if(wrap.parentNode)wrap.remove();},ms||2600);
+  };
+  var key=row.id+":"+kind;
+  if(FX_CACHE[key]){show(FX_CACHE[key]);return;}
+  fetch(row.battleFx[kind]).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(b64){
+   var bin=atob(b64.trim()),bytes=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+   var url=URL.createObjectURL(new Blob([bytes],{type:"image/gif"}));
+   FX_CACHE[key]=url;show(url);
+  }).catch(function(){});
+ }catch(e){}
+}
+/* OFF切替時の共通停止: 再生中動画・戦場GIF・長い戦闘停止を即解除 */
+function stopCharMovies(){
+ var sk=document.getElementById("lrult-skip");
+ if(sk&&document.querySelector("#lrult-movie.on"))sk.click();
+ ["ab-neo-final-fx","ab-takeshi-slash","ab-char-fx"].forEach(function(id){
+  var fx=document.getElementById(id);if(fx)fx.remove();});
+ try{if(typeof AB!=="undefined"&&AB&&AB.cutinUntil&&AB.cutinUntil-performance.now()>5000)AB.cutinUntil=0;}catch(e){}
+}
+/* 既存の個別経路を共通経路へ差し替え（挙動は同じ、OFF判定だけ一元化） */
+try{if(typeof abNeoFinalMovie==="function")abNeoFinalMovie=function(name,title,fn){playCharMovie(name,title,fn);};}catch(e){}
+try{if(typeof abKaeruNekoMovie==="function")abKaeruNekoMovie=function(name,title,fn){playCharMovie(name,title,fn);};}catch(e){}
+try{if(typeof abYonjunMovie==="function")abYonjunMovie=function(name,title,fn){playCharMovie(name,title,fn);};}catch(e){}
+try{if(typeof abXrSkillMovie==="function")abXrSkillMovie=function(name,title,fn){playCharMovie(name,title,fn);};}catch(e){}
+try{if(typeof abNeoFinalBattleFx==="function")abNeoFinalBattleFx=function(kind,ms){showCharBattleFx("neo-final",kind,ms);};}catch(e){}
+try{if(typeof abTakeshiSlash==="function")abTakeshiSlash=function(kind){showCharBattleFx("jogen-takeshi","slash-"+kind,1150);};}catch(e){}
+/* 技ディスパッチをテーブル駆動に（既存行は従来と同じ関数を呼ぶ） */
+try{
+ if(typeof abSkill==="function"&&!abSkill.__charTable){
+  var origSkill=abSkill;
+  var wrappedSkill=function(u,f){
+   var row=charTableRow(u);
+   if(row&&row.skill&&typeof window[row.skill]==="function"){
+    window[row.skill](u,f);
+    if(row.fastSkillCd)setTimeout(function(){if(u.skillCd>0.5)u.skillCd=0.5;},0);
+    return;
+   }
+   return origSkill(u,f);
+  };
+  wrappedSkill.__charTable=true;abSkill=wrappedSkill;window.abSkill=wrappedSkill;
+ }
+}catch(e){}
+/* 必殺ディスパッチ: dispatchUlt:true の新キャラ行だけ共通経路（カットイン→動画/OFF→必殺本体）。
+   既存行は従来ディスパッチのままにして挙動を変えない。 */
+try{
+ if(typeof abUlt==="function"&&!abUlt.__charTable){
+  var origUlt=abUlt;
+  var wrappedUlt=function(u,f){
+   var row=charTableRow(u);
+   if(row&&row.dispatchUlt&&row.ult&&typeof window[row.ult]==="function"){
+    u.ultGauge=0;u.ultCdUntil=(AB.elapsed||0)+14;
+    var cut=document.getElementById("ab-cutin");
+    if(cut){cut.className=u.boss?"on boss":"on";
+     document.getElementById("ab-cutin-face").textContent=u.emoji;
+     var sk=document.getElementById("ab-cutin-skill");sk.textContent=u.ult;sk.style.color=u.color;
+     document.getElementById("ab-cutin-by").textContent="― "+u.name+" ―";}
+    AB.cutinUntil=performance.now()+((typeof RM!=="undefined"&&RM)?380:920);
+    try{sfx.ult();}catch(e){}
+    setTimeout(function(){
+     if(cut)cut.classList.remove("on");
+     if(AB.over)return;
+     playCharMovie(row.ultMovie,u.ult,function(){window[row.ult](u,f);abUpdateBars();abCheckEnd();});
+    },(typeof RM!=="undefined"&&RM)?390:930);
+    return;
+   }
+   return origUlt(u,f);
+  };
+  wrappedUlt.__charTable=true;abUlt=wrappedUlt;window.abUlt=wrappedUlt;
+ }
+}catch(e){}
+/* 図鑑/編成GIFテーブルへ row.gif を注入（1行追加で図鑑側にも効く） */
+CHAR_TABLE.forEach(function(r){
+ if(!r.gif)return;
+ [window.__XR_GIF,window.__XR_FORMATION_GIF,window.__XR_VISIBLE_GIF].forEach(function(t){
+  if(t&&t.files&&!t.files[r.id])t.files[r.id]=r.gif;});
+});
+
+/* ---- 戦場演出テーブル（char-table-20270101 追加） ----
+   列: kind=演出名 / type=動画|GIF|CSS・DOM|共通演出|なし / path=素材パス(CSS・共通はDOMクラス/関数) /
+       offRoute=OFF判定経路。off-stops=必殺ムービーOFFで止まる / always=ゲームプレイ表示なのでOFFでも出す /
+       cutin-only=OFF時はカットインのみ残る
+   新キャラは CHAR_TABLE の1行に battleFxList を書けばこの表にも載る。
+   battleFxList が無いキャラは BATTLE_FX_DEFAULT（共通演出）になる。 */
+var BATTLE_FX_DEFAULT=[
+ {kind:"通常攻撃・技",type:"共通演出",path:"abProj/abFx/fxPlay（#ab-projs,#fx-layer）",offRoute:"always"},
+ {kind:"必殺カットイン",type:"CSS・DOM",path:"#ab-cutin",offRoute:"cutin-only"},
+ {kind:"必殺動画",type:"動画",path:"ult/<id>.txt（row.ultMovieFile）",offRoute:"off-stops:playCharMovie"}
+];
+var BATTLE_FX_BY_ID={
+ "uchichin-ss3":[
+  {kind:"技1/技2/必殺動画",type:"動画",path:"ult/uchichin-ss3-skill1.txt, ult/uchichin-ss3-skill2.txt, ult/uchichin-ss3.txt",offRoute:"off-stops:playCharMovie"},
+  {kind:"オメガかめはめ波",type:"CSS・DOM",path:".uchi-beam.ss3-beam（abSS3Kamehameha）",offRoute:"always"},
+  {kind:"カードGIF",type:"GIF",path:"img/uchichin-ss3-gif.txt",offRoute:"always"}],
+ "kaeruchan-awakened":[
+  {kind:"技1/技2/必殺動画",type:"動画",path:"ult/kaeruchan-awakened-skill1.txt, ult/kaeruchan-awakened-skill2.txt, ult/kaeruchan-awakened.txt",offRoute:"off-stops:playCharMovie"},
+  {kind:"ユグドラシル（世界樹ユニット）",type:"GIF",path:"img/yggdrasil.txt（RM時 img/yggdrasil-still.txt）/.yggdrasil-tree",offRoute:"always"},
+  {kind:"オーディンスラッシュ",type:"CSS・DOM",path:".odin-slash",offRoute:"always"},
+  {kind:"カードGIF",type:"GIF",path:"img/kaeruchan-awakened-gif.txt",offRoute:"always"}],
+ "earth1995-developer":[{kind:"必殺動画",type:"動画",path:"ult/earth1995-developer.txt",offRoute:"off-stops:playCharMovie"},{kind:"カードGIF",type:"GIF",path:"img/earth1995-developer-gif.txt",offRoute:"always"}],
+ "god-developer":[{kind:"必殺動画",type:"動画",path:"ult/god-developer.txt",offRoute:"off-stops:playCharMovie"},{kind:"カードGIF",type:"GIF",path:"img/god-developer-gif.txt",offRoute:"always"}],
+ "neo":[{kind:"必殺動画",type:"動画",path:"ult/neo.txt",offRoute:"off-stops:playCharMovie"},{kind:"カードGIF",type:"GIF",path:"img/neo-gif.txt",offRoute:"always"}],
+ "yonjun":[
+  {kind:"技1〜7/必殺動画",type:"動画",path:"ult/yonjun-skill1.txt〜ult/yonjun-skill7.txt, ult/yonjun.txt",offRoute:"off-stops:playCharMovie"},
+  {kind:"カードGIF",type:"GIF",path:"img/yonjun-gif.txt",offRoute:"always"}],
+ "kaeru-neko":[
+  {kind:"技1〜4/必殺動画",type:"動画",path:"ult/kaeru-neko-skill1.txt〜ult/kaeru-neko-skill4.txt, ult/kaeru-neko.txt",offRoute:"off-stops:playCharMovie"},
+  {kind:"黄金結界等",type:"CSS・DOM",path:"abKaeruNekoFx系オーバーレイ",offRoute:"always"},
+  {kind:"カードGIF",type:"GIF",path:"img/kaeru-neko-gif.txt",offRoute:"always"}],
+ "neo-final":[
+  {kind:"技1〜4/必殺動画",type:"動画",path:"ult/neo-final-skill1.txt〜ult/neo-final-skill4.txt, ult/neo-final.txt",offRoute:"off-stops:playCharMovie"},
+  {kind:"戦場GIF（技1〜4/必殺）",type:"GIF",path:"fx/neo-final-skill1.txt〜fx/neo-final-skill4.txt, fx/neo-final-ult.txt",offRoute:"off-stops:showCharBattleFx"},
+  {kind:"ダークホール/次元斬/ビッグバン",type:"CSS・DOM",path:"#ab-nf-darkhole,.nf-blade,.nf-bigbang",offRoute:"always"},
+  {kind:"カードGIF",type:"GIF",path:"img/neo-final-gif.txt",offRoute:"always"}],
+ "jogen-takeshi":[
+  {kind:"技1〜11/必殺動画",type:"動画",path:"ult/jogen-takeshi-skill1.txt〜ult/jogen-takeshi-skill11.txt, ult/jogen-takeshi.txt",offRoute:"off-stops:playCharMovie"},
+  {kind:"斬撃GIF",type:"GIF",path:"fx/takeshi-slash-1.txt〜fx/takeshi-slash-11.txt, fx/takeshi-slash-ult.txt",offRoute:"off-stops:showCharBattleFx"}],
+ "jogen-oni-ooya":[{kind:"必殺動画",type:"動画",path:"ult/jogen-oni-ooya.txt",offRoute:"off-stops:playCharMovie"}],
+ "jogen-star1":[{kind:"必殺動画",type:"動画",path:"ult/jogen-star1.txt",offRoute:"off-stops:playCharMovie"}],
+ "jogen-kusobaka":[{kind:"必殺動画",type:"動画",path:"ult/jogen-kusobaka-v13.txt",offRoute:"off-stops:playCharMovie"}],
+ "uchichin":[
+  {kind:"かめはめ波",type:"CSS・DOM",path:".uchi-beam（abUchiKamehameha）",offRoute:"always"},
+  {kind:"変身/元気玉",type:"CSS・DOM",path:".uchi-impact,.uchi-genki",offRoute:"always"},
+  {kind:"必殺動画",type:"動画",path:"ult/uchichin.txt, ult/uchichin-genki.txt",offRoute:"off-stops:playCharMovie"}],
+ "kaeruchan":[
+  {kind:"須佐之男/千鳥",type:"GIF",path:"img/kaeruchan-susanoo.txt, img/kaeruchan-chidori-1.txt〜3.txt",offRoute:"always"},
+  {kind:"必殺動画",type:"動画",path:"ult/kaeruchan.txt",offRoute:"off-stops:playCharMovie"}],
+ "god":[{kind:"必殺動画",type:"動画",path:"ult/god.txt",offRoute:"off-stops:playCharMovie"}]
+};
+CHAR_TABLE.forEach(function(r){if(!r.battleFxList&&BATTLE_FX_BY_ID[r.id])r.battleFxList=BATTLE_FX_BY_ID[r.id];});
+function battleFxFor(u){
+ var row=charTableRow(u);
+ if(row&&row.battleFxList)return row.battleFxList;
+ if(u&&typeof u==="object"&&BATTLE_FX_BY_ID[u.sgCharId])return BATTLE_FX_BY_ID[u.sgCharId];
+ return BATTLE_FX_DEFAULT;
+}
+
+/* ---- キャラ1行・超細かい列（char-table-20270101） ----
+   技単位に分けず、キャラ1行の中に skills[] として技・CT・動画・演出を全部入れる。
+   列: id/name/aliases/nameMatch/rarity/role/bp/skills[{name,ct,movie,battleFx,voice,cutin,offRoute}]/
+       passive/ultMovie/ultMovieFile/skillMovies/battleFxList/gif/card/sprite/skill/ult/
+       voice{atk,skill[],ult,win}/unlock/appears[]/missing[]
+   欠けは missing[] に明記する。新キャラはこの列を埋めるのがチェックリスト。 */
+var NEW_CHAR_CHECKLIST=["id","name","aliases","nameMatch","rarity","role","bp","skills[].name","skills[].ct","skills[].movie","skills[].battleFx","passive","ultMovie","ultMovieFile","skillMovies","battleFxList","gif","card","sprite","skill(技関数名)","ult(必殺関数名)","dispatchUlt","fastSkillCd","voice.atk","voice.skill[]","voice.ult","voice.win","unlock(解放条件)","appears[](無限城/裏/図鑑/ガチャ等)","OFF確認(動画・GIFが止まる)","実プレイ確認(勝敗まで)"];
+var VOICE_EXIST={"earth1995-developer":["atk","skill1","skill2","ult","win"],"god-developer":["atk","skill1","skill2","ult","win"],"god":["atk","skill1","skill2","skill3","ult","win"],"jogen-kusobaka":["atk","skill1","skill2","ult","win"],"jogen-oni-ooya":["atk","skill1","skill2","ult","win"],"jogen-star1":["atk","skill1","skill2","ult","win"],"jogen-takeshi":["atk","skill1","skill2","skill11","ult","win"],"kaeruchan":["atk","skill1","skill2","ult","win"],"kaeruchan-awakened":["atk","skill1","skill2","ult","win"],"neo":["atk","skill1","skill2","ult","win"],"uchichin-ss3":["atk","skill1","skill2","ult","win"]};
+var APPEARS={
+ "neo-final":["図鑑","ガチャXR枠","無限城(味方使用可)","裏無限城1階(敵固定)"],
+ "kaeru-neko":["図鑑","ガチャXR枠","無限城Hell1階(敵固定)","無限城Hell(敵プール)","味方使用可"],
+ "yonjun":["図鑑","ガチャXR枠","無限城Hell1階(敵固定)","無限城Hell(敵プール)","味方使用可"],
+ "god-developer":["図鑑","ガチャXR枠","無限城Hell1000000階(敵)","最終階クリア後味方解放","裏無限城1階(敵固定)"],
+ "neo":["図鑑","ガチャXR枠","裏無限城1階(敵固定)","味方使用可"],
+ "uchichin-ss3":["図鑑","ガチャXR枠","味方使用可"],
+ "kaeruchan-awakened":["図鑑","ガチャXR枠","味方使用可"],
+ "earth1995-developer":["図鑑","ガチャXR枠","味方使用可"],
+ "jogen-takeshi":["図鑑","ガチャLR枠","無限城(敵プール)","味方使用可"],
+ "jogen-oni-ooya":["図鑑","ガチャLR枠","無限城(敵プール)","味方使用可"],
+ "jogen-star1":["図鑑","ガチャLR枠","無限城(敵プール)","味方使用可"],
+ "jogen-kusobaka":["図鑑","ガチャLR枠","無限城(敵プール)","味方使用可"]
+};
+
+/* 全キャラをテーブルへ自動登録（char-table-20270101）: 図鑑(SG.CODEX)の全員が例外なく1行持つ。
+   専用行が無いキャラは共通経路（汎用技・カットイン・共通演出）で動き、欠けは missing[] に明記される。
+   専用動画/GIF/関数を持つキャラは上の CHAR_TABLE に手書き行を追加して上書きする。 */
+var CHAR_SEED={
+ "uchichin":{ultMovie:"uchichin",ultMovieFile:"ult/uchichin.txt",skillMovies:[],card:"img/uchichin-card.txt",sprite:"img/uchichin-sprite.txt"},
+ "kaeruchan":{ultMovie:"kaeruchan",ultMovieFile:"ult/kaeruchan.txt",skillMovies:[],card:"img/kaeruchan-card.txt",sprite:"img/kaeruchan-sprite.txt"},
+ "god":{ultMovie:"god",ultMovieFile:"ult/god.txt",skillMovies:[],card:"img/god-card.txt",sprite:"img/god-sprite.txt"},
+ "the-dev":{ultMovie:"the-dev",ultMovieFile:"ult/the-dev.txt",skillMovies:[]}
+};
+(function registerAllChars(){
+ var codex=(window.SG&&SG.CODEX)||[];
+ codex.forEach(function(c){
+  if(BY_ID[c.id])return;
+  var row={id:c.id,name:c.name,aliases:["x-"+c.id],nameMatch:[c.name],
+   ultMovie:null,ultMovieFile:null,skillMovies:[],battleFxList:null,
+   gif:null,card:null,sprite:null,skill:null,ult:null,dispatchUlt:false,fastSkillCd:false,
+   autoRegistered:true};
+  var seed=CHAR_SEED[c.id];if(seed)Object.keys(seed).forEach(function(k){row[k]=seed[k];});
+  CHAR_TABLE.push(row);BY_ID[row.id]=row;BY_ID["x-"+row.id]=row;
+ });
+})();
+(function enrichCharTable(){
+ var codex=(window.SG&&SG.CODEX)||[];
+ CHAR_TABLE.forEach(function(r){
+  var c=codex.find(function(x){return x.id===r.id;})||{};
+  r.rarity=r.rarity||c.rarity||"欠け:rarity";
+  r.role=r.role||c.role||"欠け:role";
+  r.bp=(r.bp!=null?r.bp:(c.bp!=null?c.bp:"欠け:bp"));
+  r.passive=r.passive||c.passive||"欠け:passive";
+  r.unlock=r.unlock||c.reason||"欠け:解放条件";
+  r.appears=r.appears||APPEARS[r.id]||["図鑑","欠け:出現場所の詳細"];
+  var vex=VOICE_EXIST[r.id]||[];
+  r.voice=r.voice||{
+   atk:vex.indexOf("atk")>=0?"voice/"+r.id+"-atk.txt":"欠け:voice atk",
+   ult:vex.indexOf("ult")>=0?"voice/"+r.id+"-ult.txt":"欠け:voice ult",
+   win:vex.indexOf("win")>=0?"voice/"+r.id+"-win.txt":"欠け:voice win"
+  };
+  var srcSkills=(c.skills&&c.skills.length)?c.skills:[];
+  r.skills=srcSkills.map(function(sk,i){
+   var isUlt=(i===srcSkills.length-1);
+   var ctMatch=String(sk.d||"").match(/クールタイム\s*([0-9.]+)\s*秒/);
+   var movie=isUlt?(r.ultMovie||null):((r.skillMovies||[])[i]||null);
+   var fx=(r.battleFxList||[]).filter(function(f){return f.type!=="動画";});
+   return {
+    name:sk.n||"欠け:技名",
+    pow:sk.pow||"欠け:pow",
+    ct:isUlt?"必殺ゲージ100%（CD14秒）":(ctMatch?Number(ctMatch[1])+"秒":"欠け:CT未登録"),
+    movie:movie?("ult/"+movie+".txt"):"欠け:技動画なし",
+    battleFx:fx.length?fx.map(function(f){return f.kind+"("+f.type+":"+f.path+")";}).join(" / "):"共通演出のみ",
+    voice:vex.indexOf(isUlt?"ult":"skill"+(i+1))>=0?("voice/"+r.id+"-"+(isUlt?"ult":"skill"+(i+1))+".txt"):"欠け:技ボイス",
+    cutin:isUlt?"#ab-cutin":"なし（技カットインなし）",
+    offRoute:movie?"off-stops:playCharMovie":"always"
+   };
+  });
+  if(!r.skills.length)r.skills=[{name:"欠け:技データ",ct:"欠け",movie:"欠け",battleFx:"欠け",voice:"欠け",cutin:"欠け",offRoute:"欠け"}];
+  r.missing=[];
+  ["gif","card","sprite","ultMovie","ultMovieFile","skill","battleFxList"].forEach(function(k){
+   if(!r[k])r.missing.push(k);});
+  if(!r.ult)r.missing.push("ult(必殺関数名)");
+  r.skills.forEach(function(sk,i){
+   ["ct","movie","voice"].forEach(function(k){
+    if(String(sk[k]).indexOf("欠け")===0)r.missing.push("skills["+i+"]."+k+"("+sk.name+")");});});
+  ["atk","ult","win"].forEach(function(k){
+   if(String(r.voice[k]).indexOf("欠け")===0)r.missing.push("voice."+k);});
+ });
+})();
+window.CHAR_TABLE=CHAR_TABLE;
+window.__CHAR_TABLE={rows:CHAR_TABLE,row:charTableRow,playMovie:playCharMovie,showBattleFx:showCharBattleFx,stop:stopCharMovies,movieFileFor:movieFileFor,battleFxFor:battleFxFor,battleFxDefault:BATTLE_FX_DEFAULT,checklist:NEW_CHAR_CHECKLIST};
+}catch(e){try{console.error("char-table",e);}catch(_){}}})();
 </script>
 </body>
 </html>
