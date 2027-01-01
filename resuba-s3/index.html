@@ -980,6 +980,9 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
 /* takeshi-slash-gif-20261216: タケシの技の時だけ三日月斬撃GIF */
 #ab-takeshi-slash{position:absolute;inset:0;z-index:23;pointer-events:none;display:flex;align-items:center;justify-content:center}
 #ab-takeshi-slash img{width:min(92%,520px);aspect-ratio:1;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 18px rgba(177,140,255,.85))}
+/* neo-final-movie-20270101: 戦場アニメーションGIF（承認済み動画フレーム由来） */
+#ab-neo-final-fx{position:absolute;inset:0;z-index:24;pointer-events:none;display:flex;align-items:center;justify-content:center}
+#ab-neo-final-fx img{height:min(100%,720px);aspect-ratio:9/16;object-fit:cover;opacity:.92;filter:drop-shadow(0 0 24px rgba(123,47,255,.9))}
 </style>
 </head>
 <body>
@@ -8281,7 +8284,57 @@ window.__KAERUNEKO={opening:abKaeruNekoOpening,skill:abKaeruNekoSkill,ult:abKaer
 
 
 /* ---------- XR NEO 最終形態 固有技 neo-final-implement-20270101 ----------
-   たろ指示2027-01-01。技・必殺の動画は未生成のためバトル画面演出で実装（ult/neo-final*.txt配置で後付け可）。 */
+   たろ指示2027-01-01、動画チェックOK・全実装承認2027-01-01 10:14。技1〜4・必殺は承認済み縦型動画（ult/neo-final*.txt base64 mp4）をカットイン再生し、
+   戦場アニメーションは同動画フレーム由来GIF（fx/neo-final-*.txt）をバトル画面へ重ねる。絵文字演出は使わない。 */
+var AB_NEOFINAL_MOVIE_OK={};
+function abNeoFinalMovie(name,title,fn){
+  if(window.__ultMovieOff||typeof window.__lrUltPlay!=="function"||AB.over){if(!AB.over)fn();return;}
+  var play=function(){
+    AB.cutinUntil=performance.now()+120000;
+    var iv=setInterval(function(){if(AB.over){clearInterval(iv);var sk=document.getElementById("lrult-skip");if(sk)sk.click();}},200);
+    var done=function(){clearInterval(iv);AB.cutinUntil=0;if(AB.over)return;fn();};
+    window.__lrUltPlay(name,title).then(done).catch(done);
+  };
+  if(AB_NEOFINAL_MOVIE_OK[name]===true){play();return;}
+  if(AB_NEOFINAL_MOVIE_OK[name]===false){fn();return;}
+  try{
+    fetch("ult/"+name+".txt",{method:"HEAD"}).then(function(r){
+      AB_NEOFINAL_MOVIE_OK[name]=!!r.ok;
+      if(r.ok&&!AB.over)play();else if(!AB.over)fn();
+    }).catch(function(){AB_NEOFINAL_MOVIE_OK[name]=false;if(!AB.over)fn();});
+  }catch(e){fn();}
+}
+var AB_NEOFINAL_FX_CACHE={};
+function abNeoFinalBattleFx(kind,ms){
+  try{
+    if(typeof RM!=="undefined"&&RM)return;
+    if(document.hidden)return;
+    var field=document.getElementById("ab-field");if(!field)return;
+    var show=function(url){
+      if(document.hidden||!document.getElementById("ab-field"))return;
+      var old=document.getElementById("ab-neo-final-fx");if(old)old.remove();
+      var wrap=document.createElement("div");wrap.id="ab-neo-final-fx";wrap.dataset.kind=String(kind);
+      var img=document.createElement("img");img.alt="";img.src=url;
+      wrap.appendChild(img);field.appendChild(wrap);
+      var kill=function(){if(wrap.parentNode)wrap.remove();};
+      var timer=setTimeout(kill,ms||2600);
+      if(typeof IntersectionObserver!=="undefined"){
+        var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting){clearTimeout(timer);kill();io.disconnect();}},{threshold:0.05});
+        io.observe(field);setTimeout(function(){io.disconnect();},(ms||2600)+400);
+      }
+      var onVis=function(){if(document.hidden){clearTimeout(timer);kill();document.removeEventListener("visibilitychange",onVis);}};
+      document.addEventListener("visibilitychange",onVis);
+      setTimeout(function(){document.removeEventListener("visibilitychange",onVis);},(ms||2600)+400);
+    };
+    if(AB_NEOFINAL_FX_CACHE[kind]){show(AB_NEOFINAL_FX_CACHE[kind]);return;}
+    fetch("fx/neo-final-"+kind+".txt").then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(b64){
+      var bin=atob(b64.trim()),bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      var url=URL.createObjectURL(new Blob([bytes],{type:"image/gif"}));
+      AB_NEOFINAL_FX_CACHE[kind]=url;show(url);
+    }).catch(function(){});
+  }catch(e){}
+}
 function abIsNeoFinal(u){return !!u&&(u.sgCharId==="neo-final"||u.id==="x-neo-final"||u.id==="neo-final");}
 function abNeoFinalUnits(){return AB.units.filter(m=>m.alive&&!m.yggTree&&!m.kaeruSusanoo&&!m.frogSpirit);}
 var AB_NF_INF=1e15;
@@ -8340,6 +8393,7 @@ abUlt=function(u,f){
   return _abUltNeoFinal(u,f);
 };
 function abNeoFinalSkill1(u){
+  abNeoFinalBattleFx("skill1",5000);
   var now=AB.elapsed||0;
   AB.nfDarkHole={owner:u,until:now+50};
   abLog(u.name+"「ダークホール」―― 画面中央にステージ全体を覆う巨大ブラックホールが50秒間出現！ 自身以外の必殺技は打てず、全員が吸い込まれ続ける！");
@@ -8352,11 +8406,13 @@ function abNeoFinalSkill1(u){
   }
 }
 function abNeoFinalSkill2(u){
+  abNeoFinalBattleFx("skill2",5000);
   AB.nfSlash={owner:u,left:100,next:AB.elapsed||0};
   abLog(u.name+"「無限次元斬」―― 巨大な刃が100回、雨のように降り注ぐ！ 次元斬デバフ10スタックで即死【解除不可・無効化不可】。自身も味方も敵も同じように食らう！");
   abNum(u,"🗡️ 無限次元斬 ×100","crit",{keep:true});
 }
 function abNeoFinalSkill3(u){
+  abNeoFinalBattleFx("skill3",5000);
   var mates=abNeoFinalUnits().filter(function(m){return m.side===u.side&&m!==u;});
   if(!mates.length){abLog(u.name+"「全宇宙崩壊極限レーザー」は対象の味方がいないため不発。");abNum(u,"☄️ 対象なし","debuff",{keep:true});return;}
   mates.sort(function(a,b){var da=Math.hypot((a.x||50)-(u.x||50),(a.y||50)-(u.y||50)),db=Math.hypot((b.x||50)-(u.x||50),(b.y||50)-(u.y||50));return da-db;});
@@ -8367,6 +8423,7 @@ function abNeoFinalSkill3(u){
   abNum(t,"☄️ レーザー照射 30秒","debuff",{keep:true});
 }
 function abNeoFinalSkill4(u){
+  abNeoFinalBattleFx("skill4",2600);
   var inf=!!u.nfInfAtk;
   abLog(u.name+"「ビッグバン」―― 宇宙誕生時のエネルギーが画面中央で大爆発！ 画面全体に攻撃力"+(inf?"∞":abFmt(u.atk))+"のダメージ！");
   abNum(u,"💥 ビッグバン","crit",{keep:true});
@@ -8379,10 +8436,10 @@ function abNeoFinalSkill4(u){
   abUpdateBars();abCheckEnd();
 }
 var AB_NEOFINAL_SKILLS=[
-  {cd:55,key:"nfCd1",name:"ダークホール",fn:abNeoFinalSkill1},
-  {cd:100,key:"nfCd2",name:"無限次元斬",fn:abNeoFinalSkill2},
-  {cd:30,key:"nfCd3",name:"全宇宙崩壊極限レーザー",fn:abNeoFinalSkill3},
-  {cd:60,key:"nfCd4",name:"ビッグバン",fn:abNeoFinalSkill4}
+  {cd:55,key:"nfCd1",name:"ダークホール",movie:"neo-final-skill1",fn:abNeoFinalSkill1},
+  {cd:100,key:"nfCd2",name:"無限次元斬",movie:"neo-final-skill2",fn:abNeoFinalSkill2},
+  {cd:30,key:"nfCd3",name:"全宇宙崩壊極限レーザー",movie:"neo-final-skill3",fn:abNeoFinalSkill3},
+  {cd:60,key:"nfCd4",name:"ビッグバン",movie:"neo-final-skill4",fn:abNeoFinalSkill4}
 ];
 function abNeoFinalSkill(u){
   if(!u.alive||AB.over)return;
@@ -8391,14 +8448,20 @@ function abNeoFinalSkill(u){
     var i=(start+n)%AB_NEOFINAL_SKILLS.length,sk=AB_NEOFINAL_SKILLS[i];
     if(u[sk.key]!=null&&now<u[sk.key])continue;
     u[sk.key]=now+sk.cd;u.nfSkillIdx=(i+1)%AB_NEOFINAL_SKILLS.length;
-    sk.fn(u);
-    try{sfx.ult();}catch(e){}
-    abUpdateBars();abCheckEnd();
+    (function(sk){
+      abNeoFinalMovie(sk.movie,sk.name,function(){
+        if(AB.over||!u.alive)return;
+        sk.fn(u);
+        try{sfx.ult();}catch(e){}
+        abUpdateBars();abCheckEnd();
+      });
+    })(sk);
     return;
   }
 }
 /* 必殺「次元界 無限改装改変」: 死んだ味方全員をランダムSSRとして復活＋無敵、自身HP∞ */
-function abNeoFinalUlt(u){
+function abNeoFinalUltBody(u){
+  abNeoFinalBattleFx("ult",2600);
   var pool=[];
   try{pool=(typeof CODEX!=="undefined"?CODEX:[]).filter(function(c){return c.rarity==="SSR";});}catch(e){}
   if(!pool.length&&window.SG&&SG.CODEX)pool=SG.CODEX.filter(function(c){return c.rarity==="SSR";});
@@ -8420,6 +8483,12 @@ function abNeoFinalUlt(u){
   abNeoFinalFx("nf-ult","position:absolute;inset:0;z-index:23;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.85),rgba(140,80,255,.45) 45%,transparent 75%);transition:opacity 1.4s;","",1500);
   try{sfx.ult();}catch(e){}
   abUpdateBars();abCheckEnd();
+}
+function abNeoFinalUlt(u){
+  abNeoFinalMovie("neo-final","次元界 無限改装改変",function(){
+    if(AB.over)return;
+    abNeoFinalUltBody(u);
+  });
 }
 function abNeoFinalTick(u,dt){
   var now=AB.elapsed||0;
@@ -8490,7 +8559,7 @@ function abNeoFinalTick(u,dt){
     }
   }
 }
-window.__NEOFINAL={opening:abNeoFinalOpening,skill:abNeoFinalSkill,ult:abNeoFinalUlt,tick:abNeoFinalTick,isNeoFinal:abIsNeoFinal,skills:AB_NEOFINAL_SKILLS}; /* neo-final-implement-20270101: 検証用フック */
+window.__NEOFINAL={opening:abNeoFinalOpening,skill:abNeoFinalSkill,ult:abNeoFinalUlt,tick:abNeoFinalTick,isNeoFinal:abIsNeoFinal,movie:abNeoFinalMovie,battleFx:abNeoFinalBattleFx,skills:AB_NEOFINAL_SKILLS}; /* neo-final-implement-20270101: 検証用フック */
 
 
 function abSkill(u,f){
@@ -9475,7 +9544,7 @@ function renderFormation(){
      const r=charRarity(id),inParty=S.party.includes(id);
      return '<button class="sg-mini fa-mini rar rar-'+r+(inParty?" inparty":"")+(id===equipChar?" sel":"")+'" data-card="'+id+'" aria-label="'+esc(charName(id))+(inParty?"（編成中）":"")+'">'
       +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
-      +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(inParty?' <span class="fa-inparty">編成中</span>':"")+'</div></button>';
+      +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(inParty?' <span class="fa-inparty">編成中</span>':"")+(id==="neo-final"?' <span class="fa-inparty">無限城使用不可</span>':"")+'</div></button>'; /* neo-final-enemy-only-20270101 */
    }).join("");
   $s("#sg-formation-body").innerHTML=
    '<div class="fa-power"><span class="fa-bulk-btns">'
@@ -22077,7 +22146,7 @@ function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.i
 /* ---- LR ult real movie ---- */
 var MOVIES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt?v=20261218xrmovie','kaeruchan-awakened':'ult/kaeruchan-awakened.txt?v=20261218xrmovie','kaeruchan-awakened-skill1':'ult/kaeruchan-awakened-skill1.txt?v=20261218xrmovie','kaeruchan-awakened-skill2':'ult/kaeruchan-awakened-skill2.txt?v=20261218xrmovie','uchichin-ss3-skill1':'ult/uchichin-ss3-skill1.txt?v=20261218xrmovie','uchichin-ss3-skill2':'ult/uchichin-ss3-skill2.txt?v=20261218xrmovie','kaeruchan-awakened-gokushin':'ult/kaeruchan-awakened-gokushin.txt?v=20261218gokushin','uchichin-ss3-gokushin':'ult/uchichin-ss3-gokushin.txt?v=20261218gokushin', /* gokushin-20261218 */ /* xr-skill-movie-20261218 */'jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt','yonjun':'ult/yonjun.txt','yonjun-skill1':'ult/yonjun-skill1.txt','yonjun-skill2':'ult/yonjun-skill2.txt','yonjun-skill3':'ult/yonjun-skill3.txt','yonjun-skill4':'ult/yonjun-skill4.txt','yonjun-skill5':'ult/yonjun-skill5.txt','yonjun-skill6':'ult/yonjun-skill6.txt','yonjun-skill7':'ult/yonjun-skill7.txt','kaeru-neko':'ult/kaeru-neko.txt','kaeru-neko-skill1':'ult/kaeru-neko-skill1.txt','kaeru-neko-skill2':'ult/kaeru-neko-skill2.txt','kaeru-neko-skill3':'ult/kaeru-neko-skill3.txt','kaeru-neko-skill4':'ult/kaeru-neko-skill4.txt','neo-final':'ult/neo-final.txt','neo-final-skill1':'ult/neo-final-skill1.txt','neo-final-skill2':'ult/neo-final-skill2.txt','neo-final-skill3':'ult/neo-final-skill3.txt','neo-final-skill4':'ult/neo-final-skill4.txt'} /* neo-final-implement-20270101: 動画未生成・後付け可 */ /* kaeru-neko-xr-implement-20261226: 技・必殺動画は未生成、base64 txt配置で後付け可 */ /* yonjun-implement-20261225: base64 txt配置・後付け可 */ /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt?v=20261218xrmovie','kaeruchan-awakened':'ult/kaeruchan-awakened.txt?v=20261218xrmovie','kaeruchan-awakened-skill1':'ult/kaeruchan-awakened-skill1.txt?v=20261218xrmovie','kaeruchan-awakened-skill2':'ult/kaeruchan-awakened-skill2.txt?v=20261218xrmovie','uchichin-ss3-skill1':'ult/uchichin-ss3-skill1.txt?v=20261218xrmovie','uchichin-ss3-skill2':'ult/uchichin-ss3-skill2.txt?v=20261218xrmovie','kaeruchan-awakened-gokushin':'ult/kaeruchan-awakened-gokushin.txt?v=20261218gokushin','uchichin-ss3-gokushin':'ult/uchichin-ss3-gokushin.txt?v=20261218gokushin', /* gokushin-20261218 */ /* xr-skill-movie-20261218 */'jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt','yonjun':'ult/yonjun.txt','yonjun-skill1':'ult/yonjun-skill1.txt','yonjun-skill2':'ult/yonjun-skill2.txt','yonjun-skill3':'ult/yonjun-skill3.txt','yonjun-skill4':'ult/yonjun-skill4.txt','yonjun-skill5':'ult/yonjun-skill5.txt','yonjun-skill6':'ult/yonjun-skill6.txt','yonjun-skill7':'ult/yonjun-skill7.txt','kaeru-neko':'ult/kaeru-neko.txt','kaeru-neko-skill1':'ult/kaeru-neko-skill1.txt','kaeru-neko-skill2':'ult/kaeru-neko-skill2.txt','kaeru-neko-skill3':'ult/kaeru-neko-skill3.txt','kaeru-neko-skill4':'ult/kaeru-neko-skill4.txt','neo-final':['ult/neo-final.txt','ult/neo-final-2.txt'],'neo-final-skill1':['ult/neo-final-skill1.txt','ult/neo-final-skill1-2.txt'],'neo-final-skill2':['ult/neo-final-skill2.txt','ult/neo-final-skill2-2.txt'],'neo-final-skill3':['ult/neo-final-skill3.txt','ult/neo-final-skill3-2.txt'],'neo-final-skill4':['ult/neo-final-skill4.txt','ult/neo-final-skill4-2.txt']} /* neo-final-implement-20270101: 動画未生成・後付け可 */ /* kaeru-neko-xr-implement-20261226: 技・必殺動画は未生成、base64 txt配置で後付け可 */ /* yonjun-implement-20261225: base64 txt配置・後付け可 */ /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 function mapMovie(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts.face||'');
  if(opts.movie&&MOVIES[opts.movie])return opts.movie;
  if(/みんなを守る/.test(t))return 'uchichin-ss3';
@@ -22103,9 +22172,9 @@ function mapMovie(opts){opts=opts||{};var t=String(opts.title||''),f=String(opts
 var cache={},cacheOrder=[];
 function fetchMovie(name){
  if(cache[name])return Promise.resolve(cache[name]);
- if(/\.mp4($|\?)/.test(MOVIES[name]||''))return Promise.resolve(MOVIES[name]); /* yonjun-implement-20261225: mp4直接再生 */
- return fetch(MOVIES[name],{cache:'force-cache'}).then(function(r){
-  if(!r.ok)throw new Error('http '+r.status);return r.text()}).then(function(txt){
+ if(/\.mp4($|\?)/.test(MOVIES[name]||''))return Promise.resolve(MOVIES[name]);
+ var __parts=Array.isArray(MOVIES[name])?MOVIES[name]:[MOVIES[name]]; /* neo-final-movie-20270101: 分割base64結合 */
+ return Promise.all(__parts.map(function(u){return fetch(u,{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text()})})).then(function(ts){return ts.join('')}).then(function(txt){
   var b64=txt.replace(/\s+/g,'');var bin=atob(b64);var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
@@ -23282,7 +23351,7 @@ details.dbg-fold{display:none!important}
 if(window.__lrUltFix)return;window.__lrUltFix=true;
 var FILES={neko:'ult/neko.txt',michael:'ult/michael.txt',kaeru:'ult/kaeru.txt',salmon:'ult/salmon.txt',
  tamura:'ult/tamura.txt',hakase:'ult/hakase.txt',archive:'ult/archive.txt','shin-dev':'ult/shin-dev.txt',
- 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt?v=20261218xrmovie','kaeruchan-awakened':'ult/kaeruchan-awakened.txt?v=20261218xrmovie','kaeruchan-awakened-skill1':'ult/kaeruchan-awakened-skill1.txt?v=20261218xrmovie','kaeruchan-awakened-skill2':'ult/kaeruchan-awakened-skill2.txt?v=20261218xrmovie','uchichin-ss3-skill1':'ult/uchichin-ss3-skill1.txt?v=20261218xrmovie','uchichin-ss3-skill2':'ult/uchichin-ss3-skill2.txt?v=20261218xrmovie','kaeruchan-awakened-gokushin':'ult/kaeruchan-awakened-gokushin.txt?v=20261218gokushin','uchichin-ss3-gokushin':'ult/uchichin-ss3-gokushin.txt?v=20261218gokushin', /* gokushin-20261218 */ /* xr-skill-movie-20261218 */'jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt','yonjun':'ult/yonjun.txt','yonjun-skill1':'ult/yonjun-skill1.txt','yonjun-skill2':'ult/yonjun-skill2.txt','yonjun-skill3':'ult/yonjun-skill3.txt','yonjun-skill4':'ult/yonjun-skill4.txt','yonjun-skill5':'ult/yonjun-skill5.txt','yonjun-skill6':'ult/yonjun-skill6.txt','yonjun-skill7':'ult/yonjun-skill7.txt','kaeru-neko':'ult/kaeru-neko.txt','kaeru-neko-skill1':'ult/kaeru-neko-skill1.txt','kaeru-neko-skill2':'ult/kaeru-neko-skill2.txt','kaeru-neko-skill3':'ult/kaeru-neko-skill3.txt','kaeru-neko-skill4':'ult/kaeru-neko-skill4.txt','neo-final':'ult/neo-final.txt','neo-final-skill1':'ult/neo-final-skill1.txt','neo-final-skill2':'ult/neo-final-skill2.txt','neo-final-skill3':'ult/neo-final-skill3.txt','neo-final-skill4':'ult/neo-final-skill4.txt'} /* neo-final-implement-20270101: 動画未生成・後付け可 */ /* kaeru-neko-xr-implement-20261226: 技・必殺動画は未生成、base64 txt配置で後付け可 */ /* yonjun-implement-20261225: base64 txt配置・後付け可 */ /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
+ 'the-dev':'ult/the-dev.txt',pienters:'ult/pienters.txt',god:'ult/god.txt',uchichin:'ult/uchichin.txt?v=20261214rainbow','uchichin-genki':'ult/uchichin-genki.txt',kaeruchan:'ult/kaeruchan.txt','uchichin-ss3':'ult/uchichin-ss3.txt?v=20261218xrmovie','kaeruchan-awakened':'ult/kaeruchan-awakened.txt?v=20261218xrmovie','kaeruchan-awakened-skill1':'ult/kaeruchan-awakened-skill1.txt?v=20261218xrmovie','kaeruchan-awakened-skill2':'ult/kaeruchan-awakened-skill2.txt?v=20261218xrmovie','uchichin-ss3-skill1':'ult/uchichin-ss3-skill1.txt?v=20261218xrmovie','uchichin-ss3-skill2':'ult/uchichin-ss3-skill2.txt?v=20261218xrmovie','kaeruchan-awakened-gokushin':'ult/kaeruchan-awakened-gokushin.txt?v=20261218gokushin','uchichin-ss3-gokushin':'ult/uchichin-ss3-gokushin.txt?v=20261218gokushin', /* gokushin-20261218 */ /* xr-skill-movie-20261218 */'jogen-oni-ooya':'ult/jogen-oni-ooya.txt','jogen-star1':'ult/jogen-star1.txt','jogen-kusobaka':'ult/jogen-kusobaka-v13.txt','jogen-takeshi':'ult/jogen-takeshi.txt?v=20261216takeshi14','jogen-takeshi-skill11':'ult/jogen-takeshi-skill11.txt?v=20261216takeshi14','jogen-takeshi-skill1':'ult/jogen-takeshi-skill1.txt','jogen-takeshi-skill2':'ult/jogen-takeshi-skill2.txt','jogen-takeshi-skill3':'ult/jogen-takeshi-skill3.txt','jogen-takeshi-skill4':'ult/jogen-takeshi-skill4.txt','jogen-takeshi-skill5':'ult/jogen-takeshi-skill5.txt','jogen-takeshi-skill6':'ult/jogen-takeshi-skill6.txt','jogen-takeshi-skill7':'ult/jogen-takeshi-skill7.txt?v=20261217takeshi710','jogen-takeshi-skill8':'ult/jogen-takeshi-skill8.txt?v=20261217takeshi710','jogen-takeshi-skill9':'ult/jogen-takeshi-skill9.txt?v=20261217takeshi710','jogen-takeshi-skill10':'ult/jogen-takeshi-skill10.txt?v=20261217takeshi710', /* takeshi-skill710-movie-20261217 */ /* takeshi-skill1-6-movie-20261216 */ /* takeshi-skill11-movie-20261216 */ /* takeshi-implement-20261216 */'god-developer':'ult/god-developer.txt','earth1995-developer':'ult/earth1995-developer.txt','neo':'ult/neo.txt','yonjun':'ult/yonjun.txt','yonjun-skill1':'ult/yonjun-skill1.txt','yonjun-skill2':'ult/yonjun-skill2.txt','yonjun-skill3':'ult/yonjun-skill3.txt','yonjun-skill4':'ult/yonjun-skill4.txt','yonjun-skill5':'ult/yonjun-skill5.txt','yonjun-skill6':'ult/yonjun-skill6.txt','yonjun-skill7':'ult/yonjun-skill7.txt','kaeru-neko':'ult/kaeru-neko.txt','kaeru-neko-skill1':'ult/kaeru-neko-skill1.txt','kaeru-neko-skill2':'ult/kaeru-neko-skill2.txt','kaeru-neko-skill3':'ult/kaeru-neko-skill3.txt','kaeru-neko-skill4':'ult/kaeru-neko-skill4.txt','neo-final':['ult/neo-final.txt','ult/neo-final-2.txt'],'neo-final-skill1':['ult/neo-final-skill1.txt','ult/neo-final-skill1-2.txt'],'neo-final-skill2':['ult/neo-final-skill2.txt','ult/neo-final-skill2-2.txt'],'neo-final-skill3':['ult/neo-final-skill3.txt','ult/neo-final-skill3-2.txt'],'neo-final-skill4':['ult/neo-final-skill4.txt','ult/neo-final-skill4-2.txt']} /* neo-final-implement-20270101: 動画未生成・後付け可 */ /* kaeru-neko-xr-implement-20261226: 技・必殺動画は未生成、base64 txt配置で後付け可 */ /* yonjun-implement-20261225: base64 txt配置・後付け可 */ /* neo-implement-20261215 */ /* jogen-xr-implement-20261214 */ /* god-developer-implement-20261215 */ /* earth1995-developer-implement-20261215 */;
 var BY_ID={'the-dev':'the-dev','x-the-dev':'the-dev',pien:'pienters','x-pien':'pienters',pienters:'pienters','x-pienters':'pienters',
  kaeru:'kaeru','frog-true':'kaeru','x-frog-true':'kaeru',neko:'neko','cat-eden':'neko','x-cat-eden':'neko',
  michael:'michael','x-michael':'michael',tamura:'tamura','x-tamura':'tamura',salmon:'salmon','x-salmon':'salmon',
@@ -23344,10 +23413,10 @@ function movieForOpts(opts){opts=opts||{};
 var cache={},order=[],pending={};
 function fetchMovie(name){
  if(cache[name])return Promise.resolve(cache[name]);
- if(/\.mp4($|\?)/.test(FILES[name]||''))return Promise.resolve(FILES[name]); /* yonjun-implement-20261225: mp4直接再生 */
+ if(/\.mp4($|\?)/.test(FILES[name]||''))return Promise.resolve(FILES[name]);
  if(pending[name])return pending[name];
- pending[name]=fetch(FILES[name],{cache:'force-cache'}).then(function(r){
-  if(!r.ok)throw new Error('http '+r.status);return r.text()}).then(function(txt){
+ var __parts=Array.isArray(FILES[name])?FILES[name]:[FILES[name]];
+ pending[name]=Promise.all(__parts.map(function(u){return fetch(u,{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text()})})).then(function(ts){return ts.join('')}).then(function(txt){
   var b64=txt.replace(/\s+/g,''),bin=atob(b64),bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
@@ -23390,7 +23459,7 @@ function playLR(name,title){
   playLR.__ok={};
  }
  if(/^(yonjun|kaeru-neko|neo-final)/.test(name)&&playLR.__ok[name]==null){ /* kaeru-neko-xr-implement-20261226 */
-  return fetch(FILES[name],{method:'HEAD'}).then(function(r){playLR.__ok[name]=!!r.ok;
+  return fetch(Array.isArray(FILES[name])?FILES[name][0]:FILES[name],{method:'HEAD'}).then(function(r){playLR.__ok[name]=!!r.ok;
    return r.ok?playLR(name,title):false;}).catch(function(){playLR.__ok[name]=false;return false;});
  }
  if(/^(yonjun|kaeru-neko|neo-final)/.test(name)&&playLR.__ok[name]===false)return Promise.resolve(false); /* kaeru-neko-xr-implement-20261226 */
@@ -24396,9 +24465,12 @@ run();
 (function(){
 try{
 var MAXF=1005000; /* 通算最終階（Hell1000000階） mugen-hell1000000-20261215 */
+var URA_F=MAXF+1; /* ura-mugen-20270101 たろ指示: 通算1005000階の次は裏無限城1階（内部1005001）。裏2階は未実装、圧勝スキップ不可 */
+var URA_ENEMY_IDS=["neo-final","neo","god-developer","god","dev-gx"]; /* NEO最終形態・NEO・GOD(開発者)・GOD闇の側面(悪の側面)・開発者GX 固定5体 */
+function isUra(f){return f===URA_F;}
 var NORM_F=6000; /* 正規化基準階（mugen-atk100-hp1000-20261225: 1.1^5999で内部値を止め表示で上限突破換算。旧Hell6000階=通算11000から変更） */
 var NORMAL_MAX=5000; /* 通常区間の最終階。超えたらHell */
-function isHell(f){return f>NORMAL_MAX;}
+function isHell(f){return f>NORMAL_MAX&&f<=MAXF;}
 function hellFloor(f){return f-NORMAL_MAX;}
 /* mugen-atk100-hp1000-20261225（たろ指示 2026-12-25）:
    無限城内は全キャラ攻撃力100固定（全階、mugen-atk-fixed-20261225）、1階の敵HP1000（1体あたり）。
@@ -24408,8 +24480,8 @@ function hellFloor(f){return f-NORMAL_MAX;}
 function floorPow(f){return Math.pow(1.10,Math.min(Math.max(1,f),NORM_F)-1);}
 function hellEnemyHp(f){return 1000*floorPow(f);} /* 敵HP（全階共通式。関数名はstat-cap側参照のため維持） */
 function floorAtk(f){return 100;} /* mugen-atk-fixed-20261225 たろ指示「攻撃力は上がらないように」: 全キャラ攻撃力は全階100固定（味方・敵共通）。階で上がるのは敵HPのみ。技・パッシブ・円環の理による増減は従来通り */
-function floorLabel(f){f=Math.max(1,Math.floor(Number(f)||1));return isHell(f)?"Hell "+fmt(hellFloor(f))+"階":fmt(f)+"階";}
-function floorCapLabel(f){return isHell(f)?"Hell "+fmt(hellFloor(f))+"階 / Hell 1,000,000":fmt(f)+"階 / 5,000";}
+function floorLabel(f){f=Math.max(1,Math.floor(Number(f)||1));return isUra(f)?"裏無限城 1階":isHell(f)?"Hell "+fmt(hellFloor(f))+"階":fmt(f)+"階";}
+function floorCapLabel(f){return isUra(f)?"裏無限城 1階（スキップ不可）":isHell(f)?"Hell "+fmt(hellFloor(f))+"階 / Hell 1,000,000":fmt(f)+"階 / 5,000";}
 var state={active:false,floor:1,enemyTotalHp:0,lastSkip:0,pendingNext:0,sessionReward:{mats:0,coins:0,gems:0,exp:0},timer:0,preview:{floor:0,ids:[]}};
 function save(){return (window.SG&&SG.save)||null;}
 function mg(){
@@ -24418,7 +24490,8 @@ function mg(){
   /* mugen-2000/3000/5000-20261214: 旧上限の制覇済みセーブを移行。
      clearedは5000階制覇の意味に変わるため、1000/2000/3000階制覇は
      cleared1000/cleared2000/cleared3000へ退避し、続きの階（最高到達+1）から挑戦できるようにする */
-  if((s.mugen.best||0)>=MAXF){s.mugen.cleared=true;s.mugen.cleared5000=true;s.mugen.floor=MAXF;}
+  if((s.mugen.best||0)>=URA_F){s.mugen.cleared=true;s.mugen.cleared5000=true;s.mugen.uraCleared=true;s.mugen.floor=URA_F;}
+  else if((s.mugen.best||0)>=MAXF){s.mugen.cleared=true;s.mugen.cleared5000=true;if(!s.mugen.uraCleared)s.mugen.floor=URA_F;} /* ura-mugen-20270101: Hell最終階クリア後は裏無限城1階へ */
   else if(s.mugen.cleared&&(s.mugen.best||0)>=NORMAL_MAX){
     /* mugen-hell/10000/hell60000: 旧「5000階制覇」「Hell1000階制覇」「Hell5000階制覇」セーブは続きへ移行。
        clearedはHell1000000階（通算1005000階）制覇の意味になる。旧Hell300000階制覇セーブはHell300001階から継続（mugen-hell1000000-20261215） */
@@ -24477,6 +24550,7 @@ function fmtBattle(n){
 }
 /* 階ごとの敵レアリティ帯：1階はN〜R級の弱い雑魚→SR→SSR→UR→800〜LR→1000〜LR2体→2000〜LR3体→3000〜LR4体→4000〜LR5体（5000階MAX） */
 function band(f){
+  if(isUra(f))return{boss:"XR",second:"XR",third:"XR",fourth:"LR",fifth:"UR",minion:"LR",label:"裏無限城 1階 NEO最終形態＋NEO＋GOD(開発者)＋GOD闇の側面＋開発者GX（圧勝スキップ不可）"};
   if(f>=MAXF)return{boss:"LR",second:"LR",third:"LR",fourth:"LR",fifth:"LR",minion:"LR",label:"Hell最終階 LRボス＋LR4体（全員LR）"};
   if(f===NORMAL_MAX+1)return{boss:"XR",second:"XR",third:"LR",fourth:"LR",fifth:"LR",minion:"LR",label:"難易度Hell 1階 紡がれた希望の絆 カエル＆ネコ＋鬼の王 ヨンジュン＋LR3体"}; /* mugen-hell1-kaeruneko-yonjun-20261229: たろ指示でHell1階に固定出現 */
   if(f>NORMAL_MAX)return{boss:"LR",second:"LR",third:"LR",fourth:"LR",fifth:"LR",minion:"LR",label:"難易度Hell LRボス＋LR4体（カエル＆ネコ・ヨンジュンも混ざる）"}; /* mugen-hell1-kaeruneko-yonjun-20261229 */
@@ -24526,7 +24600,10 @@ function rollEnemies(f){
   }
   /* god-developer-implement-20261215: 最終階 Hell 1,000,000階は固定編成
      GOD (開発者)＋上弦の参 鬼大家＋上弦の壱 星1レビュアー＋上弦の陸 クソバカ＋GOD（悪の側面） */
-  if(f>=MAXF){
+  if(isUra(f)){
+    return URA_ENEMY_IDS.map(function(id){return codex().find(function(c){return c.id===id;});}).filter(Boolean);
+  }
+  if(f===MAXF){
     return ["god-developer","jogen-oni-ooya","jogen-star1","jogen-kusobaka","god"]
       .map(function(id){return codex().find(function(c){return c.id===id;});})
       .filter(Boolean);
@@ -24555,8 +24632,9 @@ function previewEnemies(f){
     /* 旧プレビューに除外キャラが残っていたら抽選し直す */
     /* kaeru-neko-mugen-final-20261226: 通常5000階は固定編成と一致するプレビューだけ使う */
     if(f===NORMAL_MAX&&state.preview.ids.join(",")==="kaeru-neko,dev-gx,jogen-takeshi,jogen-takeshi,jogen-kusobaka"&&found.every(Boolean))return found;
+    if(isUra(f)&&state.preview.ids.join(",")===URA_ENEMY_IDS.join(",")&&found.every(Boolean))return found;
     if(f===NORMAL_MAX+1&&state.preview.ids.includes("kaeru-neko")&&state.preview.ids.includes("yonjun")&&found.every(Boolean))return found; /* mugen-hell1-kaeruneko-yonjun-20261229: 旧プレビュー（2体なし）は使わず抽選し直す */
-    if(f!==NORMAL_MAX&&f!==NORMAL_MAX+1&&found.every(function(c){return !!c&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened"&&c.id!=="earth1995-developer"&&c.id!=="neo"&&(f>=MAXF||c.id!=="god-developer");}))return found; /* earth1995-developer-implement-20261215 */ /* god-developer-implement-20261215 */
+    if(f!==NORMAL_MAX&&f!==NORMAL_MAX+1&&!isUra(f)&&found.every(function(c){return !!c&&c.id!=="uchichin"&&c.id!=="kaeruchan"&&c.id!=="uchichin-ss3"&&c.id!=="kaeruchan-awakened"&&c.id!=="earth1995-developer"&&c.id!=="neo"&&(f>=MAXF||c.id!=="god-developer");}))return found; /* earth1995-developer-implement-20261215 */ /* god-developer-implement-20261215 */
   }
   var out=rollEnemies(f);
   state.preview={floor:f,ids:out.map(function(c){return c.id;})};
@@ -24692,12 +24770,16 @@ function ensureScreen(){
     else if(typeof showScreen==="function")showScreen("scr-main");
   });
 }
+function mugenParty(){ /* neo-final-enemy-only-20270101: NEO最終形態は敵キャラのため無限城登攀時は味方使用不可（フリー対戦等は変更なし） */
+  var party=((save()&&save().party)||[]).filter(function(id){return id!=="neo-final";});
+  return party.length?party:["dev-earth1"];
+}
 function renderMugen(){
   ensureScreen();
   var m=mg(),body=document.getElementById("sg-mugen-body");
-  var nextF=Math.min(MAXF,Math.max(1,m.floor||1));
+  var nextF=Math.min(URA_F,Math.max(1,m.floor||1));
   var b=band(nextF),r=reward(nextF);
-  var party=(save()&&save().party)||[];
+  var party=mugenParty(); var nfExcluded=((save()&&save().party)||[]).includes("neo-final");
   var power=(window.SG&&SG.partyPower)?SG.partyPower():0;
   var foes=previewEnemies(nextF);
   var foeTotalHp=0,foeTotalAtk=0;
@@ -24714,24 +24796,25 @@ function renderMugen(){
     +foeRows
     +'<p class="sg-note">敵合計 HP '+fmtScaled(foeTotalHp,nextF)+' ／ 攻撃力合計 '+fmtScaled(foeTotalAtk,nextF)
     +'。表示の敵がそのまま出現します。</p></details>';
-  var bestF=Math.min(MAXF,m.best||0); /* 旧上限超え記録は表示のみ上限に丸める */
-  var bestHtml=isHell(bestF)?'Hell '+fmt(hellFloor(bestF))+'<small style="font-size:24px"> 階</small>':fmt(bestF)+'<small style="font-size:24px"> 階</small>';
-  var statusText=m.cleared?"🏆 Hell1000000階制覇済み ― 無限城完全制覇（通算1005000階）！"
+  var bestF=Math.min(URA_F,m.best||0);
+  var bestHtml=isUra(bestF)?'裏無限城 1<small style="font-size:24px"> 階</small>':isHell(bestF)?'Hell '+fmt(hellFloor(bestF))+'<small style="font-size:24px"> 階</small>':fmt(bestF)+'<small style="font-size:24px"> 階</small>';
+  var statusText=m.uraCleared?"🏆 裏無限城 1階制覇済み ― 裏無限城 2階は未実装です"
+    :(m.cleared?"🏆 Hell1000000階制覇済み ― 次は裏無限城 1階（圧勝スキップ不可）！"
     :(isHell(bestF)?"🔥 難易度Hell挑戦中 ／ Hell全1000000階・敵はLR中心（カエル＆ネコ・ヨンジュンも出る）・全キャラ攻撃力100固定・敵HP1000×1.1^(階-1)・上限突破表記"
     :(m.cleared5000?"🏆 5000階制覇済み ／ 次は難易度Hell1階から（カエル＆ネコ＋ヨンジュン＋LR3体・攻撃力100固定・敵HPは+10%/階複利）"
     :(m.cleared3000?"🏆 3000階制覇済み ／ 全5000階＋Hell1000000階・3000階からLR4体・4000階からLR5体"
     :(m.cleared2000?"🏆 2000階制覇済み ／ 全5000階＋Hell1000000階・2000階からLR3体・3000階からLR4体・4000階からLR5体"
     :(m.cleared1000?"🏆 1000階制覇済み ／ 全5000階＋Hell1000000階・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体"
-    :"全5000階＋難易度Hell1000000階（通算1005000階） ／ 800階からLR・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体")))));
+    :"全5000階＋難易度Hell1000000階（通算1005000階） ／ 800階からLR・1000階からLR2体・2000階からLR3体・3000階からLR4体・4000階からLR5体"))))));
   body.innerHTML=
     '<div class="sg-card"><div class="mg-sub">最高到達</div>'
     +'<div class="mg-floor">'+bestHtml+'</div>'
     +'<div class="mg-sub">'+statusText+'</div>'
     +'<p class="sg-note" style="text-align:center">次の挑戦：<b>'+floorLabel(nextF)+'</b>（'+b.label+'）<br>'
-    +('無限城は全キャラ攻撃力100固定（全階）・1階の敵HP1000で、1階ごとに敵HPのみ+10%（複利）。圧勝すると最大10000階スキップしますが、通常最終階5000階で必ず止まります（敵：カエル＆ネコ＋開発者GX＋タケシ×2＋クソバカ）。'+(isHell(nextF)?'難易度Hellは敵がLR中心で、カエル＆ネコ・ヨンジュンも出ます。':'5000階突破で難易度Hell突入。')+'<br>') /* kaeru-neko-mugen-final-20261226 */
+    +('無限城は全キャラ攻撃力100固定（全階）・1階の敵HP1000で、1階ごとに敵HPのみ+10%（複利）。圧勝すると最大10000階スキップしますが、通常最終階5000階で必ず止まります（敵：カエル＆ネコ＋開発者GX＋タケシ×2＋クソバカ）。'+(isUra(nextF)?'裏無限城は圧勝スキップ不可です。敵はNEO最終形態・NEO・GOD(開発者)・GOD闇の側面・開発者GXの固定5体。裏無限城2階は未実装です。':isHell(nextF)?'難易度Hellは敵がLR中心で、カエル＆ネコ・ヨンジュンも出ます。Hell最終階（通算1005000階）を超えるスキップはできません。':'5000階突破で難易度Hell突入。')+'<br>') /* kaeru-neko-mugen-final-20261226 */
     +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
     +'<p class="sg-note" style="text-align:center">編成戦力 '+fmt(power)+' ／ '
-    +party.map(function(id){var c=codex().find(function(x){return x.id===id;});return esc(c?c.emoji+" "+c.name:id);}).join(" ／ ")+'</p>'
+    +party.map(function(id){var c=codex().find(function(x){return x.id===id;});return esc(c?c.emoji+" "+c.name:id);}).join(" ／ ")+(nfExcluded?'<br><b>NEO 最終形態は敵キャラのため無限城では使用不可（編成から外れます）</b>':"")+'</p>'
     +foeHtml
     +'<button type="button" class="sg-btn primary mg-start" id="mg-start-next">▶ '+floorLabel(nextF)+'から挑戦（全オート）</button>'
     +'<div class="mg-row">'
@@ -24750,7 +24833,7 @@ function renderMugen(){
   document.getElementById("mg-start-next").addEventListener("click",function(){startRun(nextF);});
   document.getElementById("mg-start-1").addEventListener("click",function(){startRun(1);});
   var bb=document.getElementById("mg-start-best");
-  if(bb)bb.addEventListener("click",function(){startRun(Math.min(MAXF,m.best||1));});
+  if(bb)bb.addEventListener("click",function(){startRun(Math.min(URA_F,m.best||1));});
   var hb=document.getElementById("mg-start-hell");
   if(hb)hb.addEventListener("click",function(){startRun(NORMAL_MAX+1);});
   try{if(typeof renderWallets==="function")renderWallets();}catch(e){}
@@ -24761,7 +24844,8 @@ function openMugen(){
 }
 function startRun(f){
   state.active=true;
-  f=Math.max(1,Math.min(MAXF,f));
+  f=Math.max(1,Math.min(URA_F,f));
+  if(isUra(f)&&(mg().best||0)<MAXF)f=MAXF; /* 裏無限城は通算1005000階クリア後のみ */
   var m=mg(),rr=runReward();
   /* 前回クリア階の次から再開する場合は同じ挑戦として報酬合計を引き継ぐ。
      1階から／最高到達階からなど登り直しの場合はリセットする */
@@ -24778,7 +24862,7 @@ function startFloor(f){
   if(!state.active)return;
   state.floor=f;
   var enemies=previewEnemies(f),b=band(f);
-  var party=(save()&&save().party)||[];
+  var party=mugenParty(); /* neo-final-enemy-only-20270101 */
   AB_CONFIGS["MUGEN"]={stage:"🏯 無限城 "+floorCapLabel(f),mode:"win",scale:.5,
     allies:party.map(function(id){var c=codex().find(function(x){return x.id===id;});return c?abIdFor(c):"dev";}),
     enemies:enemies.map(abIdFor),
@@ -24870,30 +24954,32 @@ if(typeof abFinish==="function"&&!abFinish.__mugenWrapped){
     var sub=document.getElementById("ab-result-sub");
     if(result==="win"){
       clearPreview(f);
-      var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive);
+      var skip=(f>=MAXF)?1:skipFor(elapsed,overkill,allyHpFrac,allyAlive); /* ura-mugen-20270101: Hell最終階・裏無限城は圧勝スキップ不可 */
       /* スキップ上限は通常/Hellとも10000階。ただし通常最終階5000階はスキップで飛び越えず
          必ず5000階で止まって戦い（kaeru-neko-mugen-final-20261226 たろ指示）、
          Hell1000000階（通算1005000）も超えてスキップしない */
-      var cap=isHell(f)?(f>=MAXF?MAXF:MAXF-1):(f>=NORMAL_MAX?NORMAL_MAX:NORMAL_MAX-1); /* god-developer-implement-20261215: 最終階はスキップで飛び越えず必ず戦う */
+      var cap=isUra(f)?URA_F:isHell(f)?(f>=MAXF?MAXF:MAXF-1):(f>=NORMAL_MAX?NORMAL_MAX:NORMAL_MAX-1); /* god-developer-implement-20261215: 最終階はスキップで飛び越えず必ず戦う */
       var clearedTo=Math.min(cap,f+skip-1);
       var tot=grant(f,clearedTo);
       m.best=Math.max(m.best||0,clearedTo);
       if(clearedTo>=NORMAL_MAX)m.cleared5000=true;
-      if(clearedTo>=MAXF){m.cleared=true;m.floor=MAXF;}
+      if(clearedTo>=URA_F){m.cleared=true;m.uraCleared=true;m.floor=URA_F;}
+      else if(clearedTo>=MAXF){m.cleared=true;m.floor=URA_F;}
       else m.floor=clearedTo+1;
       persist();
       state.lastSkip=clearedTo-f+1;
       if(sub)sub.innerHTML=floorLabel(f)+"突破！"
         +(clearedTo>f?" 圧勝のため <b>"+floorLabel(clearedTo)+"までスキップ</b>！":"")
         +"<br><b>報酬：🔩"+fmt(tot.mats)+" 🪙"+fmt(tot.coins)+" 💎"+fmt(tot.gems)+"</b>"
-        +(clearedTo>=MAXF?"<br><b>🏆 Hell1000000階制覇！無限城、完全制覇（通算1005000階）！</b><br>"+runRewardText()
-          :(clearedTo===NORMAL_MAX?"<br><b>🔥 5000階制覇！難易度Hellに突入する！</b><br>次はHell 1階 ― カエル＆ネコ＋ヨンジュン＋LR3体、攻撃力100固定・敵HPは+10%/階複利。":""));
-      if(btn){btn.textContent=clearedTo>=MAXF?"無限城へ戻る":"次の階へ ▶";
+        +(clearedTo>=URA_F?"<br><b>🏆 裏無限城 1階制覇！裏無限城 2階は未実装です。</b><br>"+runRewardText()
+          :(clearedTo>=MAXF?"<br><b>🏆 Hell1000000階制覇！次は裏無限城 1階（圧勝スキップ不可）！</b><br>"+runRewardText()
+          :(clearedTo===NORMAL_MAX?"<br><b>🔥 5000階制覇！難易度Hellに突入する！</b><br>次はHell 1階 ― カエル＆ネコ＋ヨンジュン＋LR3体、攻撃力100固定・敵HPは+10%/階複利。":"")));
+      if(btn){btn.textContent=clearedTo>=URA_F?"無限城へ戻る":clearedTo>=MAXF?"裏無限城 1階へ ▶":"次の階へ ▶";
         btn.onclick=function(){document.getElementById("ab-result").classList.remove("on");
-          if(clearedTo>=MAXF){state.active=false;removeStopButton();openMugen();}
+          if(clearedTo>=URA_F){state.active=false;removeStopButton();openMugen();}
           else startFloor(clearedTo+1);};}
       if(retry)retry.style.display="none";
-      if(clearedTo<MAXF){
+      if(clearedTo<MAXF){ /* Hell最終階クリア後は自動で裏へ進まず、結果画面のボタンで進む */
         /* 放置継続：結果を一瞬見せて自動で次の階へ */
         state.pendingNext=clearedTo+1;
         clearTimeout(state.timer);
@@ -24932,7 +25018,7 @@ function addTiles(){
     var btn=document.createElement("button");
     btn.type="button";btn.className="sg-tile";btn.dataset.mugenTile="1";
     btn.innerHTML='<span class="ic">🏯</span><b>'+cfg[1]+'</b><small>'+cfg[2]
-      +((m.best||0)>0?" 最高到達 "+floorLabel(Math.min(MAXF,m.best))+"。":"")+'</small><span class="sg-badge">NEW</span>';
+      +((m.best||0)>0?" 最高到達 "+floorLabel(Math.min(URA_F,m.best))+"。":"")+'</small><span class="sg-badge">NEW</span>';
     btn.addEventListener("click",openMugen);
     grid.appendChild(btn);
   });
