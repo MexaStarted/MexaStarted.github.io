@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>NEO最終形態 東京湾破壊</title>
+<meta name="description" content="NEO最終形態が東京湾から現れて街を破壊するブラウザ3Dサンドボックス。損失額リアルタイム表示。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#070312;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#fff;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+.hud{position:fixed;z-index:10;pointer-events:none;text-shadow:0 2px 10px #000}
+#title{top:calc(env(safe-area-inset-top) + 10px);left:12px}
+#title h1{margin:0;font-size:clamp(17px,3.4vw,30px);letter-spacing:.06em;background:linear-gradient(90deg,#fff,#c9a7ff,#7ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px #000)}
+#title p{margin:2px 0 0;font-size:11px;opacity:.85}
+#loss{top:calc(env(safe-area-inset-top) + 10px);right:12px;text-align:right;background:rgba(10,4,28,.55);border:1px solid rgba(190,150,255,.55);border-radius:14px;padding:8px 14px;backdrop-filter:blur(6px)}
+#loss .lab{font-size:11px;letter-spacing:.35em;color:#d9c6ff}
+#lossVal{font-size:clamp(20px,4.6vw,38px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;color:#ffe9a8}
+#lossSub{font-size:11px;opacity:.85;font-variant-numeric:tabular-nums}
+#cross{left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;font-weight:300;color:#fff;opacity:.95;text-shadow:0 0 6px #a06bff,0 0 18px #a06bff}
+#cross small{display:block;text-align:center;font-size:10px;letter-spacing:.2em;margin-top:-6px;color:#e6dbff}
+#msg{left:50%;top:16%;transform:translateX(-50%);font-size:clamp(18px,4vw,34px);font-weight:800;letter-spacing:.12em;opacity:0;transition:opacity .25s;color:#fff;text-shadow:0 0 18px #8b4dff,0 2px 10px #000;white-space:nowrap}
+#credit{left:10px;bottom:calc(env(safe-area-inset-bottom) + 6px);font-size:10px;opacity:.75}
+#help{left:12px;top:calc(env(safe-area-inset-top) + 64px);font-size:11px;line-height:1.7;opacity:.9;background:rgba(10,4,28,.4);border-radius:10px;padding:6px 10px}
+@media(max-width:700px){#help{display:none}}
+#stick{position:fixed;z-index:20;left:22px;bottom:calc(env(safe-area-inset-bottom) + 34px);width:124px;height:124px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(20,10,50,.35);backdrop-filter:blur(4px)}
+#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#e9dcff,#8b4dff 70%);box-shadow:0 4px 18px rgba(0,0,0,.6)}
+#btns{position:fixed;z-index:20;right:12px;bottom:calc(env(safe-area-inset-bottom) + 22px);display:grid;grid-template-columns:repeat(3,64px);gap:9px}
+.btn{pointer-events:auto;border:1px solid rgba(210,180,255,.7);background:rgba(28,12,64,.62);color:#fff;border-radius:16px;height:64px;font-size:11px;font-weight:700;line-height:1.25;backdrop-filter:blur(5px);cursor:pointer;padding:2px}
+.btn:active{transform:scale(.93);background:rgba(120,60,230,.8)}
+.btn b{display:block;font-size:19px}
+.btn.ult{grid-column:span 3;height:52px;background:linear-gradient(90deg,rgba(90,20,180,.75),rgba(20,120,200,.75));font-size:13px}
+#loading{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 65%,#2a1160,#070312 70%)}
+#loading .ring{width:74px;height:74px;border-radius:50%;border:3px solid rgba(170,120,255,.25);border-top-color:#c9a7ff;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#flash{position:fixed;inset:0;z-index:15;pointer-events:none;background:#fff;opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<div id="game"></div><div id="flash"></div>
+<div class="hud" id="title"><h1>NEO最終形態 東京湾破壊</h1><p>東京湾から現れた異次元の存在が、街を壊しまくる</p></div>
+<div class="hud" id="loss"><div class="lab">損失額</div><div id="lossVal">0円</div><div id="lossSub">破壊 0棟 / 損壊率 0%</div></div>
+<div class="hud" id="cross">×<small id="aimName"></small></div>
+<div class="hud" id="msg"></div>
+<div class="hud" id="help">WASD/スティック: 移動<br>ドラッグ: カメラ回転<br>クリック/Space: 通常攻撃<br>1 ダークホール 2 無限次元斬<br>3 レーザー 4 ビッグバン 5 必殺</div>
+<div class="hud" id="credit">出典：国土交通省 Project PLATEAU（建物配置・高さ）／ 損失額は延床面積×単価＋内容物の概算</div>
+<div id="stick"><div id="knob"></div></div>
+<div id="btns">
+<button class="btn" data-skill="normal"><b>◎</b>通常攻撃</button>
+<button class="btn" data-skill="dark"><b>●</b>ダーク<br>ホール</button>
+<button class="btn" data-skill="slash"><b>✕</b>無限<br>次元斬</button>
+<button class="btn" data-skill="laser"><b>┃</b>極限<br>レーザー</button>
+<button class="btn" data-skill="bang"><b>✺</b>ビッグ<br>バン</button>
+<button class="btn" data-skill="reset"><b>↺</b>街を<br>復元</button>
+<button class="btn ult" data-skill="ult">必殺「次元界 無限改装改変」</button>
+</div>
+<div id="loading"><div class="ring"></div><div>東京湾を生成中…</div></div>
+<script type="module">
+import * as THREE from 'three';
+/* ============================================================
+   NEO最終形態 東京湾破壊
+   建物配置・高さ: 国土交通省 Project PLATEAU 東京23区データ
+   (PLATEAU由来ベクタタイルから湾岸エリア分を抽出・軽量化)
+   損失額モデル:
+     建物価値 = 延床面積(footprint面積 × 階数) × 建設単価 + 内容物
+     建設単価 45万〜110万円/m2 (高さ・エリアで変動), 内容物 = 躯体の35%
+     小物は実勢価格 (車300万円, トラック800万円, 船20億円 等)
+   破壊率は損傷率の増分だけ加算し二重加算しない。桁は無限。
+   ============================================================ */
+const S = 0.18;              // 実メートル -> ワールド単位
+const HS = 0.42;             // 建物高さ誇張込みスケール
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
+document.getElementById('game').appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x1a1440,900,3400);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.5,6000);
+/* 空 */
+const sky=new THREE.Mesh(new THREE.SphereGeometry(4200,24,16),new THREE.ShaderMaterial({
+ side:THREE.BackSide,depthWrite:false,
+ uniforms:{uMix:{value:0}},
+ vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec3 vP;uniform float uMix;
+ void main(){float h=normalize(vP).y;
+  vec3 day=mix(vec3(.98,.62,.42),vec3(.16,.28,.62),smoothstep(-.05,.55,h));
+  day=mix(day,vec3(.55,.35,.75),smoothstep(.35,.9,h)*.6);
+  vec3 dim=mix(vec3(.25,.05,.45),vec3(.02,.0,.12),smoothstep(-.05,.6,h));
+  gl_FragColor=vec4(mix(day,dim,uMix),1.);}`}));
+scene.add(sky);
+const sun=new THREE.DirectionalLight(0xffd9b0,2.6);
+sun.position.set(-900,1100,500); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-800;sun.shadow.camera.right=800;sun.shadow.camera.top=800;sun.shadow.camera.bottom=-800;
+sun.shadow.camera.far=3500; sun.shadow.bias=-0.0006;
+scene.add(sun); scene.add(new THREE.HemisphereLight(0x9db8ff,0x2a1a3a,1.05));
+const neoLight=new THREE.PointLight(0x9a5cff,3.2,700,1.6); scene.add(neoLight);
+/* ---------- テクスチャ (プロシージャル) ---------- */
+function canvasTex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.colorSpace=THREE.SRGBColorSpace;return t;}
+const facadeTex=canvasTex(256,256,(g,w,h)=>{
+ g.fillStyle='#8d94a6';g.fillRect(0,0,w,h);
+ for(let y=0;y<16;y++)for(let x=0;x<10;x++){
+  const lit=Math.random()<.38;
+  g.fillStyle=lit?'#ffe6a3':(Math.random()<.5?'#2c3e57':'#41597a');
+  g.fillRect(6+x*25,6+y*16,17,10);}
+ g.fillStyle='rgba(0,0,0,.18)';for(let y=0;y<16;y++)g.fillRect(0,y*16,w,2);});
+const roadTex=canvasTex(512,512,(g,w,h)=>{
+ g.fillStyle='#3d4148';g.fillRect(0,0,w,h);
+ g.strokeStyle='#565c66';g.lineWidth=26;
+ for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,h);g.stroke();
+  g.beginPath();g.moveTo(0,i*128);g.lineTo(w,i*128);g.stroke();}
+ g.strokeStyle='#e8e4d2';g.lineWidth=2;g.setLineDash([14,12]);
+ for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,h);g.stroke();
+  g.beginPath();g.moveTo(0,i*128);g.lineTo(w,i*128);g.stroke();}});
+roadTex.repeat.set(30,30);
+const groundTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#4a5058';g.fillRect(0,0,w,h);
+ for(let i=0;i<2600;i++){g.fillStyle=`rgba(${140+Math.random()*60|0},${145+Math.random()*55|0},${150+Math.random()*50|0},.25)`;
+  g.fillRect(Math.random()*w,Math.random()*h,3,3);}});
+/* ---------- 海 (東京湾) ---------- */
+const waterMat=new THREE.ShaderMaterial({transparent:true,
+ uniforms:{uT:{value:0},uSun:{value:new THREE.Vector3(-.55,.65,.3).normalize()}},
+ vertexShader:`varying vec3 vW;uniform float uT;
+  void main(){vec4 wp=modelMatrix*vec4(position,1.);
+   wp.y+=sin(wp.x*.045+uT*1.4)*.55+cos(wp.z*.06+uT*1.1)*.55;
+   vW=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,
+ fragmentShader:`varying vec3 vW;uniform float uT;uniform vec3 uSun;
+  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  void main(){
+   vec2 p=vW.xz*.055;
+   float n=hash(floor(p+uT*.7))*.5+hash(floor(p*2.7-uT*.5))*.5;
+   vec3 deep=vec3(.015,.10,.24), shal=vec3(.05,.35,.52);
+   vec3 col=mix(deep,shal,n*.55);
+   vec3 V=normalize(cameraPosition-vW);
+   float fres=pow(1.-max(V.y,0.),2.2);
+   col=mix(col,vec3(.85,.55,.55),fres*.5);
+   float glit=pow(hash(floor(vW.xz*1.4)+floor(uT*3.)),18.)*1.6;
+   col+=vec3(1.,.8,.55)*glit;
+   gl_FragColor=vec4(col,.94);}`});
+const water=new THREE.Mesh(new THREE.PlaneGeometry(5200,5200,90,90),waterMat);
+water.rotation.x=-Math.PI/2; water.position.y=-1.2; scene.add(water);
+/* ---------- 陸地 (湾岸エリア実配置に寄せた島・半島) ---------- */
+const landMat=new THREE.MeshStandardMaterial({map:groundTex,roughness:.95});
+const roadMat=new THREE.MeshStandardMaterial({map:roadTex,roughness:.9});
+function island(cx,cz,w,d,rot=0,h=3){
+ const g=new THREE.Group();
+ const base=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),landMat);
+ base.position.y=h/2-1.4;base.receiveShadow=true;g.add(base);
+ const top=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat);
+ top.rotation.x=-Math.PI/2;top.position.y=h-1.35;top.receiveShadow=true;g.add(top);
+ const quay=new THREE.Mesh(new THREE.BoxGeometry(w+7,1.6,d+7),
+   new THREE.MeshStandardMaterial({color:0x6b7078,roughness:.9}));
+ quay.position.y=-.6;g.add(quay);
+ g.position.set(cx,0,cz);g.rotation.y=rot;scene.add(g);return g;}
+/* 実座標系: 原点=お台場(35.63,139.77) x=東 z=南 スケール0.18 */
+const LANDS=[
+ [-330,-120,560,760,.06,'品川・港南'],      // 品川〜天王洲
+ [-40,-330,760,430,-.04,'晴海・勝どき'],    // 晴海
+ [210,-300,520,470,.05,'豊洲'],             // 豊洲
+ [190,-40,470,430,-.03,'有明'],             // 有明
+ [10,105,430,300,.10,'お台場'],             // お台場
+ [-310,330,620,430,.16,'羽田'],             // 羽田
+ [430,190,520,640,-.12,'青海・東雲'],       // 青海
+ [-60,-620,1100,420,0,'都心'],              // 都心遠景
+];
+for(const [x,z,w,d,r] of LANDS) island(x,z,w,d,r);
+function onLand(x,z){for(const [cx,cz,w,d,r] of LANDS){
+ const dx=x-cx,dz=z-cz,c=Math.cos(-r),s=Math.sin(-r);
+ if(Math.abs(dx*c-dz*s)<w/2&&Math.abs(dx*s+dz*c)<d/2)return true;}return false;}
+/* 地区ラベル */
+function label(text,x,y,z,scale=1,color='#fff'){
+ const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');
+ g.font='800 62px "Hiragino Kaku Gothic ProN",sans-serif';g.textAlign='center';
+ g.shadowColor='#000';g.shadowBlur=14;g.fillStyle=color;g.fillText(text,256,82);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
+ sp.position.set(x,y,z);sp.scale.set(150*scale,37*scale,1);scene.add(sp);return sp;}
+label('品川',-330,95,-120);label('晴海',-40,105,-330);label('豊洲',210,105,-300);
+label('有明',190,85,-40);label('お台場',10,80,105);label('羽田',-310,70,330);
+label('東京湾',330,26,430,1.5,'#bfe6ff');
+/* ---------- ランドマーク ---------- */
+const destructibles=[];   // {mesh,kind,value,hp,maxHp,dmg,stacks,dead,baseY,tilt...}
+let totalLoss=0,totalValue=0,destroyedCount=0;
+function register(mesh,kind,value,hp){
+ const o={mesh,kind,value,hp,maxHp:hp,dmg:0,stacks:0,dead:false,
+   pos:mesh.position.clone(),baseY:mesh.position.y,tiltAxis:new THREE.Vector3(1,0,0),
+   tilt:0,tiltVel:0,sink:0,name:kind};
+ mesh.userData.d=o;destructibles.push(o);totalValue+=value;return o;}
+const steelMat=new THREE.MeshStandardMaterial({color:0xdfe6ee,roughness:.35,metalness:.65});
+/* レインボーブリッジ (芝浦 - お台場) */
+(function rainbowBridge(){
+ const g=new THREE.Group();const A=new THREE.Vector3(-215,4,55),B=new THREE.Vector3(-30,4,95);
+ const dir=B.clone().sub(A),len=dir.length(),ang=Math.atan2(dir.x,dir.z);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(13,2.4,len),
+   new THREE.MeshStandardMaterial({color:0xe8ecf2,roughness:.4,metalness:.4}));
+ deck.position.copy(A).add(B).multiplyScalar(.5);deck.position.y=26;deck.rotation.y=ang;
+ deck.castShadow=true;g.add(deck);
+ const towerGeo=new THREE.BoxGeometry(3.4,86,3.4);
+ for(const t of [.28,.72]){const p=A.clone().lerp(B,t);
+  for(const off of [-6,6]){const tw=new THREE.Mesh(towerGeo,steelMat);
+   tw.position.set(p.x+Math.cos(ang)*off,43,p.z-Math.sin(ang)*off);tw.castShadow=true;g.add(tw);}
+  const bar=new THREE.Mesh(new THREE.BoxGeometry(15,3,3),steelMat);
+  bar.position.set(p.x,80,p.z);bar.rotation.y=ang;g.add(bar);}
+ const pts=[];for(let i=0;i<=40;i++){const t=i/40,p=A.clone().lerp(B,t);
+  const sag=Math.sin(t*Math.PI)*38+Math.sin((t-.5)*Math.PI*2)*0;
+  pts.push(new THREE.Vector3(p.x,30+Math.abs(Math.sin(t*Math.PI*2))*0+ (t<.28||t>.72? (1-Math.abs(t-.5)*2)*30 : 52-Math.sin((t-.28)/.44*Math.PI)*24),p.z));}
+ const cable=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+   new THREE.LineBasicMaterial({color:0xffffff}));
+ g.add(cable);
+ const lampMat=new THREE.MeshBasicMaterial({color:0xffd9ff});
+ for(let i=0;i<22;i++){const t=i/21,p=A.clone().lerp(B,t);
+  const s=new THREE.Mesh(new THREE.SphereGeometry(.9,6,6),lampMat);
+  s.position.set(p.x,29.5,p.z);g.add(s);}
+ scene.add(g);
+ register(deck,'レインボーブリッジ',1800e8,9000).name='レインボーブリッジ';
+})();
+/* フジテレビ球体風ランドマーク (お台場) */
+(function fujiTV(){
+ const g=new THREE.Group();
+ const frameMat=new THREE.MeshStandardMaterial({color:0xb9c2cc,roughness:.5,metalness:.5});
+ for(const dx of [-26,26]){const leg=new THREE.Mesh(new THREE.BoxGeometry(9,58,16),frameMat);
+  leg.position.set(dx,29,0);leg.castShadow=true;g.add(leg);}
+ for(let i=0;i<5;i++){const beam=new THREE.Mesh(new THREE.BoxGeometry(62,3.4,17),frameMat);
+  beam.position.y=12+i*12;g.add(beam);}
+ const ball=new THREE.Mesh(new THREE.SphereGeometry(13,28,20),
+   new THREE.MeshStandardMaterial({color:0xcfe4f2,roughness:.15,metalness:.8,emissive:0x224455}));
+ ball.position.y=47;ball.castShadow=true;g.add(ball);
+ g.position.set(-58,1.6,88);g.rotation.y=.35;scene.add(g);
+ register(ball,'フジテレビ球体展望室',900e8,5000).name='フジテレビ本社ビル';
+})();
+/* 東京タワー / スカイツリー遠景 */
+function tower(x,z,h,color,name,value){
+ const g=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color,roughness:.5,metalness:.4});
+ const cone=new THREE.Mesh(new THREE.CylinderGeometry(1.6,h*.16,h,4,6,true),mat);
+ cone.position.y=h/2;g.add(cone);
+ const spire=new THREE.Mesh(new THREE.CylinderGeometry(.25,.7,h*.22,6),mat);
+ spire.position.y=h+h*.1;g.add(spire);
+ const deck=new THREE.Mesh(new THREE.CylinderGeometry(h*.045,h*.055,h*.05,10),mat);
+ deck.position.y=h*.62;g.add(deck);
+ g.position.set(x,1.6,z);scene.add(g);
+ register(cone,name,value,7000).name=name;return g;}
+tower(-430,-330,150,0xe8542a,'東京タワー',600e8);
+tower(430,-760,285,0xd8dee8,'東京スカイツリー',1200e8);
+/* ---------- 建物 ---------- */
+const boxGeo=new THREE.BoxGeometry(1,1,1);boxGeo.translate(0,.5,0);
+const bMats=[0xb8c0cc,0x9fb4c8,0xcbb9a0,0xa8b8a4,0xc4a8b8,0x8fa3b8,0xd6cfc0,0x7e93ad].map(c=>
+ new THREE.MeshStandardMaterial({color:c,map:facadeTex,roughness:.55,metalness:.25,
+  emissive:0x332a18,emissiveMap:facadeTex,emissiveIntensity:.55}));
+const roofMat=new THREE.MeshStandardMaterial({color:0x555c66,roughness:.9});
+function addBuilding(x,z,w,d,hMeters,area,real){
+ const h=Math.max(4,hMeters*HS);
+ const m=new THREE.Mesh(boxGeo,bMats[Math.random()*bMats.length|0]);
+ m.scale.set(Math.max(3,w*S),h,Math.max(3,d*S));
+ m.position.set(x,1.6,z);m.rotation.y=rand(-.04,.04);
+ m.castShadow=h>16;m.receiveShadow=true;scene.add(m);
+ const floors=Math.max(1,Math.round(hMeters/3.4));
+ const unit=rand(45,80)*1e4+(hMeters>60?30e4:0);       // 建設単価 円/m2
+ const value=area*floors*unit*1.35;                    // +内容物35%
+ const o=register(m,'ビル',value,area*floors/42+hMeters*38);
+ o.w=m.scale.x;o.d=m.scale.z;o.h=h;o.real=!!real;
+ o.name=(hMeters>90?'超高層ビル':hMeters>45?'高層ビル':'ビル')+' '+Math.round(hMeters)+'m';
+ return o;}
+async function loadCity(){
+ try{
+  const data=await (await fetch('buildings.json')).json();
+  for(const [mx,mz,w,d,h,area] of data) addBuilding(mx*S,mz*S,w,d,h,area,true);
+ }catch(e){/* データ無しでもプロシージャルで続行 */}
+ /* 実配置の隙間を埋めるプロシージャル建物 */
+ let placed=0,tries=0;
+ while(placed<850&&tries<9000){tries++;
+  const L=LANDS[Math.random()*LANDS.length|0];
+  const x=L[0]+rand(-L[2]/2+16,L[2]/2-16),z=L[1]+rand(-L[3]/2+16,L[3]/2-16);
+  if(!onLand(x,z))continue;
+  const centerBoost=clamp(1-Math.hypot(x,z+200)/900,0,1);
+  const hM=8+Math.pow(Math.random(),2.2)*(36+centerBoost*95);
+  const w=rand(16,52),d=rand(16,52);
+  addBuilding(x,z,w,d,hM,w*d*.82,false);placed++;}
+}
+/* ---------- 小物: 車・船・コンテナ・クレーン・街灯 ---------- */
+const dynamics=[]; // 物理で動く小物 {mesh,vel,angVel,radius,valueObj}
+const carColors=[0xe8e8e8,0x222831,0xb03030,0x2a5aa8,0xd8d8dc,0x386858,0xe0a030];
+function addCar(x,z,truck=false){
+ const g=new THREE.Group();
+ const body=new THREE.Mesh(new THREE.BoxGeometry(truck?3.4:2.2,truck?2.6:1.1,truck?8.5:4.6),
+   new THREE.MeshStandardMaterial({color:carColors[Math.random()*carColors.length|0],roughness:.3,metalness:.6}));
+ body.position.y=truck?1.7:.85;body.castShadow=true;g.add(body);
+ if(!truck){const cab=new THREE.Mesh(new THREE.BoxGeometry(1.9,.85,2.3),
+   new THREE.MeshStandardMaterial({color:0x18222e,roughness:.15,metalness:.7}));
+  cab.position.set(0,1.65,-.2);g.add(cab);}
+ g.position.set(x,1.7,z);g.rotation.y=rand(0,Math.PI*2);scene.add(g);
+ const o=register(body,truck?'トラック':'自動車',truck?800e4:300e4,60);
+ o.name=truck?'トラック':'自動車';o.w=2.4;o.d=5;o.h=2;
+ dynamics.push({mesh:g,vel:new THREE.Vector3(),ang:new THREE.Vector3(),r:2.6,obj:o,groundY:1.7});
+ return g;}
+function addShip(x,z,big=false){
+ const g=new THREE.Group();const L=big?150:64,W=big?24:13;
+ const hull=new THREE.Mesh(new THREE.BoxGeometry(W,7,L),
+   new THREE.MeshStandardMaterial({color:big?0x7a2a2a:0x2a4a6a,roughness:.6,metalness:.4}));
+ hull.position.y=2.4;hull.castShadow=true;g.add(hull);
+ const bridge=new THREE.Mesh(new THREE.BoxGeometry(W*.8,11,12),
+   new THREE.MeshStandardMaterial({color:0xe8ecf0,roughness:.5}));
+ bridge.position.set(0,10,-L/2+12);g.add(bridge);
+ if(big)for(let i=0;i<26;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(5.4,3,11),
+   new THREE.MeshStandardMaterial({color:[0xc05038,0x3868a8,0x38a068,0xd8a028][i%4],roughness:.7}));
+  c.position.set(-7+(i%3)*7,7.6,-L/2+30+Math.floor(i/3)*12.4);g.add(c);}
+ g.position.set(x,0,z);g.rotation.y=rand(0,Math.PI*2);scene.add(g);
+ const o=register(hull,big?'大型貨物船':'船',big?90e8:18e8,big?6000:2200);
+ o.name=big?'大型コンテナ船':'貨物船';o.w=W;o.d=L;o.h=14;
+ dynamics.push({mesh:g,vel:new THREE.Vector3(),ang:new THREE.Vector3(),r:L*.42,obj:o,groundY:0,ship:true});
+ return g;}
+function addContainer(x,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(3,3,7),
+  new THREE.MeshStandardMaterial({color:[0xc05038,0x3868a8,0x38a068,0xd8a028,0x8848a8][Math.random()*5|0],roughness:.7}));
+ m.position.set(x,3.1,z);m.rotation.y=rand(0,Math.PI);m.castShadow=true;scene.add(m);
+ const o=register(m,'コンテナ',650e4,180);o.name='海上コンテナ（貨物込み）';o.w=3;o.d=7;o.h=3;
+ dynamics.push({mesh:m,vel:new THREE.Vector3(),ang:new THREE.Vector3(),r:3.6,obj:o,groundY:3.1});}
+function addCrane(x,z,rot){
+ const g=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color:0xd84838,roughness:.5,metalness:.5});
+ for(const dx of [-9,9]){const leg=new THREE.Mesh(new THREE.BoxGeometry(2.2,42,2.2),mat);
+  leg.position.set(dx,21,0);leg.castShadow=true;g.add(leg);}
+ const boom=new THREE.Mesh(new THREE.BoxGeometry(52,2.6,3),mat);
+ boom.position.set(8,43,0);boom.castShadow=true;g.add(boom);
+ const cable=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,26,4),steelMat);
+ cable.position.set(28,30,0);g.add(cable);
+ g.position.set(x,1.6,z);g.rotation.y=rot;scene.add(g);
+ const o=register(boom,'ガントリークレーン',22e8,2600);
+ o.name='ガントリークレーン';o.w=20;o.d=6;o.h=44;}
+function addLamp(x,z){
+ const g=new THREE.Group();
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,7,6),steelMat);
+ pole.position.y=3.5;g.add(pole);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.55,8,8),
+   new THREE.MeshBasicMaterial({color:0xffe2a8}));
+ head.position.y=7.1;g.add(head);
+ g.position.set(x,1.6,z);scene.add(g);
+ const o=register(pole,'街灯',150e4,26);o.name='街灯';o.w=1;o.d=1;o.h=7;}
+function scatterProps(){
+ for(let i=0;i<150;i++){const L=LANDS[Math.random()*6|0];
+  const x=L[0]+rand(-L[2]/2+14,L[2]/2-14),z=L[1]+rand(-L[3]/2+14,L[3]/2-14);
+  if(onLand(x,z))addCar(x,z,Math.random()<.22);}
+ addShip(300,330,true);addShip(-160,470,true);addShip(520,60,false);
+ addShip(-520,180,false);addShip(120,560,false);addShip(620,420,true);
+ for(let i=0;i<70;i++){const spots=[[330,120],[-330,300],[430,300],[-430,-40]];
+  const s=spots[i%4];addContainer(s[0]+rand(-70,70),s[1]+rand(-60,60));}
+ addCrane(360,90,.5);addCrane(410,170,.5);addCrane(-360,270,-.4);
+ addCrane(-300,360,-.4);addCrane(470,300,-.9);
+ for(let i=0;i<90;i++){const L=LANDS[Math.random()*6|0];
+  const x=L[0]+rand(-L[2]/2+10,L[2]/2-10),z=L[1]+rand(-L[3]/2+10,L[3]/2-10);
+  if(onLand(x,z))addLamp(x,z);}
+}
+/* ---------- NEO最終形態 (承認済み立ち絵ビルボード+宇宙オーラ) ---------- */
+const neo=new THREE.Group();scene.add(neo);
+const neoPos=new THREE.Vector3(60,0,430);   // 東京湾上から出現
+let neoYaw=Math.PI;
+(function buildNeo(){
+ const tex=new THREE.Texture();
+ fetch('neo.txt').then(r=>r.text()).then(b64=>{
+  const bin=atob(b64.trim());const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+  new THREE.TextureLoader().load(url,t=>{tex.image=t.image;tex.needsUpdate=true;});});
+ tex.colorSpace=THREE.SRGBColorSpace;
+ const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
+  uniforms:{uMap:{value:tex},uT:{value:0}},
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec2 vUv;uniform sampler2D uMap;uniform float uT;
+   void main(){vec4 c=texture2D(uMap,vUv);
+    vec2 d=vUv-vec2(.5,.52);
+    float edge=smoothstep(.60,.44,length(d*vec2(1.45,1.0)));
+    gl_FragColor=vec4(c.rgb,c.a*edge);}`});
+ const H=118,W=H*0.5714; /* 画像1152x2016の縦横比そのまま */
+ const plane=new THREE.Mesh(new THREE.PlaneGeometry(W,H),mat);
+ plane.position.y=H/2;plane.name='neoPlane';neo.add(plane);
+ neo.userData.mat=mat;
+ /* 背後の宇宙球体 */
+ const orb=new THREE.Mesh(new THREE.SphereGeometry(46,32,24),new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,side:THREE.BackSide,blending:THREE.AdditiveBlending,
+  uniforms:{uT:{value:0}},
+  vertexShader:'varying vec3 vN;varying vec3 vP;void main(){vN=normal;vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec3 vN;varying vec3 vP;uniform float uT;
+   float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+   void main(){float s=step(.997,hash(floor(vP*2.2)));
+    float swirl=.5+.5*sin(atan(vP.z,vP.x)*3.+vP.y*.12-uT*.8);
+    vec3 col=mix(vec3(.16,.05,.4),vec3(.55,.3,1.),swirl*.6)+vec3(1.)*s;
+    gl_FragColor=vec4(col,.34);}`}));
+ orb.position.y=62;orb.name='neoOrb';neo.add(orb);neo.userData.orb=orb;
+ /* リング */
+ neo.userData.rings=[];
+ for(let i=0;i<3;i++){
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(52+i*13,.55,8,90),
+   new THREE.MeshBasicMaterial({color:[0xb78cff,0x7ee7ff,0xff9ae0][i],transparent:true,opacity:.75,
+    blending:THREE.AdditiveBlending,depthWrite:false}));
+  ring.position.y=58;ring.rotation.set(rand(.6,1.4),rand(0,3),0);
+  neo.add(ring);neo.userData.rings.push(ring);}
+ /* 粒子オーラ */
+ const N=700,pos=new Float32Array(N*3);
+ for(let i=0;i<N;i++){const a=rand(0,Math.PI*2),r=rand(18,86),y=rand(0,125);
+  pos.set([Math.cos(a)*r,y,Math.sin(a)*r],i*3);}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xc9a7ff,size:1.7,transparent:true,
+  opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));
+ pts.name='neoPts';neo.add(pts);neo.userData.pts=pts;
+ /* 海面の渦 */
+ const swirl=new THREE.Mesh(new THREE.CircleGeometry(88,48),new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  uniforms:{uT:{value:0}},
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec2 vUv;uniform float uT;
+   void main(){vec2 d=vUv-.5;float r=length(d)*2.;float a=atan(d.y,d.x);
+    float v=.5+.5*sin(a*4.-r*14.+uT*3.);
+    gl_FragColor=vec4(vec3(.5,.3,1.),v*smoothstep(1.,.1,r)*.5);}`}));
+ swirl.rotation.x=-Math.PI/2;swirl.position.y=1.2;neo.add(swirl);neo.userData.swirl=swirl;
+ neo.position.copy(neoPos);
+})();
+/* ---------- 瓦礫物理 (プール, 2〜3秒で消滅) ---------- */
+const DEBRIS_MAX=900;
+const debrisMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),
+ new THREE.MeshStandardMaterial({roughness:.85}),DEBRIS_MAX);
+debrisMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+debrisMesh.castShadow=true;debrisMesh.frustumCulled=false;scene.add(debrisMesh);
+const debris=[];let debrisIdx=0;
+const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=new THREE.Vector3(),_s=new THREE.Vector3();
+const debrisColor=new THREE.Color();
+for(let i=0;i<DEBRIS_MAX;i++){debris.push({alive:false,pos:new THREE.Vector3(),vel:new THREE.Vector3(),
+ rot:new THREE.Euler(),ang:new THREE.Vector3(),scale:1,life:0,maxLife:1});
+ debrisMesh.setColorAt(i,debrisColor.setHex(0x888888));}
+function spawnDebris(p,count,power,colorHex,spread=14,sizeBase=2.2){
+ for(let n=0;n<count;n++){
+  const d=debris[debrisIdx];const idx=debrisIdx;debrisIdx=(debrisIdx+1)%DEBRIS_MAX;
+  d.alive=true;d.life=0;d.maxLife=rand(2,3);
+  d.pos.set(p.x+rand(-spread,spread),p.y+rand(0,spread*1.4),p.z+rand(-spread,spread));
+  const a=rand(0,Math.PI*2),r=rand(.25,1)*power;
+  d.vel.set(Math.cos(a)*r,rand(.45,1.25)*power,Math.sin(a)*r);
+  d.rot.set(rand(0,3),rand(0,3),rand(0,3));
+  d.ang.set(rand(-6,6),rand(-6,6),rand(-6,6));
+  d.scale=sizeBase*rand(.5,1.9);
+  debrisMesh.setColorAt(idx,debrisColor.setHex(colorHex).offsetHSL(0,0,rand(-.09,.09)));}
+ if(debrisMesh.instanceColor)debrisMesh.instanceColor.needsUpdate=true;}
+function updateDebris(dt,attractors){
+ for(let i=0;i<DEBRIS_MAX;i++){const d=debris[i];
+  if(!d.alive){_m4.makeScale(0,0,0);debrisMesh.setMatrixAt(i,_m4);continue;}
+  d.life+=dt;
+  if(d.life>=d.maxLife){d.alive=false;_m4.makeScale(0,0,0);debrisMesh.setMatrixAt(i,_m4);continue;}
+  for(const at of attractors){
+   _v.copy(at.pos).sub(d.pos);const dist=_v.length();
+   if(dist<at.radius&&dist>1)d.vel.addScaledVector(_v.normalize(),at.force*dt*(1-dist/at.radius+ .35));}
+  d.vel.y-=95*dt;
+  d.pos.addScaledVector(d.vel,dt);
+  const floor=onLand(d.pos.x,d.pos.z)?2.2:-.4;
+  if(d.pos.y<floor){d.pos.y=floor;
+   if(Math.abs(d.vel.y)>9){d.vel.y*=-.42;d.vel.x*=.72;d.vel.z*=.72;
+    d.ang.multiplyScalar(.6);}else{d.vel.y=0;d.vel.x*=.86;d.vel.z*=.86;d.ang.multiplyScalar(.8);}}
+  d.rot.x+=d.ang.x*dt;d.rot.y+=d.ang.y*dt;d.rot.z+=d.ang.z*dt;
+  const fade=clamp((d.maxLife-d.life)/.55,0,1);
+  _q.setFromEuler(d.rot);_s.setScalar(d.scale*fade);
+  _m4.compose(d.pos,_q,_s);debrisMesh.setMatrixAt(i,_m4);}
+ debrisMesh.instanceMatrix.needsUpdate=true;}
+/* ---------- 損失額表示 (桁は無限) ---------- */
+const UNITS=['','万','億','兆','京','垓','𥝱','穣','溝','澗','正','載','極','恒河沙','阿僧祇','那由他','不可思議','無量大数'];
+function fmtYen(v){
+ if(v<1e4)return Math.floor(v).toLocaleString('ja-JP')+'円';
+ let u=0,x=v;while(x>=1e4&&u<UNITS.length-1){x/=1e4;u++;}
+ if(x>=1e4)return v.toExponential(3)+'円';
+ return x.toLocaleString('ja-JP',{maximumFractionDigits:x<10?3:x<100?2:1})+UNITS[u]+'円';}
+const lossVal=document.getElementById('lossVal'),lossSub=document.getElementById('lossSub');
+let shownLoss=0;
+function refreshLoss(dt){
+ shownLoss+=(totalLoss-shownLoss)*Math.min(1,dt*7);
+ if(Math.abs(totalLoss-shownLoss)<1)shownLoss=totalLoss;
+ lossVal.textContent=fmtYen(shownLoss);
+ const rate=totalValue>0?totalLoss/totalValue*100:0;
+ lossSub.textContent='破壊 '+destroyedCount.toLocaleString()+'件 / 街の損壊率 '+rate.toFixed(2)+'%';}
+/* ---------- ダメージ・倒壊 ---------- */
+const collapsing=[];
+function damage(o,amount,fromPos){
+ if(o.dead||o.dmg>=1)return;
+ const frac=clamp(amount/o.hp,0,1-o.dmg);
+ if(frac<=0)return;
+ o.dmg+=frac;totalLoss+=o.value*frac;
+ if(o.dmg>=.985&&!o.dead){
+  o.dead=true;destroyedCount++;
+  totalLoss+=o.value*(1-o.dmg);o.dmg=1;
+  const p=o.mesh.getWorldPosition(new THREE.Vector3());
+  spawnDebris(p,clamp(Math.round((o.h||10)*1.6),8,64),rand(16,30),0x9aa2ae,
+    Math.max(4,(o.w||8)*.55),clamp((o.h||10)*.09,1.2,4.2));
+  spawnDebris(p,10,20,0xffa040,8,1.6);
+  o.tiltAxis.set(rand(-1,1),0,rand(-1,1)).normalize();
+  o.tiltVel=rand(.25,.6);
+  collapsing.push(o);
+  showMsg(o.name+' 倒壊',1100);
+ }else if(frac>.06){
+  const p=o.mesh.getWorldPosition(new THREE.Vector3());
+  spawnDebris(p,6,13,0x9aa2ae,Math.max(3,(o.w||8)*.5),1.5);}}
+function updateCollapsing(dt){
+ for(let i=collapsing.length-1;i>=0;i--){const o=collapsing[i];
+  o.tiltVel+=dt*1.5;o.tilt+=o.tiltVel*dt;o.sink+=dt*(o.h||12)*.34;
+  const m=o.mesh;
+  m.rotation.x=o.tiltAxis.z*o.tilt;m.rotation.z=-o.tiltAxis.x*o.tilt;
+  m.position.y=o.baseY-o.sink;
+  if(o.tilt>1.45||o.sink>(o.h||12)*1.15){m.visible=false;collapsing.splice(i,1);}}}
+function areaDamage(center,radius,power,opts={}){
+ for(const o of destructibles){
+  if(o.dead)continue;
+  const p=o.mesh.getWorldPosition(_v);
+  const dx=p.x-center.x,dz=p.z-center.z;
+  const dist=Math.hypot(dx,dz);
+  const rr=radius+(o.w||6)*.5;
+  if(dist>rr)continue;
+  const fall=1-dist/rr;                       // 距離減衰
+  damage(o,power*(0.25+fall*fall*1.5),center);
+  if(opts.blast){                              // 小物を吹き飛ばす
+   for(const dyn of dynamics){if(dyn.obj!==o)continue;
+    const d=Math.max(dist,4);
+    dyn.vel.x+=dx/d*opts.blast*fall;dyn.vel.z+=dz/d*opts.blast*fall;
+    dyn.vel.y+=opts.blast*fall*rand(.5,1.05);
+    dyn.ang.set(rand(-4,4),rand(-4,4),rand(-4,4));}}}}
+function updateDynamics(dt,attractors){
+ for(const dyn of dynamics){
+  const m=dyn.mesh;
+  for(const at of attractors){
+   _v.copy(at.pos).sub(m.position);const dist=_v.length();
+   if(dist<at.radius&&dist>2){
+    const f=at.force*(dyn.ship?.16:1)*dt*(1-dist/at.radius+.3);
+    dyn.vel.addScaledVector(_v.normalize(),f);
+    if(!dyn.ship)dyn.vel.y+=at.force*.34*dt;}}
+  if(!dyn.ship)dyn.vel.y-=95*dt;
+  m.position.addScaledVector(dyn.vel,dt);
+  const floor=dyn.ship?Math.sin(performance.now()*.0006+m.position.x*.01)*.8:dyn.groundY;
+  if(m.position.y<floor){m.position.y=floor;
+   if(Math.abs(dyn.vel.y)>10){dyn.vel.y*=-.38;dyn.vel.x*=.7;dyn.vel.z*=.7;}
+   else dyn.vel.y=0;}
+  if(dyn.vel.lengthSq()>4){
+   m.rotation.x+=dyn.ang.x*dt;m.rotation.y+=dyn.ang.y*dt;m.rotation.z+=dyn.ang.z*dt;
+   if(m.position.y<=floor+.1){dyn.vel.x*=.94;dyn.vel.z*=.94;dyn.ang.multiplyScalar(.9);
+    m.rotation.x*=.96;m.rotation.z*=.96;}}
+  dyn.vel.x*=.995;dyn.vel.z*=.995;}}
+/* ---------- エフェクト ---------- */
+const effects=[];
+function addEffect(obj,life,update){scene.add(obj);effects.push({obj,life,age:0,update});}
+function shockRing(p,radius,color=0xb78cff,speed=1){
+ const m=new THREE.Mesh(new THREE.RingGeometry(.86,1,64),
+  new THREE.MeshBasicMaterial({color,transparent:true,opacity:.9,side:THREE.DoubleSide,
+   blending:THREE.AdditiveBlending,depthWrite:false}));
+ m.rotation.x=-Math.PI/2;m.position.set(p.x,2.6,p.z);m.scale.setScalar(4);
+ addEffect(m,.85/speed,(e,dt)=>{const t=e.age/e.life;
+  m.scale.setScalar(4+radius*t);m.material.opacity=.9*(1-t);});}
+function explosion(p,radius,color=0xffa040){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1,26,18),
+  new THREE.MeshBasicMaterial({color,transparent:true,opacity:.85,
+   blending:THREE.AdditiveBlending,depthWrite:false}));
+ m.position.copy(p);addEffect(m,.9,(e)=>{const t=e.age/e.life;
+  m.scale.setScalar(4+radius*Math.pow(t,.55));m.material.opacity=.85*(1-t);});
+ const l=new THREE.PointLight(color,6,900,1.7);l.position.copy(p);scene.add(l);
+ addEffect(new THREE.Group(),.9,(e)=>{l.intensity=6*(1-e.age/e.life);
+  if(e.age>=e.life)scene.remove(l);});
+ spawnDebris(p,42,44,0xffc080,radius*.28,2.4);
+ shockRing(p,radius,color);}
+const craters=[];
+function addCrater(p,r){
+ const m=new THREE.Mesh(new THREE.CircleGeometry(r,36),
+  new THREE.MeshBasicMaterial({color:0x120a18,transparent:true,opacity:.82,depthWrite:false}));
+ m.rotation.x=-Math.PI/2;m.position.set(p.x,2.05,p.z);m.renderOrder=2;scene.add(m);
+ craters.push(m);if(craters.length>60){const old=craters.shift();scene.remove(old);}}
+let shake=0;
+function flash(op=.55){const f=document.getElementById('flash');
+ f.style.transition='none';f.style.opacity=op;
+ requestAnimationFrame(()=>{f.style.transition='opacity .6s';f.style.opacity=0;});}
+const msgEl=document.getElementById('msg');let msgTimer=0;
+function showMsg(text,ms=1500){msgEl.textContent=text;msgEl.style.opacity=1;
+ clearTimeout(msgTimer);msgTimer=setTimeout(()=>msgEl.style.opacity=0,ms);}
+/* ---------- 狙い (画面中央×) ---------- */
+const raycaster=new THREE.Raycaster();
+let aimPoint=new THREE.Vector3(0,2,200),aimObj=null;
+const aimNameEl=document.getElementById('aimName');
+function updateAim(){
+ raycaster.setFromCamera(new THREE.Vector2(0,0),camera);
+ raycaster.far=2600;
+ const meshes=[];
+ for(const o of destructibles)if(!o.dead&&o.mesh.visible)meshes.push(o.mesh);
+ const hits=raycaster.intersectObjects(meshes,false);
+ if(hits.length){aimPoint.copy(hits[0].point);aimObj=hits[0].object.userData.d;
+  aimNameEl.textContent=aimObj?aimObj.name+' '+fmtYen(aimObj.value):'';return;}
+ aimObj=null;aimNameEl.textContent='';
+ const dir=raycaster.ray.direction,org=raycaster.ray.origin;
+ if(dir.y<-0.02){const t=(2-org.y)/dir.y;aimPoint.copy(org).addScaledVector(dir,clamp(t,10,1800));}
+ else aimPoint.copy(neoPos).add(new THREE.Vector3(Math.sin(neoYaw),0,Math.cos(neoYaw)).multiplyScalar(-260)).setY(2);}
+/* ---------- 技 (CTなし・連打可) ---------- */
+const attractors=[];   // ダークホール吸引 {pos,radius,force}
+function skillNormal(){
+ const p=aimPoint.clone();p.y=Math.max(p.y,4);
+ explosion(p,46,0xb78cff);areaDamage(p,62,2600,{blast:46});
+ shake=Math.max(shake,.35);}
+function skillDarkHole(){
+ const p=aimPoint.clone();p.y=Math.max(p.y+16,26);
+ showMsg('ダークホール',1400);
+ const g=new THREE.Group();g.position.copy(p);
+ const core=new THREE.Mesh(new THREE.SphereGeometry(15,32,24),
+  new THREE.MeshBasicMaterial({color:0x000000}));
+ g.add(core);
+ const disk=new THREE.Mesh(new THREE.RingGeometry(16,58,64),
+  new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,depthWrite:false,
+   blending:THREE.AdditiveBlending,uniforms:{uT:{value:0}},
+   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:`varying vec2 vUv;uniform float uT;
+    void main(){vec2 d=vUv-.5;float r=length(d)*2.;float a=atan(d.y,d.x);
+     float sw=.5+.5*sin(a*3.-r*16.+uT*7.);
+     vec3 col=mix(vec3(.35,.12,.8),vec3(1.,.85,.6),pow(sw,3.));
+     gl_FragColor=vec4(col,smoothstep(1.,.55,r)*smoothstep(.28,.5,r)*.95);}`}));
+ disk.rotation.x=-Math.PI/2.25;g.add(disk);
+ const glow=new THREE.PointLight(0x8b4dff,5,620,1.7);g.add(glow);
+ const at={pos:p.clone(),radius:265,force:330};
+ attractors.push(at);
+ let tick=0;
+ addEffect(g,8,(e,dt)=>{disk.material.uniforms.uT.value=e.age;
+  disk.rotation.z+=dt*2.6;core.scale.setScalar(1+Math.sin(e.age*5)*.05);
+  tick+=dt;
+  if(tick>.22){tick=0;areaDamage(p,240,1500,{blast:0});
+   /* 吸い込まれた小物・瓦礫は中心で消滅扱い */
+   for(const dyn of dynamics)if(dyn.mesh.position.distanceTo(p)<24&&!dyn.obj.dead)
+     damage(dyn.obj,dyn.obj.hp,p);}
+  if(e.age>=e.life){const i=attractors.indexOf(at);if(i>=0)attractors.splice(i,1);
+   explosion(p,70,0x8b4dff);areaDamage(p,120,3200,{blast:60});}});
+ shake=Math.max(shake,.4);}
+let slashQueue=0,slashTimer=0,slashCenter=new THREE.Vector3();
+function skillSlash(){
+ showMsg('無限次元斬 ×100',1600);
+ slashCenter.copy(aimPoint);slashQueue+=100;slashTimer=0;}
+function fireSlash(){
+ const cx=slashCenter.x+rand(-190,190),cz=slashCenter.z+rand(-190,190);
+ const len=rand(120,260),ang=rand(0,Math.PI);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(len,rand(2.2,4.5)),
+  new THREE.MeshBasicMaterial({color:0xd9c6ff,transparent:true,opacity:.95,side:THREE.DoubleSide,
+   blending:THREE.AdditiveBlending,depthWrite:false}));
+ m.position.set(cx,rand(14,66),cz);m.rotation.set(rand(-.5,.5),ang,rand(-.9,.9));
+ addEffect(m,.32,(e)=>{m.material.opacity=.95*(1-e.age/e.life);
+  m.scale.y=1+e.age*7;});
+ /* 斬撃線上の建物に次元斬スタック+1、10スタックで倒壊 (仕様通り) */
+ const dx=Math.cos(ang),dz=-Math.sin(ang);
+ for(const o of destructibles){if(o.dead)continue;
+  const p=o.mesh.getWorldPosition(_v);
+  const relx=p.x-cx,relz=p.z-cz;
+  const along=relx*dx+relz*dz,perp=Math.abs(-relx*dz+relz*dx);
+  if(Math.abs(along)<len/2&&perp<16+(o.w||6)*.5){
+   o.stacks++;
+   if(o.stacks>=10)damage(o,o.hp*2,new THREE.Vector3(cx,20,cz));
+   else damage(o,o.hp*.1,new THREE.Vector3(cx,20,cz));}}
+ spawnDebris(new THREE.Vector3(cx,20,cz),3,16,0xc9a7ff,26,1.5);}
+let laserUntil=0,laserMesh=null,laserGlow=null;
+function skillLaser(){
+ showMsg('全宇宙崩壊極限レーザー',1500);
+ laserUntil=performance.now()+3200;
+ if(!laserMesh){
+  laserMesh=new THREE.Mesh(new THREE.CylinderGeometry(3.4,5.2,1,18,1,true),
+   new THREE.MeshBasicMaterial({color:0xc9a7ff,transparent:true,opacity:.88,
+    blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  scene.add(laserMesh);
+  laserGlow=new THREE.PointLight(0xb78cff,7,800,1.6);scene.add(laserGlow);}
+ laserMesh.visible=true;laserGlow.visible=true;
+ shake=Math.max(shake,.55);}
+function updateLaser(dt,now){
+ if(!laserMesh||now>laserUntil){if(laserMesh){laserMesh.visible=false;laserGlow.visible=false;}return;}
+ const from=neoPos.clone().add(new THREE.Vector3(0,86,0));
+ const to=aimPoint.clone();
+ const dir=to.clone().sub(from),len=dir.length();
+ laserMesh.position.copy(from).add(to).multiplyScalar(.5);
+ laserMesh.scale.set(1+Math.sin(now*.05)*.25,len,1+Math.sin(now*.05)*.25);
+ laserMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+ laserGlow.position.copy(to).add(new THREE.Vector3(0,10,0));
+ areaDamage(to,44,5200*dt*3.2,{blast:26});
+ if(Math.random()<.5)spawnDebris(to,4,30,0xffc080,12,1.8);
+ if(Math.random()<.14)addCrater(to,rand(13,24));
+ shake=Math.max(shake,.28);}
+function skillBang(){
+ const p=aimPoint.clone();p.y=Math.max(p.y,14);
+ showMsg('ビッグバン',1500);flash(.65);
+ explosion(p,300,0xffe0a8);explosion(p,190,0xff9040);
+ areaDamage(p,330,15000,{blast:120});
+ addCrater(p,95);shake=Math.max(shake,1.15);}
+function skillUlt(){
+ showMsg('次元界 無限改装改変',2200);flash(.8);
+ sky.material.uniforms.uMix.value=1;
+ const center=neoPos.clone().add(new THREE.Vector3(0,60,0));
+ const sphere=new THREE.Mesh(new THREE.SphereGeometry(1,36,24),
+  new THREE.MeshBasicMaterial({color:0x9a5cff,wireframe:true,transparent:true,opacity:.65,
+   blending:THREE.AdditiveBlending,depthWrite:false}));
+ sphere.position.copy(center);
+ addEffect(sphere,2.6,(e)=>{const t=e.age/e.life;
+  sphere.scale.setScalar(30+1500*Math.pow(t,.7));
+  sphere.rotation.y+=.02;sphere.material.opacity=.65*(1-t);});
+ let wave=0,waveTimer=0;
+ const waves=new THREE.Group();
+ addEffect(waves,3.2,(e,dt)=>{waveTimer+=dt;
+  if(waveTimer>.42&&wave<7){waveTimer=0;wave++;
+   const r=wave*230;
+   shockRing(neoPos,r,0x9a5cff,1.4);
+   areaDamage(neoPos,r,9000,{blast:95});
+   explosion(neoPos.clone().add(new THREE.Vector3(rand(-r,r)*.7,26,rand(-r,r)*.7)),130,0x9a5cff);}
+  if(e.age>=e.life)sky.material.uniforms.uMix.value=0;});
+ shake=Math.max(shake,1.3);}
+function resetCity(){
+ for(const o of destructibles){
+  o.dmg=0;o.stacks=0;o.dead=false;o.tilt=0;o.tiltVel=0;o.sink=0;
+  o.mesh.visible=true;o.mesh.rotation.set(0,o.mesh.rotation.y,0);
+  o.mesh.position.y=o.baseY;}
+ for(const dyn of dynamics){dyn.vel.set(0,0,0);dyn.ang.set(0,0,0);
+  dyn.mesh.rotation.set(0,dyn.mesh.rotation.y,0);}
+ collapsing.length=0;totalLoss=0;shownLoss=0;destroyedCount=0;
+ for(const c of craters)scene.remove(c);craters.length=0;
+ showMsg('街を復元した',1300);}
+const SKILLS={normal:skillNormal,dark:skillDarkHole,slash:skillSlash,
+ laser:skillLaser,bang:skillBang,ult:skillUlt,reset:resetCity};
+/* ---------- 操作 ---------- */
+const keys={};let camYaw=Math.PI,camPitch=.34,camDist=330;
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
+ const map={'1':'dark','2':'slash','3':'laser','4':'bang','5':'ult',' ':'normal'};
+ if(map[e.key]){e.preventDefault();SKILLS[map[e.key]]();}});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('.btn').forEach(b=>{
+ b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();
+  SKILLS[b.dataset.skill]();});});
+/* スティック */
+const stickEl=document.getElementById('stick'),knob=document.getElementById('knob');
+let stickVec={x:0,y:0},stickId=null;
+stickEl.addEventListener('pointerdown',e=>{stickId=e.pointerId;stickEl.setPointerCapture(e.pointerId);moveStick(e);});
+stickEl.addEventListener('pointermove',e=>{if(e.pointerId===stickId)moveStick(e);});
+const endStick=e=>{if(e.pointerId===stickId){stickId=null;stickVec={x:0,y:0};
+ knob.style.transform='translate(-50%,-50%)';}};
+stickEl.addEventListener('pointerup',endStick);stickEl.addEventListener('pointercancel',endStick);
+function moveStick(e){const r=stickEl.getBoundingClientRect();
+ let dx=(e.clientX-(r.left+r.width/2))/(r.width/2),dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+ const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l;}
+ stickVec={x:dx,y:dy};
+ knob.style.transform=`translate(calc(-50% + ${dx*36}px),calc(-50% + ${dy*36}px))`;}
+/* カメラドラッグ + クリック通常攻撃 */
+let dragId=null,dragX=0,dragY=0,dragMoved=0;
+renderer.domElement.addEventListener('pointerdown',e=>{
+ dragId=e.pointerId;dragX=e.clientX;dragY=e.clientY;dragMoved=0;});
+addEventListener('pointermove',e=>{if(e.pointerId!==dragId)return;
+ const dx=e.clientX-dragX,dy=e.clientY-dragY;dragX=e.clientX;dragY=e.clientY;
+ dragMoved+=Math.abs(dx)+Math.abs(dy);
+ camYaw-=dx*.0052;camPitch=clamp(camPitch+dy*.004,.06,1.15);});
+addEventListener('pointerup',e=>{if(e.pointerId!==dragId)return;dragId=null;
+ if(dragMoved<7&&e.target===renderer.domElement)skillNormal();});
+addEventListener('wheel',e=>{camDist=clamp(camDist+e.deltaY*.35,150,620);},{passive:true});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+/* ---------- メインループ ---------- */
+const clock=new THREE.Clock();let elapsed=0,aimTick=0;
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;const now=performance.now();
+ /* 移動 */
+ let mx=stickVec.x,mz=stickVec.y;
+ if(keys['a']||keys['arrowleft'])mx-=1;if(keys['d']||keys['arrowright'])mx+=1;
+ if(keys['w']||keys['arrowup'])mz-=1;if(keys['s']||keys['arrowdown'])mz+=1;
+ const ml=Math.hypot(mx,mz);
+ if(ml>.08){mx/=Math.max(ml,1);mz/=Math.max(ml,1);
+  const sin=Math.sin(camYaw),cos=Math.cos(camYaw);
+  const vx=(mx*cos-mz*sin),vz=(-mx*sin-mz*cos);
+  neoPos.x=clamp(neoPos.x+vx*118*dt,-950,1050);
+  neoPos.z=clamp(neoPos.z+vz*118*dt,-980,900);
+  neoYaw=Math.atan2(-vx,-vz);}
+ neo.position.set(neoPos.x,Math.sin(elapsed*1.15)*3.2,neoPos.z);
+ const plane=neo.getObjectByName('neoPlane');
+ if(plane)plane.rotation.y=Math.atan2(camera.position.x-neoPos.x,camera.position.z-neoPos.z);
+ neo.userData.mat.uniforms.uT.value=elapsed;
+ neo.userData.orb.material.uniforms.uT.value=elapsed;
+ neo.userData.orb.rotation.y+=dt*.14;
+ neo.userData.swirl.material.uniforms.uT.value=elapsed;
+ neo.userData.pts.rotation.y+=dt*.22;
+ neo.userData.rings.forEach((r,i)=>{r.rotation.x+=dt*(.24+i*.11);r.rotation.y+=dt*(.17+i*.07);});
+ neoLight.position.set(neoPos.x,95,neoPos.z);
+ waterMat.uniforms.uT.value=elapsed;
+ /* カメラ */
+ const target=new THREE.Vector3(neoPos.x,58,neoPos.z);
+ const cx=neoPos.x+Math.sin(camYaw)*Math.cos(camPitch)*camDist;
+ const cz=neoPos.z+Math.cos(camYaw)*Math.cos(camPitch)*camDist;
+ const cy=58+Math.sin(camPitch)*camDist;
+ camera.position.set(cx,Math.max(cy,14),cz);
+ if(shake>0){camera.position.x+=rand(-1,1)*shake*7;
+  camera.position.y+=rand(-1,1)*shake*5;shake=Math.max(0,shake-dt*1.7);}
+ camera.lookAt(target);
+ sun.position.set(neoPos.x-900,1100,neoPos.z+500);
+ sun.target.position.copy(neoPos);sun.target.updateMatrixWorld();
+ aimTick+=dt;if(aimTick>.12){aimTick=0;updateAim();}
+ /* 技の継続処理 */
+ if(slashQueue>0){slashTimer+=dt;
+  while(slashTimer>.05&&slashQueue>0){slashTimer-=.05;slashQueue--;fireSlash();fireSlash();}}
+ updateLaser(dt,now);
+ for(let i=effects.length-1;i>=0;i--){const e=effects[i];e.age+=dt;
+  e.update(e,dt);
+  if(e.age>=e.life){scene.remove(e.obj);effects.splice(i,1);}}
+ updateDebris(dt,attractors);
+ updateDynamics(dt,attractors);
+ updateCollapsing(dt);
+ refreshLoss(dt);
+ renderer.render(scene,camera);}
+/* ---------- 起動 ---------- */
+(async()=>{
+ await loadCity();scatterProps();
+ document.getElementById('loading').style.display='none';
+ showMsg('NEO最終形態、東京湾に出現',2400);
+ animate();
+})();
+</script>
+</body></html>
