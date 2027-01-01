@@ -982,7 +982,7 @@ body[data-fx="max"] .rar-LR::after{animation-duration:.34s;filter:drop-shadow(0 
 #ab-takeshi-slash img{width:min(92%,520px);aspect-ratio:1;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 18px rgba(177,140,255,.85))}
 /* neo-final-movie-20270101: 戦場アニメーションGIF（承認済み動画フレーム由来） */
 #ab-neo-final-fx{position:absolute;inset:0;z-index:24;pointer-events:none;display:flex;align-items:center;justify-content:center}
-#ab-neo-final-fx img{height:min(100%,720px);aspect-ratio:9/16;object-fit:cover;opacity:.92;filter:drop-shadow(0 0 24px rgba(123,47,255,.9))}
+#ab-neo-final-fx img{height:min(100%,720px);max-width:100%;max-height:100%;aspect-ratio:9/16;object-fit:contain;opacity:.92;filter:drop-shadow(0 0 24px rgba(123,47,255,.9))}
 </style>
 </head>
 <body>
@@ -22026,12 +22026,12 @@ setInterval(function(){if(document.hidden)return;scan()},800);
 
 <!-- Cycle51: LR ult real-movie player (ult/*.txt lazy fetch, vertical, skip, fallback), login stamp, home guidance, gacha rarity summary, selection ring, story reading aids, settings, heat/balance -->
 <style id="c51-style">
-#c51-movie{position:fixed;inset:0;z-index:900;background:#000;display:none;overflow:hidden}
+#c51-movie{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,480px);z-index:900;background:#000;display:none;overflow:hidden} /* cutin-vertical-fix-20270101 */
 #c51-movie.on{display:block;animation:c51fade .3s ease both}
 #c51-movie.out{animation:c51fadeout .35s ease both}
 @keyframes c51fade{from{opacity:0}to{opacity:1}}
 @keyframes c51fadeout{from{opacity:1}to{opacity:0}}
-#c51-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#c51-video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#000} /* cutin-vertical-fix-20270101 */
 #c51-movie .c51-shade{position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;
  background:linear-gradient(180deg,transparent,rgba(0,0,0,.82))}
 #c51-movie .c51-topshade{position:absolute;left:0;right:0;top:0;height:16%;pointer-events:none;
@@ -22182,7 +22182,7 @@ function fetchMovie(name){
   while(cacheOrder.length>2){var old=cacheOrder.shift();
    if(old!==name&&cache[old]){URL.revokeObjectURL(cache[old]);delete cache[old]}}
   return url})}
-var movieEl=null,videoEl=null,barEl=null,titleEl=null,loadEl=null,playing=false;
+var movieEl=null,videoEl=null,barEl=null,titleEl=null,loadEl=null,msubEl=null,playing=false;
 function buildMovie(){if(movieEl)return;
  movieEl=document.createElement('div');movieEl.id='c51-movie';movieEl.setAttribute('aria-hidden','true');
  movieEl.innerHTML='<video id="c51-video" playsinline webkit-playsinline preload="auto"></video>'+
@@ -22193,7 +22193,7 @@ function buildMovie(){if(movieEl)return;
   '<div id="c51-mbar"><i></i></div>';
  document.body.appendChild(movieEl);
  videoEl=movieEl.querySelector('#c51-video');barEl=movieEl.querySelector('#c51-mbar i');
- titleEl=movieEl.querySelector('#c51-mtitle');loadEl=movieEl.querySelector('#c51-loading')}
+ titleEl=movieEl.querySelector('#c51-mtitle');loadEl=movieEl.querySelector('#c51-loading');msubEl=movieEl.querySelector('#c51-msub')}
 function playMovie(opts){opts=opts||{};
  var orig=window.__c51origUlt;
  if(!set.movie||set.lite||RM||typeof fetch!=='function'||typeof atob!=='function'||typeof URL==='undefined'||!URL.createObjectURL){
@@ -22201,6 +22201,7 @@ function playMovie(opts){opts=opts||{};
  if(playing)return orig?orig(opts):Promise.resolve();
  playing=true;buildMovie();
  var name=mapMovie(opts);
+ if(msubEl)msubEl.textContent=(/-skill\d/.test(name)||/ダークホール|無限次元斬|全宇宙崩壊極限レーザー|ビッグバン/.test(String(opts.title||'')))?'SKILL':'ULTIMATE'; /* cutin-vertical-fix-20270101 */
  titleEl.textContent=opts.title||'必殺技';
  movieEl.classList.remove('out');movieEl.classList.add('on');
  movieEl.setAttribute('aria-hidden','false');loadEl.classList.add('on');barEl.style.width='0';
@@ -23330,9 +23331,9 @@ details.dbg-fold{display:none!important}
 </script>
 <!-- ultmovie-fix-20261212: LR必殺ムービー接続（オートバトル abUlt → 動画 → ダメージ）／音付きv2 -->
 <style id="lrult-style">
-#lrult-movie{position:fixed;inset:0;z-index:10002; /* ult-dialog-fix-20261217: 結果画面(z999)より上 */background:#000;display:none;overflow:hidden}
+#lrult-movie{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,480px);z-index:10002; /* ult-dialog-fix-20261217: 結果画面(z999)より上 */ /* cutin-vertical-fix-20270101: ゲームカラム幅内・縦型維持 */background:#000;display:none;overflow:hidden}
 #lrult-movie.on{display:block}
-#lrult-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#lrult-video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#000} /* cutin-vertical-fix-20270101: 引き伸ばし・切り取り禁止 */
 #lrult-movie .lrult-shade{position:absolute;left:0;right:0;bottom:0;height:32%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}
 #lrult-title{position:absolute;left:16px;right:16px;bottom:calc(46px + env(safe-area-inset-bottom));text-align:center;color:#ffe9a8;font:900 clamp(22px,7vw,36px)/1.25 system-ui,sans-serif;letter-spacing:.08em;text-shadow:0 3px 0 rgba(0,0,0,.75),0 0 30px rgba(255,190,40,.95);pointer-events:none;text-wrap:balance}
 #lrult-sub{position:absolute;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;color:#fff;font:800 11px system-ui,sans-serif;letter-spacing:.34em;opacity:.9;pointer-events:none}
@@ -23425,7 +23426,7 @@ function fetchMovie(name){
    if(old!==name&&cache[old]&&(!video||video.src!==cache[old])){URL.revokeObjectURL(cache[old]);delete cache[old]}}
   delete pending[name];return url}).catch(function(e){delete pending[name];throw e});
  return pending[name]}
-var el=null,video=null,titleEl=null,loadEl=null,tapEl=null,barEl=null,playing=false,unlocked=false,playQueueResolve=null;
+var el=null,video=null,titleEl=null,loadEl=null,tapEl=null,barEl=null,subEl=null,playing=false,unlocked=false,playQueueResolve=null;
 function build(){if(el)return;
  el=document.createElement('div');el.id='lrult-movie';el.setAttribute('aria-hidden','true');
  el.innerHTML='<video id="lrult-video" playsinline webkit-playsinline preload="auto"></video>'+
@@ -23437,7 +23438,7 @@ function build(){if(el)return;
   '<div id="lrult-bar"><i></i></div>';
  document.body.appendChild(el);
  video=el.querySelector('#lrult-video');titleEl=el.querySelector('#lrult-title');
- loadEl=el.querySelector('#lrult-load');tapEl=el.querySelector('#lrult-tap');
+ loadEl=el.querySelector('#lrult-load');tapEl=el.querySelector('#lrult-tap');subEl=el.querySelector('#lrult-sub');
  barEl=el.querySelector('#lrult-bar i')}
 /* ユーザー操作のタイミングで動画要素を解錠しておく（iOSの音付き自動再生対策） */
 document.addEventListener('pointerdown',function(){
@@ -23466,6 +23467,9 @@ function playLR(name,title){
  if(playing){playQueue=playQueue.then(function(){return playLR(name,title)});return playQueue;}
  playQueue=new Promise(function(res){playQueueResolve=res});
  playing=true;build();
+ var __isSkill=/-skill\d/.test(name); /* cutin-vertical-fix-20270101: 技動画はSKILL、必殺だけULTIMATE */
+ if(subEl)subEl.textContent=__isSkill?'SKILL':'ULTIMATE';
+ if(loadEl)loadEl.lastChild.textContent=__isSkill?'技ムービー読込中…':'必殺ムービー読込中…';
  titleEl.textContent=title||'必殺技';
  el.classList.add('on');el.setAttribute('aria-hidden','false');
  loadEl.classList.add('on');tapEl.classList.remove('on');barEl.style.width='0';
