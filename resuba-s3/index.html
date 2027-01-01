@@ -9633,10 +9633,10 @@ abPositions=function(){
     if(!AB.running){u.x=p[0];u.y=p[1];}
   });
 };
-function applyPartyToBattle(isQuest){
+function applyPartyToBattle(isQuest,partyOverride){
   const allies=AB.units.filter(u=>u.side==="ally");
   allies.forEach((u,i)=>{
-    const cid=S.party[i];if(!cid)return;
+    const cid=(partyOverride||S.party)[i];if(!cid)return; /* neo-final-enemy-only-20270101 */
     const c=charDef(cid),lv=charLv(cid),rm=RARITY_MUL[charRarity(cid)];
     u.sgCharId=cid;
     if(c){u.name=c.name;u.emoji=c.emoji;}
@@ -9682,11 +9682,11 @@ initAutoBattle=function(ep,demo){
   const isEvent=!!(ep&&String(ep.id).startsWith("EVENT-")); /* event-tsuki-20261216 */
   if(!isQuest&&!isEvent&&AB_CONFIGS[ep.id]){
     /* ストーリー戦闘にも編成を反映（敵・決着モードは原稿通り） */
-    AB_CONFIGS[ep.id].allies=S.party.map(id=>AB_ID[id]||"dev");
+    AB_CONFIGS[ep.id].allies=(ep.id==="MUGEN"?S.party.filter(id=>id!=="neo-final"):S.party).map(id=>AB_ID[id]||"dev"); /* neo-final-enemy-only-20270101: 無限城のみ味方使用不可 */
   }
   _initAutoBattle(ep,demo);
   document.getElementById("ab-field").classList.remove("sg-battling");
-  if(!isEvent)applyPartyToBattle(isQuest); /* event-tsuki-20261216 */
+  if(!isEvent)applyPartyToBattle(isQuest,ep.id==="MUGEN"?S.party.filter(id=>id!=="neo-final"):null); /* event-tsuki-20261216 */
   const note=document.getElementById("ab-prep-note");
   if(note)note.textContent=AB.cfg.note+" 編成戦力 "+fmtPower(partyPower())+"。";
 };
