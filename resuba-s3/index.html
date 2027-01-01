@@ -9544,7 +9544,7 @@ function renderFormation(){
      const r=charRarity(id),inParty=S.party.includes(id);
      return '<button class="sg-mini fa-mini rar rar-'+r+(inParty?" inparty":"")+(id===equipChar?" sel":"")+'" data-card="'+id+'" aria-label="'+esc(charName(id))+(inParty?"（編成中）":"")+'">'
       +'<span class="fc">'+esc(charEmoji(id))+'</span><div class="nm">'+esc(charName(id))+'</div>'
-      +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(inParty?' <span class="fa-inparty">編成中</span>':"")+(id==="neo-final"?' <span class="fa-inparty">無限城使用不可</span>':"")+'</div></button>'; /* neo-final-enemy-only-20270101 */
+      +'<div class="meta"><b class="r-'+r+'">'+r+'</b> Lv'+charLv(id)+(inParty?' <span class="fa-inparty">編成中</span>':"")+'</div></button>'; /* neo-final-mugen-ally-20270101 */
    }).join("");
   $s("#sg-formation-body").innerHTML=
    '<div class="fa-power"><span class="fa-bulk-btns">'
@@ -9636,7 +9636,7 @@ abPositions=function(){
 function applyPartyToBattle(isQuest,partyOverride){
   const allies=AB.units.filter(u=>u.side==="ally");
   allies.forEach((u,i)=>{
-    const cid=(partyOverride||S.party)[i];if(!cid)return; /* neo-final-enemy-only-20270101 */
+    const cid=(partyOverride||S.party)[i];if(!cid)return; /* neo-final-mugen-ally-20270101 */
     const c=charDef(cid),lv=charLv(cid),rm=RARITY_MUL[charRarity(cid)];
     u.sgCharId=cid;
     if(c){u.name=c.name;u.emoji=c.emoji;}
@@ -9682,11 +9682,11 @@ initAutoBattle=function(ep,demo){
   const isEvent=!!(ep&&String(ep.id).startsWith("EVENT-")); /* event-tsuki-20261216 */
   if(!isQuest&&!isEvent&&AB_CONFIGS[ep.id]){
     /* ストーリー戦闘にも編成を反映（敵・決着モードは原稿通り） */
-    AB_CONFIGS[ep.id].allies=(ep.id==="MUGEN"?S.party.filter(id=>id!=="neo-final"):S.party).map(id=>AB_ID[id]||"dev"); /* neo-final-enemy-only-20270101: 無限城のみ味方使用不可 */
+    AB_CONFIGS[ep.id].allies=S.party.map(id=>AB_ID[id]||"dev"); /* neo-final-mugen-ally-20270101: たろ指示2027-01-01 13:16 無限城でも味方使用可 */
   }
   _initAutoBattle(ep,demo);
   document.getElementById("ab-field").classList.remove("sg-battling");
-  if(!isEvent)applyPartyToBattle(isQuest,ep.id==="MUGEN"?S.party.filter(id=>id!=="neo-final"):null); /* event-tsuki-20261216 */
+  if(!isEvent)applyPartyToBattle(isQuest,null); /* event-tsuki-20261216 */
   const note=document.getElementById("ab-prep-note");
   if(note)note.textContent=AB.cfg.note+" 編成戦力 "+fmtPower(partyPower())+"。";
 };
@@ -24774,8 +24774,8 @@ function ensureScreen(){
     else if(typeof showScreen==="function")showScreen("scr-main");
   });
 }
-function mugenParty(){ /* neo-final-enemy-only-20270101: NEO最終形態は敵キャラのため無限城登攀時は味方使用不可（フリー対戦等は変更なし） */
-  var party=((save()&&save().party)||[]).filter(function(id){return id!=="neo-final";});
+function mugenParty(){ /* neo-final-mugen-ally-20270101: たろ指示2027-01-01 13:16 無限城でもNEO最終形態を味方使用可 */
+  var party=((save()&&save().party)||[]).slice();
   return party.length?party:["dev-earth1"];
 }
 function renderMugen(){
@@ -24783,7 +24783,7 @@ function renderMugen(){
   var m=mg(),body=document.getElementById("sg-mugen-body");
   var nextF=Math.min(URA_F,Math.max(1,m.floor||1));
   var b=band(nextF),r=reward(nextF);
-  var party=mugenParty(); var nfExcluded=((save()&&save().party)||[]).includes("neo-final");
+  var party=mugenParty();
   var power=(window.SG&&SG.partyPower)?SG.partyPower():0;
   var foes=previewEnemies(nextF);
   var foeTotalHp=0,foeTotalAtk=0;
@@ -24818,7 +24818,7 @@ function renderMugen(){
     +('無限城は全キャラ攻撃力100固定（全階）・1階の敵HP1000で、1階ごとに敵HPのみ+10%（複利）。圧勝すると最大10000階スキップしますが、通常最終階5000階で必ず止まります（敵：カエル＆ネコ＋開発者GX＋タケシ×2＋クソバカ）。'+(isUra(nextF)?'裏無限城は圧勝スキップ不可です。敵はNEO最終形態・NEO・GOD(開発者)・GOD闇の側面・開発者GXの固定5体。裏無限城2階は未実装です。':isHell(nextF)?'難易度Hellは敵がLR中心で、カエル＆ネコ・ヨンジュンも出ます。Hell最終階（通算1005000階）を超えるスキップはできません。':'5000階突破で難易度Hell突入。')+'<br>') /* kaeru-neko-mugen-final-20261226 */
     +'勝利報酬（1階分）：🔩'+fmt(r.mats)+' 🪙'+fmt(r.coins)+' 💎'+fmt(r.gems)+'</p>'
     +'<p class="sg-note" style="text-align:center">編成戦力 '+fmt(power)+' ／ '
-    +party.map(function(id){var c=codex().find(function(x){return x.id===id;});return esc(c?c.emoji+" "+c.name:id);}).join(" ／ ")+(nfExcluded?'<br><b>NEO 最終形態は敵キャラのため無限城では使用不可（編成から外れます）</b>':"")+'</p>'
+    +party.map(function(id){var c=codex().find(function(x){return x.id===id;});return esc(c?c.emoji+" "+c.name:id);}).join(" ／ ")+'</p>'
     +foeHtml
     +'<button type="button" class="sg-btn primary mg-start" id="mg-start-next">▶ '+floorLabel(nextF)+'から挑戦（全オート）</button>'
     +'<div class="mg-row">'
@@ -24866,7 +24866,7 @@ function startFloor(f){
   if(!state.active)return;
   state.floor=f;
   var enemies=previewEnemies(f),b=band(f);
-  var party=mugenParty(); /* neo-final-enemy-only-20270101 */
+  var party=mugenParty(); /* neo-final-mugen-ally-20270101 */
   AB_CONFIGS["MUGEN"]={stage:"🏯 無限城 "+floorCapLabel(f),mode:"win",scale:.5,
     allies:party.map(function(id){var c=codex().find(function(x){return x.id===id;});return c?abIdFor(c):"dev";}),
     enemies:enemies.map(abIdFor),
